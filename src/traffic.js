@@ -1,8 +1,8 @@
 // Verkehr: kommt in Reihen. Jede Reihe lässt mindestens eine Spur frei,
 // und die freie Spur wandert höchstens eine Spur pro Reihe – so ist jeder Crash vermeidbar.
-import { ROAD, TRAFFIC, kmh } from './config.js';
-import { buildCar, recolor, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js';
-import { laneX } from './world.js';
+import { ROAD, TRAFFIC, kmh } from './config.js?v=20261214164813';
+import { buildCar, recolor, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261214164813';
+import { laneX } from './world.js?v=20261214164813';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;

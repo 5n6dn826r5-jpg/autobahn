@@ -1,11 +1,11 @@
 // Autobahn – Etappe 1: Fahrbahn, Verfolgerkamera, Golf, Wischen, Verkehr, Crash.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, kmh } from './config.js';
-import { createWorld } from './world.js';
-import { Player } from './player.js';
-import { Traffic } from './traffic.js';
-import { ChaseCamera } from './camera.js';
-import { createInput } from './input.js';
+import { SPEED, CRASH, STEER, kmh } from './config.js?v=20261214164813';
+import { createWorld } from './world.js?v=20261214164813';
+import { Player } from './player.js?v=20261214164813';
+import { Traffic } from './traffic.js?v=20261214164813';
+import { ChaseCamera } from './camera.js?v=20261214164813';
+import { createInput } from './input.js?v=20261214164813';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
