@@ -33,6 +33,7 @@ export function createInput(target, { onDrag, onKeys, onDown, accept = () => tru
 
   const keys = { left: false, right: false };
   const set = (e, v) => {
+    if (v && e.target && e.target.closest && e.target.closest('input, textarea, select')) return;   // Tippen in Feldern
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = v;
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = v;
   };

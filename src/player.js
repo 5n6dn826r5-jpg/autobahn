@@ -1,10 +1,10 @@
 // Dein Auto: folgt dem Finger frei über alle Spuren und den Standstreifen.
 // Es zieht nicht sprunghaft hinterher, sondern wie ein echtes Auto: gedämpft, mit begrenzter
 // Quergeschwindigkeit, schräg in Fahrtrichtung und mit leichter Seitenneigung.
-import { ROAD, STEER } from './config.js?v=20261214204810';
-import { repairCar } from './damage.js?v=20261214204810';
-import { buildCar, setBlinker } from './cars.js?v=20261214204810';
-import { laneX, RAIL_INNER } from './world.js?v=20261214204810';
+import { ROAD, STEER } from './config.js?v=20261214211234';
+import { repairCar } from './damage.js?v=20261214211234';
+import { buildCar, setBlinker } from './cars.js?v=20261214211234';
+import { laneX, RAIL_INNER } from './world.js?v=20261214211234';
 
 export class Player {
   constructor(scene) {
@@ -13,6 +13,19 @@ export class Player {
     this.len = this.car.len;
     this.wid = this.car.wid;
     this.reset();
+  }
+
+  /** anderes Auto oder neue Optik: Auto neu bauen, apply(car) setzt Lack, Felgen, Kennzeichen */
+  setCar(shape, apply) {
+    const scene = this.car.group.parent;
+    if (scene) scene.remove(this.car.group);
+    this.car = buildCar(shape, 0x2b5fae);
+    apply(this.car);
+    if (scene) scene.add(this.car.group);
+    this.len = this.car.len;
+    this.wid = this.car.wid;
+    this.car.group.position.set(this.x, 0, 0);
+    this.car.group.rotation.y = this.yaw;
   }
 
   reset() {

@@ -16,6 +16,11 @@ export class Sound {
       .then((r) => (r.ok ? r.json() : null))
       .then((m) => { this.manifest = m; if (m && this.ctx) this.load(); })
       .catch(() => {});
+    // im Hintergrund still sein
+    document.addEventListener('visibilitychange', () => {
+      if (!this.ctx) return;
+      if (document.hidden) this.ctx.suspend(); else this.ctx.resume();
+    });
   }
 
   /** Browser erlauben Ton erst nach einer Berührung */
@@ -29,7 +34,7 @@ export class Sound {
       this.master.connect(this.ctx.destination);
       if (this.manifest) this.load();
     }
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (this.ctx.state === 'suspended' && !document.hidden) this.ctx.resume();
   }
 
   async load() {

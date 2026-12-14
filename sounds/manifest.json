@@ -1,0 +1,67 @@
+{
+ "sounds": {
+  "pass": [
+   "pass_1.mp3",
+   "pass_2.mp3",
+   "pass_3.mp3"
+  ],
+  "pass_truck": [
+   "pass_1.mp3",
+   "pass_2.mp3",
+   "pass_3.mp3"
+  ],
+  "blink_on": [
+   "blink_on.mp3"
+  ],
+  "blink_off": [
+   "blink_off.mp3"
+  ],
+  "squeal": [
+   "squeal_1.mp3",
+   "squeal_2.mp3"
+  ],
+  "scrape": [
+   "squeal_1.mp3",
+   "squeal_2.mp3"
+  ],
+  "horn": [
+   "horn_1.mp3",
+   "horn_2.mp3"
+  ],
+  "crash": [
+   "crash.mp3",
+   "crash2.mp3"
+  ],
+  "glass": [
+   "glass_1.mp3",
+   "glass_2.mp3"
+  ],
+  "combo": [
+   "combo.mp3"
+  ],
+  "exit": [
+   "exit.mp3"
+  ],
+  "coins": [
+   "coins.mp3"
+  ],
+  "record": [
+   "record.mp3"
+  ],
+  "win": [
+   "win.mp3"
+  ],
+  "tap": [
+   "tap.mp3"
+  ],
+  "engine": [
+   "engine.wav"
+  ],
+  "siren": [
+   "siren.wav"
+  ],
+  "wind": [
+   "wind.wav"
+  ]
+ }
+}

@@ -1,17 +1,20 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
 import * as THREE from 'three';
-import { buildCar } from './cars.js?v=20261214204810';
+import { buildCar, setPlate } from './cars.js?v=20261214211234';
+import { applyCustom } from './custom.js?v=20261214211234';
 
 // Autos laut Konzept. shape = vorläufige Grundform, bis das echte Modell in Etappe 5 kommt.
+// paint = Lack ab Werk (Schlüssel aus custom.js)
 export const CARS = [
-  { key: 'golf', name: 'VW Golf', price: 0, shape: 'golf', model: true, color: 0x2b5fae },
-  { key: 'rs6', name: 'Audi RS6', price: 1500, shape: 'kombi' },
-  { key: 'gt63', name: 'Mercedes-AMG GT 63', price: 3000, shape: 'sedan' },
-  { key: 'urus', name: 'Lamborghini Urus', price: 5000, shape: 'suv' },
-  { key: 'gt3rs', name: 'Porsche 911 GT3 RS', price: 8000, shape: 'small' },
-  { key: 'aventador', name: 'Lamborghini Aventador', price: 12000, shape: 'sedan' },
-  { key: 'e60', name: 'BMW E60', price: 20000, shape: 'sedan' },
+  { key: 'golf', name: 'VW Golf', price: 0, shape: 'golf', model: true, paint: 'blau' },
+  { key: 'rs6', name: 'Audi RS6', price: 1500, shape: 'kombi', paint: 'nardo' },
+  { key: 'gt63', name: 'Mercedes-AMG GT 63', price: 3000, shape: 'sedan', paint: 'silber' },
+  { key: 'urus', name: 'Lamborghini Urus', price: 5000, shape: 'suv', paint: 'gelb' },
+  { key: 'gt3rs', name: 'Porsche 911 GT3 RS', price: 8000, shape: 'small', paint: 'weiss' },
+  { key: 'aventador', name: 'Lamborghini Aventador', price: 12000, shape: 'sedan', paint: 'orange' },
+  { key: 'e60', name: 'BMW E60', price: 20000, shape: 'sedan', paint: 'schwarz' },
 ];
+export const carByKey = (k) => CARS.find((c) => c.key === k) || CARS[0];
 
 function floorTexture() {
   const c = document.createElement('canvas');
@@ -105,12 +108,15 @@ export class Garage {
     this.cam.setViewOffset(w, h, 0, h * 0.1, w, h);
   }
 
-  show(i, dir = 1) {
-    if (i === this.index) return;
+  /** Auto i auf die Scheibe stellen; sel = Optik, plate = Kennzeichen */
+  show(i, dir = 1, sel = null, plate = null, force = false) {
+    if (i === this.index && !force) { if (sel) this.preview(sel); if (plate) this.setPlate(plate); return; }
     this.index = i;
     const c = CARS[i];
     if (this.car) this.table.remove(this.car.group);
-    const car = buildCar(c.shape, c.color ?? 0x3a3f46);
+    const car = buildCar(c.shape, 0x3a3f46);
+    if (c.model && sel) applyCustom(car, sel);
+    if (plate) setPlate(car, plate);
     car.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
     if (!c.model) {
       // Plane über alles außer Reifen und Felgen
@@ -127,6 +133,13 @@ export class Garage {
     this.slide = 1;
     this.slideDir = dir;
   }
+
+  /** Optik live ändern (Shop) */
+  preview(sel) {
+    if (this.car && CARS[this.index].model) applyCustom(this.car, sel);
+  }
+
+  setPlate(p) { if (this.car) setPlate(this.car, p); }
 
   drag(dxPx) {
     const d = (dxPx / Math.max(1, this.w)) * Math.PI * 1.6;

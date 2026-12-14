@@ -1,24 +1,26 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214204810';
-import { createWorld, laneX } from './world.js?v=20261214204810';
-import { Player } from './player.js?v=20261214204810';
-import { Traffic } from './traffic.js?v=20261214204810';
-import { ChaseCamera } from './camera.js?v=20261214204810';
-import { createInput } from './input.js?v=20261214204810';
-import { Features } from './features.js?v=20261214204810';
-import { Score } from './scoring.js?v=20261214204810';
-import { Police } from './police.js?v=20261214204810';
-import { Particles } from './particles.js?v=20261214204810';
-import { damageCar } from './damage.js?v=20261214204810';
-import { RAIL_INNER } from './world.js?v=20261214204810';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261214204810';
-import { loadSave, writeSave, recordRun } from './save.js?v=20261214204810';
-import { createUI } from './ui.js?v=20261214204810';
-import { Overlay } from './overlay.js?v=20261214204810';
-import { Skidmarks } from './skidmarks.js?v=20261214204810';
-import { Garage } from './garage.js?v=20261214204810';
-import { Sound } from './audio.js?v=20261214204810';
+import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214211234';
+import { createWorld, laneX } from './world.js?v=20261214211234';
+import { Player } from './player.js?v=20261214211234';
+import { Traffic } from './traffic.js?v=20261214211234';
+import { ChaseCamera } from './camera.js?v=20261214211234';
+import { createInput } from './input.js?v=20261214211234';
+import { Features } from './features.js?v=20261214211234';
+import { Score } from './scoring.js?v=20261214211234';
+import { Police } from './police.js?v=20261214211234';
+import { Particles } from './particles.js?v=20261214211234';
+import { damageCar } from './damage.js?v=20261214211234';
+import { RAIL_INNER } from './world.js?v=20261214211234';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261214211234';
+import { loadSave, writeSave, recordRun, customFor, selOf } from './save.js?v=20261214211234';
+import { applyCustom } from './custom.js?v=20261214211234';
+import { setPlate } from './cars.js?v=20261214211234';
+import { createUI } from './ui.js?v=20261214211234';
+import { Overlay } from './overlay.js?v=20261214211234';
+import { Skidmarks } from './skidmarks.js?v=20261214211234';
+import { Garage, carByKey } from './garage.js?v=20261214211234';
+import { Sound } from './audio.js?v=20261214211234';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -59,9 +61,18 @@ const sound = new Sound(new URL(import.meta.url).searchParams.get('v') || '0');
 sound.volume = save.settings.sound / 100;
 const vib = (p) => { if (save.settings.vibration && navigator.vibrate) navigator.vibrate(p); };
 const garage = new Garage(scene.environment);
+// dein Auto mit gewählter Optik und Kennzeichen
+function applyPlayerCar() {
+  const c = carByKey(save.cars.selected);
+  const sel = selOf(customFor(save, c.key, c.paint));
+  player.setCar(c.shape, (car) => { applyCustom(car, sel); setPlate(car, save.plate); });
+}
+loadSignFont().then(applyPlayerCar);
+
 const ui = createUI(stage, save, {
   sound,
   garage,
+  onCar: applyPlayerCar,
   onSettings() { writeSave(save); sound.setVolume(save.settings.sound / 100); },
   onOpen() { sound.play('tap', { gain: 0.7 }); },
   onClose() { sound.play('tap', { gain: 0.5, rate: 0.85 }); },
@@ -267,6 +278,9 @@ features.on('closure', (z) => traffic.purgeLane(z.lane, z.r0 - state.scroll, sta
 
 let keys = { left: false, right: false };
 let dragSum = 0;
+// Ton freischalten: Browser erlauben Ton erst nach einer Berührung
+for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) window.addEventListener(ev, () => sound.unlock(), { passive: true });
+
 createInput(stage, {
   onDown() { sound.unlock(); },
   accept: (e) => !e.target.closest('[data-ui]') && !ui.sheetOpen && !ui.resultOpen,
@@ -468,7 +482,7 @@ function handleEvents(events) {
     else if (ev.type === 'windschatten') score.action('windschatten');
     else if (ev.type === 'pass') {
       const near = ev.minGap < 0.9;
-      sound.play(ev.truck ? 'pass_truck' : 'pass', { gain: near ? 1 : 0.35, rate: 0.92 + Math.random() * 0.16 + (near ? 0.05 : 0), gap: 0.06 });
+      sound.play(ev.truck ? 'pass_truck' : 'pass', { gain: near ? 0.85 : 0.25, rate: (ev.truck ? 0.72 : 1) * (0.92 + Math.random() * 0.16 + (near ? 0.06 : 0)), gap: 0.06 });
       if (ev.minGap < 0.25) score.action('haarscharf');
       else if (ev.minGap < 0.9) score.action('knapp');
       if (ev.minGap < 0.9) addDot();
@@ -568,7 +582,7 @@ renderer.setAnimationLoop(() => {
 
   // Vollbild-Menü offen: Spiel pausiert; in der Garage läuft nur die 3D-Vorschau
   if (ui.screen) {
-    if (ui.screen === 'garage') {
+    if (ui.screen === 'garage' || ui.screen === 'shop') {
       garage.update(real);
       renderer.render(garage.scene, garage.cam);
     }
@@ -641,8 +655,8 @@ function updateSound(real, frac) {
   const run = state.mode === 'run', crashMode = state.mode === 'crash';
   const sp = state.speed / kmh(SPEED.maxKmh);
   const fade = crashMode ? Math.max(0, 1 - state.crashT * 1.5) : 1;
-  sound.loop('engine').set(0.62 + sp * 0.95, (run ? 0.55 : 0.32) * fade);
-  sound.loop('wind').set(0.8 + sp * 0.5, (0.08 + sp * 0.4) * (crashMode ? Math.max(0, 1 - state.crashT) : 1));
+  sound.loop('engine').set(0.7 + sp * 0.85, (run ? 0.38 : 0.22) * fade);
+  sound.loop('wind').set(0.85 + sp * 0.4, (0.05 + sp * 0.32) * (crashMode ? Math.max(0, 1 - state.crashT) : 1));
   // Martinshorn: lauter, je näher, Tonhöhe nach Annäherung (Doppler)
   if (police.active && run) {
     const d = police.nearest(player);

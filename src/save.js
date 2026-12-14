@@ -1,8 +1,11 @@
 // Spielstand im Browser-Speicher: Rekord, Münzen, beste Runden, Einstellungen.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
+import { randomPlate } from './plates.js?v=20261214211234';
+import { defaultCustom } from './custom.js?v=20261214211234';
+
 const KEY = 'autobahn.save';
-const VERSION = 1;
+const VERSION = 2;          // 2: Kennzeichen, Autos, Optik je Auto
 
 function fresh() {
   return {
@@ -11,8 +14,13 @@ function fresh() {
     coins: 0,
     runs: [],                                   // beste Runden: { score, km, date }
     settings: { sound: 80, vibration: true },
+    plate: randomPlate(),
+    cars: { owned: ['golf'], selected: 'golf' },
+    custom: {},                                 // je Auto: { paint, rims, tint, glow } mit owned und sel
   };
 }
+
+const validPlate = (p) => p && typeof p.code === 'string' && typeof p.letters === 'string' && typeof p.number === 'string';
 
 function migrate(d) {
   const f = fresh();
@@ -26,6 +34,12 @@ function migrate(d) {
       sound: Number.isFinite(d.settings?.sound) ? Math.max(0, Math.min(100, d.settings.sound)) : f.settings.sound,
       vibration: typeof d.settings?.vibration === 'boolean' ? d.settings.vibration : f.settings.vibration,
     },
+    plate: validPlate(d.plate) ? { country: d.plate.country || 'D', code: d.plate.code, letters: d.plate.letters, number: d.plate.number } : f.plate,
+    cars: {
+      owned: Array.isArray(d.cars?.owned) && d.cars.owned.includes('golf') ? d.cars.owned.filter((k) => typeof k === 'string') : ['golf'],
+      selected: typeof d.cars?.selected === 'string' ? d.cars.selected : 'golf',
+    },
+    custom: d.custom && typeof d.custom === 'object' ? d.custom : {},
   };
 }
 
@@ -33,6 +47,7 @@ export function loadSave() {
   let data = null;
   try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { data = null; }
   const s = migrate(data);
+  if (!s.cars.owned.includes(s.cars.selected)) s.cars.selected = 'golf';
   // alter Rekord aus Etappe 1–3 übernehmen
   try {
     const old = Number(localStorage.getItem('autobahn.bestScore') || 0);
@@ -57,3 +72,14 @@ export function recordRun(s, score, meters) {
   writeSave(s);
   return { coins, record };
 }
+
+/** Optik eines Autos (legt die Standard-Optik an, falls noch keine da ist) */
+export function customFor(s, carKey, paintKey) {
+  if (!s.custom[carKey]) s.custom[carKey] = defaultCustom(paintKey);
+  const c = s.custom[carKey];
+  for (const [k, v] of Object.entries(defaultCustom(paintKey))) if (!c[k]) c[k] = v;
+  return c;
+}
+
+/** nur die gewählten Schlüssel: { paint, rims, tint, glow } */
+export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tint.sel, glow: c.glow.sel });

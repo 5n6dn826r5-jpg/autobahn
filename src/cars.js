@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214204810';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214204810';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214211234';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214211234';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -26,6 +26,8 @@ export function paint(hex) {
     });
   });
 }
+
+import { drawPlate, randomPlate } from './plates.js?v=20261214211234';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -323,7 +325,7 @@ function buildTemplate(typeName) {
     });
     merged[k] = mergeGeometries(norm, false);
   }
-  return { merged, len: L, wid: W };
+  return { merged, len: L, wid: W, platePos: [0, plateY, rearZ(plateY) + 0.0215] };
 }
 
 /** Baut ein Auto. Gibt { group, body, len, wid, ... } zurück. */
@@ -352,7 +354,32 @@ export function buildCar(typeName, color) {
   sh.renderOrder = 1;
   g.add(sh);
 
-  return { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes };
+  const car = { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes };
+  attachPlate(car, tpl.platePos);
+  return car;
+}
+
+// Kennzeichen: eigene Textur je Auto auf einer Fläche vor dem weißen Schild
+const plateGeo = new THREE.PlaneGeometry(0.512, 0.114);
+function attachPlate(car, pos) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256; canvas.height = 57;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const m = new THREE.Mesh(plateGeo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.05 }));
+  m.position.set(pos[0], pos[1], pos[2]);
+  car.body.add(m);
+  car.plate = { canvas, tex, mesh: m, value: null };
+  setPlate(car, randomPlate());
+}
+
+/** Kennzeichen eines Autos ändern */
+export function setPlate(car, p) {
+  if (!car.plate) return;
+  car.plate.value = p;
+  drawPlate(car.plate.canvas, p);
+  car.plate.tex.needsUpdate = true;
 }
 
 export function recolor(car, hex) {
@@ -436,7 +463,7 @@ function buildTruckTemplate() {
     });
     merged[k] = mergeGeometries(norm, false);
   }
-  return { merged, len: L, wid: W };
+  return { merged, len: L, wid: W, platePos: [0, 0.92, rz + 0.0365] };
 }
 
 const truckMats = {
@@ -470,7 +497,9 @@ export function buildTruck(trailerHex, cabHex) {
   sh.position.y = 0.02;
   sh.renderOrder = 1;
   g.add(sh);
-  return { group: g, body, len: tpl.len, wid: tpl.wid, type: 'truck', meshes, truck: true };
+  const truck = { group: g, body, len: tpl.len, wid: tpl.wid, type: 'truck', meshes, truck: true };
+  attachPlate(truck, tpl.platePos);
+  return truck;
 }
 
 export function recolorTruck(t, trailerHex, cabHex) {
