@@ -1,6 +1,6 @@
 // Autobahn – Etappe 1: Fahrbahn, Verfolgerkamera, Golf, Wischen, Verkehr, Crash.
 import * as THREE from 'three';
-import { SPEED, CRASH, kmh } from './config.js';
+import { SPEED, CRASH, STEER, kmh } from './config.js';
 import { createWorld } from './world.js';
 import { Player } from './player.js';
 import { Traffic } from './traffic.js';
@@ -53,6 +53,7 @@ const state = {
 
 function toIdle() {
   state.mode = 'idle';
+  dragSum = 0;
   state.speed = kmh(SPEED.idleKmh);
   state.distance = 0;
   player.reset();
@@ -77,10 +78,19 @@ function startRun() {
   hud.top.classList.add('show');
 }
 
-createInput(stage, (dir) => {
-  if (state.mode === 'crash') return;
-  if (state.mode === 'idle') startRun();
-  player.steer(dir);
+let keys = { left: false, right: false };
+let dragSum = 0;
+createInput(stage, {
+  onDrag(dxPx, widthPx) {
+    if (state.mode === 'crash') return;
+    if (state.mode === 'idle') {
+      dragSum += Math.abs(dxPx);
+      if (dragSum < 10) return;          // kleine Zuckungen starten noch nicht
+      startRun();
+    }
+    player.drag((dxPx / widthPx) * STEER.metersPerScreen);
+  },
+  onKeys(k) { keys = k; },
 });
 
 const fmtKm = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -93,11 +103,26 @@ function crash(hit) {
   traffic.knock(hit, !fromLeft);
   chase.shake(1);
   hud.crash.classList.add('show');
+  saveBest();
+  if (navigator.vibrate) navigator.vibrate(120);
+}
+
+function crashRail(side) {
+  state.mode = 'crash';
+  state.crashT = 0;
+  player.crash(side < 0);
+  player.vx = -side * 4;              // von der Leitplanke weg
+  chase.shake(1);
+  hud.crash.classList.add('show');
+  saveBest();
+  if (navigator.vibrate) navigator.vibrate(120);
+}
+
+function saveBest() {
   if (state.distance > state.best) {
     state.best = state.distance;
     localStorage.setItem('autobahn.bestDistance', String(Math.round(state.best)));
   }
-  if (navigator.vibrate) navigator.vibrate(120);
 }
 
 function step(dt) {
@@ -114,12 +139,21 @@ function step(dt) {
   }
   state.scroll += state.speed * dt;
 
+  const kd = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+  if (kd !== 0 && state.mode !== 'crash') {
+    if (state.mode === 'idle') startRun();
+    player.drag(kd * STEER.keySpeed * dt);
+  }
   player.update(dt, state.speed);
   traffic.update(dt, state.speed, progress, state.mode === 'run');
 
   if (state.mode === 'run') {
     const hit = traffic.collide(player);
     if (hit) crash(hit);
+    else {
+      const rail = player.railContact();
+      if (rail !== 0) crashRail(rail);
+    }
   }
 }
 

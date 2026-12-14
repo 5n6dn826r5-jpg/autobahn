@@ -20,12 +20,14 @@ export const SPEED = {
 };
 
 export const STEER = {
-  baseTime: 0.42,           // Dauer Spurwechsel: Grundzeit ...
-  timePerMeter: 0.08,       // ... plus Zeit pro Meter (1 Spur ≈ 0,72 s, 2 Spuren ≈ 1 s)
-  yawFactor: 0.85,          // wie stark das Auto beim Wechsel schräg steht
+  metersPerScreen: 9,       // Finger einmal über die ganze Breite = so viele Meter seitlich
+  stiffness: 85,            // wie direkt das Auto dem Finger folgt (höher = direkter)
+  damping: 1.0,             // 1 = ohne Nachschwingen
+  maxLatSpeed: 14,          // höchste Quergeschwindigkeit (m/s)
+  maxLatAccel: 55,          // höchste Querbeschleunigung (m/s²)
+  keySpeed: 9,              // Tastatur: seitlich m/s
+  yawFactor: 0.85,          // wie stark das Auto beim Lenken schräg steht
   rollFactor: 0.0012,       // leichte Seitenneigung (aus der Querbeschleunigung)
-  edgeBump: 2.2,            // Wackeln am Rand (m/s seitlicher Stoß)
-  swipeMinPx: 28,           // Mindestweg des Fingers für einen Wisch
 };
 
 export const TRAFFIC = {

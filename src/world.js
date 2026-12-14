@@ -16,6 +16,8 @@ const MEDIAN_W = 2.6;                          // Mittelstreifen (Gras)
 const OPP_R = RAIL_L - 0.35 - MEDIAN_W;        // rechter Rand der Gegenfahrbahn (von uns aus)
 
 export const laneX = (lane) => (lane - (ROAD.lanes - 1) / 2) * LW;
+// Innenkante der Leitplanken (Welle ragt ~8,5 cm Richtung Fahrbahn)
+export const RAIL_INNER = { left: RAIL_L + 0.085, right: RAIL_R - 0.085 };
 
 const SUN_DIR = new THREE.Vector3(-0.45, 0.78, -0.42).normalize(); // Sonne vorne links, hoch
 const HORIZON = new THREE.Color(0xcfdde8);

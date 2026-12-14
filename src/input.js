@@ -1,49 +1,40 @@
-// Steuerung: nur Wischen nach links/rechts. Der Wisch zählt schon während der Finger
-// sich bewegt (nicht erst beim Loslassen), damit es sich direkt anfühlt.
-// Pro Berührung gibt es einen Spurwechsel; nur wer im selben Wisch deutlich die Richtung
-// umkehrt, bekommt einen zweiten Wechsel in die Gegenrichtung.
-import { STEER } from './config.js';
+// Steuerung: Finger irgendwo auflegen und nach links/rechts ziehen – das Auto folgt der Bewegung.
+// Am PC zum Testen: Pfeiltasten oder A/D gedrückt halten.
 
-export function createInput(target, onSteer) {
+export function createInput(target, { onDrag, onKeys }) {
   let active = false;
-  let startX = 0, startY = 0;
-  let dir = 0;          // Richtung des letzten Wechsels in dieser Berührung
-  let extreme = 0;      // weitester Punkt in dieser Richtung
+  let lastX = 0;
+  let pid = null;
 
   target.addEventListener('pointerdown', (e) => {
+    if (active) return;               // nur ein Finger steuert
     active = true;
-    dir = 0;
-    startX = e.clientX; startY = e.clientY;
+    pid = e.pointerId;
+    lastX = e.clientX;
+    try { target.setPointerCapture(e.pointerId); } catch { /* egal */ }
   });
 
   target.addEventListener('pointermove', (e) => {
-    if (!active) return;
-    const x = e.clientX;
-    if (dir === 0) {
-      const dx = x - startX;
-      const dy = e.clientY - startY;
-      if (Math.abs(dx) >= STEER.swipeMinPx && Math.abs(dx) > Math.abs(dy) * 1.1) {
-        dir = dx < 0 ? -1 : 1;
-        extreme = x;
-        onSteer(dir);
-      }
-      return;
-    }
-    if ((x - extreme) * dir > 0) extreme = x;                 // weiter in dieselbe Richtung
-    if ((extreme - x) * dir > STEER.swipeMinPx * 2) {         // deutlich zurück
-      dir = -dir;
-      extreme = x;
-      onSteer(dir);
-    }
+    if (!active || e.pointerId !== pid) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    if (dx !== 0) onDrag(dx, target.clientWidth);
   });
 
-  const end = () => { active = false; };
+  const end = (e) => {
+    if (e.pointerId !== pid) return;
+    active = false;
+    pid = null;
+  };
   target.addEventListener('pointerup', end);
   target.addEventListener('pointercancel', end);
 
-  window.addEventListener('keydown', (e) => {
-    if (e.repeat) return;
-    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') onSteer(-1);
-    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') onSteer(1);
-  });
+  const keys = { left: false, right: false };
+  const set = (e, v) => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = v;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = v;
+  };
+  window.addEventListener('keydown', (e) => set(e, true));
+  window.addEventListener('keyup', (e) => set(e, false));
+  onKeys(keys);
 }
