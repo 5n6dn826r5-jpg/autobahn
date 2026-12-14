@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214211234';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214211234';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214211915';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214211915';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,7 +27,7 @@ export function paint(hex) {
   });
 }
 
-import { drawPlate, randomPlate } from './plates.js?v=20261214211234';
+import { drawPlate, randomPlate } from './plates.js?v=20261214211915';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -39,6 +39,8 @@ const MATS = {
   plate: () => mat('plate', () => new THREE.MeshStandardMaterial({ color: 0xf2f2f0, roughness: 0.5 })),
   blinkOff: () => mat('blinkOff', () => new THREE.MeshStandardMaterial({ color: 0x8a5a12, roughness: 0.3 })),
   blinkOn: () => mat('blinkOn', () => new THREE.MeshStandardMaterial({ color: 0xffa21a, emissive: 0xff9a10, emissiveIntensity: 3 })),
+  chrome: () => mat('chromeCar', () => new THREE.MeshStandardMaterial({ color: 0xd6dbe0, metalness: 1, roughness: 0.15 })),
+  dark: () => mat('darkGloss', () => new THREE.MeshStandardMaterial({ color: 0x07080a, metalness: 0.4, roughness: 0.22 })),
 };
 
 let shadowTex = null;
@@ -68,6 +70,14 @@ export const CAR_TYPES = {
   sedan: { len: 4.75, wid: 1.82, h: 1.43, clear: 0.15, nose: 0.6,  hood: 0.8,  beltF: 0.9,  beltR: 0.98, cowl: -0.9,  roofF: -0.1,  roofR: 0.95, deck: 1.7,  trunk: 1.0,  wf: -1.45, wr: 1.4,  wheel: 0.32, taper: 0.6,  tail: 'wide', rs: 0.05 },
   kombi: { len: 4.85, wid: 1.83, h: 1.48, clear: 0.15, nose: 0.6,  hood: 0.8,  beltF: 0.9,  beltR: 0.98, cowl: -0.9,  roofF: -0.1,  roofR: 2.05, deck: 2.34, trunk: null, wf: -1.47, wr: 1.42, wheel: 0.32, taper: 0.55, tail: 'tall', rs: 0.08 },
   suv:   { len: 4.65, wid: 1.92, h: 1.68, clear: 0.24, nose: 0.78, hood: 1.0,  beltF: 1.08, beltR: 1.14, cowl: -0.85, roofF: -0.05, roofR: 1.8,  deck: 2.2,  trunk: null, wf: -1.4,  wr: 1.4,  wheel: 0.37, taper: 0.5,  tail: 'wide', rs: 0.1 },
+
+  // Autos aus der Garage (eigene Proportionen und Details, siehe EXTRAS)
+  rs6:       { len: 5.0,  wid: 1.95, h: 1.46, clear: 0.14, nose: 0.62, hood: 0.83, beltF: 0.9,  beltR: 0.97, cowl: -0.98, roofF: -0.1, roofR: 1.92, deck: 2.3,  trunk: null, wf: -1.5,  wr: 1.43, wheel: 0.36, taper: 0.52, tail: 'bar',  rs: 0.15, spokes: 10, flares: true, extras: 'rs6' , archGap: 0.045, inset: 0.095 },
+  gt63:      { len: 5.05, wid: 1.95, h: 1.4,  clear: 0.13, nose: 0.58, hood: 0.8,  beltF: 0.88, beltR: 0.95, cowl: -0.85, roofF: 0.02, roofR: 0.72, deck: 2.2,  trunk: null, wf: -1.48, wr: 1.5,  wheel: 0.355, taper: 0.5, tail: 'slim', rs: 0.08, spokes: 10, flares: false, extras: 'gt63' , archGap: 0.045, inset: 0.095 },
+  urus:      { len: 5.11, wid: 2.02, h: 1.7,  clear: 0.27, nose: 0.84, hood: 1.04, beltF: 1.12, beltR: 1.18, cowl: -0.82, roofF: 0.0,  roofR: 1.35, deck: 2.25, trunk: null, wf: -1.55, wr: 1.45, wheel: 0.41, taper: 0.44, tail: 'y',    rs: 0.22, spokes: 6,  flares: true, extras: 'urus' , archGap: 0.045, inset: 0.095 },
+  gt3rs:     { len: 4.57, wid: 1.9,  h: 1.32, clear: 0.11, nose: 0.5,  hood: 0.66, beltF: 0.8,  beltR: 0.9,  cowl: -0.6,  roofF: 0.12, roofR: 0.72, deck: 1.95, trunk: null, wf: -1.22, wr: 1.25, wheel: 0.35, taper: 0.5,  tail: 'bar',  rs: 0.1,  spokes: 10, flares: true, extras: 'gt3rs' , archGap: 0.045, inset: 0.095 },
+  aventador: { len: 4.8,  wid: 2.03, h: 1.14, clear: 0.11, nose: 0.42, hood: 0.6,  beltF: 0.72, beltR: 0.88, cowl: -0.78, roofF: 0.15, roofR: 0.7,  deck: 1.7,  trunk: null, wf: -1.38, wr: 1.33, wheel: 0.355, taper: 0.42, tail: 'y',   rs: 0.06, spokes: 5,  flares: false, extras: 'aventador' , archGap: 0.045, inset: 0.095 },
+  e60:       { len: 4.84, wid: 1.85, h: 1.47, clear: 0.15, nose: 0.62, hood: 0.8,  beltF: 0.9,  beltR: 0.98, cowl: -0.95, roofF: -0.1, roofR: 0.95, deck: 1.65, trunk: 1.04, wf: -1.45, wr: 1.44, wheel: 0.33, taper: 0.58, tail: 'l',    rs: 0.06, spokes: 5,  flares: false, extras: 'e60' , archGap: 0.045, inset: 0.095 },
 };
 
 // Profil in eine Geometrie mit Breite W extrudieren (x quer, zentriert)
@@ -92,7 +102,7 @@ function extrudeProfile(shape, W, bevel) {
 function lowerBodyShape(t) {
   const L = t.len, s = new THREE.Shape();
   const zf = -L / 2, zr = L / 2;
-  const arch = t.wheel + 0.08, archY = t.wheel - 0.02;
+  const arch = t.wheel + (t.archGap ?? 0.08), archY = t.wheel - 0.02;
   s.moveTo(zf + 0.18, t.clear);
   // vorderer Radlauf
   s.lineTo(t.wf - arch, t.clear);
@@ -191,10 +201,12 @@ function wheelGeometries(t) {
   const tire = new THREE.LatheGeometry(pts, 28).rotateZ(Math.PI / 2);
   // Felge: Scheibe mit 5 Speichen
   const parts = [new THREE.CylinderGeometry(r * 0.64, r * 0.64, 0.03, 28).rotateZ(Math.PI / 2).translate(w / 2 - 0.03, 0, 0)];
-  for (let i = 0; i < 5; i++) {
-    const sp = new THREE.BoxGeometry(0.03, r * 0.5, 0.055);
+  const n = t.spokes || 5;
+  const sw = n > 6 ? 0.035 : 0.055;
+  for (let i = 0; i < n; i++) {
+    const sp = new THREE.BoxGeometry(0.03, r * 0.5, sw);
     sp.translate(w / 2 - 0.005, r * 0.3, 0);
-    sp.rotateX((i / 5) * Math.PI * 2);
+    sp.rotateX((i / n) * Math.PI * 2);
     parts.push(sp);
   }
   parts.push(new THREE.CylinderGeometry(0.055, 0.055, 0.05, 12).rotateZ(Math.PI / 2).translate(w / 2, 0, 0));
@@ -205,10 +217,123 @@ function wheelGeometries(t) {
 
 const templates = new Map();
 
+const rbox = (w, h, d, r, x, y, z) => { const g = new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001)); g.translate(x, y, z); return g; };
+const tube = (r, len, x, y, z, seg = 14) => new THREE.CylinderGeometry(r, r, len, seg).rotateX(Math.PI / 2).translate(x, y, z);
+
+// Rückleuchten: Leiste, schmal, Y-Form, L-Form
+function tailVariant(t, W, sx, hw, tailY, tz, tilt, add) {
+  if (t.tail === 'bar') {
+    if (sx > 0) { const bar = rbox(W * 0.9, 0.045, 0.05, 0.02, 0, 0, 0); bar.rotateX(-tilt); bar.translate(0, tailY + 0.03, tz + 0.005); add('tail', bar); }
+    const c = rbox(W * 0.17, 0.09, 0.06, 0.03, sx * (hw - W * 0.1), tailY, tz - 0.005);
+    return c;
+  }
+  if (t.tail === 'slim') {
+    const c = rbox(W * 0.3, 0.06, 0.06, 0.025, sx * (hw - W * 0.17), tailY + 0.02, tz - 0.005);
+    if (sx > 0) add('tail', rbox(W * 0.36, 0.018, 0.04, 0.008, 0, tailY + 0.02, tz + 0.01));
+    return c;
+  }
+  if (t.tail === 'y') {
+    // zwei schräge Balken und ein waagrechter bilden ein Y
+    const x0 = sx * (hw - W * 0.15);
+    const a = rbox(W * 0.2, 0.045, 0.05, 0.02, 0, 0, 0); a.rotateZ(sx * 0.45); a.translate(x0, tailY + 0.04, tz);
+    const b = rbox(W * 0.2, 0.045, 0.05, 0.02, 0, 0, 0); b.rotateZ(-sx * 0.45); b.translate(x0, tailY - 0.05, tz);
+    add('tail', a);
+    return b;
+  }
+  // L-Form (E60): waagrecht innen, senkrecht außen
+  const h = rbox(W * 0.24, 0.07, 0.06, 0.025, sx * (hw - W * 0.17), tailY + 0.04, tz - 0.005);
+  const v = rbox(0.09, 0.2, 0.06, 0.03, sx * (hw - 0.07), tailY - 0.03, tz - 0.01);
+  add('tail', v);
+  return h;
+}
+
+// Endrohre
+function exhausts(add, xs, y, z, r, oval = false) {
+  for (const x of xs) {
+    const g = tube(r, 0.16, x, y, z);
+    if (oval) g.scale(1.45, 1, 1).translate(x * -0.45, 0, 0);
+    add('chrome', g);
+    add('dark', tube(r * 0.78, 0.02, oval ? x * 1 : x, y, z + 0.08));
+  }
+}
+
+const EXTRAS = {
+  rs6({ t, W, zr, add }) {
+    // großer schwarzer Singleframe-Grill, Dachreling, ovale Endrohre, Diffusor
+    add('dark', rbox(W * 0.5, 0.3, 0.06, 0.06, 0, t.clear + 0.36, -zr + 0.04));
+    for (const sx of [-1, 1]) {
+      add('dark', rbox(W * 0.2, 0.16, 0.05, 0.04, sx * W * 0.34, t.clear + 0.2, -zr + 0.06));
+      add('trim', rbox(0.04, 0.04, (t.roofR - t.roofF) * 0.85, 0.015, sx * (W / 2 - 0.25), t.h + 0.035, (t.roofF + t.roofR) / 2));
+    }
+    exhausts(add, [-W * 0.36, W * 0.36], t.clear + 0.1, zr - 0.02, 0.055, true);
+  },
+  gt63({ t, W, zr, add, H }) {
+    // Panamericana-Grill (senkrechte Streben), kleiner Heckspoiler, vier eckige Endrohre
+    add('dark', rbox(W * 0.42, 0.24, 0.06, 0.05, 0, t.clear + 0.36, -zr + 0.04));
+    for (let i = -6; i <= 6; i++) add('chrome', rbox(0.012, 0.2, 0.02, 0.005, i * W * 0.032, t.clear + 0.36, -zr + 0.01));
+    add('paint', rbox(W * 0.8, 0.035, 0.16, 0.015, 0, (t.beltR) + 0.035, zr - 0.18));
+    for (const x of [-W * 0.4, -W * 0.3, W * 0.3, W * 0.4]) add('chrome', rbox(0.075, 0.06, 0.12, 0.012, x, t.clear + 0.1, zr - 0.02));
+    void H;
+  },
+  urus({ t, W, zr, add, H }) {
+    // große Lufteinlässe vorn, Dachspoiler, vier Endrohre, Diffusor
+    add('dark', rbox(W * 0.56, 0.22, 0.06, 0.04, 0, t.clear + 0.3, -zr + 0.05));
+    for (const sx of [-1, 1]) {
+      const a = rbox(W * 0.24, 0.2, 0.05, 0.03, 0, 0, 0); a.rotateZ(sx * -0.25); a.translate(sx * W * 0.33, t.clear + 0.2, -zr + 0.06); add('dark', a);
+    }
+    const sp = rbox(W * 0.62, 0.04, 0.24, 0.015, 0, H + 0.01, t.roofR + 0.08); sp.rotateX(0.12); add('paint', sp);
+    add('dark', rbox(W * 0.7, 0.12, 0.1, 0.03, 0, t.clear + 0.08, zr - 0.02));
+    exhausts(add, [-W * 0.4, -W * 0.3, W * 0.3, W * 0.4], t.clear + 0.13, zr - 0.02, 0.045);
+    // schwarze Seitenschweller wie beim SUV
+    for (const sx of [-1, 1]) add('dark', rbox(0.06, 0.15, t.wr - t.wf - 0.95, 0.03, sx * (W / 2 - 0.02), t.clear + 0.08, (t.wf + t.wr) / 2));
+  },
+  gt3rs({ t, W, zr, add, H }) {
+    // Schwanenhals-Heckflügel, Haubenschlitze, runde Scheinwerfer, Mittel-Endrohre
+    const wingY = H + 0.2, wingZ = zr - 0.32;
+    add('dark', rbox(W * 0.98, 0.035, 0.36, 0.015, 0, wingY, wingZ));
+    for (const sx of [-1, 1]) {
+      add('dark', rbox(0.02, 0.18, 0.4, 0.008, sx * W * 0.49, wingY, wingZ));               // Endplatten
+      const st = rbox(0.03, 0.4, 0.07, 0.01, 0, 0, 0); st.rotateX(0.25); st.translate(sx * 0.26, H + 0.02, wingZ - 0.05); add('dark', st);
+      add('dark', rbox(0.28, 0.012, 0.32, 0.005, sx * 0.25, t.hood + 0.02, -zr + 0.62));    // Haubenschlitze
+      const hl = new THREE.CylinderGeometry(0.1, 0.1, 0.1, 20).rotateX(Math.PI / 2 - 0.5);
+      hl.translate(sx * (W / 2 - 0.32), t.hood + 0.02, -zr + 0.36);
+      add('head', hl);
+    }
+    exhausts(add, [-0.07, 0.07], t.clear + 0.2, zr - 0.02, 0.05);
+    add('dark', rbox(W * 0.66, 0.1, 0.14, 0.03, 0, t.clear + 0.06, zr - 0.04));
+  },
+  aventador({ t, W, zr, add, H }) {
+    // Y-Scheinwerfer, seitliche Lufteinlässe, Heckflügel, sechseckiges Mittel-Endrohr, Motorhaube mit Lamellen
+    for (const sx of [-1, 1]) {
+      const a = rbox(0.34, 0.035, 0.04, 0.015, 0, 0, 0); a.rotateZ(sx * 0.35); a.translate(sx * (W / 2 - 0.32), t.hood - 0.02, -zr + 0.24); add('head', a);
+      add('dark', rbox(0.06, 0.26, 0.6, 0.03, sx * (W / 2 + 0.005), t.beltR - 0.18, 0.75));   // Seiteneinlass
+      add('dark', rbox(W * 0.3, 0.14, 0.05, 0.03, sx * W * 0.3, t.clear + 0.16, -zr + 0.08));
+    }
+    for (let i = 0; i < 5; i++) add('dark', rbox(W * 0.42, 0.012, 0.05, 0.005, 0, t.beltR + 0.01, 1.2 + i * 0.12));
+    add('dark', rbox(W * 0.6, 0.03, 0.22, 0.012, 0, t.beltR + 0.07, zr - 0.2));
+    const ex = new THREE.CylinderGeometry(0.09, 0.09, 0.14, 6).rotateX(Math.PI / 2).translate(0, t.clear + 0.28, zr - 0.02);
+    add('chrome', ex);
+    add('dark', rbox(W * 0.8, 0.12, 0.12, 0.03, 0, t.clear + 0.07, zr - 0.04));
+  },
+  e60({ t, W, zr, add }) {
+    // Doppelniere, Angel Eyes, Kofferraum-Abrisskante, zwei Endrohre
+    for (const sx of [-1, 1]) {
+      add('chrome', rbox(0.2, 0.17, 0.05, 0.05, sx * 0.13, t.nose - 0.06, -zr + 0.03));
+      add('dark', rbox(0.17, 0.14, 0.05, 0.045, sx * 0.13, t.nose - 0.06, -zr + 0.015));
+      for (const dx of [-0.065, 0.065]) {
+        const ring = new THREE.TorusGeometry(0.05, 0.008, 6, 20).translate(sx * (W / 2 - W * 0.17) + dx, t.nose - 0.04, -zr + 0.0);
+        add('head', ring);
+      }
+    }
+    add('paint', rbox(W * 0.62, 0.03, 0.12, 0.012, 0, t.trunk + 0.03, zr - 0.12));
+    exhausts(add, [-W * 0.33, -W * 0.27], t.clear + 0.1, zr - 0.02, 0.04);
+  },
+};
+
 function buildTemplate(typeName) {
   const t = CAR_TYPES[typeName];
   const L = t.len, W = t.wid;
-  const parts = { paint: [], glass: [], trim: [], tire: [], rim: [], tail: [], head: [], plate: [], blinkL: [], blinkR: [] };
+  const parts = { paint: [], glass: [], trim: [], tire: [], rim: [], tail: [], head: [], plate: [], blinkL: [], blinkR: [], chrome: [], dark: [] };
   const add = (k, g) => parts[k].push(g.index ? g.toNonIndexed() : g);
 
   // Karosserie unten mit runden Kanten
@@ -253,8 +378,9 @@ function buildTemplate(typeName) {
     for (const wz of [t.wf, t.wr]) {
       const tg = tire.clone(); const rg = rim.clone();
       if (sx < 0) { tg.rotateY(Math.PI); rg.rotateY(Math.PI); }
-      tg.translate(sx * (W / 2 - 0.13), t.wheel, wz);
-      rg.translate(sx * (W / 2 - 0.13), t.wheel, wz);
+      const tx = sx * (W / 2 - (t.inset ?? 0.13));
+      tg.translate(tx, t.wheel, wz);
+      rg.translate(tx, t.wheel, wz);
       add('tire', tg); add('rim', rg);
     }
   }
@@ -283,7 +409,9 @@ function buildTemplate(typeName) {
   for (const sx of [-1, 1]) {
     const hw = halfAt(tailY);
     let tl;
-    if (t.tail === 'wide') {
+    if (t.tail === 'bar' || t.tail === 'slim' || t.tail === 'y' || t.tail === 'l') {
+      tl = tailVariant(t, W, sx, hw, tailY, tz, tilt, add);
+    } else if (t.tail === 'wide') {
       tl = new RoundedBoxGeometry(W * 0.32, 0.12, 0.07, 2, 0.03);
       tl.rotateX(-tilt);
       tl.translate(sx * (hw - W * 0.17), tailY, tz - 0.01);
@@ -292,7 +420,7 @@ function buildTemplate(typeName) {
       tl.rotateX(-tilt);
       tl.translate(sx * (hw - 0.12), tailY - 0.04, tz - 0.01);
     }
-    add('tail', tl);
+    if (tl) add('tail', tl);
     const wrap = new RoundedBoxGeometry(0.06, 0.1, 0.24, 2, 0.025);
     wrap.translate(sx * (hw - 0.01), tailY, tz - 0.14);
     add('tail', wrap);
@@ -307,6 +435,21 @@ function buildTemplate(typeName) {
     hl.translate(sx * (W / 2 - W * 0.17), t.nose - 0.04, -zr + 0.03);
     add('head', hl);
   }
+  // breite Radläufe
+  if (t.flares) {
+    for (const sx of [-1, 1]) {
+      for (const wz of [t.wf, t.wr]) {
+        const fl = new THREE.TorusGeometry(t.wheel + 0.1, 0.055, 6, 18, Math.PI);
+        fl.rotateY(Math.PI / 2);
+        fl.scale(1, 1, 1);
+        fl.translate(sx * (W / 2 - 0.035), t.wheel - 0.02, wz);
+        add('paint', fl);
+      }
+    }
+  }
+  // Modell-Details
+  if (t.extras) EXTRAS[t.extras]({ t, W, L, H, zr, top, kink, rearZ, tailY, add, halfBelt });
+
   // Dachspoiler (Golf)
   if (t.spoiler) {
     const sp = new RoundedBoxGeometry(halfWidthAt(t, W / 2 - 0.08, t.h) * 2, 0.05, 0.26, 2, 0.02);

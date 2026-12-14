@@ -1,18 +1,18 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261214211234';
-import { applyCustom } from './custom.js?v=20261214211234';
+import { buildCar, setPlate } from './cars.js?v=20261214211915';
+import { applyCustom } from './custom.js?v=20261214211915';
 
 // Autos laut Konzept. shape = vorläufige Grundform, bis das echte Modell in Etappe 5 kommt.
-// paint = Lack ab Werk (Schlüssel aus custom.js)
+// shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 export const CARS = [
   { key: 'golf', name: 'VW Golf', price: 0, shape: 'golf', model: true, paint: 'blau' },
-  { key: 'rs6', name: 'Audi RS6', price: 1500, shape: 'kombi', paint: 'nardo' },
-  { key: 'gt63', name: 'Mercedes-AMG GT 63', price: 3000, shape: 'sedan', paint: 'silber' },
-  { key: 'urus', name: 'Lamborghini Urus', price: 5000, shape: 'suv', paint: 'gelb' },
-  { key: 'gt3rs', name: 'Porsche 911 GT3 RS', price: 8000, shape: 'small', paint: 'weiss' },
-  { key: 'aventador', name: 'Lamborghini Aventador', price: 12000, shape: 'sedan', paint: 'orange' },
-  { key: 'e60', name: 'BMW E60', price: 20000, shape: 'sedan', paint: 'schwarz' },
+  { key: 'rs6', name: 'Audi RS6', price: 1500, shape: 'rs6', model: true, paint: 'nardo' },
+  { key: 'gt63', name: 'Mercedes-AMG GT 63', price: 3000, shape: 'gt63', model: true, paint: 'silber' },
+  { key: 'urus', name: 'Lamborghini Urus', price: 5000, shape: 'urus', model: true, paint: 'gelb' },
+  { key: 'gt3rs', name: 'Porsche 911 GT3 RS', price: 8000, shape: 'gt3rs', model: true, paint: 'weiss' },
+  { key: 'aventador', name: 'Lamborghini Aventador', price: 12000, shape: 'aventador', model: true, paint: 'orange' },
+  { key: 'e60', name: 'BMW E60', price: 20000, shape: 'e60', model: true, paint: 'schwarz' },
 ];
 export const carByKey = (k) => CARS.find((c) => c.key === k) || CARS[0];
 

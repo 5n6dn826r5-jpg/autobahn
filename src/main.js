@@ -1,26 +1,26 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214211234';
-import { createWorld, laneX } from './world.js?v=20261214211234';
-import { Player } from './player.js?v=20261214211234';
-import { Traffic } from './traffic.js?v=20261214211234';
-import { ChaseCamera } from './camera.js?v=20261214211234';
-import { createInput } from './input.js?v=20261214211234';
-import { Features } from './features.js?v=20261214211234';
-import { Score } from './scoring.js?v=20261214211234';
-import { Police } from './police.js?v=20261214211234';
-import { Particles } from './particles.js?v=20261214211234';
-import { damageCar } from './damage.js?v=20261214211234';
-import { RAIL_INNER } from './world.js?v=20261214211234';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261214211234';
-import { loadSave, writeSave, recordRun, customFor, selOf } from './save.js?v=20261214211234';
-import { applyCustom } from './custom.js?v=20261214211234';
-import { setPlate } from './cars.js?v=20261214211234';
-import { createUI } from './ui.js?v=20261214211234';
-import { Overlay } from './overlay.js?v=20261214211234';
-import { Skidmarks } from './skidmarks.js?v=20261214211234';
-import { Garage, carByKey } from './garage.js?v=20261214211234';
-import { Sound } from './audio.js?v=20261214211234';
+import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214211915';
+import { createWorld, laneX } from './world.js?v=20261214211915';
+import { Player } from './player.js?v=20261214211915';
+import { Traffic } from './traffic.js?v=20261214211915';
+import { ChaseCamera } from './camera.js?v=20261214211915';
+import { createInput } from './input.js?v=20261214211915';
+import { Features } from './features.js?v=20261214211915';
+import { Score } from './scoring.js?v=20261214211915';
+import { Police } from './police.js?v=20261214211915';
+import { Particles } from './particles.js?v=20261214211915';
+import { damageCar } from './damage.js?v=20261214211915';
+import { RAIL_INNER } from './world.js?v=20261214211915';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261214211915';
+import { loadSave, writeSave, recordRun, customFor, selOf } from './save.js?v=20261214211915';
+import { applyCustom } from './custom.js?v=20261214211915';
+import { setPlate } from './cars.js?v=20261214211915';
+import { createUI } from './ui.js?v=20261214211915';
+import { Overlay } from './overlay.js?v=20261214211915';
+import { Skidmarks } from './skidmarks.js?v=20261214211915';
+import { Garage, carByKey } from './garage.js?v=20261214211915';
+import { Sound } from './audio.js?v=20261214211915';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -695,4 +695,4 @@ function renderNow() {
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, ui, save, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow } });
+Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, ui, save, garage, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow } });
