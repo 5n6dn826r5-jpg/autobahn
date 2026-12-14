@@ -2,12 +2,12 @@
 // wandert höchstens eine Spur pro Reihe – so ist jeder Crash vermeidbar.
 // Dazu: LKW (ab 1 km), Spurwechsler mit Blinker (ab 2 km), Elefantenrennen (ab 4 km),
 // Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
-import { ROAD, TRAFFIC, kmh } from './config.js?v=20261214211915';
-import { randomPlate } from './plates.js?v=20261214211915';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261214211915';
-import { repairCar } from './damage.js?v=20261214211915';
-import { laneX } from './world.js?v=20261214211915';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261214211915';
+import { ROAD, TRAFFIC, kmh } from './config.js?v=20261214212501';
+import { randomPlate } from './plates.js?v=20261214212501';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261214212501';
+import { repairCar } from './damage.js?v=20261214212501';
+import { laneX } from './world.js?v=20261214212501';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261214212501';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;

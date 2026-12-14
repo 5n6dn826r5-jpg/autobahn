@@ -1,16 +1,20 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261214211915';
-import { applyCustom } from './custom.js?v=20261214211915';
+import { buildCar, setPlate, updatePopups } from './cars.js?v=20261214212501';
+import { applyCustom } from './custom.js?v=20261214212501';
 
 // Autos laut Konzept. shape = vorläufige Grundform, bis das echte Modell in Etappe 5 kommt.
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 export const CARS = [
   { key: 'golf', name: 'VW Golf', price: 0, shape: 'golf', model: true, paint: 'blau' },
+  { key: 'mx5', name: 'Mazda MX-5', price: 1000, shape: 'mx5', model: true, paint: 'rot' },
   { key: 'rs6', name: 'Audi RS6', price: 1500, shape: 'rs6', model: true, paint: 'nardo' },
   { key: 'gt63', name: 'Mercedes-AMG GT 63', price: 3000, shape: 'gt63', model: true, paint: 'silber' },
+  { key: 'm3', name: 'BMW M3 Competition', price: 4000, shape: 'm3', model: true, paint: 'gruen' },
   { key: 'urus', name: 'Lamborghini Urus', price: 5000, shape: 'urus', model: true, paint: 'gelb' },
+  { key: 'hellcat', name: 'Dodge Challenger Hellcat', price: 6000, shape: 'hellcat', model: true, paint: 'violett' },
   { key: 'gt3rs', name: 'Porsche 911 GT3 RS', price: 8000, shape: 'gt3rs', model: true, paint: 'weiss' },
+  { key: 'gtr', name: 'Nissan GT-R R35', price: 10000, shape: 'gtr', model: true, paint: 'silber' },
   { key: 'aventador', name: 'Lamborghini Aventador', price: 12000, shape: 'aventador', model: true, paint: 'orange' },
   { key: 'e60', name: 'BMW E60', price: 20000, shape: 'e60', model: true, paint: 'schwarz' },
 ];
@@ -127,6 +131,7 @@ export class Garage {
       car.body.scale.set(1.03, 1.02, 1.02);
     }
     this.car = car;
+    this.popT = 0;
     this.table.add(car.group);
     this.radius = car.len / 2 + 0.5;
     this.frame();
@@ -148,6 +153,9 @@ export class Garage {
   }
 
   update(dt) {
+    // Klappscheinwerfer im Wechsel auf und zu
+    this.popT = (this.popT || 0) + dt;
+    if (this.car) updatePopups(this.car, dt, (this.popT % 5.6) > 1.2 && (this.popT % 5.6) < 4.2 ? 1 : 0);
     if (!this.dragging) {
       this.spin *= Math.exp(-2.5 * dt);
       const auto = 0.25;                                     // langsames Drehen von selbst

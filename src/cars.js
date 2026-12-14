@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214211915';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214211915';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214212501';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214212501';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,7 +27,7 @@ export function paint(hex) {
   });
 }
 
-import { drawPlate, randomPlate } from './plates.js?v=20261214211915';
+import { drawPlate, randomPlate } from './plates.js?v=20261214212501';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -77,6 +77,10 @@ export const CAR_TYPES = {
   urus:      { len: 5.11, wid: 2.02, h: 1.7,  clear: 0.27, nose: 0.84, hood: 1.04, beltF: 1.12, beltR: 1.18, cowl: -0.82, roofF: 0.0,  roofR: 1.35, deck: 2.25, trunk: null, wf: -1.55, wr: 1.45, wheel: 0.41, taper: 0.44, tail: 'y',    rs: 0.22, spokes: 6,  flares: true, extras: 'urus' , archGap: 0.045, inset: 0.095 },
   gt3rs:     { len: 4.57, wid: 1.9,  h: 1.32, clear: 0.11, nose: 0.5,  hood: 0.66, beltF: 0.8,  beltR: 0.9,  cowl: -0.6,  roofF: 0.12, roofR: 0.72, deck: 1.95, trunk: null, wf: -1.22, wr: 1.25, wheel: 0.35, taper: 0.5,  tail: 'bar',  rs: 0.1,  spokes: 10, flares: true, extras: 'gt3rs' , archGap: 0.045, inset: 0.095 },
   aventador: { len: 4.8,  wid: 2.03, h: 1.14, clear: 0.11, nose: 0.42, hood: 0.6,  beltF: 0.72, beltR: 0.88, cowl: -0.78, roofF: 0.15, roofR: 0.7,  deck: 1.7,  trunk: null, wf: -1.38, wr: 1.33, wheel: 0.355, taper: 0.42, tail: 'y',   rs: 0.06, spokes: 5,  flares: false, extras: 'aventador' , archGap: 0.045, inset: 0.095 },
+  gtr:       { len: 4.71, wid: 1.9,  h: 1.37, clear: 0.12, nose: 0.6,  hood: 0.8,  beltF: 0.88, beltR: 0.96, cowl: -0.82, roofF: 0.0,  roofR: 0.78, deck: 1.72, trunk: 0.99, wf: -1.38, wr: 1.4,  wheel: 0.35, taper: 0.5,  tail: 'rings', rs: 0.06, spokes: 6,  flares: true,  extras: 'gtr', archGap: 0.045, inset: 0.095 },
+  m3:        { len: 4.79, wid: 1.9,  h: 1.43, clear: 0.13, nose: 0.62, hood: 0.82, beltF: 0.9,  beltR: 0.98, cowl: -0.95, roofF: -0.08, roofR: 0.92, deck: 1.68, trunk: 1.03, wf: -1.42, wr: 1.43, wheel: 0.35, taper: 0.56, tail: 'l',     rs: 0.06, spokes: 10, flares: true,  extras: 'm3', archGap: 0.045, inset: 0.095 },
+  mx5:       { len: 3.97, wid: 1.68, h: 1.23, clear: 0.13, nose: 0.5,  hood: 0.68, beltF: 0.8,  beltR: 0.86, cowl: -0.32, roofF: 0.25, roofR: 0.78, deck: 1.12, trunk: 0.88, wf: -1.14, wr: 1.13, wheel: 0.3,  taper: 0.5,  tail: 'wide',  rs: 0.06, spokes: 8,  flares: false, extras: 'mx5', archGap: 0.05, inset: 0.11, softTop: true, popups: true },
+  hellcat:   { len: 5.03, wid: 1.92, h: 1.45, clear: 0.14, nose: 0.72, hood: 0.92, beltF: 0.98, beltR: 1.02, cowl: -0.62, roofF: 0.22, roofR: 1.08, deck: 1.72, trunk: 1.06, wf: -1.5,  wr: 1.45, wheel: 0.36, taper: 0.62, tail: 'race',  rs: 0.04, spokes: 5,  flares: false, extras: 'hellcat', archGap: 0.05, inset: 0.1 },
   e60:       { len: 4.84, wid: 1.85, h: 1.47, clear: 0.15, nose: 0.62, hood: 0.8,  beltF: 0.9,  beltR: 0.98, cowl: -0.95, roofF: -0.1, roofR: 0.95, deck: 1.65, trunk: 1.04, wf: -1.45, wr: 1.44, wheel: 0.33, taper: 0.58, tail: 'l',    rs: 0.06, spokes: 5,  flares: false, extras: 'e60' , archGap: 0.045, inset: 0.095 },
 };
 
@@ -240,6 +244,23 @@ function tailVariant(t, W, sx, hw, tailY, tz, tilt, add) {
     add('tail', a);
     return b;
   }
+  if (t.tail === 'rings') {
+    // je Seite zwei runde Leuchten
+    for (const k of [0, 1]) {
+      const x = sx * (hw - 0.17 - k * 0.24);
+      add('dark', tube(0.085, 0.03, x, tailY, tz - 0.01, 20));
+      add('tail', new THREE.TorusGeometry(0.075, 0.02, 8, 24).translate(x, tailY, tz + 0.006));
+    }
+    return null;
+  }
+  if (t.tail === 'race') {
+    // durchgehender Leuchtrahmen über das ganze Heck
+    if (sx > 0) {
+      for (const dy of [-0.06, 0.06]) add('tail', rbox(W * 0.86, 0.025, 0.04, 0.01, 0, tailY + dy, tz + 0.006));
+      add('dark', rbox(W * 0.86, 0.1, 0.03, 0.01, 0, tailY, tz - 0.004));
+    }
+    return rbox(0.025, 0.145, 0.04, 0.01, sx * W * 0.43, tailY, tz + 0.006);
+  }
   // L-Form (E60): waagrecht innen, senkrecht außen
   const h = rbox(W * 0.24, 0.07, 0.06, 0.025, sx * (hw - W * 0.17), tailY + 0.04, tz - 0.005);
   const v = rbox(0.09, 0.2, 0.06, 0.03, sx * (hw - 0.07), tailY - 0.03, tz - 0.01);
@@ -315,6 +336,51 @@ const EXTRAS = {
     add('chrome', ex);
     add('dark', rbox(W * 0.8, 0.12, 0.12, 0.03, 0, t.clear + 0.07, zr - 0.04));
   },
+  gtr({ t, W, zr, add, H }) {
+    // großer dunkler Grill, Heckflügel auf Stützen, vier runde Endrohre, Diffusor
+    add('dark', rbox(W * 0.5, 0.26, 0.06, 0.06, 0, t.clear + 0.32, -zr + 0.04));
+    for (const sx of [-1, 1]) {
+      add('dark', rbox(W * 0.18, 0.12, 0.05, 0.03, sx * W * 0.36, t.clear + 0.2, -zr + 0.06));
+      add('dark', rbox(0.05, 0.12, 0.05, 0.015, sx * W * 0.32, t.trunk + 0.07, zr - 0.2));       // Flügelstützen
+      const hl = rbox(0.36, 0.07, 0.05, 0.025, 0, 0, 0); hl.rotateZ(sx * 0.12); hl.translate(sx * (W / 2 - 0.3), t.nose - 0.02, -zr + 0.05); add('head', hl);
+    }
+    add('paint', rbox(W * 0.86, 0.03, 0.2, 0.012, 0, t.trunk + 0.14, zr - 0.2));
+    exhausts(add, [-W * 0.4, -W * 0.32, W * 0.32, W * 0.4], t.clear + 0.1, zr - 0.02, 0.048);
+    add('dark', rbox(W * 0.5, 0.1, 0.1, 0.03, 0, t.clear + 0.06, zr - 0.04));
+    void H;
+  },
+  m3({ t, W, zr, add }) {
+    // große senkrechte Doppelniere, Abrisskante, vier Endrohre, Diffusor
+    for (const sx of [-1, 1]) {
+      add('chrome', rbox(0.23, 0.36, 0.05, 0.07, sx * 0.14, t.nose - 0.12, -zr + 0.03));
+      add('dark', rbox(0.19, 0.32, 0.05, 0.06, sx * 0.14, t.nose - 0.12, -zr + 0.015));
+      add('dark', rbox(W * 0.17, 0.12, 0.05, 0.03, sx * W * 0.36, t.clear + 0.16, -zr + 0.06));
+      const hl = rbox(0.34, 0.06, 0.05, 0.025, 0, 0, 0); hl.rotateZ(sx * -0.1); hl.translate(sx * (W / 2 - 0.3), t.nose - 0.0, -zr + 0.05); add('head', hl);
+    }
+    add('paint', rbox(W * 0.66, 0.03, 0.1, 0.012, 0, t.trunk + 0.03, zr - 0.1));
+    exhausts(add, [-W * 0.4, -W * 0.33, W * 0.33, W * 0.4], t.clear + 0.1, zr - 0.02, 0.045);
+    add('dark', rbox(W * 0.5, 0.1, 0.1, 0.03, 0, t.clear + 0.06, zr - 0.04));
+  },
+  mx5({ t, W, zr, add }) {
+    // kleiner ovaler Mund, Chrom-Endrohr, Überrollbügel-Andeutung
+    add('dark', rbox(0.5, 0.11, 0.06, 0.05, 0, t.clear + 0.2, -zr + 0.03));
+    exhausts(add, [W * 0.3], t.clear + 0.08, zr - 0.02, 0.04);
+  },
+  hellcat({ t, W, zr, add }) {
+    // breiter Grill mit vier runden Scheinwerfern, Hutze, Heckspoiler, zwei große Endrohre
+    add('dark', rbox(W * 0.9, 0.22, 0.06, 0.04, 0, t.nose - 0.1, -zr + 0.03));
+    for (const sx of [-1, 1]) {
+      for (const k of [0, 1]) {
+        const x = sx * (W / 2 - 0.17 - k * 0.2);
+        add('head', new THREE.TorusGeometry(0.06, 0.014, 8, 22).translate(x, t.nose - 0.1, -zr + 0.0));
+        add('chrome', tube(0.06, 0.02, x, t.nose - 0.1, -zr + 0.01, 18));
+      }
+      add('dark', rbox(0.12, 0.02, 0.32, 0.008, sx * 0.16, t.hood + 0.06, -zr + 0.95));          // Hutzen-Schlitze
+    }
+    add('paint', rbox(0.62, 0.07, 1.0, 0.03, 0, t.hood + 0.02, -zr + 1.0));                        // Powerdome
+    add('paint', rbox(W * 0.84, 0.05, 0.1, 0.02, 0, t.trunk + 0.04, zr - 0.08));
+    exhausts(add, [-W * 0.36, W * 0.36], t.clear + 0.1, zr - 0.02, 0.06);
+  },
   e60({ t, W, zr, add }) {
     // Doppelniere, Angel Eyes, Kofferraum-Abrisskante, zwei Endrohre
     for (const sx of [-1, 1]) {
@@ -354,7 +420,7 @@ function buildTemplate(typeName) {
   roofShape.quadraticCurveTo(t.roofR - 0.05, H + 0.02, t.roofR + 0.02, H - 0.05);
   roofShape.lineTo(t.roofF + 0.05, H - 0.05);
   const roofHalf = halfWidthAt(t, halfBelt, H) + 0.015;
-  add('paint', extrudeProfile(roofShape, roofHalf * 2, { t: 0.02, s: 0.015 }));
+  add(t.softTop ? 'trim' : 'paint', extrudeProfile(roofShape, roofHalf * 2, { t: 0.02, s: 0.015 }));
 
   // Säulen in Wagenfarbe auf den Kabinenseiten (A-, C-Säule) und dunkle B-Säule
   const yb0 = t.beltF - 0.02, yb1 = t.beltR - 0.02;
@@ -363,7 +429,7 @@ function buildTemplate(typeName) {
     add('paint', sidePanel(t, halfBelt, [[aBotZ, yb0], [aTopZ, H - 0.04], [aTopZ + 0.11, H - 0.04], [aBotZ + 0.2, yb0]], side));
     const cW = t.trunk ? 0.32 : 0.42;
     const cTopZ = t.roofR - 0.02, cBotZ = t.deck - 0.02;
-    add('paint', sidePanel(t, halfBelt, [[cTopZ - cW, H - 0.04], [cTopZ, H - 0.04], [cBotZ, yb1], [cBotZ - cW - 0.25, yb1]], side));
+    add(t.softTop ? 'trim' : 'paint', sidePanel(t, halfBelt, [[cTopZ - cW, H - 0.04], [cTopZ, H - 0.04], [cBotZ, yb1], [cBotZ - cW - 0.25, yb1]], side));
     const bz = (t.cowl + t.deck) / 2 - 0.15;
     const bmid = (yb0 + yb1) / 2;
     add('trim', sidePanel(t, halfBelt, [[bz - 0.05, bmid], [bz + 0.05, bmid], [bz + 0.05, H - 0.04], [bz - 0.05, H - 0.04]], side, 0.008));
@@ -409,7 +475,7 @@ function buildTemplate(typeName) {
   for (const sx of [-1, 1]) {
     const hw = halfAt(tailY);
     let tl;
-    if (t.tail === 'bar' || t.tail === 'slim' || t.tail === 'y' || t.tail === 'l') {
+    if (t.tail === 'bar' || t.tail === 'slim' || t.tail === 'y' || t.tail === 'l' || t.tail === 'rings' || t.tail === 'race') {
       tl = tailVariant(t, W, sx, hw, tailY, tz, tilt, add);
     } else if (t.tail === 'wide') {
       tl = new RoundedBoxGeometry(W * 0.32, 0.12, 0.07, 2, 0.03);
@@ -499,7 +565,40 @@ export function buildCar(typeName, color) {
 
   const car = { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes };
   attachPlate(car, tpl.platePos);
+  if (CAR_TYPES[typeName].popups) attachPopups(car, CAR_TYPES[typeName], color);
   return car;
+}
+
+// Klappscheinwerfer (MX-5): Deckel mit Scharnier hinten, Lampe auf der Unterseite
+const popLid = new RoundedBoxGeometry(0.34, 0.08, 0.27, 2, 0.03).translate(0, -0.04, -0.135);
+const popLamp = new THREE.CylinderGeometry(0.1, 0.1, 0.03, 20).translate(0, -0.085, -0.135);
+function attachPopups(car, t, color) {
+  const pivots = [];
+  const zr = t.len / 2 + 0.05;
+  for (const sx of [-1, 1]) {
+    const p = new THREE.Group();
+    p.position.set(sx * (t.wid / 2 - 0.3), t.hood + 0.03, -zr + 0.62);
+    const lid = new THREE.Mesh(popLid, paint(color));
+    lid.castShadow = true;
+    const lamp = new THREE.Mesh(popLamp, MATS.head());
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.015, 6, 20).rotateX(Math.PI / 2).translate(0, -0.085, -0.135), MATS.trim());
+    p.add(lid, lamp, rim);
+    car.body.add(p);
+    pivots.push(p);
+  }
+  car.popups = { pivots, open: 0, target: 0 };
+}
+
+/** Klappscheinwerfer auf (1) oder zu (0) fahren */
+export function updatePopups(car, dt, target) {
+  const pu = car.popups;
+  if (!pu) return;
+  if (target !== undefined) pu.target = target;
+  const d = pu.target - pu.open;
+  if (Math.abs(d) < 0.001) return;
+  pu.open += Math.sign(d) * Math.min(Math.abs(d), dt * 2.6);
+  const k = pu.open < 0.5 ? 2 * pu.open * pu.open : 1 - Math.pow(-2 * pu.open + 2, 2) / 2;   // weich
+  for (const p of pu.pivots) p.rotation.x = k * 1.45;
 }
 
 // Kennzeichen: eigene Textur je Auto auf einer Fläche vor dem weißen Schild
@@ -527,6 +626,7 @@ export function setPlate(car, p) {
 
 export function recolor(car, hex) {
   car.meshes.paint.material = paint(hex);
+  if (car.popups) for (const p of car.popups.pivots) p.children[0].material = paint(hex);
 }
 
 export function setBlinker(car, side, on) {
