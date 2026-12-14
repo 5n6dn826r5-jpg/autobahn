@@ -1,7 +1,7 @@
 // Verfolgerkamera: schwebt hinter und über dem Auto, folgt seitlich gedämpft,
 // wird bei hohem Tempo etwas weiter und wackelt beim Crash.
 import * as THREE from 'three';
-import { CAMERA } from './config.js?v=20261214170752';
+import { CAMERA } from './config.js?v=20261214174141';
 
 export class ChaseCamera {
   constructor() {
@@ -11,6 +11,8 @@ export class ChaseCamera {
     this.fov = CAMERA.fovMin;
     this.t = 0;
     this.look = new THREE.Vector3();
+    this.policeF = 0;
+    this.policeTarget = 0;
   }
 
   resize(aspect) {
@@ -25,6 +27,27 @@ export class ChaseCamera {
 
   snap(playerX) {
     this.x = playerX * CAMERA.followX;
+  }
+
+  /** Crash: Kamera schwenkt langsam um das Wrack nach vorne, damit man die Schäden sieht */
+  updateCrash(dt, car, t) {
+    this.t += dt;
+    const k = Math.min(1, t / 2.4);
+    const e = k * k * (3 - 2 * k);
+    const ang = e * 2.35;                       // 0 = hinten, ~135° = vorne rechts
+    const dist = CAMERA.back + 0.4 - e * 1.2;
+    const h = CAMERA.height - e * 2.2;
+    this.trauma = Math.max(0, this.trauma - dt * 1.4);
+    const s2 = this.trauma * this.trauma;
+    const n = (f, o) => Math.sin(this.t * f + o) * 0.6 + Math.sin(this.t * f * 2.3 + o * 1.7) * 0.4;
+    const cx = car.x, cz = car.z || 0;
+    this.cam.position.set(cx + Math.sin(ang) * dist + s2 * 0.8 * n(37, 0.3), h + s2 * 0.5 * n(41, 1.1), cz + Math.cos(ang) * dist);
+    this.look.set(cx, 0.7, cz - 0.6 * (1 - e));
+    this.cam.lookAt(this.look);
+    this.fov += (CAMERA.fovMin - this.fov) * (1 - Math.exp(-2 * dt));
+    this.cam.fov = this.fov;
+    this.cam.updateProjectionMatrix();
+    this.x = cx * CAMERA.followX;
   }
 
   update(dt, playerX, speedFrac) {
@@ -43,9 +66,10 @@ export class ChaseCamera {
     this.cam.fov = Math.min(95, this.fov);
     this.cam.updateProjectionMatrix();
 
-    // bei Tempo etwas zurück und tiefer
-    const back = CAMERA.back + 1.0 * speedFrac;
-    const height = CAMERA.height - 0.25 * speedFrac;
+    // bei Tempo etwas zurück und tiefer; bei Polizei hinter dir weiter zurück und höher
+    this.policeF += (this.policeTarget - this.policeF) * (1 - Math.exp(-2.5 * dt));
+    const back = CAMERA.back + 1.0 * speedFrac + 4.5 * this.policeF;
+    const height = CAMERA.height - 0.25 * speedFrac + 1.8 * this.policeF;
 
     // Wackeln (trauma² für natürliches Abklingen)
     this.trauma = Math.max(0, this.trauma - dt * 1.4);

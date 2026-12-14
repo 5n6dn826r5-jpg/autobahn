@@ -17,6 +17,9 @@ export const ACTIONS = {
   ausfahrt:    { label: 'Ausfahrt', pts: 500, flat: true },
   rausch:      { label: 'Ausfahrt im Rausch', pts: 1000, flat: true },
   meister:     { label: 'Combo-Meister', pts: 1000, flat: true },
+  abgehaengt:  { label: 'Polizei abgehängt', pts: 2000 },
+  gecrasht:    { label: 'Polizei gecrasht', pts: 1500 },
+  ausgetrickst:{ label: 'Polizei ausgetrickst', pts: 300 },
 };
 
 const COMBO_TIME = 4;

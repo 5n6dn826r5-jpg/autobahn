@@ -33,13 +33,13 @@ export const STEER = {
 export const TRAFFIC = {
   speedKmh: 85,             // Tempo des Verkehrs (Etappe 1: alle gleich schnell)
   spawnAhead: 300,          // Abstand, in dem neue Autos auftauchen (im Dunst)
-  gapStart: 36,             // Abstand zwischen Auto-Reihen zu Beginn
-  gapEnd: 30,               // Abstand bei vollem Tempo (dichter)
-  gapRandom: 0.55,          // zufälliger Zuschlag auf den Abstand (Anteil)
-  twoCarsStart: 0.12,       // Wahrscheinlichkeit für 2 Autos nebeneinander zu Beginn
-  twoCarsEnd: 0.5,          // ... bei vollem Tempo
-  emptyRow: 0.12,           // Wahrscheinlichkeit für eine leere Reihe
-  safeLaneShift: 0.35,      // wie oft die garantiert freie Spur wandert
+  gapStart: 26,             // Abstand zwischen Auto-Reihen zu Beginn
+  gapEnd: 21,               // Abstand bei vollem Tempo (dichter)
+  gapRandom: 0.5,           // zufälliger Zuschlag auf den Abstand (Anteil)
+  twoCarsStart: 0.32,       // Wahrscheinlichkeit für 2 Autos nebeneinander zu Beginn
+  twoCarsEnd: 0.64,         // ... bei vollem Tempo
+  emptyRow: 0.04,           // Wahrscheinlichkeit für eine leere Reihe
+  safeLaneShift: 0.4,       // wie oft die garantiert freie Spur wandert
   jitter: 2.5,              // Versatz der Autos innerhalb einer Reihe (m)
   despawnBehind: 30,        // hinter der Kamera entfernen
 };
@@ -49,7 +49,7 @@ export const CAMERA = {
   back: 8.6,                // Abstand hinter dem Auto
   lookAhead: 9,             // Blickpunkt vor dem Auto
   lookY: 0.2,               // Höhe des Blickpunkts
-  followX: 0.86,            // wie stark die Kamera seitlich mitgeht
+  followX: 0.92,            // wie stark die Kamera seitlich mitgeht
   followRate: 5.5,          // Glättung (höher = direkter)
   fovMin: 58,               // Sichtfeld langsam
   fovMax: 66,               // Sichtfeld bei Höchsttempo
@@ -57,9 +57,9 @@ export const CAMERA = {
 };
 
 export const CRASH = {
-  slowmo: 0.22,             // Zeitlupen-Faktor
-  slowmoTime: 0.9,          // Sekunden Zeitlupe (echte Zeit)
-  resetAfter: 2.2,          // Sekunden bis zum Neustart
+  slowmo: 0.25,             // Zeitlupen-Faktor
+  slowmoTime: 1.1,          // Sekunden Zeitlupe (echte Zeit)
+  resetAfter: 3.6,          // Sekunden bis zum Neustart
 };
 
 export const kmh = (v) => v / 3.6;

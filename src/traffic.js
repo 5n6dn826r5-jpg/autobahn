@@ -2,10 +2,11 @@
 // wandert höchstens eine Spur pro Reihe – so ist jeder Crash vermeidbar.
 // Dazu: LKW (ab 1 km), Spurwechsler mit Blinker (ab 2 km), Elefantenrennen (ab 4 km),
 // Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
-import { ROAD, TRAFFIC, kmh } from './config.js?v=20261214170752';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261214170752';
-import { laneX } from './world.js?v=20261214170752';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261214170752';
+import { ROAD, TRAFFIC, kmh } from './config.js?v=20261214174141';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261214174141';
+import { repairCar } from './damage.js?v=20261214174141';
+import { laneX } from './world.js?v=20261214174141';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261214174141';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -58,6 +59,7 @@ export class Traffic {
   }
 
   release(e) {
+    repairCar(e.car);
     e.car.group.visible = false;
     this.pool.get(e.car.type).push(e.car);
   }
@@ -123,7 +125,10 @@ export class Traffic {
       }
     }
     const half = vehicles.length ? Math.max(...vehicles.map((v) => (v.type === 'truck' ? 8.25 : 2.4))) : 2;
-    const z = this.lastRowZ - this.lastHalf - this.nextClear(ctx.progress) - half;
+    let clear = this.nextClear(ctx.progress);
+    // wechselt die freie Spur, braucht man genug Platz für einen Spurwechsel bei diesem Tempo
+    if (this.safeLane !== prevSafe) clear = Math.max(clear, Math.max(ctx.rel || 0, 12) * 0.65 + 5);
+    const z = this.lastRowZ - this.lastHalf - clear - half;
     for (const v of vehicles) {
       const car = this.take(v.type);
       const e = {
@@ -175,6 +180,7 @@ export class Traffic {
     const ev = [];
     const ps = ctx.playerSpeed;
     const rel = ps - this.speed;
+    ctx.rel = rel;
     this.lastRowZ += rel * dt;
     if (ctx.spawning) {
       while (this.lastRowZ - this.lastHalf - 30 > -TRAFFIC.spawnAhead) this.spawnNext(ctx);
@@ -186,11 +192,12 @@ export class Traffic {
       const e = this.cars[i];
       let vx = 0;
       if (e.hit) {
-        e.speed = Math.max(0, e.speed - 9 * dt);
+        e.speed = Math.max(0, e.speed - 8 * dt);
         e.x += e.vx * dt;
-        e.vx *= Math.exp(-2 * dt);
-        e.car.group.rotation.y += e.spin * dt;
-        e.spin *= Math.exp(-1.5 * dt);
+        e.vx *= Math.exp(-1.6 * dt);
+        e.yaw += e.spin * dt;
+        e.spin *= Math.exp(-1.4 * dt);
+        e.car.group.rotation.y = e.yaw;
       } else {
         // Spurwechsler
         const c = e.changer;
@@ -312,10 +319,18 @@ export class Traffic {
     return null;
   }
 
-  knock(e, fromRight) {
+  /** Fahrzeug wird getroffen: Drehung und seitlicher Schub */
+  knock(e, spin, vx) {
     e.hit = true;
-    e.spin = (fromRight ? -1 : 1) * (e.truck ? 0.3 : 1.5 + Math.random() * 1.5);
-    e.vx = (fromRight ? -1 : 1) * (e.truck ? 0.5 : 2.5);
+    e.spin = spin * (e.truck ? 0.15 : 1);
+    e.vx = vx * (e.truck ? 0.2 : 1);
+    if (e.changer) e.changer.state = 'done';
+    e.exiting = null;
     setBlinker(e.car, null, false);
+  }
+
+  extents(e) {
+    const c = Math.abs(Math.cos(e.yaw)), s = Math.abs(Math.sin(e.yaw));
+    return { hx: c * e.wid / 2 + s * e.len / 2, hz: s * e.wid / 2 + c * e.len / 2 };
   }
 }

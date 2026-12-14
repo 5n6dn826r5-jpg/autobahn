@@ -1,14 +1,18 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214170752';
-import { createWorld, laneX } from './world.js?v=20261214170752';
-import { Player } from './player.js?v=20261214170752';
-import { Traffic } from './traffic.js?v=20261214170752';
-import { ChaseCamera } from './camera.js?v=20261214170752';
-import { createInput } from './input.js?v=20261214170752';
-import { Features } from './features.js?v=20261214170752';
-import { Score } from './scoring.js?v=20261214170752';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261214170752';
+import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214174141';
+import { createWorld, laneX } from './world.js?v=20261214174141';
+import { Player } from './player.js?v=20261214174141';
+import { Traffic } from './traffic.js?v=20261214174141';
+import { ChaseCamera } from './camera.js?v=20261214174141';
+import { createInput } from './input.js?v=20261214174141';
+import { Features } from './features.js?v=20261214174141';
+import { Score } from './scoring.js?v=20261214174141';
+import { Police } from './police.js?v=20261214174141';
+import { Particles } from './particles.js?v=20261214174141';
+import { damageCar } from './damage.js?v=20261214174141';
+import { RAIL_INNER } from './world.js?v=20261214174141';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261214174141';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -16,6 +20,8 @@ const $ = (s) => document.querySelector(s);
 const hud = {
   top: $('#hud'), dist: $('#dist'), hint: $('#hint'), best: $('#best'), title: $('#title'),
   crash: $('#crash'), crashScore: $('#crashScore'),
+  dots: [...document.querySelectorAll('#dots i')], chasebar: $('#chasebar'), chasefill: $('#chasefill'),
+  chasetime: $('#chasetime'), glow: $('#glow'), banner: $('#banner'), shoulder: $('#shoulder'), shoulderT: $('#shoulderT'),
 };
 loadSignFont();
 
@@ -35,12 +41,15 @@ const features = new Features(scene, world.assets);
 const player = new Player(scene);
 const traffic = new Traffic(scene);
 const chase = new ChaseCamera();
+const fx = new Particles(scene);
+const police = new Police(scene);
 const score = new Score({ score: $('#score'), mult: $('#mult'), bar: $('#combobar'), popups: $('#popups') });
 
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h, false);
   chase.resize(w / h);
+  fx.setScale(h * renderer.getPixelRatio(), chase.cam.fov);
 }
 window.addEventListener('resize', resize);
 resize();
@@ -62,12 +71,125 @@ let crossings = [];
 let passTimes = [];
 const elephantsDone = new Set();
 
+// Polizei: Blaulicht-Punkte, Standstreifen-Countdown
+const SHOULDER_X = ROAD.laneWidth * 1.5 + 0.3;   // rechts der durchgezogenen Randlinie
+const pol = { dots: 0, dotT: 0, shoulderT: 5, bannerT: 0 };
+
+function showDots() {
+  hud.dots.forEach((d, i) => d.classList.toggle('on', i < pol.dots));
+}
+
+function banner(text) {
+  hud.banner.textContent = text;
+  hud.banner.classList.add('show');
+  pol.bannerT = 1.6;
+}
+
+function addDot() {
+  if (police.active || state.mode !== 'run') return;
+  pol.dots = Math.min(3, pol.dots + 1);
+  pol.dotT = 0;
+  showDots();
+  if (pol.dots >= 3) startChase();
+}
+
+function startChase() {
+  police.start(state.distance > 12000 ? 2 : 1, player, state.speed, traffic);
+  score.chase = 2;
+  pol.dots = 3;
+  showDots();
+  hud.chasebar.classList.add('on');
+  hud.glow.classList.add('on');
+  hud.glow.style.opacity = '0.35';
+  hud.shoulder.classList.remove('show');
+  banner('Polizei!');
+  if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+}
+
+function endChase() {
+  police.stop();
+  score.chase = 1;
+  pol.dots = 0;
+  pol.dotT = 0;
+  pol.shoulderT = 5;
+  showDots();
+  hud.chasebar.classList.remove('on');
+  hud.glow.classList.remove('on');
+  hud.glow.style.opacity = '0';
+  chase.policeTarget = 0;
+}
+
+function updatePolice(dt) {
+  // Blaulicht-Punkte verfallen nach 30 s ohne knappes Überholen
+  if (!police.active && pol.dots > 0) {
+    pol.dotT += dt;
+    if (pol.dotT > 30) { pol.dots--; pol.dotT = 0; showDots(); }
+  }
+  // Standstreifen: Countdown, bei 0 kommt die Polizei
+  if (!police.active && player.x > SHOULDER_X) {
+    pol.shoulderT = Math.max(0, pol.shoulderT - dt);
+    hud.shoulder.classList.add('show');
+    hud.shoulder.classList.toggle('hot', pol.shoulderT < 2);
+    hud.shoulderT.textContent = pol.shoulderT.toFixed(3).replace('.', ',');
+    if (pol.shoulderT <= 0) startChase();
+  } else if (!police.active) {
+    pol.shoulderT = 5;
+    hud.shoulder.classList.remove('show');
+  }
+  if (!police.active) return;
+
+  const events = police.update(dt, { player, traffic, playerSpeed: state.speed, time: state.time });
+  for (const ev of events) {
+    if (ev.type === 'tricked') score.action('ausgetrickst');
+    else if (ev.type === 'crashed') {
+      const u = ev.unit, e = ev.other;
+      traffic.knock(e, (u.x < e.x ? 1 : -1) * 1.8, (u.x < e.x ? 1 : -1) * 2);
+      damageCar(e.car, v3.set(0, 0.6, e.len / 2), new THREE.Vector3(0, 0, -1), 0.45);
+      fx.impact(u.x, 0.6, u.z - u.len / 2, u.speed, 0.9, u.p.car.meshes.paint.material);
+      const uu = u;
+      fx.smokeFrom(() => (uu.p.car.group.visible ? { x: uu.x, y: 0.9, z: uu.z - 1.2, vRoad: uu.speed } : null), 1);
+      banner('Polizei gecrasht!');
+    } else if (ev.type === 'caught' && state.mode === 'run') {
+      player.crash(0, 0);
+      police.freeze(state.speed);
+      hud.glow.classList.remove('on');
+      hud.glow.style.opacity = '0';
+      hud.chasebar.classList.remove('on');
+      endRun('Angehalten!');
+      return;
+    } else if (ev.type === 'escaped' || ev.type === 'gaveup') {
+      if (ev.crashedAll) score.action('gecrasht');
+      score.action('abgehaengt');
+      banner(ev.type === 'gaveup' ? 'Polizei gibt auf' : 'Abgehängt!');
+      endChase();
+      return;
+    }
+  }
+  // Anzeige: Abstand und Restzeit
+  const d = police.nearest(player);
+  const k = Math.max(0, Math.min(1, 1 - d / 60));
+  hud.chasefill.style.transform = `scaleX(${k})`;
+  hud.chasetime.textContent = String(Math.max(0, Math.ceil(30 - police.t)));
+  hud.glow.style.opacity = String(0.2 + k * 0.5);
+  chase.policeTarget = d < 45 ? 1 : 0.4;
+}
+
 function toIdle() {
   state.mode = 'idle';
   dragSum = 0;
   state.speed = kmh(SPEED.idleKmh);
   state.distance = 0;
   player.reset();
+  fx.clear();
+  police.reset();
+  pol.dots = 0; pol.dotT = 0; pol.shoulderT = 5;
+  showDots();
+  score.chase = 1;
+  hud.chasebar.classList.remove('on');
+  hud.glow.classList.remove('on');
+  hud.glow.style.opacity = '0';
+  hud.shoulder.classList.remove('show');
+  chase.policeTarget = 0;
   traffic.reset(player.lane);
   features.stopRun();
   chase.snap(player.x);
@@ -121,30 +243,131 @@ createInput(stage, {
 
 const fmtKm = (m) => (m / 1000).toFixed(1).replace('.', ',');
 
-function endRun() {
+function endRun(title = 'Crash') {
   state.mode = 'crash';
   state.crashT = 0;
-  chase.shake(1);
+  hud.crash.querySelector('.ct').textContent = title;
   hud.crashScore.textContent = `${score.format()} Punkte · ${fmtKm(state.distance)} km`;
   hud.crash.classList.add('show');
   if (score.total > state.best) {
     state.best = score.total;
     localStorage.setItem('autobahn.bestScore', String(Math.round(state.best)));
   }
-  if (navigator.vibrate) navigator.vibrate(120);
+  if (navigator.vibrate) navigator.vibrate([60, 30, 120]);
+}
+
+const v3 = new THREE.Vector3();
+// Punkt im Auto (lokal) -> Welt
+function toWorld(x, yaw, z0, lx, ly, lz) {
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  return { x: x + lx * c + lz * s, y: ly, z: z0 - lx * s + lz * c };
+}
+
+// Rauch aus dem Motorraum des Spielers
+function playerSmoke(strength) {
+  fx.smokeFrom(() => {
+    const a = player.len / 2 - 0.9;
+    const p = toWorld(player.x, player.yaw, 0, 0, 0.95, -a);
+    return { x: p.x, y: p.y, z: p.z, vRoad: state.speed };
+  }, strength);
+}
+
+/** Aufprall zwischen deinem Auto und Fahrzeug e (auch nach dem ersten Crash) */
+function impact(e, first) {
+  const ext = player.extents(), oe = traffic.extents(e);
+  const px = ext.hx + oe.hx - Math.abs(e.x - player.x);
+  const pz = ext.hz + oe.hz - Math.abs(e.z);
+  if (px <= 0 || pz <= 0) return false;
+  const vr = state.speed - e.speed;                 // Auffahrgeschwindigkeit (m/s)
+  const dx = e.x - player.x;
+  const strength = Math.min(1, Math.abs(vr) / 25 + Math.abs(player.vx - (e.vx || 0)) / 20);
+  if (pz < px) {
+    // Auffahrunfall: auseinanderschieben, Tempo tauschen
+    e.z += Math.sign(e.z || -1) * pz;
+    if (vr > 0) {
+      state.speed -= vr * 0.62;
+      e.speed += vr * 0.4;
+    }
+    const sp = (dx / (player.wid)) * (2 + Math.abs(vr) * 0.12);
+    if (first || (Math.abs(vr) > 2 && state.time - (e.lastHit || -9) > 0.4)) {
+      e.lastHit = state.time;
+      player.spin += -sp;
+      traffic.knock(e, sp * 0.8 + (e.spin || 0), (e.vx || 0) + dx * 0.8);
+      const depth = Math.min(0.75, 0.3 + Math.abs(vr) * 0.03);
+      const side = e.z < 0 ? -1 : 1;                 // Fahrzeug vor oder hinter dir
+      damageCar(player.car, v3.set(Math.max(-0.7, Math.min(0.7, dx)), 0.6, side * player.len / 2), new THREE.Vector3(0, 0, -side), depth);
+      damageCar(e.car, v3.set(Math.max(-0.7, Math.min(0.7, -dx)), 0.65, -side * e.len / 2), new THREE.Vector3(0, 0, side), depth * 0.85);
+      const hit = toWorld(player.x, player.yaw, 0, 0, 0.6, side * player.len / 2);
+      fx.impact(hit.x, 0.5, hit.z, state.speed, strength, player.car.meshes.paint.material);
+      chase.shake(0.5 + strength * 0.6);
+    }
+  } else {
+    // seitlich gestreift
+    const sx = Math.sign(dx || 1);
+    player.x -= sx * px * 0.5;
+    e.x += sx * px * 0.5;
+    const rvx = player.vx - (e.vx || 0);
+    player.vx = -sx * Math.max(2, Math.abs(rvx) * 0.4);
+    const sp = -sx * (1.5 + Math.abs(vr) * 0.06) * Math.sign(-e.z || 1);
+    if (first || (Math.abs(rvx) > 2 && state.time - (e.lastHit || -9) > 0.4)) {
+      e.lastHit = state.time;
+      player.spin += sp;
+      traffic.knock(e, -sp * 0.7 + (e.spin || 0), sx * Math.max(2, Math.abs(rvx) * 0.5));
+      const depth = Math.min(0.55, 0.22 + Math.abs(rvx) * 0.03 + Math.abs(vr) * 0.01);
+      const lz = Math.max(-player.len / 2 + 0.3, Math.min(player.len / 2 - 0.3, e.z));
+      damageCar(player.car, v3.set(sx * player.wid / 2, 0.6, lz), new THREE.Vector3(-sx, 0, 0), depth);
+      damageCar(e.car, v3.set(-sx * e.wid / 2, 0.6, Math.max(-e.len / 2 + 0.3, Math.min(e.len / 2 - 0.3, -e.z))), new THREE.Vector3(sx, 0, 0), depth * 0.8);
+      fx.impact(player.x + sx * player.wid / 2, 0.5, lz, state.speed, strength * 0.8 + 0.2, player.car.meshes.paint.material);
+      chase.shake(0.4 + strength * 0.5);
+    }
+    state.speed -= Math.abs(vr) * 0.15;
+  }
+  state.speed = Math.max(0, state.speed);
+  return true;
 }
 
 function crash(hit) {
-  const fromLeft = hit.x < player.x;
-  player.crash(fromLeft);
-  traffic.knock(hit, !fromLeft);
+  player.crash(0, 0);
+  impact(hit, true);
+  playerSmoke(1.6);
+  const e = hit;
+  fx.smokeFrom(() => (e.car.group.visible ? { x: e.x, y: 0.9, z: e.z, vRoad: e.speed } : null), 0.5);
+  chase.shake(1);
   endRun();
 }
 
+// Leitplanke oder Baustelle
 function crashSide(side) {
-  player.crash(side < 0);
-  player.vx = -side * 4;
+  const sp = side * (2 + state.speed * 0.05);
+  player.crash(sp, -side * 3);
+  const depth = Math.min(0.6, 0.28 + state.speed * 0.006);
+  damageCar(player.car, v3.set(side * player.wid / 2, 0.6, -player.len / 4), new THREE.Vector3(-side, 0, 0), depth);
+  damageCar(player.car, v3.set(side * player.wid / 3, 0.6, -player.len / 2), new THREE.Vector3(-side * 0.3, 0, 1), depth * 0.6);
+  fx.impact(player.x + side * player.wid / 2, 0.5, -1, state.speed, 0.8, player.car.meshes.paint.material);
+  state.speed *= 0.55;
+  playerSmoke(1.4);
+  chase.shake(1);
   endRun();
+}
+
+/** nach dem Crash: weiterrutschen, abprallen, nichts fährt durcheinander durch */
+function crashPhysics(dt) {
+  for (const e of traffic.cars) impact(e, false);
+  const ext = player.extents();
+  if (player.x - ext.hx < RAIL_INNER.left) {
+    player.x = RAIL_INNER.left + ext.hx; player.vx = Math.abs(player.vx) * 0.3; player.spin *= -0.5;
+    if (state.speed > 3) fx.impact(player.x - ext.hx, 0.4, 0, state.speed, 0.2, player.car.meshes.paint.material);
+  }
+  if (player.x + ext.hx > RAIL_INNER.right && features.rightRailAt(state.scroll)) {
+    player.x = RAIL_INNER.right - ext.hx; player.vx = -Math.abs(player.vx) * 0.3; player.spin *= -0.5;
+    if (state.speed > 3) fx.impact(player.x + ext.hx, 0.4, 0, state.speed, 0.2, player.car.meshes.paint.material);
+  }
+  for (const e of traffic.cars) {
+    if (!e.hit) continue;
+    const oe = traffic.extents(e);
+    if (e.x - oe.hx < RAIL_INNER.left) { e.x = RAIL_INNER.left + oe.hx; e.vx = Math.abs(e.vx) * 0.3; }
+    if (e.x + oe.hx > RAIL_INNER.right) { e.x = RAIL_INNER.right - oe.hx; e.vx = -Math.abs(e.vx) * 0.3; }
+  }
 }
 
 function laneOf(x) {
@@ -186,7 +409,8 @@ function handleEvents(events) {
     else if (ev.type === 'pass') {
       if (ev.minGap < 0.25) score.action('haarscharf');
       else if (ev.minGap < 0.9) score.action('knapp');
-      if (ev.right && ev.minGap < 2.3 && ev.e.x < laneX(ROAD.lanes - 1) + 1) score.action('rechts');
+      if (ev.minGap < 0.9) addDot();
+      if (ev.right && ev.minGap < 0.9 && ev.e.x < laneX(ROAD.lanes - 1) + 1) score.action('rechts');
       if (ev.elephant && !elephantsDone.has(ev.elephant)) {
         elephantsDone.add(ev.elephant);
         score.action('elefant');
@@ -213,7 +437,9 @@ function step(dt) {
     const target = kmh(SPEED.idleKmh);
     state.speed += (target - state.speed) * (1 - Math.exp(-2 * dt));
   } else {
-    state.speed = Math.max(0, state.speed - 22 * dt);
+    state.speed = Math.max(0, state.speed - 9 * dt);
+    crashPhysics(dt);
+    if (police.active) police.freeze(state.speed);
   }
   state.scroll += state.speed * dt;
   const rP = state.scroll;
@@ -225,6 +451,7 @@ function step(dt) {
   }
   player.update(dt, state.speed);
   features.update(dt, rP, state.time);
+  fx.update(dt, state.speed);
 
   const run = state.mode === 'run';
   const d = state.distance;
@@ -238,6 +465,8 @@ function step(dt) {
     handleEvents(events);
     detectLaneChanges();
     score.update(dt);
+    if (!state.god || state.godPolice) updatePolice(dt);
+    if (state.mode !== 'run') return;
     if (state.god) return;
     const hit = traffic.collide(player);
     if (hit) { crash(hit); return; }
@@ -288,12 +517,14 @@ renderer.setAnimationLoop(() => {
   }
 
   const frac = Math.max(0, Math.min(1, (state.speed * 3.6 - SPEED.startKmh) / (SPEED.maxKmh - SPEED.startKmh)));
-  chase.update(real, player.x, frac);
+  if (state.mode === 'crash') chase.updateCrash(real, player, state.crashT);
+  else chase.update(real, player.x, frac);
   world.update(state.scroll, chase.cam, chase.x);
   features.updateRoadside(state.scroll);
   adaptQuality(real);
 
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
+  if (pol.bannerT > 0) { pol.bannerT -= real; if (pol.bannerT <= 0) hud.banner.classList.remove('show'); }
   renderer.render(scene, chase.cam);
 });
 
@@ -302,6 +533,14 @@ requestAnimationFrame(() => requestAnimationFrame(() => $('#loader').classList.a
 
 // für Tests und Fehlersuche
 function renderNow() {
+  if (state.mode === 'crash') {
+    chase.updateCrash(1 / 60, player, state.crashT);
+    hud.dist.textContent = `${fmtKm(state.distance)} km`;
+    world.update(state.scroll, chase.cam, chase.x);
+    features.updateRoadside(state.scroll);
+    renderer.render(scene, chase.cam);
+    return;
+  }
   chase.snap(player.x);
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
   const frac = Math.max(0, Math.min(1, (state.speed * 3.6 - SPEED.startKmh) / (SPEED.maxKmh - SPEED.startKmh)));
@@ -310,4 +549,4 @@ function renderNow() {
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, toIdle, startRun, step, renderNow } });
+Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, toIdle, startRun, startChase, step, renderNow } });

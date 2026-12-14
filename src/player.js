@@ -1,9 +1,10 @@
 // Dein Auto: folgt dem Finger frei über alle Spuren und den Standstreifen.
 // Es zieht nicht sprunghaft hinterher, sondern wie ein echtes Auto: gedämpft, mit begrenzter
 // Quergeschwindigkeit, schräg in Fahrtrichtung und mit leichter Seitenneigung.
-import { ROAD, STEER } from './config.js?v=20261214170752';
-import { buildCar, setBlinker } from './cars.js?v=20261214170752';
-import { laneX, RAIL_INNER } from './world.js?v=20261214170752';
+import { ROAD, STEER } from './config.js?v=20261214174141';
+import { repairCar } from './damage.js?v=20261214174141';
+import { buildCar, setBlinker } from './cars.js?v=20261214174141';
+import { laneX, RAIL_INNER } from './world.js?v=20261214174141';
 
 export class Player {
   constructor(scene) {
@@ -15,6 +16,7 @@ export class Player {
   }
 
   reset() {
+    repairCar(this.car);
     this.x = laneX(ROAD.lanes - 1);        // rechte Spur
     this.targetX = this.x;
     this.vx = 0;
@@ -95,10 +97,17 @@ export class Player {
     return 0;
   }
 
-  crash(hitFromLeft) {
+  /** Crash beginnt: Drehung (rad/s) und seitliche Geschwindigkeit (m/s) */
+  crash(spin, vx) {
     this.crashed = true;
-    this.spin = (hitFromLeft ? -1 : 1) * (4 + Math.random() * 2);
-    this.vx = (hitFromLeft ? 1 : -1) * 3;
+    this.spin = spin;
+    this.vx = vx;
     setBlinker(this.car, null, false);
+  }
+
+  /** halbe Ausdehnung in x und z (gedreht) */
+  extents() {
+    const c = Math.abs(Math.cos(this.yaw)), s = Math.abs(Math.sin(this.yaw));
+    return { hx: c * this.wid / 2 + s * this.len / 2, hz: s * this.wid / 2 + c * this.len / 2 };
   }
 }

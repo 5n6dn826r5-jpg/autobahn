@@ -132,7 +132,7 @@ html, body {
 
 #crash {
   position: absolute;
-  top: 34%;
+  top: 16%;
   left: 0; right: 0;
   text-align: center;
   color: #fff;
@@ -167,3 +167,57 @@ html, body {
 }
 #loader img { width: min(64%, 280px); }
 #loader.hide { opacity: 0; pointer-events: none; }
+
+/* Blaulicht-Punkte */
+#dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+#dots i {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+#dots i.on { background: #2f6bff; box-shadow: 0 0 10px 2px rgba(60, 120, 255, 0.9), inset 0 0 0 1.5px #bcd2ff; }
+
+/* Verfolgung */
+#chasebar {
+  display: none; align-items: center; justify-content: center; gap: 8px; margin-top: 8px;
+  font-family: 'Barlow Condensed', system-ui, sans-serif; font-weight: 700; font-size: 16px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+#chasebar.on { display: flex; }
+#chasebar .cb { width: 120px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+#chasefill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #2f6bff, #ff3040); transform-origin: left; }
+#chasetime { min-width: 22px; font-variant-numeric: tabular-nums; }
+
+#glow {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  box-shadow: inset 0 0 40px 10px rgba(40, 100, 255, 0.5);
+}
+#glow.on { animation: siren 0.42s steps(1) infinite; }
+@keyframes siren {
+  0% { box-shadow: inset 0 0 44px 10px rgba(40, 100, 255, 0.6); }
+  50% { box-shadow: inset 0 0 44px 10px rgba(255, 40, 60, 0.5); }
+}
+
+#banner {
+  position: absolute; top: 30%; left: 0; right: 0; text-align: center; pointer-events: none;
+  font-family: 'Barlow Condensed', system-ui, sans-serif; font-weight: 700; font-size: 44px;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 2px 12px rgba(30, 80, 255, 0.8);
+  opacity: 0; transform: scale(1.3); transition: opacity 0.2s, transform 0.25s;
+}
+#banner.show { opacity: 1; transform: none; }
+
+/* Standstreifen-Countdown */
+#shoulder {
+  position: absolute; top: 24%; left: 0; right: 0; text-align: center; pointer-events: none;
+  color: #fff; opacity: 0; transition: opacity 0.12s;
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+}
+#shoulder.show { opacity: 1; }
+#shoulder .st { font-size: 18px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ffcf3a; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+#shoulderT {
+  font-size: 76px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 14px rgba(200, 20, 40, 0.8), 0 0 2px #000;
+}
+#shoulder.hot #shoulderT { color: #ff4050; }
