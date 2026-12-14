@@ -1,5 +1,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+
 html, body {
   height: 100%;
   background: #0e1217;
@@ -33,8 +36,55 @@ html, body {
   pointer-events: none;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
-#dist { font-size: 30px; font-weight: 800; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-#speed { font-size: 14px; font-weight: 600; opacity: 0.85; font-variant-numeric: tabular-nums; }
+#score {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-size: 44px; font-weight: 700; line-height: 1;
+  letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
+}
+#multwrap {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 4px; height: 26px;
+  opacity: 0; transform: scale(0.8);
+  transition: opacity 0.2s, transform 0.2s;
+}
+#multwrap.on { opacity: 1; transform: none; }
+#mult {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-size: 22px; font-weight: 700;
+  padding: 0 8px; border-radius: 6px;
+  background: rgba(11, 78, 147, 0.85);
+}
+#multwrap[data-level="3"] #mult { background: rgba(214, 120, 10, 0.9); }
+#multwrap[data-level="4"] #mult { background: rgba(214, 60, 10, 0.92); }
+#multwrap[data-level="5"] #mult { background: rgba(200, 16, 40, 0.95); }
+#combo { width: 64px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+#combobar { display: block; height: 100%; background: #fff; transform-origin: left; }
+#dist {
+  margin-top: 4px;
+  font-size: 13px; font-weight: 600; opacity: 0.85; font-variant-numeric: tabular-nums;
+}
+
+/* Punkte-Einblendungen über dem Auto */
+#popups { position: absolute; left: 0; right: 0; top: 52%; pointer-events: none; }
+.pop {
+  position: absolute; left: 0; right: 0;
+  top: calc(var(--row) * -34px);
+  display: flex; justify-content: center; align-items: baseline; gap: 6px;
+  color: #fff;
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  animation: popup 1.4s ease-out forwards;
+}
+.pl { font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.pp { font-size: 22px; font-weight: 700; color: #ffd84a; }
+.pm { font-size: 16px; font-weight: 700; color: #ff9a3a; }
+@keyframes popup {
+  0% { opacity: 0; transform: translateY(14px) scale(0.85); }
+  12% { opacity: 1; transform: translateY(0) scale(1.05); }
+  22% { transform: translateY(0) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-46px); }
+}
 
 /* Leerlauf: Logo oben, verschwindet beim ersten Wisch */
 #title {
@@ -82,19 +132,25 @@ html, body {
 
 #crash {
   position: absolute;
-  top: 38%;
+  top: 34%;
   left: 0; right: 0;
   text-align: center;
   color: #fff;
-  font-size: 46px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 10px rgba(160, 0, 0, 0.6);
   opacity: 0;
   transform: scale(1.4);
   transition: opacity 0.15s, transform 0.25s;
   pointer-events: none;
+}
+#crash .ct {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-size: 58px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(160, 0, 0, 0.6);
+}
+#crashScore {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-size: 24px; font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 #crash.show { opacity: 1; transform: scale(1); }
 

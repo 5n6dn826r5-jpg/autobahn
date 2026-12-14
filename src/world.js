@@ -2,9 +2,9 @@
 // Schutzplanken, Gegenfahrbahn, Wiese und Bäume.
 // Alles Wiederholte steckt in Gruppen, die beim Fahren um ihre Periode verschoben werden.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214164813';
-import { ROAD } from './config.js?v=20261214164813';
-import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261214164813';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214170752';
+import { ROAD } from './config.js?v=20261214170752';
+import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261214170752';
 
 const LW = ROAD.laneWidth;
 const HALF = (ROAD.lanes * LW) / 2;            // 5,625 m: Fahrbahnrand links/rechts der Spuren
@@ -16,6 +16,7 @@ const MEDIAN_W = 2.6;                          // Mittelstreifen (Gras)
 const OPP_R = RAIL_L - 0.35 - MEDIAN_W;        // rechter Rand der Gegenfahrbahn (von uns aus)
 
 export const laneX = (lane) => (lane - (ROAD.lanes - 1) / 2) * LW;
+export const ROADX = { HALF, EDGE_R, EDGE_L, RAIL_R, RAIL_L, LW };
 // Innenkante der Leitplanken (Welle ragt ~8,5 cm Richtung Fahrbahn)
 export const RAIL_INNER = { left: RAIL_L + 0.085, right: RAIL_R - 0.085 };
 
@@ -92,7 +93,7 @@ function skyMaterial() {
 }
 
 // Schutzplanke: A-Profil (Doppelwelle), als Querschnitt längs extrudiert
-function guardrailGeometry(len, facing) {
+export function guardrailGeometry(len, facing) {
   const pts = [
     [0, -0.165], [-0.06, -0.15], [-0.085, -0.1], [-0.07, -0.055], [-0.02, -0.01], [-0.02, 0.01],
     [-0.07, 0.055], [-0.085, 0.1], [-0.06, 0.15], [0, 0.165],
@@ -105,7 +106,7 @@ function guardrailGeometry(len, facing) {
 }
 
 // Baumkronen aus mehreren weichen Kugeln mit Farbverlauf (oben heller, unten dunkler)
-function crownGeometry(seed, rnd) {
+export function crownGeometry(seed, rnd) {
   const parts = [];
   const n = 4 + Math.floor(rnd() * 2);
   for (let i = 0; i < n; i++) {
@@ -237,7 +238,6 @@ export function createWorld(scene, renderer) {
   const steel = new THREE.MeshStandardMaterial({ color: 0xc3c8cc, metalness: 0.75, roughness: 0.38 });
   const postMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, metalness: 0.6, roughness: 0.5 });
   const rails = [
-    { x: RAIL_R, facing: -1 },           // rechts, Welle zur Fahrbahn (nach links)
     { x: RAIL_L, facing: 1 },            // Mitte, zu uns
     { x: OPP_R + 0.35, facing: -1 },     // Mitte, zur Gegenfahrbahn
   ];
@@ -262,27 +262,6 @@ export function createWorld(scene, renderer) {
   posts.castShadow = true;
   sMark.group.add(posts);
 
-  // Leitpfosten mit Reflektor alle 50 m am rechten Rand
-  const sPfosten = new Scroller(scene, 50);
-  scrollers.push(sPfosten);
-  const pfGeo = new THREE.BoxGeometry(0.12, 1.0, 0.12);
-  const pfMat = new THREE.MeshStandardMaterial({ color: 0xf2f2ef, roughness: 0.6 });
-  const bandMat = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.6 });
-  const reflMat = new THREE.MeshStandardMaterial({ color: 0xff7a10, emissive: 0xff7a10, emissiveIntensity: 0.6 });
-  const nPf = Math.ceil((len + 50) / 50);
-  for (let i = 0; i < nPf; i++) {
-    const z = near - i * 50;
-    const x = RAIL_R + 0.6;
-    const p = new THREE.Mesh(pfGeo, pfMat);
-    p.position.set(x, 0.5, z);
-    p.castShadow = true;
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.22, 0.125), bandMat);
-    b.position.set(x, 0.82, z);
-    const r = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.08, 0.05), reflMat);
-    r.position.set(x, 0.82, z + 0.05);
-    sPfosten.group.add(p, b, r);
-  }
-
   // --- Bäume und Büsche (Periode 300 m) ---
   const treePeriod = 300;
   const sTrees = new Scroller(scene, treePeriod);
@@ -296,7 +275,6 @@ export function createWorld(scene, renderer) {
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3c2e, roughness: 0.95 });
 
   const sides = [
-    { minX: RAIL_R + 3.5, maxX: RAIL_R + 60 },
     { minX: OPP_R - oppW - 60, maxX: OPP_R - oppW - 3 },
   ];
   const treesPerSide = 60;
@@ -336,7 +314,9 @@ export function createWorld(scene, renderer) {
   trunks.count = tc;
   sTrees.group.add(trunks);
 
+  const assets = { steel, postMat, crowns, crownMat, trunkGeo, trunkMat, aniso };
   return {
+    assets,
     update(distance, camera, focusX) {
       for (const s of scrollers) s.update(distance);
       sky.position.copy(camera.position);

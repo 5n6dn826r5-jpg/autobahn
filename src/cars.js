@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214164813';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214164813';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214170752';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214170752';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -370,3 +370,111 @@ export const TRAFFIC_COLORS = [
   0x1f3557, 0x7d1518, 0x2a4535, 0x46617d, 0x6f6252, 0xc4bdae,
 ];
 export const TRAFFIC_TYPES = ['small', 'sedan', 'sedan', 'kombi', 'kombi', 'suv', 'golf'];
+
+// ---------------------------------------------------------------------------
+// LKW (Sattelzug): Zugmaschine + Auflieger. Gesamtlänge ~16,5 m, Breite 2,55 m.
+const TRUCK = { len: 16.5, wid: 2.55, cabLen: 2.4, trailerLen: 13.6, h: 4.0 };
+const truckTemplates = new Map();
+const TRAILER_COLORS = [0xf0f0ee, 0xe6e6e2, 0xb9bec4, 0x1f3f7a, 0x8c1d1d, 0x2f5a3a, 0xd9d2c0];
+
+function buildTruckTemplate() {
+  const L = TRUCK.len, W = TRUCK.wid;
+  const zf = -L / 2;
+  const parts = { trailer: [], cab: [], glass: [], trim: [], tire: [], rim: [], tail: [], plate: [], blinkL: [], blinkR: [], chrome: [] };
+  const add = (k, g) => parts[k].push(g.index ? g.toNonIndexed() : g);
+  const rb = (w, h, d, r, x, y, z) => { const g = new RoundedBoxGeometry(w, h, d, 2, r); g.translate(x, y, z); return g; };
+
+  // Zugmaschine (Frontlenker)
+  const cabZ = zf + TRUCK.cabLen / 2;
+  add('cab', rb(W - 0.05, 2.15, TRUCK.cabLen, 0.12, 0, 1.0 + 2.15 / 2, cabZ));
+  add('cab', rb(W - 0.25, 0.85, TRUCK.cabLen - 0.5, 0.2, 0, 3.15 + 0.4, cabZ + 0.2));        // Dachspoiler
+  add('glass', rb(W - 0.3, 0.95, 0.06, 0.05, 0, 2.55, zf - 0.01));                         // Frontscheibe
+  for (const s of [-1, 1]) add('glass', rb(0.04, 0.7, 0.9, 0.04, s * (W / 2 - 0.01), 2.55, zf + 0.6));
+  add('trim', rb(W - 0.1, 0.45, 0.15, 0.06, 0, 0.75, zf + 0.02));                           // Stoßfänger
+  add('trim', rb(W - 0.4, 0.7, 2.0, 0.05, 0, 0.9, zf + TRUCK.cabLen + 0.6));                // Rahmen/Kupplung
+  for (const s of [-1, 1]) add('chrome', rb(0.08, 0.35, 0.3, 0.04, s * (W / 2 + 0.05), 2.4, zf + 0.35)); // Spiegel
+
+  // Auflieger (Planenauflieger)
+  const tz0 = zf + TRUCK.cabLen + 0.35;
+  const tLen = TRUCK.trailerLen;
+  const tz = tz0 + tLen / 2;
+  add('trailer', rb(W, 2.9, tLen, 0.06, 0, 1.15 + 2.9 / 2, tz));
+  add('trim', rb(W - 0.04, 0.12, tLen, 0.02, 0, 1.12, tz));                                  // Rahmenkante
+  // Hecktüren mit Verschlussstangen
+  const rz = tz0 + tLen;
+  for (const x of [-0.75, -0.35, 0.35, 0.75]) add('chrome', rb(0.04, 2.6, 0.04, 0.01, x, 2.6, rz + 0.02));
+  add('trim', rb(0.03, 2.8, 0.03, 0.01, 0, 2.6, rz + 0.02));
+  // Unterfahrschutz, Leuchten, Kennzeichen
+  add('trim', rb(W - 0.3, 0.12, 0.12, 0.03, 0, 0.55, rz - 0.15));
+  for (const s of [-1, 1]) {
+    add('tail', rb(0.45, 0.14, 0.06, 0.03, s * (W / 2 - 0.4), 0.92, rz + 0.01));
+    add(s < 0 ? 'blinkL' : 'blinkR', rb(0.16, 0.14, 0.06, 0.03, s * (W / 2 - 0.08), 0.92, rz + 0.01));
+    add('tail', rb(0.08, 0.08, 0.05, 0.02, s * (W / 2 - 0.05), 4.0, rz + 0.01));             // Umrissleuchte oben
+    add(s < 0 ? 'blinkL' : 'blinkR', rb(0.12, 0.08, 0.06, 0.02, s * (W / 2 - 0.12), 0.85, zf - 0.02));
+  }
+  add('plate', rb(0.52, 0.12, 0.03, 0.01, 0, 0.92, rz + 0.02));
+  // Seitlicher Unterfahrschutz
+  for (const s of [-1, 1]) add('trim', rb(0.05, 0.08, 6.5, 0.02, s * (W / 2 - 0.08), 0.8, tz - 1.6));
+
+  // Räder: 2 Achsen Zugmaschine, 3 Achsen Auflieger (Zwillingsbereifung angedeutet)
+  const r = 0.5, tw = 0.38;
+  const tire = new THREE.CylinderGeometry(r, r, tw, 22).rotateZ(Math.PI / 2);
+  const rim = new THREE.CylinderGeometry(r * 0.55, r * 0.55, tw + 0.02, 16).rotateZ(Math.PI / 2);
+  const axles = [zf + 1.25, zf + 4.6, rz - 3.6, rz - 2.3, rz - 1.0];
+  for (const z of axles) for (const s of [-1, 1]) {
+    add('tire', tire.clone().translate(s * (W / 2 - 0.3), r, z));
+    add('rim', rim.clone().translate(s * (W / 2 - 0.29), r, z));
+  }
+
+  const merged = {};
+  for (const [k, list] of Object.entries(parts)) {
+    if (!list.length) continue;
+    const norm = list.map((g) => {
+      if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+      for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g.deleteAttribute(a);
+      return g;
+    });
+    merged[k] = mergeGeometries(norm, false);
+  }
+  return { merged, len: L, wid: W };
+}
+
+const truckMats = {
+  trailer: (hex) => mat(`trailer:${hex}`, () => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.7, metalness: 0.05 })),
+  cab: (hex) => paint(hex),
+  chrome: () => mat('chrome', () => new THREE.MeshStandardMaterial({ color: 0xcfd4d8, metalness: 0.95, roughness: 0.2 })),
+};
+export const CAB_COLORS = [0xeeeeec, 0x1b3c78, 0x9b1b1b, 0x202326, 0x2f6a46, 0xd8d8d4];
+
+export function buildTruck(trailerHex, cabHex) {
+  if (!truckTemplates.has('t')) truckTemplates.set('t', buildTruckTemplate());
+  const tpl = truckTemplates.get('t');
+  const g = new THREE.Group();
+  const body = new THREE.Group();
+  g.add(body);
+  const meshes = {};
+  for (const [key, geo] of Object.entries(tpl.merged)) {
+    let m;
+    if (key === 'trailer') m = truckMats.trailer(trailerHex);
+    else if (key === 'cab') m = truckMats.cab(cabHex);
+    else if (key === 'chrome') m = truckMats.chrome();
+    else if (key === 'blinkL' || key === 'blinkR') m = MATS.blinkOff();
+    else m = MATS[key]();
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.castShadow = key === 'trailer' || key === 'cab' || key === 'tire';
+    meshes[key] = mesh;
+    body.add(mesh);
+  }
+  const sh = new THREE.Mesh(shadowGeo, shadowMaterial());
+  sh.scale.set(tpl.wid * 1.3, 1, tpl.len * 1.05);
+  sh.position.y = 0.02;
+  sh.renderOrder = 1;
+  g.add(sh);
+  return { group: g, body, len: tpl.len, wid: tpl.wid, type: 'truck', meshes, truck: true };
+}
+
+export function recolorTruck(t, trailerHex, cabHex) {
+  t.meshes.trailer.material = truckMats.trailer(trailerHex);
+  t.meshes.cab.material = paint(cabHex);
+}
+export { TRAILER_COLORS };

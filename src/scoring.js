@@ -1,0 +1,115 @@
+// Punkte, Combo und Multiplikator laut Konzept.
+// Jede Aktion (außer Strecke/Ausfahrt) verlängert die Combo; 4 s ohne Aktion beendet sie.
+// Multiplikator: x2 ab der 2. Aktion, x3 ab der 4., x4 ab der 7., x5 ab der 10.
+
+export const ACTIONS = {
+  knapp:       { label: 'Knapp überholt', pts: 100 },
+  haarscharf:  { label: 'Haarscharf', pts: 250 },
+  doppel:      { label: 'Doppelter Spurwechsel', pts: 150 },
+  slalom:      { label: 'Slalom', pts: 300 },
+  luecke:      { label: 'Durch die Lücke', pts: 300 },
+  kolonne:     { label: 'Kolonne', pts: 400 },
+  elefant:     { label: 'Elefantenrennen überholt', pts: 250 },
+  lastsecond:  { label: 'Last Second', pts: 200 },
+  windschatten:{ label: 'Windschatten', pts: 150 },
+  rechts:      { label: 'Rechts überholt', pts: 150 },
+  baustelle:   { label: 'Baustelle gemeistert', pts: 150 },
+  ausfahrt:    { label: 'Ausfahrt', pts: 500, flat: true },
+  rausch:      { label: 'Ausfahrt im Rausch', pts: 1000, flat: true },
+  meister:     { label: 'Combo-Meister', pts: 1000, flat: true },
+};
+
+const COMBO_TIME = 4;
+const fmt = (n) => Math.round(n).toLocaleString('de-DE');
+
+export class Score {
+  constructor(el) {
+    this.el = el;           // { score, mult, bar, popups }
+    this.reset();
+  }
+
+  reset() {
+    this.total = 0;
+    this.count = 0;
+    this.comboT = 0;
+    this.master = false;
+    this.distAcc = 0;
+    this.stats = {};
+    this.chase = 1;          // Polizei-Verfolgung (Etappe 3): x2
+    this.popRow = 0;
+    this.render();
+  }
+
+  get mult() {
+    const c = this.count;
+    return c >= 10 ? 5 : c >= 7 ? 4 : c >= 4 ? 3 : c >= 2 ? 2 : 1;
+  }
+
+  action(key, label) {
+    const a = ACTIONS[key];
+    let pts;
+    let m = 1;
+    if (a.flat) {
+      pts = a.pts;
+    } else {
+      this.count++;
+      this.comboT = COMBO_TIME;
+      m = this.mult * this.chase;
+      pts = a.pts * m;
+    }
+    this.total += pts;
+    this.stats[key] = (this.stats[key] || 0) + 1;
+    this.popup(label || a.label, pts, m);
+    if (!a.flat && this.mult === 5 && !this.master) {
+      this.master = true;
+      this.action('meister');
+    }
+    this.render();
+    return pts;
+  }
+
+  distance(m) {
+    this.distAcc += m;
+    while (this.distAcc >= 100) {
+      this.distAcc -= 100;
+      this.total += 10;
+    }
+  }
+
+  update(dt) {
+    if (this.comboT > 0) {
+      this.comboT -= dt;
+      if (this.comboT <= 0) {
+        this.count = 0;
+        this.master = false;
+      }
+    }
+    this.popRow = Math.max(0, this.popRow - dt * 2);
+    this.render();
+  }
+
+  render() {
+    const { score, mult, bar } = this.el;
+    score.textContent = fmt(this.total);
+    const m = this.mult * this.chase;
+    mult.textContent = `×${m}`;
+    mult.parentElement.classList.toggle('on', this.count >= 2);
+    mult.parentElement.dataset.level = String(Math.min(5, m));
+    bar.style.transform = `scaleX(${Math.max(0, this.comboT / COMBO_TIME)})`;
+  }
+
+  popup(label, pts, m) {
+    const d = document.createElement('div');
+    d.className = 'pop';
+    const row = Math.floor(this.popRow);
+    d.style.setProperty('--row', String(row));
+    d.innerHTML = `<span class="pl">${label}</span><span class="pp">+${fmt(pts)}</span>${m > 1 ? `<span class="pm">×${m}</span>` : ''}`;
+    const pops = this.el.popups;
+    while (pops.children.length >= 3) pops.firstChild.remove();
+    pops.appendChild(d);
+    this.popRow += 1;
+    setTimeout(() => d.remove(), 1400);
+  }
+
+  format(n = this.total) { return fmt(n); }
+}
