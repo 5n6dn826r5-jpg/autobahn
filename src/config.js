@@ -1,0 +1,62 @@
+// Alle Spielwerte an einer Stelle, damit sie nach Testrunden leicht angepasst werden können.
+// Einheiten: Meter, Sekunden, km/h (wo angegeben).
+
+export const ROAD = {
+  laneWidth: 3.75,          // deutsche Autobahn: 3,75 m pro Spur
+  lanes: 3,                 // immer 3 Spuren
+  shoulderRight: 3.0,       // Standstreifen rechts
+  shoulderLeft: 0.75,       // Randstreifen links bis zur Mittelleitplanke
+  dashLength: 6,            // Leitlinie: 6 m Strich ...
+  dashGap: 12,              // ... 12 m Lücke
+  viewDistance: 420,        // so weit nach vorn wird die Welt aufgebaut
+};
+
+export const SPEED = {
+  idleKmh: 80,              // Leerlauf vor dem ersten Wisch
+  startKmh: 120,            // Tempo zu Beginn einer Runde
+  maxKmh: 250,              // Tempo nach rampDistance
+  rampDistance: 10000,      // nach etwa 10 km ist maxKmh erreicht
+  accel: 6,                 // m/s² beim Hochbeschleunigen
+};
+
+export const STEER = {
+  baseTime: 0.42,           // Dauer Spurwechsel: Grundzeit ...
+  timePerMeter: 0.08,       // ... plus Zeit pro Meter (1 Spur ≈ 0,72 s, 2 Spuren ≈ 1 s)
+  yawFactor: 0.85,          // wie stark das Auto beim Wechsel schräg steht
+  rollFactor: 0.0012,       // leichte Seitenneigung (aus der Querbeschleunigung)
+  edgeBump: 2.2,            // Wackeln am Rand (m/s seitlicher Stoß)
+  swipeMinPx: 28,           // Mindestweg des Fingers für einen Wisch
+};
+
+export const TRAFFIC = {
+  speedKmh: 85,             // Tempo des Verkehrs (Etappe 1: alle gleich schnell)
+  spawnAhead: 300,          // Abstand, in dem neue Autos auftauchen (im Dunst)
+  gapStart: 36,             // Abstand zwischen Auto-Reihen zu Beginn
+  gapEnd: 30,               // Abstand bei vollem Tempo (dichter)
+  gapRandom: 0.55,          // zufälliger Zuschlag auf den Abstand (Anteil)
+  twoCarsStart: 0.12,       // Wahrscheinlichkeit für 2 Autos nebeneinander zu Beginn
+  twoCarsEnd: 0.5,          // ... bei vollem Tempo
+  emptyRow: 0.12,           // Wahrscheinlichkeit für eine leere Reihe
+  safeLaneShift: 0.35,      // wie oft die garantiert freie Spur wandert
+  jitter: 2.5,              // Versatz der Autos innerhalb einer Reihe (m)
+  despawnBehind: 30,        // hinter der Kamera entfernen
+};
+
+export const CAMERA = {
+  height: 10,               // etwa Hausdach-Höhe
+  back: 14,                 // Abstand hinter dem Auto
+  lookAhead: 10,            // Blickpunkt vor dem Auto
+  followX: 0.5,             // wie stark die Kamera seitlich mitgeht
+  followRate: 5,            // Glättung (höher = direkter)
+  fovMin: 66,               // Sichtfeld langsam
+  fovMax: 72,               // Sichtfeld bei Höchsttempo
+  minHalfWidth: 5.7,        // so viel Breite (m) soll auf Höhe des Autos sichtbar sein
+};
+
+export const CRASH = {
+  slowmo: 0.22,             // Zeitlupen-Faktor
+  slowmoTime: 0.9,          // Sekunden Zeitlupe (echte Zeit)
+  resetAfter: 2.2,          // Sekunden bis zum Neustart
+};
+
+export const kmh = (v) => v / 3.6;
