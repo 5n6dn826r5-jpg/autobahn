@@ -1,7 +1,7 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups } from './cars.js?v=20261214212501';
-import { applyCustom } from './custom.js?v=20261214212501';
+import { buildCar, setPlate, updatePopups } from './cars.js?v=20261214214058';
+import { applyCustom } from './custom.js?v=20261214214058';
 
 // Autos laut Konzept. shape = vorläufige Grundform, bis das echte Modell in Etappe 5 kommt.
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
