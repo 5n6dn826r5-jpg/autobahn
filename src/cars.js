@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214222215';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214222215';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214230054';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214230054';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,8 +27,8 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261214222215';
-import { drawPlate, randomPlate } from './plates.js?v=20261214222215';
+import { buildBody } from './carbody.js?v=20261214230054';
+import { drawPlate, randomPlate } from './plates.js?v=20261214230054';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -280,8 +280,10 @@ function tailVariant(t, W, sx, hw, tailY, tz0, tilt, add, tzAt) {
 }
 
 // Endrohre
+let pipeSink = null;     // sammelt beim Bau die Endrohre (für die Nitro-Flammen)
 function exhausts(add, xs, y, z, r, oval = false) {
   for (const x of xs) {
+    if (pipeSink) pipeSink.push({ x: oval ? x * 0.55 : x, y, z: z + 0.08, r: r * (oval ? 1.2 : 1) });
     const g = tube(r, 0.16, x, y, z);
     if (oval) g.scale(1.45, 1, 1).translate(x * -0.45, 0, 0);
     add('chrome', g);
@@ -347,6 +349,7 @@ const EXTRAS = {
     add('dark', rbox(W * 0.6, 0.03, 0.22, 0.012, 0, t.beltR + 0.07, zr - 0.2));
     const ex = new THREE.CylinderGeometry(0.09, 0.09, 0.14, 6).rotateX(Math.PI / 2).translate(0, t.clear + 0.28, zr - 0.02);
     add('chrome', ex);
+    if (pipeSink) pipeSink.push({ x: 0, y: t.clear + 0.28, z: zr + 0.06, r: 0.08 });
     add('dark', rbox(W * 0.8, 0.12, 0.12, 0.03, 0, t.clear + 0.07, zr - 0.04));
   },
   gtr({ t, W, zr, add, H }) {
@@ -521,7 +524,10 @@ function buildTemplate(typeName) {
     }
   }
   // Modell-Details
+  pipeSink = [];
   if (t.extras) EXTRAS[t.extras]({ t, W, L, H, zr, top, kink, rearZ, tailY, add, halfBelt });
+  const pipes = pipeSink.length ? pipeSink : [{ x: -W * 0.3, y: t.clear + 0.12, z: zr + 0.04, r: 0.045 }];
+  pipeSink = null;
 
   // Dachspoiler (Golf)
   if (t.spoiler) {
@@ -541,7 +547,7 @@ function buildTemplate(typeName) {
     });
     merged[k] = mergeGeometries(norm, false);
   }
-  return { merged, len: L, wid: W, platePos: [0, plateY, rearZ(plateY) + 0.0215] };
+  return { merged, len: L, wid: W, platePos: [0, plateY, rearZ(plateY) + 0.0215], pipes };
 }
 
 /** Baut ein Auto. Gibt { group, body, len, wid, ... } zurück. */
@@ -570,10 +576,75 @@ export function buildCar(typeName, color) {
   sh.renderOrder = 1;
   g.add(sh);
 
-  const car = { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes };
+  const car = { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes, pipes: tpl.pipes };
   attachPlate(car, tpl.platePos);
   if (CAR_TYPES[typeName].popups) attachPopups(car, CAR_TYPES[typeName], color);
   return car;
+}
+
+// Nitro: blaue Flammen aus den Endrohren (zwei Kegel übereinander, additiv)
+const flameOuter = new THREE.ConeGeometry(1, 1, 14, 1, true).translate(0, 0.5, 0).rotateX(Math.PI / 2);
+const flameInner = new THREE.ConeGeometry(0.55, 0.62, 12, 1, true).translate(0, 0.31, 0).rotateX(Math.PI / 2);
+const flameMat = (hex, op) => new THREE.MeshBasicMaterial({
+  color: hex, transparent: true, opacity: op, blending: THREE.AdditiveBlending,
+  depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false,
+});
+let glowTex = null;
+function nitroGlow() {
+  if (glowTex) return glowTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, 'rgba(220,240,255,1)');
+  grd.addColorStop(0.25, 'rgba(90,160,255,0.75)');
+  grd.addColorStop(1, 'rgba(30,80,255,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 64, 64);
+  glowTex = new THREE.CanvasTexture(c);
+  glowTex.colorSpace = THREE.SRGBColorSpace;
+  return glowTex;
+}
+export function attachNitro(car) {
+  if (car.nitro) return car.nitro;
+  const group = new THREE.Group();
+  const outer = flameMat(0x2f7dff, 0.8), inner = flameMat(0xcdeeff, 0.95);
+  const glowMat = new THREE.SpriteMaterial({ map: nitroGlow(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false, fog: false });
+  const parts = [];
+  for (const p of car.pipes || []) {
+    const o = new THREE.Mesh(flameOuter, outer);
+    const i = new THREE.Mesh(flameInner, inner);
+    const glow = new THREE.Sprite(glowMat);
+    glow.position.set(p.x, p.y, p.z + 0.05);
+    glow.renderOrder = 4;
+    for (const m of [o, i]) { m.position.set(p.x, p.y, p.z); m.renderOrder = 3; }
+    group.add(o, i, glow);
+    parts.push({ o, i, glow, r: Math.max(0.05, p.r) });
+  }
+  group.visible = false;
+  car.body.add(group);
+  car.nitro = { group, parts, outer, inner, glowMat, k: 0 };
+  return car.nitro;
+}
+/** k = Stärke 0..1, t = Zeit für das Flackern */
+export function setNitro(car, k, t) {
+  const n = car.nitro || attachNitro(car);
+  n.k = k;
+  n.group.visible = k > 0.01;
+  if (!n.group.visible) return;
+  n.parts.forEach((p, j) => {
+    const f = 0.8 + 0.2 * Math.sin(t * 57 + j * 2.1) + 0.12 * Math.sin(t * 131 + j);
+    const len = (0.5 + 0.55 * k) * f;
+    const r = p.r * (2.1 + 0.6 * k) * (0.92 + 0.1 * Math.sin(t * 83 + j));
+    p.o.scale.set(r, r, len);
+    p.i.scale.set(r, r, len * 0.95);
+    const gs = (0.32 + 0.22 * k) * (0.9 + 0.15 * Math.sin(t * 71 + j));
+    p.glow.scale.set(gs, gs, 1);
+  });
+  const op = Math.min(1, k * 1.4);
+  n.outer.opacity = 0.7 * op;
+  n.inner.opacity = 0.95 * op;
+  n.glowMat.opacity = 0.9 * op;
 }
 
 // Klappscheinwerfer (MX-5): Deckel mit Scharnier hinten, Lampe auf der Unterseite

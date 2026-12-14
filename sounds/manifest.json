@@ -65,6 +65,12 @@
   ],
   "rain": [
    "rain.wav"
+  ],
+  "nitro": [
+   "nitro.mp3"
+  ],
+  "nitro_loop": [
+   "nitro_loop.wav"
   ]
  }
 }

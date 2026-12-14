@@ -1,9 +1,10 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261214222215';
-import { CARS } from './garage.js?v=20261214222215';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261214222215';
-import { customFor, selOf, writeSave } from './save.js?v=20261214222215';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261214222215';
+import { ACTIONS } from './scoring.js?v=20261214230054';
+import { CARS } from './garage.js?v=20261214230054';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261214230054';
+import { customFor, selOf, writeSave } from './save.js?v=20261214230054';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261214230054';
+import { NITRO } from './config.js?v=20261214230054';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -79,6 +80,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
               <div class="carname" id="carname"></div>
               <button class="arrow r" aria-label="Nächstes Auto">${svg('right', 26)}</button>
             </div>
+            <div class="carspec" id="carspec"></div>
             <div class="carinfo" id="carinfo"></div>
             <button class="carbtn" id="carbtn"></button>
           </div>`;
@@ -91,6 +93,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
           garage.show(carIndex, dir, selOf(customFor(save, c.key, c.paint)), save.plate);
           body.querySelectorAll('.cardots i').forEach((d, k) => d.classList.toggle('on', k === carIndex));
           body.querySelector('#carname').textContent = c.name;
+          const dec = (n) => String(n).replace('.', ',');
+          body.querySelector('#carspec').innerHTML = `<span class="cv">${c.variant}</span>`
+            + `<span class="cs"><b>${c.ps}</b> PS</span><span class="cs"><b>${dec(c.t100)}</b> s auf 100</span><span class="cs"><b>${c.vmax}</b> km/h</span>`;
           const own = save.cars.owned.includes(c.key);
           const sel = save.cars.selected === c.key;
           const missing = Math.max(0, c.price - save.coins);
@@ -131,7 +136,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
       body() {
         return `<div class="stagearea" id="carstage"></div>
           <div class="carpanel shoppanel">
-            <div class="cats" role="tablist">${SHOP_CATS.map((c) => `<button role="tab" data-cat="${c.key}">${c.name}</button>`).join('')}</div>
+            <div class="cats" role="tablist">${SHOP_CATS.map((c) => `<button role="tab" data-cat="${c.key}">${c.name}</button>`).join('')}<button role="tab" data-cat="nitro" class="ncat">Nitro</button></div>
             <div class="swatches" id="swatches"></div>
             <div class="carname small" id="optname"></div>
             <button class="carbtn" id="shopbtn"></button>
@@ -144,10 +149,25 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
         garage.show(CARS.indexOf(car), 1, preview, save.plate, true);
         let cat = SHOP_CATS[0];
         let pick = custom[cat.key].sel;
+        const NCAT = { key: 'nitro', name: 'Nitro' };
+        const PACKS = [{ n: 1, price: NITRO.price }, { n: NITRO.pack, price: NITRO.packPrice }];
+        let pack = PACKS[1];
         const btn = body.querySelector('#shopbtn');
         const render = () => {
           body.querySelectorAll('.cats button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.cat === cat.key)));
           const sw = body.querySelector('#swatches');
+          garage.nitroPreview(cat === NCAT);
+          if (cat === NCAT) {
+            // Nitro-Kanister: gelten für alle Autos
+            sw.innerHTML = PACKS.map((p) => `<button class="pack${p === pack ? ' on' : ''}" data-pack="${p.n}">`
+              + `<span class="pn">${p.n}×</span><span class="pc">${COIN}${fmt(p.price)}</span>${p.n > 1 ? '<span class="pt">1 gratis</span>' : ''}</button>`).join('');
+            body.querySelector('#optname').textContent = `Im Vorrat: ${save.nitro || 0} · je ${String(NITRO.time).replace('.', ',')} s Schub, Punkte ×${NITRO.scoreMult}`;
+            btn.className = 'carbtn';
+            btn.disabled = false;
+            if (save.coins < pack.price) { btn.innerHTML = `${svg('lock', 18)}noch ${fmt(pack.price - save.coins)} Münzen`; btn.disabled = true; }
+            else { btn.innerHTML = `Kaufen ${COIN}${fmt(pack.price)}`; btn.classList.add('buy'); }
+            return;
+          }
           sw.innerHTML = cat.options.map(([k, name, hex]) => {
             const owned = custom[cat.key].owned.includes(k);
             const color = hex === null ? 'transparent' : `#${hex.toString(16).padStart(6, '0')}`;
@@ -169,13 +189,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
           const b = e.target.closest('button[data-cat]');
           if (!b) return;
           // Vorschau der anderen Kategorie auf das Gespeicherte zurück
-          preview[cat.key] = custom[cat.key].sel;
-          cat = SHOP_CATS.find((c) => c.key === b.dataset.cat);
-          pick = custom[cat.key].sel;
+          if (cat !== NCAT) preview[cat.key] = custom[cat.key].sel;
+          cat = b.dataset.cat === 'nitro' ? NCAT : SHOP_CATS.find((c) => c.key === b.dataset.cat);
+          if (cat !== NCAT) pick = custom[cat.key].sel;
           render();
           sound.play('tap', { gain: 0.4 });
         });
         body.querySelector('#swatches').addEventListener('click', (e) => {
+          const pb = e.target.closest('button[data-pack]');
+          if (pb) { pack = PACKS.find((p) => p.n === Number(pb.dataset.pack)); render(); sound.play('tap', { gain: 0.4 }); return; }
           const b = e.target.closest('button[data-k]');
           if (!b) return;
           pick = b.dataset.k;
@@ -183,6 +205,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
           sound.play('tap', { gain: 0.4 });
         });
         btn.addEventListener('click', () => {
+          if (cat === NCAT) {
+            if (save.coins < pack.price) return;
+            save.coins -= pack.price;
+            save.nitro = (save.nitro || 0) + pack.n;
+            writeSave(save);
+            sound.play('coins');
+            refresh();
+            render();
+            return;
+          }
           const slot = custom[cat.key];
           if (!slot.owned.includes(pick)) {
             if (save.coins < cat.price) return;
@@ -334,6 +366,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
   function open(name) {
     const s = screens[name];
     openName = name;
+    garage.nitroPreview(false);
     screen.className = `open s-${name}${name === 'garage' || name === 'shop' ? ' view3d' : ''}`;
     screen.querySelector('.hc').hidden = !(name === 'garage' || name === 'shop');
     stage.classList.add('menu');

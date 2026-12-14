@@ -1,22 +1,25 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups } from './cars.js?v=20261214222215';
-import { applyCustom } from './custom.js?v=20261214222215';
+import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261214230054';
+import { applyCustom } from './custom.js?v=20261214230054';
 
-// Autos laut Konzept. shape = vorläufige Grundform, bis das echte Modell in Etappe 5 kommt.
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
+// Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
+// (Ausnahmen: Golf als normales Startauto, E60 als M5 mit Werksoption ohne Abregelung).
+// ps = Leistung, t100 = 0–100 km/h in s, vmax = Höchstgeschwindigkeit, tacho = Ende der Tachoskala.
+// Reihenfolge und Preis nach Tempo: wer schneller ist, kostet mehr.
 export const CARS = [
-  { key: 'golf', name: 'VW Golf', price: 0, shape: 'golf', model: true, paint: 'blau' },
-  { key: 'mx5', name: 'Mazda MX-5', price: 1000, shape: 'mx5', model: true, paint: 'rot' },
-  { key: 'rs6', name: 'Audi RS6', price: 1500, shape: 'rs6', model: true, paint: 'nardo' },
-  { key: 'gt63', name: 'Mercedes-AMG GT 63', price: 3000, shape: 'gt63', model: true, paint: 'silber' },
-  { key: 'm3', name: 'BMW M3 Competition', price: 4000, shape: 'm3', model: true, paint: 'gruen' },
-  { key: 'urus', name: 'Lamborghini Urus', price: 5000, shape: 'urus', model: true, paint: 'gelb' },
-  { key: 'hellcat', name: 'Dodge Challenger Hellcat', price: 6000, shape: 'hellcat', model: true, paint: 'violett' },
-  { key: 'gt3rs', name: 'Porsche 911 GT3 RS', price: 8000, shape: 'gt3rs', model: true, paint: 'weiss' },
-  { key: 'gtr', name: 'Nissan GT-R R35', price: 10000, shape: 'gtr', model: true, paint: 'silber' },
-  { key: 'aventador', name: 'Lamborghini Aventador', price: 12000, shape: 'aventador', model: true, paint: 'orange' },
-  { key: 'e60', name: 'BMW E60', price: 20000, shape: 'e60', model: true, paint: 'schwarz' },
+  { key: 'golf', name: 'VW Golf', variant: 'Golf 8 · 1.0 TSI', ps: 110, t100: 10.2, vmax: 202, tacho: 240, price: 0, shape: 'golf', model: true, paint: 'blau' },
+  { key: 'mx5', name: 'Mazda MX-5', variant: 'NA · 1.8 16V', ps: 131, t100: 8.7, vmax: 197, tacho: 240, price: 1000, shape: 'mx5', model: true, paint: 'rot' },
+  { key: 'm3', name: 'BMW M3 Competition', variant: 'G80 · M xDrive', ps: 530, t100: 3.5, vmax: 250, tacho: 330, price: 2500, shape: 'm3', model: true, paint: 'gruen' },
+  { key: 'rs6', name: 'Audi RS6', variant: 'Avant performance', ps: 630, t100: 3.4, vmax: 280, tacho: 320, price: 4000, shape: 'rs6', model: true, paint: 'nardo' },
+  { key: 'gt3rs', name: 'Porsche 911 GT3 RS', variant: '992', ps: 525, t100: 3.2, vmax: 296, tacho: 330, price: 6000, shape: 'gt3rs', model: true, paint: 'weiss' },
+  { key: 'e60', name: 'BMW E60', variant: 'M5 · V10', ps: 507, t100: 4.7, vmax: 305, tacho: 330, price: 8000, shape: 'e60', model: true, paint: 'schwarz' },
+  { key: 'urus', name: 'Lamborghini Urus', variant: 'SE Performante', ps: 812, t100: 3.3, vmax: 312, tacho: 360, price: 10000, shape: 'urus', model: true, paint: 'gelb' },
+  { key: 'gt63', name: 'Mercedes-AMG GT 63', variant: 'S 4MATIC+ 4-Türer', ps: 639, t100: 3.2, vmax: 315, tacho: 360, price: 12000, shape: 'gt63', model: true, paint: 'silber' },
+  { key: 'gtr', name: 'Nissan GT-R R35', variant: 'Nismo', ps: 600, t100: 2.8, vmax: 315, tacho: 340, price: 14000, shape: 'gtr', model: true, paint: 'silber' },
+  { key: 'hellcat', name: 'Dodge Challenger Hellcat', variant: 'SRT Redeye', ps: 808, t100: 3.6, vmax: 327, tacho: 360, price: 17000, shape: 'hellcat', model: true, paint: 'violett' },
+  { key: 'aventador', name: 'Lamborghini Aventador', variant: 'LP 780-4 Ultimae', ps: 780, t100: 2.8, vmax: 355, tacho: 400, price: 20000, shape: 'aventador', model: true, paint: 'orange' },
 ];
 export const carByKey = (k) => CARS.find((c) => c.key === k) || CARS[0];
 
@@ -146,6 +149,12 @@ export class Garage {
 
   setPlate(p) { if (this.car) setPlate(this.car, p); }
 
+  /** Shop: Nitro-Flammen an den Endrohren zeigen */
+  nitroPreview(on) {
+    this.nitroOn = on;
+    if (!on && this.car && this.car.nitro) setNitro(this.car, 0, 0);
+  }
+
   drag(dxPx) {
     const d = (dxPx / Math.max(1, this.w)) * Math.PI * 1.6;
     this.angle += d;
@@ -156,6 +165,7 @@ export class Garage {
     // Klappscheinwerfer im Wechsel auf und zu
     this.popT = (this.popT || 0) + dt;
     if (this.car) updatePopups(this.car, dt, (this.popT % 5.6) > 1.2 && (this.popT % 5.6) < 4.2 ? 1 : 0);
+    if (this.car && this.nitroOn) setNitro(this.car, 0.85 + 0.15 * Math.sin(this.popT * 3), this.popT);
     if (!this.dragging) {
       this.spin *= Math.exp(-2.5 * dt);
       const auto = 0.25;                                     // langsames Drehen von selbst

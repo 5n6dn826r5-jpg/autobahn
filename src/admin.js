@@ -1,9 +1,9 @@
 // Admin-Modus „Leitstelle“: im Stil der LED-Anzeigen über der Autobahn.
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
-import { TRAFFIC, SPEED, kmh } from './config.js?v=20261214222215';
-import { writeSave } from './save.js?v=20261214222215';
-import { CARS } from './garage.js?v=20261214222215';
-import { SHOP_CATS } from './custom.js?v=20261214222215';
+import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261214230054';
+import { writeSave } from './save.js?v=20261214230054';
+import { CARS } from './garage.js?v=20261214230054';
+import { SHOP_CATS } from './custom.js?v=20261214230054';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);
@@ -118,6 +118,8 @@ export function createAdmin(stage, g) {
         <section><h3>SPIELSTAND</h3>
           <div class="row"><span>Münzen</span><output id="acoins">0</output></div>
           <div class="btns"><button data-a="c1">+1.000</button><button data-a="c10">+10.000</button><button data-a="c0">auf 0</button></div>
+          <div class="row"><span>Nitro-Kanister</span><output id="anitro">0</output></div>
+          <div class="btns"><button data-a="n10">+10 Nitro</button><button data-a="n0">Nitro auf 0</button></div>
           <div class="btns"><button data-a="unlock">Alles freischalten</button><button data-a="lock">Käufe zurücksetzen</button></div>
           <div class="btns"><button data-a="wipe">Rekord und Liste löschen</button></div>
           <div class="btns"><button data-a="export">Spielstand sichern</button><button data-a="import">Spielstand laden</button></div>
@@ -130,7 +132,12 @@ export function createAdmin(stage, g) {
   const stats = el('<div id="admstats" aria-hidden="true"></div>');
   stage.appendChild(stats);
   const fmt = (n) => Math.round(n).toLocaleString('de-DE');
-  const refresh = () => { panel.querySelector('#acoins').textContent = fmt(save.coins); g.ui.refresh(); };
+  const refresh = () => {
+    panel.querySelector('#acoins').textContent = fmt(save.coins);
+    panel.querySelector('#anitro').textContent = fmt(save.nitro || 0);
+    g.ui.refresh();
+    if (g.refreshNitro) g.refreshNitro();
+  };
 
   function show(on) {
     A.open = on;
@@ -189,6 +196,8 @@ export function createAdmin(stage, g) {
     else if (a === 'c1') { save.coins += 1000; writeSave(save); refresh(); }
     else if (a === 'c10') { save.coins += 10000; writeSave(save); refresh(); }
     else if (a === 'c0') { save.coins = 0; writeSave(save); refresh(); }
+    else if (a === 'n10') { save.nitro = (save.nitro || 0) + 10; writeSave(save); refresh(); }
+    else if (a === 'n0') { save.nitro = 0; writeSave(save); refresh(); }
     else if (a === 'unlock') {
       save.cars.owned = CARS.map((c) => c.key);
       for (const c of CARS) {
@@ -231,7 +240,7 @@ export function createAdmin(stage, g) {
     if (s.mode !== 'idle') g.toIdle();
     g.startRun();
     s.distance = km * 1000;
-    s.speed = kmh(SPEED.startKmh + (SPEED.maxKmh - SPEED.startKmh) * Math.min(1, s.distance / SPEED.rampDistance));
+    s.speed = kmh(paceKmh(s.distance, s.car));
     if (km >= 5) g.features.nextZoneR = s.scroll + 1300;
   }
 

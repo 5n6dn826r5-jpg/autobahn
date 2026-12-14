@@ -1,29 +1,30 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214222215';
-import { createWorld, laneX } from './world.js?v=20261214222215';
-import { Player } from './player.js?v=20261214222215';
-import { Traffic } from './traffic.js?v=20261214222215';
-import { ChaseCamera } from './camera.js?v=20261214222215';
-import { createInput } from './input.js?v=20261214222215';
-import { Features } from './features.js?v=20261214222215';
-import { Score } from './scoring.js?v=20261214222215';
-import { Police } from './police.js?v=20261214222215';
-import { Particles } from './particles.js?v=20261214222215';
-import { damageCar } from './damage.js?v=20261214222215';
-import { RAIL_INNER } from './world.js?v=20261214222215';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261214222215';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261214222215';
-import { createAdmin } from './admin.js?v=20261214222215';
-import { applyCustom } from './custom.js?v=20261214222215';
-import { setPlate, updatePopups, tailMaterial } from './cars.js?v=20261214222215';
-import { Weather } from './weather.js?v=20261214222215';
-import { createUI } from './ui.js?v=20261214222215';
-import { Overlay } from './overlay.js?v=20261214222215';
-import { Skidmarks } from './skidmarks.js?v=20261214222215';
-import { Garage, carByKey } from './garage.js?v=20261214222215';
-import { Sound } from './audio.js?v=20261214222215';
-import { Music } from './music.js?v=20261214222215';
+import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261214230054';
+import { createWorld, laneX } from './world.js?v=20261214230054';
+import { Player } from './player.js?v=20261214230054';
+import { Traffic } from './traffic.js?v=20261214230054';
+import { ChaseCamera } from './camera.js?v=20261214230054';
+import { createInput } from './input.js?v=20261214230054';
+import { Features } from './features.js?v=20261214230054';
+import { Score } from './scoring.js?v=20261214230054';
+import { Police } from './police.js?v=20261214230054';
+import { Particles } from './particles.js?v=20261214230054';
+import { damageCar } from './damage.js?v=20261214230054';
+import { RAIL_INNER } from './world.js?v=20261214230054';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261214230054';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261214230054';
+import { createAdmin } from './admin.js?v=20261214230054';
+import { applyCustom } from './custom.js?v=20261214230054';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261214230054';
+import { Tacho } from './tacho.js?v=20261214230054';
+import { Weather } from './weather.js?v=20261214230054';
+import { createUI } from './ui.js?v=20261214230054';
+import { Overlay } from './overlay.js?v=20261214230054';
+import { Skidmarks } from './skidmarks.js?v=20261214230054';
+import { Garage, carByKey } from './garage.js?v=20261214230054';
+import { Sound } from './audio.js?v=20261214230054';
+import { Music } from './music.js?v=20261214230054';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -33,7 +34,9 @@ const hud = {
   crash: $('#crash'), crashScore: $('#crashScore'),
   dots: [...document.querySelectorAll('#dots i')], chasebar: $('#chasebar'), chasefill: $('#chasefill'),
   chasetime: $('#chasetime'), glow: $('#glow'), banner: $('#banner'), shoulder: $('#shoulder'), shoulderT: $('#shoulderT'),
+  dash: $('#dash'), nitroBtn: $('#nitrobtn'), nitroCount: $('#nitrocount'), nitroRing: document.querySelector('#nitrobtn .nring'),
 };
+const tacho = new Tacho($('#tacho'));
 loadSignFont();
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -71,7 +74,10 @@ const garage = new Garage(scene.environment);
 function applyPlayerCar() {
   const c = carByKey(save.cars.selected);
   const sel = selOf(customFor(save, c.key, c.paint));
-  player.setCar(c.shape, (car) => { applyCustom(car, sel); setPlate(car, save.plate); });
+  player.setCar(c.shape, (car) => { applyCustom(car, sel); setPlate(car, save.plate); attachNitro(car); });
+  state.car = c;
+  state.vmax = c.vmax;
+  tacho.setCar(c);
 }
 loadSignFont().then(applyPlayerCar);
 
@@ -104,7 +110,46 @@ const state = {
   time: 0,
   slowT: 0,              // kurze Zeitlupe (Haarscharf)
   result: null,          // Daten für die Ergebnis-Karte
+  car: carByKey(save.cars.selected),   // Fahrleistungen deines Autos (garage.js)
+  vmax: carByKey(save.cars.selected).vmax,
+  nitroT: 0,             // verbleibende Nitro-Zeit (s)
+  nitroK: 0,             // Stärke der Flammen und Effekte (geglättet)
 };
+
+// Nitro: ein Kanister = NITRO.time Sekunden mehr Schub, Punkte ×2
+function refreshNitro() {
+  const n = save.nitro || 0;
+  hud.nitroCount.textContent = n > 99 ? '99+' : String(n);
+  hud.nitroBtn.classList.toggle('empty', n <= 0 && state.nitroT <= 0);
+}
+function fireNitro() {
+  if (state.mode !== 'run' || state.nitroT > 0 || ui.sheetOpen || ui.resultOpen) return;
+  if ((save.nitro || 0) <= 0) { banner('Kein Nitro – im Shop kaufen'); sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
+  save.nitro--;
+  writeSave(save);
+  state.nitroT = NITRO.time;
+  score.nitro = NITRO.scoreMult;
+  score.render();
+  hud.nitroBtn.classList.add('on');
+  refreshNitro();
+  sound.play('nitro', { gain: 0.95 });
+  overlay.doFlash(0.18);
+  vib([20, 30, 40]);
+}
+function nitroEnd() {
+  state.nitroT = 0;
+  score.nitro = 1;
+  score.render();
+  hud.nitroBtn.classList.remove('on');
+  refreshNitro();
+}
+hud.nitroBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); sound.unlock(); fireNitro(); });
+hud.nitroBtn.addEventListener('click', (e) => e.preventDefault());
+window.addEventListener('keydown', (e) => {
+  if (e.repeat || (e.target && e.target.closest && e.target.closest('input, textarea, select'))) return;
+  if (e.key === 'n' || e.key === 'N' || e.key === 'Shift' || e.key === ' ') fireNitro();
+});
+refreshNitro();
 
 // Spurwechsel erkennen: Überfahren einer Leitlinie bzw. der Randlinie zum Standstreifen
 const BOUNDS = [-ROAD.laneWidth / 2, ROAD.laneWidth / 2, ROAD.laneWidth * 1.5];
@@ -226,6 +271,10 @@ function updatePolice(dt) {
 }
 
 function toIdle() {
+  if (state.nitroT > 0) nitroEnd();
+  state.nitroK = 0;
+  setNitro(player.car, 0, 0);
+  hud.dash.classList.remove('show');
   state.mode = 'idle';
   dragSum = 0;
   state.speed = kmh(SPEED.idleKmh);
@@ -271,6 +320,8 @@ function startRun() {
   hud.hint.classList.remove('show');
   hud.title.classList.remove('show');
   hud.top.classList.add('show');
+  hud.dash.classList.add('show');
+  refreshNitro();
   ui.showIdle(false);
   weather.startRun();
   sound.play('start', { gain: 0.8 });
@@ -288,7 +339,7 @@ features.on('closure', (z) => traffic.purgeLane(z.lane, z.r0 - state.scroll, sta
 let keys = { left: false, right: false };
 let dragSum = 0;
 // Ton freischalten: Browser erlauben Ton erst nach einer Berührung
-for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) window.addEventListener(ev, () => sound.unlock(), { passive: true });
+for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(ev, () => sound.unlock(), { passive: true });
 
 createInput(stage, {
   onDown() { sound.unlock(); },
@@ -306,8 +357,11 @@ createInput(stage, {
 });
 
 const fmtKm = (m) => (m / 1000).toFixed(1).replace('.', ',');
+// 0..1 für Sichtfeld und Tempostreifen (absolut, damit schnelle Autos schneller wirken); Nitro legt drauf
+const speedFrac = () => Math.max(0, Math.min(1, (state.speed * 3.6 - 140) / 200)) + state.nitroK * 0.8;
 
 function endRun(title = 'Crash') {
+  if (state.nitroT > 0) nitroEnd();
   state.mode = 'crash';
   state.crashT = 0;
   hud.crash.querySelector('.ct').textContent = title;
@@ -329,6 +383,7 @@ function showResult() {
   r.shown = true;
   hud.crash.classList.remove('show');
   hud.top.classList.remove('show');
+  hud.dash.classList.remove('show');
   hud.banner.classList.remove('show');
   ui.showResult(r, () => { sound.play('tap', { gain: 0.6 }); toIdle(); });
   if (r.coins > 0) sound.play('coins', { delay: 0.35 });
@@ -495,6 +550,7 @@ function handleEvents(events) {
       if (ev.minGap < 0.25) score.action('haarscharf');
       else if (ev.minGap < 0.9) score.action('knapp');
       if (ev.minGap < 0.9) addDot();
+      if (ev.sab) score.action('draengler');
       if (ev.right && ev.minGap < 0.9 && ev.e.x < laneX(ROAD.lanes - 1) + 1) score.action('rechts');
       if (ev.elephant && !elephantsDone.has(ev.elephant)) {
         elephantsDone.add(ev.elephant);
@@ -514,8 +570,26 @@ function step(dt) {
   state.time += dt;
   const progress = Math.min(1, state.distance / SPEED.rampDistance);
   if (state.mode === 'run') {
-    const target = kmh(SPEED.startKmh + (SPEED.maxKmh - SPEED.startKmh) * progress);
-    state.speed = Math.min(target, state.speed + SPEED.accel * dt);
+    // Zieltempo: Tempo-Kurve nach Strecke, begrenzt durch die Vmax deines Autos; Nitro legt drauf
+    const car = state.car;
+    let lim = kmh(car.vmax);
+    let target = kmh(paceKmh(state.distance, car));
+    let aMul = 1;
+    if (state.nitroT > 0) {
+      state.nitroT = Math.max(0, state.nitroT - dt);
+      lim *= 1 + NITRO.overVmax;
+      target = Math.min(lim, target + kmh(NITRO.plusKmh));
+      aMul = NITRO.accelMult;
+      if (state.nitroT === 0) nitroEnd();
+    }
+    if (state.speed < target) {
+      // Beschleunigung aus der echten 0–100-Zeit, nimmt zur Vmax hin ab
+      const a0 = (100 / 3.6) / car.t100 * SPEED.accelFactor * aMul;
+      const fall = Math.max(0.08, 1 - (state.speed / lim) ** 2);
+      state.speed = Math.min(target, state.speed + a0 * fall * dt);
+    } else {
+      state.speed = Math.max(target, state.speed - SPEED.decel * dt);
+    }
     state.distance += state.speed * dt;
     score.distance(state.speed * dt);
   } else if (state.mode === 'idle') {
@@ -535,6 +609,8 @@ function step(dt) {
     player.drag(kd * STEER.keySpeed * dt);
   }
   player.update(dt, state.speed);
+  state.nitroK += ((state.nitroT > 0 ? 1 : 0) - state.nitroK) * (1 - Math.exp(-(state.nitroT > 0 ? 14 : 5) * dt));
+  setNitro(player.car, state.nitroK, state.time);
   features.update(dt, rP, state.time);
   fx.update(dt, state.speed);
   skid.update(dt, player, rP);
@@ -545,7 +621,7 @@ function step(dt) {
   const events = traffic.update(dt, {
     playerSpeed: state.speed, progress, spawning: run, closed: features.closedLanes(),
     zones: features.zones.filter((z) => !z.passed),
-    allowTruck: run && d > 1000, allowChanger: run && d > 1000, allowElephant: run && d > 4000,
+    allowTruck: run && d > 1000, allowChanger: run && d > 600, allowSabotage: run && d > 1200, allowElephant: run && d > 4000,
     features, rP, player, scoring: run,
   });
 
@@ -587,7 +663,7 @@ function adaptQuality(real) {
 // Admin-Modus „Leitstelle“
 const admin = createAdmin(stage, {
   save, state, police, traffic, features, ui, renderer, customFor, weather,
-  startRun, toIdle, startChase, endChase: () => { endChase(); banner('Polizei aus'); }, applyPlayerCar, renderNow: () => renderNow(),
+  refreshNitro, startRun, toIdle, startChase, endChase: () => { endChase(); banner('Polizei aus'); }, applyPlayerCar, renderNow: () => renderNow(),
   importSave: (d) => { importData(save, d); applyPlayerCar(); ui.refresh(); },
 });
 
@@ -601,7 +677,8 @@ renderer.setAnimationLoop(() => {
   admin.frame(real);
   // Musik: Spannung wächst mit der Strecke, Polizei und hohem Multiplikator
   const runMode = state.mode === 'run' && !ui.screen;
-  const tension = Math.min(1, 0.12 + 0.75 * Math.min(1, state.distance / 10000) + (score.mult >= 4 ? 0.08 : 0) + (police.active ? 0.25 : 0));
+  const tension = Math.min(1, 0.2 + 0.7 * Math.min(1, state.distance / 8000) + 0.15 * Math.max(0, Math.min(1, (state.speed * 3.6 - 150) / 200))
+    + (score.mult >= 4 ? 0.08 : 0) + (police.active ? 0.25 : 0) + state.nitroK * 0.15);
   music.update(real, { mode: runMode ? 'run' : state.mode === 'crash' ? 'crash' : 'menu', intensity: runMode ? tension : 0, chase: police.active });
   // Fotomodus: Spiel steht, Kamera frei
   if (admin.photo) {
@@ -635,7 +712,7 @@ renderer.setAnimationLoop(() => {
     dt -= h;
   }
 
-  const frac = Math.max(0, Math.min(1, (state.speed * 3.6 - SPEED.startKmh) / (SPEED.maxKmh - SPEED.startKmh)));
+  const frac = speedFrac();
   if (state.mode === 'crash') chase.updateCrash(real, player, state.crashT);
   else chase.update(real, player.x, frac);
   world.update(state.scroll, chase.cam, chase.x);
@@ -645,6 +722,8 @@ renderer.setAnimationLoop(() => {
   adaptQuality(real);
 
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
+  if (state.mode !== 'idle') tacho.update(state.speed * 3.6, state.nitroT > 0, real);
+  if (state.nitroT > 0) hud.nitroRing.setAttribute('stroke-dashoffset', (1000 * (1 - state.nitroT / NITRO.time)).toFixed(0));
   if (pol.bannerT > 0) { pol.bannerT -= real; if (pol.bannerT <= 0) hud.banner.classList.remove('show'); }
   overlay.update(real, frac, state.mode === 'run');
   updateSound(real, frac);
@@ -684,11 +763,13 @@ let blinkOn = false, sirenPrev = 0;
 function updateSound(real, frac) {
   if (!sound.ready) return;
   const run = state.mode === 'run', crashMode = state.mode === 'crash';
-  const sp = state.speed / kmh(SPEED.maxKmh);
+  const sp = state.speed / kmh(state.vmax || 250);
   const fade = crashMode ? Math.max(0, 1 - state.crashT * 1.5) : 1;
   sound.loop('engine').set(0.7 + sp * 0.85, (run ? 0.13 : 0.07) * fade);
   sound.loop('rain').set(1, weather.rain * 0.55);
-  sound.loop('wind').set(0.85 + sp * 0.4, (0.05 + sp * 0.32) * (crashMode ? Math.max(0, 1 - state.crashT) : 1));
+  const ws = Math.min(1.3, state.speed / kmh(300));
+  sound.loop('nitro_loop').set(0.9 + state.nitroK * 0.2, state.nitroK * 0.5 * fade);
+  sound.loop('wind').set(0.85 + ws * 0.4, (0.05 + ws * 0.32) * (crashMode ? Math.max(0, 1 - state.crashT) : 1));
   // Martinshorn: lauter, je näher, Tonhöhe nach Annäherung (Doppler)
   if (police.active && run) {
     const d = police.nearest(player);
@@ -726,10 +807,10 @@ function renderNow() {
   }
   chase.snap(player.x);
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
-  const frac = Math.max(0, Math.min(1, (state.speed * 3.6 - SPEED.startKmh) / (SPEED.maxKmh - SPEED.startKmh)));
+  const frac = speedFrac();
   chase.update(1 / 60, player.x, frac);
   world.update(state.scroll, chase.cam, chase.x);
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow } });
+Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar } });

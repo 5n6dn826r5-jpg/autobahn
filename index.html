@@ -12,8 +12,8 @@
   <link rel="icon" href="icons/favicon.ico" sizes="48x48">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="manifest" href="manifest.webmanifest?v=20261214222215">
-  <link rel="stylesheet" href="style.css?v=20261214222215">
+  <link rel="manifest" href="manifest.webmanifest?v=20261214230054">
+  <link rel="stylesheet" href="style.css?v=20261214230054">
   <script type="importmap">
   {
     "imports": {
@@ -32,6 +32,18 @@
       <div id="dots"><i></i><i></i><i></i></div>
       <div id="chasebar"><span class="cl">Polizei</span><span class="cb"><span id="chasefill"></span></span><span id="chasetime">30</span></div>
     </div>
+    <div id="dash">
+      <div id="tacho"></div>
+      <button id="nitrobtn" data-ui aria-label="Nitro zünden">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="45" class="nbg"/>
+          <circle cx="50" cy="50" r="45" class="nring" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+          <g class="ncan"><rect x="40" y="27" width="20" height="40" rx="7"/><rect x="45" y="20" width="10" height="8" rx="2"/><path d="M44 38h12M44 46h12"/></g>
+          <text x="50" y="86" class="nlbl">N<tspan dy="3" class="nsub">2</tspan><tspan dy="-3">O</tspan></text>
+        </svg>
+        <span id="nitrocount">0</span>
+      </button>
+    </div>
     <div id="glow"></div>
     <div id="banner"></div>
     <div id="shoulder"><div class="st">Standstreifen</div><div id="shoulderT">5,000</div></div>
@@ -43,6 +55,6 @@
     <div id="crash"><div class="ct">Crash</div><div id="crashScore"></div></div>
     <div id="loader"><img src="brand/wordmark-white.svg" alt="AUTOBAHN"></div>
   </div>
-  <script type="module" src="src/main.js?v=20261214222215"></script>
+  <script type="module" src="src/main.js?v=20261214230054"></script>
 </body>
 </html>

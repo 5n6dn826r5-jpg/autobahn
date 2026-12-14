@@ -1,11 +1,12 @@
 // Spielstand im Browser-Speicher: Rekord, Münzen, beste Runden, Einstellungen.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261214222215';
-import { defaultCustom } from './custom.js?v=20261214222215';
+import { randomPlate } from './plates.js?v=20261214230054';
+import { defaultCustom } from './custom.js?v=20261214230054';
 
 const KEY = 'autobahn.save';
 const VERSION = 2;          // 2: Kennzeichen, Autos, Optik je Auto
+const NITRO_GIFT = 3;       // Kanister zum Ausprobieren (auch für alte Spielstände)
 
 function fresh() {
   return {
@@ -17,6 +18,7 @@ function fresh() {
     plate: randomPlate(),
     cars: { owned: ['golf'], selected: 'golf' },
     custom: {},                                 // je Auto: { paint, rims, tint, glow } mit owned und sel
+    nitro: NITRO_GIFT,                          // Nitro-Kanister
   };
 }
 
@@ -41,6 +43,7 @@ function migrate(d) {
       selected: typeof d.cars?.selected === 'string' ? d.cars.selected : 'golf',
     },
     custom: d.custom && typeof d.custom === 'object' ? d.custom : {},
+    nitro: Number.isFinite(d.nitro) ? Math.max(0, Math.min(999, Math.floor(d.nitro))) : NITRO_GIFT,
     admin: d.admin && typeof d.admin.pin === 'string' ? { pin: d.admin.pin } : {},
   };
 }

@@ -17,6 +17,7 @@ export const ACTIONS = {
   ausfahrt:    { label: 'Ausfahrt', pts: 500, flat: true },
   rausch:      { label: 'Ausfahrt im Rausch', pts: 1000, flat: true },
   meister:     { label: 'Combo-Meister', pts: 1000, flat: true },
+  draengler:   { label: 'Drängler ausgewichen', pts: 300 },
   abgehaengt:  { label: 'Polizei abgehängt', pts: 2000 },
   gecrasht:    { label: 'Polizei gecrasht', pts: 1500 },
   ausgetrickst:{ label: 'Polizei ausgetrickst', pts: 300 },
@@ -41,6 +42,7 @@ export class Score {
     this.earned = {};        // Punkte je Aktion (für die Ergebnis-Karte)
     this.distPts = 0;
     this.chase = 1;          // Polizei-Verfolgung (Etappe 3): x2
+    this.nitro = 1;          // Nitro: x2
     this.rows = [];          // belegte Zeilen der Einblendungen
     this.render();
   }
@@ -59,7 +61,7 @@ export class Score {
     } else {
       this.count++;
       this.comboT = COMBO_TIME;
-      m = this.mult * this.chase;
+      m = this.mult * this.chase * this.nitro;
       pts = a.pts * m;
     }
     this.total += pts;
@@ -79,8 +81,8 @@ export class Score {
     this.distAcc += m;
     while (this.distAcc >= 100) {
       this.distAcc -= 100;
-      this.total += 10;
-      this.distPts += 10;
+      this.total += 10 * this.nitro;
+      this.distPts += 10 * this.nitro;
     }
   }
 
@@ -98,10 +100,10 @@ export class Score {
   render() {
     const { score, mult, bar } = this.el;
     score.textContent = fmt(this.total);
-    const m = this.mult * this.chase;
+    const m = this.mult * this.chase * this.nitro;
     mult.textContent = `×${m}`;
     const wrap = mult.parentElement;
-    wrap.classList.toggle('on', this.count >= 2);
+    wrap.classList.toggle('on', this.count >= 2 || this.nitro > 1);
     const level = String(Math.min(5, m));
     if (wrap.dataset.level !== level) {
       // kurzer Puls bei jeder neuen Stufe
@@ -109,6 +111,7 @@ export class Score {
       wrap.dataset.level = level;
     }
     wrap.classList.toggle('chase', this.chase > 1);
+    wrap.classList.toggle('nitro', this.nitro > 1);
     bar.style.transform = `scaleX(${Math.max(0, this.comboT / COMBO_TIME)})`;
   }
 

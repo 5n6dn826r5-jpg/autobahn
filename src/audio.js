@@ -16,25 +16,58 @@ export class Sound {
       .then((r) => (r.ok ? r.json() : null))
       .then((m) => { this.manifest = m; if (m && this.ctx) this.load(); })
       .catch(() => {});
-    // im Hintergrund still sein
+    // iPhone: Ton auch bei Stumm-Schalter (wie ein Video), sonst bleibt Web Audio manchmal ganz still
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* älteres iOS */ }
+    // im Hintergrund still sein, beim Zurückkommen wieder an
     document.addEventListener('visibilitychange', () => {
       if (!this.ctx) return;
-      if (document.hidden) this.ctx.suspend(); else this.ctx.resume();
+      if (document.hidden) { this.ctx.suspend().catch(() => {}); if (this.keep) this.keep.pause(); }
+      else this.wake();
     });
+    window.addEventListener('pageshow', () => this.wake());
+    window.addEventListener('focus', () => this.wake());
   }
 
-  /** Browser erlauben Ton erst nach einer Berührung */
+  /** wieder anschalten, wenn der Browser den Ton angehalten oder unterbrochen hat (Anruf, App-Wechsel, Sperrbildschirm) */
+  wake() {
+    if (!this.ctx || document.hidden) return;
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+  }
+
+  /** Browser erlauben Ton erst nach einer Berührung – bei jeder Berührung prüfen, nicht nur bei der ersten */
   unlock() {
+    if (this.ctx && this.ctx.state === 'closed') { this.ctx = null; this.loading = false; this.ready = false; for (const l of Object.values(this.loops)) { l.src = null; l.g = null; } }
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      this.ctx = new AC();
+      try { this.ctx = new AC({ latencyHint: 'interactive' }); } catch { this.ctx = new AC(); }
       this.master = this.ctx.createGain();
       this.master.gain.value = this.volume;
       this.master.connect(this.ctx.destination);
+      this.ctx.onstatechange = () => { if (this.onState) this.onState(this.ctx.state); };
       if (this.manifest) this.load();
     }
-    if (this.ctx.state === 'suspended' && !document.hidden) this.ctx.resume();
+    if (document.hidden) return;
+    if (this.ctx.state !== 'running') {
+      this.ctx.resume().catch(() => {});
+      // ein stiller Puffer innerhalb der Berührung schaltet ältere iPhones frei
+      try {
+        const b = this.ctx.createBuffer(1, 1, 22050);
+        const src = this.ctx.createBufferSource();
+        src.buffer = b;
+        src.connect(this.ctx.destination);
+        src.start(0);
+      } catch { /* egal */ }
+    }
+    // ältere iPhones ohne audioSession: ein stilles HTML-Audio im Kreis schaltet auf „Wiedergabe“ (Stumm-Schalter)
+    if (!navigator.audioSession && /iP(hone|ad|od)/.test(navigator.userAgent)) {
+      if (!this.keep) {
+        this.keep = new Audio(silentWav());
+        this.keep.loop = true;
+        this.keep.setAttribute('playsinline', '');
+      }
+      if (this.keep.paused) this.keep.play().catch(() => {});
+    }
   }
 
   async load() {
@@ -66,7 +99,8 @@ export class Sound {
 
   /** einmal abspielen; rate = Tonhöhe/Tempo, gain = Lautstärke, gap = Mindestabstand in s */
   play(name, { rate = 1, gain = 1, gap = 0.03, delay = 0 } = {}) {
-    if (!this.has(name) || !this.ctx || this.ctx.state !== 'running') return;
+    if (!this.has(name) || !this.ctx) return;
+    if (this.ctx.state !== 'running') { this.wake(); return; }
     const now = this.ctx.currentTime;
     if (now - (this.lastPlay[name] || -9) < gap) return;
     this.lastPlay[name] = now;
@@ -109,4 +143,19 @@ export class Sound {
     src.start();
     l.src = src; l.g = g;
   }
+}
+
+// 0,5 s Stille als WAV (8 kHz, 8 bit) für das HTML-Audio oben
+function silentWav() {
+  const n = 4000, buf = new Uint8Array(44 + n);
+  const v = new DataView(buf.buffer);
+  const str = (o, t) => { for (let i = 0; i < t.length; i++) buf[o + i] = t.charCodeAt(i); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVE'); str(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  str(36, 'data'); v.setUint32(40, n, true);
+  buf.fill(128, 44);
+  let bin = '';
+  for (let i = 0; i < buf.length; i++) bin += String.fromCharCode(buf[i]);
+  return `data:audio/wav;base64,${btoa(bin)}`;
 }

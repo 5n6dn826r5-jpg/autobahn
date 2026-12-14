@@ -13,10 +13,35 @@ export const ROAD = {
 
 export const SPEED = {
   idleKmh: 80,              // Leerlauf vor dem ersten Wisch
-  startKmh: 120,            // Tempo zu Beginn einer Runde
-  maxKmh: 250,              // Tempo nach rampDistance
-  rampDistance: 10000,      // nach etwa 10 km ist maxKmh erreicht
-  accel: 6,                 // m/s² beim Hochbeschleunigen
+  startKmh: 150,            // Tempo zu Beginn einer Runde (mindestens)
+  startShare: 0.6,          // schnelle Autos starten mit 60 % ihrer Vmax
+  paceTopKmh: 360,          // Tempo-Kurve: so schnell nach paceDistance (jedes Auto höchstens bis zu seiner Vmax)
+  paceDistance: 8000,       // Meter bis paceTopKmh
+  paceCurve: 0.8,           // < 1: am Anfang schneller ansteigend
+  rampDistance: 10000,      // bis hierhin wird der Verkehr dichter
+  accelFactor: 2.6,         // Faktor auf die echte Beschleunigung (aus 0–100 km/h), damit es im Spiel zackig wirkt
+  decel: 4,                 // m/s² zurück aufs Tempo (nach Nitro)
+};
+
+// Tempo-Kurve: Zieltempo (km/h) nach gefahrener Strecke für ein Auto { vmax }.
+// Schnelle Autos starten schneller (60 % ihrer Vmax, mindestens startKmh), alle steigen gleich steil an
+// und bleiben an ihrer Vmax hängen.
+export const startKmhOf = (car) => Math.max(SPEED.startKmh, SPEED.startShare * (car ? car.vmax : 0));
+export const paceKmh = (m, car) => {
+  const s = startKmhOf(car);
+  const v = s + (SPEED.paceTopKmh - s) * Math.min(1, Math.max(0, m) / SPEED.paceDistance) ** SPEED.paceCurve;
+  return car ? Math.min(car.vmax, v) : v;
+};
+
+export const NITRO = {
+  time: 3.5,                // Sekunden pro Kanister
+  plusKmh: 70,              // so viel schneller als das normale Tempo ...
+  overVmax: 0.12,           // ... höchstens 12 % über der Vmax des Autos
+  accelMult: 2.6,           // Beschleunigung während Nitro
+  scoreMult: 2,             // Punkte ×2 während Nitro
+  price: 100,               // Münzen pro Kanister
+  pack: 5, packPrice: 400,  // 5er-Pack: einer gratis
+  gift: 3,                  // Kanister zum Ausprobieren für jeden Spielstand
 };
 
 export const STEER = {

@@ -304,6 +304,10 @@ html, body {
 .carname { flex: 1; min-width: 0; font-family: var(--cond); font-weight: 700; font-size: 32px; line-height: 1.05; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0, 10, 30, 0.5); }
 .carinfo { margin-top: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--cond); font-weight: 600; font-size: 19px; opacity: 0.92; }
 .carinfo .sep { width: 1px; height: 14px; background: rgba(255, 255, 255, 0.4); margin: 0 10px; }
+.carspec { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; font-family: var(--cond); font-weight: 600; font-size: 16px; text-shadow: 0 1px 6px rgba(0, 10, 30, 0.5); }
+.carspec .cv { width: 100%; text-align: center; font-size: 15px; opacity: 0.75; letter-spacing: 0.04em; }
+.carspec .cs { opacity: 0.92; }
+.carspec .cs b { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .carbtn {
   pointer-events: auto; margin-top: 14px; width: min(100%, 320px); height: 52px; border-radius: 10px; border: 0;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -424,7 +428,7 @@ html, body {
 
 /* Shop: Kategorien und Farbfelder */
 .shoppanel { gap: 0; }
-.cats { pointer-events: auto; display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; border-radius: 9px; overflow: hidden; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+.cats { pointer-events: auto; display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; border-radius: 9px; overflow: hidden; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
 .cats button { appearance: none; border: 0; background: rgba(8, 42, 82, 0.55); color: #fff; height: 40px; font-family: var(--cond); font-weight: 600; font-size: 16px; letter-spacing: 0.03em; cursor: pointer; }
 .cats button + button { border-left: 1px solid rgba(255, 255, 255, 0.3); }
 .cats button[aria-selected="true"] { background: #fff; color: var(--blue); }
@@ -524,3 +528,83 @@ html, body {
 #photoui .pbar { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 12px; box-shadow: inset 0 0 0 2px #2a2b2d; }
 #photoui .pbar button { min-width: 96px; height: 46px; font-size: 18px; }
 #admin .btns button.on { background: var(--led); color: #111; box-shadow: none; }
+
+/* Tacho und Nitro unten in den Ecken (nur während der Fahrt) */
+#dash {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  height: 0; pointer-events: none;
+  opacity: 0; transition: opacity 0.35s;
+}
+#dash.show { opacity: 1; }
+#tacho {
+  position: absolute; left: 10px; bottom: 0;
+  width: clamp(118px, 33vw, 150px); aspect-ratio: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+#tacho svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#tacho .tbg { fill: rgba(6, 26, 52, 0.62); stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; }
+#tacho .ttrack { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 6; }
+#tacho .tred { fill: none; stroke: rgba(230, 40, 40, 0.75); stroke-width: 6; }
+#tacho .tval { fill: none; stroke: #fff; stroke-width: 6; transition: stroke 0.2s; }
+#tacho.nitro .tval { stroke: #5fb4ff; }
+#tacho .tk { stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.6; }
+#tacho .tk.M { stroke: #fff; stroke-width: 3; }
+#tacho .tl { fill: #fff; font: 600 15px 'Barlow Condensed', system-ui, sans-serif; text-anchor: middle; }
+#tacho .tvmax { stroke: #ff3b30; stroke-width: 4; stroke-linecap: round; }
+#tacho .tneedle path { fill: #ff4a2e; }
+#tacho.nitro .tneedle path { fill: #8fd0ff; }
+#tacho .tcap { fill: #0b1d33; stroke: rgba(255, 255, 255, 0.5); stroke-width: 2; }
+#tacho .tnum { fill: #fff; font: 700 36px 'Barlow Condensed', system-ui, sans-serif; text-anchor: middle; font-variant-numeric: tabular-nums; }
+#tacho .tunit { fill: rgba(255, 255, 255, 0.75); font: 600 12px 'Barlow Condensed', system-ui, sans-serif; text-anchor: middle; letter-spacing: 0.06em; }
+#tacho.over .tnum { fill: #8fd0ff; }
+
+#nitrobtn {
+  position: absolute; right: 12px; bottom: 6px;
+  width: clamp(74px, 21vw, 90px); aspect-ratio: 1;
+  padding: 0; border: 0; background: none; color: #fff;
+  pointer-events: auto; touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  transition: transform 0.12s, opacity 0.2s;
+}
+#dash:not(.show) #nitrobtn { pointer-events: none; }
+#nitrobtn svg { display: block; width: 100%; height: 100%; }
+#nitrobtn .nbg { fill: rgba(10, 60, 130, 0.78); stroke: rgba(255, 255, 255, 0.35); stroke-width: 2; }
+#nitrobtn .nring { fill: none; stroke: #5fb4ff; stroke-width: 6; stroke-linecap: round; opacity: 0; }
+#nitrobtn .ncan rect { fill: #e8f4ff; }
+#nitrobtn .ncan path { stroke: #0b4e93; stroke-width: 3; fill: none; }
+#nitrobtn .nlbl { fill: #fff; font: 700 17px 'Barlow Condensed', system-ui, sans-serif; text-anchor: middle; }
+#nitrobtn .nsub { font-size: 11px; }
+#nitrocount {
+  position: absolute; top: -2px; right: -2px;
+  min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px;
+  background: #ffd84a; color: #0b1d33;
+  font: 700 17px/26px 'Barlow Condensed', system-ui, sans-serif; text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+#nitrobtn:active { transform: scale(0.94); }
+#nitrobtn.empty { opacity: 0.5; }
+#nitrobtn.empty #nitrocount { background: rgba(255, 255, 255, 0.85); }
+#nitrobtn.on .nbg { fill: rgba(40, 130, 255, 0.9); }
+#nitrobtn.on .nring { opacity: 1; }
+#nitrobtn.on { animation: nitroPulse 0.5s ease-in-out infinite alternate; }
+@keyframes nitroPulse { to { filter: drop-shadow(0 0 14px rgba(95, 180, 255, 0.9)); } }
+@media (prefers-reduced-motion: reduce) { #nitrobtn.on { animation: none; } }
+.photo #dash { visibility: hidden; }
+#multwrap.nitro #mult { background: linear-gradient(90deg, #1f6fff, #49b8ff); box-shadow: 0 0 12px rgba(95, 180, 255, 0.8); }
+
+/* Shop: Nitro-Pakete */
+.pack {
+  appearance: none; border: 0; cursor: pointer; pointer-events: auto;
+  width: 112px; height: 72px; border-radius: 12px; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: #fff; background: rgba(8, 42, 82, 0.6); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+  font-family: var(--cond);
+}
+.pack.on { background: rgba(31, 111, 255, 0.55); box-shadow: inset 0 0 0 2.5px #fff, 0 0 14px rgba(95, 180, 255, 0.6); }
+.pack .pn { font-weight: 700; font-size: 26px; line-height: 1; }
+.pack .pc { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 17px; }
+.pack .pc .coin { width: 16px; height: 16px; }
+.pack .pt { position: absolute; top: -9px; right: -6px; background: #ffd84a; color: #0b1d33; font-weight: 700; font-size: 12px; padding: 1px 6px; border-radius: 8px; letter-spacing: 0.03em; }
+.cats .ncat { color: #bfe0ff; }
