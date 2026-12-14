@@ -1,23 +1,24 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214201843';
-import { createWorld, laneX } from './world.js?v=20261214201843';
-import { Player } from './player.js?v=20261214201843';
-import { Traffic } from './traffic.js?v=20261214201843';
-import { ChaseCamera } from './camera.js?v=20261214201843';
-import { createInput } from './input.js?v=20261214201843';
-import { Features } from './features.js?v=20261214201843';
-import { Score } from './scoring.js?v=20261214201843';
-import { Police } from './police.js?v=20261214201843';
-import { Particles } from './particles.js?v=20261214201843';
-import { damageCar } from './damage.js?v=20261214201843';
-import { RAIL_INNER } from './world.js?v=20261214201843';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261214201843';
-import { loadSave, writeSave, recordRun } from './save.js?v=20261214201843';
-import { createUI } from './ui.js?v=20261214201843';
-import { Overlay } from './overlay.js?v=20261214201843';
-import { Skidmarks } from './skidmarks.js?v=20261214201843';
-import { Sound } from './audio.js?v=20261214201843';
+import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214204810';
+import { createWorld, laneX } from './world.js?v=20261214204810';
+import { Player } from './player.js?v=20261214204810';
+import { Traffic } from './traffic.js?v=20261214204810';
+import { ChaseCamera } from './camera.js?v=20261214204810';
+import { createInput } from './input.js?v=20261214204810';
+import { Features } from './features.js?v=20261214204810';
+import { Score } from './scoring.js?v=20261214204810';
+import { Police } from './police.js?v=20261214204810';
+import { Particles } from './particles.js?v=20261214204810';
+import { damageCar } from './damage.js?v=20261214204810';
+import { RAIL_INNER } from './world.js?v=20261214204810';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261214204810';
+import { loadSave, writeSave, recordRun } from './save.js?v=20261214204810';
+import { createUI } from './ui.js?v=20261214204810';
+import { Overlay } from './overlay.js?v=20261214204810';
+import { Skidmarks } from './skidmarks.js?v=20261214204810';
+import { Garage } from './garage.js?v=20261214204810';
+import { Sound } from './audio.js?v=20261214204810';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -57,8 +58,10 @@ const save = loadSave();
 const sound = new Sound(new URL(import.meta.url).searchParams.get('v') || '0');
 sound.volume = save.settings.sound / 100;
 const vib = (p) => { if (save.settings.vibration && navigator.vibrate) navigator.vibrate(p); };
+const garage = new Garage(scene.environment);
 const ui = createUI(stage, save, {
   sound,
+  garage,
   onSettings() { writeSave(save); sound.setVolume(save.settings.sound / 100); },
   onOpen() { sound.play('tap', { gain: 0.7 }); },
   onClose() { sound.play('tap', { gain: 0.5, rate: 0.85 }); },
@@ -70,6 +73,7 @@ function resize() {
   chase.resize(w / h);
   fx.setScale(h * renderer.getPixelRatio(), chase.cam.fov);
   if (typeof overlay !== 'undefined') overlay.resize();
+  if (typeof garage !== 'undefined') garage.resize(w, h);
 }
 window.addEventListener('resize', resize);
 resize();
@@ -561,6 +565,15 @@ timer.connect(document);
 renderer.setAnimationLoop(() => {
   timer.update();
   const real = Math.min(Math.max(timer.getDelta(), 0), 0.1);
+
+  // Vollbild-Menü offen: Spiel pausiert; in der Garage läuft nur die 3D-Vorschau
+  if (ui.screen) {
+    if (ui.screen === 'garage') {
+      garage.update(real);
+      renderer.render(garage.scene, garage.cam);
+    }
+    return;
+  }
 
   let scale = 1;
   if (state.mode === 'crash') {

@@ -1,5 +1,6 @@
-// Menü im Leerlauf (Leiste unten, Fenster von unten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261214201843';
+// Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
+import { ACTIONS } from './scoring.js?v=20261214204810';
+import { CARS } from './garage.js?v=20261214204810';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -10,22 +11,21 @@ const ICON = {
   liste: '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11"/><path d="M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle cx="12" cy="12" r="6.2"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  left: '<path d="M15 5l-7 7 7 7"/>',
+  right: '<path d="M9 5l7 7-7 7"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
 };
 const svg = (name, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 export const COIN = '<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#F2C230"/><circle cx="10" cy="10" r="6.4" fill="none" stroke="#B8860B" stroke-width="1.4"/><path d="M8.2 7.2h3.2M8.2 12.8h3.2M9.8 7.2v5.6" stroke="#8a6408" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
-// Autos und Shop-Artikel laut Konzept (kaufen kommt in Etappe 5)
-const CARS = [
-  ['VW Golf', 0], ['Audi RS6', 1500], ['Mercedes-AMG GT 63', 3000], ['Lamborghini Urus', 5000],
-  ['Porsche 911 GT3 RS', 8000], ['Lamborghini Aventador', 12000], ['BMW E60', 20000],
-];
+// Shop-Artikel laut Konzept (kaufen kommt in Etappe 5)
 const SHOP = [
   ['Lackfarben', 200, 'Neue Farbe für dein Auto'], ['Felgen', 300, 'Andere Felgen'],
   ['Scheibentönung', 400, 'Dunkle Scheiben'], ['Unterbodenbeleuchtung', 800, 'Leuchtet nachts unter dem Auto'],
 ];
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, sound }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 
@@ -45,36 +45,69 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, sound }) {
     </nav>`);
   stage.appendChild(bar);
 
-  // ---------- Fenster von unten ----------
-  const sheetWrap = el(`<div id="sheetwrap" data-ui>
-      <div class="backdrop"></div>
-      <section id="sheet" role="dialog" aria-modal="true">
-        <header><h2 id="sheettitle"></h2><button class="x" aria-label="Schließen">${svg('close', 22)}</button></header>
-        <div id="sheetbody"></div>
-      </section>
+  // ---------- Vollbild-Seiten ----------
+  const screen = el(`<div id="screen" data-ui>
+      <header>
+        <h2 id="screentitle"></h2>
+        <div class="plate hc">${COIN}<span id="scoins">0</span></div>
+        <button class="x" aria-label="Schließen">${svg('close', 24)}</button>
+      </header>
+      <div id="screenbody"></div>
     </div>`);
-  stage.appendChild(sheetWrap);
+  stage.appendChild(screen);
   let openName = null;
+  let carIndex = 0;
 
-  const sheets = {
+  const screens = {
     garage: {
       title: 'Garage',
       body() {
-        return `<p class="note">Autos kaufen kommt mit der nächsten Etappe. Alle Autos fahren gleich, sie sehen nur anders aus.</p>
-          <ul class="rows">${CARS.map(([n, p], i) => {
-            const own = i === 0;
-            const missing = Math.max(0, p - save.coins);
-            return `<li class="${own ? 'sel' : ''}"><span class="rn">${n}</span>
-              <span class="rv">${own ? 'Dein Auto' : `${COIN}${fmt(p)}`}</span>
-              ${!own ? `<span class="rs">${missing > 0 ? `Noch ${fmt(missing)} Münzen` : 'Genug Münzen'}</span>` : ''}</li>`;
-          }).join('')}</ul>`;
+        return `<div class="stagearea" id="carstage"></div>
+          <div class="carpanel">
+            <div class="cardots">${CARS.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
+            <div class="carrow">
+              <button class="arrow l" aria-label="Voriges Auto">${svg('left', 26)}</button>
+              <div class="carname" id="carname"></div>
+              <button class="arrow r" aria-label="Nächstes Auto">${svg('right', 26)}</button>
+            </div>
+            <div class="carinfo" id="carinfo"></div>
+            <button class="carbtn" id="carbtn" disabled></button>
+          </div>`;
+      },
+      bind(body) {
+        const show = (i, dir) => {
+          carIndex = (i + CARS.length) % CARS.length;
+          const c = CARS[carIndex];
+          garage.show(carIndex, dir);
+          body.querySelectorAll('.cardots i').forEach((d, k) => d.classList.toggle('on', k === carIndex));
+          body.querySelector('#carname').textContent = c.name;
+          const own = c.price === 0;
+          const missing = Math.max(0, c.price - save.coins);
+          body.querySelector('#carinfo').innerHTML = own
+            ? 'Dein Auto'
+            : `${COIN}${fmt(c.price)}<span class="sep"></span>${missing > 0 ? `noch ${fmt(missing)} Münzen` : 'genug Münzen'}`;
+          const btn = body.querySelector('#carbtn');
+          btn.innerHTML = own ? 'Ausgewählt' : `${svg('lock', 18)}Kaufen ab Etappe 5`;
+          btn.classList.toggle('own', own);
+        };
+        body.querySelector('.arrow.l').addEventListener('click', () => { show(carIndex - 1, -1); sound.play('tap', { gain: 0.5 }); });
+        body.querySelector('.arrow.r').addEventListener('click', () => { show(carIndex + 1, 1); sound.play('tap', { gain: 0.5 }); });
+        // Ziehen dreht das Auto
+        const st = body.querySelector('#carstage');
+        let px = null;
+        st.addEventListener('pointerdown', (e) => { px = e.clientX; garage.dragging = true; try { st.setPointerCapture(e.pointerId); } catch { /* egal */ } });
+        st.addEventListener('pointermove', (e) => { if (px === null) return; const d = e.clientX - px; px = e.clientX; garage.drag(d); });
+        const up = () => { if (px === null) return; px = null; garage.dragging = false; };
+        st.addEventListener('pointerup', up);
+        st.addEventListener('pointercancel', up);
+        show(carIndex, 1);
       },
     },
     shop: {
       title: 'Shop',
       body() {
-        return `<p class="note">Optik für dein Auto. Kaufen kommt mit der nächsten Etappe.</p>
-          <ul class="rows">${SHOP.map(([n, p, d]) => `<li><span class="rn">${n}</span><span class="rv">${COIN}${fmt(p)}</span><span class="rs">${d}</span></li>`).join('')}</ul>`;
+        return `<div class="scroll"><p class="note">Optik für dein Auto. Kaufen kommt mit der nächsten Etappe.</p>
+          <ul class="rows">${SHOP.map(([n, p, d]) => `<li><span class="rn">${n}</span><span class="rv">${COIN}${fmt(p)}</span><span class="rs">${d}</span></li>`).join('')}</ul></div>`;
       },
     },
     liste: {
@@ -84,15 +117,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, sound }) {
         const rows = runs.length
           ? runs.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
           : '<li class="empty">Noch keine Runde gefahren</li>';
-        return `<p class="note">Deine besten Runden auf diesem Handy. Die Online-Liste mit deinen Freunden kommt in Etappe 6.</p>
-          <ol class="rows ranks">${rows}</ol>`;
+        return `<div class="scroll"><p class="note">Deine besten Runden auf diesem Handy. Die Online-Liste mit deinen Freunden kommt in Etappe 6.</p>
+          <ol class="rows ranks">${rows}</ol></div>`;
       },
     },
     settings: {
       title: 'Einstellungen',
       body() {
         const s = save.settings;
-        return `<div class="set">
+        return `<div class="scroll"><div class="set">
             <label for="setsound">Sound <output id="setsoundv">${s.sound} %</output></label>
             <input id="setsound" type="range" min="0" max="100" step="5" value="${s.sound}">
           </div>
@@ -100,7 +133,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, sound }) {
             <span>Vibration</span>
             <button id="setvib" class="toggle" role="switch" aria-checked="${s.vibration}"><i></i></button>
           </div>
-          ${sound.ready ? '' : '<p class="note">Die Geräusche kommen noch dazu.</p>'}`;
+          ${sound.ready ? '' : '<p class="note">Die Geräusche kommen noch dazu.</p>'}</div>`;
       },
       bind(body) {
         const r = body.querySelector('#setsound');
@@ -121,20 +154,25 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, sound }) {
   };
 
   function open(name) {
-    const s = sheets[name];
+    const s = screens[name];
     openName = name;
-    $('#sheettitle').textContent = s.title;
-    const body = $('#sheetbody');
+    screen.className = `open s-${name}`;
+    screen.querySelector('.hc').hidden = !(name === 'garage' || name === 'shop');
+    stage.classList.add('menu');
+    $('#screentitle').textContent = s.title;
+    $('#scoins').textContent = fmt(save.coins);
+    const body = $('#screenbody');
     body.innerHTML = s.body();
-    if (s.bind) s.bind(body);
-    sheetWrap.classList.add('open');
-    bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === name));
     onOpen(name);
+    if (s.bind) s.bind(body);
+    bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === name));
   }
   function close() {
     if (!openName) return;
     openName = null;
-    sheetWrap.classList.remove('open');
+    screen.className = '';
+    stage.classList.remove('menu');
+    $('#screenbody').innerHTML = '';
     bar.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
     onClose();
   }
@@ -143,26 +181,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, sound }) {
     if (!b) return;
     if (openName === b.dataset.sheet) close(); else open(b.dataset.sheet);
   });
-  sheetWrap.querySelector('.backdrop').addEventListener('click', close);
-  sheetWrap.querySelector('.x').addEventListener('click', close);
-  // nach unten wischen schließt das Fenster
-  let sy = null;
-  const sheetEl = $('#sheet');
-  sheetEl.addEventListener('pointerdown', (e) => { if (e.target.closest('input,button')) return; sy = e.clientY; });
-  sheetEl.addEventListener('pointermove', (e) => {
-    if (sy === null) return;
-    const d = Math.max(0, e.clientY - sy);
-    sheetEl.style.transform = `translateY(${d}px)`;
-  });
-  const endDrag = (e) => {
-    if (sy === null) return;
-    const d = e.clientY - sy;
-    sy = null;
-    sheetEl.style.transform = '';
-    if (d > 70) close();
-  };
-  sheetEl.addEventListener('pointerup', endDrag);
-  sheetEl.addEventListener('pointercancel', endDrag);
+  screen.querySelector('.x').addEventListener('click', close);
 
   // ---------- Ergebnis-Karte ----------
   const card = el(`<div id="result" data-ui>
@@ -227,5 +246,5 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, sound }) {
   }
   refresh();
 
-  return { showIdle, refresh, showResult, hideResult, close, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
+  return { showIdle, refresh, showResult, hideResult, close, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
 }
