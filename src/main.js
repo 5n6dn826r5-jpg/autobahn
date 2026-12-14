@@ -1,29 +1,29 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214221647';
-import { createWorld, laneX } from './world.js?v=20261214221647';
-import { Player } from './player.js?v=20261214221647';
-import { Traffic } from './traffic.js?v=20261214221647';
-import { ChaseCamera } from './camera.js?v=20261214221647';
-import { createInput } from './input.js?v=20261214221647';
-import { Features } from './features.js?v=20261214221647';
-import { Score } from './scoring.js?v=20261214221647';
-import { Police } from './police.js?v=20261214221647';
-import { Particles } from './particles.js?v=20261214221647';
-import { damageCar } from './damage.js?v=20261214221647';
-import { RAIL_INNER } from './world.js?v=20261214221647';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261214221647';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261214221647';
-import { createAdmin } from './admin.js?v=20261214221647';
-import { applyCustom } from './custom.js?v=20261214221647';
-import { setPlate, updatePopups, tailMaterial } from './cars.js?v=20261214221647';
-import { Weather } from './weather.js?v=20261214221647';
-import { createUI } from './ui.js?v=20261214221647';
-import { Overlay } from './overlay.js?v=20261214221647';
-import { Skidmarks } from './skidmarks.js?v=20261214221647';
-import { Garage, carByKey } from './garage.js?v=20261214221647';
-import { Sound } from './audio.js?v=20261214221647';
-import { Music } from './music.js?v=20261214221647';
+import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214222215';
+import { createWorld, laneX } from './world.js?v=20261214222215';
+import { Player } from './player.js?v=20261214222215';
+import { Traffic } from './traffic.js?v=20261214222215';
+import { ChaseCamera } from './camera.js?v=20261214222215';
+import { createInput } from './input.js?v=20261214222215';
+import { Features } from './features.js?v=20261214222215';
+import { Score } from './scoring.js?v=20261214222215';
+import { Police } from './police.js?v=20261214222215';
+import { Particles } from './particles.js?v=20261214222215';
+import { damageCar } from './damage.js?v=20261214222215';
+import { RAIL_INNER } from './world.js?v=20261214222215';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261214222215';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261214222215';
+import { createAdmin } from './admin.js?v=20261214222215';
+import { applyCustom } from './custom.js?v=20261214222215';
+import { setPlate, updatePopups, tailMaterial } from './cars.js?v=20261214222215';
+import { Weather } from './weather.js?v=20261214222215';
+import { createUI } from './ui.js?v=20261214222215';
+import { Overlay } from './overlay.js?v=20261214222215';
+import { Skidmarks } from './skidmarks.js?v=20261214222215';
+import { Garage, carByKey } from './garage.js?v=20261214222215';
+import { Sound } from './audio.js?v=20261214222215';
+import { Music } from './music.js?v=20261214222215';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -544,7 +544,8 @@ function step(dt) {
   const d = state.distance;
   const events = traffic.update(dt, {
     playerSpeed: state.speed, progress, spawning: run, closed: features.closedLanes(),
-    allowTruck: run && d > 1000, allowChanger: run && d > 2000, allowElephant: run && d > 4000,
+    zones: features.zones.filter((z) => !z.passed),
+    allowTruck: run && d > 1000, allowChanger: run && d > 1000, allowElephant: run && d > 4000,
     features, rP, player, scoring: run,
   });
 
