@@ -1,6 +1,6 @@
 // Verkehrsschilder als Texturen (Canvas) und einfache 3D-Schilder mit Pfosten/Schilderbrücke.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214215117';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214215156';
 
 export const SIGN_BLUE = '#0B4E93';   // Autobahnblau (angelehnt an RAL 5017)
 const FONT = '"Barlow Condensed", "Arial Narrow", sans-serif';

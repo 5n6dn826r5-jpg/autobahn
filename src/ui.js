@@ -1,9 +1,9 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261214215117';
-import { CARS } from './garage.js?v=20261214215117';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261214215117';
-import { customFor, selOf, writeSave } from './save.js?v=20261214215117';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261214215117';
+import { ACTIONS } from './scoring.js?v=20261214215156';
+import { CARS } from './garage.js?v=20261214215156';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261214215156';
+import { customFor, selOf, writeSave } from './save.js?v=20261214215156';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261214215156';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');

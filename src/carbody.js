@@ -135,8 +135,8 @@ export function buildBody(t) {
   const cf = capCenter(0, -0.015), cr = capCenter(Z.length - 1, 0.012);
   const last = (Z.length - 1) * R;
   for (let k = 0; k < R - 1; k++) {
-    paint.push(cf, k + 1, k);
-    paint.push(cr, last + k, last + k + 1);
+    paint.push(cf, k, k + 1);                 // Front: Fläche zeigt nach vorne (-z)
+    paint.push(cr, last + k + 1, last + k);   // Heck: Fläche zeigt nach hinten (+z)
   }
 
   const mk = (idx) => {
