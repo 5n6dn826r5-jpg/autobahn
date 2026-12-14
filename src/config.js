@@ -33,14 +33,14 @@ export const STEER = {
 export const TRAFFIC = {
   speedKmh: 85,             // Tempo des Verkehrs (Etappe 1: alle gleich schnell)
   spawnAhead: 300,          // Abstand, in dem neue Autos auftauchen (im Dunst)
-  gapStart: 15,             // Abstand zwischen Auto-Reihen zu Beginn
-  gapEnd: 13,               // Abstand bei vollem Tempo (dichter)
-  gapRandom: 0.45,           // zufälliger Zuschlag auf den Abstand (Anteil)
-  twoCarsStart: 0.55,       // Wahrscheinlichkeit für 2 Autos nebeneinander zu Beginn
-  twoCarsEnd: 0.78,         // ... bei vollem Tempo
+  gapStart: 9.5,             // Abstand zwischen Auto-Reihen zu Beginn
+  gapEnd: 8,               // Abstand bei vollem Tempo (dichter)
+  gapRandom: 0.9,            // zufälliger Zuschlag auf den Abstand (Anteil)
+  twoCarsStart: 0.3,       // Wahrscheinlichkeit für 2 Autos nebeneinander zu Beginn
+  twoCarsEnd: 0.5,          // ... bei vollem Tempo
   emptyRow: 0.02,           // Wahrscheinlichkeit für eine leere Reihe
-  safeLaneShift: 0.4,       // wie oft die garantiert freie Spur wandert
-  jitter: 2.5,              // Versatz der Autos innerhalb einer Reihe (m)
+  safeLaneShift: 0.65,       // wie oft die garantiert freie Spur wandert
+  jitter: 3.2,              // Versatz der Autos innerhalb einer Reihe (m)
   despawnBehind: 30,        // hinter der Kamera entfernen
 };
 

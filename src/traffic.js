@@ -2,12 +2,12 @@
 // wandert höchstens eine Spur pro Reihe – so ist jeder Crash vermeidbar.
 // Dazu: LKW (ab 1 km), Spurwechsler mit Blinker (ab 2 km), Elefantenrennen (ab 4 km),
 // Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
-import { ROAD, TRAFFIC, kmh } from './config.js?v=20261214220330';
-import { randomPlate } from './plates.js?v=20261214220330';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261214220330';
-import { repairCar } from './damage.js?v=20261214220330';
-import { laneX } from './world.js?v=20261214220330';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261214220330';
+import { ROAD, TRAFFIC, kmh } from './config.js?v=20261214221647';
+import { randomPlate } from './plates.js?v=20261214221647';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261214221647';
+import { repairCar } from './damage.js?v=20261214221647';
+import { laneX } from './world.js?v=20261214221647';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261214221647';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -22,6 +22,9 @@ export class Traffic {
     this.speed = kmh(TRAFFIC.speedKmh);
     this.lastRowZ = -40;
     this.lastHalf = 2;
+    this.prevLanes = new Set();
+    this.laneLast = [null, null, null];
+    this.streak = [0, 0, 0];
     this.safeLane = ROAD.lanes - 1;
     for (const t of new Set(TRAFFIC_TYPES)) {
       const list = [];
@@ -76,6 +79,9 @@ export class Traffic {
     this.safeLane = playerLane;
     this.lastRowZ = -40;
     this.lastHalf = 2;
+    this.prevLanes = new Set();
+    this.laneLast = [null, null, null];
+    this.streak = [0, 0, 0];
     const ctx = { progress: 0, closed: new Set(), allowTruck: false, allowElephant: false, allowChanger: false };
     let first = true;
     while (this.lastRowZ - this.lastHalf - 30 > -TRAFFIC.spawnAhead) {
@@ -114,8 +120,20 @@ export class Traffic {
         const id = elephantId++;
         vehicles.push({ lane: 1, type: 'truck', elephant: id }, { lane: 2, type: 'truck', elephant: id });
       } else {
-        const two = free.length >= 2 && Math.random() < lerp(TRAFFIC.twoCarsStart, TRAFFIC.twoCarsEnd, ctx.progress);
-        const lanes = two ? free : [pick(free)];
+        // keine langen Kolonnen: gleiche Spuren wie in der Reihe davor seltener
+        let p2 = lerp(TRAFFIC.twoCarsStart, TRAFFIC.twoCarsEnd, ctx.progress);
+        if (this.prevLanes.size >= 2 && free.every((l) => this.prevLanes.has(l))) p2 *= 0.35;
+        if (free.some((l) => this.streak[l] >= 2)) p2 = 0;          // eine Spur war schon zweimal dran
+        const two = free.length >= 2 && Math.random() < p2;
+        let lanes;
+        if (two) lanes = free;
+        else {
+          const w = free.map((l) => (this.streak[l] >= 2 ? 0.05 : this.prevLanes.has(l) ? 0.3 : 1));
+          let x = Math.random() * w.reduce((a, b) => a + b, 0);
+          let i = 0;
+          while (i < free.length - 1 && x > w[i]) { x -= w[i]; i++; }
+          lanes = [free[i]];
+        }
         for (const lane of lanes) {
           const truck = ctx.allowTruck && lane >= 1 && Math.random() < (lane === 2 ? 0.5 : 0.18);
           vehicles.push({ lane, type: truck ? 'truck' : pick(TRAFFIC_TYPES) });
@@ -133,9 +151,14 @@ export class Traffic {
     const z = this.lastRowZ - this.lastHalf - clear - half;
     for (const v of vehicles) {
       const car = this.take(v.type);
+      // in derselben Spur genug Abstand zum letzten Fahrzeug, trotz Versatz
+      let vz = z + (Math.random() * 2 - 1) * (v.type === 'truck' ? 1 : TRAFFIC.jitter);
+      const last = this.laneLast[v.lane];
+      if (last) vz = Math.min(vz, last.z - last.half - car.len / 2 - 3.5);
+      this.laneLast[v.lane] = { z: vz, half: car.len / 2 };
       const e = {
         car, lane: v.lane, x: laneX(v.lane),
-        z: z + (Math.random() * 2 - 1) * (v.type === 'truck' ? 1 : TRAFFIC.jitter),
+        z: vz,
         speed: this.speed, len: car.len, wid: car.wid, truck: v.type === 'truck',
         elephant: v.elephant || 0,
         changer: v.changeTo !== undefined ? { to: v.changeTo, state: 'wait', t: 0, from: v.lane } : null,
@@ -148,6 +171,8 @@ export class Traffic {
     }
     this.lastRowZ = z;
     this.lastHalf = half;
+    this.prevLanes = new Set(vehicles.map((v) => v.lane));
+    for (let l = 0; l < ROAD.lanes; l++) this.streak[l] = this.prevLanes.has(l) ? this.streak[l] + 1 : 0;
   }
 
   /** Spur wird wegen einer Baustelle gesperrt: Autos, die die Baustelle vor dir erreichen würden, verschwinden im Dunst */
@@ -184,6 +209,7 @@ export class Traffic {
     const rel = ps - this.speed;
     ctx.rel = rel;
     this.lastRowZ += rel * dt;
+    for (const l of this.laneLast) if (l) l.z += rel * dt;
     if (ctx.spawning) {
       while (this.lastRowZ - this.lastHalf - 30 > -TRAFFIC.spawnAhead) this.spawnNext(ctx);
     }
