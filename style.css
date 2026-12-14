@@ -455,3 +455,71 @@ html, body {
 .credit { font-size: 12px; opacity: 0.55; margin-top: 10px; }
 
 .carbtn.go:disabled, .carbtn.buy:disabled { background: rgba(8, 42, 82, 0.6); color: rgba(255, 255, 255, 0.75); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
+
+/* ---------- Admin „Leitstelle“: LED-Anzeige wie über der Autobahn ---------- */
+:root { --led: #ffb21e; --ledbg: #0b0c0d; }
+.led, #admin, #admstats {
+  background-color: var(--ledbg);
+  background-image: radial-gradient(rgba(255, 178, 30, 0.07) 0.9px, transparent 1.1px);
+  background-size: 5px 5px;
+  color: var(--led);
+  font-family: var(--cond);
+  letter-spacing: 0.08em;
+}
+.ledt { font-weight: 700; font-size: 22px; text-shadow: 0 0 6px rgba(255, 178, 30, 0.55); }
+.ledsub { min-height: 18px; font-size: 14px; opacity: 0.85; margin-top: 10px; text-align: center; }
+#holdring { position: absolute; left: 50%; top: 32px; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; pointer-events: none; opacity: 0; box-shadow: 0 0 0 3px rgba(255, 178, 30, 0.9); transform: scale(0.4); }
+#holdring.on { animation: hold 2s linear forwards; }
+@keyframes hold { 0% { opacity: 0; transform: scale(0.4); } 15% { opacity: 1; } 100% { opacity: 1; transform: scale(1.6); } }
+
+#adminpin { position: absolute; inset: 0; z-index: 8; display: none; place-items: center; background: rgba(0, 0, 0, 0.55); }
+#adminpin.show { display: grid; }
+#adminpin .led { width: min(84%, 300px); border-radius: 12px; padding: 20px 18px 16px; text-align: center; box-shadow: inset 0 0 0 2px #2a2b2d, 0 10px 30px rgba(0, 0, 0, 0.5); }
+#adminpin .led.shake { animation: shake 0.35s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+.pindots { display: flex; gap: 14px; justify-content: center; margin: 16px 0 18px; }
+.pindots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--led); }
+.pindots i.on { background: var(--led); box-shadow: 0 0 8px rgba(255, 178, 30, 0.7); }
+.pinpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pinpad button, #admin button, .pbar button {
+  appearance: none; border: 0; cursor: pointer; border-radius: 8px; color: var(--led);
+  background: #17181a; box-shadow: inset 0 0 0 1.5px #3a3b3e; font-family: var(--cond); font-weight: 700; letter-spacing: 0.06em;
+}
+.pinpad button { height: 54px; font-size: 24px; }
+.pinpad button:active, #admin button:active, .pbar button:active { background: #2a2b2e; }
+
+#admin {
+  position: absolute; right: 8px; top: calc(env(safe-area-inset-top) + 40px); z-index: 7;
+  width: min(300px, calc(100% - 16px)); max-height: calc(100% - env(safe-area-inset-top) - 130px);
+  display: none; flex-direction: column; border-radius: 12px; box-shadow: inset 0 0 0 2px #2a2b2d, 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+#admin.show { display: flex; }
+#admin header { display: flex; align-items: center; gap: 6px; padding: 10px 10px 8px 14px; border-bottom: 1px solid #2a2b2d; }
+#admin header .ledt { flex: 1; font-size: 20px; }
+#admin .ab { width: 36px; height: 32px; font-size: 18px; }
+#admin.mini .abody { display: none; }
+#admin.mini { width: auto; }
+#admin .abody { overflow-y: auto; padding: 6px 14px 14px; -webkit-overflow-scrolling: touch; }
+#admin section { padding: 10px 0; border-bottom: 1px dashed #2a2b2d; }
+#admin section:last-child { border-bottom: 0; }
+#admin h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; opacity: 0.7; margin-bottom: 8px; }
+#admin .row { display: flex; justify-content: space-between; font-size: 16px; margin: 6px 0 2px; }
+#admin output { font-weight: 700; }
+#admin .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+#admin .btns button { flex: 1 1 auto; min-height: 36px; padding: 0 10px; font-size: 15px; }
+#admin .atog { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 6px 0; cursor: pointer; }
+#admin .atog input { appearance: none; width: 40px; height: 22px; border-radius: 11px; background: #17181a; box-shadow: inset 0 0 0 1.5px #3a3b3e; position: relative; flex: none; }
+#admin .atog input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #55565a; transition: transform 0.15s, background 0.15s; }
+#admin .atog input:checked::after { transform: translateX(18px); background: var(--led); box-shadow: 0 0 6px rgba(255, 178, 30, 0.7); }
+#admin input[type=range] { width: 100%; accent-color: var(--led); }
+
+#admstats { position: absolute; left: 8px; top: calc(env(safe-area-inset-top) + 8px); z-index: 7; display: none; padding: 5px 9px 4px; border-radius: 6px; font-size: 12px; font-weight: 700; pointer-events: none; max-width: calc(100% - 16px); }
+#admstats.show { display: block; }
+
+/* Fotomodus */
+.photo #hud, .photo #menubar, .photo #fx2d, .photo #popups, .photo #title, .photo #hint, .photo #banner, .photo #crash, .photo #shoulder, .photo #glow, .photo #admin, .photo #admstats { visibility: hidden; }
+#photoui { position: absolute; inset: 0; z-index: 6; display: none; }
+#photoui.show { display: block; }
+#photoui .pdrag { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+#photoui .pbar { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 12px; box-shadow: inset 0 0 0 2px #2a2b2d; }
+#photoui .pbar button { min-width: 96px; height: 46px; font-size: 18px; }

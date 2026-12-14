@@ -1,7 +1,7 @@
 // Verfolgerkamera: schwebt hinter und über dem Auto, folgt seitlich gedämpft,
 // wird bei hohem Tempo etwas weiter und wackelt beim Crash.
 import * as THREE from 'three';
-import { CAMERA } from './config.js?v=20261214214058';
+import { CAMERA } from './config.js?v=20261214215117';
 
 export class ChaseCamera {
   constructor() {

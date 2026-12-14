@@ -1,8 +1,8 @@
 // Spielstand im Browser-Speicher: Rekord, Münzen, beste Runden, Einstellungen.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261214214058';
-import { defaultCustom } from './custom.js?v=20261214214058';
+import { randomPlate } from './plates.js?v=20261214215117';
+import { defaultCustom } from './custom.js?v=20261214215117';
 
 const KEY = 'autobahn.save';
 const VERSION = 2;          // 2: Kennzeichen, Autos, Optik je Auto
@@ -40,6 +40,7 @@ function migrate(d) {
       selected: typeof d.cars?.selected === 'string' ? d.cars.selected : 'golf',
     },
     custom: d.custom && typeof d.custom === 'object' ? d.custom : {},
+    admin: d.admin && typeof d.admin.pin === 'string' ? { pin: d.admin.pin } : {},
   };
 }
 
@@ -83,3 +84,13 @@ export function customFor(s, carKey, paintKey) {
 
 /** nur die gewählten Schlüssel: { paint, rims, tint, glow } */
 export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tint.sel, glow: c.glow.sel });
+
+/** gesicherten Spielstand übernehmen (Admin): prüft und ersetzt alles außer der PIN */
+export function importData(s, d) {
+  const m = migrate(d);
+  const pin = s.admin;
+  for (const k of Object.keys(s)) delete s[k];
+  Object.assign(s, m, { admin: pin });
+  if (!s.cars.owned.includes(s.cars.selected)) s.cars.selected = 'golf';
+  writeSave(s);
+}
