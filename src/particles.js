@@ -124,8 +124,8 @@ export class Particles {
   }
 
   /** Rauch aus dem Motorraum: folgt einem Objekt */
-  smokeFrom(getPos, strength) {
-    this.emitters.push({ getPos, strength, t: 0, acc: 0 });
+  smokeFrom(getPos, strength, { dur = Infinity, light = false } = {}) {
+    this.emitters.push({ getPos, strength, t: 0, acc: 0, dur, light });
   }
 
   clear() {
@@ -160,6 +160,7 @@ export class Particles {
     this.sparks.write();
 
     // Rauch erzeugen und bewegen
+    this.emitters = this.emitters.filter((e) => e.t < e.dur);
     for (const e of this.emitters) {
       e.t += dt;
       e.acc += dt * (22 * e.strength) * Math.max(0.35, 1 - e.t / 9);
@@ -169,7 +170,8 @@ export class Particles {
         this.smoke.add({
           x: src.x + (Math.random() - 0.5) * 0.6, y: src.y, z: src.z + (Math.random() - 0.5) * 0.6,
           vx: (Math.random() - 0.5) * 0.6, vy: 1.2 + Math.random() * 1.2, vRoad: src.vRoad,
-          life: 2.4 + Math.random() * 1.6, age: 0, size: 0.6, r: 0.25, g: 0.26, b: 0.27, alpha: 0.6,
+          life: e.light ? 1.1 + Math.random() * 0.6 : 2.4 + Math.random() * 1.6, age: 0, size: 0.6, r: 0.25, g: 0.26, b: 0.27, alpha: 0.6,
+          light: e.light,
         });
       }
     }
@@ -182,9 +184,9 @@ export class Particles {
       p.vy *= Math.exp(-0.4 * dt);
       p.z += (playerSpeed - p.vRoad) * dt;
       const k = p.age / p.life;
-      p.size = 0.7 + k * 3.2;
-      p.alpha = 0.7 * (1 - k) * Math.min(1, p.age * 4);
-      const c = 0.2 + k * 0.35;
+      p.size = p.light ? 0.5 + k * 2.2 : 0.7 + k * 3.2;
+      p.alpha = (p.light ? 0.38 : 0.7) * (1 - k) * Math.min(1, p.age * 4);
+      const c = p.light ? 0.78 + k * 0.1 : 0.2 + k * 0.35;
       p.r = c; p.g = c; p.b = c + 0.02;
     }
     this.smoke.write();

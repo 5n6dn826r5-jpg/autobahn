@@ -1,13 +1,15 @@
 // Steuerung: Finger irgendwo auflegen und nach links/rechts ziehen – das Auto folgt der Bewegung.
 // Am PC zum Testen: Pfeiltasten oder A/D gedrückt halten.
 
-export function createInput(target, { onDrag, onKeys }) {
+export function createInput(target, { onDrag, onKeys, onDown, accept = () => true }) {
   let active = false;
   let lastX = 0;
   let pid = null;
 
   target.addEventListener('pointerdown', (e) => {
-    if (active) return;               // nur ein Finger steuert
+    if (onDown) onDown(e);
+    if (active || !accept(e)) return; // nur ein Finger steuert; Menü-Knöpfe nicht
+
     active = true;
     pid = e.pointerId;
     lastX = e.clientX;

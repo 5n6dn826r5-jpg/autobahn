@@ -38,8 +38,10 @@ export class Score {
     this.master = false;
     this.distAcc = 0;
     this.stats = {};
+    this.earned = {};        // Punkte je Aktion (für die Ergebnis-Karte)
+    this.distPts = 0;
     this.chase = 1;          // Polizei-Verfolgung (Etappe 3): x2
-    this.popRow = 0;
+    this.rows = [];          // belegte Zeilen der Einblendungen
     this.render();
   }
 
@@ -62,6 +64,8 @@ export class Score {
     }
     this.total += pts;
     this.stats[key] = (this.stats[key] || 0) + 1;
+    this.earned[key] = (this.earned[key] || 0) + pts;
+    if (this.onAction) this.onAction(key, pts, a.flat ? 1 : this.mult);
     this.popup(label || a.label, pts, m);
     if (!a.flat && this.mult === 5 && !this.master) {
       this.master = true;
@@ -76,6 +80,7 @@ export class Score {
     while (this.distAcc >= 100) {
       this.distAcc -= 100;
       this.total += 10;
+      this.distPts += 10;
     }
   }
 
@@ -87,7 +92,6 @@ export class Score {
         this.master = false;
       }
     }
-    this.popRow = Math.max(0, this.popRow - dt * 2);
     this.render();
   }
 
@@ -96,22 +100,45 @@ export class Score {
     score.textContent = fmt(this.total);
     const m = this.mult * this.chase;
     mult.textContent = `×${m}`;
-    mult.parentElement.classList.toggle('on', this.count >= 2);
-    mult.parentElement.dataset.level = String(Math.min(5, m));
+    const wrap = mult.parentElement;
+    wrap.classList.toggle('on', this.count >= 2);
+    const level = String(Math.min(5, m));
+    if (wrap.dataset.level !== level) {
+      // kurzer Puls bei jeder neuen Stufe
+      if (m > Number(wrap.dataset.level || 1)) { wrap.classList.remove('bump'); void wrap.offsetWidth; wrap.classList.add('bump'); }
+      wrap.dataset.level = level;
+    }
+    wrap.classList.toggle('chase', this.chase > 1);
     bar.style.transform = `scaleX(${Math.max(0, this.comboT / COMBO_TIME)})`;
   }
 
   popup(label, pts, m) {
     const d = document.createElement('div');
     d.className = 'pop';
-    const row = Math.floor(this.popRow);
-    d.style.setProperty('--row', String(row));
-    d.innerHTML = `<span class="pl">${label}</span><span class="pp">+${fmt(pts)}</span>${m > 1 ? `<span class="pm">×${m}</span>` : ''}`;
+    // unterste freie Zeile nehmen, damit sich nichts überlagert
     const pops = this.el.popups;
-    while (pops.children.length >= 3) pops.firstChild.remove();
+    if (this.rows.length >= 3) {
+      const old = this.rows.shift();
+      old.el.remove();
+    }
+    let row = 0;
+    while (this.rows.some((r) => r.row === row)) row++;
+    const entry = { row, el: d };
+    this.rows.push(entry);
+    d.style.setProperty('--row', String(row));
+    if (pts >= 1000) d.classList.add('big');
+    d.innerHTML = `<span class="pl">${label}</span><span class="pp">+${fmt(pts)}</span>${m > 1 ? `<span class="pm">×${m}</span>` : ''}`;
     pops.appendChild(d);
-    this.popRow += 1;
-    setTimeout(() => d.remove(), 1400);
+    setTimeout(() => {
+      d.remove();
+      const i = this.rows.indexOf(entry);
+      if (i >= 0) this.rows.splice(i, 1);
+    }, 1400);
+  }
+
+  clearPopups() {
+    for (const r of this.rows) r.el.remove();
+    this.rows = [];
   }
 
   format(n = this.total) { return fmt(n); }

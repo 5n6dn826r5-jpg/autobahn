@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214174141';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214174141';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214201843';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214201843';
 
 const matCache = new Map();
 function mat(key, make) {

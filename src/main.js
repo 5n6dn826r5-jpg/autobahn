@@ -1,24 +1,29 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214174141';
-import { createWorld, laneX } from './world.js?v=20261214174141';
-import { Player } from './player.js?v=20261214174141';
-import { Traffic } from './traffic.js?v=20261214174141';
-import { ChaseCamera } from './camera.js?v=20261214174141';
-import { createInput } from './input.js?v=20261214174141';
-import { Features } from './features.js?v=20261214174141';
-import { Score } from './scoring.js?v=20261214174141';
-import { Police } from './police.js?v=20261214174141';
-import { Particles } from './particles.js?v=20261214174141';
-import { damageCar } from './damage.js?v=20261214174141';
-import { RAIL_INNER } from './world.js?v=20261214174141';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261214174141';
+import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214201843';
+import { createWorld, laneX } from './world.js?v=20261214201843';
+import { Player } from './player.js?v=20261214201843';
+import { Traffic } from './traffic.js?v=20261214201843';
+import { ChaseCamera } from './camera.js?v=20261214201843';
+import { createInput } from './input.js?v=20261214201843';
+import { Features } from './features.js?v=20261214201843';
+import { Score } from './scoring.js?v=20261214201843';
+import { Police } from './police.js?v=20261214201843';
+import { Particles } from './particles.js?v=20261214201843';
+import { damageCar } from './damage.js?v=20261214201843';
+import { RAIL_INNER } from './world.js?v=20261214201843';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261214201843';
+import { loadSave, writeSave, recordRun } from './save.js?v=20261214201843';
+import { createUI } from './ui.js?v=20261214201843';
+import { Overlay } from './overlay.js?v=20261214201843';
+import { Skidmarks } from './skidmarks.js?v=20261214201843';
+import { Sound } from './audio.js?v=20261214201843';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
 const $ = (s) => document.querySelector(s);
 const hud = {
-  top: $('#hud'), dist: $('#dist'), hint: $('#hint'), best: $('#best'), title: $('#title'),
+  top: $('#hud'), dist: $('#dist'), hint: $('#hint'), title: $('#title'),
   crash: $('#crash'), crashScore: $('#crashScore'),
   dots: [...document.querySelectorAll('#dots i')], chasebar: $('#chasebar'), chasefill: $('#chasefill'),
   chasetime: $('#chasetime'), glow: $('#glow'), banner: $('#banner'), shoulder: $('#shoulder'), shoulderT: $('#shoulderT'),
@@ -44,12 +49,27 @@ const chase = new ChaseCamera();
 const fx = new Particles(scene);
 const police = new Police(scene);
 const score = new Score({ score: $('#score'), mult: $('#mult'), bar: $('#combobar'), popups: $('#popups') });
+const skid = new Skidmarks(scene);
+const overlay = new Overlay(stage);
+
+// Spielstand, Sound, Menü
+const save = loadSave();
+const sound = new Sound(new URL(import.meta.url).searchParams.get('v') || '0');
+sound.volume = save.settings.sound / 100;
+const vib = (p) => { if (save.settings.vibration && navigator.vibrate) navigator.vibrate(p); };
+const ui = createUI(stage, save, {
+  sound,
+  onSettings() { writeSave(save); sound.setVolume(save.settings.sound / 100); },
+  onOpen() { sound.play('tap', { gain: 0.7 }); },
+  onClose() { sound.play('tap', { gain: 0.5, rate: 0.85 }); },
+});
 
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h, false);
   chase.resize(w / h);
   fx.setScale(h * renderer.getPixelRatio(), chase.cam.fov);
+  if (typeof overlay !== 'undefined') overlay.resize();
 }
 window.addEventListener('resize', resize);
 resize();
@@ -61,7 +81,8 @@ const state = {
   scroll: 0,             // Streckenmeter insgesamt (Position des Spielers)
   crashT: 0,
   time: 0,
-  best: Number(localStorage.getItem('autobahn.bestScore') || 0),
+  slowT: 0,              // kurze Zeitlupe (Haarscharf)
+  result: null,          // Daten für die Ergebnis-Karte
 };
 
 // Spurwechsel erkennen: Überfahren einer Leitlinie bzw. der Randlinie zum Standstreifen
@@ -79,10 +100,13 @@ function showDots() {
   hud.dots.forEach((d, i) => d.classList.toggle('on', i < pol.dots));
 }
 
-function banner(text) {
+function banner(text, win = false) {
   hud.banner.textContent = text;
+  hud.banner.classList.toggle('win', win);
+  hud.banner.classList.remove('show');
+  void hud.banner.offsetWidth;
   hud.banner.classList.add('show');
-  pol.bannerT = 1.6;
+  pol.bannerT = win ? 2.2 : 1.6;
 }
 
 function addDot() {
@@ -103,7 +127,8 @@ function startChase() {
   hud.glow.style.opacity = '0.35';
   hud.shoulder.classList.remove('show');
   banner('Polizei!');
-  if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+  sound.play('siren_start', { gain: 0.9 });
+  vib([80, 60, 80]);
 }
 
 function endChase() {
@@ -149,6 +174,7 @@ function updatePolice(dt) {
       const uu = u;
       fx.smokeFrom(() => (uu.p.car.group.visible ? { x: uu.x, y: 0.9, z: uu.z - 1.2, vRoad: uu.speed } : null), 1);
       banner('Polizei gecrasht!');
+      sound.play('crash', { gain: 0.7, rate: 0.95 });
     } else if (ev.type === 'caught' && state.mode === 'run') {
       player.crash(0, 0);
       police.freeze(state.speed);
@@ -160,7 +186,10 @@ function updatePolice(dt) {
     } else if (ev.type === 'escaped' || ev.type === 'gaveup') {
       if (ev.crashedAll) score.action('gecrasht');
       score.action('abgehaengt');
-      banner(ev.type === 'gaveup' ? 'Polizei gibt auf' : 'Abgehängt!');
+      banner(ev.type === 'gaveup' ? 'Polizei gibt auf' : 'Abgehängt!', true);
+      overlay.burst();
+      sound.play('win');
+      vib([30, 40, 30, 40, 60]);
       endChase();
       return;
     }
@@ -194,15 +223,19 @@ function toIdle() {
   features.stopRun();
   chase.snap(player.x);
   prevX = player.x;
+  state.result = null;
+  state.slowT = 0;
+  skid.clear();
+  overlay.clear();
+  score.clearPopups();
+  hud.banner.classList.remove('show');
   hud.hint.classList.add('show');
   hud.title.classList.add('show');
   hud.top.classList.remove('show');
   hud.crash.classList.remove('show');
-  showBest();
-}
-
-function showBest() {
-  hud.best.textContent = state.best > 0 ? `Rekord ${score.format(state.best)} Punkte` : '';
+  ui.hideResult();
+  ui.refresh();
+  ui.showIdle(true);
 }
 
 function startRun() {
@@ -215,6 +248,8 @@ function startRun() {
   hud.hint.classList.remove('show');
   hud.title.classList.remove('show');
   hud.top.classList.add('show');
+  ui.showIdle(false);
+  sound.play('start', { gain: 0.8 });
 }
 
 features.on('exit', () => {
@@ -229,6 +264,8 @@ features.on('closure', (z) => traffic.purgeLane(z.lane, z.r0 - state.scroll, sta
 let keys = { left: false, right: false };
 let dragSum = 0;
 createInput(stage, {
+  onDown() { sound.unlock(); },
+  accept: (e) => !e.target.closest('[data-ui]') && !ui.sheetOpen && !ui.resultOpen,
   onDrag(dxPx, widthPx) {
     if (state.mode === 'crash') return;
     if (state.mode === 'idle') {
@@ -249,11 +286,26 @@ function endRun(title = 'Crash') {
   hud.crash.querySelector('.ct').textContent = title;
   hud.crashScore.textContent = `${score.format()} Punkte · ${fmtKm(state.distance)} km`;
   hud.crash.classList.add('show');
-  if (score.total > state.best) {
-    state.best = score.total;
-    localStorage.setItem('autobahn.bestScore', String(Math.round(state.best)));
-  }
-  if (navigator.vibrate) navigator.vibrate([60, 30, 120]);
+  hud.crash.classList.toggle('police', title !== 'Crash');
+  hud.shoulder.classList.remove('show');
+  const res = recordRun(save, score.total, state.distance);
+  state.result = {
+    title, score: score.total, meters: state.distance, stats: { ...score.stats }, earned: { ...score.earned },
+    distPts: score.distPts, coins: res.coins, record: res.record, best: save.best, chase: title !== 'Crash', shown: false,
+  };
+  score.clearPopups();
+  vib([60, 30, 120]);
+}
+
+function showResult() {
+  const r = state.result;
+  r.shown = true;
+  hud.crash.classList.remove('show');
+  hud.top.classList.remove('show');
+  hud.banner.classList.remove('show');
+  ui.showResult(r, () => { sound.play('tap', { gain: 0.6 }); toIdle(); });
+  if (r.coins > 0) sound.play('coins', { delay: 0.35 });
+  if (r.record) sound.play('record', { delay: 0.8 });
 }
 
 const v3 = new THREE.Vector3();
@@ -328,6 +380,8 @@ function impact(e, first) {
 
 function crash(hit) {
   player.crash(0, 0);
+  sound.play('crash');
+  sound.play('glass', { delay: 0.06, gain: 0.8 });
   impact(hit, true);
   playerSmoke(1.6);
   const e = hit;
@@ -340,6 +394,8 @@ function crash(hit) {
 function crashSide(side) {
   const sp = side * (2 + state.speed * 0.05);
   player.crash(sp, -side * 3);
+  sound.play('crash');
+  sound.play('scrape', { delay: 0.05, gain: 0.8 });
   const depth = Math.min(0.6, 0.28 + state.speed * 0.006);
   damageCar(player.car, v3.set(side * player.wid / 2, 0.6, -player.len / 4), new THREE.Vector3(-side, 0, 0), depth);
   damageCar(player.car, v3.set(side * player.wid / 3, 0.6, -player.len / 2), new THREE.Vector3(-side * 0.3, 0, 1), depth * 0.6);
@@ -407,6 +463,8 @@ function handleEvents(events) {
     if (ev.type === 'luecke') score.action('luecke');
     else if (ev.type === 'windschatten') score.action('windschatten');
     else if (ev.type === 'pass') {
+      const near = ev.minGap < 0.9;
+      sound.play(ev.truck ? 'pass_truck' : 'pass', { gain: near ? 1 : 0.35, rate: 0.92 + Math.random() * 0.16 + (near ? 0.05 : 0), gap: 0.06 });
       if (ev.minGap < 0.25) score.action('haarscharf');
       else if (ev.minGap < 0.9) score.action('knapp');
       if (ev.minGap < 0.9) addDot();
@@ -452,6 +510,7 @@ function step(dt) {
   player.update(dt, state.speed);
   features.update(dt, rP, state.time);
   fx.update(dt, state.speed);
+  skid.update(dt, player, rP);
 
   const run = state.mode === 'run';
   const d = state.distance;
@@ -469,10 +528,11 @@ function step(dt) {
     if (state.mode !== 'run') return;
     if (state.god) return;
     const hit = traffic.collide(player);
-    if (hit) { crash(hit); return; }
+    if (hit) { state.crashCause = (hit.truck ? 'lkw' : 'auto') + (hit.changer && hit.changer.state !== 'wait' && hit.changer.state !== 'done' ? '-wechsel' : '') + (hit.exiting ? '-ausfahrt' : '') + ' z' + hit.z.toFixed(1) + ' x' + (hit.x - player.x).toFixed(1); crash(hit); return; }
     const rail = player.railContact();
-    if (rail < 0 || (rail > 0 && features.rightRailAt(rP))) { crashSide(rail); return; }
+    if (rail < 0 || (rail > 0 && features.rightRailAt(rP))) { state.crashCause = 'planke'; crashSide(rail); return; }
     if (features.hitsConstruction(rP, player.x, player.wid / 2 * 0.9, player.len / 2 * 0.95)) {
+      state.crashCause = 'baustelle';
       crashSide(player.x > 0 ? 1 : -1);
     }
   }
@@ -506,7 +566,10 @@ renderer.setAnimationLoop(() => {
   if (state.mode === 'crash') {
     state.crashT += real;
     scale = state.crashT < CRASH.slowmoTime ? CRASH.slowmo : 1;
-    if (state.crashT > CRASH.resetAfter) toIdle();
+    if (state.result && !state.result.shown && state.crashT > CRASH.cardAfter) showResult();
+  } else if (state.slowT > 0) {
+    state.slowT -= real;
+    scale = CRASH.haarscharfSlowmo;
   }
   let dt = real * scale;
   // kleine Teilschritte, damit bei hohem Tempo nichts durchrutscht
@@ -525,8 +588,64 @@ renderer.setAnimationLoop(() => {
 
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
   if (pol.bannerT > 0) { pol.bannerT -= real; if (pol.bannerT <= 0) hud.banner.classList.remove('show'); }
+  overlay.update(real, frac, state.mode === 'run');
+  updateSound(real, frac);
   renderer.render(scene, chase.cam);
 });
+
+// Effekte und Töne zu den Punkte-Aktionen
+const COMBO_STEP = [1, 1, 1.189, 1.335, 1.498, 2];      // x1..x5: Grundton, kleine Terz, Quarte, Quinte, Oktave
+let lastMult = 1;
+score.onAction = (key, pts, m) => {
+  if (key === 'haarscharf') {
+    state.slowT = CRASH.haarscharfTime;
+    overlay.doFlash(0.32);
+    sound.play('horn', { gain: 0.8, delay: 0.08 });
+    vib(25);
+  }
+  if (key === 'doppel' || key === 'slalom') {
+    skid.start(0.65);
+    sound.play('squeal', { gain: 0.7 });
+    for (const lx of [-0.78, 0.78]) {
+      fx.smokeFrom(() => {
+        const p = toWorld(player.x, player.yaw, 0, lx, 0.25, player.len / 2 - 0.85);
+        return { x: p.x, y: p.y, z: p.z, vRoad: state.speed * 0.9 };
+      }, 0.9, { dur: 0.55, light: true });
+    }
+  }
+  if (key === 'ausfahrt') sound.play('exit', { gain: 0.8 });
+  const mult = score.mult;
+  if (!ACTION_FLAT.has(key)) sound.play('combo', { rate: COMBO_STEP[Math.min(5, mult)], gain: 0.55, gap: 0.05 });
+  if (mult > lastMult && mult >= 2) vib(15);
+  lastMult = mult;
+};
+const ACTION_FLAT = new Set(['ausfahrt', 'rausch', 'meister']);
+
+// Motor, Fahrtwind, Martinshorn, Blinker
+let blinkOn = false, sirenPrev = 0;
+function updateSound(real, frac) {
+  if (!sound.ready) return;
+  const run = state.mode === 'run', crashMode = state.mode === 'crash';
+  const sp = state.speed / kmh(SPEED.maxKmh);
+  const fade = crashMode ? Math.max(0, 1 - state.crashT * 1.5) : 1;
+  sound.loop('engine').set(0.62 + sp * 0.95, (run ? 0.55 : 0.32) * fade);
+  sound.loop('wind').set(0.8 + sp * 0.5, (0.08 + sp * 0.4) * (crashMode ? Math.max(0, 1 - state.crashT) : 1));
+  // Martinshorn: lauter, je näher, Tonhöhe nach Annäherung (Doppler)
+  if (police.active && run) {
+    const d = police.nearest(player);
+    const closing = (sirenPrev - d) / Math.max(real, 1e-3);
+    sirenPrev = d;
+    const rate = 1 + Math.max(-0.07, Math.min(0.07, closing * 0.012));
+    sound.loop('siren').set(rate, 0.25 + 0.55 * Math.max(0, Math.min(1, 1 - d / 90)));
+  } else {
+    sound.loop('siren').set(1, 0);
+    sirenPrev = 0;
+  }
+  // Blinker-Klicken im Takt der Lampe
+  const on = player.blinkHold > 0 && (player.blinkT % 0.66) < 0.36;
+  if (on !== blinkOn && player.blinkHold > 0) sound.play(on ? 'blink_on' : 'blink_off', { gain: 0.45, gap: 0.1 });
+  blinkOn = on;
+}
 
 toIdle();
 requestAnimationFrame(() => requestAnimationFrame(() => $('#loader').classList.add('hide')));
@@ -549,4 +668,4 @@ function renderNow() {
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, toIdle, startRun, startChase, step, renderNow } });
+Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, ui, save, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow } });

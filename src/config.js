@@ -33,12 +33,12 @@ export const STEER = {
 export const TRAFFIC = {
   speedKmh: 85,             // Tempo des Verkehrs (Etappe 1: alle gleich schnell)
   spawnAhead: 300,          // Abstand, in dem neue Autos auftauchen (im Dunst)
-  gapStart: 26,             // Abstand zwischen Auto-Reihen zu Beginn
-  gapEnd: 21,               // Abstand bei vollem Tempo (dichter)
-  gapRandom: 0.5,           // zufälliger Zuschlag auf den Abstand (Anteil)
-  twoCarsStart: 0.32,       // Wahrscheinlichkeit für 2 Autos nebeneinander zu Beginn
-  twoCarsEnd: 0.64,         // ... bei vollem Tempo
-  emptyRow: 0.04,           // Wahrscheinlichkeit für eine leere Reihe
+  gapStart: 15,             // Abstand zwischen Auto-Reihen zu Beginn
+  gapEnd: 13,               // Abstand bei vollem Tempo (dichter)
+  gapRandom: 0.45,           // zufälliger Zuschlag auf den Abstand (Anteil)
+  twoCarsStart: 0.55,       // Wahrscheinlichkeit für 2 Autos nebeneinander zu Beginn
+  twoCarsEnd: 0.78,         // ... bei vollem Tempo
+  emptyRow: 0.02,           // Wahrscheinlichkeit für eine leere Reihe
   safeLaneShift: 0.4,       // wie oft die garantiert freie Spur wandert
   jitter: 2.5,              // Versatz der Autos innerhalb einer Reihe (m)
   despawnBehind: 30,        // hinter der Kamera entfernen
@@ -59,7 +59,9 @@ export const CAMERA = {
 export const CRASH = {
   slowmo: 0.25,             // Zeitlupen-Faktor
   slowmoTime: 1.1,          // Sekunden Zeitlupe (echte Zeit)
-  resetAfter: 3.6,          // Sekunden bis zum Neustart
+  cardAfter: 1.7,           // Sekunden bis zur Ergebnis-Karte
+  haarscharfSlowmo: 0.35,   // kurze Zeitlupe bei „Haarscharf“ ...
+  haarscharfTime: 0.3,      // ... für so viele Sekunden
 };
 
 export const kmh = (v) => v / 3.6;
