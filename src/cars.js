@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214215156';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214215156';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214220330';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214220330';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,8 +27,8 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261214215156';
-import { drawPlate, randomPlate } from './plates.js?v=20261214215156';
+import { buildBody } from './carbody.js?v=20261214220330';
+import { drawPlate, randomPlate } from './plates.js?v=20261214220330';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -630,6 +630,9 @@ export function setPlate(car, p) {
   drawPlate(car.plate.canvas, p);
   car.plate.tex.needsUpdate = true;
 }
+
+/** gemeinsames Material der Rücklichter (nachts heller) */
+export const tailMaterial = () => MATS.tail();
 
 export function recolor(car, hex) {
   car.meshes.paint.material = paint(hex);

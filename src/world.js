@@ -2,9 +2,9 @@
 // Schutzplanken, Gegenfahrbahn, Wiese und Bäume.
 // Alles Wiederholte steckt in Gruppen, die beim Fahren um ihre Periode verschoben werden.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214215156';
-import { ROAD } from './config.js?v=20261214215156';
-import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261214215156';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214220330';
+import { ROAD } from './config.js?v=20261214220330';
+import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261214220330';
 
 const LW = ROAD.laneWidth;
 const HALF = (ROAD.lanes * LW) / 2;            // 5,625 m: Fahrbahnrand links/rechts der Spuren
@@ -46,6 +46,11 @@ function skyMaterial() {
       mid: { value: new THREE.Color(0x8db8e0) },
       horizon: { value: HORIZON },
       ground: { value: new THREE.Color(0x4d5249) },
+      cloudCol: { value: new THREE.Color(1, 1, 1) },
+      cloudCover: { value: 0.85 },
+      stars: { value: 0 },
+      sunCol: { value: new THREE.Color(1, 0.93, 0.8) },
+      sunGlow: { value: 1 },
     },
     vertexShader: /* glsl */`
       varying vec3 vDir;
@@ -56,7 +61,8 @@ function skyMaterial() {
         gl_Position.z = gl_Position.w; // immer ganz hinten
       }`,
     fragmentShader: /* glsl */`
-      uniform vec3 sunDir, zenith, mid, horizon, ground;
+      uniform vec3 sunDir, zenith, mid, horizon, ground, cloudCol, sunCol;
+      uniform float cloudCover, stars, sunGlow;
       varying vec3 vDir;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) {
@@ -79,12 +85,19 @@ function skyMaterial() {
         if (h > 0.01) {
           vec2 uv = d.xz / (h + 0.08) * 1.6;
           float c = fbm(uv + vec2(3.0, 7.0));
-          c = smoothstep(0.52, 0.78, c) * smoothstep(0.0, 0.12, h);
-          col = mix(col, vec3(1.0), c * 0.85);
+          float dense = smoothstep(0.52 - cloudCover * 0.3, 0.78, c);
+          c = dense * smoothstep(0.0, 0.12, h);
+          col = mix(col, cloudCol, c * min(1.0, cloudCover));
+          // Sterne zwischen den Wolken
+          if (stars > 0.0) {
+            vec2 g = floor(d.xz / (h + 0.35) * 260.0);
+            float st = step(0.9975, hash(g)) * (0.5 + 0.5 * hash(g + 3.1));
+            col += vec3(st * stars * (1.0 - c) * smoothstep(0.05, 0.3, h));
+          }
         }
-        // Sonne
+        // Sonne (nachts Mond)
         float s = max(dot(d, sunDir), 0.0);
-        col += vec3(1.0, 0.93, 0.8) * (pow(s, 800.0) * 4.0 + pow(s, 12.0) * 0.18);
+        col += sunCol * (pow(s, 800.0) * 4.0 + pow(s, 12.0) * 0.18) * sunGlow;
         gl_FragColor = vec4(col, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -166,7 +179,9 @@ export function createWorld(scene, renderer) {
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.02;
   scene.add(sun, sun.target);
-  scene.add(new THREE.HemisphereLight(0xcfe3f5, 0x4a5a38, 0.35));
+  const hemi = new THREE.HemisphereLight(0xcfe3f5, 0x4a5a38, 0.35);
+  scene.add(hemi);
+  const sunDir = SUN_DIR.clone();
 
   const scrollers = [];
 
@@ -322,7 +337,26 @@ export function createWorld(scene, renderer) {
       sky.position.copy(camera.position);
       // Sonne + Schattenkamera mit dem Auto mitführen
       sun.target.position.set(focusX, 0, -10);
-      sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 60);
+      sun.position.copy(sun.target.position).addScaledVector(sunDir, 60);
+    },
+    /** Tageszeit und Wetter: Himmel, Licht, Nebel, nasse Fahrbahn */
+    setAtmosphere(a) {
+      const u = sky.material.uniforms;
+      u.zenith.value.copy(a.zenith); u.mid.value.copy(a.mid); u.horizon.value.copy(a.horizon); u.ground.value.copy(a.ground);
+      u.cloudCol.value.copy(a.cloudCol); u.cloudCover.value = a.cloud; u.stars.value = a.stars;
+      u.sunCol.value.copy(a.sunCol); u.sunGlow.value = a.sunGlow;
+      sunDir.copy(a.sunDir).normalize();
+      u.sunDir.value = sunDir;
+      sun.color.copy(a.sunLight); sun.intensity = a.sunI;
+      hemi.color.copy(a.hemiSky); hemi.groundColor.copy(a.hemiGround); hemi.intensity = a.hemiI;
+      scene.environmentIntensity = a.envI;
+      scene.fog.color.copy(a.fog); scene.fog.near = a.fogNear; scene.fog.far = a.fogFar;
+      scene.background.copy(a.fog);
+      for (const m of [asphaltMat, oppMat]) {
+        m.roughness = 0.86 - a.wet * 0.55;
+        m.color.setScalar(1 - a.wet * 0.3);
+        m.envMapIntensity = 1 + a.wet * 1.2;
+      }
     },
   };
 }

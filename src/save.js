@@ -1,8 +1,8 @@
 // Spielstand im Browser-Speicher: Rekord, Münzen, beste Runden, Einstellungen.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261214215156';
-import { defaultCustom } from './custom.js?v=20261214215156';
+import { randomPlate } from './plates.js?v=20261214220330';
+import { defaultCustom } from './custom.js?v=20261214220330';
 
 const KEY = 'autobahn.save';
 const VERSION = 2;          // 2: Kennzeichen, Autos, Optik je Auto
@@ -13,7 +13,7 @@ function fresh() {
     best: 0,
     coins: 0,
     runs: [],                                   // beste Runden: { score, km, date }
-    settings: { sound: 80, vibration: true },
+    settings: { sound: 80, music: 60, vibration: true },
     plate: randomPlate(),
     cars: { owned: ['golf'], selected: 'golf' },
     custom: {},                                 // je Auto: { paint, rims, tint, glow } mit owned und sel
@@ -32,6 +32,7 @@ function migrate(d) {
     runs: Array.isArray(d.runs) ? d.runs.filter((r) => r && Number.isFinite(r.score)).slice(0, 10) : [],
     settings: {
       sound: Number.isFinite(d.settings?.sound) ? Math.max(0, Math.min(100, d.settings.sound)) : f.settings.sound,
+      music: Number.isFinite(d.settings?.music) ? Math.max(0, Math.min(100, d.settings.music)) : f.settings.music,
       vibration: typeof d.settings?.vibration === 'boolean' ? d.settings.vibration : f.settings.vibration,
     },
     plate: validPlate(d.plate) ? { country: d.plate.country || 'D', code: d.plate.code, letters: d.plate.letters, number: d.plate.number } : f.plate,

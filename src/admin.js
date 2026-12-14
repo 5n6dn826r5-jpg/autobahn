@@ -1,9 +1,9 @@
 // Admin-Modus „Leitstelle“: im Stil der LED-Anzeigen über der Autobahn.
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
-import { TRAFFIC, SPEED, kmh } from './config.js?v=20261214215156';
-import { writeSave } from './save.js?v=20261214215156';
-import { CARS } from './garage.js?v=20261214215156';
-import { SHOP_CATS } from './custom.js?v=20261214215156';
+import { TRAFFIC, SPEED, kmh } from './config.js?v=20261214220330';
+import { writeSave } from './save.js?v=20261214220330';
+import { CARS } from './garage.js?v=20261214220330';
+import { SHOP_CATS } from './custom.js?v=20261214220330';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);
@@ -108,6 +108,10 @@ export function createAdmin(stage, g) {
           <div class="btns"><button data-a="police">Polizei rufen</button><button data-a="exit">Ausfahrt jetzt</button><button data-a="zone">Baustelle jetzt</button></div>
           <label class="atog"><input type="checkbox" data-t="nopolice"><span>Polizei aus</span></label>
         </section>
+        <section><h3>WETTER</h3>
+          <div class="btns" id="atod"><button data-a="tod" data-v="auto" class="on">Auto</button><button data-a="tod" data-v="tag">Tag</button><button data-a="tod" data-v="daemmerung">Dämmerung</button><button data-a="tod" data-v="nacht">Nacht</button></div>
+          <div class="btns" id="arain"><button data-a="rain" data-v="auto" class="on">Regen auto</button><button data-a="rain" data-v="an">Regen an</button><button data-a="rain" data-v="aus">Regen aus</button></div>
+        </section>
         <section><h3>FOTOMODUS</h3>
           <div class="btns"><button data-a="photo">Fotomodus starten</button></div>
         </section>
@@ -156,6 +160,7 @@ export function createAdmin(stage, g) {
     }
   });
 
+  const mark = (sel, b) => panel.querySelectorAll(`${sel} button`).forEach((x) => x.classList.toggle('on', x === b));
   const confirmTap = (btn, text) => {
     // zweimal tippen statt Dialog
     if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; return true; }
@@ -179,6 +184,8 @@ export function createAdmin(stage, g) {
     else if (a === 'exit') { if (s.mode === 'run') g.features.nextExitR = Math.min(g.features.nextExitR, s.scroll + 1050); }
     else if (a === 'zone') { if (s.mode === 'run') g.features.nextZoneR = s.scroll - 1; }
     else if (a === 'photo') startPhoto();
+    else if (a === 'tod') { g.weather.force = b.dataset.v === 'auto' ? null : b.dataset.v; mark('#atod', b); }
+    else if (a === 'rain') { g.weather.forceRain = b.dataset.v === 'auto' ? null : b.dataset.v === 'an'; mark('#arain', b); }
     else if (a === 'c1') { save.coins += 1000; writeSave(save); refresh(); }
     else if (a === 'c10') { save.coins += 10000; writeSave(save); refresh(); }
     else if (a === 'c0') { save.coins = 0; writeSave(save); refresh(); }

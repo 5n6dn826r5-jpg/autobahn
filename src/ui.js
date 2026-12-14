@@ -1,9 +1,9 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261214215156';
-import { CARS } from './garage.js?v=20261214215156';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261214215156';
-import { customFor, selOf, writeSave } from './save.js?v=20261214215156';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261214215156';
+import { ACTIONS } from './scoring.js?v=20261214220330';
+import { CARS } from './garage.js?v=20261214220330';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261214220330';
+import { customFor, selOf, writeSave } from './save.js?v=20261214220330';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261214220330';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -297,6 +297,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
             <label for="setsound">Sound <output id="setsoundv">${s.sound} %</output></label>
             <input id="setsound" type="range" min="0" max="100" step="5" value="${s.sound}">
           </div>
+          <div class="set">
+            <label for="setmusic">Musik <output id="setmusicv">${s.music} %</output></label>
+            <input id="setmusic" type="range" min="0" max="100" step="5" value="${s.music}">
+          </div>
           <div class="set row">
             <span>Vibration</span>
             <button id="setvib" class="toggle" role="switch" aria-checked="${s.vibration}"><i></i></button>
@@ -308,6 +312,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
         r.addEventListener('input', () => {
           save.settings.sound = Number(r.value);
           body.querySelector('#setsoundv').textContent = `${r.value} %`;
+          onSettings();
+        });
+        const mu = body.querySelector('#setmusic');
+        mu.addEventListener('input', () => {
+          save.settings.music = Number(mu.value);
+          body.querySelector('#setmusicv').textContent = `${mu.value} %`;
           onSettings();
         });
         const v = body.querySelector('#setvib');

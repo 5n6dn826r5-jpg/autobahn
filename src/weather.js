@@ -1,0 +1,199 @@
+// Tageszeit und Wetter: wechseln während der Fahrt von selbst (Tag, Dämmerung, Nacht, ab und zu Regen).
+// Nachts Scheinwerfer mit Lichtkegel, hellere Rücklichter; bei Regen Tropfen und nasse, spiegelnde Fahrbahn.
+import * as THREE from 'three';
+
+const C = (h) => new THREE.Color(h);
+// Stimmungen: Himmel, Sonne/Mond, Umgebungslicht, Nebel
+const MOODS = {
+  tag: {
+    zenith: C(0x3f7fc4), mid: C(0x8db8e0), horizon: C(0xcfdde8), ground: C(0x4d5249), cloudCol: C(0xffffff), cloud: 0.85, stars: 0,
+    sunCol: C(0xffeecc), sunGlow: 1, sunDir: new THREE.Vector3(-0.45, 0.78, -0.42), sunLight: C(0xfff1dc), sunI: 2.6,
+    hemiSky: C(0xcfe3f5), hemiGround: C(0x4a5a38), hemiI: 0.35, envI: 0.85, fog: C(0xcfdde8), fogNear: 110, fogFar: 400, exposure: 1.05, night: 0,
+  },
+  daemmerung: {
+    zenith: C(0x26386a), mid: C(0xb07a72), horizon: C(0xf29a5c), ground: C(0x3a3433), cloudCol: C(0xf3b08a), cloud: 0.8, stars: 0.15,
+    sunCol: C(0xffa060), sunGlow: 1.4, sunDir: new THREE.Vector3(-0.55, 0.12, -0.83), sunLight: C(0xffa868), sunI: 1.5,
+    hemiSky: C(0xb39ab8), hemiGround: C(0x3a3328), hemiI: 0.3, envI: 0.55, fog: C(0xd89a78), fogNear: 90, fogFar: 380, exposure: 1.0, night: 0.45,
+  },
+  nacht: {
+    zenith: C(0x03060f), mid: C(0x081227), horizon: C(0x16213a), ground: C(0x0b0d12), cloudCol: C(0x1c2436), cloud: 0.6, stars: 1,
+    sunCol: C(0xcfd8ff), sunGlow: 0.6, sunDir: new THREE.Vector3(0.35, 0.55, -0.75), sunLight: C(0x8ea6ff), sunI: 0.28,
+    hemiSky: C(0x3a4a78), hemiGround: C(0x0d0f14), hemiI: 0.16, envI: 0.12, fog: C(0x0d1424), fogNear: 70, fogFar: 330, exposure: 1.0, night: 1,
+  },
+};
+// Regen legt sich über jede Tageszeit
+const RAIN = { zenith: C(0x5b636c), mid: C(0x7a838c), horizon: C(0x9aa2a9), cloudCol: C(0x8c939a), cloud: 1.6, fog: C(0x8f979e) };
+
+const KEYS = ['zenith', 'mid', 'horizon', 'ground', 'cloudCol', 'sunCol', 'sunLight', 'hemiSky', 'hemiGround', 'fog'];
+const NUMS = ['cloud', 'stars', 'sunGlow', 'sunI', 'hemiI', 'envI', 'fogNear', 'fogFar', 'exposure', 'night'];
+
+function lerpMood(a, b, k, out) {
+  for (const key of KEYS) out[key].copy(a[key]).lerp(b[key], k);
+  for (const key of NUMS) out[key] = a[key] + (b[key] - a[key]) * k;
+  out.sunDir.copy(a.sunDir).lerp(b.sunDir, k);
+  return out;
+}
+const blank = () => {
+  const o = {};
+  for (const k of KEYS) o[k] = new THREE.Color();
+  o.sunDir = new THREE.Vector3();
+  return o;
+};
+
+// Verlauf über die Strecke (Meter): Tag → Dämmerung → Nacht → Morgen → Tag, dann von vorn
+const CYCLE = [
+  [0, 'tag'], [2800, 'tag'], [3600, 'daemmerung'], [4400, 'nacht'], [7600, 'nacht'], [8400, 'daemmerung'], [9200, 'tag'], [12000, 'tag'],
+];
+
+export class Weather {
+  constructor(scene, world, renderer, tailMat) {
+    this.world = world;
+    this.renderer = renderer;
+    this.tailMat = tailMat;
+    this.mood = blank();
+    this.tmp = blank();
+    this.rain = 0;              // 0..1 aktuelle Stärke
+    this.rainTarget = 0;
+    this.nextRainCheck = 1500;
+    this.force = null;          // Leitstelle: 'tag' | 'daemmerung' | 'nacht'
+    this.forceRain = null;      // Leitstelle: true | false
+    this.offset = 0;
+
+    // Scheinwerfer deines Autos: Spotlicht plus heller Fleck auf der Straße
+    this.spot = new THREE.SpotLight(0xfff0d8, 0, 70, 0.42, 0.65, 1.2);
+    this.spot.castShadow = false;
+    scene.add(this.spot, this.spot.target);
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 128;
+    const g = c.getContext('2d');
+    const grd = g.createRadialGradient(32, 120, 4, 32, 80, 90);
+    grd.addColorStop(0, 'rgba(255,240,210,0.9)');
+    grd.addColorStop(0.5, 'rgba(255,240,210,0.35)');
+    grd.addColorStop(1, 'rgba(255,240,210,0)');
+    g.fillStyle = grd;
+    g.beginPath(); g.moveTo(26, 128); g.lineTo(38, 128); g.lineTo(64, 0); g.lineTo(0, 0); g.closePath(); g.fill();
+    this.beam = new THREE.Mesh(
+      new THREE.PlaneGeometry(9, 26).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false }),
+    );
+    this.beam.renderOrder = 2;
+    scene.add(this.beam);
+
+    // Regen: kurze Striche in einem Kasten um die Kamera, bewegt im Shader
+    const N = 1600, pos = new Float32Array(N * 6), end = new Float32Array(N * 2);
+    for (let i = 0; i < N; i++) {
+      const x = (Math.random() - 0.5) * 34, y = Math.random() * 20, z = -Math.random() * 60 + 6;
+      pos.set([x, y, z, x, y, z], i * 6);
+      end[i * 2] = 0; end[i * 2 + 1] = 1;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aEnd', new THREE.BufferAttribute(end, 1));
+    this.rainMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: false,
+      uniforms: { time: { value: 0 }, speed: { value: 30 }, opacity: { value: 0 }, color: { value: new THREE.Color(0xc8d2dc) } },
+      vertexShader: /* glsl */`
+        attribute float aEnd;
+        uniform float time, speed;
+        varying float vA;
+        void main() {
+          vec3 p = position;
+          float fall = 14.0;
+          p.y = mod(p.y - time * fall, 20.0) - 2.0;
+          p.z = mod(p.z + time * speed + 54.0, 60.0) - 54.0;
+          // Strich in Fall- und Fahrtrichtung geneigt
+          vec3 dir = normalize(vec3(0.0, fall, -speed * 0.6));
+          p += dir * aEnd * (0.35 + speed * 0.012);
+          vA = 1.0 - aEnd * 0.7;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: /* glsl */`
+        uniform float opacity; uniform vec3 color; varying float vA;
+        void main() { gl_FragColor = vec4(color, opacity * vA); }`,
+    });
+    this.rainLines = new THREE.LineSegments(geo, this.rainMat);
+    this.rainLines.frustumCulled = false;
+    this.rainLines.visible = false;
+    scene.add(this.rainLines);
+    this.t = 0;
+    lerpMood(MOODS.tag, MOODS.tag, 0, this.mood);
+    this.apply(MOODS.tag, 0);
+  }
+
+  /** neue Runde: Tag, kein Regen, etwas zufälliger Start im Tag */
+  startRun() { this.offset = Math.random() * 1200; this.rainTarget = 0; this.nextRainCheck = 1500 + Math.random() * 1500; }
+  toIdle() { this.rainTarget = 0; this.rain = 0; this.offset = 0; }
+
+  moodAt(d) {
+    const x = (d + this.offset) % CYCLE.at(-1)[0];
+    let i = 1;
+    while (CYCLE[i][0] < x) i++;
+    const [z0, a] = CYCLE[i - 1], [z1, b] = CYCLE[i];
+    const k = (x - z0) / (z1 - z0);
+    const s = k * k * (3 - 2 * k);
+    return lerpMood(MOODS[a], MOODS[b], s, this.tmp);
+  }
+
+  update(dt, distance, running, player, speed) {
+    this.t += dt;
+    // Tageszeit
+    let m;
+    if (this.force) m = MOODS[this.force];
+    else if (running) m = this.moodAt(distance);
+    else m = MOODS.tag;
+    // weich überblenden (auch beim Erzwingen)
+    lerpMood(this.mood, m, Math.min(1, dt * 1.5), this.mood);
+    // Regen: alle 1,5 bis 3 km eine Chance, dann 1 bis 2 km lang
+    if (running && this.forceRain === null && distance > this.nextRainCheck) {
+      if (this.rainTarget > 0) { this.rainTarget = 0; this.nextRainCheck = distance + 1500 + Math.random() * 1500; }
+      else if (Math.random() < 0.35) { this.rainTarget = 0.7 + Math.random() * 0.3; this.nextRainCheck = distance + 1000 + Math.random() * 1000; }
+      else this.nextRainCheck = distance + 1500 + Math.random() * 1500;
+    }
+    const target = this.forceRain === null ? (running ? this.rainTarget : 0) : (this.forceRain ? 1 : 0);
+    this.rain += Math.sign(target - this.rain) * Math.min(Math.abs(target - this.rain), dt * 0.25);
+    this.apply(this.mood, this.rain);
+
+    // Scheinwerfer
+    const n = this.mood.night;
+    const px = player.x, yaw = player.yaw;
+    this.spot.intensity = n * 55;
+    this.spot.position.set(px + Math.sin(yaw) * -2.2, 0.75, -2.2 * Math.cos(yaw));
+    this.spot.target.position.set(px + Math.sin(yaw) * -26, 0, -26 * Math.cos(yaw));
+    this.beam.material.opacity = n * 0.55;
+    this.beam.visible = n > 0.02;
+    this.beam.position.set(px + Math.sin(yaw) * -15, 0.03, -2.2 - 13 * Math.cos(yaw));
+    this.beam.rotation.y = -yaw;
+    if (this.tailMat) this.tailMat.emissiveIntensity = 1.6 + n * 2.2;
+
+    // Regenstriche um die Kamera
+    this.rainLines.visible = this.rain > 0.02;
+    this.rainMat.uniforms.time.value = this.t;
+    this.rainMat.uniforms.speed.value = Math.max(5, speed);
+    this.rainMat.uniforms.opacity.value = this.rain * (0.32 + n * 0.1);
+  }
+
+  apply(m, rain) {
+    const a = this.tmpApply || (this.tmpApply = blank());
+    for (const k of KEYS) a[k].copy(m[k]);
+    for (const k of NUMS) a[k] = m[k];
+    a.sunDir.copy(m.sunDir);
+    if (rain > 0) {
+      // Regen: grauer Himmel, weniger Sonne, dichter Nebel
+      const keep = 1 - rain * 0.85;
+      for (const k of ['zenith', 'mid', 'horizon', 'cloudCol', 'fog']) {
+        const rc = RAIN[k].clone().multiplyScalar(1 - m.night * 0.85);
+        a[k].lerp(rc, rain * 0.85);
+      }
+      a.cloud = m.cloud + (RAIN.cloud - m.cloud) * rain;
+      a.sunI *= keep; a.sunGlow *= keep; a.stars *= 1 - rain;
+      a.fogNear = m.fogNear * (1 - rain * 0.65);
+      a.fogFar = m.fogFar * (1 - rain * 0.35);
+    }
+    a.wet = rain;
+    this.world.setAtmosphere(a);
+    this.renderer.toneMappingExposure = a.exposure;
+  }
+
+  /** Mitte des Regenkastens um die Kamera */
+  follow(camera) { this.rainLines.position.set(camera.position.x, 0, camera.position.z); }
+}

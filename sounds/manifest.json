@@ -62,6 +62,9 @@
   ],
   "wind": [
    "wind.wav"
+  ],
+  "rain": [
+   "rain.wav"
   ]
  }
 }

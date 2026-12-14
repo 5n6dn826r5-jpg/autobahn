@@ -1,27 +1,29 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214215156';
-import { createWorld, laneX } from './world.js?v=20261214215156';
-import { Player } from './player.js?v=20261214215156';
-import { Traffic } from './traffic.js?v=20261214215156';
-import { ChaseCamera } from './camera.js?v=20261214215156';
-import { createInput } from './input.js?v=20261214215156';
-import { Features } from './features.js?v=20261214215156';
-import { Score } from './scoring.js?v=20261214215156';
-import { Police } from './police.js?v=20261214215156';
-import { Particles } from './particles.js?v=20261214215156';
-import { damageCar } from './damage.js?v=20261214215156';
-import { RAIL_INNER } from './world.js?v=20261214215156';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261214215156';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261214215156';
-import { createAdmin } from './admin.js?v=20261214215156';
-import { applyCustom } from './custom.js?v=20261214215156';
-import { setPlate, updatePopups } from './cars.js?v=20261214215156';
-import { createUI } from './ui.js?v=20261214215156';
-import { Overlay } from './overlay.js?v=20261214215156';
-import { Skidmarks } from './skidmarks.js?v=20261214215156';
-import { Garage, carByKey } from './garage.js?v=20261214215156';
-import { Sound } from './audio.js?v=20261214215156';
+import { SPEED, CRASH, STEER, ROAD, kmh } from './config.js?v=20261214220330';
+import { createWorld, laneX } from './world.js?v=20261214220330';
+import { Player } from './player.js?v=20261214220330';
+import { Traffic } from './traffic.js?v=20261214220330';
+import { ChaseCamera } from './camera.js?v=20261214220330';
+import { createInput } from './input.js?v=20261214220330';
+import { Features } from './features.js?v=20261214220330';
+import { Score } from './scoring.js?v=20261214220330';
+import { Police } from './police.js?v=20261214220330';
+import { Particles } from './particles.js?v=20261214220330';
+import { damageCar } from './damage.js?v=20261214220330';
+import { RAIL_INNER } from './world.js?v=20261214220330';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261214220330';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261214220330';
+import { createAdmin } from './admin.js?v=20261214220330';
+import { applyCustom } from './custom.js?v=20261214220330';
+import { setPlate, updatePopups, tailMaterial } from './cars.js?v=20261214220330';
+import { Weather } from './weather.js?v=20261214220330';
+import { createUI } from './ui.js?v=20261214220330';
+import { Overlay } from './overlay.js?v=20261214220330';
+import { Skidmarks } from './skidmarks.js?v=20261214220330';
+import { Garage, carByKey } from './garage.js?v=20261214220330';
+import { Sound } from './audio.js?v=20261214220330';
+import { Music } from './music.js?v=20261214220330';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -54,12 +56,15 @@ const fx = new Particles(scene);
 const police = new Police(scene);
 const score = new Score({ score: $('#score'), mult: $('#mult'), bar: $('#combobar'), popups: $('#popups') });
 const skid = new Skidmarks(scene);
+const weather = new Weather(scene, world, renderer, tailMaterial());
 const overlay = new Overlay(stage);
 
 // Spielstand, Sound, Menü
 const save = loadSave();
 const sound = new Sound(new URL(import.meta.url).searchParams.get('v') || '0');
 sound.volume = save.settings.sound / 100;
+const music = new Music(sound);
+music.volume = save.settings.music / 100;
 const vib = (p) => { if (save.settings.vibration && navigator.vibrate) navigator.vibrate(p); };
 const garage = new Garage(scene.environment);
 // dein Auto mit gewählter Optik und Kennzeichen
@@ -74,7 +79,7 @@ const ui = createUI(stage, save, {
   sound,
   garage,
   onCar: applyPlayerCar,
-  onSettings() { writeSave(save); sound.setVolume(save.settings.sound / 100); },
+  onSettings() { writeSave(save); sound.setVolume(save.settings.sound / 100); music.setVolume(save.settings.music / 100); },
   onOpen() { sound.play('tap', { gain: 0.7 }); },
   onClose() { sound.play('tap', { gain: 0.5, rate: 0.85 }); },
 });
@@ -253,6 +258,7 @@ function toIdle() {
   ui.hideResult();
   ui.refresh();
   ui.showIdle(true);
+  weather.toIdle();
 }
 
 function startRun() {
@@ -266,6 +272,7 @@ function startRun() {
   hud.title.classList.remove('show');
   hud.top.classList.add('show');
   ui.showIdle(false);
+  weather.startRun();
   sound.play('start', { gain: 0.8 });
 }
 
@@ -578,7 +585,7 @@ function adaptQuality(real) {
 
 // Admin-Modus „Leitstelle“
 const admin = createAdmin(stage, {
-  save, state, police, traffic, features, ui, renderer, customFor,
+  save, state, police, traffic, features, ui, renderer, customFor, weather,
   startRun, toIdle, startChase, endChase: () => { endChase(); banner('Polizei aus'); }, applyPlayerCar, renderNow: () => renderNow(),
   importSave: (d) => { importData(save, d); applyPlayerCar(); ui.refresh(); },
 });
@@ -591,6 +598,10 @@ renderer.setAnimationLoop(() => {
   const real = Math.min(Math.max(timer.getDelta(), 0), 0.1);
 
   admin.frame(real);
+  // Musik: Spannung wächst mit der Strecke, Polizei und hohem Multiplikator
+  const runMode = state.mode === 'run' && !ui.screen;
+  const tension = Math.min(1, 0.12 + 0.75 * Math.min(1, state.distance / 10000) + (score.mult >= 4 ? 0.08 : 0) + (police.active ? 0.25 : 0));
+  music.update(real, { mode: runMode ? 'run' : state.mode === 'crash' ? 'crash' : 'menu', intensity: runMode ? tension : 0, chase: police.active });
   // Fotomodus: Spiel steht, Kamera frei
   if (admin.photo) {
     admin.photoCamera(chase.cam, player);
@@ -627,6 +638,8 @@ renderer.setAnimationLoop(() => {
   if (state.mode === 'crash') chase.updateCrash(real, player, state.crashT);
   else chase.update(real, player.x, frac);
   world.update(state.scroll, chase.cam, chase.x);
+  weather.update(real * admin.timeScale, state.distance, state.mode !== 'idle', player, state.speed);
+  weather.follow(chase.cam);
   features.updateRoadside(state.scroll);
   adaptQuality(real);
 
@@ -672,7 +685,8 @@ function updateSound(real, frac) {
   const run = state.mode === 'run', crashMode = state.mode === 'crash';
   const sp = state.speed / kmh(SPEED.maxKmh);
   const fade = crashMode ? Math.max(0, 1 - state.crashT * 1.5) : 1;
-  sound.loop('engine').set(0.7 + sp * 0.85, (run ? 0.38 : 0.22) * fade);
+  sound.loop('engine').set(0.7 + sp * 0.85, (run ? 0.13 : 0.07) * fade);
+  sound.loop('rain').set(1, weather.rain * 0.55);
   sound.loop('wind').set(0.85 + sp * 0.4, (0.05 + sp * 0.32) * (crashMode ? Math.max(0, 1 - state.crashT) : 1));
   // Martinshorn: lauter, je näher, Tonhöhe nach Annäherung (Doppler)
   if (police.active && run) {
@@ -689,6 +703,11 @@ function updateSound(real, frac) {
   const on = player.blinkHold > 0 && (player.blinkT % 0.66) < 0.36;
   if (on !== blinkOn && player.blinkHold > 0) sound.play(on ? 'blink_on' : 'blink_off', { gain: 0.45, gap: 0.1 });
   blinkOn = on;
+}
+
+// Home-Bildschirm-App: offline startbar
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 toIdle();
@@ -712,4 +731,4 @@ function renderNow() {
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, ui, save, garage, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow } });
+Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow } });
