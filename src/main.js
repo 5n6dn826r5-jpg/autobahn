@@ -20,10 +20,16 @@ const hud = {
 };
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+// scharf auf dem Handy: bis zu 2-fache Auflösung, wird bei Ruckeln automatisch etwas gesenkt
+let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(pixelRatio);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 
 const scene = new THREE.Scene();
-const world = createWorld(scene);
+const world = createWorld(scene, renderer);
 const player = new Player(scene);
 const traffic = new Traffic(scene);
 const chase = new ChaseCamera();
@@ -117,6 +123,23 @@ function step(dt) {
   }
 }
 
+// Auflösung anpassen, falls das Handy nicht hinterherkommt
+let qT = 0, qFrames = 0, qChecks = 0, qWarm = 0;
+const fixedQuality = location.search.includes('fix');
+function adaptQuality(real) {
+  if (qChecks >= 3 || fixedQuality) return;
+  if (qWarm < 1.5) { qWarm += real; return; }
+  qT += real; qFrames++;
+  if (qT < 2.5) return;
+  const fps = qFrames / qT;
+  qT = 0; qFrames = 0; qChecks++;
+  if (fps < 48 && pixelRatio > 1.25) {
+    pixelRatio = Math.max(1.25, pixelRatio - 0.35);
+    renderer.setPixelRatio(pixelRatio);
+    resize();
+  }
+}
+
 const timer = new THREE.Timer();
 timer.connect(document);
 
@@ -138,9 +161,10 @@ renderer.setAnimationLoop(() => {
     dt -= h;
   }
 
-  world.update(state.scroll);
   const frac = Math.max(0, Math.min(1, (state.speed * 3.6 - SPEED.startKmh) / (SPEED.maxKmh - SPEED.startKmh)));
   chase.update(real, player.x, frac);
+  world.update(state.scroll, chase.cam, chase.x);
+  adaptQuality(real);
 
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
   hud.speed.textContent = `${Math.round(state.speed * 3.6)} km/h`;
@@ -149,6 +173,7 @@ renderer.setAnimationLoop(() => {
 });
 
 toIdle();
+requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('#loader').classList.add('hide')));
 
 // für Tests und Fehlersuche
 Object.assign(window, { renderer, scene, game: { state, player, traffic, chase, toIdle } });

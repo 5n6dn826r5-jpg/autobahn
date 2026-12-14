@@ -1,46 +1,24 @@
-// Die Autobahn: Fahrbahn, Markierungen, Leitplanken, Gegenfahrbahn, Wiese und Bäume.
+// Die Autobahn: Himmel, Licht mit Schatten, Spiegelungen, Fahrbahn mit abgenutzten Markierungen,
+// Schutzplanken, Gegenfahrbahn, Wiese und Bäume.
 // Alles Wiederholte steckt in Gruppen, die beim Fahren um ihre Periode verschoben werden.
 import * as THREE from 'three';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js';
 import { ROAD } from './config.js';
+import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js';
 
 const LW = ROAD.laneWidth;
 const HALF = (ROAD.lanes * LW) / 2;            // 5,625 m: Fahrbahnrand links/rechts der Spuren
 const EDGE_R = HALF + ROAD.shoulderRight;      // Ende Standstreifen
 const EDGE_L = -HALF - ROAD.shoulderLeft;      // Ende Randstreifen links
-const RAIL_R = EDGE_R + 0.45;
-const RAIL_L = EDGE_L - 0.3;
-const MEDIAN_W = 2.4;                          // Mittelstreifen (Gras)
-const OPP_R = RAIL_L - 0.3 - MEDIAN_W;         // rechter Rand der Gegenfahrbahn (von uns aus)
+const RAIL_R = EDGE_R + 0.5;
+const RAIL_L = EDGE_L - 0.35;
+const MEDIAN_W = 2.6;                          // Mittelstreifen (Gras)
+const OPP_R = RAIL_L - 0.35 - MEDIAN_W;        // rechter Rand der Gegenfahrbahn (von uns aus)
 
 export const laneX = (lane) => (lane - (ROAD.lanes - 1) / 2) * LW;
 
-function noiseTexture(w, h, base, spread, streaks = false) {
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const g = c.getContext('2d');
-  g.fillStyle = base;
-  g.fillRect(0, 0, w, h);
-  const img = g.getImageData(0, 0, w, h);
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < img.data.length; i += 4) {
-    const n = (rnd() - 0.5) * spread;
-    img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n;
-  }
-  g.putImageData(img, 0, 0);
-  if (streaks) {
-    // leichte Fahrspuren (dunkler) im Asphalt
-    g.globalAlpha = 0.06;
-    g.fillStyle = '#000';
-    for (const fx of [0.13, 0.24, 0.46, 0.57, 0.79, 0.9]) g.fillRect(fx * w - 3, 0, 6, h);
-    g.globalAlpha = 1;
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
-}
+const SUN_DIR = new THREE.Vector3(-0.45, 0.78, -0.42).normalize(); // Sonne vorne links, hoch
+const HORIZON = new THREE.Color(0xcfdde8);
 
 class Scroller {
   constructor(scene, period) {
@@ -53,143 +31,253 @@ class Scroller {
   }
 }
 
-export function createWorld(scene) {
+// Himmel: Verlauf, Sonnenschein und weiche Wolken (Shader)
+function skyMaterial() {
+  return new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    uniforms: {
+      sunDir: { value: SUN_DIR },
+      zenith: { value: new THREE.Color(0x3f7fc4) },
+      mid: { value: new THREE.Color(0x8db8e0) },
+      horizon: { value: HORIZON },
+      ground: { value: new THREE.Color(0x4d5249) },
+    },
+    vertexShader: /* glsl */`
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        vec4 p = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * p;
+        gl_Position.z = gl_Position.w; // immer ganz hinten
+      }`,
+    fragmentShader: /* glsl */`
+      uniform vec3 sunDir, zenith, mid, horizon, ground;
+      varying vec3 vDir;
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+      }
+      float fbm(vec2 p) {
+        float v = 0.0, a = 0.5;
+        for (int k = 0; k < 5; k++) { v += a * noise(p); p *= 2.03; a *= 0.5; }
+        return v;
+      }
+      void main() {
+        vec3 d = normalize(vDir);
+        float h = d.y;
+        vec3 col = h > 0.0
+          ? mix(mix(horizon, mid, smoothstep(0.0, 0.18, h)), zenith, smoothstep(0.18, 0.75, h))
+          : mix(horizon, ground, smoothstep(0.0, -0.08, h));
+        // Wolken auf einer Ebene über uns
+        if (h > 0.01) {
+          vec2 uv = d.xz / (h + 0.08) * 1.6;
+          float c = fbm(uv + vec2(3.0, 7.0));
+          c = smoothstep(0.52, 0.78, c) * smoothstep(0.0, 0.12, h);
+          col = mix(col, vec3(1.0), c * 0.85);
+        }
+        // Sonne
+        float s = max(dot(d, sunDir), 0.0);
+        col += vec3(1.0, 0.93, 0.8) * (pow(s, 800.0) * 4.0 + pow(s, 12.0) * 0.18);
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+}
+
+// Schutzplanke: A-Profil (Doppelwelle), als Querschnitt längs extrudiert
+function guardrailGeometry(len, facing) {
+  const pts = [
+    [0, -0.165], [-0.06, -0.15], [-0.085, -0.1], [-0.07, -0.055], [-0.02, -0.01], [-0.02, 0.01],
+    [-0.07, 0.055], [-0.085, 0.1], [-0.06, 0.15], [0, 0.165],
+    [0.012, 0.16], [-0.048, 0.142], [-0.07, 0.1], [-0.056, 0.06], [-0.006, 0.012], [-0.006, -0.012],
+    [-0.056, -0.06], [-0.07, -0.1], [-0.048, -0.142], [0.012, -0.16],
+  ];
+  const shape = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x * -facing, y)));
+  const g = new THREE.ExtrudeGeometry(shape, { depth: len, bevelEnabled: false, curveSegments: 1 });
+  return g;
+}
+
+// Baumkronen aus mehreren weichen Kugeln mit Farbverlauf (oben heller, unten dunkler)
+function crownGeometry(seed, rnd) {
+  const parts = [];
+  const n = 4 + Math.floor(rnd() * 2);
+  for (let i = 0; i < n; i++) {
+    const r = 0.8 + rnd() * 0.5;
+    const s = new THREE.SphereGeometry(r, 12, 8);
+    const a = (i / n) * Math.PI * 2 + rnd();
+    const rad = i === 0 ? 0 : 0.55 + rnd() * 0.4;
+    s.translate(Math.cos(a) * rad, (i === 0 ? 0.55 : rnd() * 0.9), Math.sin(a) * rad);
+    s.deleteAttribute('uv');
+    parts.push(s);
+  }
+  const g = mergeGeometries(parts, false);
+  const p = g.attributes.position;
+  const col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    // leichte Unregelmäßigkeit (gleiche Position -> gleicher Versatz, Kanten bleiben geschlossen)
+    const j = 1 + Math.sin(x * 5.1 + seed) * Math.cos(z * 4.3 - seed) * 0.08 + Math.sin(y * 6.7 + x) * 0.04;
+    p.setXYZ(i, x * j, y * j, z * j);
+    const t = Math.min(1, Math.max(0, (y + 0.7) / 2.3));
+    const v = 0.92 + Math.sin(x * 13.1 + z * 9.7) * 0.08;
+    col[i * 3] = (0.13 + t * 0.13) * v;
+    col[i * 3 + 1] = (0.25 + t * 0.2) * v;
+    col[i * 3 + 2] = (0.09 + t * 0.05) * v;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+export function createWorld(scene, renderer) {
   const far = ROAD.viewDistance;
   const near = 40;
+  const aniso = renderer.capabilities.getMaxAnisotropy();
 
-  // Himmel als Verlauf + passender Nebel am Horizont
-  const sky = document.createElement('canvas');
-  sky.width = 2; sky.height = 256;
-  const sg = sky.getContext('2d');
-  const grd = sg.createLinearGradient(0, 0, 0, 256);
-  grd.addColorStop(0, '#5f97cf');
-  grd.addColorStop(0.55, '#a9cbe6');
-  grd.addColorStop(1, '#d9e6ee');
-  sg.fillStyle = grd;
-  sg.fillRect(0, 0, 2, 256);
-  const skyTex = new THREE.CanvasTexture(sky);
-  skyTex.colorSpace = THREE.SRGBColorSpace;
-  scene.background = skyTex;
-  scene.fog = new THREE.Fog(0xd3e2ec, 140, far - 30);
+  // --- Himmel und Umgebungslicht (Spiegelungen auf Lack und Glas) ---
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), skyMaterial());
+  sky.renderOrder = -1;
+  scene.add(sky);
+  scene.fog = new THREE.Fog(HORIZON, 110, far - 20);
+  scene.background = HORIZON.clone();
 
-  // Licht
-  scene.add(new THREE.HemisphereLight(0xdfeeff, 0x5a6a3a, 1.9));
-  const sun = new THREE.DirectionalLight(0xfff4e0, 2.2);
-  sun.position.set(30, 60, -20);
-  scene.add(sun);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), skyMaterial()));
+  scene.environment = pmrem.fromScene(envScene, 0.02).texture;
+  scene.environmentIntensity = 0.85;
+  pmrem.dispose();
+
+  // --- Sonne mit Schatten (Kamera folgt dem Auto seitlich) ---
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const sc = sun.shadow.camera;
+  sc.left = -14; sc.right = 14; sc.top = 30; sc.bottom = -30;
+  sc.near = 1; sc.far = 120;
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun, sun.target);
+  scene.add(new THREE.HemisphereLight(0xcfe3f5, 0x4a5a38, 0.35));
 
   const scrollers = [];
 
-  // --- Fahrbahn + Markierungen (Periode 18 m = Strich + Lücke) ---
+  // --- Fahrbahn mit eingearbeiteten Markierungen (Periode 18 m = Strich + Lücke) ---
   const period = ROAD.dashLength + ROAD.dashGap;
   const sMark = new Scroller(scene, period);
   scrollers.push(sMark);
   const len = Math.ceil((far + near + period) / period) * period;
   const zMid = near - len / 2;
 
-  const asphaltTex = noiseTexture(128, 128, '#55585c', 22, true);
-  const roadW = EDGE_R - EDGE_L + 0.6;
-  asphaltTex.repeat.set(1, len / period);
-  const road = new THREE.Mesh(
-    new THREE.PlaneGeometry(roadW, len).rotateX(-Math.PI / 2),
-    new THREE.MeshLambertMaterial({ map: asphaltTex })
-  );
-  road.position.set((EDGE_R + EDGE_L) / 2, 0, zMid);
+  const xMin = EDGE_L - 0.35, xMax = EDGE_R + 0.45;
+  const roadW = xMax - xMin;
+  const dashes = [];
+  for (let i = 1; i < ROAD.lanes; i++) dashes.push({ x: -HALF + i * LW, w: 0.15 });
+  const lanes = [];
+  for (let i = 0; i < ROAD.lanes; i++) lanes.push(laneX(i));
+  const asphaltMap = asphaltTexture({
+    width: roadW, period, xMin,
+    solid: [{ x: HALF + 0.15, w: 0.3 }, { x: -HALF - 0.15, w: 0.3 }],
+    dashed: dashes, dashLen: ROAD.dashLength, lanes,
+    shoulders: [{ x0: HALF + 0.3, x1: EDGE_R + 0.5 }],
+  }, aniso);
+  asphaltMap.wrapS = THREE.ClampToEdgeWrapping;
+  // Textur läuft entgegen der Fahrtrichtung: v wächst mit -z; Strich beginnt bei z = near
+  asphaltMap.repeat.set(1, len / period);
+  const grain = grainNormalTexture(512, 6, 5, aniso);
+  grain.repeat.set(roadW / 1.4, len / 1.4);
+  const asphaltMat = new THREE.MeshStandardMaterial({
+    map: asphaltMap, normalMap: grain, normalScale: new THREE.Vector2(0.55, 0.55),
+    roughness: 0.86, metalness: 0,
+  });
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(roadW, len).rotateX(-Math.PI / 2), asphaltMat);
+  road.position.set((xMin + xMax) / 2, 0, zMid);
+  road.receiveShadow = true;
   sMark.group.add(road);
 
-  const oppTex = asphaltTex.clone();
-  oppTex.needsUpdate = true;
-  const oppW = ROAD.lanes * LW + ROAD.shoulderRight + ROAD.shoulderLeft;
-  const opp = new THREE.Mesh(
-    new THREE.PlaneGeometry(oppW, len).rotateX(-Math.PI / 2),
-    new THREE.MeshLambertMaterial({ map: oppTex })
-  );
-  opp.position.set(OPP_R - oppW / 2, 0, zMid);
+  // Gegenfahrbahn: gleiche Textur gespiegelt
+  const oppW = roadW;
+  const oppMat = asphaltMat.clone();
+  oppMat.map = asphaltMap.clone();
+  oppMat.map.repeat.set(-1, len / period);
+  oppMat.map.offset.set(1, 0);
+  oppMat.map.needsUpdate = true;
+  const opp = new THREE.Mesh(new THREE.PlaneGeometry(oppW, len).rotateX(-Math.PI / 2), oppMat);
+  opp.position.set(OPP_R - oppW / 2 + 0.35, 0, zMid);
+  opp.receiveShadow = true;
   sMark.group.add(opp);
 
-  const white = new THREE.MeshBasicMaterial({ color: 0xe9e9e4 });
-  const solid = (x, w, parent) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, len).rotateX(-Math.PI / 2), white);
-    m.position.set(x, 0.012, zMid);
-    parent.add(m);
-  };
-  solid(HALF + 0.15, 0.3, sMark.group);   // Randlinie rechts (Standstreifen)
-  solid(-HALF - 0.15, 0.3, sMark.group);  // Randlinie links
-  // Gegenfahrbahn
-  solid(OPP_R - ROAD.shoulderLeft - 0.15, 0.3, sMark.group);
-  solid(OPP_R - ROAD.shoulderLeft - ROAD.lanes * LW + 0.15, 0.3, sMark.group);
-
-  const dashGeo = new THREE.PlaneGeometry(0.15, ROAD.dashLength).rotateX(-Math.PI / 2);
-  const nDash = Math.ceil(len / period);
-  const dashXs = [];
-  for (let i = 1; i < ROAD.lanes; i++) dashXs.push(-HALF + i * LW);
-  const oppStart = OPP_R - ROAD.shoulderLeft - ROAD.lanes * LW;
-  for (let i = 1; i < ROAD.lanes; i++) dashXs.push(oppStart + i * LW);
-  const dashes = new THREE.InstancedMesh(dashGeo, white, nDash * dashXs.length);
-  const tmp = new THREE.Object3D();
-  let k = 0;
-  for (let i = 0; i < nDash; i++) {
-    for (const x of dashXs) {
-      tmp.position.set(x, 0.012, near - i * period - ROAD.dashLength / 2);
-      tmp.updateMatrix();
-      dashes.setMatrixAt(k++, tmp.matrix);
-    }
-  }
-  sMark.group.add(dashes);
-
-  // Wiese (gleiche Periode, damit sie mitläuft)
-  const grassTex = noiseTexture(128, 128, '#5f7d3c', 34);
-  grassTex.repeat.set(6, len / period);
-  const grassMat = new THREE.MeshLambertMaterial({ map: grassTex });
+  // Wiese
+  const grassMap = grassTexture(1024, aniso);
+  grassMap.repeat.set(160 / 7, len / 7);
+  const grassMat = new THREE.MeshStandardMaterial({ map: grassMap, roughness: 0.95 });
   const grassR = new THREE.Mesh(new THREE.PlaneGeometry(160, len).rotateX(-Math.PI / 2), grassMat);
-  grassR.position.set(EDGE_R + 0.3 + 80, -0.02, zMid);
+  grassR.position.set(xMax + 80 - 0.05, -0.02, zMid);
   const grassL = new THREE.Mesh(new THREE.PlaneGeometry(160, len).rotateX(-Math.PI / 2), grassMat);
-  grassL.position.set(OPP_R - oppW - 80, -0.02, zMid);
-  const median = new THREE.Mesh(new THREE.PlaneGeometry(MEDIAN_W + 0.6, len).rotateX(-Math.PI / 2), grassMat);
-  median.position.set(OPP_R + MEDIAN_W / 2 + 0.3, -0.015, zMid);
+  grassL.position.set(OPP_R - oppW + 0.35 - 80, -0.02, zMid);
+  const medianMap = grassMap.clone();
+  medianMap.repeat.set((MEDIAN_W + 1) / 7, len / 7);
+  medianMap.needsUpdate = true;
+  const median = new THREE.Mesh(
+    new THREE.PlaneGeometry(MEDIAN_W + 1, len).rotateX(-Math.PI / 2),
+    new THREE.MeshStandardMaterial({ map: medianMap, roughness: 0.95 })
+  );
+  median.position.set(OPP_R + MEDIAN_W / 2 + 0.35, -0.015, zMid);
+  grassR.receiveShadow = grassL.receiveShadow = median.receiveShadow = true;
   sMark.group.add(grassR, grassL, median);
 
-  // --- Leitplanken: Band durchgehend, Pfosten alle 2 m (Periode 18 m passt) ---
-  const railMat = new THREE.MeshPhongMaterial({ color: 0xb7bcc0, shininess: 70, specular: 0x888888 });
-  const postMat = new THREE.MeshLambertMaterial({ color: 0x8a8f94 });
-  const railGeo = new THREE.BoxGeometry(0.08, 0.32, len);
-  const railXs = [RAIL_R, RAIL_L, OPP_R + 0.3];
-  for (const x of railXs) {
-    const r = new THREE.Mesh(railGeo, railMat);
-    r.position.set(x, 0.62, zMid);
-    sMark.group.add(r);
-  }
-  const postGeo = new THREE.BoxGeometry(0.1, 0.62, 0.1);
+  // --- Schutzplanken (verzinkt) mit Pfosten alle 2 m ---
+  const steel = new THREE.MeshStandardMaterial({ color: 0xc3c8cc, metalness: 0.75, roughness: 0.38 });
+  const postMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, metalness: 0.6, roughness: 0.5 });
+  const rails = [
+    { x: RAIL_R, facing: -1 },           // rechts, Welle zur Fahrbahn (nach links)
+    { x: RAIL_L, facing: 1 },            // Mitte, zu uns
+    { x: OPP_R + 0.35, facing: -1 },     // Mitte, zur Gegenfahrbahn
+  ];
+  const tmp = new THREE.Object3D();
+  const postGeo = new THREE.BoxGeometry(0.1, 0.72, 0.06);
   const nPost = Math.ceil(len / 2);
-  const posts = new THREE.InstancedMesh(postGeo, postMat, nPost * railXs.length);
-  k = 0;
-  for (let i = 0; i < nPost; i++) {
-    for (const x of railXs) {
-      tmp.position.set(x + (x > 0 ? 0.09 : -0.09), 0.31, near - i * 2);
+  const posts = new THREE.InstancedMesh(postGeo, postMat, nPost * rails.length);
+  let k = 0;
+  for (const rl of rails) {
+    const g = guardrailGeometry(len, rl.facing);
+    const m = new THREE.Mesh(g, steel);
+    m.position.set(rl.x, 0.6, near - len);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    sMark.group.add(m);
+    for (let i = 0; i < nPost; i++) {
+      tmp.position.set(rl.x - rl.facing * 0.08, 0.36, near - i * 2);
       tmp.updateMatrix();
       posts.setMatrixAt(k++, tmp.matrix);
     }
   }
+  posts.castShadow = true;
   sMark.group.add(posts);
 
   // Leitpfosten mit Reflektor alle 50 m am rechten Rand
   const sPfosten = new Scroller(scene, 50);
   scrollers.push(sPfosten);
   const pfGeo = new THREE.BoxGeometry(0.12, 1.0, 0.12);
-  const pfMat = new THREE.MeshLambertMaterial({ color: 0xf0f0ee });
-  const bandGeo = new THREE.BoxGeometry(0.125, 0.2, 0.125);
-  const bandMat = new THREE.MeshLambertMaterial({ color: 0x151515 });
-  const reflGeo = new THREE.BoxGeometry(0.13, 0.08, 0.06);
-  const reflMat = new THREE.MeshBasicMaterial({ color: 0xff8a1e });
+  const pfMat = new THREE.MeshStandardMaterial({ color: 0xf2f2ef, roughness: 0.6 });
+  const bandMat = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.6 });
+  const reflMat = new THREE.MeshStandardMaterial({ color: 0xff7a10, emissive: 0xff7a10, emissiveIntensity: 0.6 });
   const nPf = Math.ceil((len + 50) / 50);
   for (let i = 0; i < nPf; i++) {
     const z = near - i * 50;
+    const x = RAIL_R + 0.6;
     const p = new THREE.Mesh(pfGeo, pfMat);
-    p.position.set(RAIL_R + 0.55, 0.5, z);
-    const b = new THREE.Mesh(bandGeo, bandMat);
-    b.position.set(RAIL_R + 0.55, 0.82, z);
-    const r = new THREE.Mesh(reflGeo, reflMat);
-    r.position.set(RAIL_R + 0.55, 0.82, z + 0.04);
+    p.position.set(x, 0.5, z);
+    p.castShadow = true;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.22, 0.125), bandMat);
+    b.position.set(x, 0.82, z);
+    const r = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.08, 0.05), reflMat);
+    r.position.set(x, 0.82, z + 0.05);
     sPfosten.group.add(p, b, r);
   }
 
@@ -198,67 +286,61 @@ export function createWorld(scene) {
   const sTrees = new Scroller(scene, treePeriod);
   scrollers.push(sTrees);
   const treeSpan = Math.ceil((far + near + treePeriod) / treePeriod) * treePeriod;
-  const crownGeo = new THREE.ConeGeometry(1, 2.6, 7);
-  const roundGeo = new THREE.IcosahedronGeometry(1, 0);
-  const trunkGeo = new THREE.CylinderGeometry(0.12, 0.16, 1, 5);
-  const crownMats = [0x355a2a, 0x2f4f25, 0x45692f].map((c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true }));
-  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x4a3a2a });
+  let seed = 12345;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const crowns = [0, 1, 2].map((i) => crownGeometry(i * 3.1, rnd));
+  const crownMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
+  const trunkGeo = new THREE.CylinderGeometry(0.1, 0.16, 1, 7);
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3c2e, roughness: 0.95 });
 
-  let s = 12345;
-  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const treesPerSide = 70;
   const sides = [
-    { minX: RAIL_R + 4, maxX: RAIL_R + 60 },
-    { minX: OPP_R - oppW - 60, maxX: OPP_R - oppW - 4 },
+    { minX: RAIL_R + 3.5, maxX: RAIL_R + 60 },
+    { minX: OPP_R - oppW - 60, maxX: OPP_R - oppW - 3 },
   ];
-  const nTreesPerPeriod = treesPerSide * sides.length;
-  const reps = treeSpan / treePeriod;
-  const total = nTreesPerPeriod * reps;
-  const cones = crownMats.map((m) => new THREE.InstancedMesh(crownGeo, m, total));
-  const rounds = crownMats.map((m) => new THREE.InstancedMesh(roundGeo, m, total));
-  const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, total * 2);
-  const counts = { cone: [0, 0, 0], round: [0, 0, 0], trunk: 0 };
+  const treesPerSide = 60;
   const layout = [];
   for (const side of sides) {
     for (let i = 0; i < treesPerSide; i++) {
-      // mehr Bäume nah am Rand, in Gruppen
-      const t = Math.pow(rnd(), 1.6);
+      const t = Math.pow(rnd(), 1.7);
       const x = side.minX < 0 ? side.maxX - t * (side.maxX - side.minX) : side.minX + t * (side.maxX - side.minX);
-      layout.push({ x, z: -rnd() * treePeriod, sc: 0.8 + rnd() * 0.9, kind: rnd() < 0.55 ? 'cone' : 'round', c: Math.floor(rnd() * 3) });
+      layout.push({ x, z: -rnd() * treePeriod, sc: 1.1 + rnd() * 1.1, v: Math.floor(rnd() * 3), rot: rnd() * 6.28, bush: rnd() < 0.3 });
     }
   }
-  for (let r = 0; r < reps; r++) {
+  const reps = treeSpan / treePeriod;
+  const crownMeshes = crowns.map((g) => new THREE.InstancedMesh(g, crownMat, layout.length * reps));
+  const counts = [0, 0, 0];
+  const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, layout.length * reps);
+  let tc = 0;
+  for (let rr = 0; rr < reps; rr++) {
     for (const tr of layout) {
-      const z = near + tr.z - r * treePeriod;
-      const h = tr.sc;
-      if (tr.kind === 'cone') {
-        tmp.position.set(tr.x, 0.9 * h + 1.3 * h, z);
-        tmp.scale.set(1.3 * h, h * 1.2, 1.3 * h);
-        tmp.rotation.set(0, 0, 0);
-        tmp.updateMatrix();
-        cones[tr.c].setMatrixAt(counts.cone[tr.c]++, tmp.matrix);
-      } else {
-        tmp.position.set(tr.x, 1.0 * h + 1.5 * h, z);
-        tmp.scale.set(1.9 * h, 1.7 * h, 1.9 * h);
-        tmp.rotation.set(0, tr.x, 0);
-        tmp.updateMatrix();
-        rounds[tr.c].setMatrixAt(counts.round[tr.c]++, tmp.matrix);
-      }
-      tmp.position.set(tr.x, 0.5 * h * 1.8, z);
-      tmp.scale.set(h, h * 1.8, h);
-      tmp.rotation.set(0, 0, 0);
+      const z = near + tr.z - rr * treePeriod;
+      const s = tr.sc * (tr.bush ? 0.55 : 1);
+      const trunkH = tr.bush ? 0.2 : 1.6 * s;
+      tmp.position.set(tr.x, trunkH + 0.9 * s, z);
+      tmp.rotation.set(0, tr.rot, 0);
+      tmp.scale.set(s * 1.15, s * (tr.bush ? 0.8 : 1.25), s * 1.15);
       tmp.updateMatrix();
-      trunks.setMatrixAt(counts.trunk++, tmp.matrix);
+      crownMeshes[tr.v].setMatrixAt(counts[tr.v]++, tmp.matrix);
+      if (!tr.bush) {
+        tmp.position.set(tr.x, trunkH / 2, z);
+        tmp.rotation.set(0, 0, 0);
+        tmp.scale.set(s, trunkH, s);
+        tmp.updateMatrix();
+        trunks.setMatrixAt(tc++, tmp.matrix);
+      }
     }
   }
-  cones.forEach((m, i) => { m.count = counts.cone[i]; sTrees.group.add(m); });
-  rounds.forEach((m, i) => { m.count = counts.round[i]; sTrees.group.add(m); });
-  trunks.count = counts.trunk;
+  crownMeshes.forEach((m, i) => { m.count = counts[i]; sTrees.group.add(m); });
+  trunks.count = tc;
   sTrees.group.add(trunks);
 
   return {
-    update(distance) {
-      for (const sc of scrollers) sc.update(distance);
+    update(distance, camera, focusX) {
+      for (const s of scrollers) s.update(distance);
+      sky.position.copy(camera.position);
+      // Sonne + Schattenkamera mit dem Auto mitführen
+      sun.target.position.set(focusX, 0, -10);
+      sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 60);
     },
   };
 }

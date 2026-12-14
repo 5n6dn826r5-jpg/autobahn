@@ -100,3 +100,14 @@ html, body {
 
 #hud { transition: opacity 0.35s; opacity: 0; }
 #hud.show { opacity: 1; }
+
+/* Ladebild, bis das erste Bild gerendert ist */
+#loader {
+  position: absolute; inset: 0;
+  background: #0B4E93;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.5s;
+  z-index: 5;
+}
+#loader img { width: min(64%, 280px); }
+#loader.hide { opacity: 0; pointer-events: none; }

@@ -5,7 +5,7 @@ import { CAMERA } from './config.js';
 
 export class ChaseCamera {
   constructor() {
-    this.cam = new THREE.PerspectiveCamera(65, 1, 0.5, 600);
+    this.cam = new THREE.PerspectiveCamera(60, 1, 0.3, 600);
     this.x = 0;
     this.trauma = 0;
     this.fov = CAMERA.fovMin;
@@ -44,8 +44,8 @@ export class ChaseCamera {
     this.cam.updateProjectionMatrix();
 
     // bei Tempo etwas zurück und tiefer
-    const back = CAMERA.back + 1.2 * speedFrac;
-    const height = CAMERA.height - 0.3 * speedFrac;
+    const back = CAMERA.back + 1.0 * speedFrac;
+    const height = CAMERA.height - 0.25 * speedFrac;
 
     // Wackeln (trauma² für natürliches Abklingen)
     this.trauma = Math.max(0, this.trauma - dt * 1.4);
@@ -55,7 +55,7 @@ export class ChaseCamera {
     const sy = s * 0.6 * n(41, 1.1);
 
     this.cam.position.set(this.x + sx, height + sy, back);
-    this.look.set(this.x * 0.6, 0, -CAMERA.lookAhead);
+    this.look.set(this.x * 0.6, CAMERA.lookY, -CAMERA.lookAhead);
     this.cam.lookAt(this.look);
     // leichte Neigung beim Spurwechsel
     this.cam.rotation.z += (playerX * CAMERA.followX - this.x) * -0.012 + s * 0.04 * n(29, 2.0);

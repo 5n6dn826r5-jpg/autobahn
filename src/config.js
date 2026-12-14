@@ -43,14 +43,15 @@ export const TRAFFIC = {
 };
 
 export const CAMERA = {
-  height: 10,               // etwa Hausdach-Höhe
-  back: 14,                 // Abstand hinter dem Auto
-  lookAhead: 10,            // Blickpunkt vor dem Auto
-  followX: 0.5,             // wie stark die Kamera seitlich mitgeht
-  followRate: 5,            // Glättung (höher = direkter)
-  fovMin: 66,               // Sichtfeld langsam
-  fovMax: 72,               // Sichtfeld bei Höchsttempo
-  minHalfWidth: 5.7,        // so viel Breite (m) soll auf Höhe des Autos sichtbar sein
+  height: 5.2,              // Höhe über der Fahrbahn
+  back: 8.6,                // Abstand hinter dem Auto
+  lookAhead: 9,             // Blickpunkt vor dem Auto
+  lookY: 0.2,               // Höhe des Blickpunkts
+  followX: 0.86,            // wie stark die Kamera seitlich mitgeht
+  followRate: 5.5,          // Glättung (höher = direkter)
+  fovMin: 58,               // Sichtfeld langsam
+  fovMax: 66,               // Sichtfeld bei Höchsttempo
+  minHalfWidth: 3.0,        // so viel Breite (m) soll auf Höhe des Autos mindestens sichtbar sein
 };
 
 export const CRASH = {
