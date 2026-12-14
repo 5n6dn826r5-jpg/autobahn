@@ -36,16 +36,30 @@ html, body {
 #dist { font-size: 30px; font-weight: 800; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 #speed { font-size: 14px; font-weight: 600; opacity: 0.85; font-variant-numeric: tabular-nums; }
 
-#best {
+/* Leerlauf: Logo oben, verschwindet beim ersten Wisch */
+#title {
   position: absolute;
-  top: calc(env(safe-area-inset-top) + 78px);
+  top: calc(env(safe-area-inset-top) + 34px);
   left: 0; right: 0;
   text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+#title.show { opacity: 1; transform: none; }
+#logo {
+  width: min(72%, 300px);
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 40, 90, 0.35));
+}
+#best {
+  margin-top: 10px;
   color: #fff;
   font-size: 13px;
   font-weight: 600;
-  opacity: 0.8;
-  pointer-events: none;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
@@ -84,4 +98,5 @@ html, body {
 }
 #crash.show { opacity: 1; transform: scale(1); }
 
-#hud, #best { transition: opacity 0.3s; }
+#hud { transition: opacity 0.35s; opacity: 0; }
+#hud.show { opacity: 1; }

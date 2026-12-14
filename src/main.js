@@ -14,6 +14,8 @@ const hud = {
   speed: document.querySelector('#speed'),
   hint: document.querySelector('#hint'),
   best: document.querySelector('#best'),
+  title: document.querySelector('#title'),
+  top: document.querySelector('#hud'),
   crash: document.querySelector('#crash'),
 };
 
@@ -51,6 +53,8 @@ function toIdle() {
   traffic.reset(player.lane);
   chase.snap(player.x);
   hud.hint.classList.add('show');
+  hud.title.classList.add('show');
+  hud.top.classList.remove('show');
   hud.crash.classList.remove('show');
   showBest();
 }
@@ -63,6 +67,8 @@ function startRun() {
   state.mode = 'run';
   state.distance = 0;
   hud.hint.classList.remove('show');
+  hud.title.classList.remove('show');
+  hud.top.classList.add('show');
 }
 
 createInput(stage, (dir) => {

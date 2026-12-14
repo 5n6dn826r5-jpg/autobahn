@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#1b2430">
+  <meta name="theme-color" content="#0B4E93">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Autobahn">
   <title>Autobahn</title>
+  <link rel="icon" href="icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
   {
@@ -25,7 +29,10 @@
       <div id="dist">0,0 km</div>
       <div id="speed">80 km/h</div>
     </div>
-    <div id="best"></div>
+    <div id="title">
+      <img id="logo" src="brand/wordmark-white.svg" alt="AUTOBAHN">
+      <div id="best"></div>
+    </div>
     <div id="hint">Wischen zum Losfahren</div>
     <div id="crash">Crash</div>
   </div>
