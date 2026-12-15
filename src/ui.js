@@ -1,12 +1,12 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261215024737';
-import { CARS } from './garage.js?v=20261215024737';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261215024737';
-import { customFor, selOf, writeSave } from './save.js?v=20261215024737';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261215024737';
-import { NITRO } from './config.js?v=20261215024737';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261215024737';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261215024737';
+import { ACTIONS } from './scoring.js?v=20261215025038';
+import { CARS } from './garage.js?v=20261215025038';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261215025038';
+import { customFor, selOf, writeSave } from './save.js?v=20261215025038';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261215025038';
+import { NITRO } from './config.js?v=20261215025038';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261215025038';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261215025038';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');

@@ -1,32 +1,32 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215024737';
-import { createWorld, laneX } from './world.js?v=20261215024737';
-import { Player } from './player.js?v=20261215024737';
-import { Traffic } from './traffic.js?v=20261215024737';
-import { ChaseCamera } from './camera.js?v=20261215024737';
-import { createInput } from './input.js?v=20261215024737';
-import { Features } from './features.js?v=20261215024737';
-import { Score } from './scoring.js?v=20261215024737';
-import { Police } from './police.js?v=20261215024737';
-import { Particles } from './particles.js?v=20261215024737';
-import { damageCar, repairCar } from './damage.js?v=20261215024737';
-import { RAIL_INNER } from './world.js?v=20261215024737';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261215024737';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215024737';
-import { createAdmin } from './admin.js?v=20261215024737';
-import { applyCustom } from './custom.js?v=20261215024737';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215024737';
-import { finishRun, refreshMissions } from './missions.js?v=20261215024737';
-import { sync as onlineSync, pushScore } from './online.js?v=20261215024737';
-import { Tacho } from './tacho.js?v=20261215024737';
-import { Weather } from './weather.js?v=20261215024737';
-import { createUI } from './ui.js?v=20261215024737';
-import { Overlay } from './overlay.js?v=20261215024737';
-import { Skidmarks } from './skidmarks.js?v=20261215024737';
-import { Garage, carByKey } from './garage.js?v=20261215024737';
-import { Sound } from './audio.js?v=20261215024737';
-import { Music } from './music.js?v=20261215024737';
+import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215025038';
+import { createWorld, laneX } from './world.js?v=20261215025038';
+import { Player } from './player.js?v=20261215025038';
+import { Traffic } from './traffic.js?v=20261215025038';
+import { ChaseCamera } from './camera.js?v=20261215025038';
+import { createInput } from './input.js?v=20261215025038';
+import { Features } from './features.js?v=20261215025038';
+import { Score } from './scoring.js?v=20261215025038';
+import { Police } from './police.js?v=20261215025038';
+import { Particles } from './particles.js?v=20261215025038';
+import { damageCar, repairCar } from './damage.js?v=20261215025038';
+import { RAIL_INNER } from './world.js?v=20261215025038';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261215025038';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215025038';
+import { createAdmin } from './admin.js?v=20261215025038';
+import { applyCustom } from './custom.js?v=20261215025038';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215025038';
+import { finishRun, refreshMissions } from './missions.js?v=20261215025038';
+import { sync as onlineSync, pushScore } from './online.js?v=20261215025038';
+import { Tacho } from './tacho.js?v=20261215025038';
+import { Weather } from './weather.js?v=20261215025038';
+import { createUI } from './ui.js?v=20261215025038';
+import { Overlay } from './overlay.js?v=20261215025038';
+import { Skidmarks } from './skidmarks.js?v=20261215025038';
+import { Garage, carByKey } from './garage.js?v=20261215025038';
+import { Sound } from './audio.js?v=20261215025038';
+import { Music } from './music.js?v=20261215025038';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -832,7 +832,8 @@ const mainLoop = () => {
   if (state.nitroT > 0) hud.nitroRing.setAttribute('stroke-dashoffset', (1000 * (1 - state.nitroT / NITRO.time)).toFixed(0));
   if (pol.bannerT > 0) { pol.bannerT -= real; if (pol.bannerT <= 0) hud.banner.classList.remove('show'); }
   overlay.update(real, frac, state.mode === 'run');
-  updateSound(real, frac);
+  // Ton darf nie das Zeichnen verhindern
+  try { updateSound(real, frac); } catch (e) { window.__soundErr = String(e && e.message || e); }
   const tRender = performance.now();
   renderer.render(scene, chase.cam);
   frameCost.render = performance.now() - tRender;
@@ -883,10 +884,17 @@ function updateSound(real, frac) {
   // Martinshorn: lauter, je näher, Tonhöhe nach Annäherung (Doppler)
   if (police.active && run) {
     const d = police.nearest(player);
-    const closing = (sirenPrev - d) / Math.max(real, 1e-3);
-    sirenPrev = d;
-    const rate = 1 + Math.max(-0.07, Math.min(0.07, closing * 0.012));
-    sound.loop('siren').set(rate, 0.25 + 0.55 * Math.max(0, Math.min(1, 1 - d / 90)));
+    if (Number.isFinite(d)) {
+      const closing = sirenPrev > 0 ? (sirenPrev - d) / Math.max(real, 1e-3) : 0;
+      sirenPrev = d;
+      const rate = 1 + Math.max(-0.07, Math.min(0.07, closing * 0.012));
+      sound.loop('siren').set(rate, 0.25 + 0.55 * Math.max(0, Math.min(1, 1 - d / 90)));
+    } else {
+      // alle Streifenwagen gecrasht, Verstärkung unterwegs: kein Abstand (unendlich) – früher ergab das
+      // eine ungültige Tonhöhe, der Ton warf einen Fehler und das Bild wurde nicht mehr gezeichnet
+      sound.loop('siren').set(1, 0.12);
+      sirenPrev = 0;
+    }
   } else {
     sound.loop('siren').set(1, 0);
     sirenPrev = 0;
