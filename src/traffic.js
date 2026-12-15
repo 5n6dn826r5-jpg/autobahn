@@ -4,12 +4,12 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, kmh } from './config.js?v=20261215021652';
-import { randomPlate } from './plates.js?v=20261215021652';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261215021652';
-import { repairCar } from './damage.js?v=20261215021652';
-import { laneX } from './world.js?v=20261215021652';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261215021652';
+import { ROAD, TRAFFIC, kmh } from './config.js?v=20261215022634';
+import { randomPlate } from './plates.js?v=20261215022634';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261215022634';
+import { repairCar } from './damage.js?v=20261215022634';
+import { laneX } from './world.js?v=20261215022634';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261215022634';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -276,6 +276,10 @@ export class Traffic {
     for (const zn of ctx.zones || []) mark(zn.lane, ctx.rP - zn.r1 - 12, ctx.rP - zn.r0 + 12);
     const k = Math.max(3, Math.ceil(Math.max(5, Math.max(rel, 6) * 0.5) / dz));
     const free = (i, l) => i >= n || occ[i * L + l] === 0;
+    // freie Strecke ab jedem Feld (in Feldern), damit ein Spurwechsel in einem Schritt geprüft wird
+    const run = new Uint16Array((n + 1) * L);
+    for (let i = n - 1; i >= 0; i--) for (let l = 0; l < L; l++) run[i * L + l] = occ[i * L + l] ? 0 : run[(i + 1) * L + l] + 1;
+    const runOk = (i, l) => (i + k >= n ? run[i * L + l] >= n - i : run[i * L + l] > k);
     const reach = new Uint8Array(n * L);
     const px = ctx.player ? ctx.player.x : 0;
     let any = false;
@@ -288,9 +292,7 @@ export class Traffic {
         for (const d of [-1, 1]) {
           const l2 = l + d;
           if (l2 < 0 || l2 >= L) continue;
-          let ok = true;
-          for (let j = i; j <= i + k && ok; j++) if (!free(j, l) || !free(j, l2)) ok = false;
-          if (ok) { const t = Math.min(n - 1, i + k); reach[t * L + l2] = 1; }
+          if (runOk(i, l) && runOk(i, l2)) { const t = Math.min(n - 1, i + k); reach[t * L + l2] = 1; }
         }
       }
     }
@@ -302,10 +304,10 @@ export class Traffic {
   planChanges(dt, ctx, rel) {
     const p = ctx.progress || 0;
     this.chgDist -= ctx.playerSpeed * dt;
-    if (this.chgDist <= 0) this.chgDist = this.trySpontaneous(ctx, rel) ? lerp(110, 70, p) * (0.6 + Math.random() * 0.8) : 20;
+    if (this.chgDist <= 0) this.chgDist = this.trySpontaneous(ctx, rel) ? lerp(110, 70, p) * (0.6 + Math.random() * 0.8) : 35;
     if (ctx.allowSabotage) {
       this.sabDist -= ctx.playerSpeed * dt;
-      if (this.sabDist <= 0) this.sabDist = this.trySabotage(ctx, rel) ? lerp(1100, 520, p) * (0.6 + Math.random() * 0.8) : 25;
+      if (this.sabDist <= 0) this.sabDist = this.trySabotage(ctx, rel) ? lerp(1100, 520, p) * (0.6 + Math.random() * 0.8) : 40;
     }
   }
 
@@ -318,6 +320,7 @@ export class Traffic {
     const cands = this.cars.filter((e) => !e.hit && !e.exiting && !e.elephant && e.z < zNear && e.z > zFar
       && (!e.changer || e.changer.state === 'done') && Math.abs(e.x - laneX(e.lane)) < 0.4 && (!e.truck || Math.random() < 0.1));
     for (let i = cands.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [cands[i], cands[j]] = [cands[j], cands[i]]; }
+    cands.length = Math.min(cands.length, 4);          // wenige Versuche pro Mal, damit es nie ruckelt
     for (const e of cands) {
       const dirs = Math.random() < 0.5 ? [-1, 1] : [1, -1];
       for (const d of dirs) {
@@ -345,6 +348,7 @@ export class Traffic {
     const cands = this.cars.filter((e) => !e.hit && !e.truck && !e.exiting && !e.elephant && Math.abs(e.lane - P) === 1
       && e.z < zNear && e.z > zFar && (!e.changer || e.changer.state === 'done') && Math.abs(e.x - laneX(e.lane)) < 0.4);
     cands.sort(() => Math.random() - 0.5);
+    cands.length = Math.min(cands.length, 3);
     for (const e of cands) {
       if (this.closedAt(ctx, -e.z).has(P)) continue;
       if (!this.laneFree(P, e.z, e.len, e, 10)) continue;
