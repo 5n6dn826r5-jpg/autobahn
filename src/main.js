@@ -1,32 +1,32 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215023919';
-import { createWorld, laneX } from './world.js?v=20261215023919';
-import { Player } from './player.js?v=20261215023919';
-import { Traffic } from './traffic.js?v=20261215023919';
-import { ChaseCamera } from './camera.js?v=20261215023919';
-import { createInput } from './input.js?v=20261215023919';
-import { Features } from './features.js?v=20261215023919';
-import { Score } from './scoring.js?v=20261215023919';
-import { Police } from './police.js?v=20261215023919';
-import { Particles } from './particles.js?v=20261215023919';
-import { damageCar, repairCar } from './damage.js?v=20261215023919';
-import { RAIL_INNER } from './world.js?v=20261215023919';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261215023919';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215023919';
-import { createAdmin } from './admin.js?v=20261215023919';
-import { applyCustom } from './custom.js?v=20261215023919';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215023919';
-import { finishRun, refreshMissions } from './missions.js?v=20261215023919';
-import { sync as onlineSync, pushScore } from './online.js?v=20261215023919';
-import { Tacho } from './tacho.js?v=20261215023919';
-import { Weather } from './weather.js?v=20261215023919';
-import { createUI } from './ui.js?v=20261215023919';
-import { Overlay } from './overlay.js?v=20261215023919';
-import { Skidmarks } from './skidmarks.js?v=20261215023919';
-import { Garage, carByKey } from './garage.js?v=20261215023919';
-import { Sound } from './audio.js?v=20261215023919';
-import { Music } from './music.js?v=20261215023919';
+import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215024737';
+import { createWorld, laneX } from './world.js?v=20261215024737';
+import { Player } from './player.js?v=20261215024737';
+import { Traffic } from './traffic.js?v=20261215024737';
+import { ChaseCamera } from './camera.js?v=20261215024737';
+import { createInput } from './input.js?v=20261215024737';
+import { Features } from './features.js?v=20261215024737';
+import { Score } from './scoring.js?v=20261215024737';
+import { Police } from './police.js?v=20261215024737';
+import { Particles } from './particles.js?v=20261215024737';
+import { damageCar, repairCar } from './damage.js?v=20261215024737';
+import { RAIL_INNER } from './world.js?v=20261215024737';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261215024737';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215024737';
+import { createAdmin } from './admin.js?v=20261215024737';
+import { applyCustom } from './custom.js?v=20261215024737';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215024737';
+import { finishRun, refreshMissions } from './missions.js?v=20261215024737';
+import { sync as onlineSync, pushScore } from './online.js?v=20261215024737';
+import { Tacho } from './tacho.js?v=20261215024737';
+import { Weather } from './weather.js?v=20261215024737';
+import { createUI } from './ui.js?v=20261215024737';
+import { Overlay } from './overlay.js?v=20261215024737';
+import { Skidmarks } from './skidmarks.js?v=20261215024737';
+import { Garage, carByKey } from './garage.js?v=20261215024737';
+import { Sound } from './audio.js?v=20261215024737';
+import { Music } from './music.js?v=20261215024737';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -124,8 +124,37 @@ function prewarm() {
   fx.impact(player.x, 0.55, 0.1, state.speed, 0.9, pc.car.meshes.paint.material);
   fx.smokeFrom(() => ({ x: player.x, y: 0.6, z: 0.2, vRoad: state.speed }), 1);
   let n = 0;
-  const tick = () => { if (++n < 4) requestAnimationFrame(tick); else fx.clear(); };
+  const tick = () => {
+    if (++n === 2) warmDraw();
+    if (n < 4) requestAnimationFrame(tick); else fx.clear();
+  };
   requestAnimationFrame(tick);
+}
+
+// Das iPhone baut die Grafik für kaputte Scheiben und Lichter erst beim ersten echten Zeichnen –
+// solange friert das Bild ein, während das Spiel weiterläuft. Deshalb einmal beim Start: Streifenwagen
+// und je ein Verkehrsauto jeder Sorte kaputt vor die Kamera stellen, zeichnen, sofort reparieren und das
+// normale Bild darüberzeichnen. Zu sehen ist davon nichts.
+function warmDraw() {
+  const undo = [];
+  const show = (car, x, z) => {
+    const g = car.group, vis = g.visible, pos = g.position.clone();
+    g.visible = true;
+    g.position.set(x, 0, z);
+    damageCar(car, new THREE.Vector3(0, 0.6, -car.len / 2), new THREE.Vector3(0, 0, 1), 0.6, false);
+    damageCar(car, new THREE.Vector3(0, 0.6, car.len / 2), new THREE.Vector3(0, 0, -1), 0.6, false);
+    undo.push(() => { repairCar(car); g.visible = vis; g.position.copy(pos); });
+  };
+  const camZ = chase.cam.position.z, camX = chase.cam.position.x;
+  let i = 0;
+  for (const p of police.pool) show(p.car, camX + ((i++ % 3) - 1) * 3.2, camZ - 14 - Math.floor(i / 3) * 7);
+  for (const list of traffic.pool.values()) {
+    if (list[0]) show(list[0], camX + ((i % 3) - 1) * 3.2, camZ - 14 - Math.floor(i / 3) * 7);
+    i++;
+  }
+  try { renderer.render(scene, chase.cam); } catch { /* egal */ }
+  for (const f of undo) f();
+  renderer.render(scene, chase.cam);
 }
 
 const ui = createUI(stage, save, {
