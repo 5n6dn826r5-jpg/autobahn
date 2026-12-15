@@ -14,20 +14,37 @@ function hash3(x, y, z) {
 /**
  * point/dir in Auto-Koordinaten (vorne = -z). depth in m.
  */
-export function damageCar(car, point, dir, depth) {
-  if (!car.orig) {
-    car.orig = {};
-    car.origMat = {};
+export function damageCar(car, point, dir, depth, full = true) {
+  // nur Teile in Reichweite des Aufpralls anfassen; ihre Form wird beim ersten Treffer kopiert
+  if (!car.orig) { car.orig = {}; car.origMat = {}; }
+  const R = 0.85 + depth * 1.4;
+  if (!full) {
+    // leichte Variante (Polizei, Verkehr): nur Scheiben und Lichter kaputt, kein Verbiegen – kostet fast nichts
     for (const [k, m] of Object.entries(car.meshes)) {
+      const g0 = car.orig[k] || m.geometry;
+      if (!g0.boundingBox) g0.computeBoundingBox();
+      if (g0.boundingBox.distanceToPoint(point) > R) continue;
+      const mat = k === 'glass' && depth > 0.2 ? crackedGlass
+        : (k === 'tail' || k === 'blinkL' || k === 'blinkR') && depth > 0.12 ? deadLight
+          : k === 'head' && depth > 0.12 ? deadHead : null;
+      if (!mat) continue;
+      if (!car.origMat[k]) car.origMat[k] = m.material;
+      m.material = mat;
+    }
+    car.damaged = true;
+    return;
+  }
+  const d = dir.clone().normalize();
+  const v = new THREE.Vector3();
+  for (const [k, m] of Object.entries(car.meshes)) {
+    const g0 = car.orig[k] || m.geometry;
+    if (!g0.boundingBox) g0.computeBoundingBox();
+    if (g0.boundingBox.distanceToPoint(point) > R) continue;
+    if (!car.orig[k]) {
       car.orig[k] = m.geometry;
       car.origMat[k] = m.material;
       m.geometry = m.geometry.clone();
     }
-  }
-  const R = 0.85 + depth * 1.4;
-  const d = dir.clone().normalize();
-  const v = new THREE.Vector3();
-  for (const [k, m] of Object.entries(car.meshes)) {
     const p = m.geometry.attributes.position;
     let touched = false;
     for (let i = 0; i < p.count; i++) {
@@ -59,9 +76,8 @@ export function damageCar(car, point, dir, depth) {
 export function repairCar(car) {
   if (!car.orig) return;
   for (const [k, m] of Object.entries(car.meshes)) {
-    m.geometry.dispose();
-    m.geometry = car.orig[k];
-    m.material = car.origMat[k];
+    if (car.orig[k]) { m.geometry.dispose(); m.geometry = car.orig[k]; }
+    if (car.origMat && car.origMat[k]) m.material = car.origMat[k];
   }
   car.orig = null;
   car.origMat = null;
