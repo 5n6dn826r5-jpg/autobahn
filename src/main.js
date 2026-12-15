@@ -1,32 +1,32 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215020900';
-import { createWorld, laneX } from './world.js?v=20261215020900';
-import { Player } from './player.js?v=20261215020900';
-import { Traffic } from './traffic.js?v=20261215020900';
-import { ChaseCamera } from './camera.js?v=20261215020900';
-import { createInput } from './input.js?v=20261215020900';
-import { Features } from './features.js?v=20261215020900';
-import { Score } from './scoring.js?v=20261215020900';
-import { Police } from './police.js?v=20261215020900';
-import { Particles } from './particles.js?v=20261215020900';
-import { damageCar } from './damage.js?v=20261215020900';
-import { RAIL_INNER } from './world.js?v=20261215020900';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261215020900';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215020900';
-import { createAdmin } from './admin.js?v=20261215020900';
-import { applyCustom } from './custom.js?v=20261215020900';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215020900';
-import { finishRun, refreshMissions } from './missions.js?v=20261215020900';
-import { sync as onlineSync, pushScore } from './online.js?v=20261215020900';
-import { Tacho } from './tacho.js?v=20261215020900';
-import { Weather } from './weather.js?v=20261215020900';
-import { createUI } from './ui.js?v=20261215020900';
-import { Overlay } from './overlay.js?v=20261215020900';
-import { Skidmarks } from './skidmarks.js?v=20261215020900';
-import { Garage, carByKey } from './garage.js?v=20261215020900';
-import { Sound } from './audio.js?v=20261215020900';
-import { Music } from './music.js?v=20261215020900';
+import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215021652';
+import { createWorld, laneX } from './world.js?v=20261215021652';
+import { Player } from './player.js?v=20261215021652';
+import { Traffic } from './traffic.js?v=20261215021652';
+import { ChaseCamera } from './camera.js?v=20261215021652';
+import { createInput } from './input.js?v=20261215021652';
+import { Features } from './features.js?v=20261215021652';
+import { Score } from './scoring.js?v=20261215021652';
+import { Police } from './police.js?v=20261215021652';
+import { Particles } from './particles.js?v=20261215021652';
+import { damageCar, repairCar } from './damage.js?v=20261215021652';
+import { RAIL_INNER } from './world.js?v=20261215021652';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261215021652';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215021652';
+import { createAdmin } from './admin.js?v=20261215021652';
+import { applyCustom } from './custom.js?v=20261215021652';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215021652';
+import { finishRun, refreshMissions } from './missions.js?v=20261215021652';
+import { sync as onlineSync, pushScore } from './online.js?v=20261215021652';
+import { Tacho } from './tacho.js?v=20261215021652';
+import { Weather } from './weather.js?v=20261215021652';
+import { createUI } from './ui.js?v=20261215021652';
+import { Overlay } from './overlay.js?v=20261215021652';
+import { Skidmarks } from './skidmarks.js?v=20261215021652';
+import { Garage, carByKey } from './garage.js?v=20261215021652';
+import { Sound } from './audio.js?v=20261215021652';
+import { Music } from './music.js?v=20261215021652';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -100,6 +100,11 @@ function prewarm() {
     p.halo.material.opacity = 0.01;
   }
   if (player.car) { setNitro(player.car, 0.5, 0); undo.push(() => setNitro(player.car, 0, 0)); }
+  // Crash-Effekte (kaputte Scheiben und Lichter, Funken, Trümmer, Rauch) einmal vorab, damit der erste Polizei-Crash nicht hängt
+  const pc = police.pool[0];
+  damageCar(pc.car, new THREE.Vector3(0, 0.6, -pc.car.len / 2), new THREE.Vector3(0, 0, 1), 0.6, false);
+  damageCar(pc.car, new THREE.Vector3(0, 0.6, pc.car.len / 2), new THREE.Vector3(0, 0, -1), 0.6, false);
+  undo.push(() => repairCar(pc.car));
   if (weather.rainLines && !weather.rainLines.visible) { weather.rainLines.visible = true; undo.push(() => { weather.rainLines.visible = false; }); }
   try {
     renderer.compile(scene, chase.cam);
@@ -108,6 +113,13 @@ function prewarm() {
     if (player.car && player.car.nitro) renderer.initTexture(player.car.nitro.glowMat.map);
   } catch { /* egal */ }
   for (const f of undo) f();
+  // Handys bereiten manches erst beim ersten echten Zeichnen vor: Funken, Trümmer und Rauch daher
+  // ein paar Bilder lang zeichnen, versteckt im Inneren deines Autos (fahren mit dir mit), dann weg
+  fx.impact(player.x, 0.55, 0.1, state.speed, 0.9, pc.car.meshes.paint.material);
+  fx.smokeFrom(() => ({ x: player.x, y: 0.6, z: 0.2, vRoad: state.speed }), 1);
+  let n = 0;
+  const tick = () => { if (++n < 4) requestAnimationFrame(tick); else fx.clear(); };
+  requestAnimationFrame(tick);
 }
 
 const ui = createUI(stage, save, {
