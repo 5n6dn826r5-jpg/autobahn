@@ -1,32 +1,32 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215022634';
-import { createWorld, laneX } from './world.js?v=20261215022634';
-import { Player } from './player.js?v=20261215022634';
-import { Traffic } from './traffic.js?v=20261215022634';
-import { ChaseCamera } from './camera.js?v=20261215022634';
-import { createInput } from './input.js?v=20261215022634';
-import { Features } from './features.js?v=20261215022634';
-import { Score } from './scoring.js?v=20261215022634';
-import { Police } from './police.js?v=20261215022634';
-import { Particles } from './particles.js?v=20261215022634';
-import { damageCar, repairCar } from './damage.js?v=20261215022634';
-import { RAIL_INNER } from './world.js?v=20261215022634';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261215022634';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215022634';
-import { createAdmin } from './admin.js?v=20261215022634';
-import { applyCustom } from './custom.js?v=20261215022634';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215022634';
-import { finishRun, refreshMissions } from './missions.js?v=20261215022634';
-import { sync as onlineSync, pushScore } from './online.js?v=20261215022634';
-import { Tacho } from './tacho.js?v=20261215022634';
-import { Weather } from './weather.js?v=20261215022634';
-import { createUI } from './ui.js?v=20261215022634';
-import { Overlay } from './overlay.js?v=20261215022634';
-import { Skidmarks } from './skidmarks.js?v=20261215022634';
-import { Garage, carByKey } from './garage.js?v=20261215022634';
-import { Sound } from './audio.js?v=20261215022634';
-import { Music } from './music.js?v=20261215022634';
+import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215023228';
+import { createWorld, laneX } from './world.js?v=20261215023228';
+import { Player } from './player.js?v=20261215023228';
+import { Traffic } from './traffic.js?v=20261215023228';
+import { ChaseCamera } from './camera.js?v=20261215023228';
+import { createInput } from './input.js?v=20261215023228';
+import { Features } from './features.js?v=20261215023228';
+import { Score } from './scoring.js?v=20261215023228';
+import { Police } from './police.js?v=20261215023228';
+import { Particles } from './particles.js?v=20261215023228';
+import { damageCar, repairCar } from './damage.js?v=20261215023228';
+import { RAIL_INNER } from './world.js?v=20261215023228';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261215023228';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215023228';
+import { createAdmin } from './admin.js?v=20261215023228';
+import { applyCustom } from './custom.js?v=20261215023228';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215023228';
+import { finishRun, refreshMissions } from './missions.js?v=20261215023228';
+import { sync as onlineSync, pushScore } from './online.js?v=20261215023228';
+import { Tacho } from './tacho.js?v=20261215023228';
+import { Weather } from './weather.js?v=20261215023228';
+import { createUI } from './ui.js?v=20261215023228';
+import { Overlay } from './overlay.js?v=20261215023228';
+import { Skidmarks } from './skidmarks.js?v=20261215023228';
+import { Garage, carByKey } from './garage.js?v=20261215023228';
+import { Sound } from './audio.js?v=20261215023228';
+import { Music } from './music.js?v=20261215023228';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -39,6 +39,12 @@ const hud = {
   dash: $('#dash'), nitroBtn: $('#nitrobtn'), nitroCount: $('#nitrocount'), nitroRing: document.querySelector('#nitrobtn .nring'),
 };
 const tacho = new Tacho($('#tacho'));
+// Versionsnummer oben rechts im Startbildschirm (aus dem Zeitstempel der Datei): so sieht man, ob das Update da ist
+export const BUILD = (() => {
+  const v = new URL(import.meta.url).searchParams.get('v') || '';
+  return v.length >= 12 ? `${v.slice(6, 8)}.${v.slice(4, 6)}. ${v.slice(8, 10)}:${v.slice(10, 12)}` : 'dev';
+})();
+$('#build').textContent = `Version ${BUILD}`;
 loadSignFont();
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -316,6 +322,7 @@ function updatePolice(dt) {
 }
 
 function toIdle() {
+  stage.classList.remove('running');
   if (state.nitroT > 0) nitroEnd();
   state.nitroK = 0;
   setNitro(player.car, 0, 0);
@@ -357,6 +364,7 @@ function toIdle() {
 
 function startRun() {
   state.mode = 'run';
+  stage.classList.add('running');
   state.distance = 0;
   state.runT = 0; state.topKmh = 0; state.maxMult = 1; state.runNitro = 0; state.runPoliceCrashed = 0;
   score.reset();
@@ -723,12 +731,19 @@ const admin = createAdmin(stage, {
   importSave: (d) => { importData(save, d); applyPlayerCar(); ui.refresh(); },
 });
 
+const frameCost = { step: 0, render: 0 };
 const timer = new THREE.Timer();
 timer.connect(document);
 
 const mainLoop = () => {
   timer.update();
-  const real = Math.min(Math.max(timer.getDelta(), 0), 0.1);
+  const raw = Math.max(timer.getDelta(), 0);
+  const real = Math.min(raw, 0.1);
+  // Hänger-Messung: lange Pause zwischen zwei Bildern während der Fahrt festhalten (Leitstelle > Messwerte)
+  if (raw > 0.3 && state.mode === 'run') {
+    const sp = { ms: Math.round(raw * 1000), rechnen: Math.round(frameCost.step), zeichnen: Math.round(frameCost.render), polizei: police.active, km: +(state.distance / 1000).toFixed(1), v: BUILD };
+    try { const a = JSON.parse(localStorage.getItem('autobahn.spikes') || '[]'); a.unshift(sp); localStorage.setItem('autobahn.spikes', JSON.stringify(a.slice(0, 5))); } catch { /* egal */ }
+  }
 
   admin.frame(real);
   // Musik: Spannung wächst mit der Strecke, Polizei und hohem Multiplikator
@@ -762,11 +777,13 @@ const mainLoop = () => {
   }
   let dt = real * scale * admin.timeScale;
   // kleine Teilschritte, damit bei hohem Tempo nichts durchrutscht
+  const tStep = performance.now();
   while (dt > 0) {
     const h = Math.min(dt, 1 / 90);
     step(h);
     dt -= h;
   }
+  frameCost.step = performance.now() - tStep;
 
   const frac = speedFrac();
   if (state.mode === 'crash') chase.updateCrash(real, player, state.crashT);
@@ -783,7 +800,9 @@ const mainLoop = () => {
   if (pol.bannerT > 0) { pol.bannerT -= real; if (pol.bannerT <= 0) hud.banner.classList.remove('show'); }
   overlay.update(real, frac, state.mode === 'run');
   updateSound(real, frac);
+  const tRender = performance.now();
   renderer.render(scene, chase.cam);
+  frameCost.render = performance.now() - tRender;
 };
 renderer.setAnimationLoop(mainLoop);
 window.__resume = () => renderer.setAnimationLoop(mainLoop);

@@ -44,6 +44,13 @@ function render(gate) {
       <button class="gbtn alt" id="gCopy">Link kopieren</button>
       <button class="glink" id="gSkip">Trotzdem hier im Browser spielen</button>`;
   }
+  const v = new URL(import.meta.url).searchParams.get('v') || '';
+  if (!gate.querySelector('.gver') && v.length >= 12) {
+    const b = document.createElement('div');
+    b.className = 'gver';
+    b.textContent = `Version ${v.slice(6, 8)}.${v.slice(4, 6)}. ${v.slice(8, 10)}:${v.slice(10, 12)}`;
+    gate.appendChild(b);
+  }
   gate.querySelector('.gin').innerHTML = `
     <img class="glogo" src="brand/wordmark-white.svg" alt="AUTOBAHN">
     <h2>Hol dir Autobahn</h2>

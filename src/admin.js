@@ -1,9 +1,9 @@
 // Admin-Modus „Leitstelle“: im Stil der LED-Anzeigen über der Autobahn.
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
-import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261215022634';
-import { writeSave } from './save.js?v=20261215022634';
-import { CARS } from './garage.js?v=20261215022634';
-import { SHOP_CATS } from './custom.js?v=20261215022634';
+import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261215023228';
+import { writeSave } from './save.js?v=20261215023228';
+import { CARS } from './garage.js?v=20261215023228';
+import { SHOP_CATS } from './custom.js?v=20261215023228';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);
@@ -319,7 +319,9 @@ export function createAdmin(stage, g) {
     if (acc < 0.25) return;
     fps = frames / acc; acc = 0; frames = 0;
     const info = g.renderer.info.render;
-    stats.textContent = `${fps.toFixed(0)} FPS · ${info.calls} AUFRUFE · ${(info.triangles / 1000).toFixed(0)}K DREIECKE · ×${g.renderer.getPixelRatio().toFixed(2)} · ${Math.round(g.state.speed * 3.6)} KM/H`;
+    let sp = '';
+    try { const a = JSON.parse(localStorage.getItem('autobahn.spikes') || '[]'); if (a[0]) sp = ` · HÄNGER ${a[0].ms} MS (RECHNEN ${a[0].rechnen}, ZEICHNEN ${a[0].zeichnen}${a[0].polizei ? ', POLIZEI' : ''})`; } catch { /* egal */ }
+    stats.textContent = `${fps.toFixed(0)} FPS · ${info.calls} AUFRUFE · ${(info.triangles / 1000).toFixed(0)}K DREIECKE · ×${g.renderer.getPixelRatio().toFixed(2)} · ${Math.round(g.state.speed * 3.6)} KM/H${sp}`;
   };
 
   return A;

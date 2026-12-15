@@ -15,7 +15,10 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate' || !url.search.includes('v=')) {
     e.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        // immer beim Server nachfragen (GitHub Pages lässt Seiten sonst bis zu 10 Minuten im Zwischenspeicher)
+        const res = req.mode === 'navigate'
+          ? await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+          : await fetch(req, { cache: 'no-cache' });
         if (res.ok) (await caches.open(CACHE)).put(req, res.clone());
         return res;
       } catch {
