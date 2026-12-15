@@ -136,7 +136,7 @@ export class Score {
       d.remove();
       const i = this.rows.indexOf(entry);
       if (i >= 0) this.rows.splice(i, 1);
-    }, 1400);
+    }, 1100);
   }
 
   clearPopups() {

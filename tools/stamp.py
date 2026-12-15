@@ -8,7 +8,7 @@ v = time.strftime('%Y%m%d%H%M%S')
 
 idx = root / 'index.html'
 s = idx.read_text()
-s = re.sub(r'(src/main\.js|style\.css|manifest\.webmanifest)(\?v=[0-9]+)?"', lambda m: f'{m.group(1)}?v={v}"', s)
+s = re.sub(r'(src/main\.js|src/gate\.js|style\.css|manifest\.webmanifest)(\?v=[0-9]+)?"', lambda m: f'{m.group(1)}?v={v}"', s)
 idx.write_text(s)
 
 for f in (root / 'src').glob('*.js'):

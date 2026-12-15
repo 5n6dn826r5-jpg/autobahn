@@ -4,12 +4,12 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, kmh } from './config.js?v=20261214230054';
-import { randomPlate } from './plates.js?v=20261214230054';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261214230054';
-import { repairCar } from './damage.js?v=20261214230054';
-import { laneX } from './world.js?v=20261214230054';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261214230054';
+import { ROAD, TRAFFIC, kmh } from './config.js?v=20261215015644';
+import { randomPlate } from './plates.js?v=20261215015644';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261215015644';
+import { repairCar } from './damage.js?v=20261215015644';
+import { laneX } from './world.js?v=20261215015644';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261215015644';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -253,12 +253,19 @@ export class Traffic {
       for (let i = a; i <= b; i++) occ[i * L + lane] = 1;
     };
     for (const e of this.cars) {
-      const half = e.len / 2 + 1.5;
+      const half = e.len / 2 + 2.7;          // halbe Länge + halbe Länge deines Autos + Luft
       const zA = e.z - half, zB = e.z + half;
       if (zB < zEnd - 5 || zA > 3) continue;
       let lanes;
       if (override && override.has(e)) lanes = override.get(e);
-      else if (e.changer && (e.changer.state === 'blink' || e.changer.state === 'move')) lanes = [e.changer.from, e.changer.to];
+      else if (e.changer && (e.changer.state === 'blink' || e.changer.state === 'move')) {
+        // ist der Wechsel fertig, bevor du dort bist? dann nur noch die Zielspur
+        const c = e.changer;
+        const bt = c.blinkT || (e.truck ? 1.6 : 1.0), mt = c.moveT || (e.truck ? 3.8 : 2.2);
+        const left = c.state === 'blink' ? (bt - c.t) + mt : mt - c.t;
+        const arrive = e.z < 0 ? -e.z / Math.max(rel, 6) : 0;
+        lanes = arrive > left + 0.5 ? [c.to] : [c.from, c.to];
+      }
       else {
         lanes = [];
         for (let l = 0; l < L; l++) if (Math.abs(e.x - laneX(l)) < e.wid / 2 + ROAD.laneWidth / 2 - 0.2) lanes.push(l);
@@ -267,7 +274,7 @@ export class Traffic {
       for (const l of lanes) mark(l, zA, zB);
     }
     for (const zn of ctx.zones || []) mark(zn.lane, ctx.rP - zn.r1 - 12, ctx.rP - zn.r0 + 12);
-    const k = Math.max(3, Math.ceil(Math.max(4, Math.max(rel, 6) * 0.42) / dz));
+    const k = Math.max(3, Math.ceil(Math.max(5, Math.max(rel, 6) * 0.5) / dz));
     const free = (i, l) => i >= n || occ[i * L + l] === 0;
     const reach = new Uint8Array(n * L);
     const px = ctx.player ? ctx.player.x : 0;
@@ -318,7 +325,7 @@ export class Traffic {
         if (to < 0 || to >= ROAD.lanes || (e.truck && to === 0)) continue;
         if (this.closedAt(ctx, -e.z).has(to)) continue;
         if (!this.laneFree(to, e.z, e.len, e, 12)) continue;
-        if (!this.passable(ctx, rel, e.z - e.len / 2 - 30, new Map([[e, [to]]]))) continue;
+        if (!this.passable(ctx, rel, e.z - e.len / 2 - 60, new Map([[e, [to]]]))) continue;
         e.changer = { to, from: e.lane, state: 'blink', t: 0, blinkT: e.truck ? 1.5 : blinkT, moveT: e.truck ? 3.2 : moveT };
         return true;
       }
@@ -343,7 +350,7 @@ export class Traffic {
       if (!this.laneFree(P, e.z, e.len, e, 10)) continue;
       // deine Ausweichspur (seine alte) muss bis zu dir frei sein
       if (!this.laneClear(e.lane, e.z - e.len / 2 - 25, 6, e)) continue;
-      if (!this.passable(ctx, rel, e.z - e.len / 2 - 30, new Map([[e, [P]]]))) continue;
+      if (!this.passable(ctx, rel, e.z - e.len / 2 - 60, new Map([[e, [P]]]))) continue;
       e.changer = { to: P, from: e.lane, state: 'blink', t: 0, blinkT: 0.5, moveT: 1.05, sab: true };
       e.sab = true;
       return true;

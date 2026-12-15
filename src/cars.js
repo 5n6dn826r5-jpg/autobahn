@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261214230054';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261214230054';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261215015644';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261215015644';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,8 +27,8 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261214230054';
-import { drawPlate, randomPlate } from './plates.js?v=20261214230054';
+import { buildBody } from './carbody.js?v=20261215015644';
+import { drawPlate, randomPlate } from './plates.js?v=20261215015644';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -615,7 +615,7 @@ export function attachNitro(car) {
     const o = new THREE.Mesh(flameOuter, outer);
     const i = new THREE.Mesh(flameInner, inner);
     const glow = new THREE.Sprite(glowMat);
-    glow.position.set(p.x, p.y, p.z + 0.05);
+    glow.position.set(p.x, p.y, p.z + 0.18);
     glow.renderOrder = 4;
     for (const m of [o, i]) { m.position.set(p.x, p.y, p.z); m.renderOrder = 3; }
     group.add(o, i, glow);
@@ -638,7 +638,7 @@ export function setNitro(car, k, t) {
     const r = p.r * (2.1 + 0.6 * k) * (0.92 + 0.1 * Math.sin(t * 83 + j));
     p.o.scale.set(r, r, len);
     p.i.scale.set(r, r, len * 0.95);
-    const gs = (0.32 + 0.22 * k) * (0.9 + 0.15 * Math.sin(t * 71 + j));
+    const gs = (0.2 + 0.12 * k) * (0.9 + 0.15 * Math.sin(t * 71 + j));
     p.glow.scale.set(gs, gs, 1);
   });
   const op = Math.min(1, k * 1.4);

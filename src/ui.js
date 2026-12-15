@@ -1,10 +1,12 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261214230054';
-import { CARS } from './garage.js?v=20261214230054';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261214230054';
-import { customFor, selOf, writeSave } from './save.js?v=20261214230054';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261214230054';
-import { NITRO } from './config.js?v=20261214230054';
+import { ACTIONS } from './scoring.js?v=20261215015644';
+import { CARS } from './garage.js?v=20261215015644';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261215015644';
+import { customFor, selOf, writeSave } from './save.js?v=20261215015644';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261215015644';
+import { NITRO } from './config.js?v=20261215015644';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261215015644';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261215015644';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -19,6 +21,11 @@ const ICON = {
   left: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  tasks: '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9l1.6 1.6L13 7.2"/><path d="M8 15.5l1.6 1.6L13 13.7"/><path d="M15 9h2M15 15.5h2"/>',
+  profile: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>',
+  camera: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  flame: '<path d="M12 21c-3.9 0-6.5-2.7-6.5-6.2 0-3.8 3.1-5.4 3.6-9.3 2.4 1.5 3.6 3.7 3.4 6.3 1.2-.8 1.9-2 2-3.5 2.2 1.8 4 4.1 4 6.6 0 3.5-2.6 6.1-6.5 6.1z"/>',
+  gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M3.5 13h17M12 9v11.5"/><path d="M12 9C9.5 9 7 8 7 6s2.5-2.2 5 3c2.5-5.2 5-5 5-3s-2.5 3-5 3z"/>',
 };
 const svg = (name, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
@@ -27,6 +34,62 @@ export const COIN = '<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><c
 export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const avatar = (name, src, cls = '') => (src
+    ? `<span class="av ${cls}"><img src="${esc(src)}" alt=""></span>`
+    : `<span class="av ${cls}"><b>${esc((name || '?').slice(0, 1).toUpperCase())}</b></span>`);
+  const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || '–';
+  const NITRO_IC = '<svg class="nic" viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="5" width="8" height="13" rx="3" fill="#bfe0ff"/><rect x="8" y="2.5" width="4" height="3" rx="1" fill="#bfe0ff"/></svg>';
+  const rewardTxt = (r) => `${COIN}${fmt(r.coins)}${r.nitro ? ` <span class="rn2">${NITRO_IC}${r.nitro}</span>` : ''}`;
+
+  // ---------- kleines Fenster (fremdes Profil, Tagesbelohnung) ----------
+  const modalEl = el('<div id="modal" data-ui><div class="mcard"></div></div>');
+  stage.appendChild(modalEl);
+  function modal(html, bind) {
+    modalEl.querySelector('.mcard').innerHTML = html;
+    modalEl.classList.add('show');
+    if (bind) bind(modalEl.querySelector('.mcard'));
+  }
+  function closeModal() { modalEl.classList.remove('show'); }
+  modalEl.addEventListener('click', (e) => { if (e.target === modalEl || e.target.closest('[data-close]')) closeModal(); });
+
+  // Tagesbelohnung als Block (im Fenster und auf der Aufgaben-Seite)
+  function dailyHTML() {
+    const st = dailyState(save);
+    const first = Math.floor((st.next - 1) / 7) * 7 + 1;
+    let days = '';
+    for (let d = first; d < first + 7; d++) {
+      const r = dailyReward(d);
+      const cls = d <= st.streak && (st.claimed || d < st.next) ? 'done' : (!st.claimed && d === st.next) ? 'today' : '';
+      days += `<div class="day ${cls}${(d - 1) % 7 === 6 ? ' big' : ''}"><span class="dn">Tag ${d}</span>${COIN}<b>${fmt(r.coins)}</b>${r.nitro ? `<span class="dnit">${NITRO_IC}${r.nitro}</span>` : ''}</div>`;
+    }
+    const r = dailyReward(st.next);
+    return `<div class="dailybox">
+        <div class="dh"><span class="dt">${svg('gift', 20)}Tagesbelohnung</span><span class="streak${st.streak ? ' on' : ''}">${svg('flame', 18)}${st.streak} ${st.streak === 1 ? 'Tag' : 'Tage'} Serie</span></div>
+        <div class="days">${days}</div>
+        ${st.claimed ? '<button class="carbtn wide" disabled>Morgen wieder da</button>'
+          : `<button class="carbtn go wide" data-claimdaily>Abholen · ${rewardTxt(r)}</button>`}
+        <p class="dnote">${st.claimed ? 'Komm morgen wieder, sonst beginnt deine Serie von vorn.' : r.bonus ? `Serien-Bonus +${r.bonus} %` : 'Jeden Tag abholen hält die Serie am Leben.'}</p>
+      </div>`;
+  }
+  function bindDaily(root, after) {
+    const b = root.querySelector('[data-claimdaily]');
+    if (!b) return;
+    b.addEventListener('click', () => {
+      const r = claimDaily(save);
+      if (!r) return;
+      sound.play('coins');
+      if (navigator.vibrate && save.settings.vibration) navigator.vibrate([20, 30, 20]);
+      refresh();
+      after();
+    });
+  }
+  /** beim Start im Menü: Tagesbelohnung anbieten, wenn noch nicht abgeholt */
+  function showDaily() {
+    if (dailyState(save).claimed || openName) return;
+    const render = () => modal(`${dailyHTML()}<button class="glink" data-close>Später</button>`, (c) => bindDaily(c, () => { render(); setTimeout(closeModal, 900); }));
+    render();
+  }
 
   // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
   const info = el(`<div id="idleinfo">
@@ -39,9 +102,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
   const bar = el(`<nav id="menubar" data-ui>
       <button data-sheet="garage">${svg('garage')}<span>Garage</span></button>
       <button data-sheet="shop">${svg('shop')}<span>Shop</span></button>
-      <button data-sheet="plate">${svg('plate')}<span>Kennzeichen</span></button>
+      <button data-sheet="aufgaben">${svg('tasks')}<span>Aufgaben</span><i class="bdot" id="taskdot"></i></button>
       <button data-sheet="liste">${svg('liste')}<span>Bestenliste</span></button>
-      <button data-sheet="settings">${svg('settings')}<span>Einstellungen</span></button>
+      <button data-sheet="profil">${svg('profile')}<span>Profil</span></button>
     </nav>`);
   stage.appendChild(bar);
 
@@ -57,6 +120,42 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
   stage.appendChild(screen);
   let openName = null;
   let carIndex = 0;
+  let lbTab = 'week';
+
+  // Statistik als Kacheln (eigene oder von anderen aus der Online-Liste)
+  function localStats() {
+    const s = save.stats;
+    const fav = Object.entries(save.carRuns || {}).sort((a, b) => b[1] - a[1])[0];
+    return {
+      runs: s.runs, km: Math.round(s.meters / 100) / 10, bestKm: Math.round(s.bestMeters / 100) / 10, topSpeed: s.topSpeed,
+      haarscharf: s.haarscharf, escapes: s.escapes, policeCrashed: s.policeCrashed, draengler: s.draengler, nitro: s.nitro,
+      bestMult: s.bestMult, playTime: s.playTime, streak: save.daily.best || 0, missions: s.missions, cars: save.cars.owned.length,
+      fav: fav ? fav[0] : '',
+    };
+  }
+  function statsHTML(st, best) {
+    const dec = (n) => String(n ?? 0).replace('.', ',');
+    const time = (sec) => { const m = Math.floor((sec || 0) / 60); return m >= 60 ? `${Math.floor(m / 60)} Std. ${m % 60} Min.` : `${m} Min.`; };
+    const items = [
+      ['Rekord', best != null ? fmt(best) : null],
+      ['Runden', st.runs != null ? fmt(st.runs) : null],
+      ['Kilometer', st.km != null ? dec(st.km) : null],
+      ['Längste Fahrt', st.bestKm != null ? `${dec(st.bestKm)} km` : null],
+      ['Höchsttempo', st.topSpeed ? `${st.topSpeed} km/h` : null],
+      ['Haarscharf', st.haarscharf != null ? fmt(st.haarscharf) : null],
+      ['Polizei abgehängt', st.escapes != null ? fmt(st.escapes) : null],
+      ['Polizei gecrasht', st.policeCrashed != null ? fmt(st.policeCrashed) : null],
+      ['Drängler ausgewichen', st.draengler != null ? fmt(st.draengler) : null],
+      ['Nitro gezündet', st.nitro != null ? fmt(st.nitro) : null],
+      ['Bester Multiplikator', st.bestMult ? `×${st.bestMult}` : null],
+      ['Fahrzeit', st.playTime != null ? time(st.playTime) : null],
+      ['Längste Serie', st.streak != null ? `${st.streak} ${st.streak === 1 ? 'Tag' : 'Tage'}` : null],
+      ['Aufgaben geschafft', st.missions != null ? fmt(st.missions) : null],
+      ['Autos', st.cars != null ? `${st.cars} / ${CARS.length}` : null],
+      ['Lieblingsauto', st.fav ? carName(st.fav) : null],
+    ].filter((x) => x[1] != null);
+    return `<div class="stats">${items.map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span>${k}</span></div>`).join('')}</div>`;
+  }
 
   // Ziehen dreht das Auto in der 3D-Vorschau
   function dragRotate(st) {
@@ -249,7 +348,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
             </div>
             <p class="err" id="perr" role="alert"></p>
             <button class="carbtn go wide" id="psave">Übernehmen</button>
-            <p class="note">Bereits vergebene Kennzeichen werden gesperrt, sobald die Online-Bestenliste kommt (Etappe 6).</p>
+            <p class="note" id="pfree">${save.profile.name ? 'Jedes Kennzeichen gibt es nur einmal: vergebene sind gesperrt.' : 'Lege im Profil einen Namen an, dann wird dein Kennzeichen für dich gesperrt.'}</p>
             <p class="credit">Kürzel-Liste: german-license-plate-prefixes von Jannis R, CC BY 3.0</p>
           </div>`;
       },
@@ -268,9 +367,25 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
           err.textContent = msg;
           body.querySelector('#pcodename').textContent = codes.get(p.code) || '';
           const same = p.country === save.plate.country && p.code === save.plate.code && p.letters === save.plate.letters && p.number === save.plate.number;
-          saveBtn.disabled = !!msg || same;
-          saveBtn.textContent = same && !msg ? 'Ist dein Kennzeichen' : 'Übernehmen';
+          saveBtn.disabled = !!msg || same || taken;
+          saveBtn.textContent = same && !msg ? 'Ist dein Kennzeichen' : taken ? 'Schon vergeben' : 'Übernehmen';
           garage.setPlate(p);
+          if (!msg && !same) checkFree();
+        };
+        // online prüfen, ob es schon jemand hat (kurz warten, bis fertig getippt ist)
+        let taken = false, freeT = 0, freeReq = 0;
+        const checkFree = () => {
+          clearTimeout(freeT);
+          freeT = setTimeout(async () => {
+            const id = ++freeReq;
+            const free = await plateFree(save, p);
+            if (id !== freeReq) return;
+            const was = taken;
+            taken = free === false;
+            body.querySelector('#pfree').textContent = free === null ? 'Offline: Ob das Kennzeichen frei ist, wird beim Speichern geprüft.'
+              : taken ? 'Dieses Kennzeichen hat schon jemand.' : 'Frei ✓';
+            if (was !== taken) update();
+          }, 450);
         };
         const matches = () => {
           const q = code.value;
@@ -299,8 +414,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
           update();
           sound.play('tap', { gain: 0.4 });
         });
-        saveBtn.addEventListener('click', () => {
-          if (!codes || checkPlate(p, codes)) return;
+        saveBtn.addEventListener('click', async () => {
+          if (!codes || checkPlate(p, codes) || taken) return;
+          if (save.profile.name && navigator.onLine) {
+            try {
+              const ok = await claimPlate(save, p);
+              if (!ok) { taken = true; body.querySelector('#pfree').textContent = 'Dieses Kennzeichen hat schon jemand.'; update(); return; }
+            } catch { /* offline: wird später gesichert */ }
+          }
           save.plate = { ...p };
           writeSave(save);
           onCar();
@@ -310,15 +431,151 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
         update();
       },
     },
+    aufgaben: {
+      title: 'Aufgaben',
+      body() {
+        refreshMissions(save);
+        const m = save.missions;
+        const row = (kind) => (t, i) => {
+          const pct = Math.round(100 * Math.min(1, t.prog / t.goal));
+          const isKm = t.id.toLowerCase().includes('meters');
+          const prog = isKm ? `${km(t.prog)} / ${km(t.goal)} km` : `${fmt(t.prog)} / ${fmt(t.goal)}`;
+          const btn = t.claimed ? `<span class="tok">${svg('right', 16)}Erledigt</span>`
+            : t.done ? `<button class="carbtn go tclaim" data-k="${kind}" data-i="${i}">Abholen</button>` : '';
+          return `<li class="task${t.done ? ' done' : ''}${t.claimed ? ' claimed' : ''}">
+              <div class="tt">${textOf(kind, t)}</div>
+              <div class="tbar"><i style="width:${pct}%"></i></div>
+              <div class="tf"><span class="tp">${prog}</span><span class="trw">${rewardTxt(rewardOf(kind, t))}</span>${btn}</div>
+            </li>`;
+        };
+        return `<div class="scroll tasks">
+            <div id="dailyslot">${dailyHTML()}</div>
+            <h3 class="th">Heute <span>${timeLeft('day')}</span></h3>
+            <ul class="tlist">${m.daily.map(row('daily')).join('')}</ul>
+            <h3 class="th">Diese Woche <span>${timeLeft('week')}</span></h3>
+            <ul class="tlist">${m.weekly.map(row('weekly')).join('')}</ul>
+            <p class="note">Alle Fahrer bekommen dieselben Aufgaben. Fortschritt zählt am Ende jeder Runde.</p>
+          </div>`;
+      },
+      bind(body) {
+        const again = () => open('aufgaben', true);
+        bindDaily(body, again);
+        body.querySelectorAll('.tclaim').forEach((b) => b.addEventListener('click', () => {
+          const r = claimMission(save, b.dataset.k, Number(b.dataset.i));
+          if (!r) return;
+          sound.play('coins');
+          refresh();
+          again();
+        }));
+      },
+    },
     liste: {
       title: 'Bestenliste',
       body() {
-        const runs = save.runs;
-        const rows = runs.length
-          ? runs.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
-          : '<li class="empty">Noch keine Runde gefahren</li>';
-        return `<div class="scroll"><p class="note">Deine besten Runden auf diesem Handy. Die Online-Liste mit deinen Freunden kommt in Etappe 6.</p>
-          <ol class="rows ranks">${rows}</ol></div>`;
+        return `<div class="scroll">
+            <div class="seg" role="tablist"><button data-t="week">Diese Woche</button><button data-t="all">Allzeit</button><button data-t="mine">Meine Runden</button></div>
+            <ol class="rows ranks lb" id="lb"></ol>
+            <div id="lbjoin"></div>
+          </div>`;
+      },
+      bind(body) {
+        const lb = body.querySelector('#lb'), join = body.querySelector('#lbjoin');
+        let req = 0;
+        const show = async (t) => {
+          lbTab = t;
+          body.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t)));
+          const id = ++req;
+          join.innerHTML = save.profile.name ? '' : '<button class="carbtn go wide" id="lbname">Namen wählen, um mitzumachen</button>';
+          const jb = join.querySelector('#lbname');
+          if (jb) jb.addEventListener('click', () => open('profil'));
+          if (t === 'mine') {
+            lb.innerHTML = save.runs.length
+              ? save.runs.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
+              : '<li class="empty">Noch keine Runde gefahren</li>';
+            return;
+          }
+          lb.innerHTML = '<li class="empty">Lädt …</li>';
+          try {
+            const list = await board(t);
+            if (id !== req) return;
+            lb.innerHTML = list.length ? list.map((r, i) => `<li class="${r.player === save.profile.pid ? 'me' : ''}" data-p="${esc(r.player)}">
+                <span class="rk">${i + 1}</span>${avatar(r.name, r.avatar, 'sm')}<span class="rname">${esc(r.name)}<small>${esc(carName(r.car))}</small></span>
+                <span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
+              : `<li class="empty">${t === 'week' ? 'Diese Woche ist noch niemand gefahren – sei der Erste!' : 'Noch keine Einträge – sei der Erste!'}</li>`;
+          } catch {
+            if (id === req) lb.innerHTML = '<li class="empty">Bestenliste gerade nicht erreichbar (offline?)</li>';
+          }
+        };
+        body.querySelector('.seg').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) { show(b.dataset.t); sound.play('tap', { gain: 0.4 }); } });
+        lb.addEventListener('click', async (e) => {
+          const li = e.target.closest('li[data-p]');
+          if (!li) return;
+          modal('<p class="note">Lädt …</p>');
+          try {
+            const p = await profileOf(li.dataset.p);
+            if (!p) { closeModal(); return; }
+            modal(`<div class="mprof">${avatar(p.name, p.avatar, 'big')}<h3>${esc(p.name)}</h3><p class="msub">fährt ${esc(carName(p.car))}</p></div>
+              ${statsHTML(p.stats || {}, p.best)}<button class="carbtn wide" data-close>Schließen</button>`);
+          } catch { modal('<p class="note">Profil gerade nicht erreichbar.</p><button class="carbtn wide" data-close>Schließen</button>'); }
+        });
+        show(lbTab);
+      },
+    },
+    profil: {
+      title: 'Profil',
+      body() {
+        const p = save.profile;
+        return `<div class="scroll prof">
+            <div class="phead">
+              <button class="avbtn" id="pav" aria-label="Profilbild wählen">${avatar(p.name, p.avatar, 'big')}<span class="cam">${svg('camera', 16)}</span></button>
+              <input type="file" id="pfile" accept="image/*" hidden>
+              <div class="pfield"><label class="fl" for="pname">Name</label>
+                <input id="pname" class="pin" maxlength="16" autocomplete="nickname" placeholder="z. B. Mert" value="${esc(p.name)}"></div>
+            </div>
+            ${p.avatar ? '<button class="glink" id="pavdel">Bild entfernen</button>' : ''}
+            <button class="carbtn go wide" id="psaveprof">Speichern</button>
+            <p class="err" id="pmsg" role="status"></p>
+            <div class="pplate"><canvas id="pplatec" width="512" height="114" aria-label="Dein Kennzeichen"></canvas>
+              <button class="carbtn" id="pplatebtn">${svg('plate', 18)}Kennzeichen ändern</button></div>
+            <h3 class="th">Statistik</h3>
+            ${statsHTML(localStats(), save.best)}
+            <button class="carbtn wide alt" id="psettings">${svg('settings', 18)}Einstellungen</button>
+          </div>`;
+      },
+      bind(body) {
+        drawPlate(body.querySelector('#pplatec'), save.plate);
+        const name = body.querySelector('#pname'), msg = body.querySelector('#pmsg');
+        const file = body.querySelector('#pfile');
+        let pendingAv = null;
+        body.querySelector('#pav').addEventListener('click', () => file.click());
+        file.addEventListener('change', async () => {
+          const f = file.files && file.files[0];
+          if (!f) return;
+          try {
+            pendingAv = await shrinkImage(f);
+            body.querySelector('#pav').innerHTML = `${avatar(name.value, pendingAv, 'big')}<span class="cam">${svg('camera', 16)}</span>`;
+            msg.textContent = 'Bild gewählt – jetzt speichern';
+          } catch { msg.textContent = 'Das Bild konnte nicht geladen werden.'; }
+        });
+        const del = body.querySelector('#pavdel');
+        if (del) del.addEventListener('click', () => { pendingAv = ''; body.querySelector('#pav').innerHTML = `${avatar(name.value, '', 'big')}<span class="cam">${svg('camera', 16)}</span>`; del.remove(); msg.textContent = 'Bild entfernt – jetzt speichern'; });
+        body.querySelector('#psaveprof').addEventListener('click', async () => {
+          const n = name.value.trim().replace(/\s+/g, ' ');
+          if (n.length < 2) { msg.textContent = 'Der Name braucht mindestens 2 Zeichen.'; return; }
+          if (!/^[\p{L}\p{N} ._-]+$/u.test(n)) { msg.textContent = 'Bitte nur Buchstaben, Zahlen, Leerzeichen, Punkt, Strich.'; return; }
+          save.profile.name = n;
+          if (pendingAv !== null) save.profile.avatar = pendingAv;
+          writeSave(save);
+          sound.play('exit', { gain: 0.6 });
+          msg.textContent = 'Gespeichert';
+          try {
+            await pushProfile(save);
+            await sync(save);
+            msg.textContent = 'Gespeichert – du bist in der Online-Bestenliste';
+          } catch { msg.textContent = 'Gespeichert – wird hochgeladen, sobald du online bist'; }
+        });
+        body.querySelector('#pplatebtn').addEventListener('click', () => open('plate'));
+        body.querySelector('#psettings').addEventListener('click', () => open('settings'));
       },
     },
     settings: {
@@ -376,7 +633,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
     body.innerHTML = s.body();
     onOpen(name);
     if (s.bind) s.bind(body);
-    bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === name));
+    const tab = name === 'plate' || name === 'settings' ? 'profil' : name;
+    bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === tab));
   }
   function close() {
     if (!openName) return;
@@ -391,6 +649,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
     const b = e.target.closest('button[data-sheet]');
     if (!b) return;
     if (openName === b.dataset.sheet) close(); else open(b.dataset.sheet);
+    sound.play('tap', { gain: 0.35 });
   });
   screen.querySelector('.x').addEventListener('click', close);
 
@@ -401,6 +660,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
         <div class="rscore"><span id="rscore">0</span><span class="ru">Punkte</span></div>
         <div class="rrec" id="rrec"></div>
         <ul class="rlist" id="rlist"></ul>
+        <ul class="rmis" id="rmis"></ul>
         <div class="rfoot">
           <div class="rcoins">${COIN}<span id="rcoins">+0</span></div>
           <div class="rdist" id="rdist">0,0 km</div>
@@ -411,7 +671,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
   stage.appendChild(card);
   let cardShownAt = 0, countAnim = 0, onContinue = null;
 
-  function showResult({ title, score, meters, stats, earned, distPts, coins, record, best, chase }, cont) {
+  function showResult({ title, score, meters, stats, earned, distPts, coins, record, best, chase, missionsDone = [] }, cont) {
+    $('#rmis').innerHTML = missionsDone.map((t) => `<li>${svg('tasks', 16)}<span>Aufgabe erfüllt: ${esc(t)}</span></li>`).join('');
     onContinue = cont;
     $('#rtitle').textContent = title;
     $('#rtitle').classList.toggle('police', chase);
@@ -452,11 +713,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
     if (!on) close();
   }
   function refresh() {
+    refreshMissions(save);
+    $('#taskdot').classList.toggle('on', claimable(save) > 0 || !dailyState(save).claimed);
     $('#ibest').textContent = fmt(save.best);
     $('#icoins').textContent = fmt(save.coins);
     $('#scoins').textContent = fmt(save.coins);
   }
   refresh();
 
-  return { showIdle, refresh, showResult, hideResult, close, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
+  return { showIdle, refresh, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
 }

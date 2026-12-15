@@ -1,12 +1,19 @@
 // Spielstand im Browser-Speicher: Rekord, Münzen, beste Runden, Einstellungen.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261214230054';
-import { defaultCustom } from './custom.js?v=20261214230054';
+import { randomPlate } from './plates.js?v=20261215015644';
+import { defaultCustom } from './custom.js?v=20261215015644';
 
 const KEY = 'autobahn.save';
 const VERSION = 2;          // 2: Kennzeichen, Autos, Optik je Auto
 const NITRO_GIFT = 3;       // Kanister zum Ausprobieren (auch für alte Spielstände)
+
+// Statistik fürs Profil (Zähler, alle Zahlen)
+export const STAT_KEYS = ['runs', 'meters', 'playTime', 'haarscharf', 'knapp', 'escapes', 'policeCrashed', 'draengler',
+  'nitro', 'crashes', 'exits', 'bestMeters', 'bestMult', 'topSpeed', 'coinsEarned', 'missions'];
+const freshStats = () => Object.fromEntries(STAT_KEYS.map((k) => [k, 0]));
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID()
+  : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
 
 function fresh() {
   return {
@@ -19,6 +26,12 @@ function fresh() {
     cars: { owned: ['golf'], selected: 'golf' },
     custom: {},                                 // je Auto: { paint, rims, tint, glow } mit owned und sel
     nitro: NITRO_GIFT,                          // Nitro-Kanister
+    stats: freshStats(),                        // Statistik fürs Profil
+    carRuns: {},                                // Runden je Auto (Lieblingsauto)
+    missions: { day: '', daily: [], week: '', weekly: [] },
+    daily: { last: '', streak: 0, best: 0 },    // Tagesbelohnung mit Serie
+    profile: { pid: uuid(), name: '', avatar: '' },
+    online: { best: 0, week: '', weekBest: 0, plate: '' },   // was schon gemeldet ist
   };
 }
 
@@ -44,6 +57,16 @@ function migrate(d) {
     },
     custom: d.custom && typeof d.custom === 'object' ? d.custom : {},
     nitro: Number.isFinite(d.nitro) ? Math.max(0, Math.min(999, Math.floor(d.nitro))) : NITRO_GIFT,
+    stats: Object.fromEntries(STAT_KEYS.map((k) => [k, Number.isFinite(d.stats?.[k]) ? d.stats[k] : 0])),
+    carRuns: d.carRuns && typeof d.carRuns === 'object' ? d.carRuns : {},
+    missions: d.missions && Array.isArray(d.missions.daily) && Array.isArray(d.missions.weekly) ? d.missions : f.missions,
+    daily: d.daily && typeof d.daily.last === 'string' ? { last: d.daily.last, streak: Math.max(0, d.daily.streak | 0), best: Math.max(0, d.daily.best | 0) } : f.daily,
+    profile: {
+      pid: typeof d.profile?.pid === 'string' && d.profile.pid.length >= 32 ? d.profile.pid : f.profile.pid,
+      name: typeof d.profile?.name === 'string' ? d.profile.name.slice(0, 16) : '',
+      avatar: typeof d.profile?.avatar === 'string' && d.profile.avatar.length < 30000 ? d.profile.avatar : '',
+    },
+    online: d.online && typeof d.online === 'object' ? { best: d.online.best || 0, week: d.online.week || '', weekBest: d.online.weekBest || 0, plate: d.online.plate || '' } : f.online,
     admin: d.admin && typeof d.admin.pin === 'string' ? { pin: d.admin.pin } : {},
   };
 }
@@ -93,8 +116,10 @@ export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tin
 export function importData(s, d) {
   const m = migrate(d);
   const pin = s.admin;
+  const pid = s.profile && s.profile.pid;
   for (const k of Object.keys(s)) delete s[k];
   Object.assign(s, m, { admin: pin });
+  if (pid && !(d && d.profile && d.profile.pid)) s.profile.pid = pid;
   if (!s.cars.owned.includes(s.cars.selected)) s.cars.selected = 'golf';
   writeSave(s);
 }

@@ -16,8 +16,8 @@ export const SPEED = {
   startKmh: 150,            // Tempo zu Beginn einer Runde (mindestens)
   startShare: 0.6,          // schnelle Autos starten mit 60 % ihrer Vmax
   paceTopKmh: 360,          // Tempo-Kurve: so schnell nach paceDistance (jedes Auto höchstens bis zu seiner Vmax)
-  paceDistance: 8000,       // Meter bis paceTopKmh
-  paceCurve: 0.8,           // < 1: am Anfang schneller ansteigend
+  paceDistance: 12000,      // Meter bis paceTopKmh
+  paceCurve: 1.0,           // gleichmäßig ansteigend
   rampDistance: 10000,      // bis hierhin wird der Verkehr dichter
   accelFactor: 2.6,         // Faktor auf die echte Beschleunigung (aus 0–100 km/h), damit es im Spiel zackig wirkt
   decel: 4,                 // m/s² zurück aufs Tempo (nach Nitro)
@@ -45,7 +45,7 @@ export const NITRO = {
 };
 
 export const STEER = {
-  metersPerScreen: 9,       // Finger einmal über die ganze Breite = so viele Meter seitlich
+  metersPerScreen: 13.5,    // Finger einmal über die ganze Breite = so viele Meter seitlich (Leitplanke bis Leitplanke ≈ 1 Bildschirmbreite)
   stiffness: 85,            // wie direkt das Auto dem Finger folgt (höher = direkter)
   damping: 1.0,             // 1 = ohne Nachschwingen
   maxLatSpeed: 14,          // höchste Quergeschwindigkeit (m/s)

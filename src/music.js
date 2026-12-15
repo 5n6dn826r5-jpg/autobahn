@@ -60,14 +60,14 @@ export class Music {
     this.gains = {};
   }
 
-  setVolume(v) { this.volume = v; if (this.out) this.out.gain.setTargetAtTime(v * 1.5, this.ctx.currentTime, 0.1); }
+  setVolume(v) { this.volume = v; if (this.out) this.out.gain.setTargetAtTime(v * 1.0, this.ctx.currentTime, 0.1); }
 
   start() {
     const ctx = this.sound.ctx;
     if (!ctx || this.ctx) return;
     this.ctx = ctx;
     this.out = ctx.createGain();
-    this.out.gain.value = this.volume * 1.5;
+    this.out.gain.value = this.volume * 1.0;
     // Kompressor hält alles zusammen und schützt vor Übersteuern
     this.comp = ctx.createDynamicsCompressor();
     this.comp.threshold.value = -16;
