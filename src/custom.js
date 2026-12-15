@@ -1,6 +1,6 @@
 // Optik aus dem Shop: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert.
 import * as THREE from 'three';
-import { recolor } from './cars.js?v=20261215023228';
+import { recolor } from './cars.js?v=20261215023919';
 
 export const SHOP_CATS = [
   {

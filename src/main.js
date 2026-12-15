@@ -1,32 +1,32 @@
 // Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215023228';
-import { createWorld, laneX } from './world.js?v=20261215023228';
-import { Player } from './player.js?v=20261215023228';
-import { Traffic } from './traffic.js?v=20261215023228';
-import { ChaseCamera } from './camera.js?v=20261215023228';
-import { createInput } from './input.js?v=20261215023228';
-import { Features } from './features.js?v=20261215023228';
-import { Score } from './scoring.js?v=20261215023228';
-import { Police } from './police.js?v=20261215023228';
-import { Particles } from './particles.js?v=20261215023228';
-import { damageCar, repairCar } from './damage.js?v=20261215023228';
-import { RAIL_INNER } from './world.js?v=20261215023228';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261215023228';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215023228';
-import { createAdmin } from './admin.js?v=20261215023228';
-import { applyCustom } from './custom.js?v=20261215023228';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215023228';
-import { finishRun, refreshMissions } from './missions.js?v=20261215023228';
-import { sync as onlineSync, pushScore } from './online.js?v=20261215023228';
-import { Tacho } from './tacho.js?v=20261215023228';
-import { Weather } from './weather.js?v=20261215023228';
-import { createUI } from './ui.js?v=20261215023228';
-import { Overlay } from './overlay.js?v=20261215023228';
-import { Skidmarks } from './skidmarks.js?v=20261215023228';
-import { Garage, carByKey } from './garage.js?v=20261215023228';
-import { Sound } from './audio.js?v=20261215023228';
-import { Music } from './music.js?v=20261215023228';
+import { SPEED, CRASH, STEER, ROAD, NITRO, kmh, paceKmh } from './config.js?v=20261215023919';
+import { createWorld, laneX } from './world.js?v=20261215023919';
+import { Player } from './player.js?v=20261215023919';
+import { Traffic } from './traffic.js?v=20261215023919';
+import { ChaseCamera } from './camera.js?v=20261215023919';
+import { createInput } from './input.js?v=20261215023919';
+import { Features } from './features.js?v=20261215023919';
+import { Score } from './scoring.js?v=20261215023919';
+import { Police } from './police.js?v=20261215023919';
+import { Particles } from './particles.js?v=20261215023919';
+import { damageCar, repairCar } from './damage.js?v=20261215023919';
+import { RAIL_INNER } from './world.js?v=20261215023919';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261215023919';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261215023919';
+import { createAdmin } from './admin.js?v=20261215023919';
+import { applyCustom } from './custom.js?v=20261215023919';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261215023919';
+import { finishRun, refreshMissions } from './missions.js?v=20261215023919';
+import { sync as onlineSync, pushScore } from './online.js?v=20261215023919';
+import { Tacho } from './tacho.js?v=20261215023919';
+import { Weather } from './weather.js?v=20261215023919';
+import { createUI } from './ui.js?v=20261215023919';
+import { Overlay } from './overlay.js?v=20261215023919';
+import { Skidmarks } from './skidmarks.js?v=20261215023919';
+import { Garage, carByKey } from './garage.js?v=20261215023919';
+import { Sound } from './audio.js?v=20261215023919';
+import { Music } from './music.js?v=20261215023919';
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -286,10 +286,13 @@ function updatePolice(dt) {
     else if (ev.type === 'crashed') {
       const u = ev.unit, e = ev.other;
       traffic.knock(e, (u.x < e.x ? 1 : -1) * 1.8, (u.x < e.x ? 1 : -1) * 2);
-      damageCar(e.car, v3.set(0, 0.6, e.len / 2), new THREE.Vector3(0, 0, -1), 0.45, false);
-      fx.impact(u.x, 0.6, u.z - u.len / 2, u.speed, 0.9, u.p.car.meshes.paint.material);
-      const uu = u;
-      fx.smokeFrom(() => (uu.p.car.group.visible ? { x: uu.x, y: 0.9, z: uu.z - 1.2, vRoad: uu.speed } : null), 1);
+      // Crash hinter der Kamera: keine Splitter, kein Rauch, keine kaputten Scheiben – sieht eh keiner
+      if (u.z - u.len / 2 - 2 < chase.cam.position.z) {
+        damageCar(e.car, v3.set(0, 0.6, e.len / 2), new THREE.Vector3(0, 0, -1), 0.45, false);
+        fx.impact(u.x, 0.6, u.z - u.len / 2, u.speed, 0.9, u.p.car.meshes.paint.material);
+        const uu = u;
+        fx.smokeFrom(() => (uu.p.car.group.visible && uu.z - 3 < chase.cam.position.z ? { x: uu.x, y: 0.9, z: uu.z - 1.2, vRoad: uu.speed } : null), 1);
+      }
       banner('Polizei gecrasht!');
       state.runPoliceCrashed = (state.runPoliceCrashed || 0) + 1;
       sound.play('crash', { gain: 0.7, rate: 0.95 });
@@ -682,6 +685,7 @@ function step(dt) {
 
   const run = state.mode === 'run';
   const d = state.distance;
+  traffic.viewZ = state.mode === 'run' ? chase.cam.position.z + 0.5 : Infinity;
   const events = traffic.update(dt, {
     playerSpeed: state.speed, progress, spawning: run, closed: features.closedLanes(),
     zones: features.zones.filter((z) => !z.passed),

@@ -4,12 +4,12 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, kmh } from './config.js?v=20261215023228';
-import { randomPlate } from './plates.js?v=20261215023228';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261215023228';
-import { repairCar } from './damage.js?v=20261215023228';
-import { laneX } from './world.js?v=20261215023228';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261215023228';
+import { ROAD, TRAFFIC, kmh } from './config.js?v=20261215023919';
+import { randomPlate } from './plates.js?v=20261215023919';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261215023919';
+import { repairCar } from './damage.js?v=20261215023919';
+import { laneX } from './world.js?v=20261215023919';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261215023919';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -31,6 +31,7 @@ export class Traffic {
     this.chgDist = 80;       // Meter bis zum nächsten spontanen Spurwechsel
     this.sabDist = 1000;     // Meter bis zum nächsten Drängler
     this.aheadNow = TRAFFIC.spawnAhead;
+    this.viewZ = Infinity;   // alles hinter der Kamera (z größer) wird nicht gezeichnet und nicht animiert
     for (const t of new Set(TRAFFIC_TYPES)) {
       const list = [];
       for (let i = 0; i < 6; i++) {
@@ -387,6 +388,7 @@ export class Traffic {
     for (let i = this.cars.length - 1; i >= 0; i--) {
       const e = this.cars[i];
       let vx = 0;
+      const off = e.z - e.len / 2 > this.viewZ;
       if (e.hit) {
         e.speed = Math.max(0, e.speed - 8 * dt);
         e.x += e.vx * dt;
@@ -431,7 +433,7 @@ export class Traffic {
             if (k >= 1) c.state = 'done';
           }
           const period = c.sab ? 0.4 : 0.66, on = c.sab ? 0.22 : 0.36;
-          if (c.state === 'blink' || c.state === 'move') setBlinker(e.car, c.to < c.from ? 'left' : 'right', (c.t % period) < on);
+          if (off) { /* nicht sichtbar: kein Blinken */ } else if (c.state === 'blink' || c.state === 'move') setBlinker(e.car, c.to < c.from ? 'left' : 'right', (c.t % period) < on);
           else setBlinker(e.car, null, false);
         }
         // Abfahren an Ausfahrten
@@ -460,7 +462,7 @@ export class Traffic {
               vx = (nx - e.x) / Math.max(dt, 1e-4);
               e.x = nx;
             }
-            setBlinker(e.car, 'right', x.state !== 'ramp' && (x.t % 0.66) < 0.36);
+            if (!off) setBlinker(e.car, 'right', x.state !== 'ramp' && (x.t % 0.66) < 0.36);
           }
         }
         const fwd = Math.max(e.speed, 5);
@@ -469,6 +471,7 @@ export class Traffic {
       }
       e.z += (ps - e.speed) * dt;
       e.car.group.position.set(e.x, 0, e.z);
+      e.car.group.visible = e.z - e.len / 2 <= this.viewZ;
 
       // Überholen auswerten
       if (ctx.scoring && !e.hit) {
