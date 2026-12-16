@@ -2,43 +2,24 @@
 // Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261216020834';
+import { writeSave } from './save.js?v=20261216022839';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
 
-// mode: sum = zusammenzählen, max = bester Wert einer Runde
-// goals/rewards je Stufe: leicht, mittel, schwer
+// Feste Aufgaben (HIGHWAY OVERDOSE): drei Tagesaufgaben zu je 750 CR, eine Wochenaufgabe zu 7.500 CR.
+// Jede Aufgabe zahlt einmal pro Tag bzw. Woche (abholen). Verpasste Tage kosten nichts.
+// Fortschritt wird am Ende jeder Runde verbucht, beide Spielmodi zählen.
 const DAILY = [
-  { id: 'meters', mode: 'sum', goals: [8000, 15000, 25000], text: (n) => `Fahre insgesamt ${kmTxt(n)} km` },
-  { id: 'runMeters', mode: 'max', goals: [3000, 6000, 10000], text: (n) => `Schaffe ${kmTxt(n)} km in einer Runde` },
-  { id: 'haarscharf', mode: 'sum', goals: [8, 20, 40], text: (n) => `Überhole ${n}× haarscharf` },
-  { id: 'knapp', mode: 'sum', goals: [20, 50, 100], text: (n) => `Überhole ${n}× knapp` },
-  { id: 'escapes', mode: 'sum', goals: [1, 2, 4], text: (n) => `Hänge ${n}× die Polizei ab` },
-  { id: 'policeCrashed', mode: 'sum', goals: [1, 3, 5], text: (n) => `Lass die Polizei ${n}× crashen` },
-  { id: 'draengler', mode: 'sum', goals: [2, 5, 10], text: (n) => `Weiche ${n} Dränglern aus` },
-  { id: 'nitro', mode: 'sum', goals: [2, 4, 8], text: (n) => `Zünde ${n}× Nitro` },
-  { id: 'runScore', mode: 'max', goals: [20000, 60000, 150000], text: (n) => `Hol ${fmt(n)} Punkte in einer Runde` },
-  { id: 'runMult', mode: 'max', goals: [3, 4, 5], text: (n) => `Erreiche den ×${n}-Multiplikator` },
-  { id: 'runs', mode: 'sum', goals: [3, 6, 10], text: (n) => `Fahre ${n} Runden` },
-  { id: 'exits', mode: 'sum', goals: [1, 3, 5], text: (n) => `Nimm ${n} Ausfahrt${n > 1 ? 'en' : ''} mit Punkten` },
+  { id: 'meters', goal: 5000, reward: 750, text: () => 'Fahre insgesamt 5 km' },
+  { id: 'near', goal: 10, reward: 750, text: () => 'Schaffe 10 knappe oder sehr knappe Manöver' },
+  { id: 'exits', goal: 3, reward: 750, text: () => 'Passiere 3 Ausfahrten' },
 ];
 const WEEKLY = [
-  { id: 'meters', mode: 'sum', goals: [60000, 120000, 200000], text: (n) => `Fahre insgesamt ${kmTxt(n)} km` },
-  { id: 'runMeters', mode: 'max', goals: [10000, 15000, 20000], text: (n) => `Schaffe ${kmTxt(n)} km in einer Runde` },
-  { id: 'haarscharf', mode: 'sum', goals: [80, 160, 300], text: (n) => `Überhole ${n}× haarscharf` },
-  { id: 'escapes', mode: 'sum', goals: [8, 15, 25], text: (n) => `Hänge ${n}× die Polizei ab` },
-  { id: 'policeCrashed', mode: 'sum', goals: [6, 12, 20], text: (n) => `Lass die Polizei ${n}× crashen` },
-  { id: 'draengler', mode: 'sum', goals: [20, 40, 70], text: (n) => `Weiche ${n} Dränglern aus` },
-  { id: 'nitro', mode: 'sum', goals: [10, 20, 35], text: (n) => `Zünde ${n}× Nitro` },
-  { id: 'runScore', mode: 'max', goals: [100000, 250000, 500000], text: (n) => `Hol ${fmt(n)} Punkte in einer Runde` },
-  { id: 'runs', mode: 'sum', goals: [25, 50, 80], text: (n) => `Fahre ${n} Runden` },
-  { id: 'missions', mode: 'sum', goals: [5, 10, 15], text: (n) => `Schaffe ${n} Tagesaufgaben` },
+  { id: 'meters', goal: 100000, reward: 7500, text: () => 'Fahre in dieser Woche 100 km' },
 ];
-export const REWARDS = {
-  daily: [{ coins: 150 }, { coins: 300 }, { coins: 500, nitro: 1 }],
-  weekly: [{ coins: 1500, nitro: 1 }, { coins: 3000, nitro: 2 }, { coins: 5000, nitro: 3 }],
-};
+const SET = 2;   // Version der Aufgabenliste: ältere Listen werden ersetzt
+export const REWARDS = { daily: DAILY.map((d) => ({ coins: d.reward })), weekly: WEEKLY.map((d) => ({ coins: d.reward })) };
 
 // Tagesbelohnung: 7-Tage-Runde, danach von vorn mit Bonus (+10 % je volle Woche, höchstens +50 %)
 export const DAILY_CYCLE = [
@@ -74,27 +55,23 @@ function rng(seedText) {
   for (const c of seedText) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
   return () => { h += 0x6d2b79f5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-function pick(pool, seed) {
-  const r = rng(seed);
-  const ids = pool.map((p) => p.id);
-  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-  return ids.slice(0, 3).map((id, tier) => ({ id, tier, goal: pool.find((p) => p.id === id).goals[tier], prog: 0, done: false, claimed: false }));
-}
+const fresh = (pool) => pool.map((p, tier) => ({ id: p.id, tier, goal: p.goal, prog: 0, done: false, claimed: false }));
 
 /** neue Aufgaben bei neuem Tag/neuer Woche */
 export function refreshMissions(save) {
   const m = save.missions;
   const d = dayKey(), w = weekKey();
   let changed = false;
-  if (m.day !== d) { m.day = d; m.daily = pick(DAILY, `tag-${d}`); changed = true; }
-  if (m.week !== w) { m.week = w; m.weekly = pick(WEEKLY, `woche-${w}`); changed = true; }
+  if (m.set !== SET) { m.set = SET; m.day = ''; m.week = ''; }   // alte Aufgabenliste ersetzen (ohne Gutschrift oder Abzug)
+  if (m.day !== d) { m.day = d; m.daily = fresh(DAILY); changed = true; }
+  if (m.week !== w) { m.week = w; m.weekly = fresh(WEEKLY); changed = true; }
   if (changed) writeSave(save);
   return m;
 }
 
 export const defOf = (kind, id) => (kind === 'daily' ? DAILY : WEEKLY).find((p) => p.id === id);
 export const textOf = (kind, t) => defOf(kind, t.id).text(t.goal);
-export const rewardOf = (kind, t) => REWARDS[kind][t.tier];
+export const rewardOf = (kind, t) => ({ coins: defOf(kind, t.id).reward });
 export const claimable = (save) => [...save.missions.daily, ...save.missions.weekly].filter((t) => t.done && !t.claimed).length;
 
 /**
@@ -122,15 +99,17 @@ export function finishRun(save, run) {
   }
   save.carRuns[run.car] = (save.carRuns[run.car] || 0) + 1;
 
-  const value = { ...add, runMeters: own(run.meters), runScore: own(run.score), runMult: own(run.mult) };
+  // Aufgaben (beide Modi): Strecke, knappe Manöver, Ausfahrten
+  const value = { meters: run.meters, near: run.near || 0, exits: run.exitsPassed || 0 };
   const done = [];
   const apply = (kind, list) => {
     for (const t of list) {
       if (t.done) continue;
       const def = defOf(kind, t.id);
+      if (!def) continue;
       const v = value[t.id] || 0;
-      t.prog = def.mode === 'max' ? Math.max(t.prog, v) : t.prog + v;
-      if (t.prog >= t.goal) { t.prog = t.goal; t.done = true; done.push(textOf(kind, t)); if (kind === 'daily') value.missions = (value.missions || 0) + 1; }
+      t.prog = t.prog + v;
+      if (t.prog >= t.goal) { t.prog = t.goal; t.done = true; done.push(textOf(kind, t));  }
     }
   };
   apply('daily', save.missions.daily);

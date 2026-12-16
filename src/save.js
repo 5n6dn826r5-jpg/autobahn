@@ -1,11 +1,11 @@
-// Spielstand im Browser-Speicher: Rekord, Münzen, beste Runden, Einstellungen.
+// Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261216020834';
-import { defaultCustom } from './custom.js?v=20261216020834';
+import { randomPlate } from './plates.js?v=20261216022839';
+import { defaultCustom } from './custom.js?v=20261216022839';
 
 const KEY = 'autobahn.save';
-const VERSION = 2;          // 2: Kennzeichen, Autos, Optik je Auto
+const VERSION = 3;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto)
 const NITRO_GIFT = 3;       // Kanister zum Ausprobieren (auch für alte Spielstände)
 
 // Statistik fürs Profil (Zähler, alle Zahlen)
@@ -34,6 +34,7 @@ function fresh() {
     online: { best: 0, week: '', weekBest: 0, plate: '' },   // was schon gemeldet ist
     mode: 'klassisch',                          // zuletzt gewählter Spielmodus
     modes: { geister: freshMode() },            // eigene Rekorde je weiterem Modus (klassisch: best, runs, stats wie bisher)
+    career: null,                               // Karriere (career.js legt sie an und bringt sie auf Stand)
   };
 }
 
@@ -84,12 +85,19 @@ function migrate(d) {
     admin: d.admin && typeof d.admin.pin === 'string' ? { pin: d.admin.pin } : {},
     mode: d.mode === 'geister' ? 'geister' : 'klassisch',
     modes: { geister: migrateMode(d.modes?.geister) },
+    career: d.career && typeof d.career === 'object' ? d.career : null,
   };
 }
 
 export function loadSave() {
   let data = null;
-  try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { data = null; }
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); data = JSON.parse(raw || 'null'); } catch { data = null; }
+  // vor dem Umstellen auf ein neues Format: den alten Spielstand unverändert daneben sichern (einmalig)
+  if (raw && data && (Number(data.v) || 0) < VERSION) {
+    const bk = `${KEY}.sicherung-v${Number(data.v) || 0}`;
+    try { if (!localStorage.getItem(bk)) localStorage.setItem(bk, raw); } catch { /* voll */ }
+  }
   const s = migrate(data);
   if (!s.cars.owned.includes(s.cars.selected)) s.cars.selected = 'golf';
   // alter Rekord aus Etappe 1–3 übernehmen
@@ -104,15 +112,15 @@ export function writeSave(s) {
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* voll oder privater Modus */ }
 }
 
-/** Runde eintragen: Rekord, Münzen (1 pro 100 Punkte), Top-10-Liste */
-export function recordRun(s, score, meters, mode = 'klassisch') {
-  const coins = Math.floor(score / 100);
+/** Runde eintragen: Rekord und Top-10-Liste. Credits sind schon während der Runde gutgeschrieben (career.js),
+ *  Punkte und Credits bleiben getrennt. */
+export function recordRun(s, score, meters, mode = 'klassisch', credits = 0) {
+  const coins = credits;
   // klassisch: Rekord und Runden wie bisher; andere Modi haben eigene Rekorde
   const rec = mode === 'klassisch' ? s : s.modes[mode];
   const record = score > rec.best;
   if (record) rec.best = score;
   if (rec !== s) rec.bestMeters = Math.max(rec.bestMeters || 0, Math.round(meters));
-  s.coins += coins;
   rec.runs.push({ score: Math.round(score), km: Math.round(meters / 100) / 10, date: Date.now() });
   rec.runs.sort((a, b) => b.score - a.score);
   rec.runs = rec.runs.slice(0, 10);

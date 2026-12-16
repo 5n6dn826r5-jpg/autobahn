@@ -1,7 +1,7 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216020834';
-import { applyCustom } from './custom.js?v=20261216020834';
+import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216022839';
+import { applyCustom } from './custom.js?v=20261216022839';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -140,6 +140,13 @@ export class Garage {
     this.frame();
     this.slide = 1;
     this.slideDir = dir;
+  }
+
+  /** kein Auto auf der Drehscheibe (Platzhalter ohne Modell) */
+  empty() {
+    if (this.car) this.table.remove(this.car.group);
+    this.car = null;
+    this.index = -1;
   }
 
   /** Optik live ändern (Shop) */

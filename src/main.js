@@ -1,33 +1,34 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216020834';
-import { vfOf } from './ghost.js?v=20261216020834';
-import { createWorld, laneX } from './world.js?v=20261216020834';
-import { Player } from './player.js?v=20261216020834';
-import { Traffic } from './traffic.js?v=20261216020834';
-import { ChaseCamera } from './camera.js?v=20261216020834';
-import { createInput } from './input.js?v=20261216020834';
-import { Features } from './features.js?v=20261216020834';
-import { Score } from './scoring.js?v=20261216020834';
-import { Police } from './police.js?v=20261216020834';
-import { Particles } from './particles.js?v=20261216020834';
-import { damageCar, repairCar } from './damage.js?v=20261216020834';
-import { RAIL_INNER } from './world.js?v=20261216020834';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216020834';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216020834';
-import { createAdmin } from './admin.js?v=20261216020834';
-import { applyCustom } from './custom.js?v=20261216020834';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216020834';
-import { finishRun, refreshMissions } from './missions.js?v=20261216020834';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216020834';
-import { Tacho } from './tacho.js?v=20261216020834';
-import { Weather } from './weather.js?v=20261216020834';
-import { createUI } from './ui.js?v=20261216020834';
-import { Overlay } from './overlay.js?v=20261216020834';
-import { Skidmarks } from './skidmarks.js?v=20261216020834';
-import { Garage, carByKey } from './garage.js?v=20261216020834';
-import { Sound } from './audio.js?v=20261216020834';
-import { Music } from './music.js?v=20261216020834';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216022839';
+import { vfOf } from './ghost.js?v=20261216022839';
+import { createWorld, laneX } from './world.js?v=20261216022839';
+import { Player } from './player.js?v=20261216022839';
+import { Traffic } from './traffic.js?v=20261216022839';
+import { ChaseCamera } from './camera.js?v=20261216022839';
+import { createInput } from './input.js?v=20261216022839';
+import { Features } from './features.js?v=20261216022839';
+import { Score } from './scoring.js?v=20261216022839';
+import { Police } from './police.js?v=20261216022839';
+import { Particles } from './particles.js?v=20261216022839';
+import { damageCar, repairCar } from './damage.js?v=20261216022839';
+import { RAIL_INNER } from './world.js?v=20261216022839';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216022839';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216022839';
+import { createAdmin } from './admin.js?v=20261216022839';
+import { applyCustom } from './custom.js?v=20261216022839';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216022839';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216022839';
+import { finishRun, refreshMissions } from './missions.js?v=20261216022839';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216022839';
+import { Tacho } from './tacho.js?v=20261216022839';
+import { Weather } from './weather.js?v=20261216022839';
+import { createUI } from './ui.js?v=20261216022839';
+import { Overlay } from './overlay.js?v=20261216022839';
+import { Skidmarks } from './skidmarks.js?v=20261216022839';
+import { Garage, carByKey } from './garage.js?v=20261216022839';
+import { Sound } from './audio.js?v=20261216022839';
+import { Music } from './music.js?v=20261216022839';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -76,6 +77,14 @@ const overlay = new Overlay(stage);
 
 // Spielstand, Sound, Menü
 const save = loadSave();
+// Karriere (Credits, Kilometer, Sonderaufgaben) auf Stand bringen; Platzhalter sind nie im Besitz oder ausgewählt
+save.career = migrateCareer(save.career, save);
+initCareer(save);
+writeSave(save);
+const credits = new RunCredits(save);
+let creditSaveT = 0;
+// verdiente Credits und Kilometer sofort sichern, wenn die App in den Hintergrund geht
+for (const ev of ['pagehide', 'visibilitychange']) window.addEventListener(ev, () => { if (credits.dirty) { writeSave(save); credits.dirty = false; } });
 traffic.oncoming = save.mode === 'geister';   // zuletzt gewählter Spielmodus
 const ghostMode = () => traffic.oncoming;
 const sound = new Sound(new URL(import.meta.url).searchParams.get('v') || '0');
@@ -226,6 +235,7 @@ function fireNitro() {
   writeSave(save);
   state.runNitro = (state.runNitro || 0) + 1;
   state.nitroT = NITRO.time;
+  credits.nitroReset();
   score.nitro = NITRO.scoreMult;
   score.render();
   hud.nitroBtn.classList.add('on');
@@ -236,6 +246,7 @@ function fireNitro() {
 }
 function nitroEnd() {
   state.nitroT = 0;
+  credits.nitroReset();
   score.nitro = 1;
   score.render();
   hud.nitroBtn.classList.remove('on');
@@ -431,6 +442,7 @@ function startRun() {
   state.distance = 0;
   state.runT = 0; state.topKmh = 0; state.maxMult = 1; state.runNitro = 0; state.runPoliceCrashed = 0;
   score.reset();
+  credits.reset(ghostMode());
   score.factor = ghostMode() ? GHOST.scoreFactor : 1;
   if (ghostMode()) traffic.ghost.startRun();
   features.startRun(state.scroll);
@@ -446,8 +458,9 @@ function startRun() {
   sound.play('start', { gain: 0.8 });
 }
 
-features.on('exit', () => {
+features.on('exit', (ex) => {
   if (state.mode !== 'run') return;
+  credits.exit(ex);
   const rausch = score.mult >= 3;
   score.action('ausfahrt');
   if (rausch) score.action('rausch');
@@ -489,16 +502,26 @@ function endRun(title = 'Crash') {
   hud.crash.classList.toggle('police', title !== 'Crash');
   hud.shoulder.classList.remove('show');
   const mode = ghostMode() ? 'geister' : 'klassisch';
-  const res = recordRun(save, score.total, state.distance, mode);
+  // Karriere: Runden ab 1 km, beste Runde, Punkte gesamt, Ausfahrten in einer Runde, Geisterfahrer-Zeit
+  const C = save.career;
+  if (state.distance >= 1000) C.runs1km++;
+  C.bestRunMeters = Math.max(C.bestRunMeters, Math.round(state.distance));
+  C.totalScore += Math.round(score.total);
+  C.bestExitsRun = Math.max(C.bestExitsRun, credits.cities.size);
+  if (mode === 'geister') C.bestGhostTime = Math.max(C.bestGhostTime, Math.round(state.runT));
+  const specials = checkSpecials(save);
+  const res = recordRun(save, score.total, state.distance, mode, credits.total);
   // Statistik und Aufgaben verbuchen
   const missionsDone = finishRun(save, {
     meters: state.distance, score: score.total, mult: state.maxMult, playTime: state.runT, topSpeed: state.topKmh,
     counts: score.stats, nitro: state.runNitro, policeCrashed: state.runPoliceCrashed, crashed: true,
-    coins: res.coins, car: save.cars.selected, mode,
+    coins: res.coins, car: save.cars.selected, mode, near: credits.near, exitsPassed: credits.exits,
   });
+  for (const v of specials) missionsDone.push(`Sonderaufgabe ${v.name}${v.playable ? ' – freigeschaltet' : ' – erfüllt (Auto demnächst verfügbar)'}`);
+  credits.dirty = false;
   state.result = {
     title, score: score.total, meters: state.distance, stats: { ...score.stats }, earned: { ...score.earned },
-    distPts: score.distPts, coins: res.coins, record: res.record, best: res.best, chase: title !== 'Crash', shown: false, missionsDone,
+    distPts: score.distPts, coins: res.coins, credits: credits.list(), record: res.record, best: res.best, chase: title !== 'Crash', shown: false, missionsDone,
     bestKm: mode === 'geister' ? res.bestMeters / 1000 : null, labels: mode === 'geister' ? GHOST_LABELS : null,
   };
   // online melden (im Hintergrund) – die Bestenliste ist die des klassischen Modus
@@ -673,9 +696,10 @@ function detectLaneChanges() {
 
 function handleEvents(events) {
   for (const ev of events) {
-    if (ev.type === 'luecke') score.action('luecke');
+    if (ev.type === 'luecke') { score.action('luecke'); credits.gap(state.time, state.nitroT > 0); }
     else if (ev.type === 'windschatten') score.action('windschatten');
     else if (ev.type === 'pass') {
+      credits.pass(ev.e, ev.minGap, state.time, state.nitroT > 0);
       const near = ev.minGap < 0.9;
       sound.play(ev.truck ? 'pass_truck' : 'pass', { gain: near ? 0.85 : 0.25, rate: (ev.truck ? 0.72 : 1) * (0.92 + Math.random() * 0.16 + (near ? 0.06 : 0)), gap: 0.06 });
       if (ev.minGap < 0.25) score.action('haarscharf');
@@ -723,6 +747,12 @@ function step(dt) {
       state.speed = Math.max(target, state.speed - SPEED.decel * dt);
     }
     state.distance += state.speed * dt;
+    // Credits je 100 m (und je 5 km im Geisterfahrer-Modus); Kilometer zählen dauerhaft, auch je Auto
+    credits.distance(state.distance);
+    save.career.meters += state.speed * dt;
+    save.career.carMeters[save.cars.selected] = (save.career.carMeters[save.cars.selected] || 0) + state.speed * dt;
+    creditSaveT += dt;
+    if (creditSaveT > 3 && credits.dirty) { creditSaveT = 0; writeSave(save); credits.dirty = false; }
     state.runT += dt;
     if (state.speed * 3.6 > state.topKmh) state.topKmh = state.speed * 3.6;
     score.distance(state.speed * dt);
@@ -971,4 +1001,4 @@ function renderNow() {
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar } });
+Object.assign(window, { renderer, scene, game: { setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun } });

@@ -1031,3 +1031,59 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   #ldneedle, #loader .ldbar i, #screen.open, #result .card, #menubar, #title { transition: none !important; animation: none !important; }
 }
+
+/* ============ HIGHWAY OVERDOSE – Credits, Garage-Liste, Platzhalter ============ */
+.cr { display: inline-block; margin-right: 0.3em; padding: 0.08em 0.32em 0.04em; background: var(--ho-gold); color: var(--ho-black); font-family: var(--cond); font-weight: 800; font-style: italic; font-size: 0.72em; line-height: 1; letter-spacing: 0.02em; clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%); vertical-align: 0.12em; }
+.cru { margin-left: 0.22em; font-size: 0.78em; font-weight: 700; color: var(--ho-gold); letter-spacing: 0.03em; }
+.carbtn .cru, .buyconf .cru { color: inherit; opacity: 0.85; }
+#screen .hc .cru, #idleinfo .cru { font-style: italic; }
+/* Freischaltung unter den Fahrwerten */
+.unlock { width: min(100%, 340px); margin: 8px auto 0; font-family: var(--cond); font-weight: 600; color: var(--ho-silver); }
+.unlock .ul { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 17px; color: var(--ho-white); font-style: italic; text-align: center; }
+.unlock .ul svg { flex: none; color: var(--ho-red); }
+.unlock .us { margin-top: 3px; font-size: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+.unlock .uw { margin-top: 5px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14px; color: var(--ho-gold); }
+.ubar { height: 5px; margin-top: 6px; background: rgba(217, 221, 227, 0.16); transform: skewX(calc(-1 * var(--ho-slant))); overflow: hidden; }
+.ubar i { display: block; height: 100%; background: var(--ho-red); transition: width var(--ho-mid) var(--ho-ease); }
+.carbtns { display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 340px); margin: 0 auto; }
+.carbtns .carbtn { flex: 1; min-width: 0; }
+.wishbtn { pointer-events: auto; flex: none; margin-top: 14px; width: 52px; height: 52px; border: 0; background: var(--ho-anth-2); color: var(--ho-silver); clip-path: var(--ho-shape); display: grid; place-items: center; cursor: pointer; }
+.wishbtn[aria-pressed="true"] { color: var(--ho-black); background: var(--ho-gold); }
+.wishbtn[aria-pressed="true"] svg path { fill: currentColor; }
+.wishbtn[hidden] { display: none; }
+/* Liste aller Fahrzeuge unten in der Garage */
+.carlist { pointer-events: auto; display: flex; gap: 6px; margin: 12px -12px 0; padding: 2px 12px 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.carlist::-webkit-scrollbar { display: none; }
+.cli { flex: none; scroll-snap-align: center; width: 128px; min-height: 58px; padding: 6px 10px 6px 14px; border: 0; text-align: left; background: var(--ho-anth); color: var(--ho-white); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 6px; align-items: center; font-family: var(--cond); cursor: pointer; }
+.cli .clic { grid-row: 1 / 3; color: var(--ho-silver); display: grid; }
+.cli b { font-weight: 700; font-style: italic; font-size: 14px; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cli small { font-size: 12px; font-weight: 600; color: var(--ho-silver); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cli.soon { background: rgba(23, 25, 30, 0.7); }
+.cli.soon b { color: var(--ho-silver); }
+.cli.owned .clic, .cli.buy .clic, .cli.free .clic { color: var(--ho-white); }
+.cli.selected .clic { color: var(--ho-red); }
+.cli.buy small { color: var(--ho-gold); }
+.cli.wish { box-shadow: inset 0 -3px 0 var(--ho-gold); }
+.cli.on { background: var(--ho-anth-2); box-shadow: inset 0 -3px 0 var(--ho-red); }
+.cli.on.wish { box-shadow: inset 0 -3px 0 var(--ho-red), inset 0 3px 0 var(--ho-gold); }
+.carspec .soon { display: inline-flex; align-items: center; gap: 5px; color: var(--ho-silver); font-style: italic; }
+/* Platzhalter: neutrales Symbol statt Modell */
+.phsym { position: absolute; left: 0; right: 0; top: 30%; display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(217, 221, 227, 0.4); pointer-events: none; font-family: var(--cond); font-weight: 700; font-style: italic; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; }
+.phsym[hidden] { display: none; }
+.phsym svg { stroke-width: 1.2; }
+/* Kauf bestätigen */
+.buyconf h3 { margin: 0 0 4px; font-family: var(--cond); font-style: italic; font-size: 24px; }
+.buyconf .bname { margin: 0 0 10px; font-family: var(--cond); font-weight: 700; font-size: 19px; color: var(--ho-silver); }
+.buyconf dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; margin: 0 0 6px; font-family: var(--cond); font-weight: 600; font-size: 18px; }
+.buyconf dt { color: var(--ho-silver); }
+.buyconf dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.buyconf .carbtn { margin-top: 10px; }
+/* Ergebnis: Credits getrennt von den Punkten */
+#result .rlist li.crh { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--ho-rule); color: var(--ho-gold); font-weight: 700; }
+#result .rlist li.crr { font-size: 0.92em; }
+#result .rlist li.crr .lp { color: var(--ho-gold); }
+/* Wunschauto auf dem Startbild */
+.iwish { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 6px; font-family: var(--cond); font-weight: 600; font-size: 14px; color: var(--ho-silver); text-shadow: var(--ho-tshadow); }
+.iwish svg { color: var(--ho-gold); flex: none; }
+.iwish b { color: var(--ho-white); font-style: italic; }
+.iwish[hidden] { display: none; }

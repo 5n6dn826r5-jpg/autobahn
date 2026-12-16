@@ -1,12 +1,13 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216020834';
-import { CARS } from './garage.js?v=20261216020834';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216020834';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216020834';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216020834';
-import { NITRO } from './config.js?v=20261216020834';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216020834';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216020834';
+import { ACTIONS } from './scoring.js?v=20261216022839';
+import { CARS } from './garage.js?v=20261216022839';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216022839';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216022839';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216022839';
+import { NITRO } from './config.js?v=20261216022839';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216022839';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216022839';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216022839';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -22,6 +23,10 @@ const ICON = {
   right: '<path d="M9 5l7 7-7 7"/>',
   check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
   key: '<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2.5 2.5M14 8l2 2"/>',
+  car: '<path d="M3.5 15.5v-3l2-4.5h13l2 4.5v3"/><path d="M3 15.5h18v3H3z"/><circle cx="7" cy="18.5" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/><path d="M6.5 11.5h11"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  cart: '<path d="M3 4.5h2.5l2 10h10l2-7H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   tasks: '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9l1.6 1.6L13 7.2"/><path d="M8 15.5l1.6 1.6L13 13.7"/><path d="M15 9h2M15 15.5h2"/>',
   profile: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>',
@@ -31,7 +36,9 @@ const ICON = {
 };
 const svg = (name, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
-export const COIN = '<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#F2C230"/><circle cx="10" cy="10" r="6.4" fill="none" stroke="#B8860B" stroke-width="1.4"/><path d="M8.2 7.2h3.2M8.2 12.8h3.2M9.8 7.2v5.6" stroke="#8a6408" stroke-width="1.5" stroke-linecap="round"/></svg>';
+// Spielwährung: Credits (CR). Der alte Münz-Name bleibt intern, angezeigt wird überall „CR“.
+export const COIN = '<span class="cr" aria-hidden="true">CR</span>';
+export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="cru"> CR</span>`;
 
 export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
@@ -42,7 +49,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     : `<span class="av ${cls}"><b>${esc((name || '?').slice(0, 1).toUpperCase())}</b></span>`);
   const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || '–';
   const NITRO_IC = '<svg class="nic" viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="5" width="8" height="13" rx="3" fill="#D9DDE3"/><rect x="8" y="2.5" width="4" height="3" rx="1" fill="#D9DDE3"/></svg>';
-  const rewardTxt = (r) => `${COIN}${fmt(r.coins)}${r.nitro ? ` <span class="rn2">${NITRO_IC}${r.nitro}</span>` : ''}`;
+  const rewardTxt = (r) => `${crTxt(r.coins)}${r.nitro ? ` <span class="rn2">${NITRO_IC}${r.nitro}</span>` : ''}`;
 
   // ---------- kleines Fenster (fremdes Profil, Tagesbelohnung) ----------
   const modalEl = el('<div id="modal" data-ui><div class="mcard"></div></div>');
@@ -93,12 +100,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     render();
   }
 
-  // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
+  // ---------- Leerlauf: Rekord und Credits unter dem Logo ----------
   const info = el(`<div id="idleinfo">
       <div class="plate"><span class="pk">Rekord</span><span class="pv" id="ibest">0</span></div>
-      <div class="plate"><span class="pv">${COIN}<span id="icoins">0</span></span></div>
+      <div class="plate"><span class="pv"><span id="icoins">0</span><span class="cru">CR</span></span></div>
     </div>`);
+  const wishEl = el('<div id="iwish" class="iwish" hidden></div>');
   $('#title').appendChild(info);
+  $('#title').appendChild(wishEl);
 
   // ---------- Spielmodus: Klassisch oder Geisterfahrer (gespeichert) ----------
   const MODE_DESC = { klassisch: '', geister: 'Alle kommen dir entgegen. Wie lange hältst du durch?' };
@@ -132,7 +141,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   const screen = el(`<div id="screen" data-ui>
       <header>
         <h2 id="screentitle"></h2>
-        <div class="plate hc">${COIN}<span id="scoins">0</span></div>
+        <div class="plate hc"><span id="scoins">0</span><span class="cru">CR</span></div>
         <button class="x" aria-label="Schließen">${svg('close', 24)}</button>
       </header>
       <div id="screenbody"></div>
@@ -192,63 +201,112 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       title: 'Garage',
       body() {
         return `<div class="stagearea" id="carstage"></div>
+          <div class="phsym" id="phsym" hidden>${svg('car', 92)}<span>Demnächst verfügbar</span></div>
           <div class="carpanel">
-            <div class="cardots">${CARS.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
             <div class="carrow">
               <button class="arrow l" aria-label="Voriges Auto">${svg('left', 26)}</button>
               <div class="carname" id="carname"></div>
               <button class="arrow r" aria-label="Nächstes Auto">${svg('right', 26)}</button>
             </div>
             <div class="carspec" id="carspec"></div>
-            <div class="carinfo" id="carinfo"></div>
-            <button class="carbtn" id="carbtn"></button>
+            <div class="unlock" id="unlock"></div>
+            <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="Als Wunschauto markieren">${svg('star', 22)}</button></div>
+            <div class="carlist" id="carlist" role="listbox" aria-label="Alle Fahrzeuge"></div>
           </div>`;
       },
       bind(body) {
         const btn = body.querySelector('#carbtn');
+        const wishBtn = body.querySelector('#wishbtn');
+        const list = body.querySelector('#carlist');
+        const dec = (n) => String(n).replace('.', ',');
+        const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+        const bar = (v, g) => `<div class="ubar"><i style="width:${Math.round(100 * Math.min(1, v / Math.max(1, g)))}%"></i></div>`;
+        const short = (st) => ({ selected: 'Ausgewählt', owned: 'Im Besitz', soon: 'Demnächst', buy: crTxt(st.v.price), cr: crTxt(st.v.price),
+          km: `ab ${fmt(st.v.km)} km`, task: 'Sonderaufgabe', free: 'Freigeschaltet' }[st.status]);
+        const icon = (st) => (st.status === 'selected' ? 'check' : st.status === 'owned' ? 'key' : st.status === 'soon' ? 'clock' : st.status === 'buy' ? 'cart' : st.v.special ? 'star' : 'lock');
+        // komplette Liste unten: alle Autos, Platzhalter neutral
+        const drawList = () => {
+          list.innerHTML = VEHICLES.map((v, i) => {
+            const st = carState(save, v.key);
+            return `<button class="cli ${st.status}${i === carIndex ? ' on' : ''}${save.career.wish === v.key ? ' wish' : ''}" role="option" aria-selected="${i === carIndex}" data-i="${i}">
+                <span class="clic">${svg(icon(st), 15)}</span><b>${esc(v.name)}</b><small>${short(st)}</small></button>`;
+          }).join('');
+        };
         const show = (i, dir) => {
-          carIndex = (i + CARS.length) % CARS.length;
-          const c = CARS[carIndex];
-          garage.show(carIndex, dir, selOf(customFor(save, c.key, c.paint)), save.plate);
-          body.querySelectorAll('.cardots i').forEach((d, k) => d.classList.toggle('on', k === carIndex));
-          body.querySelector('#carname').textContent = c.name;
-          const dec = (n) => String(n).replace('.', ',');
-          body.querySelector('#carspec').innerHTML = `<span class="cv">${c.variant}</span>`
-            + `<span class="cs"><b>${c.ps}</b> PS</span><span class="cs"><b>${dec(c.t100)}</b> s auf 100</span><span class="cs"><b>${c.vmax}</b> km/h</span>`;
-          const own = save.cars.owned.includes(c.key);
-          const sel = save.cars.selected === c.key;
-          const missing = Math.max(0, c.price - save.coins);
-          // Zustände eindeutig mit Text und Symbol: Ausgewählt, Im Besitz, Kaufen, Gesperrt
-          body.querySelector('.carpanel').classList.toggle('sel', own && sel);
-          body.querySelector('#carinfo').innerHTML = own
-            ? (sel ? `<span class="st">${svg('check', 16)}Dein Auto</span>` : `<span class="st">${svg('key', 16)}Im Besitz</span>`)
-            : `${COIN}${fmt(c.price)}<span class="sep"></span>${missing > 0 ? `noch ${fmt(missing)} Münzen` : 'genug Münzen'}`;
+          carIndex = (i + VEHICLES.length) % VEHICLES.length;
+          const v = VEHICLES[carIndex];
+          const st = carState(save, v.key);
+          const c = v.car;
+          // 3D nur für eingebaute Autos; Platzhalter bekommen ein neutrales Symbol, kein Ersatzmodell
+          if (c) garage.show(CARS.indexOf(c), dir, selOf(customFor(save, c.key, c.paint)), save.plate);
+          else garage.empty();
+          body.querySelector('#phsym').hidden = !!c;
+          body.querySelector('.carpanel').classList.toggle('sel', st.status === 'selected');
+          body.querySelector('#carname').textContent = v.name;
+          body.querySelector('#carspec').innerHTML = c
+            ? `<span class="cv">${c.variant}</span><span class="cs"><b>${c.ps}</b> PS</span><span class="cs"><b>${dec(c.t100)}</b> s auf 100</span><span class="cs"><b>${c.vmax}</b> km/h</span>`
+            : `<span class="soon">${svg('clock', 15)}Demnächst verfügbar</span>`;
+          // Freischaltung: Preis, Kilometer (mit Fortschritt) oder Sonderaufgabe
+          let u = '';
+          if (v.special) {
+            const p = st.prog, isKm = v.special.unit === 'km';
+            u = `<div class="ul">${svg('star', 15)}<span>Sonderaufgabe: ${esc(v.special.task)}</span></div>${bar(p.value, p.goal)}
+              <div class="us">${isKm ? `${kmTxt(p.value)} / ${kmTxt(p.goal)} km` : `${fmt(p.value)} / ${fmt(p.goal)} ${v.special.unit}`}${p.done ? ' · Aufgabe erfüllt' + (v.playable ? '' : ' – gespeichert') : ' · danach kostenlos'}</div>`;
+          } else if (st.owned) {
+            u = `<div class="ul">${svg(st.selected ? 'check' : 'key', 15)}<span>${st.selected ? 'Ausgewählt – dein Auto' : 'Im Besitz'}</span></div>
+              <div class="us">Mit diesem Auto gefahren: ${kmTxt(save.career.carMeters[v.key] || 0)} km</div>`;
+          } else {
+            u = `<div class="ul">${svg(st.status === 'soon' ? 'clock' : st.kmOk ? 'cart' : 'lock', 15)}<span>${v.km ? `Ab ${fmt(v.km)} km` : 'Sofort'} · ${crTxt(v.price)}</span></div>`;
+            if (v.km) u += `${bar(st.kmDone, st.kmNeed)}<div class="us">Gefahren: ${kmTxt(Math.min(st.kmDone, st.kmNeed))} / ${fmt(v.km)} km${st.kmLeft > 0 ? ` · noch ${kmTxt(st.kmLeft)} km` : ' · Strecke erreicht'}</div>`;
+            if (st.missingCr > 0) u += `<div class="us">Noch ${crTxt(st.missingCr)} bis zum Preis</div>`;
+          }
+          if (save.career.wish === v.key && !st.owned) {
+            u += `<div class="uw">${svg('star', 14)}Wunschauto${st.status === 'soon' ? ' · Demnächst verfügbar' : ''}${!v.special && st.kmLeft > 0 ? ` · noch ${kmTxt(st.kmLeft)} km` : ''}${!v.special && st.missingCr > 0 ? ` · noch ${crTxt(st.missingCr)}` : ''}</div>`;
+          }
+          body.querySelector('#unlock').innerHTML = u;
+          // Knopf: nur eingebaute Autos sind kaufbar oder auswählbar
           btn.className = 'carbtn';
           btn.disabled = false;
-          if (own && sel) { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
-          else if (own) { btn.textContent = 'Fahren'; btn.classList.add('go'); }
-          else if (!c.model) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · Modell kommt noch`; btn.disabled = true; }
-          else if (missing > 0) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · ${COIN}${fmt(c.price)}`; btn.disabled = true; }
-          else { btn.innerHTML = `Kaufen ${COIN}${fmt(c.price)}`; btn.classList.add('buy'); }
+          if (st.status === 'selected') { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
+          else if (st.status === 'owned') { btn.textContent = 'Fahren'; btn.classList.add('go'); }
+          else if (st.status === 'buy') { btn.innerHTML = `Kaufen · ${crTxt(v.price)}`; btn.classList.add('buy'); }
+          else if (st.status === 'soon') { btn.innerHTML = `${svg('clock', 18)}Demnächst verfügbar`; btn.disabled = true; }
+          else if (st.status === 'km') { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${kmTxt(st.kmLeft)} km`; btn.disabled = true; }
+          else if (st.status === 'cr') { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(st.missingCr)}`; btn.disabled = true; }
+          else { btn.innerHTML = `${svg('star', 18)}Sonderaufgabe`; btn.disabled = true; }
+          wishBtn.hidden = st.owned;
+          wishBtn.setAttribute('aria-pressed', String(save.career.wish === v.key));
+          drawList();
+          const on = list.querySelector('.cli.on');
+          if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: dir ? 'smooth' : 'auto' });
         };
         btn.addEventListener('click', () => {
-          const c = CARS[carIndex];
-          if (!save.cars.owned.includes(c.key)) {
-            if (save.coins < c.price || !c.model) return;
-            save.coins -= c.price;
-            save.cars.owned.push(c.key);
-            sound.play('coins');
-          } else sound.play('tap', { gain: 0.6 });
-          save.cars.selected = c.key;
-          writeSave(save);
-          refresh();
-          onCar();
-          show(carIndex, 0);
+          const v = VEHICLES[carIndex];
+          const st = carState(save, v.key);
+          if (st.status === 'owned') {
+            if (!selectCar(save, v.key)) return;
+            sound.play('tap', { gain: 0.6 });
+            refresh(); onCar(); show(carIndex, 0);
+          } else if (st.status === 'buy') {
+            // Kauf erst nach ausdrücklicher Bestätigung
+            modal(`<div class="buyconf"><h3>Kauf bestätigen</h3><p class="bname">${esc(v.name)}</p>
+                <dl><dt>Preis</dt><dd>${crTxt(v.price)}</dd><dt>Guthaben</dt><dd>${crTxt(save.coins)}</dd><dt>Danach</dt><dd>${crTxt(save.coins - v.price)}</dd></dl>
+                <button class="carbtn buy wide" data-buy>Kaufen · ${crTxt(v.price)}</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
+              m.querySelector('[data-buy]').addEventListener('click', () => {
+                if (!buyCar(save, v.key)) { closeModal(); return; }
+                selectCar(save, v.key);
+                sound.play('coins');
+                closeModal(); refresh(); onCar(); show(carIndex, 0);
+              });
+            });
+          }
         });
+        wishBtn.addEventListener('click', () => { setWish(save, VEHICLES[carIndex].key); sound.play('tap', { gain: 0.5 }); refresh(); show(carIndex, 0); });
+        list.addEventListener('click', (e) => { const b = e.target.closest('.cli'); if (b) { const i = Number(b.dataset.i); show(i, i > carIndex ? 1 : -1); sound.play('tap', { gain: 0.4 }); } });
         body.querySelector('.arrow.l').addEventListener('click', () => { show(carIndex - 1, -1); sound.play('tap', { gain: 0.5 }); });
         body.querySelector('.arrow.r').addEventListener('click', () => { show(carIndex + 1, 1); sound.play('tap', { gain: 0.5 }); });
         dragRotate(body.querySelector('#carstage'));
-        carIndex = Math.max(0, CARS.findIndex((c) => c.key === save.cars.selected));
+        carIndex = Math.max(0, VEHICLES.findIndex((v) => v.key === save.cars.selected));
         show(carIndex, 1);
       },
     },
@@ -281,12 +339,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           if (cat === NCAT) {
             // Nitro-Kanister: gelten für alle Autos
             sw.innerHTML = PACKS.map((p) => `<button class="pack${p === pack ? ' on' : ''}" data-pack="${p.n}">`
-              + `<span class="pn">${p.n}×</span><span class="pc">${COIN}${fmt(p.price)}</span>${p.n > 1 ? '<span class="pt">1 gratis</span>' : ''}</button>`).join('');
+              + `<span class="pn">${p.n}×</span><span class="pc">${crTxt(p.price)}</span>${p.n > 1 ? '<span class="pt">1 gratis</span>' : ''}</button>`).join('');
             body.querySelector('#optname').textContent = `Im Vorrat: ${save.nitro || 0} · je ${String(NITRO.time).replace('.', ',')} s Schub, Punkte ×${NITRO.scoreMult}`;
             btn.className = 'carbtn';
             btn.disabled = false;
-            if (save.coins < pack.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${fmt(pack.price - save.coins)} Münzen`; btn.disabled = true; }
-            else { btn.innerHTML = `Kaufen ${COIN}${fmt(pack.price)}`; btn.classList.add('buy'); }
+            if (save.coins < pack.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(pack.price - save.coins)}`; btn.disabled = true; }
+            else { btn.innerHTML = `Kaufen ${crTxt(pack.price)}`; btn.classList.add('buy'); }
             return;
           }
           sw.innerHTML = cat.options.map(([k, name, hex]) => {
@@ -303,8 +361,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           btn.disabled = false;
           if (owned && custom[cat.key].sel === pick) { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
           else if (owned) { btn.textContent = 'Auswählen'; btn.classList.add('go'); }
-          else if (save.coins < cat.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${fmt(cat.price - save.coins)} Münzen`; btn.disabled = true; }
-          else { btn.innerHTML = `Kaufen ${COIN}${fmt(cat.price)}`; btn.classList.add('buy'); }
+          else if (save.coins < cat.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(cat.price - save.coins)}`; btn.disabled = true; }
+          else { btn.innerHTML = `Kaufen ${crTxt(cat.price)}`; btn.classList.add('buy'); }
           preview[cat.key] = pick;
           garage.preview(preview);
         };
@@ -478,7 +536,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             <ul class="tlist">${m.daily.map(row('daily')).join('')}</ul>
             <h3 class="th">Diese Woche <span>${timeLeft('week')}</span></h3>
             <ul class="tlist">${m.weekly.map(row('weekly')).join('')}</ul>
-            <p class="note">Alle Fahrer bekommen dieselben Aufgaben. Fortschritt zählt am Ende jeder Runde.</p>
+            <p class="note">Jede Aufgabe zahlt einmal pro Tag bzw. Woche Credits. Fortschritt zählt am Ende jeder Runde, in beiden Spielmodi.</p>
           </div>`;
       },
       bind(body) {
@@ -686,7 +744,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         <ul class="rlist" id="rlist"></ul>
         <ul class="rmis" id="rmis"></ul>
         <div class="rfoot">
-          <div class="rcoins">${COIN}<span id="rcoins">+0</span></div>
+          <div class="rcoins"><span id="rcoins">+0</span><span class="cru">CR</span></div>
           <div class="rdist" id="rdist">0,0 km</div>
         </div>
       </div>
@@ -695,7 +753,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   stage.appendChild(card);
   let cardShownAt = 0, countAnim = 0, onContinue = null;
 
-  function showResult({ title, score, meters, stats, earned, distPts, coins, record, best, chase, missionsDone = [], bestKm = null, labels = null }, cont) {
+  function showResult({ title, score, meters, stats, earned, distPts, coins, credits = [], record, best, chase, missionsDone = [], bestKm = null, labels = null }, cont) {
     $('#rmis').innerHTML = missionsDone.map((t) => `<li>${svg('tasks', 16)}<span>Aufgabe erfüllt: ${esc(t)}</span></li>`).join('');
     onContinue = cont;
     $('#rtitle').textContent = title;
@@ -706,11 +764,19 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       .filter((k) => k !== 'meister' || earned[k] > 0)
       .sort((a, b) => earned[b] - earned[a])
       .map((k) => [(labels && labels[k]) || ACTIONS[k].label, stats[k], earned[k]]);
-    const shown = rows.slice(0, 6);
-    const rest = rows.slice(6).reduce((a, r) => a + r[2], 0);
+    const shown = rows.slice(0, 4);
+    const rest = rows.slice(4).reduce((a, r) => a + r[2], 0);
     let html = shown.map(([l, n, p], i) => `<li style="--i:${i}"><span class="ln">${l}${n > 1 ? ` <em>×${n}</em>` : ''}</span><span class="lp">${fmt(p)}</span></li>`).join('');
     if (rest > 0) html += `<li style="--i:${shown.length}"><span class="ln">Weitere Aktionen</span><span class="lp">${fmt(rest)}</span></li>`;
     html += `<li style="--i:${shown.length + (rest > 0 ? 1 : 0)}"><span class="ln">Strecke</span><span class="lp">${fmt(distPts)}</span></li>`;
+    // Credits getrennt von den Punkten: woraus sich die Auszahlung zusammensetzt
+    if (credits.length) {
+      const k0 = shown.length + 2;
+      const crShown = credits.slice(0, 5), crRest = credits.slice(5).reduce((a, r) => a + r.cr, 0);
+      html += `<li class="crh" style="--i:${k0}"><span class="ln">Credits</span><span class="lp">${crTxt(coins)}</span></li>`;
+      html += crShown.map((r, i) => `<li class="crr" style="--i:${k0 + 1 + i}"><span class="ln">${r.label}${r.n > 1 ? ` <em>×${r.n}</em>` : ''}</span><span class="lp">${crTxt(r.cr)}</span></li>`).join('');
+      if (crRest > 0) html += `<li class="crr" style="--i:${k0 + 6}"><span class="ln">Weitere</span><span class="lp">${crTxt(crRest)}</span></li>`;
+    }
     $('#rlist').innerHTML = html;
     $('#rcoins').textContent = `+${fmt(coins)}`;
     $('#rdist').textContent = `${km(meters)} km`;
@@ -743,6 +809,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     $('#ibest').textContent = fmt(bestOf(save));
     showMode();
     $('#icoins').textContent = fmt(save.coins);
+    // Wunschauto: verbleibende Strecke und fehlende Credits
+    const w = save.career && save.career.wish && vehicle(save.career.wish);
+    const wst = w && carState(save, w.key);
+    wishEl.hidden = !w || wst.owned;
+    if (w && !wst.owned) {
+      const kmL = (wst.kmLeft / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+      wishEl.innerHTML = `${svg('star', 13)}<b>${esc(w.name)}</b>` + (wst.status === 'soon' ? ' · Demnächst verfügbar' : '')
+        + (!w.special && wst.kmLeft > 0 ? ` · noch ${kmL} km` : '') + (!w.special && wst.missingCr > 0 ? ` · noch ${crTxt(wst.missingCr)}` : '')
+        + (w.special ? ' · Sonderaufgabe' : '');
+    }
     $('#scoins').textContent = fmt(save.coins);
   }
   refresh();

@@ -1,0 +1,292 @@
+// HIGHWAY OVERDOSE – Karriere: Credits (CR), Fahrzeugliste mit Kilometer-Freischaltung, Platzhalter und Sonderaufgaben.
+// Alle Preise und Belohnungen stehen hier an einer Stelle.
+//
+// Spielbar ist nur, was in garage.js als Spielerauto mit Modell eingebaut ist (CARS, model: true).
+// Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
+// oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
+
+import { CARS } from './garage.js?v=20261216022839';
+import { writeSave } from './save.js?v=20261216022839';
+
+/** Belohnungen in Credits */
+export const CR = {
+  per100m: 100,        // je volle 100 m einer Runde
+  knapp: 100,          // knapp vorbei
+  haarscharf: 250,     // sehr knapp vorbei
+  luecke: 400,         // durch die Lücke zwischen zwei Autos (ein Manöver)
+  slalom: 300,         // drei knappe Manöver abwechselnd links/rechts in 5 s
+  slalomTime: 5,
+  serie: 500,          // fünf Manöver in Folge, höchstens 4 s Abstand
+  serieN: 5, serieGap: 4,
+  nitro: 200,          // drei Manöver während eines Nitro-Schubs
+  nitroN: 3,
+  ausfahrt: 200,       // passierte Ausfahrt
+  geister5km: 500,     // Geisterfahrer: je volle 5 km einer Runde
+};
+
+/** Bezeichnungen für die Auswertung */
+export const CR_LABELS = {
+  strecke: 'Strecke', knapp: 'Knapp vorbei', haarscharf: 'Sehr knapp vorbei', luecke: 'Durch die Lücke', slalom: 'Slalom',
+  serie: 'Serie', nitro: 'Nitro-Manöver', ausfahrt: 'Ausfahrten', geister5km: 'Geisterfahrer 5 km',
+};
+
+// Reihenfolge der Garage. Vorhandene Spielerautos behalten ihre IDs (golf, mx5, e60, …).
+// km = ab welcher Gesamtstrecke der Kauf freigeschaltet wird, price in CR.
+const REGULAR = [
+  ['golf', 'VW Golf', 0, 0],
+  ['mx5', 'Mazda MX-5', 0, 1000],                         // vorhanden, steht nicht in der neuen Liste: Preis wie bisher
+  ['rs3', 'Audi RS3 8Y', 10, 12000],
+  ['m3e46csl', 'BMW M3 E46 CSL', 20, 20000],
+  ['c63w204', 'Mercedes C 63 AMG W204', 35, 35000],
+  ['supra', 'Toyota Supra MK4', 45, 45000],
+  ['r34', 'Nissan Skyline GT-R R34', 60, 60000],
+  ['cls63', 'Mercedes CLS 63 AMG C218', 75, 75000],
+  ['e60', 'BMW M5 E60 LCI', 100, 100000],
+  ['hellcat', 'Dodge Challenger SRT Hellcat', 125, 105000],
+  ['m4f82', 'BMW M4 F82 Competition', 150, 110000],
+  ['rs6', 'Audi RS6 Avant', 175, 125000],
+  ['gtr', 'Nissan GT-R R35', 200, 140000],
+  ['m3', 'BMW M3 G80', 230, 150000],
+  ['g63', 'Mercedes-AMG G 63', 260, 155000],
+  ['panamera', 'Porsche Panamera Turbo S', 300, 165000],
+  ['m5f90', 'BMW M5 F90 Competition', 350, 185000],
+  ['gt63', 'Mercedes-AMG GT 63', 400, 205000],
+  ['c8', 'Chevrolet Corvette C8', 450, 210000],
+  ['urus', 'Lamborghini Urus', 500, 225000],
+  ['r8', 'Audi R8 V10', 575, 245000],
+  ['gt3rs', 'Porsche 911 GT3 RS', 650, 280000],
+  ['f812', 'Ferrari 812 Superfast', 750, 330000],
+  ['aventador', 'Lamborghini Aventador', 850, 400000],
+  ['chiron', 'Bugatti Chiron', 1000, 570000],
+  ['jesko', 'Koenigsegg Jesko', 1250, 750000],
+];
+
+// Sonderfahrzeuge: dauerhaft, ohne Zeitlimit. value(c) = Fortschritt aus save.career, goal = Ziel.
+const SPECIAL = [
+  { key: 'multipla', name: 'Fiat Multipla', task: '100 Runden mit je mindestens 1 km beenden', goal: 100, value: (c) => c.runs1km, unit: 'Runden' },
+  { key: 'manta', name: 'Opel Manta B', task: 'Alle neun Ruhrgebiet-Ausfahrten in einer Runde passieren', goal: 9, value: (c) => c.bestExitsRun, unit: 'Ausfahrten' },
+  { key: 'm3e30', name: 'BMW M3 E30', task: 'Mit ein und demselben Auto insgesamt 100 km fahren', goal: 100000, value: (c) => Math.max(0, ...Object.values(c.carMeters)), unit: 'km' },
+  { key: 'evo2', name: 'Mercedes 190 E Evo II', task: '500-mal knapp oder sehr knapp vorbeifahren', goal: 500, value: (c) => c.nearMisses, unit: 'Manöver' },
+  { key: 'quattro', name: 'Audi Sport quattro', task: 'In einer einzigen Runde 25 km schaffen', goal: 25000, value: (c) => c.bestRunMeters, unit: 'km' },
+  { key: 'm3gtr', name: 'BMW M3 E46 GTR', task: 'Insgesamt 1.000.000 Punkte über alle Runden sammeln', goal: 1000000, value: (c) => c.totalScore, unit: 'Punkte' },
+  { key: 'carreragt', name: 'Porsche Carrera GT', task: 'Im Geisterfahrer-Modus fünf Minuten in einer Runde durchhalten', goal: 300, value: (c) => c.bestGhostTime, unit: 'Sekunden' },
+];
+
+const MODEL = new Map(CARS.filter((c) => c.model).map((c) => [c.key, c]));
+
+/** komplette Garage: reguläre Autos, dann Sonderfahrzeuge; vorhandene Autos, die in keiner Liste stehen, hinten */
+export const VEHICLES = [
+  ...REGULAR.map(([key, name, km, price]) => ({ key, name, km, price, special: null })),
+  ...SPECIAL.map((s) => ({ key: s.key, name: s.name, km: 0, price: 0, special: s })),
+];
+for (const c of CARS) if (!VEHICLES.some((v) => v.key === c.key)) VEHICLES.push({ key: c.key, name: c.name, km: 0, price: c.price, special: null });
+for (const v of VEHICLES) {
+  v.car = MODEL.get(v.key) || null;          // Spielerauto mit Modell
+  v.playable = !!v.car;
+  if (v.car) v.name = v.car.name;            // vorhandene Autos behalten ihren Namen
+}
+export const vehicle = (key) => VEHICLES.find((v) => v.key === key) || null;
+export const isPlayable = (key) => !!(vehicle(key) || {}).playable;
+
+/** leere Karriere (auch für alte Spielstände; Startwerte aus der vorhandenen Statistik) */
+export function freshCareer(save) {
+  const st = (save && save.stats) || {};
+  const runs = [...((save && save.runs) || []), ...(((save && save.modes && save.modes.geister) || {}).runs || [])];
+  return {
+    meters: Number(st.meters) || 0,              // Gesamtstrecke beider Modi (zählt die Freischaltungen)
+    carMeters: {},                               // Strecke je Auto
+    runs1km: 0,                                  // Runden mit mindestens 1 km
+    nearMisses: (Number(st.knapp) || 0) + (Number(st.haarscharf) || 0),
+    bestRunMeters: Number(st.bestMeters) || 0,
+    totalScore: runs.reduce((a, r) => a + (Number(r.score) || 0), 0),   // untere Grenze: nur die gespeicherten besten Runden
+    bestExitsRun: 0,
+    bestGhostTime: 0,
+    specialDone: {},                              // erfüllte Sonderaufgaben (Datum), auch bei Platzhaltern
+    wish: null,                                   // Wunschauto
+  };
+}
+
+export function migrateCareer(c, save) {
+  const f = freshCareer(save);
+  if (!c || typeof c !== 'object') return f;
+  const num = (v, d) => (Number.isFinite(v) && v >= 0 ? v : d);
+  return {
+    meters: num(c.meters, f.meters),
+    carMeters: c.carMeters && typeof c.carMeters === 'object' ? Object.fromEntries(Object.entries(c.carMeters).filter(([, v]) => Number.isFinite(v))) : {},
+    runs1km: num(c.runs1km, 0),
+    nearMisses: num(c.nearMisses, f.nearMisses),
+    bestRunMeters: num(c.bestRunMeters, f.bestRunMeters),
+    totalScore: num(c.totalScore, f.totalScore),
+    bestExitsRun: num(c.bestExitsRun, 0),
+    bestGhostTime: num(c.bestGhostTime, 0),
+    specialDone: c.specialDone && typeof c.specialDone === 'object' ? c.specialDone : {},
+    wish: typeof c.wish === 'string' && vehicle(c.wish) ? c.wish : null,
+  };
+}
+
+/** beim Start: Besitz aufräumen (Platzhalter nie im Besitz), Auswahl nur spielbar und im Besitz */
+export function initCareer(save) {
+  const owned = [...new Set(save.cars.owned.filter((k) => isPlayable(k)))];
+  if (!owned.includes('golf')) owned.unshift('golf');
+  let changed = owned.length !== save.cars.owned.length;
+  save.cars.owned = owned;
+  if (!owned.includes(save.cars.selected)) { save.cars.selected = 'golf'; changed = true; }
+  if (changed) writeSave(save);
+}
+
+/** Zustand eines Autos für die Garage */
+export function carState(save, key) {
+  const v = vehicle(key);
+  const c = save.career;
+  const owned = v.playable && save.cars.owned.includes(key);
+  const selected = owned && save.cars.selected === key;
+  const kmDone = c.meters, kmNeed = v.km * 1000;
+  const kmOk = kmDone >= kmNeed;
+  const missingCr = Math.max(0, v.price - save.coins);
+  let prog = null;
+  if (v.special) {
+    const val = v.special.value(c);
+    prog = { value: Math.min(val, v.special.goal), goal: v.special.goal, done: val >= v.special.goal || !!c.specialDone[key] };
+  }
+  let status;
+  if (!v.playable) status = 'soon';                       // Platzhalter: immer gesperrt
+  else if (selected) status = 'selected';
+  else if (owned) status = 'owned';
+  else if (v.special) status = prog.done ? 'free' : 'task';
+  else if (!kmOk) status = 'km';
+  else if (missingCr > 0) status = 'cr';
+  else status = 'buy';
+  return { v, owned, selected, kmDone, kmNeed, kmOk, kmLeft: Math.max(0, kmNeed - kmDone), missingCr, prog, status };
+}
+
+/** Kauf (erst nach Bestätigung aufrufen). Platzhalter und nicht freigeschaltete Autos: nichts passiert. */
+export function buyCar(save, key) {
+  const s = carState(save, key);
+  if (!s.v.playable || s.owned || s.v.special || !s.kmOk || save.coins < s.v.price) return false;
+  save.coins -= s.v.price;
+  save.cars.owned.push(key);
+  writeSave(save);
+  return true;
+}
+
+/** Auswählen: nur spielbare Autos im Besitz */
+export function selectCar(save, key) {
+  if (!isPlayable(key) || !save.cars.owned.includes(key)) return false;
+  save.cars.selected = key;
+  writeSave(save);
+  return true;
+}
+
+export function setWish(save, key) {
+  save.career.wish = save.career.wish === key ? null : (vehicle(key) ? key : null);
+  writeSave(save);
+  return save.career.wish;
+}
+
+/** erfüllte Sonderaufgaben vermerken; nur eingebaute Autos werden dabei kostenlos freigeschaltet */
+export function checkSpecials(save) {
+  const done = [];
+  for (const v of VEHICLES) {
+    if (!v.special || save.career.specialDone[v.key]) continue;
+    if (v.special.value(save.career) < v.special.goal) continue;
+    save.career.specialDone[v.key] = Date.now();
+    if (v.playable && !save.cars.owned.includes(v.key)) save.cars.owned.push(v.key);
+    done.push(v);
+  }
+  return done;
+}
+
+/**
+ * Credits einer Runde. Zählt nur, zahlt sofort aufs Guthaben (bleibt nach einem Crash erhalten).
+ * Jede Begegnung und jede Ausfahrt wird höchstens einmal gewertet.
+ */
+export class RunCredits {
+  constructor(save) { this.save = save; this.reset(false); }
+
+  reset(ghost) {
+    this.ghost = ghost;
+    this.total = 0;
+    this.rows = {};          // Art -> { n, cr }
+    this.units = 0;          // ausgezahlte 100-m-Stücke
+    this.ghostUnits = 0;     // ausgezahlte 5-km-Stücke
+    this.seen = new WeakSet();   // gewertete Autos/Ausfahrten
+    this.slalom = [];        // letzte knappe Manöver { t, side }
+    this.streak = 0; this.lastT = -99;
+    this.nitroN = 0;
+    this.near = 0;           // knappe Manöver dieser Runde (Aufgaben, Sonderfahrzeug)
+    this.exits = 0; this.cities = new Set();
+    this.dirty = false;
+  }
+
+  pay(kind, cr) {
+    const r = this.rows[kind] || (this.rows[kind] = { n: 0, cr: 0 });
+    r.n++; r.cr += cr;
+    this.total += cr;
+    this.save.coins += cr;
+    this.dirty = true;
+  }
+
+  /** Strecke dieser Runde (m) */
+  distance(meters) {
+    const u = Math.floor(meters / 100);
+    while (this.units < u) { this.units++; this.pay('strecke', CR.per100m); }
+    if (this.ghost) {
+      const g = Math.floor(meters / 5000);
+      while (this.ghostUnits < g) { this.ghostUnits++; this.pay('geister5km', CR.geister5km); }
+    }
+  }
+
+  /** ein erfolgreiches Manöver (für Slalom, Serie, Nitro); side: 'l', 'r' oder 'beide' (Lücke) */
+  maneuver(t, side, nitroOn) {
+    this.near++;
+    this.save.career.nearMisses++;
+    // Slalom: drei Manöver abwechselnd links/rechts in 5 s (die Lücke passt zu beiden Seiten)
+    this.slalom.push({ t, side });
+    if (this.slalom.length > 3) this.slalom.shift();
+    if (this.slalom.length === 3 && t - this.slalom[0].t <= CR.slalomTime) {
+      const [a, b, c] = this.slalom.map((m) => m.side);
+      const differ = (x, y) => x === 'beide' || y === 'beide' || x !== y;
+      if (differ(a, b) && differ(b, c)) { this.pay('slalom', CR.slalom); this.slalom = []; }
+    }
+    // Serie: fünf in Folge mit höchstens 4 s Abstand
+    this.streak = t - this.lastT <= CR.serieGap ? this.streak + 1 : 1;
+    this.lastT = t;
+    if (this.streak >= CR.serieN) { this.pay('serie', CR.serie); this.streak = 0; }
+    // Nitro: drei Manöver während eines Schubs
+    if (nitroOn) {
+      this.nitroN++;
+      if (this.nitroN >= CR.nitroN) { this.pay('nitro', CR.nitro); this.nitroN = 0; }
+    }
+  }
+
+  nitroReset() { this.nitroN = 0; }
+
+  /** Vorbeifahrt an einem Auto: nur die höchste Stufe, jedes Auto einmal; Autos einer Lücke zählen nicht extra */
+  pass(e, minGap, t, nitroOn) {
+    if (this.seen.has(e) || e.luecke) return;
+    const kind = minGap < 0.25 ? 'haarscharf' : minGap < 0.9 ? 'knapp' : null;
+    if (!kind) return;
+    this.seen.add(e);
+    this.pay(kind, CR[kind]);
+    this.maneuver(t, e.right ? 'l' : 'r', nitroOn);
+  }
+
+  /** Lücke zwischen zwei Autos: ein Manöver */
+  gap(t, nitroOn) {
+    this.pay('luecke', CR.luecke);
+    this.maneuver(t, 'beide', nitroOn);
+  }
+
+  exit(ex) {
+    if (this.seen.has(ex)) return;
+    this.seen.add(ex);
+    this.exits++;
+    if (ex.city) this.cities.add(ex.city);
+    this.pay('ausfahrt', CR.ausfahrt);
+  }
+
+  /** Zeilen für die Auswertung (größte zuerst) */
+  list() {
+    return Object.entries(this.rows).map(([k, r]) => ({ key: k, label: CR_LABELS[k] || k, n: r.n, cr: r.cr })).sort((a, b) => b.cr - a.cr);
+  }
+}
