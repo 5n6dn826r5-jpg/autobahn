@@ -1,35 +1,35 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216024016';
-import { vfOf } from './ghost.js?v=20261216024016';
-import { createWorld, laneX } from './world.js?v=20261216024016';
-import { Player } from './player.js?v=20261216024016';
-import { Traffic } from './traffic.js?v=20261216024016';
-import { ChaseCamera } from './camera.js?v=20261216024016';
-import { createInput } from './input.js?v=20261216024016';
-import { Features } from './features.js?v=20261216024016';
-import { Score } from './scoring.js?v=20261216024016';
-import { Police } from './police.js?v=20261216024016';
-import { Particles } from './particles.js?v=20261216024016';
-import { damageCar, repairCar } from './damage.js?v=20261216024016';
-import { RAIL_INNER } from './world.js?v=20261216024016';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216024016';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216024016';
-import { createAdmin } from './admin.js?v=20261216024016';
-import { applyCustom } from './custom.js?v=20261216024016';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216024016';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216024016';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216024016';
-import { finishRun, refreshMissions } from './missions.js?v=20261216024016';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216024016';
-import { Tacho } from './tacho.js?v=20261216024016';
-import { Weather } from './weather.js?v=20261216024016';
-import { createUI } from './ui.js?v=20261216024016';
-import { Overlay } from './overlay.js?v=20261216024016';
-import { Skidmarks } from './skidmarks.js?v=20261216024016';
-import { Garage, carByKey } from './garage.js?v=20261216024016';
-import { Sound } from './audio.js?v=20261216024016';
-import { Music } from './music.js?v=20261216024016';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216024451';
+import { vfOf } from './ghost.js?v=20261216024451';
+import { createWorld, laneX } from './world.js?v=20261216024451';
+import { Player } from './player.js?v=20261216024451';
+import { Traffic } from './traffic.js?v=20261216024451';
+import { ChaseCamera } from './camera.js?v=20261216024451';
+import { createInput } from './input.js?v=20261216024451';
+import { Features } from './features.js?v=20261216024451';
+import { Score } from './scoring.js?v=20261216024451';
+import { Police } from './police.js?v=20261216024451';
+import { Particles } from './particles.js?v=20261216024451';
+import { damageCar, repairCar } from './damage.js?v=20261216024451';
+import { RAIL_INNER } from './world.js?v=20261216024451';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216024451';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216024451';
+import { createAdmin } from './admin.js?v=20261216024451';
+import { applyCustom } from './custom.js?v=20261216024451';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216024451';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216024451';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216024451';
+import { finishRun, refreshMissions } from './missions.js?v=20261216024451';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216024451';
+import { Tacho } from './tacho.js?v=20261216024451';
+import { Weather } from './weather.js?v=20261216024451';
+import { createUI } from './ui.js?v=20261216024451';
+import { Overlay } from './overlay.js?v=20261216024451';
+import { Skidmarks } from './skidmarks.js?v=20261216024451';
+import { Garage, carByKey } from './garage.js?v=20261216024451';
+import { Sound } from './audio.js?v=20261216024451';
+import { Music } from './music.js?v=20261216024451';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -925,11 +925,12 @@ let lastMult = 1;
 score.onAction = (key, pts, m) => {
   if (score.mult > state.maxMult) state.maxMult = score.mult;
   if (key === 'haarscharf') {
-    // Zeitlupe und Blitz nur ab und zu, sonst flackert es bei hohem Tempo ständig
-    if (state.time - (state.lastSlowmo ?? -99) > 4) {
-      state.lastSlowmo = state.time;
-      state.slowT = CRASH.haarscharfTime;
-      overlay.doFlash(0.14);
+    // Zeitlupe bei jedem Haarscharf wieder (wie früher); der Blitz bleibt sanft und kommt höchstens alle 1,5 s,
+    // damit es bei vielen knappen Manövern hintereinander nicht flackert
+    state.slowT = CRASH.haarscharfTime;
+    if (state.time - (state.lastFlash ?? -99) > 1.5) {
+      state.lastFlash = state.time;
+      overlay.doFlash(0.18);
     }
     sound.play('horn', { gain: 0.8, delay: 0.08 });
     vib(25);
