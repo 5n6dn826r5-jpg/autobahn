@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261216235627';
-import { randomPlate } from './plates.js?v=20261216235627';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261216235627';
-import { repairCar } from './damage.js?v=20261216235627';
-import { laneX } from './world.js?v=20261216235627';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261216235627';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261216235627';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217000232';
+import { randomPlate } from './plates.js?v=20261217000232';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217000232';
+import { repairCar } from './damage.js?v=20261217000232';
+import { laneX } from './world.js?v=20261217000232';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217000232';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261217000232';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -624,7 +624,7 @@ export class Traffic {
       if (e.kvPull && e.z < 0 && e.dir !== -1 && !e.hit) {
         // vor dir davongezogen: fährt weiter davon und verschwindet hinter der Erzeugungslinie im Dunst,
         // statt abzubremsen und auf die neu erzeugten Autos aufzufahren (und den Verkehr zu verdoppeln)
-        e.speed = Math.max(e.speed, Math.min(ps + KV.pullAway + 14, e.speed + 2 * KV.aheadAccel * dt));
+        e.speed = Math.max(e.speed, Math.min(ps + KV.pullAway, e.speed + KV.aheadAccel * dt));
         e.kvBrake = false;
         if (e.z < -((this.aheadNow || TRAFFIC.spawnAhead) + 30)) e.kvGone = true;
       } else {

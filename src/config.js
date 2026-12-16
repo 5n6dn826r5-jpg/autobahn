@@ -162,13 +162,13 @@ export const KONTROLLVERLUST = {
   // Tippen (Echtzeit, unabhängig von Zeitlupe und Bildrate)
   fillStart: 40, drain: 20, tap: 12, maxTime: 6, warnBelow: 20,
   // Zeitlupe und Schleudern
-  slowmo: 0.4, slowIn: 0.35, slowOut: 0.7,   // Weltgeschwindigkeit; Übergänge in Sekunden
+  slowmo: 0.4, slowIn: 0.35, slowOut: 0.3,   // Weltgeschwindigkeit; Übergänge in Sekunden
   yawMax: 0.6, yawMin: 0.16, swayHz: 1.15,   // Ausschlag um die Hochachse (rad) bei 0 % / kurz vor 100 %, Pendeltakt (Spielzeit)
   speedLoss: 2.5,           // m/s² Tempoverlust beim Schleudern (Spielzeit)
   // Belohnung
   points: 1000, credits: 250, reactBonus: [[1.5, 500], [2.5, 250]],
   // Verkehr
-  freeAfter: 1.5, rebuild: 3,                // freier Fahrraum danach, dann Verkehr schrittweise zurück (s)
+  freeAfter: 0.3, rebuild: 1,                // freier Fahrraum danach, dann Verkehr schrittweise zurück (s)
   aheadAccel: 5, pullAway: 4,                // weit vorausfahrende Autos: Beschleunigung (m/s²) und Vorsprung (m/s)
   brakeDecel: 5, brakeTo: 0.55,              // nachfolgende Autos: Bremsen (m/s²) bis auf diesen Anteil ihres Tempos
   reactDelay: [0.15, 0.9], reactPerM: 0.006, // Reaktionszeit je Auto, plus je Meter Abstand (Welle nach hinten)
