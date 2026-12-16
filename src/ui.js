@@ -1,20 +1,21 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216022839';
-import { CARS } from './garage.js?v=20261216022839';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216022839';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216022839';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216022839';
-import { NITRO } from './config.js?v=20261216022839';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216022839';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216022839';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216022839';
+import { ACTIONS } from './scoring.js?v=20261216024016';
+import { CARS } from './garage.js?v=20261216024016';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216024016';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216024016';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216024016';
+import { NITRO } from './config.js?v=20261216024016';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216024016';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216024016';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216024016';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216024016';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
 
 const ICON = {
   garage: '<path d="M3 11.5 12 5l9 6.5"/><path d="M5 10v9h14v-9"/><path d="M8 19v-3.5c0-.6.4-1 1-1h6c.6 0 1 .4 1 1V19"/><path d="M8.5 14.5l1-2.5h5l1 2.5"/>',
-  shop: '<path d="M4 8h16l-1.2 11.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/>',
+  tuning: '<path d="M14.7 6.3a4 4 0 0 0-5.2 5.2l-5.6 5.6a1.5 1.5 0 0 0 2.1 2.1l5.6-5.6a4 4 0 0 0 5.2-5.2l-2.4 2.4-2.1-.4-.4-2.1z"/>',
   liste: '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11"/><path d="M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle cx="12" cy="12" r="6.2"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -130,7 +131,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   // ---------- Leiste unten ----------
   const bar = el(`<nav id="menubar" data-ui>
       <button data-sheet="garage">${svg('garage')}<span>Garage</span></button>
-      <button data-sheet="shop">${svg('shop')}<span>Shop</span></button>
+      <button data-sheet="tuning">${svg('tuning')}<span>Tuning</span></button>
       <button data-sheet="aufgaben">${svg('tasks')}<span>Aufgaben</span><i class="bdot" id="taskdot"></i></button>
       <button data-sheet="liste">${svg('liste')}<span>Bestenliste</span></button>
       <button data-sheet="profil">${svg('profile')}<span>Profil</span></button>
@@ -149,6 +150,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   stage.appendChild(screen);
   let openName = null;
   let carIndex = 0;
+  let tuneCar = null, tuneArea = null;   // zuletzt im Tuning gezeigtes Auto und Bereich
+  let tuneReturn = false, ocatStart = null;
+  let plateCar = null;                    // Kennzeichen-Seite bearbeitet das eigene Kennzeichen dieses Autos (sonst das Profil-Kennzeichen)
   let lbTab = 'week';
 
   // Statistik als Kacheln (eigene oder von anderen aus der Online-Liste)
@@ -187,6 +191,22 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   }
 
   // Ziehen dreht das Auto in der 3D-Vorschau
+  // Auto auf der Drehscheibe in die freie Fläche über der Leiste setzen (die Leiste ist je nach Auto unterschiedlich hoch)
+  function fit3d(body) {
+    const go = () => {
+      const hd = screen.querySelector('header');
+      const pn = body.querySelector('.carpanel');
+      if (!pn || !body.isConnected) return;
+      const top = hd ? hd.getBoundingClientRect().bottom : 0, bot = pn.getBoundingClientRect().top;
+      garage.focus(top, bot);
+      // Platzhalter-Symbol an dieselbe Stelle wie ein Auto
+      const ph = body.querySelector('#phsym');
+      if (ph && ph.offsetParent) ph.style.top = `${top + (bot - top) * 0.46 - ph.offsetParent.getBoundingClientRect().top - 60}px`;
+    };
+    go();
+    requestAnimationFrame(go);
+    setTimeout(go, 320);
+  }
   function dragRotate(st) {
     let px = null;
     st.addEventListener('pointerdown', (e) => { px = e.clientX; garage.dragging = true; try { st.setPointerCapture(e.pointerId); } catch { /* egal */ } });
@@ -211,34 +231,21 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             <div class="carspec" id="carspec"></div>
             <div class="unlock" id="unlock"></div>
             <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="Als Wunschauto markieren">${svg('star', 22)}</button></div>
-            <div class="carlist" id="carlist" role="listbox" aria-label="Alle Fahrzeuge"></div>
           </div>`;
       },
       bind(body) {
         const btn = body.querySelector('#carbtn');
         const wishBtn = body.querySelector('#wishbtn');
-        const list = body.querySelector('#carlist');
         const dec = (n) => String(n).replace('.', ',');
         const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
         const bar = (v, g) => `<div class="ubar"><i style="width:${Math.round(100 * Math.min(1, v / Math.max(1, g)))}%"></i></div>`;
-        const short = (st) => ({ selected: 'Ausgewählt', owned: 'Im Besitz', soon: 'Demnächst', buy: crTxt(st.v.price), cr: crTxt(st.v.price),
-          km: `ab ${fmt(st.v.km)} km`, task: 'Sonderaufgabe', free: 'Freigeschaltet' }[st.status]);
-        const icon = (st) => (st.status === 'selected' ? 'check' : st.status === 'owned' ? 'key' : st.status === 'soon' ? 'clock' : st.status === 'buy' ? 'cart' : st.v.special ? 'star' : 'lock');
-        // komplette Liste unten: alle Autos, Platzhalter neutral
-        const drawList = () => {
-          list.innerHTML = VEHICLES.map((v, i) => {
-            const st = carState(save, v.key);
-            return `<button class="cli ${st.status}${i === carIndex ? ' on' : ''}${save.career.wish === v.key ? ' wish' : ''}" role="option" aria-selected="${i === carIndex}" data-i="${i}">
-                <span class="clic">${svg(icon(st), 15)}</span><b>${esc(v.name)}</b><small>${short(st)}</small></button>`;
-          }).join('');
-        };
         const show = (i, dir) => {
           carIndex = (i + VEHICLES.length) % VEHICLES.length;
           const v = VEHICLES[carIndex];
           const st = carState(save, v.key);
           const c = v.car;
           // 3D nur für eingebaute Autos; Platzhalter bekommen ein neutrales Symbol, kein Ersatzmodell
-          if (c) garage.show(CARS.indexOf(c), dir, selOf(customFor(save, c.key, c.paint)), save.plate);
+          if (c) { garage.show(CARS.indexOf(c), dir, selOf(customFor(save, c.key, c.paint)), plateOf(save, c.key)); garage.lower(steerOf(tuneOf(save, c.key)).lower); }
           else garage.empty();
           body.querySelector('#phsym').hidden = !!c;
           body.querySelector('.carpanel').classList.toggle('sel', st.status === 'selected');
@@ -276,9 +283,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           else { btn.innerHTML = `${svg('star', 18)}Sonderaufgabe`; btn.disabled = true; }
           wishBtn.hidden = st.owned;
           wishBtn.setAttribute('aria-pressed', String(save.career.wish === v.key));
-          drawList();
-          const on = list.querySelector('.cli.on');
-          if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: dir ? 'smooth' : 'auto' });
+          fit3d(body);
         };
         btn.addEventListener('click', () => {
           const v = VEHICLES[carIndex];
@@ -302,7 +307,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           }
         });
         wishBtn.addEventListener('click', () => { setWish(save, VEHICLES[carIndex].key); sound.play('tap', { gain: 0.5 }); refresh(); show(carIndex, 0); });
-        list.addEventListener('click', (e) => { const b = e.target.closest('.cli'); if (b) { const i = Number(b.dataset.i); show(i, i > carIndex ? 1 : -1); sound.play('tap', { gain: 0.4 }); } });
         body.querySelector('.arrow.l').addEventListener('click', () => { show(carIndex - 1, -1); sound.play('tap', { gain: 0.5 }); });
         body.querySelector('.arrow.r').addEventListener('click', () => { show(carIndex + 1, 1); sound.play('tap', { gain: 0.5 }); });
         dragRotate(body.querySelector('#carstage'));
@@ -310,106 +314,211 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         show(carIndex, 1);
       },
     },
-    shop: {
-      title: 'Shop',
+    tuning: {
+      title: 'Tuning',
       body() {
         return `<div class="stagearea" id="carstage"></div>
-          <div class="carpanel shoppanel">
-            <div class="cats" role="tablist">${SHOP_CATS.map((c) => `<button role="tab" data-cat="${c.key}">${c.name}</button>`).join('')}<button role="tab" data-cat="nitro" class="ncat">Nitro</button></div>
-            <div class="swatches" id="swatches"></div>
-            <div class="carname small" id="optname"></div>
-            <button class="carbtn" id="shopbtn"></button>
+          <div class="carpanel shoppanel tunepanel">
+            <div class="carrow tucar">
+              <button class="arrow l" aria-label="Voriges Auto">${svg('left', 22)}</button>
+              <div class="carname small" id="tucar"></div>
+              <button class="arrow r" aria-label="Nächstes Auto">${svg('right', 22)}</button>
+            </div>
+            <div class="cats" role="tablist">${[...TUNE_AREAS.map((a) => [a.key, a.name]), ['optik', 'Optik']].map(([k, n]) => `<button role="tab" data-area="${k}">${n}<sup></sup></button>`).join('')}</div>
+            <div class="tubody" id="tubody"></div>
+            <button class="carbtn" id="tubtn"></button>
           </div>`;
       },
       bind(body) {
-        const car = CARS.find((c) => c.key === save.cars.selected) || CARS[0];
-        const custom = customFor(save, car.key, car.paint);
-        const preview = selOf(custom);                    // was gerade zu sehen ist
-        garage.show(CARS.indexOf(car), 1, preview, save.plate, true);
-        let cat = SHOP_CATS[0];
-        let pick = custom[cat.key].sel;
-        const NCAT = { key: 'nitro', name: 'Nitro' };
-        const PACKS = [{ n: 1, price: NITRO.price }, { n: NITRO.pack, price: NITRO.packPrice }];
-        let pack = PACKS[1];
-        const btn = body.querySelector('#shopbtn');
+        // Tuning gilt je Auto: alle eigenen Autos lassen sich hier durchblättern, ohne die Auswahl zu ändern
+        const owned = () => CARS.filter((c) => save.cars.owned.includes(c.key));
+        // startet beim gewählten Auto; zurück von der Kennzeichen-Seite beim zuletzt getunten
+        let car = CARS.find((c) => c.key === (tuneReturn && tuneCar ? tuneCar : save.cars.selected)) || CARS[0];
+        let area = tuneArea || 'motor';
+        if (tuneReturn) ocatStart = 'plate';
+        tuneReturn = false;
+        let view = null;                          // angezeigte Stufe
+        let ocat = ocatStart || SHOP_CATS[0].key;  // Optik-Bereich (oder 'plate')
+        ocatStart = null;
+        let custom, preview, t, pick;
+        const btn = body.querySelector('#tubtn');
+        const tb = body.querySelector('#tubody');
+        const priceOf = (k) => OPTIK_PRICE[k];
+        const isSel = () => car.key === save.cars.selected;
+        const apply = () => { if (isSel()) onCar(); };
+        const loadCar = (dir) => {
+          custom = customFor(save, car.key, car.paint);
+          preview = selOf(custom);
+          t = tuneOf(save, car.key);
+          tuneCar = car.key;
+          garage.show(CARS.indexOf(car), dir, preview, plateOf(save, car.key), true);
+          garage.lower(steerOf(t).lower);
+          body.querySelector('#tucar').innerHTML = `${esc(car.name)}${isSel() ? '' : ' <small>nicht gewählt</small>'}`;
+          const many = owned().length > 1;
+          body.querySelectorAll('.tucar .arrow').forEach((x) => { x.hidden = !many; });
+          view = null;
+          pick = custom[ocat] ? custom[ocat].sel : null;
+        };
+        const stageBtn = (a, n) => {
+          const s = t[a.key];
+          const cls = n === s.on ? 'inst' : n <= s.lvl ? 'own' : n === s.lvl + 1 ? 'next' : 'lock';
+          const sub = n === s.on ? 'Eingebaut' : n <= s.lvl ? 'Gekauft' : crTxt(a.stages[n - 1].price);
+          return `<button class="stg ${cls}${n === view ? ' on' : ''}" data-n="${n}" aria-pressed="${n === view}"><b>${ROMAN[n]}</b><small>${n === 0 && n !== s.on ? 'Gratis' : sub}</small></button>`;
+        };
+        const effTable = (a, n) => {
+          if (n === 0) return `<p class="tuinfo">Serienzustand: ${esc(a.info.toLowerCase())} gibt es ab Stufe I.</p>`;
+          return `<table class="tueff"><tbody>${effectRows(a.key, car, n).map(([l, x, y]) => `<tr><th>${l}</th><td>${x}</td><td class="to">${y}</td></tr>`).join('')}</tbody></table>`;
+        };
         const render = () => {
-          body.querySelectorAll('.cats button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.cat === cat.key)));
-          const sw = body.querySelector('#swatches');
-          garage.nitroPreview(cat === NCAT);
-          if (cat === NCAT) {
-            // Nitro-Kanister: gelten für alle Autos
-            sw.innerHTML = PACKS.map((p) => `<button class="pack${p === pack ? ' on' : ''}" data-pack="${p.n}">`
-              + `<span class="pn">${p.n}×</span><span class="pc">${crTxt(p.price)}</span>${p.n > 1 ? '<span class="pt">1 gratis</span>' : ''}</button>`).join('');
-            body.querySelector('#optname').textContent = `Im Vorrat: ${save.nitro || 0} · je ${String(NITRO.time).replace('.', ',')} s Schub, Punkte ×${NITRO.scoreMult}`;
-            btn.className = 'carbtn';
-            btn.disabled = false;
-            if (save.coins < pack.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(pack.price - save.coins)}`; btn.disabled = true; }
-            else { btn.innerHTML = `Kaufen ${crTxt(pack.price)}`; btn.classList.add('buy'); }
-            return;
-          }
-          sw.innerHTML = cat.options.map(([k, name, hex]) => {
-            const owned = custom[cat.key].owned.includes(k);
-            const color = hex === null ? 'transparent' : `#${hex.toString(16).padStart(6, '0')}`;
-            return `<button class="sw${k === pick ? ' on' : ''}${hex === null ? ' none' : ''}" data-k="${k}" aria-label="${name}" style="--c:${color}">${owned ? '' : `<span class="lk">${svg('lock', 12)}</span>`}</button>`;
-          }).join('');
-          const opt = optionOf(cat.key, pick);
-          const owned = custom[cat.key].owned.includes(pick);
-          // Vorschau, Besitz und ausgerüstet klar getrennt
-          const state = !owned ? 'Vorschau' : custom[cat.key].sel === pick ? 'Ausgerüstet' : 'Im Besitz';
-          body.querySelector('#optname').textContent = `${cat.name}: ${opt[1]} · ${state}`;
+          body.querySelectorAll('.cats button').forEach((b) => {
+            b.setAttribute('aria-selected', String(b.dataset.area === area));
+            const a = areaOf(b.dataset.area);
+            b.querySelector('sup').textContent = a && t[a.key].on ? ROMAN[t[a.key].on] : '';
+          });
+          garage.nitroPreview(area === 'nitro');
           btn.className = 'carbtn';
           btn.disabled = false;
-          if (owned && custom[cat.key].sel === pick) { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
-          else if (owned) { btn.textContent = 'Auswählen'; btn.classList.add('go'); }
-          else if (save.coins < cat.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(cat.price - save.coins)}`; btn.disabled = true; }
-          else { btn.innerHTML = `Kaufen ${crTxt(cat.price)}`; btn.classList.add('buy'); }
-          preview[cat.key] = pick;
-          garage.preview(preview);
-        };
-        body.querySelector('.cats').addEventListener('click', (e) => {
-          const b = e.target.closest('button[data-cat]');
-          if (!b) return;
-          // Vorschau der anderen Kategorie auf das Gespeicherte zurück
-          if (cat !== NCAT) preview[cat.key] = custom[cat.key].sel;
-          cat = b.dataset.cat === 'nitro' ? NCAT : SHOP_CATS.find((c) => c.key === b.dataset.cat);
-          if (cat !== NCAT) pick = custom[cat.key].sel;
-          render();
-          sound.play('tap', { gain: 0.4 });
-        });
-        body.querySelector('#swatches').addEventListener('click', (e) => {
-          const pb = e.target.closest('button[data-pack]');
-          if (pb) { pack = PACKS.find((p) => p.n === Number(pb.dataset.pack)); render(); sound.play('tap', { gain: 0.4 }); return; }
-          const b = e.target.closest('button[data-k]');
-          if (!b) return;
-          pick = b.dataset.k;
-          render();
-          sound.play('tap', { gain: 0.4 });
-        });
-        btn.addEventListener('click', () => {
-          if (cat === NCAT) {
-            if (save.coins < pack.price) return;
-            save.coins -= pack.price;
-            save.nitro = (save.nitro || 0) + pack.n;
-            writeSave(save);
-            sound.play('coins');
-            refresh();
-            render();
+          if (area !== 'optik') {
+            const a = areaOf(area), s = t[area];
+            if (view === null) view = s.lvl < 3 ? s.lvl + 1 : s.on;
+            garage.lower(steerOf(t, area === 'federung' ? view : t.federung.on).lower);
+            let h = `<div class="stages">${[0, 1, 2, 3].map((n) => stageBtn(a, n)).join('')}</div>${effTable(a, view)}`;
+            if (area === 'nitro') {
+              h += `<div class="tucan"><span>Kanister: <b>${save.nitro || 0}</b> im Vorrat</span>`
+                + `<button class="pk" data-pack="1">1× ${crTxt(NITRO.price)}</button><button class="pk" data-pack="${NITRO.pack}">${NITRO.pack}× ${crTxt(NITRO.packPrice)}</button></div>`;
+            }
+            tb.innerHTML = h;
+            const st = a.stages[view - 1];
+            if (view === s.on) { btn.innerHTML = `${svg('check', 18)}${view ? `Stufe ${ROMAN[view]} eingebaut` : 'Serie eingebaut'}`; btn.classList.add('own'); btn.disabled = true; }
+            else if (view <= s.lvl) { btn.textContent = view ? `Stufe ${ROMAN[view]} einbauen` : 'Serie einbauen'; btn.classList.add('go'); }
+            else if (view > s.lvl + 1) { btn.innerHTML = `${svg('lock', 18)}Erst Stufe ${ROMAN[s.lvl + 1]} kaufen`; btn.disabled = true; }
+            else if (save.coins < st.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(st.price - save.coins)}`; btn.disabled = true; }
+            else { btn.innerHTML = `Stufe ${ROMAN[view]} kaufen · ${crTxt(st.price)}`; btn.classList.add('buy'); }
+            fit3d(body);
             return;
           }
-          const slot = custom[cat.key];
+          // Optik: Lack, Felgen, Tönung, Unterboden (wie bisher je Auto) und eigenes Kennzeichen
+          garage.lower(steerOf(t).lower);
+          const sub = `<div class="chips tusub">${SHOP_CATS.map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}<button data-o="plate" class="${ocat === 'plate' ? 'on' : ''}">Kennzeichen</button></div>`;
+          if (ocat === 'plate') {
+            const own = !!(t.plateBought && t.plate);
+            tb.innerHTML = `${sub}<canvas class="tuplate" id="tuplate" width="1024" height="228" aria-label="Kennzeichen dieses Autos"></canvas>
+              <div class="chips tusub2">${t.plateBought ? `<button data-pl="profil" class="${own ? '' : 'on'}">Profil-Kennzeichen</button><button data-pl="eigen" class="${own ? 'on' : ''}">Eigenes</button>` : ''}</div>
+              <div class="carname small" id="optname">${own ? 'Eigenes Kennzeichen für dieses Auto' : 'Dein Profil-Kennzeichen'}</div>`;
+            drawPlate(tb.querySelector('#tuplate'), plateOf(save, car.key));
+            if (t.plateBought) { btn.textContent = own ? 'Kennzeichen bearbeiten' : 'Eigenes Kennzeichen anlegen'; btn.classList.add('go'); }
+            else if (save.coins < priceOf('plate')) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(priceOf('plate') - save.coins)}`; btn.disabled = true; }
+            else { btn.innerHTML = `Eigenes Kennzeichen · ${crTxt(priceOf('plate'))}`; btn.classList.add('buy'); }
+            fit3d(body);
+            return;
+          }
+          const cat = SHOP_CATS.find((c) => c.key === ocat);
+          tb.innerHTML = `${sub}<div class="swatches" id="swatches">${cat.options.map(([k, name, hex]) => {
+            const ow = custom[cat.key].owned.includes(k);
+            const color = hex === null ? 'transparent' : `#${hex.toString(16).padStart(6, '0')}`;
+            return `<button class="sw${k === pick ? ' on' : ''}${hex === null ? ' none' : ''}" data-k="${k}" aria-label="${name}" style="--c:${color}">${ow ? '' : `<span class="lk">${svg('lock', 12)}</span>`}</button>`;
+          }).join('')}</div><div class="carname small" id="optname"></div>`;
+          const opt = optionOf(cat.key, pick);
+          const ow = custom[cat.key].owned.includes(pick);
+          const stt = !ow ? 'Vorschau' : custom[cat.key].sel === pick ? 'Ausgerüstet' : 'Im Besitz';
+          tb.querySelector('#optname').textContent = `${cat.name}: ${opt[1]} · ${stt}`;
+          if (ow && custom[cat.key].sel === pick) { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
+          else if (ow) { btn.textContent = 'Auswählen'; btn.classList.add('go'); }
+          else if (save.coins < priceOf(cat.key)) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(priceOf(cat.key) - save.coins)}`; btn.disabled = true; }
+          else { btn.innerHTML = `Kaufen · ${crTxt(priceOf(cat.key))}`; btn.classList.add('buy'); }
+          preview[cat.key] = pick;
+          garage.preview(preview);
+          fit3d(body);
+        };
+        const resetPreview = () => { preview = selOf(custom); garage.preview(preview); };
+        body.querySelector('.cats').addEventListener('click', (e) => {
+          const b = e.target.closest('button[data-area]');
+          if (!b) return;
+          area = tuneArea = b.dataset.area;
+          view = null;
+          resetPreview();
+          pick = custom[ocat] ? custom[ocat].sel : null;
+          render();
+          sound.play('tap', { gain: 0.4 });
+        });
+        tb.addEventListener('click', (e) => {
+          const sb = e.target.closest('button[data-n]');
+          if (sb) { view = Number(sb.dataset.n); render(); sound.play('tap', { gain: 0.4 }); return; }
+          const pk = e.target.closest('button[data-pack]');
+          if (pk) {
+            // Nitro-Kanister (gelten für alle Autos), sofort gekauft wie bisher
+            const n = Number(pk.dataset.pack), price = n > 1 ? NITRO.packPrice : NITRO.price;
+            if (save.coins < price) { sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
+            save.coins -= price;
+            save.nitro = (save.nitro || 0) + n;
+            writeSave(save);
+            sound.play('coins');
+            refresh(); render();
+            return;
+          }
+          const ob = e.target.closest('button[data-o]');
+          if (ob) { resetPreview(); ocat = ob.dataset.o; pick = custom[ocat] ? custom[ocat].sel : null; render(); sound.play('tap', { gain: 0.4 }); return; }
+          const pl = e.target.closest('button[data-pl]');
+          if (pl) {
+            if (pl.dataset.pl === 'profil') { delete t.plate; writeSave(save); garage.setPlate(plateOf(save, car.key)); apply(); render(); }
+            else if (!t.plate) { plateCar = car.key; open('plate'); return; }
+            sound.play('tap', { gain: 0.4 });
+            return;
+          }
+          const sw = e.target.closest('button[data-k]');
+          if (sw) { pick = sw.dataset.k; render(); sound.play('tap', { gain: 0.4 }); }
+        });
+        btn.addEventListener('click', () => {
+          if (area !== 'optik') {
+            const a = areaOf(area), s = t[area];
+            if (view <= s.lvl) { if (installStage(save, car.key, area, view)) { sound.play('tap', { gain: 0.6 }); apply(); render(); } return; }
+            if (view !== s.lvl + 1) return;
+            const st = a.stages[view - 1];
+            // Preis und Wirkung vor dem Kauf, abgebucht wird erst nach Bestätigung (einmal)
+            modal(`<div class="buyconf"><h3>${a.name} Stufe ${ROMAN[view]}</h3><p class="bname">${esc(car.name)}</p>${effTable(a, view)}
+                <dl><dt>Preis</dt><dd>${crTxt(st.price)}</dd><dt>Guthaben</dt><dd>${crTxt(save.coins)}</dd><dt>Danach</dt><dd>${crTxt(save.coins - st.price)}</dd></dl>
+                <button class="carbtn buy wide" data-buy>Kaufen und einbauen</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
+              m.querySelector('[data-buy]').addEventListener('click', () => {
+                const ok = buyStage(save, car.key, area);
+                closeModal();
+                if (!ok) return;
+                sound.play('coins');
+                view = t[area].lvl < 3 ? t[area].lvl + 1 : t[area].on;
+                refresh(); apply(); render();
+              });
+            });
+            return;
+          }
+          if (ocat === 'plate') {
+            if (!t.plateBought) { if (!buyPlate(save, car.key)) return; sound.play('coins'); refresh(); }
+            plateCar = car.key;
+            open('plate');
+            return;
+          }
+          const slot = custom[ocat];
           if (!slot.owned.includes(pick)) {
-            if (save.coins < cat.price) return;
-            save.coins -= cat.price;
+            const price = priceOf(ocat);
+            if (save.coins < price) return;
+            save.coins -= price;
             slot.owned.push(pick);
             sound.play('coins');
           } else sound.play('tap', { gain: 0.6 });
           slot.sel = pick;
           writeSave(save);
-          refresh();
-          onCar();
-          render();
+          refresh(); apply(); render();
         });
+        const flip = (d) => {
+          const list = owned();
+          if (list.length < 2) return;
+          car = list[(list.indexOf(car) + d + list.length) % list.length];
+          loadCar(d); render();
+          sound.play('tap', { gain: 0.5 });
+        };
+        body.querySelector('.tucar .arrow.l').addEventListener('click', () => flip(-1));
+        body.querySelector('.tucar .arrow.r').addEventListener('click', () => flip(1));
         dragRotate(body.querySelector('#carstage'));
+        if (!save.cars.owned.includes(car.key)) car = CARS.find((c) => c.key === save.cars.selected) || CARS[0];
+        loadCar(1);
         render();
       },
     },
@@ -435,7 +544,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           </div>`;
       },
       bind(body) {
-        const p = { ...save.plate };
+        // eigenes Kennzeichen eines Autos (aus dem Tuning) oder das Profil-Kennzeichen
+        const forCar = plateCar;
+        const cur = forCar ? plateOf(save, forCar) : save.plate;
+        const p = { ...cur };
+        if (forCar) {
+          body.querySelector('#pfree').textContent = 'Nur für dieses Auto. Dein Profil-Kennzeichen in der Bestenliste bleibt gleich.';
+          const back = el(`<button class="carbtn wide" id="pback">Zurück zum Tuning</button>`);
+          body.querySelector('#psave').after(back);
+          back.addEventListener('click', () => { tuneReturn = true; open('tuning'); });
+        }
         const canvas = body.querySelector('#platebig');
         const code = body.querySelector('#pcode'), let_ = body.querySelector('#plet'), num = body.querySelector('#pnum');
         const err = body.querySelector('#perr'), saveBtn = body.querySelector('#psave');
@@ -448,9 +566,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           const msg = checkPlate(p, codes);
           err.textContent = msg;
           body.querySelector('#pcodename').textContent = codes.get(p.code) || '';
-          const same = p.country === save.plate.country && p.code === save.plate.code && p.letters === save.plate.letters && p.number === save.plate.number;
+          const same = p.country === cur.country && p.code === cur.code && p.letters === cur.letters && p.number === cur.number && !(forCar && !tuneOf(save, forCar).plate);
           saveBtn.disabled = !!msg || same || taken;
-          saveBtn.textContent = same && !msg ? 'Ist dein Kennzeichen' : taken ? 'Schon vergeben' : 'Übernehmen';
+          saveBtn.textContent = same && !msg ? (forCar ? 'Hängt an diesem Auto' : 'Ist dein Kennzeichen') : taken ? 'Schon vergeben' : 'Übernehmen';
           garage.setPlate(p);
           if (!msg && !same) checkFree();
         };
@@ -498,6 +616,18 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         });
         saveBtn.addEventListener('click', async () => {
           if (!codes || checkPlate(p, codes) || taken) return;
+          if (forCar) {
+            // nur lokal am Auto; online bleibt das Profil-Kennzeichen
+            const tt = tuneOf(save, forCar);
+            if (!tt.plateBought) return;
+            tt.plate = { ...p };
+            writeSave(save);
+            if (forCar === save.cars.selected) onCar();
+            sound.play('exit', { gain: 0.6 });
+            tuneReturn = true;
+            open('tuning');
+            return;
+          }
           if (save.profile.name && navigator.onLine) {
             try {
               const ok = await claimPlate(save, p);
@@ -656,7 +786,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             msg.textContent = 'Gespeichert – du bist in der Online-Bestenliste';
           } catch { msg.textContent = 'Gespeichert – wird hochgeladen, sobald du online bist'; }
         });
-        body.querySelector('#pplatebtn').addEventListener('click', () => open('plate'));
+        body.querySelector('#pplatebtn').addEventListener('click', () => { plateCar = null; open('plate'); });
         body.querySelector('#psettings').addEventListener('click', () => open('settings'));
       },
     },
@@ -706,8 +836,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     const s = screens[name];
     openName = name;
     garage.nitroPreview(false);
-    screen.className = `open s-${name}${name === 'garage' || name === 'shop' ? ' view3d' : ''}`;
-    screen.querySelector('.hc').hidden = !(name === 'garage' || name === 'shop');
+    if (name !== 'plate') plateCar = null;
+    screen.className = `open s-${name}${name === 'garage' || name === 'tuning' ? ' view3d' : ''}`;
+    screen.querySelector('.hc').hidden = !(name === 'garage' || name === 'tuning');
     stage.classList.add('menu');
     $('#screentitle').textContent = s.title;
     $('#scoins').textContent = fmt(save.coins);
@@ -715,7 +846,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     body.innerHTML = s.body();
     onOpen(name);
     if (s.bind) s.bind(body);
-    const tab = name === 'plate' || name === 'settings' ? 'profil' : name;
+    const tab = name === 'plate' ? (plateCar ? 'tuning' : 'profil') : name === 'settings' ? 'profil' : name;
     bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === tab));
   }
   function close() {

@@ -1,10 +1,10 @@
-// Optik aus dem Shop: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert.
+// Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor } from './cars.js?v=20261216022839';
+import { recolor } from './cars.js?v=20261216024016';
 
 export const SHOP_CATS = [
   {
-    key: 'paint', name: 'Lack', price: 200,
+    key: 'paint', name: 'Lack', price: 1500,
     options: [
       ['blau', 'Autobahnblau', 0x2b5fae], ['weiss', 'Polarweiß', 0xececea], ['schwarz', 'Schwarz', 0x141619],
       ['silber', 'Silber', 0xb4b9bf], ['nardo', 'Nardograu', 0x7d8287], ['rot', 'Rot', 0xb3141c],
@@ -13,18 +13,18 @@ export const SHOP_CATS = [
     ],
   },
   {
-    key: 'rims', name: 'Felgen', price: 300,
+    key: 'rims', name: 'Felgen', price: 3000,
     options: [
       ['silber', 'Silber', 0xb9c0c7], ['schwarz', 'Schwarz', 0x1d1f22], ['gold', 'Gold', 0xc9a24a],
       ['chrom', 'Chrom', 0xeef1f4], ['bronze', 'Bronze', 0x8a6a45], ['weiss', 'Weiß', 0xf0f0ee],
     ],
   },
   {
-    key: 'tint', name: 'Tönung', price: 400,
+    key: 'tint', name: 'Tönung', price: 1000,
     options: [['keine', 'Keine', 0x40505e], ['leicht', 'Leicht', 0x2a3540], ['mittel', 'Mittel', 0x161d24], ['limo', 'Limo', 0x050607]],
   },
   {
-    key: 'glow', name: 'Unterboden', price: 800,
+    key: 'glow', name: 'Unterboden', price: 4000,
     options: [['aus', 'Aus', null], ['blau', 'Blau', 0x2f7bff], ['rot', 'Rot', 0xff2a3a], ['gruen', 'Grün', 0x22ff77], ['lila', 'Lila', 0xb04bff], ['weiss', 'Weiß', 0xffffff]],
   },
 ];

@@ -1,10 +1,10 @@
 // Dein Auto: folgt dem Finger frei über alle Spuren und den Standstreifen.
 // Es zieht nicht sprunghaft hinterher, sondern wie ein echtes Auto: gedämpft, mit begrenzter
 // Quergeschwindigkeit, schräg in Fahrtrichtung und mit leichter Seitenneigung.
-import { ROAD, STEER } from './config.js?v=20261216022839';
-import { repairCar } from './damage.js?v=20261216022839';
-import { buildCar, setBlinker } from './cars.js?v=20261216022839';
-import { laneX, RAIL_INNER } from './world.js?v=20261216022839';
+import { ROAD, STEER } from './config.js?v=20261216024016';
+import { repairCar } from './damage.js?v=20261216024016';
+import { buildCar, setBlinker } from './cars.js?v=20261216024016';
+import { laneX, RAIL_INNER } from './world.js?v=20261216024016';
 
 export class Player {
   constructor(scene) {
@@ -70,17 +70,19 @@ export class Player {
       return;
     }
     // gedämpft folgen, Quergeschwindigkeit und -beschleunigung begrenzt
-    const k = STEER.stiffness;
+    // Lenkwerte mit Tuning (Handling, Federung); ohne Tuning die Serienwerte aus config.js
+    const T = this.tune || STEER;
+    const k = T.stiffness;
     const c = 2 * Math.sqrt(k) * STEER.damping;
     let ax = k * (this.targetX - this.x) - c * this.vx;
-    ax = Math.max(-STEER.maxLatAccel, Math.min(STEER.maxLatAccel, ax));
-    this.vx = Math.max(-STEER.maxLatSpeed, Math.min(STEER.maxLatSpeed, this.vx + ax * dt));
+    ax = Math.max(-T.maxLatAccel, Math.min(T.maxLatAccel, ax));
+    this.vx = Math.max(-T.maxLatSpeed, Math.min(T.maxLatSpeed, this.vx + ax * dt));
     this.x += this.vx * dt;
     this.ax += (ax - this.ax) * (1 - Math.exp(-10 * dt));   // geglättet für die Neigung
 
     const fwd = Math.max(speed, 8);
-    this.yaw = -Math.atan2(this.vx, fwd) * STEER.yawFactor;
-    const roll = Math.max(-0.06, Math.min(0.06, this.ax * STEER.rollFactor));
+    this.yaw = -Math.atan2(this.vx, fwd) * T.yawFactor;
+    const roll = Math.max(-0.06, Math.min(0.06, this.ax * T.rollFactor));
 
     this.car.group.position.x = this.x;
     this.car.group.rotation.y = this.yaw;

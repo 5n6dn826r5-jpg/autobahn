@@ -1,34 +1,35 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216022839';
-import { vfOf } from './ghost.js?v=20261216022839';
-import { createWorld, laneX } from './world.js?v=20261216022839';
-import { Player } from './player.js?v=20261216022839';
-import { Traffic } from './traffic.js?v=20261216022839';
-import { ChaseCamera } from './camera.js?v=20261216022839';
-import { createInput } from './input.js?v=20261216022839';
-import { Features } from './features.js?v=20261216022839';
-import { Score } from './scoring.js?v=20261216022839';
-import { Police } from './police.js?v=20261216022839';
-import { Particles } from './particles.js?v=20261216022839';
-import { damageCar, repairCar } from './damage.js?v=20261216022839';
-import { RAIL_INNER } from './world.js?v=20261216022839';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216022839';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216022839';
-import { createAdmin } from './admin.js?v=20261216022839';
-import { applyCustom } from './custom.js?v=20261216022839';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216022839';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216022839';
-import { finishRun, refreshMissions } from './missions.js?v=20261216022839';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216022839';
-import { Tacho } from './tacho.js?v=20261216022839';
-import { Weather } from './weather.js?v=20261216022839';
-import { createUI } from './ui.js?v=20261216022839';
-import { Overlay } from './overlay.js?v=20261216022839';
-import { Skidmarks } from './skidmarks.js?v=20261216022839';
-import { Garage, carByKey } from './garage.js?v=20261216022839';
-import { Sound } from './audio.js?v=20261216022839';
-import { Music } from './music.js?v=20261216022839';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216024016';
+import { vfOf } from './ghost.js?v=20261216024016';
+import { createWorld, laneX } from './world.js?v=20261216024016';
+import { Player } from './player.js?v=20261216024016';
+import { Traffic } from './traffic.js?v=20261216024016';
+import { ChaseCamera } from './camera.js?v=20261216024016';
+import { createInput } from './input.js?v=20261216024016';
+import { Features } from './features.js?v=20261216024016';
+import { Score } from './scoring.js?v=20261216024016';
+import { Police } from './police.js?v=20261216024016';
+import { Particles } from './particles.js?v=20261216024016';
+import { damageCar, repairCar } from './damage.js?v=20261216024016';
+import { RAIL_INNER } from './world.js?v=20261216024016';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216024016';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216024016';
+import { createAdmin } from './admin.js?v=20261216024016';
+import { applyCustom } from './custom.js?v=20261216024016';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216024016';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216024016';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216024016';
+import { finishRun, refreshMissions } from './missions.js?v=20261216024016';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216024016';
+import { Tacho } from './tacho.js?v=20261216024016';
+import { Weather } from './weather.js?v=20261216024016';
+import { createUI } from './ui.js?v=20261216024016';
+import { Overlay } from './overlay.js?v=20261216024016';
+import { Skidmarks } from './skidmarks.js?v=20261216024016';
+import { Garage, carByKey } from './garage.js?v=20261216024016';
+import { Sound } from './audio.js?v=20261216024016';
+import { Music } from './music.js?v=20261216024016';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -97,10 +98,16 @@ const garage = new Garage(scene.environment);
 function applyPlayerCar() {
   const c = carByKey(save.cars.selected);
   const sel = selOf(customFor(save, c.key, c.paint));
-  player.setCar(c.shape, (car) => { applyCustom(car, sel); setPlate(car, save.plate); attachNitro(car); });
-  state.car = c;
-  state.vmax = c.vmax;
-  tacho.setCar(c);
+  // Tuning des Autos: Motor (Beschleunigung, Vmax), Federung und Handling (Lenkung, Karosserie), Nitro
+  const t = tuneOf(save, c.key);
+  const tc = tunedCar(c, t);
+  const st = steerOf(t);
+  player.setCar(c.shape, (car) => { applyCustom(car, sel); setPlate(car, plateOf(save, c.key)); attachNitro(car); lowerCar(car, st.lower); });
+  player.tune = st;
+  state.nitroCfg = nitroOf(t);
+  state.car = tc;
+  state.vmax = tc.vmax;
+  tacho.setCar(tc);
 }
 loadSignFont().then(() => { applyPlayerCar(); requestAnimationFrame(prewarm); });
 refreshMissions(save);
@@ -220,6 +227,7 @@ const state = {
   vmax: carByKey(save.cars.selected).vmax,
   nitroT: 0,             // verbleibende Nitro-Zeit (s)
   nitroK: 0,             // Stärke der Flammen und Effekte (geglättet)
+  nitroCfg: nitroOf(null), // Nitro-Werte des Autos (mit Tuning, setzt applyPlayerCar)
 };
 
 // Nitro: ein Kanister = NITRO.time Sekunden mehr Schub, Punkte ×2
@@ -230,11 +238,11 @@ function refreshNitro() {
 }
 function fireNitro() {
   if (state.mode !== 'run' || state.nitroT > 0 || ui.sheetOpen || ui.resultOpen) return;
-  if ((save.nitro || 0) <= 0) { banner('Kein Nitro – im Shop kaufen'); sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
+  if ((save.nitro || 0) <= 0) { banner('Kein Nitro – im Tuning kaufen'); sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
   save.nitro--;
   writeSave(save);
   state.runNitro = (state.runNitro || 0) + 1;
-  state.nitroT = NITRO.time;
+  state.nitroT = state.nitroCfg.time;
   credits.nitroReset();
   score.nitro = NITRO.scoreMult;
   score.render();
@@ -733,9 +741,10 @@ function step(dt) {
     let aMul = 1;
     if (state.nitroT > 0) {
       state.nitroT = Math.max(0, state.nitroT - dt);
-      lim *= 1 + NITRO.overVmax;
-      target = Math.min(lim, target + kmh(NITRO.plusKmh));
-      aMul = NITRO.accelMult;
+      const N = state.nitroCfg;
+      lim *= 1 + N.overVmax;
+      target = Math.min(lim, target + kmh(N.plusKmh));
+      aMul = N.accelMult;
       if (state.nitroT === 0) nitroEnd();
     }
     if (state.speed < target) {
@@ -861,7 +870,7 @@ const mainLoop = () => {
   }
   // Vollbild-Menü offen: Spiel pausiert; in der Garage läuft nur die 3D-Vorschau
   if (ui.screen) {
-    if (ui.screen === 'garage' || ui.screen === 'shop') {
+    if (ui.screen === 'garage' || ui.screen === 'tuning') {
       garage.update(real);
       renderer.render(garage.scene, garage.cam);
     }
@@ -898,7 +907,7 @@ const mainLoop = () => {
 
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
   if (state.mode !== 'idle') tacho.update(state.speed * 3.6, state.nitroT > 0, real);
-  if (state.nitroT > 0) hud.nitroRing.setAttribute('stroke-dashoffset', (1000 * (1 - state.nitroT / NITRO.time)).toFixed(0));
+  if (state.nitroT > 0) hud.nitroRing.setAttribute('stroke-dashoffset', (1000 * (1 - state.nitroT / state.nitroCfg.time)).toFixed(0));
   if (pol.bannerT > 0) { pol.bannerT -= real; if (pol.bannerT <= 0) hud.banner.classList.remove('show'); }
   overlay.update(real, frac, state.mode === 'run');
   // Ton darf nie das Zeichnen verhindern

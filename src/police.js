@@ -1,10 +1,10 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar, setBlinker } from './cars.js?v=20261216022839';
-import { damageCar, repairCar } from './damage.js?v=20261216022839';
-import { RAIL_INNER, laneX } from './world.js?v=20261216022839';
-import { vfOf } from './ghost.js?v=20261216022839';
+import { buildCar, setBlinker } from './cars.js?v=20261216024016';
+import { damageCar, repairCar } from './damage.js?v=20261216024016';
+import { RAIL_INNER, laneX } from './world.js?v=20261216024016';
+import { vfOf } from './ghost.js?v=20261216024016';
 
 const BLUE_ON = new THREE.MeshStandardMaterial({ color: 0x2a6bff, emissive: 0x1a5bff, emissiveIntensity: 4 });
 const BLUE_OFF = new THREE.MeshStandardMaterial({ color: 0x0d2a66, roughness: 0.3 });

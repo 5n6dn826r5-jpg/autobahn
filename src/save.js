@@ -1,11 +1,11 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261216022839';
-import { defaultCustom } from './custom.js?v=20261216022839';
+import { randomPlate } from './plates.js?v=20261216024016';
+import { defaultCustom } from './custom.js?v=20261216024016';
 
 const KEY = 'autobahn.save';
-const VERSION = 3;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto)
+const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
 const NITRO_GIFT = 3;       // Kanister zum Ausprobieren (auch für alte Spielstände)
 
 // Statistik fürs Profil (Zähler, alle Zahlen)
@@ -35,6 +35,7 @@ function fresh() {
     mode: 'klassisch',                          // zuletzt gewählter Spielmodus
     modes: { geister: freshMode() },            // eigene Rekorde je weiterem Modus (klassisch: best, runs, stats wie bisher)
     career: null,                               // Karriere (career.js legt sie an und bringt sie auf Stand)
+    tuning: {},                                 // je Auto: Motor, Federung, Handling, Nitro (gekauft/eingebaut), eigenes Kennzeichen
   };
 }
 
@@ -71,6 +72,7 @@ function migrate(d) {
       selected: typeof d.cars?.selected === 'string' ? d.cars.selected : 'golf',
     },
     custom: d.custom && typeof d.custom === 'object' ? d.custom : {},
+    tuning: d.tuning && typeof d.tuning === 'object' ? d.tuning : {},
     nitro: Number.isFinite(d.nitro) ? Math.max(0, Math.min(999, Math.floor(d.nitro))) : NITRO_GIFT,
     stats: Object.fromEntries(STAT_KEYS.map((k) => [k, Number.isFinite(d.stats?.[k]) ? d.stats[k] : 0])),
     carRuns: d.carRuns && typeof d.carRuns === 'object' ? d.carRuns : {},

@@ -1,7 +1,8 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
+import { lowerCar } from './tuning.js?v=20261216024016';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216022839';
-import { applyCustom } from './custom.js?v=20261216022839';
+import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216024016';
+import { applyCustom } from './custom.js?v=20261216024016';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -110,9 +111,18 @@ export class Garage {
     const el = THREE.MathUtils.degToRad(17);
     this.cam.position.set(0, Math.sin(el) * d + 0.7, Math.cos(el) * d);
     this.cam.lookAt(0, 0.7, 0);
-    // Auto über die Bildmitte schieben, unten ist Platz für Name und Knopf
+    // Auto in die freie Fläche zwischen Kopfzeile und Leiste unten schieben (misst die UI, sonst 40 % Bildhöhe)
     const h = this.h || 800, w = this.w || 400;
-    this.cam.setViewOffset(w, h, 0, h * 0.1, w, h);
+    const free = this.fBot - this.fTop;
+    const y = free > 80 ? this.fTop + free * 0.46 : h * 0.4;
+    this.cam.setViewOffset(w, h, 0, h / 2 - y, w, h);
+  }
+
+  /** freie Fläche für das Auto (Bildschirm-Pixel von oben) */
+  focus(top, bottom) {
+    if (Math.abs((this.fTop || 0) - top) < 1 && Math.abs((this.fBot || 0) - bottom) < 1) return;
+    this.fTop = top; this.fBot = bottom;
+    this.frame();
   }
 
   /** Auto i auf die Scheibe stellen; sel = Optik, plate = Kennzeichen */
@@ -149,14 +159,17 @@ export class Garage {
     this.index = -1;
   }
 
-  /** Optik live ändern (Shop) */
+  /** Optik live ändern (Tuning: Optik) */
   preview(sel) {
     if (this.car && CARS[this.index].model) applyCustom(this.car, sel);
   }
 
   setPlate(p) { if (this.car) setPlate(this.car, p); }
 
-  /** Shop: Nitro-Flammen an den Endrohren zeigen */
+  /** Tieferlegung (Tuning: Federung) auf der Drehscheibe zeigen */
+  lower(m) { if (this.car && this.index >= 0 && CARS[this.index].model) lowerCar(this.car, m); }
+
+  /** Tuning: Nitro-Flammen an den Endrohren zeigen */
   nitroPreview(on) {
     this.nitroOn = on;
     if (!on && this.car && this.car.nitro) setNitro(this.car, 0, 0);
