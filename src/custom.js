@@ -1,7 +1,7 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor } from './cars.js?v=20261216171207';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216171207';
+import { recolor } from './cars.js?v=20261216173948';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216173948';
 
 export const SHOP_CATS = [
   {
@@ -42,7 +42,7 @@ export function defaultCustom(paintKey = 'blau') {
 
 export const optionOf = (cat, key) => SHOP_CATS.find((c) => c.key === cat).options.find((o) => o[0] === key);
 
-/** neue Optik-Felder ergänzen und alte Käufe übernehmen (fx = freier Lack, paintUnlock, wheels, stickers) */
+/** neue Optik-Felder ergänzen und alte Käufe übernehmen (fx = freier Lack, paintUnlock, stickers) */
 export function normalizeOptik(c, factoryKey) {
   if (c.fx === undefined) {
     // vor der freien Lackwahl gekaufter Lack: als freier Lack übernehmen (Farbe + bisherige Oberfläche)
@@ -53,9 +53,6 @@ export function normalizeOptik(c, factoryKey) {
   c.paintUnlock = !!c.paintUnlock;
   c.fx = sanitizeFx(c.fx);
   if (!c.fx && c.paint) c.paint.sel = factoryKey;
-  if (!c.wheels || typeof c.wheels !== 'object') c.wheels = {};
-  c.wheels.owned = Array.isArray(c.wheels.owned) ? [...new Set(c.wheels.owned.filter((x) => typeof x === 'string'))] : [];
-  if (typeof c.wheels.mounted !== 'string' || (c.wheels.mounted !== 'serie' && !c.wheels.owned.includes(c.wheels.mounted))) c.wheels.mounted = 'serie';
   c.stickers = sanitizeStickers(c.stickers);
   return c;
 }

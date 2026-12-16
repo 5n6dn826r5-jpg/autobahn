@@ -1,12 +1,11 @@
-// HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Felgen, Sticker.
+// HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216171207';
-import { selOf } from './save.js?v=20261216171207';
-import { PAINT_PRICE, FINISHES, WHEELS, RIM_PRICE, wheelState, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261216171207';
+import { optionOf } from './custom.js?v=20261216173948';
+import { selOf } from './save.js?v=20261216173948';
+import { PAINT_PRICE, FINISHES, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261216173948';
 
 const I = {
-  rim: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6V3.2M14.3 11.3l6-2M13.4 14l3.8 5.2M10.6 14l-3.8 5.2M9.7 11.3l-6-2"/>',
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
   redo: '<path d="M15 7l4.5 4.5L15 16"/><path d="M19 11.5h-9a5 5 0 0 0 0 10h2"/>',
   rotl: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 3.5v4h4"/>',
@@ -44,7 +43,6 @@ export function createOptikUI(h) {
   const { save, garage, crTxt, esc, svg, modal, closeModal, sound, writeSave } = h;
   let car = null, cust = null, saved = null, draft = null;
   let hsv = { h: 0, s: 0, v: 0 }, pearlHsv = { h: 215, s: 0.6, v: 1 };
-  let rimPick = null;                        // Felgenfarbe in der Vorschau
   let mode = 'drehen', armed = null, sel = -1, stCat = 'nummer';
   let hist = [], fut = [];
   let tb = null, btn = null, tab = 'lack';
@@ -53,7 +51,7 @@ export function createOptikUI(h) {
   const factoryHex = () => optionOf('paint', car.paint)[2];
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(saved);
   const needsPay = () => !!draft.fx && !cust.paintUnlock && JSON.stringify(draft.fx) !== JSON.stringify(saved.fx);
-  const previewSel = () => ({ ...selOf(cust), paint: car.paint, fx: draft.fx, stickers: draft.stickers, rims: rimPick || cust.rims.sel });
+  const previewSel = () => ({ ...selOf(cust), paint: car.paint, fx: draft.fx, stickers: draft.stickers });
   const preview = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => garage.preview(previewSel())); };
 
   function enter(c, cu) {
@@ -62,13 +60,13 @@ export function createOptikUI(h) {
     draft = clone(saved);
     hsv = hexToHsv(draft.fx ? draft.fx.hex : factoryHex());
     if (draft.fx) pearlHsv = hexToHsv(draft.fx.pearl);
-    hist = []; fut = []; sel = -1; armed = null; rimPick = null;
+    hist = []; fut = []; sel = -1; armed = null;
   }
   /** Optik verlassen (anderer Bereich, anderes Auto, Menü zu): ohne Übernahme gilt wieder der gespeicherte Stand */
   function leave() {
     if (!car) return;
     cancelAnimationFrame(raf);
-    draft = clone(saved); rimPick = null; sel = -1; armed = null; mode = 'drehen';
+    draft = clone(saved); sel = -1; armed = null; mode = 'drehen';
     garage.preview(selOf(cust));
     garage.resetView();
   }
@@ -79,7 +77,6 @@ export function createOptikUI(h) {
     tb = target; btn = button; tab = which;
     garage.hold = true;
     if (tab === 'lack') renderPaint();
-    else if (tab === 'felgen') renderWheels();
     else renderStickers();
     setButton();
     h.fit3d();
@@ -87,15 +84,6 @@ export function createOptikUI(h) {
 
   function setButton() {
     btn.className = 'carbtn'; btn.disabled = false;
-    if (tab === 'felgen') {
-      const pick = rimPick || cust.rims.sel;
-      const ow = cust.rims.owned.includes(pick);
-      if (ow && cust.rims.sel === pick) { btn.innerHTML = `${svg('check', 18)}Felgenfarbe montiert`; btn.classList.add('own'); btn.disabled = true; }
-      else if (ow) { btn.textContent = 'Felgenfarbe montieren'; btn.classList.add('go'); }
-      else if (save.coins < RIM_PRICE) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(RIM_PRICE - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Felgenfarbe kaufen · ${crTxt(RIM_PRICE)}`; btn.classList.add('buy'); }
-      return;
-    }
     if (!dirty()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; return; }
     if (needsPay()) {
       if (save.coins < PAINT_PRICE) { btn.innerHTML = `${svg('lock', 18)}Freie Lackwahl · noch ${crTxt(PAINT_PRICE - save.coins)}`; btn.disabled = true; }
@@ -198,33 +186,6 @@ export function createOptikUI(h) {
         ? `${svg('check', 14)} Freie Lackwahl für dieses Auto freigeschaltet – alle Farben und Oberflächen gratis.`
         : `Freie Lackwahl: einmalig ${crTxt(PAINT_PRICE)} für dieses Auto, danach alle Farben und Oberflächen gratis. Werkslack ist immer kostenlos. Guthaben: ${crTxt(save.coins)}`;
     }
-  }
-
-  // ---------------------------------------------------------------- Felgen
-  function renderWheels() {
-    const rims = SHOP_CATS.find((c) => c.key === 'rims');
-    const pick = rimPick || cust.rims.sel;
-    tb.innerHTML = `<div class="osec"><div class="oh">Montiert</div>
-        <div class="wmount"><span class="wic">${ic('rim', 30)}</span><span class="wn"><b>Serienfelge</b><small>Werksrad dieses Autos · kostenlos</small></span><span class="wst on">${svg('check', 14)}Montiert</span></div></div>
-      <div class="osec"><div class="oh">Farbe der Serienfelge</div>
-        <div class="swatches">${rims.options.map(([k, name, hx]) => `<button class="sw${k === pick ? ' on' : ''}" data-rim="${k}" aria-label="${name}" style="--c:${hex6(hx)}">${cust.rims.owned.includes(k) ? '' : `<span class="lk">${svg('lock', 12)}</span>`}</button>`).join('')}</div>
-        <div class="carname small">${esc(optionOf('rims', pick)[1])} · ${cust.rims.sel === pick ? 'montiert' : cust.rims.owned.includes(pick) ? 'im Besitz' : `Vorschau · ${crTxt(RIM_PRICE)}`}</div></div>
-      <div class="osec"><div class="oh">Tuning-Felgen <small>Katalog für alle Autos</small></div>
-        <div class="wgrid">${WHEELS.map((w) => {
-          const st = wheelState(cust, car.key, w.id);
-          return `<button class="wcard${st === 'soon' ? ' soon' : ''}" data-wheel="${w.id}"><span class="wic">${ic('rim', 34)}</span><b>${esc(w.name)}</b>
-            <small>${st === 'soon' ? 'Demnächst verfügbar' : st === 'nofit' ? 'Passt nicht' : st === 'mounted' ? 'Montiert' : st === 'owned' ? 'Im Besitz' : crTxt(w.price)}</small>
-            ${st === 'soon' ? `<em>geplant ${crTxt(w.price)}</em>` : ''}</button>`;
-        }).join('')}</div></div>`;
-  }
-  function wheelInfo(id) {
-    const w = WHEELS.find((x) => x.id === id);
-    // nur Information: keine Vorschau, kein Kauf, keine Montage
-    modal(`<div class="buyconf"><h3>${esc(w.name)}</h3><p class="bname">Tuning-Felge · Demnächst verfügbar</p>
-      <div class="wbig">${ic('rim', 84)}</div>
-      <p class="tuinfo">${esc(w.info)}.</p>
-      <dl><dt>Status</dt><dd>Demnächst verfügbar</dd><dt>Geplanter Preis</dt><dd>${crTxt(w.price)}</dd><dt>Passende Größen</dt><dd>nach Prüfung am Fahrzeug</dd></dl>
-      <button class="carbtn wide" data-close>Schließen</button></div>`);
   }
 
   // ---------------------------------------------------------------- Sticker
@@ -335,10 +296,6 @@ export function createOptikUI(h) {
     const fin = t.closest('[data-fin]');
     if (fin) { ensureFx(); draft.fx.finish = fin.dataset.fin; if (draft.fx.finish === 'perl' && !draft.fx.pearl) draft.fx.pearl = hsvToHex(pearlHsv.h, pearlHsv.s, 1); syncPaint(); preview(); setButton(); sound.play('tap', { gain: 0.4 }); return true; }
     if (t.closest('[data-werk]')) { draft.fx = null; hsv = hexToHsv(factoryHex()); syncPaint(); preview(); setButton(); sound.play('tap', { gain: 0.4 }); return true; }
-    const rim = t.closest('[data-rim]');
-    if (rim) { rimPick = rim.dataset.rim; preview(); renderWheels(); setButton(); sound.play('tap', { gain: 0.4 }); return true; }
-    const wh = t.closest('[data-wheel]');
-    if (wh) { wheelInfo(wh.dataset.wheel); sound.play('tap', { gain: 0.4 }); return true; }
     const md = t.closest('[data-mode]');
     if (md) { mode = md.dataset.mode; if (mode === 'drehen') armed = null; renderStickers(); sound.play('tap', { gain: 0.4 }); return true; }
     const cat = t.closest('[data-stcat]');
@@ -367,15 +324,6 @@ export function createOptikUI(h) {
     garage.preview(previewSel());
   }
   function button() {
-    if (tab === 'felgen') {
-      const pick = rimPick || cust.rims.sel;
-      if (cust.rims.owned.includes(pick)) { cust.rims.sel = pick; writeSave(save); rimPick = null; sound.play('tap', { gain: 0.6 }); h.onApply(); renderWheels(); setButton(); return; }
-      confirmBuy(`Felgenfarbe ${esc(optionOf('rims', pick)[1])}`, RIM_PRICE, () => {
-        if (save.coins < RIM_PRICE || cust.rims.owned.includes(pick)) return false;
-        save.coins -= RIM_PRICE; cust.rims.owned.push(pick); cust.rims.sel = pick; rimPick = null; writeSave(save); return true;
-      }, () => { renderWheels(); setButton(); });
-      return;
-    }
     if (!dirty()) return;
     if (needsPay()) {
       confirmBuy('Freie Lackwahl', PAINT_PRICE, () => {

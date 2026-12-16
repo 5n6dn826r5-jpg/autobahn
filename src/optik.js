@@ -1,11 +1,10 @@
-// HIGHWAY OVERDOSE – Optik: freie Lackierung (5 Oberflächen), Felgenkatalog (Platzhalter), 3D-Sticker.
+// HIGHWAY OVERDOSE – Optik: freie Lackierung (5 Oberflächen), 3D-Sticker.
 // Alles wird je Fahrzeug-ID im Spielstand unter custom[<id>] gespeichert (siehe custom.js normalizeOptik):
 //   fx: { hex, finish, pearl, amt } | null (= Werkslack) · paintUnlock: bool (1.500 CR einmal je Auto)
-//   wheels: { owned: [...], mounted: 'serie' } · stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
+//   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261216171207';
-import { MODELS } from './marken.js?v=20261216171207';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261216173948';
 
 // ------------------------------------------------------------------ Lack
 export const PAINT_PRICE = 1500;
@@ -65,56 +64,6 @@ export function applyPaintFx(car, fx) {
   if (m.userData.finish !== f) { m.userData.finish = f; m.needsUpdate = true; }
   car.meshes.paint.material = m;
   if (car.popups) for (const p of car.popups.pivots) p.children[0].material = m;
-}
-
-// ------------------------------------------------------------------ Felgen (Katalog)
-// Tuning-Designs: sichtbarer Name ist fiktiv; ref = Vorbild, nur intern zur Zuordnung der späteren Blender-Datei.
-// status: 'geplant' (Platzhalter, nicht kaufbar) → erst 'aktiv', wenn die Datei geliefert, geprüft und bewusst freigegeben ist.
-// sizes: vorbereitete Größen (Zoll × Breite); fits: je Auto geprüfte Größen vorne/hinten – leer = nirgends passend.
-export const RIM_PRICE = 3000;
-export const WHEELS = [
-  { id: 'shiden-6r', name: 'Shiden 6R', ref: 'RAYS TE37 SAGA S-plus', type: 'tuning', price: RIM_PRICE, status: 'geplant', file: 'models/wheels/shiden-6r.glb',
-    info: 'Sechs schmale Speichen, Schmiedefelge im Rennsport-Stil', sizes: ['17x9', '18x9.5', '18x10.5', '19x10'], fits: {} },
-  { id: 'raiko-ts2', name: 'Raikō TS-2', ref: 'Enkei RPF1', type: 'tuning', price: RIM_PRICE, status: 'geplant', file: 'models/wheels/raiko-ts2.glb',
-    info: 'Leichte Doppelspeiche, gemacht für die Rennstrecke', sizes: ['17x8.5', '18x9.5', '18x10', '19x10'], fits: {} },
-  { id: 'corsa-wr', name: 'Corsa WR', ref: 'OZ Superturismo WRC', type: 'tuning', price: RIM_PRICE, status: 'geplant', file: 'models/wheels/corsa-wr.glb',
-    info: 'Kreuzspeichen aus dem Rallyesport', sizes: ['17x8', '18x8.5', '19x9'], fits: {} },
-  { id: 'maschenwerk-lx', name: 'Maschenwerk LX', ref: 'BBS LM', type: 'tuning', price: RIM_PRICE, status: 'geplant', file: 'models/wheels/maschenwerk-lx.glb',
-    info: 'Zweiteiliges Kreuzspeichen-Geflecht mit polierter Lippe', sizes: ['18x8.5', '18x9.5', '19x9.5', '19x10.5', '20x10'], fits: {} },
-  { id: 'kogei-s1', name: 'Kōgei S1', ref: 'WORK Meister S1 3P', type: 'tuning', price: RIM_PRICE, status: 'geplant', file: 'models/wheels/kogei-s1.glb',
-    info: 'Dreiteilig, Doppelspeichen und tiefes Felgenbett', sizes: ['18x9.5', '18x10.5', '19x10', '19x11'], fits: {} },
-  { id: 'aero-flux-5', name: 'Aero Flux 5', ref: 'Vossen HF-5', type: 'tuning', price: RIM_PRICE, status: 'geplant', file: 'models/wheels/aero-flux-5.glb',
-    info: 'Fünf Doppelspeichen, flowgeformt, groß und modern', sizes: ['19x9.5', '20x10', '21x10.5', '22x10.5', '22x11'], fits: {} },
-];
-// neue Serienfelgen je Auto: noch ausstehend. Bis zur Lieferung bleiben die Räder des Automodells montiert.
-export const SERIES_WHEELS = Object.fromEntries(Object.keys(MODELS).map((k) => [k, { id: `serie-${k}`, status: 'ausstehend', file: `models/wheels/serie-${k}.glb`, fits: null }]));
-
-export const wheelOf = (id) => WHEELS.find((w) => w.id === id) || null;
-/** passende (geprüfte) Größen eines Designs für ein Auto – leer, solange nichts am Modell geprüft wurde */
-export const fitsFor = (w, carKey) => (w && w.status === 'aktiv' && w.fits[carKey] ? w.fits[carKey] : null);
-/** Zustand: 'soon' (Platzhalter) | 'nofit' | 'buy' | 'owned' | 'mounted' */
-export function wheelState(cust, carKey, id) {
-  if (id === 'serie') return cust.wheels.mounted === 'serie' ? 'mounted' : 'owned';
-  const w = wheelOf(id);
-  if (!w || w.status !== 'aktiv') return 'soon';
-  if (!fitsFor(w, carKey)) return 'nofit';
-  if (cust.wheels.mounted === id) return 'mounted';
-  return cust.wheels.owned.includes(id) ? 'owned' : 'buy';
-}
-/** Kauf: nur aktive, geprüft passende Designs; zieht einmal ab. Platzhalter: false, nichts ändert sich */
-export function buyWheel(save, cust, carKey, id) {
-  const w = wheelOf(id);
-  if (wheelState(cust, carKey, id) !== 'buy' || save.coins < w.price) return false;
-  save.coins -= w.price;
-  cust.wheels.owned.push(id);
-  return true;
-}
-/** Montage: Serie immer, sonst nur gekaufte, aktive und passende Sätze */
-export function mountWheel(cust, carKey, id) {
-  const st = wheelState(cust, carKey, id);
-  if (!(st === 'owned' || (id === 'serie' && st !== 'mounted'))) return false;
-  cust.wheels.mounted = id;
-  return true;
 }
 
 // ------------------------------------------------------------------ Sticker
