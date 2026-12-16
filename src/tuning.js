@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Tuning: Motor, Federung, Handling, Nitro (je 3 Stufen) und Optik, alles je Auto gespeichert.
 // Die Stufen wirken nur über Werte, die die Fahrphysik wirklich kennt: Beschleunigung und Vmax (main.js),
 // Lenkfeder, Grip und Quertempo (player.js), Wanken, Schräglage und Höhe der Karosserie, Nitro-Dauer und -Schub.
-import { NITRO, STEER } from './config.js?v=20261216232614';
-import { writeSave, validPlate } from './save.js?v=20261216232614';
-import { normalizePlate } from './platecore.js?v=20261216232614';
+import { NITRO, STEER } from './config.js?v=20261216235128';
+import { writeSave, validPlate } from './save.js?v=20261216235128';
+import { normalizePlate } from './platecore.js?v=20261216235128';
 
 // Leistungsstufen: Preis in CR und Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet)
 export const AREAS = [
@@ -139,6 +139,7 @@ export function nitroOf(t, n = t ? t.nitro.on : 0) {
 /** Karosserie absenken; Reifen und Felgen bleiben auf der Straße */
 export function lowerCar(car, m) {
   if (!car || !car.body) return;
+  car.lowerM = m;                       // Unterbodenlicht passt sich an
   for (const o of car.body.children) {
     if (o === car.meshes.tire || o === car.meshes.rim || o === car.meshes.disc || o === car.meshes.caliper) continue;
     if (o.userData.baseY === undefined) o.userData.baseY = o.position.y;

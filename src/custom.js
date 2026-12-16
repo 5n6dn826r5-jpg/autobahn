@@ -1,7 +1,8 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor } from './cars.js?v=20261216232614';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216232614';
+import { recolor } from './cars.js?v=20261216235128';
+import { setUnderglow, sanitizeUg } from './underglow.js?v=20261216235128';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216235128';
 
 export const SHOP_CATS = [
   {
@@ -59,6 +60,11 @@ export function normalizeOptik(c, factoryKey) {
   c.rimUnlock = !!c.rimUnlock;
   if (c.rimFx === undefined) { const o = c.rims && c.rims.sel !== 'silber' ? optionOf('rims', c.rims.sel) : null; c.rimFx = o ? o[2] : null; }
   if (!(Number.isInteger(c.rimFx) && c.rimFx >= 0 && c.rimFx <= 0xffffff)) c.rimFx = null;
+  // Unterboden: wer früher eine Farbe gekauft hat, besitzt die neue Beleuchtung (alle Farben und Modi gratis)
+  if (c.glowUnlock === undefined) c.glowUnlock = !!(c.glow && Array.isArray(c.glow.owned) && c.glow.owned.some((k) => k !== 'aus'));
+  c.glowUnlock = !!c.glowUnlock;
+  c.ug = sanitizeUg(c.ug, c.glow && c.glow.sel && c.glow.sel !== 'aus' ? c.glow.sel : null);
+  if (!c.glowUnlock) c.ug.on = false;
   return c;
 }
 
@@ -66,22 +72,6 @@ const cache = new Map();
 const cached = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
 const rimMat = (hex) => cached(`rim${hex}`, () => new THREE.MeshStandardMaterial({ color: hex, metalness: 0.9, roughness: hex === 0xeef1f4 ? 0.08 : hex === 0x1d1f22 ? 0.4 : 0.25 }));
 const glassMat = (hex) => cached(`glass${hex}`, () => new THREE.MeshPhysicalMaterial({ color: hex, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 }));
-
-let glowTex = null;
-function glowTexture() {
-  if (glowTex) return glowTex;
-  const c = document.createElement('canvas');
-  c.width = 64; c.height = 128;
-  const g = c.getContext('2d');
-  const grd = g.createRadialGradient(32, 64, 4, 32, 64, 62);
-  grd.addColorStop(0, 'rgba(255,255,255,1)');
-  grd.addColorStop(0.45, 'rgba(255,255,255,0.55)');
-  grd.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = grd;
-  g.fillRect(0, 0, 64, 128);
-  glowTex = new THREE.CanvasTexture(c);
-  return glowTex;
-}
 
 /** wendet die gewählte Optik auf ein gebautes Auto an (sel: { paint, rims, tint, glow } als Schlüssel) */
 export function applyCustom(car, sel) {
@@ -97,19 +87,6 @@ export function applyCustom(car, sel) {
   }
   const t = optionOf('tint', sel.tint);
   if (t && car.meshes.glass) car.meshes.glass.material = glassMat(t[2]);
-  const gl = optionOf('glow', sel.glow);
-  if (!car.glow) {
-    const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(1, 1),
-      new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
-    );
-    m.rotation.x = -Math.PI / 2;
-    m.position.y = 0.03;
-    m.scale.set(car.wid * 1.5, car.len * 1.05, 1);
-    m.renderOrder = 2;
-    car.group.add(m);
-    car.glow = m;
-  }
-  car.glow.visible = !!(gl && gl[2] !== null);
-  if (car.glow.visible) car.glow.material.color.setHex(gl[2]);
+  // Unterbodenbeleuchtung (Shader auf der Fahrbahn, underglow.js); ältere Auswahl wird übernommen
+  setUnderglow(car, sel.ug || sanitizeUg(null, sel.glow && sel.glow !== 'aus' ? sel.glow : null));
 }

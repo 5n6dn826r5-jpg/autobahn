@@ -1,9 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261216232614';
-import { normalizePlate } from './platecore.js?v=20261216232614';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261216232614';
+import { randomPlate } from './plates.js?v=20261216235128';
+import { normalizePlate } from './platecore.js?v=20261216235128';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261216235128';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -157,7 +157,7 @@ export function customFor(s, carKey, paintKey) {
 }
 
 /** nur die gewählten Schlüssel: { paint, rims, tint, glow } */
-export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tint.sel, glow: c.glow.sel, fx: c.fx || null, rimFx: Number.isInteger(c.rimFx) ? c.rimFx : null, stickers: c.stickers || [] });
+export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tint.sel, glow: c.glow.sel, ug: c.ug ? { ...c.ug } : null, fx: c.fx || null, rimFx: Number.isInteger(c.rimFx) ? c.rimFx : null, stickers: c.stickers || [] });
 
 /** gesicherten Spielstand übernehmen (Admin): prüft und ersetzt alles außer der PIN */
 export function importData(s, d) {
