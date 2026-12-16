@@ -1,11 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261216222832';
-import { lowerCar } from './tuning.js?v=20261216222832';
+import { fullName } from './marken.js?v=20261216224118';
+import { lowerCar } from './tuning.js?v=20261216224118';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261216222832';
-import { loadModel } from './glbcar.js?v=20261216222832';
-import { applyCustom } from './custom.js?v=20261216222832';
-import { stickerEuler } from './optik.js?v=20261216222832';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261216224118';
+import { loadModel } from './glbcar.js?v=20261216224118';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261216224118';
+import { applyCustom } from './custom.js?v=20261216224118';
+import { stickerEuler } from './optik.js?v=20261216224118';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -96,7 +97,8 @@ export class Garage {
     this.table.add(disc, ring);
     s.add(this.table);
 
-    s.add(new THREE.HemisphereLight(0xcfe3ff, 0x0b2340, 0.55));
+    const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x0b2340, 0.55);
+    s.add(hemi);
     const key = new THREE.DirectionalLight(0xffffff, 2.6);
     key.position.set(-5, 9, 6);
     key.castShadow = true;
@@ -108,6 +110,8 @@ export class Garage {
     const rim = new THREE.DirectionalLight(0x9cc4ff, 1.6);
     rim.position.set(6, 4, -7);
     s.add(rim);
+    this.lights = [[hemi, 0.55], [key, 2.6], [rim, 1.6]];
+    this.night = false;
 
     // Stoff für Autos, deren Modell noch fehlt (Abdeckplane)
     this.cloth = new THREE.MeshStandardMaterial({ color: 0xb9bec6, roughness: 0.95, metalness: 0 });
@@ -247,6 +251,14 @@ export class Garage {
   }
 
   setPlate(p) { if (this.car) setPlate(this.car, p); }
+  /** Unterboden live ändern (Schieberegler, Farbkreis), ohne die übrige Optik neu aufzubauen */
+  previewGlow(u) { if (this.car && this.car.ug) setUnderglow(this.car, u); }
+  /** Tag/Nacht nur für die Vorschau der Unterbodenbeleuchtung; die übrige Garage bleibt unverändert */
+  setNight(on) {
+    this.night = !!on;
+    for (const [l, i] of this.lights) l.intensity = i * (on ? 0.14 : 1);
+    this.scene.environmentIntensity = on ? 0.1 : 0.7;
+  }
 
   /** Tieferlegung (Tuning: Federung) auf der Drehscheibe zeigen */
   lower(m) { this.lowerM = m; if (this.car && this.index >= 0 && CARS[this.index].model) lowerCar(this.car, m); }
@@ -266,6 +278,8 @@ export class Garage {
   update(dt) {
     // Klappscheinwerfer im Wechsel auf und zu
     this.popT = (this.popT || 0) + dt;
+    // Unterboden: Garage gilt als Halbdunkel; „Speed“ zeigt in der Vorschau einen Tempoverlauf
+    if (this.car && this.car.ug) tickUnderglow(this.car, dt, { night: this.night ? 1 : 0.8, wet: 0, speed: (0.5 - 0.5 * Math.cos(this.popT * 0.9)) * 75 });
     if (this.car) updatePopups(this.car, dt, (this.popT % 5.6) > 1.2 && (this.popT % 5.6) < 4.2 ? 1 : 0);
     if (this.car && this.nitroOn) setNitro(this.car, 0.85 + 0.15 * Math.sin(this.popT * 3), this.popT);
     if (!this.dragging) {

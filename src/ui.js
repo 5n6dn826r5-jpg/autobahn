@@ -1,19 +1,20 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216222832';
-import { CARS } from './garage.js?v=20261216222832';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216222832';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216222832';
-import { drawPlate } from './plates.js?v=20261216222832';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261216222832';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261216222832';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261216222832';
-import { NITRO } from './config.js?v=20261216222832';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216222832';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216222832';
-import { vehicleInfo } from './marken.js?v=20261216222832';
-import { createOptikUI } from './optikui.js?v=20261216222832';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216222832';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261216222832';
+import { ACTIONS } from './scoring.js?v=20261216224118';
+import { CARS } from './garage.js?v=20261216224118';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216224118';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216224118';
+import { drawPlate } from './plates.js?v=20261216224118';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261216224118';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261216224118';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261216224118';
+import { NITRO } from './config.js?v=20261216224118';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216224118';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216224118';
+import { vehicleInfo } from './marken.js?v=20261216224118';
+import { createOptikUI } from './optikui.js?v=20261216224118';
+import { createGlowUI } from './glowui.js?v=20261216224118';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216224118';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261216224118';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -535,7 +536,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         let ocat = ocatStart || 'tint';
         ocatStart = null;
         const optik = createOptikUI({ save, garage, crTxt, esc, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); $('#scoins').textContent = fmt(save.coins); }, fit3d: () => fit3d(body), onApply: () => apply() });
-        leaveHook = () => { optik.leave(); garage.hold = false; };
+        // Unterboden (Extras): eigener Bereich mit Farbkreis, Modi, Intensität; Kauf wie bisher einmal je Auto
+        const glowUI = createGlowUI({ save, garage, crTxt, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); $('#scoins').textContent = fmt(save.coins); },
+          onApply: () => apply(), price: OPTIK_PRICE.glow, carName: () => esc(car.name) });
+        let glowCust = null;
+        leaveHook = () => { optik.leave(); glowUI.leave(); garage.hold = false; };
         let custom, preview, t, pick;
         const btn = body.querySelector('#tubtn');
         const tb = body.querySelector('#tubody');
@@ -568,6 +573,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           return `<table class="tueff"><tbody>${effectRows(a.key, car, n).map(([l, x, y]) => `<tr><th>${l}</th><td>${x}</td><td class="to">${y}</td></tr>`).join('')}</tbody></table>`;
         };
         const render = () => {
+          if (glowUI.active() && !(area === 'optik' && osub === 'extras' && ocat === 'glow' && glowCust === custom)) { glowUI.leave(); glowCust = null; }
           // Optik: kompaktes Panel, damit die 3D-Vorschau frei bleibt (Bereichsleiste ausgeblendet, Zurück-Pfeil in den Tabs)
           body.querySelector('.tunepanel').classList.toggle('optikmode', area === 'optik');
           body.querySelectorAll('.cats button').forEach((b) => {
@@ -613,6 +619,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               <div class="carname small" id="optname">Dein persönliches Kennzeichen – gilt für alle deine Autos</div>`;
             drawPlate(tb.querySelector('#tuplate'), save.plate);
             btn.textContent = 'Kennzeichen ändern'; btn.classList.add('go');
+            fit3d(body);
+            return;
+          }
+          if (ocat === 'glow') {
+            if (!glowUI.active()) { glowUI.enter(custom); glowCust = custom; }
+            tb.innerHTML = `${sub}<div id="ugwrap"></div>`;
+            glowUI.render(tb.querySelector('#ugwrap'), btn);
             fit3d(body);
             return;
           }
@@ -688,6 +701,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         });
         btn.addEventListener('click', () => {
           if (area === 'optik' && osub !== 'extras') { optik.button(); return; }
+          if (area === 'optik' && osub === 'extras' && ocat === 'glow') { glowUI.button(); return; }
           if (area !== 'optik') {
             const a = areaOf(area), s = t[area];
             if (view <= s.lvl) { if (installStage(save, car.key, area, view)) { sound.play('tap', { gain: 0.6 }); apply(); render(); } return; }
