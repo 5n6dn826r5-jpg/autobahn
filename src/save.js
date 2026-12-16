@@ -1,8 +1,8 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261216120050';
-import { defaultCustom } from './custom.js?v=20261216120050';
+import { randomPlate } from './plates.js?v=20261216121132';
+import { defaultCustom } from './custom.js?v=20261216121132';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -23,7 +23,7 @@ function fresh() {
     runs: [],                                   // beste Runden: { score, km, date }
     settings: { sound: 80, music: 60, vibration: true },
     plate: randomPlate(),
-    cars: { owned: ['golf'], selected: 'golf' },
+    cars: { owned: ['golf'], selected: 'golf', favs: [] },
     custom: {},                                 // je Auto: { paint, rims, tint, glow } mit owned und sel
     nitro: NITRO_GIFT,                          // Nitro-Kanister
     stats: freshStats(),                        // Statistik fürs Profil
@@ -70,6 +70,7 @@ function migrate(d) {
     cars: {
       owned: Array.isArray(d.cars?.owned) && d.cars.owned.includes('golf') ? d.cars.owned.filter((k) => typeof k === 'string') : ['golf'],
       selected: typeof d.cars?.selected === 'string' ? d.cars.selected : 'golf',
+      favs: Array.isArray(d.cars?.favs) ? [...new Set(d.cars.favs.filter((k) => typeof k === 'string'))] : [],   // Favoriten (Garage: vorne)
     },
     custom: d.custom && typeof d.custom === 'object' ? d.custom : {},
     tuning: d.tuning && typeof d.tuning === 'object' ? d.tuning : {},

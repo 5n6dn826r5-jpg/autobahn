@@ -1,14 +1,14 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216120050';
-import { CARS } from './garage.js?v=20261216120050';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216120050';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216120050';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216120050';
-import { NITRO } from './config.js?v=20261216120050';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216120050';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216120050';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216120050';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216120050';
+import { ACTIONS } from './scoring.js?v=20261216121132';
+import { CARS } from './garage.js?v=20261216121132';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216121132';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216121132';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216121132';
+import { NITRO } from './config.js?v=20261216121132';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216121132';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216121132';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216121132';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216121132';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -25,6 +25,7 @@ const ICON = {
   check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
   key: '<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2.5 2.5M14 8l2 2"/>',
   car: '<path d="M3.5 15.5v-3l2-4.5h13l2 4.5v3"/><path d="M3 15.5h18v3H3z"/><circle cx="7" cy="18.5" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/><path d="M6.5 11.5h11"/>',
+  heart: '<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z"/>',
   star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   cart: '<path d="M3 4.5h2.5l2 10h10l2-7H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
@@ -230,13 +231,21 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             </div>
             <div class="carspec" id="carspec"></div>
             <div class="unlock" id="unlock"></div>
-            <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="Als Wunschauto markieren">${svg('star', 22)}</button></div>
+            <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="Als Wunschauto markieren">${svg('star', 22)}</button><button class="wishbtn fav" id="favbtn" aria-pressed="false" aria-label="Als Favorit markieren" hidden>${svg('heart', 22)}</button></div>
           </div>`;
       },
       bind(body) {
         const btn = body.querySelector('#carbtn');
         const wishBtn = body.querySelector('#wishbtn');
+        const favBtn = body.querySelector('#favbtn');
         const dec = (n) => String(n).replace('.', ',');
+        // Reihenfolge beim Blättern: Favoriten (gekaufte Autos) zuerst, dann alle anderen wie gewohnt
+        const favs = () => (save.cars.favs ||= []);
+        const order = () => {
+          const f = favs().map((k) => VEHICLES.findIndex((v) => v.key === k)).filter((i) => i >= 0 && save.cars.owned.includes(VEHICLES[i].key));
+          return [...f, ...VEHICLES.map((_, i) => i).filter((i) => !f.includes(i))];
+        };
+        const step = (d) => { const o = order(); show(o.at((o.indexOf(carIndex) + d + o.length) % o.length), d); };
         const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
         const bar = (v, g) => `<div class="ubar"><i style="width:${Math.round(100 * Math.min(1, v / Math.max(1, g)))}%"></i></div>`;
         const show = (i, dir) => {
@@ -260,7 +269,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             u = `<div class="ul">${svg('star', 15)}<span>Sonderaufgabe: ${esc(v.special.task)}</span></div>${bar(p.value, p.goal)}
               <div class="us">${isKm ? `${kmTxt(p.value)} / ${kmTxt(p.goal)} km` : `${fmt(p.value)} / ${fmt(p.goal)} ${v.special.unit}`}${p.done ? ' · Aufgabe erfüllt' + (v.playable ? '' : ' – gespeichert') : ' · danach kostenlos'}</div>`;
           } else if (st.owned) {
-            u = `<div class="ul">${svg(st.selected ? 'check' : 'key', 15)}<span>${st.selected ? 'Ausgewählt – dein Auto' : 'Im Besitz'}</span></div>
+            u = `<div class="ul">${svg(st.selected ? 'check' : 'key', 15)}<span>${st.selected ? 'Ausgewählt – dein Auto' : 'Im Besitz'}${favs().includes(v.key) ? ' · Favorit' : ''}</span></div>
               <div class="us">Mit diesem Auto gefahren: ${kmTxt(save.career.carMeters[v.key] || 0)} km</div>`;
           } else {
             u = `<div class="ul">${svg(st.status === 'soon' ? 'clock' : st.kmOk ? 'cart' : 'lock', 15)}<span>${v.km ? `Ab ${fmt(v.km)} km` : 'Sofort'} · ${crTxt(v.price)}</span></div>`;
@@ -283,6 +292,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           else { btn.innerHTML = `${svg('star', 18)}Sonderaufgabe`; btn.disabled = true; }
           wishBtn.hidden = st.owned;
           wishBtn.setAttribute('aria-pressed', String(save.career.wish === v.key));
+          // Favorit nur bei gekauften Autos
+          favBtn.hidden = !st.owned;
+          const isFav = favs().includes(v.key);
+          favBtn.setAttribute('aria-pressed', String(isFav));
+          favBtn.setAttribute('aria-label', isFav ? 'Favorit entfernen' : 'Als Favorit markieren');
           fit3d(body);
         };
         btn.addEventListener('click', () => {
@@ -307,8 +321,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           }
         });
         wishBtn.addEventListener('click', () => { setWish(save, VEHICLES[carIndex].key); sound.play('tap', { gain: 0.5 }); refresh(); show(carIndex, 0); });
-        body.querySelector('.arrow.l').addEventListener('click', () => { show(carIndex - 1, -1); sound.play('tap', { gain: 0.5 }); });
-        body.querySelector('.arrow.r').addEventListener('click', () => { show(carIndex + 1, 1); sound.play('tap', { gain: 0.5 }); });
+        favBtn.addEventListener('click', () => {
+          const k = VEHICLES[carIndex].key, f = favs();
+          if (f.includes(k)) f.splice(f.indexOf(k), 1); else f.push(k);
+          writeSave(save);
+          sound.play('tap', { gain: 0.5 });
+          show(carIndex, 0);
+        });
+        body.querySelector('.arrow.l').addEventListener('click', () => { step(-1); sound.play('tap', { gain: 0.5 }); });
+        body.querySelector('.arrow.r').addEventListener('click', () => { step(1); sound.play('tap', { gain: 0.5 }); });
         dragRotate(body.querySelector('#carstage'));
         carIndex = Math.max(0, VEHICLES.findIndex((v) => v.key === save.cars.selected));
         show(carIndex, 1);
@@ -331,7 +352,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       },
       bind(body) {
         // Tuning gilt je Auto: alle eigenen Autos lassen sich hier durchblättern, ohne die Auswahl zu ändern
-        const owned = () => CARS.filter((c) => save.cars.owned.includes(c.key));
+        const owned = () => { const o = CARS.filter((c) => save.cars.owned.includes(c.key)), f = save.cars.favs || []; return [...o.filter((c) => f.includes(c.key)).sort((a, b) => f.indexOf(a.key) - f.indexOf(b.key)), ...o.filter((c) => !f.includes(c.key))]; };
         // startet beim gewählten Auto; zurück von der Kennzeichen-Seite beim zuletzt getunten
         let car = CARS.find((c) => c.key === (tuneReturn && tuneCar ? tuneCar : save.cars.selected)) || CARS[0];
         let area = tuneArea || 'motor';
