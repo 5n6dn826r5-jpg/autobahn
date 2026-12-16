@@ -1,10 +1,10 @@
 // HIGHWAY OVERDOSE – Fahrerprofil: Pflicht-Einrichtung (3 Schritte), Avatar-Auswahl mit Bildausschnitt, Fahrerkarte,
 // Willkommensanimation (einmalig, überspringbar).
-import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261216213306';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261216213306';
-import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261216213306';
-import { drawPlate } from './plates.js?v=20261216213306';
-import { writeSave } from './save.js?v=20261216213306';
+import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261216213745';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261216213745';
+import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261216213745';
+import { drawPlate } from './plates.js?v=20261216213745';
+import { writeSave } from './save.js?v=20261216213745';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
