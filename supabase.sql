@@ -79,7 +79,7 @@ grant execute on function public.autobahn_plate(uuid, text) to anon, authenticat
 -- Der Token liegt nur auf dem Gerät; der Server speichert nur seinen SHA-256-Hash. Wer nur die Fahrer-ID
 -- oder den Namen kennt, kann nichts ändern und keinen Code einlösen.
 -- =====================================================================================================
-create extension if not exists pgcrypto;
+-- SHA-256 über die eingebaute Funktion sha256() (kein pgcrypto nötig, funktioniert in Supabase mit search_path = public)
 
 alter table public.autobahn_players add column if not exists driver_id   text;
 alter table public.autobahn_players add column if not exists secret_hash text;
@@ -95,7 +95,7 @@ grant select (name, avatar, plate, car, best, best_km, week, week_best, week_km,
 -- Token prüfen: beim ersten Aufruf wird der Token an das Profil gebunden, danach muss er stimmen
 create or replace function public.autobahn_auth(p_player uuid, p_secret text)
 returns boolean language plpgsql security definer set search_path = public as $$
-declare h text := encode(digest(coalesce(p_secret, ''), 'sha256'), 'hex'); cur text;
+declare h text := encode(sha256(convert_to(coalesce(p_secret, ''), 'UTF8')), 'hex'); cur text;
 begin
   if p_secret is null or char_length(p_secret) < 32 then return false; end if;
   select secret_hash into cur from autobahn_players where player = p_player;
@@ -112,7 +112,7 @@ begin
   if char_length(n) < 2 or p_driver !~ '^[1-9][0-9]{7}$' then return; end if;
   insert into autobahn_players (player, name, avatar, car, stats, driver_id, secret_hash, updated_at)
   values (p_player, n, case when p_avatar like 'av:%' and char_length(p_avatar) <= 40 then p_avatar end,
-          left(p_car, 20), coalesce(p_stats, '{}'::jsonb), p_driver, encode(digest(p_secret, 'sha256'), 'hex'), now())
+          left(p_car, 20), coalesce(p_stats, '{}'::jsonb), p_driver, encode(sha256(convert_to(p_secret, 'UTF8')), 'hex'), now())
   on conflict (player) do update set
     name = excluded.name, avatar = excluded.avatar, car = excluded.car, stats = excluded.stats,
     driver_id = coalesce(autobahn_players.driver_id, excluded.driver_id), updated_at = now();
@@ -185,7 +185,7 @@ begin
     insert into autobahn_code_fails (player) values (p_player);
     return jsonb_build_object('ok', false, 'reason', 'unknown');
   end if;
-  select * into c from autobahn_codes where code_hash = encode(digest(norm, 'sha256'), 'hex') for update;
+  select * into c from autobahn_codes where code_hash = encode(sha256(convert_to(norm, 'UTF8')), 'hex') for update;
   if not found then
     insert into autobahn_code_fails (player) values (p_player);
     return jsonb_build_object('ok', false, 'reason', 'unknown');
