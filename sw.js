@@ -1,9 +1,23 @@
 // Service Worker: Spiel startet auch offline (nach dem ersten Besuch).
 // Dateien mit ?v= ändern sich nie -> aus dem Speicher; die Startseite immer zuerst frisch aus dem Netz.
-const CACHE = 'autobahn-v1';
+// Highway Overdose. Neuer Cache-Name: Logo, Icons, Schriften und Menüfarben kommen gemeinsam neu.
+// Spielstände liegen im localStorage und werden hier nie angefasst.
+const CACHE = 'highway-overdose-v1';
+// beim Installieren schon offline bereitlegen (Dateien ohne ?v=, die nicht sofort gebraucht werden)
+const PRE = ['./', 'manifest.webmanifest', 'brand/logo.svg', 'icons/ho-icon-192.png', 'icons/ho-icon-512.png', 'icons/ho-apple-touch-icon.png',
+  'icons/ho-favicon.svg', 'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-700-normal.woff2',
+  'fonts/barlow-condensed-latin-600-italic.woff2', 'fonts/barlow-condensed-latin-700-italic.woff2', 'fonts/barlow-latin-500-normal.woff2',
+  'fonts/barlow-latin-600-normal.woff2'];
 
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRE.map((u) => c.add(new Request(u, { cache: 'no-cache' })).catch(() => {})))));
+});
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  // alte Spiel-Caches (vor der Umbenennung) entfernen – nur Spieldateien, keine Spielstände
+  for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+  await self.clients.claim();
+})()));
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;

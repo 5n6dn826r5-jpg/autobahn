@@ -1,9 +1,9 @@
 // Admin-Modus „Leitstelle“: im Stil der LED-Anzeigen über der Autobahn.
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
-import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261216012315';
-import { writeSave } from './save.js?v=20261216012315';
-import { CARS } from './garage.js?v=20261216012315';
-import { SHOP_CATS } from './custom.js?v=20261216012315';
+import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261216020834';
+import { writeSave } from './save.js?v=20261216020834';
+import { CARS } from './garage.js?v=20261216020834';
+import { SHOP_CATS } from './custom.js?v=20261216020834';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);
@@ -218,7 +218,7 @@ export function createAdmin(stage, g) {
       const blob = new Blob([JSON.stringify(save, null, 1)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = url; link.download = `autobahn-spielstand-${new Date().toISOString().slice(0, 10)}.json`;
+      link.href = url; link.download = `highway-overdose-spielstand-${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     } else if (a === 'import') panel.querySelector('#aimport').click();
@@ -296,7 +296,7 @@ export function createAdmin(stage, g) {
         if (!blob) return;
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = url; link.download = `autobahn-foto-${Date.now()}.png`;
+        link.href = url; link.download = `highway-overdose-foto-${Date.now()}.png`;
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       }, 'image/png');

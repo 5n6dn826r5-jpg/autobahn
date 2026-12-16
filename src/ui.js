@@ -1,12 +1,12 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216012315';
-import { CARS } from './garage.js?v=20261216012315';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216012315';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216012315';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216012315';
-import { NITRO } from './config.js?v=20261216012315';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216012315';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216012315';
+import { ACTIONS } from './scoring.js?v=20261216020834';
+import { CARS } from './garage.js?v=20261216020834';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216020834';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216020834';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216020834';
+import { NITRO } from './config.js?v=20261216020834';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216020834';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216020834';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -20,6 +20,8 @@ const ICON = {
   plate: '<rect x="2.5" y="7.5" width="19" height="9" rx="1.6"/><path d="M6 7.5v9"/><path d="M9 12h2.5M14 12h4"/>',
   left: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
+  check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+  key: '<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2.5 2.5M14 8l2 2"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   tasks: '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9l1.6 1.6L13 7.2"/><path d="M8 15.5l1.6 1.6L13 13.7"/><path d="M15 9h2M15 15.5h2"/>',
   profile: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>',
@@ -39,7 +41,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     ? `<span class="av ${cls}"><img src="${esc(src)}" alt=""></span>`
     : `<span class="av ${cls}"><b>${esc((name || '?').slice(0, 1).toUpperCase())}</b></span>`);
   const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || '–';
-  const NITRO_IC = '<svg class="nic" viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="5" width="8" height="13" rx="3" fill="#bfe0ff"/><rect x="8" y="2.5" width="4" height="3" rx="1" fill="#bfe0ff"/></svg>';
+  const NITRO_IC = '<svg class="nic" viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="5" width="8" height="13" rx="3" fill="#D9DDE3"/><rect x="8" y="2.5" width="4" height="3" rx="1" fill="#D9DDE3"/></svg>';
   const rewardTxt = (r) => `${COIN}${fmt(r.coins)}${r.nitro ? ` <span class="rn2">${NITRO_IC}${r.nitro}</span>` : ''}`;
 
   // ---------- kleines Fenster (fremdes Profil, Tagesbelohnung) ----------
@@ -216,15 +218,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           const own = save.cars.owned.includes(c.key);
           const sel = save.cars.selected === c.key;
           const missing = Math.max(0, c.price - save.coins);
+          // Zustände eindeutig mit Text und Symbol: Ausgewählt, Im Besitz, Kaufen, Gesperrt
+          body.querySelector('.carpanel').classList.toggle('sel', own && sel);
           body.querySelector('#carinfo').innerHTML = own
-            ? (sel ? 'Dein Auto' : 'Gekauft')
+            ? (sel ? `<span class="st">${svg('check', 16)}Dein Auto</span>` : `<span class="st">${svg('key', 16)}Im Besitz</span>`)
             : `${COIN}${fmt(c.price)}<span class="sep"></span>${missing > 0 ? `noch ${fmt(missing)} Münzen` : 'genug Münzen'}`;
           btn.className = 'carbtn';
           btn.disabled = false;
-          if (own && sel) { btn.textContent = 'Ausgewählt'; btn.classList.add('own'); btn.disabled = true; }
+          if (own && sel) { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
           else if (own) { btn.textContent = 'Fahren'; btn.classList.add('go'); }
-          else if (!c.model) { btn.innerHTML = `${svg('lock', 18)}Modell kommt noch`; btn.disabled = true; }
-          else if (missing > 0) { btn.innerHTML = `${svg('lock', 18)}${COIN}${fmt(c.price)}`; btn.disabled = true; }
+          else if (!c.model) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · Modell kommt noch`; btn.disabled = true; }
+          else if (missing > 0) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · ${COIN}${fmt(c.price)}`; btn.disabled = true; }
           else { btn.innerHTML = `Kaufen ${COIN}${fmt(c.price)}`; btn.classList.add('buy'); }
         };
         btn.addEventListener('click', () => {
@@ -281,7 +285,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             body.querySelector('#optname').textContent = `Im Vorrat: ${save.nitro || 0} · je ${String(NITRO.time).replace('.', ',')} s Schub, Punkte ×${NITRO.scoreMult}`;
             btn.className = 'carbtn';
             btn.disabled = false;
-            if (save.coins < pack.price) { btn.innerHTML = `${svg('lock', 18)}noch ${fmt(pack.price - save.coins)} Münzen`; btn.disabled = true; }
+            if (save.coins < pack.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${fmt(pack.price - save.coins)} Münzen`; btn.disabled = true; }
             else { btn.innerHTML = `Kaufen ${COIN}${fmt(pack.price)}`; btn.classList.add('buy'); }
             return;
           }
@@ -291,13 +295,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             return `<button class="sw${k === pick ? ' on' : ''}${hex === null ? ' none' : ''}" data-k="${k}" aria-label="${name}" style="--c:${color}">${owned ? '' : `<span class="lk">${svg('lock', 12)}</span>`}</button>`;
           }).join('');
           const opt = optionOf(cat.key, pick);
-          body.querySelector('#optname').textContent = `${cat.name}: ${opt[1]}`;
           const owned = custom[cat.key].owned.includes(pick);
+          // Vorschau, Besitz und ausgerüstet klar getrennt
+          const state = !owned ? 'Vorschau' : custom[cat.key].sel === pick ? 'Ausgerüstet' : 'Im Besitz';
+          body.querySelector('#optname').textContent = `${cat.name}: ${opt[1]} · ${state}`;
           btn.className = 'carbtn';
           btn.disabled = false;
-          if (owned && custom[cat.key].sel === pick) { btn.textContent = 'Ausgewählt'; btn.classList.add('own'); btn.disabled = true; }
+          if (owned && custom[cat.key].sel === pick) { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
           else if (owned) { btn.textContent = 'Auswählen'; btn.classList.add('go'); }
-          else if (save.coins < cat.price) { btn.innerHTML = `${svg('lock', 18)}noch ${fmt(cat.price - save.coins)} Münzen`; btn.disabled = true; }
+          else if (save.coins < cat.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${fmt(cat.price - save.coins)} Münzen`; btn.disabled = true; }
           else { btn.innerHTML = `Kaufen ${COIN}${fmt(cat.price)}`; btn.classList.add('buy'); }
           preview[cat.key] = pick;
           garage.preview(preview);

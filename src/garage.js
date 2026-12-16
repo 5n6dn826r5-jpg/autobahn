@@ -1,7 +1,7 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216012315';
-import { applyCustom } from './custom.js?v=20261216012315';
+import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216020834';
+import { applyCustom } from './custom.js?v=20261216020834';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -28,9 +28,9 @@ function floorTexture() {
   c.width = c.height = 512;
   const g = c.getContext('2d');
   const grd = g.createRadialGradient(256, 256, 0, 256, 256, 256);
-  grd.addColorStop(0, '#2b4f7a');
-  grd.addColorStop(0.45, '#163a63');
-  grd.addColorStop(1, '#082a52');
+  grd.addColorStop(0, '#2a2d34');
+  grd.addColorStop(0.45, '#17191e');
+  grd.addColorStop(1, '#090a0d');
   g.fillStyle = grd;
   g.fillRect(0, 0, 512, 512);
   const t = new THREE.CanvasTexture(c);
@@ -41,8 +41,8 @@ function floorTexture() {
 export class Garage {
   constructor(envTexture) {
     const s = (this.scene = new THREE.Scene());
-    s.background = new THREE.Color(0x082a52);
-    s.fog = new THREE.Fog(0x082a52, 22, 40);
+    s.background = new THREE.Color(0x090a0d);
+    s.fog = new THREE.Fog(0x090a0d, 22, 40);
     s.environment = envTexture;
     s.environmentIntensity = 0.7;
 
@@ -54,15 +54,15 @@ export class Garage {
     floor.receiveShadow = true;
     s.add(floor);
 
-    // Drehscheibe mit weißer Randlinie wie auf den Autobahnschildern
+    // Drehscheibe mit roter Randlinie (Racing Red aus dem Logo)
     this.table = new THREE.Group();
     const disc = new THREE.Mesh(
       new THREE.CylinderGeometry(3.25, 3.3, 0.08, 96),
-      new THREE.MeshStandardMaterial({ color: 0x0e2f55, metalness: 0.35, roughness: 0.45 }),
+      new THREE.MeshStandardMaterial({ color: 0x1a1c22, metalness: 0.35, roughness: 0.45 }),
     );
     disc.position.y = 0.04;
     disc.receiveShadow = true;
-    const ring = new THREE.Mesh(new THREE.RingGeometry(3.02, 3.1, 128), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    const ring = new THREE.Mesh(new THREE.RingGeometry(3.02, 3.1, 128), new THREE.MeshBasicMaterial({ color: 0xff2438 }));
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.083;
     this.table.add(disc, ring);

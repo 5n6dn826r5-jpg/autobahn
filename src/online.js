@@ -2,8 +2,8 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261216012315';
-import { weekKey } from './missions.js?v=20261216012315';
+import { writeSave } from './save.js?v=20261216020834';
+import { weekKey } from './missions.js?v=20261216020834';
 
 const SB_URL = 'https://wzxwssutpvlzlkohkypy.supabase.co';
 const KEY = 'sb_publishable_5T8P3V4ggpwTPR30UnQQqQ_Cacz3imq';

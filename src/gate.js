@@ -1,4 +1,4 @@
-// Installations-Seite: Im Browser auf dem Handy muss Autobahn erst auf den Home-Bildschirm,
+// Installations-Seite: Im Browser auf dem Handy muss Highway Overdose erst auf den Home-Bildschirm,
 // danach startet es dort wie eine echte App (Vollbild, offline). Aufbau wie bei ArrowAway.
 // In der installierten App (standalone) und in automatischen Tests erscheint die Seite nicht.
 
@@ -13,7 +13,7 @@ const SHARE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const DOTS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
 const VERT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>';
 const PLUS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const APP = '<img class="ic app" src="icons/apple-touch-icon.png" alt="">';
+const APP = '<img class="ic app" src="icons/ho-apple-touch-icon.png" alt="">';
 const step = (n, txt, ic = '') => `<li><span class="n">${n}</span><span class="t">${txt}</span><span class="i">${ic}</span></li>`;
 
 let deferred = null;
@@ -25,7 +25,7 @@ function render(gate) {
         ${step(1, 'Tippe unten auf <b>•••</b> oder auf das <b>Teilen</b>-Symbol', DOTS + SHARE)}
         ${step(2, 'Wähle <b>Teilen</b> und dann <b>Zum Home-Bildschirm</b> (evtl. nach unten scrollen)', PLUS)}
         ${step(3, 'Tippe oben rechts auf <b>Hinzufügen</b>')}
-        ${step(4, 'Starte <b>Autobahn</b> vom Home-Bildschirm', APP)}
+        ${step(4, 'Starte <b>Highway Overdose</b> vom Home-Bildschirm', APP)}
       </ol>
       <div class="ghint"><b>Link in WhatsApp, Instagram & Co. geöffnet?</b> Dann geht es dort nicht. Kopiere den Link und öffne ihn in <b>Safari</b>.</div>
       <button class="gbtn alt" id="gCopy">Link kopieren</button>`;
@@ -35,12 +35,12 @@ function render(gate) {
         ${step(1, 'Tippe in Chrome oben rechts auf <b>⋮</b>', VERT)}
         ${step(2, 'Wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>', PLUS)}
         ${step(3, 'Bestätige mit <b>Installieren</b>')}
-        ${step(4, 'Starte <b>Autobahn</b> vom Startbildschirm', APP)}
+        ${step(4, 'Starte <b>Highway Overdose</b> vom Startbildschirm', APP)}
       </ol>
       ${inApp ? '<div class="ghint">Du bist in einer App wie Instagram oder WhatsApp. Öffne den Link zuerst in <b>Chrome</b>.</div>' : ''}
       <button class="gbtn alt" id="gCopy">Link kopieren</button>`;
   } else {
-    body = `<div class="ghint">Autobahn ist fürs Handy gemacht. Öffne diesen Link auf deinem iPhone oder Android-Handy und füge das Spiel zum Home-Bildschirm hinzu.</div>
+    body = `<div class="ghint">Highway Overdose ist fürs Handy gemacht. Öffne diesen Link auf deinem iPhone oder Android-Handy und füge das Spiel zum Home-Bildschirm hinzu.</div>
       <button class="gbtn alt" id="gCopy">Link kopieren</button>
       <button class="glink" id="gSkip">Trotzdem hier im Browser spielen</button>`;
   }
@@ -52,8 +52,8 @@ function render(gate) {
     gate.appendChild(b);
   }
   gate.querySelector('.gin').innerHTML = `
-    <img class="glogo" src="brand/wordmark-white.svg" alt="AUTOBAHN">
-    <h2>Hol dir Autobahn</h2>
+    <img class="glogo" src="brand/logo.svg" alt="HIGHWAY OVERDOSE">
+    <h2>Hol dir Highway Overdose</h2>
     <p class="glead">Füge das Spiel zu deinem Home-Bildschirm hinzu – dann startet es wie eine echte App, im Vollbild, mit Ton und auch ohne Internet.</p>
     ${body}`;
   const c = gate.querySelector('#gCopy');
@@ -80,8 +80,8 @@ function render(gate) {
 }
 
 function done(gate) {
-  gate.querySelector('.gin').innerHTML = `<img class="glogo" src="brand/wordmark-white.svg" alt="AUTOBAHN">
-    <h2>Geschafft!</h2><p class="glead">Autobahn ist jetzt auf deinem Startbildschirm. Öffne es dort, um zu spielen.</p>`;
+  gate.querySelector('.gin').innerHTML = `<img class="glogo" src="brand/logo.svg" alt="HIGHWAY OVERDOSE">
+    <h2>Geschafft!</h2><p class="glead">Highway Overdose ist jetzt auf deinem Startbildschirm. Öffne es dort, um zu spielen.</p>`;
 }
 
 if (!standalone && !navigator.webdriver) {

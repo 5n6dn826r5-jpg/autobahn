@@ -1,33 +1,35 @@
-// Autobahn – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
+// Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216012315';
-import { vfOf } from './ghost.js?v=20261216012315';
-import { createWorld, laneX } from './world.js?v=20261216012315';
-import { Player } from './player.js?v=20261216012315';
-import { Traffic } from './traffic.js?v=20261216012315';
-import { ChaseCamera } from './camera.js?v=20261216012315';
-import { createInput } from './input.js?v=20261216012315';
-import { Features } from './features.js?v=20261216012315';
-import { Score } from './scoring.js?v=20261216012315';
-import { Police } from './police.js?v=20261216012315';
-import { Particles } from './particles.js?v=20261216012315';
-import { damageCar, repairCar } from './damage.js?v=20261216012315';
-import { RAIL_INNER } from './world.js?v=20261216012315';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216012315';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216012315';
-import { createAdmin } from './admin.js?v=20261216012315';
-import { applyCustom } from './custom.js?v=20261216012315';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216012315';
-import { finishRun, refreshMissions } from './missions.js?v=20261216012315';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216012315';
-import { Tacho } from './tacho.js?v=20261216012315';
-import { Weather } from './weather.js?v=20261216012315';
-import { createUI } from './ui.js?v=20261216012315';
-import { Overlay } from './overlay.js?v=20261216012315';
-import { Skidmarks } from './skidmarks.js?v=20261216012315';
-import { Garage, carByKey } from './garage.js?v=20261216012315';
-import { Sound } from './audio.js?v=20261216012315';
-import { Music } from './music.js?v=20261216012315';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216020834';
+import { vfOf } from './ghost.js?v=20261216020834';
+import { createWorld, laneX } from './world.js?v=20261216020834';
+import { Player } from './player.js?v=20261216020834';
+import { Traffic } from './traffic.js?v=20261216020834';
+import { ChaseCamera } from './camera.js?v=20261216020834';
+import { createInput } from './input.js?v=20261216020834';
+import { Features } from './features.js?v=20261216020834';
+import { Score } from './scoring.js?v=20261216020834';
+import { Police } from './police.js?v=20261216020834';
+import { Particles } from './particles.js?v=20261216020834';
+import { damageCar, repairCar } from './damage.js?v=20261216020834';
+import { RAIL_INNER } from './world.js?v=20261216020834';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216020834';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216020834';
+import { createAdmin } from './admin.js?v=20261216020834';
+import { applyCustom } from './custom.js?v=20261216020834';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216020834';
+import { finishRun, refreshMissions } from './missions.js?v=20261216020834';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216020834';
+import { Tacho } from './tacho.js?v=20261216020834';
+import { Weather } from './weather.js?v=20261216020834';
+import { createUI } from './ui.js?v=20261216020834';
+import { Overlay } from './overlay.js?v=20261216020834';
+import { Skidmarks } from './skidmarks.js?v=20261216020834';
+import { Garage, carByKey } from './garage.js?v=20261216020834';
+import { Sound } from './audio.js?v=20261216020834';
+import { Music } from './music.js?v=20261216020834';
+
+if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
 const canvas = document.querySelector('#c');
 const stage = document.querySelector('#stage');
@@ -59,6 +61,7 @@ renderer.shadowMap.type = THREE.PCFShadowMap;
 
 const scene = new THREE.Scene();
 const world = createWorld(scene, renderer);
+if (window.__load) window.__load(65);   // Welt gebaut
 setSignAniso(world.assets.aniso);
 const features = new Features(scene, world.assets);
 const player = new Player(scene);
@@ -160,6 +163,7 @@ function warmDraw() {
   renderer.render(scene, chase.cam);
 }
 
+if (window.__load) window.__load(78);   // Autos und Verkehr bereit
 const ui = createUI(stage, save, {
   sound,
   garage,
@@ -946,7 +950,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 toIdle();
-requestAnimationFrame(() => requestAnimationFrame(() => $('#loader').classList.add('hide')));
+if (window.__load) window.__load(90);
+requestAnimationFrame(() => requestAnimationFrame(() => { if (window.__load) window.__load(100); $('#loader').classList.add('hide'); }));
 
 // für Tests und Fehlersuche
 function renderNow() {

@@ -1,15 +1,17 @@
 {
-  "name": "Autobahn",
-  "short_name": "Autobahn",
+  "name": "Highway Overdose",
+  "short_name": "Highway Overdose",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
-  "theme_color": "#0B4E93",
-  "background_color": "#0B4E93",
+  "description": "Schnelles Arcade-Rennspiel auf der Autobahn – klassisch oder als Geisterfahrer.",
+  "theme_color": "#090A0D",
+  "background_color": "#090A0D",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/ho-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/ho-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/ho-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/ho-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

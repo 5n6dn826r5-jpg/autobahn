@@ -1,6 +1,6 @@
 // 2D-Effekte über dem 3D-Bild: Tempostreifen am Rand, Konfetti, Lichtblitz.
 
-const CONFETTI_COLORS = ['#ffffff', '#F2C230', '#2f6bff', '#ff3a4a', '#0B4E93', '#7fd3ff'];
+const CONFETTI_COLORS = ['#FFFFFF', '#D9DDE3', '#FF2438', '#F2C230'];   // Palette aus dem Logo
 
 export class Overlay {
   constructor(stage) {
