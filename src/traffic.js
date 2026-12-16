@@ -4,12 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, kmh } from './config.js?v=20261215025038';
-import { randomPlate } from './plates.js?v=20261215025038';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261215025038';
-import { repairCar } from './damage.js?v=20261215025038';
-import { laneX } from './world.js?v=20261215025038';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261215025038';
+import { ROAD, TRAFFIC, kmh } from './config.js?v=20261216011632';
+import { randomPlate } from './plates.js?v=20261216011632';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261216011632';
+import { repairCar } from './damage.js?v=20261216011632';
+import { laneX } from './world.js?v=20261216011632';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261216011632';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261216011632';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -32,6 +33,8 @@ export class Traffic {
     this.sabDist = 1000;     // Meter bis zum nächsten Drängler
     this.aheadNow = TRAFFIC.spawnAhead;
     this.viewZ = Infinity;   // alles hinter der Kamera (z größer) wird nicht gezeichnet und nicht animiert
+    this.oncoming = false;   // Geisterfahrer: alles kommt dir entgegen
+    this.ghost = new GhostSpawner(this);
     for (const t of new Set(TRAFFIC_TYPES)) {
       const list = [];
       for (let i = 0; i < 6; i++) {
@@ -80,8 +83,30 @@ export class Traffic {
     this.cars.length = 0;
   }
 
+  /** Modus wechseln: Verkehr leeren und neu anfangen */
+  setOncoming(on, playerLane = ROAD.lanes - 1) {
+    this.oncoming = !!on;
+    this.reset(playerLane);
+  }
+
+  /** Gegenverkehr: vorhandenes Auto aus dem Pool, um 180° gedreht, fährt auf dich zu */
+  spawnOncoming(type, lane, z, speed) {
+    const car = this.take(type);
+    car.group.rotation.y = Math.PI;
+    const e = {
+      car, lane, x: laneX(lane), z, speed, dir: -1, rot: Math.PI,
+      len: car.len, wid: car.wid, truck: type === 'truck', elephant: 0, changer: null, exiting: null, exitChecked: 0,
+      spin: 0, vx: 0, yaw: 0, hit: false, sab: false,
+      ov: false, passed: false, minGap: 99, right: false, luecke: false, drafting: false, draftDone: false,
+    };
+    car.group.position.set(e.x, 0, e.z);
+    this.cars.push(e);
+    return e;
+  }
+
   reset(playerLane) {
     this.clear();
+    if (this.oncoming) { this.ghost.reset(false); return; }
     this.safeLane = playerLane;
     this.lastRowZ = -40;
     this.lastHalf = 2;
@@ -377,10 +402,14 @@ export class Traffic {
     for (const l of this.laneLast) if (l) l.z += rel * dt;
     // bei hohem Tempo weiter vorn erzeugen, damit die Reaktionszeit reicht
     this.aheadNow = Math.min(400, Math.max(TRAFFIC.spawnAhead, rel * 4.4));
-    if (ctx.spawning) {
-      while (this.lastRowZ - this.lastHalf - 30 > -this.aheadNow) this.spawnNext(ctx);
+    if (this.oncoming) {
+      if (ctx.spawning || ctx.idleSpawn) this.ghost.update(dt, ctx);
+    } else {
+      if (ctx.spawning) {
+        while (this.lastRowZ - this.lastHalf - 30 > -this.aheadNow) this.spawnNext(ctx);
+      }
+      if (ctx.allowChanger && ctx.spawning) this.planChanges(dt, ctx, rel);
     }
-    if (ctx.allowChanger && ctx.spawning) this.planChanges(dt, ctx, rel);
     const p = ctx.player;
     const pLane = p ? Math.max(0, Math.min(ROAD.lanes - 1, Math.round(p.x / ROAD.laneWidth + (ROAD.lanes - 1) / 2))) : -1;
     const plen = p.len, pwid = p.wid;
@@ -395,7 +424,10 @@ export class Traffic {
         e.vx *= Math.exp(-1.6 * dt);
         e.yaw += e.spin * dt;
         e.spin *= Math.exp(-1.4 * dt);
-        e.car.group.rotation.y = e.yaw;
+        e.car.group.rotation.y = (e.rot || 0) + e.yaw;
+      } else if (e.dir === -1) {
+        // Gegenverkehr: bleibt in seiner Spur; nach deinem Crash bremsen alle
+        if (ctx.brake) e.speed = Math.max(0, e.speed - 8 * dt);
       } else {
         // Spurwechsler
         const c = e.changer;
@@ -469,7 +501,7 @@ export class Traffic {
         e.yaw += (-Math.atan2(vx, fwd) * 0.9 - e.yaw) * (1 - Math.exp(-12 * dt));
         e.car.group.rotation.y = e.yaw;
       }
-      e.z += (ps - e.speed) * dt;
+      e.z += (ps - vfOf(e)) * dt;
       e.car.group.position.set(e.x, 0, e.z);
       e.car.group.visible = e.z - e.len / 2 <= this.viewZ;
 
@@ -498,7 +530,7 @@ export class Traffic {
           ev.push({ type: 'pass', e, minGap: e.minGap, right: e.right, truck: e.truck, elephant: e.elephant, sab: !!e.sab });
         }
         // Windschatten: dicht hinter einem LKW, dann ausscheren
-        if (e.truck && !e.draftDone) {
+        if (e.truck && !e.draftDone && e.dir !== -1) {
           const gapAhead = -e.z - (e.len + plen) / 2;
           const overlapX = Math.abs(e.x - p.x) < (e.wid + pwid) / 2;
           if (overlapX && gapAhead > 0 && gapAhead < 10) e.drafting = true;
@@ -524,7 +556,8 @@ export class Traffic {
       if (e.hit || e.z > 0 || Math.abs(e.x - laneX(lane)) > 1.2) continue;
       const gap = -e.z - (e.len + player.len) / 2;
       if (gap < 0) continue;
-      best = Math.min(best, gap / Math.max(1, rel));
+      const cl = e.dir === -1 ? rel + this.speed + e.speed : rel;   // Gegenverkehr: Tempo addiert sich
+      best = Math.min(best, gap / Math.max(1, cl));
     }
     return best;
   }

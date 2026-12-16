@@ -2,7 +2,7 @@
 // Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261215025038';
+import { writeSave } from './save.js?v=20261216011632';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
@@ -104,19 +104,25 @@ export const claimable = (save) => [...save.missions.daily, ...save.missions.wee
 export function finishRun(save, run) {
   refreshMissions(save);
   const st = save.stats;
+  // Geisterfahrer: Strecke, Zeit, Runden, Nitro, Polizei und Münzen zählen mit; Rekorde (beste Strecke, Tempo,
+  // Multiplikator) und die Überhol-Aufgaben bleiben beim klassischen Modus – dort gibt es viel mehr Begegnungen
+  const ghost = run.mode === 'geister';
+  const own = (n) => (ghost ? 0 : n || 0);
   const add = {
     runs: 1, meters: run.meters, playTime: run.playTime,
-    haarscharf: run.counts.haarscharf || 0, knapp: run.counts.knapp || 0, draengler: run.counts.draengler || 0,
+    haarscharf: own(run.counts.haarscharf), knapp: own(run.counts.knapp), draengler: own(run.counts.draengler),
     escapes: run.counts.abgehaengt || 0, exits: (run.counts.ausfahrt || 0), policeCrashed: run.policeCrashed || 0,
     nitro: run.nitro || 0, crashes: run.crashed ? 1 : 0, coinsEarned: run.coins || 0,
   };
   for (const [k, v] of Object.entries(add)) st[k] = (st[k] || 0) + v;
-  st.bestMeters = Math.max(st.bestMeters || 0, run.meters);
-  st.bestMult = Math.max(st.bestMult || 0, run.mult);
-  st.topSpeed = Math.max(st.topSpeed || 0, Math.round(run.topSpeed));
+  if (!ghost) {
+    st.bestMeters = Math.max(st.bestMeters || 0, run.meters);
+    st.bestMult = Math.max(st.bestMult || 0, run.mult);
+    st.topSpeed = Math.max(st.topSpeed || 0, Math.round(run.topSpeed));
+  }
   save.carRuns[run.car] = (save.carRuns[run.car] || 0) + 1;
 
-  const value = { ...add, runMeters: run.meters, runScore: run.score, runMult: run.mult };
+  const value = { ...add, runMeters: own(run.meters), runScore: own(run.score), runMult: own(run.mult) };
   const done = [];
   const apply = (kind, list) => {
     for (const t of list) {

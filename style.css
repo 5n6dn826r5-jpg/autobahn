@@ -242,6 +242,18 @@ html, body {
 #idleinfo .pk { font-family: var(--cond); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
 #idleinfo .pv { font-family: var(--cond); font-weight: 700; font-size: 20px; line-height: 1; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; }
 
+/* Spielmodus unter Rekord und Münzen: gleiche Umschalter wie in der Bestenliste */
+#modesel { width: min(78%, 310px); margin: 10px auto 0; }
+#title.show #modesel { pointer-events: auto; }
+#modesel .seg { grid-template-columns: 1fr 1fr; margin-bottom: 0; }
+#modesel .seg button { height: 36px; font-size: 15px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4), 0 3px 10px rgba(0, 18, 45, 0.35); }
+#modesel .seg button[aria-selected="true"] { box-shadow: 0 3px 10px rgba(0, 18, 45, 0.35); }
+#modesel .mdesc {
+  min-height: 20px; margin: 7px -12% 0; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.25;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55); opacity: 0; transition: opacity 0.25s;
+}
+#modesel.desc .mdesc { opacity: 1; }
+
 /* Leiste unten */
 #menubar {
   position: absolute; left: 10px; right: 10px;

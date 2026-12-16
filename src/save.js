@@ -1,8 +1,8 @@
 // Spielstand im Browser-Speicher: Rekord, Münzen, beste Runden, Einstellungen.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261215025038';
-import { defaultCustom } from './custom.js?v=20261215025038';
+import { randomPlate } from './plates.js?v=20261216011632';
+import { defaultCustom } from './custom.js?v=20261216011632';
 
 const KEY = 'autobahn.save';
 const VERSION = 2;          // 2: Kennzeichen, Autos, Optik je Auto
@@ -32,6 +32,20 @@ function fresh() {
     daily: { last: '', streak: 0, best: 0 },    // Tagesbelohnung mit Serie
     profile: { pid: uuid(), name: '', avatar: '' },
     online: { best: 0, week: '', weekBest: 0, plate: '' },   // was schon gemeldet ist
+    mode: 'klassisch',                          // zuletzt gewählter Spielmodus
+    modes: { geister: freshMode() },            // eigene Rekorde je weiterem Modus (klassisch: best, runs, stats wie bisher)
+  };
+}
+
+/** Rekorde eines weiteren Spielmodus; vorbereitet für eigene Bestenlisten, Aufgaben und Statistik */
+function freshMode() { return { best: 0, bestMeters: 0, runs: [] }; }
+function migrateMode(m) {
+  const f = freshMode();
+  if (!m || typeof m !== 'object') return f;
+  return {
+    best: Number(m.best) || 0,
+    bestMeters: Number(m.bestMeters) || 0,
+    runs: Array.isArray(m.runs) ? m.runs.filter((r) => r && Number.isFinite(r.score)).slice(0, 10) : [],
   };
 }
 
@@ -68,6 +82,8 @@ function migrate(d) {
     },
     online: d.online && typeof d.online === 'object' ? { best: d.online.best || 0, week: d.online.week || '', weekBest: d.online.weekBest || 0, plate: d.online.plate || '' } : f.online,
     admin: d.admin && typeof d.admin.pin === 'string' ? { pin: d.admin.pin } : {},
+    mode: d.mode === 'geister' ? 'geister' : 'klassisch',
+    modes: { geister: migrateMode(d.modes?.geister) },
   };
 }
 
@@ -89,17 +105,23 @@ export function writeSave(s) {
 }
 
 /** Runde eintragen: Rekord, Münzen (1 pro 100 Punkte), Top-10-Liste */
-export function recordRun(s, score, meters) {
+export function recordRun(s, score, meters, mode = 'klassisch') {
   const coins = Math.floor(score / 100);
-  const record = score > s.best;
-  if (record) s.best = score;
+  // klassisch: Rekord und Runden wie bisher; andere Modi haben eigene Rekorde
+  const rec = mode === 'klassisch' ? s : s.modes[mode];
+  const record = score > rec.best;
+  if (record) rec.best = score;
+  if (rec !== s) rec.bestMeters = Math.max(rec.bestMeters || 0, Math.round(meters));
   s.coins += coins;
-  s.runs.push({ score: Math.round(score), km: Math.round(meters / 100) / 10, date: Date.now() });
-  s.runs.sort((a, b) => b.score - a.score);
-  s.runs = s.runs.slice(0, 10);
+  rec.runs.push({ score: Math.round(score), km: Math.round(meters / 100) / 10, date: Date.now() });
+  rec.runs.sort((a, b) => b.score - a.score);
+  rec.runs = rec.runs.slice(0, 10);
   writeSave(s);
-  return { coins, record };
+  return { coins, record, best: rec.best, bestMeters: rec.bestMeters || 0 };
 }
+
+/** Rekord des gewählten Modus (für die Anzeige) */
+export const bestOf = (s, mode = s.mode) => (mode === 'geister' ? s.modes.geister.best : s.best);
 
 /** Optik eines Autos (legt die Standard-Optik an, falls noch keine da ist) */
 export function customFor(s, carKey, paintKey) {

@@ -44,6 +44,7 @@ export class Score {
     this.chase = 1;          // Polizei-Verfolgung (Etappe 3): x2
     this.nitro = 1;          // Nitro: x2
     this.rows = [];          // belegte Zeilen der Einblendungen
+    if (this.factor === undefined) this.factor = 1;   // Geisterfahrer: weniger je Aktion (viel mehr Begegnungen)
     this.render();
   }
 
@@ -62,7 +63,7 @@ export class Score {
       this.count++;
       this.comboT = COMBO_TIME;
       m = this.mult * this.chase * this.nitro;
-      pts = a.pts * m;
+      pts = (this.factor === 1 ? a.pts : Math.round(a.pts * this.factor / 5) * 5) * m;
     }
     this.total += pts;
     this.stats[key] = (this.stats[key] || 0) + 1;

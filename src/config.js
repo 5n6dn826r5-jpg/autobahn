@@ -69,6 +69,37 @@ export const TRAFFIC = {
   despawnBehind: 30,        // hinter der Kamera entfernen
 };
 
+// Geisterfahrer: der ganze Verkehr auf deiner Fahrbahn kommt dir entgegen.
+// Schwierigkeit nach Fahrzeit (s), dazwischen fließend: Abstand zwischen zwei Begegnungen (s),
+// Anteil Zweiergruppen, Tempo-Streuung (km/h), LKW-Anteil, Anteil besonderer Muster (versetzt, Slalom, Kolonne)
+export const GHOST = {
+  curve: [
+    [0,   2.3,  0,    0,  0,    0],
+    [15,  1.55, 0.16, 10, 0.04, 0.1],
+    [30,  1.12, 0.32, 22, 0.08, 0.25],
+    [60,  0.82, 0.46, 32, 0.1,  0.35],
+    [120, 0.62, 0.56, 40, 0.12, 0.4],
+    [240, 0.52, 0.6,  44, 0.12, 0.42],   // Obergrenze
+  ],
+  calmFrom: 50,             // ab hier ab und zu kurz durchatmen ...
+  calmEvery: [24, 34],      // ... alle 24–34 s ...
+  calmLen: 3.5,             // ... für 3,5 s
+  calmFactor: 2.2,          // dann so viel mehr Abstand
+  laneKmh: [92, 108, 124],  // Grundtempo je Spur (links fährt der Gegenverkehr rechts, also langsamer)
+  truckKmh: 84,
+  spawnMin: 330,            // Autos tauchen im Dunst auf (Nebel ab 110 m, dicht bei 400 m)
+  spawnMax: 392,
+  // Fairness: neue Autos nur, wenn du mit vorsichtig angenommener Reaktion noch einen Weg hast
+  latSpeed: 5.5,            // m/s quer (dein Auto schafft 14; die Tests prüfen mit 6 m/s und 0,35 s nach)
+  react: 0.4,               // s, bevor du überhaupt lenkst
+  extraKmh: 20,             // Reserve auf dein Tempo (Beschleunigen)
+  nitroKmh: 35,             // zusätzliche Reserve, wenn Nitro bereitliegt
+  marginX: 0.25,            // m Sicherheitsabstand seitlich ...
+  marginZ: 0.8,             // ... und längs
+  scoreFactor: 1,           // Punkte je Aktion: gemessen bringt der Modus je Minute ~2/3 der klassischen Punkte
+                            // (keine Polizei, kein Rechts überholt/Windschatten, Kolonne nur knapp) – daher gleiche Werte
+};
+
 export const CAMERA = {
   height: 5.2,              // Höhe über der Fahrbahn
   back: 8.6,                // Abstand hinter dem Auto

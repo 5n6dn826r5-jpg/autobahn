@@ -1,12 +1,12 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261215025038';
-import { CARS } from './garage.js?v=20261215025038';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261215025038';
-import { customFor, selOf, writeSave } from './save.js?v=20261215025038';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261215025038';
-import { NITRO } from './config.js?v=20261215025038';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261215025038';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261215025038';
+import { ACTIONS } from './scoring.js?v=20261216011632';
+import { CARS } from './garage.js?v=20261216011632';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216011632';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216011632';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216011632';
+import { NITRO } from './config.js?v=20261216011632';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216011632';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216011632';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -31,7 +31,7 @@ const svg = (name, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 export const COIN = '<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#F2C230"/><circle cx="10" cy="10" r="6.4" fill="none" stroke="#B8860B" stroke-width="1.4"/><path d="M8.2 7.2h3.2M8.2 12.8h3.2M9.8 7.2v5.6" stroke="#8a6408" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, sound, garage }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -97,6 +97,24 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
       <div class="plate"><span class="pv">${COIN}<span id="icoins">0</span></span></div>
     </div>`);
   $('#title').appendChild(info);
+
+  // ---------- Spielmodus: Klassisch oder Geisterfahrer (gespeichert) ----------
+  const MODE_DESC = { klassisch: '', geister: 'Alle kommen dir entgegen. Wie lange hältst du durch?' };
+  const modesel = el(`<div id="modesel" data-ui>
+      <div class="seg" role="tablist"><button data-mode="klassisch" role="tab">Klassisch</button><button data-mode="geister" role="tab">Geisterfahrer</button></div>
+      <div class="mdesc"></div>
+    </div>`);
+  $('#title').appendChild(modesel);
+  modesel.querySelector('.seg').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-mode]');
+    if (b && b.dataset.mode !== save.mode && onMode) onMode(b.dataset.mode);
+  });
+  function showMode() {
+    const m = save.mode === 'geister' ? 'geister' : 'klassisch';
+    modesel.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+    modesel.querySelector('.mdesc').textContent = MODE_DESC[m];
+    modesel.classList.toggle('desc', !!MODE_DESC[m]);
+  }
 
   // ---------- Leiste unten ----------
   const bar = el(`<nav id="menubar" data-ui>
@@ -671,16 +689,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
   stage.appendChild(card);
   let cardShownAt = 0, countAnim = 0, onContinue = null;
 
-  function showResult({ title, score, meters, stats, earned, distPts, coins, record, best, chase, missionsDone = [] }, cont) {
+  function showResult({ title, score, meters, stats, earned, distPts, coins, record, best, chase, missionsDone = [], bestKm = null, labels = null }, cont) {
     $('#rmis').innerHTML = missionsDone.map((t) => `<li>${svg('tasks', 16)}<span>Aufgabe erfüllt: ${esc(t)}</span></li>`).join('');
     onContinue = cont;
     $('#rtitle').textContent = title;
     $('#rtitle').classList.toggle('police', chase);
-    $('#rrec').innerHTML = record ? '<span class="new">Neuer Rekord</span>' : `Rekord ${fmt(best)}`;
+    $('#rrec').innerHTML = (record ? '<span class="new">Neuer Rekord</span>' : `Rekord ${fmt(best)}`)
+      + (bestKm !== null ? ` · ${bestKm.toFixed(1).replace('.', ',')} km` : '');
     const rows = Object.keys(earned)
       .filter((k) => k !== 'meister' || earned[k] > 0)
       .sort((a, b) => earned[b] - earned[a])
-      .map((k) => [ACTIONS[k].label, stats[k], earned[k]]);
+      .map((k) => [(labels && labels[k]) || ACTIONS[k].label, stats[k], earned[k]]);
     const shown = rows.slice(0, 6);
     const rest = rows.slice(6).reduce((a, r) => a + r[2], 0);
     let html = shown.map(([l, n, p], i) => `<li style="--i:${i}"><span class="ln">${l}${n > 1 ? ` <em>×${n}</em>` : ''}</span><span class="lp">${fmt(p)}</span></li>`).join('');
@@ -715,7 +734,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, soun
   function refresh() {
     refreshMissions(save);
     $('#taskdot').classList.toggle('on', claimable(save) > 0 || !dailyState(save).claimed);
-    $('#ibest').textContent = fmt(save.best);
+    $('#ibest').textContent = fmt(bestOf(save));
+    showMode();
     $('#icoins').textContent = fmt(save.coins);
     $('#scoins').textContent = fmt(save.coins);
   }

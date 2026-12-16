@@ -1,9 +1,10 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar, setBlinker } from './cars.js?v=20261215025038';
-import { damageCar, repairCar } from './damage.js?v=20261215025038';
-import { RAIL_INNER, laneX } from './world.js?v=20261215025038';
+import { buildCar, setBlinker } from './cars.js?v=20261216011632';
+import { damageCar, repairCar } from './damage.js?v=20261216011632';
+import { RAIL_INNER, laneX } from './world.js?v=20261216011632';
+import { vfOf } from './ghost.js?v=20261216011632';
 
 const BLUE_ON = new THREE.MeshStandardMaterial({ color: 0x2a6bff, emissive: 0x1a5bff, emissiveIntensity: 4 });
 const BLUE_OFF = new THREE.MeshStandardMaterial({ color: 0x0d2a66, roughness: 0.3 });
@@ -206,7 +207,7 @@ export class Police {
             if (cands.length) {
               u.dodgeX = cands.reduce((b, x) => (Math.abs(x - tx) < Math.abs(b - tx) ? x : b));
               u.dodgeT = 1.0;
-            } else if (ob.gap < 22 + Math.max(0, u.speed - ob.e.speed) * 0.35) u.braking = 0.6;
+            } else if (ob.gap < 22 + Math.max(0, u.speed - vfOf(ob.e)) * 0.35) u.braking = 0.6;
             if (u.wasClose > 0 && this.trickCool <= 0) { ev.push({ type: 'tricked' }); this.trickCool = 5; }
           }
         } else u.seen = null;
@@ -219,7 +220,7 @@ export class Police {
         // Tempo: holt auf, bremst bei Hindernis
         if (u.braking > 0) {
           u.braking -= dt;
-          u.speed = Math.max((ob ? ob.e.speed : playerSpeed) - 2, u.speed - 13 * dt);
+          u.speed = Math.max((ob ? vfOf(ob.e) : playerSpeed) - 2, u.speed - 13 * dt);
         } else {
           // weit hinten kräftig aufholen, nah dran langsam heranschieben
           const want = playerSpeed + (u.z > 45 ? 16 : u.z > 15 ? 5 : 0.85);
@@ -234,8 +235,8 @@ export class Police {
         for (const e of traffic.cars) {
           if (Math.abs(e.z - u.z) < (e.len + u.len) / 2 * 0.92 && Math.abs(e.x - u.x) < (e.wid + u.wid) / 2 * 0.86) {
             u.crashed = true;
-            const vr = u.speed - e.speed;
-            u.speed = e.speed + vr * 0.3;
+            const vr = u.speed - vfOf(e);
+            u.speed = vfOf(e) + vr * 0.3;
             u.spin = (u.x < e.x ? 1 : -1) * 2.5;
             u.vx = (u.x < e.x ? -1 : 1) * 2;
             damageCar(u.p.car, new THREE.Vector3(0, 0.6, -u.len / 2), new THREE.Vector3(0, 0, 1), 0.5, false);
