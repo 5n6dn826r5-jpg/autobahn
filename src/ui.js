@@ -1,15 +1,16 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216143648';
-import { CARS } from './garage.js?v=20261216143648';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216143648';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216143648';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216143648';
-import { NITRO } from './config.js?v=20261216143648';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216143648';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216143648';
-import { vehicleInfo } from './marken.js?v=20261216143648';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216143648';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216143648';
+import { ACTIONS } from './scoring.js?v=20261216171207';
+import { CARS } from './garage.js?v=20261216171207';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216171207';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216171207';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216171207';
+import { NITRO } from './config.js?v=20261216171207';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216171207';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216171207';
+import { vehicleInfo } from './marken.js?v=20261216171207';
+import { createOptikUI } from './optikui.js?v=20261216171207';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216171207';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216171207';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -155,6 +156,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   let openName = null;
   let carIndex = 0;
   let tuneCar = null, tuneArea = null;   // zuletzt im Tuning gezeigtes Auto und Bereich
+  let tuneOsub = null;                  // zuletzt gezeigter Optik-Tab (lack, felgen, sticker, extras)
   let tuneReturn = false, ocatStart = null;
   let plateCar = null;                    // Kennzeichen-Seite bearbeitet das eigene Kennzeichen dieses Autos (sonst das Profil-Kennzeichen)
   let lbTab = 'week';
@@ -219,6 +221,51 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     st.addEventListener('pointerup', up);
     st.addEventListener('pointercancel', up);
   }
+
+  // Tuning-Bühne: ein Finger dreht (waagerecht) und kippt (senkrecht), zwei Finger oder Mausrad zoomen.
+  // Im Sticker-Modus „Platzieren“ gehört ein einzelner Finger dem Sticker (place(type, event)).
+  function stageInput(st, place) {
+    const pts = new Map();
+    let pinch = 0, mode = null;
+    st.style.touchAction = 'none';
+    st.addEventListener('pointerdown', (e) => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { st.setPointerCapture(e.pointerId); } catch { /* egal */ }
+      if (pts.size === 2) {
+        if (mode === 'place') place('up', e);
+        mode = 'pinch'; garage.dragging = false;
+        const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y);
+        return;
+      }
+      if (pts.size > 2) return;
+      if (place && place.active()) { mode = 'place'; place('down', e); return; }
+      mode = 'orbit'; garage.dragging = true;
+    });
+    st.addEventListener('pointermove', (e) => {
+      const p = pts.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      if (mode === 'pinch' && pts.size === 2) {
+        const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinch > 0 && d > 0) garage.zoomBy(pinch / d);
+        pinch = d;
+      } else if (mode === 'orbit') { garage.drag(dx); garage.tilt(dy * 0.22); }
+      else if (mode === 'place') place('move', e);
+    });
+    const up = (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (mode === 'place') place('up', e);
+      if (pts.size === 0) { mode = null; garage.dragging = false; }
+      else if (mode === 'pinch' && pts.size === 1) mode = null;
+    };
+    st.addEventListener('pointerup', up);
+    st.addEventListener('pointercancel', up);
+    st.addEventListener('wheel', (e) => { e.preventDefault(); garage.zoomBy(e.deltaY > 0 ? 1.08 : 1 / 1.08); }, { passive: false });
+  }
+  let leaveHook = null;       // Optik verlassen (Menü zu oder andere Seite): gespeicherten Zustand wiederherstellen
+  const runLeave = () => { if (leaveHook) { const f = leaveHook; leaveHook = null; f(); } };
 
   const screens = {
     garage: {
@@ -364,8 +411,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         if (tuneReturn) ocatStart = 'plate';
         tuneReturn = false;
         let view = null;                          // angezeigte Stufe
-        let ocat = ocatStart || SHOP_CATS[0].key;  // Optik-Bereich (oder 'plate')
+        let lastArea = null;                      // Leistungsbereich vor der Optik (Zurück-Pfeil)
+        // Optik: Lack | Felgen | Sticker (optikui.js) und Extras (Tönung, Unterboden, Kennzeichen)
+        let osub = ocatStart ? 'extras' : (tuneOsub || 'lack');
+        let ocat = ocatStart || 'tint';
         ocatStart = null;
+        const optik = createOptikUI({ save, garage, crTxt, esc, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); $('#scoins').textContent = fmt(save.coins); }, fit3d: () => fit3d(body), onApply: () => apply() });
+        leaveHook = () => { optik.leave(); garage.hold = false; };
         let custom, preview, t, pick;
         const btn = body.querySelector('#tubtn');
         const tb = body.querySelector('#tubody');
@@ -373,7 +425,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         const isSel = () => car.key === save.cars.selected;
         const apply = () => { if (isSel()) onCar(); };
         const loadCar = (dir) => {
+          if (custom) optik.leave();
           custom = customFor(save, car.key, car.paint);
+          optik.enter(car, custom);
           preview = selOf(custom);
           t = tuneOf(save, car.key);
           tuneCar = car.key;
@@ -396,6 +450,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           return `<table class="tueff"><tbody>${effectRows(a.key, car, n).map(([l, x, y]) => `<tr><th>${l}</th><td>${x}</td><td class="to">${y}</td></tr>`).join('')}</tbody></table>`;
         };
         const render = () => {
+          // Optik: kompaktes Panel, damit die 3D-Vorschau frei bleibt (Bereichsleiste ausgeblendet, Zurück-Pfeil in den Tabs)
+          body.querySelector('.tunepanel').classList.toggle('optikmode', area === 'optik');
           body.querySelectorAll('.cats button').forEach((b) => {
             b.setAttribute('aria-selected', String(b.dataset.area === area));
             const a = areaOf(b.dataset.area);
@@ -423,9 +479,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             fit3d(body);
             return;
           }
-          // Optik: Lack, Felgen, Tönung, Unterboden (wie bisher je Auto) und eigenes Kennzeichen
+          // Optik: Lack, Felgen, Sticker (optikui.js) – Extras: Tönung, Unterboden, Kennzeichen (wie bisher je Auto)
           garage.lower(steerOf(t).lower);
-          const sub = `<div class="chips tusub">${SHOP_CATS.map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}<button data-o="plate" class="${ocat === 'plate' ? 'on' : ''}">Kennzeichen</button></div>`;
+          const tabs = `<div class="chips tusub otabs" role="tablist"><button class="oback" data-oback aria-label="Zurück zu Motor, Federung, Handling, Nitro">${svg('left', 18)}</button>${[['lack', 'Lack'], ['felgen', 'Felgen'], ['sticker', 'Sticker'], ['extras', 'Extras']].map(([k, n]) => `<button role="tab" data-osub="${k}" aria-selected="${k === osub}" class="${k === osub ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+          if (osub !== 'extras') {
+            tb.innerHTML = `${tabs}<div class="obody" id="obody"></div>`;
+            optik.render(tb.querySelector('#obody'), btn, osub);
+            return;
+          }
+          garage.hold = false;
+          const sub = `${tabs}<div class="chips tusub2">${SHOP_CATS.filter((c) => c.key === 'tint' || c.key === 'glow').map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}<button data-o="plate" class="${ocat === 'plate' ? 'on' : ''}">Kennzeichen</button></div>`;
           if (ocat === 'plate') {
             const own = !!(t.plateBought && t.plate);
             tb.innerHTML = `${sub}<canvas class="tuplate" id="tuplate" width="1024" height="228" aria-label="Kennzeichen dieses Autos"></canvas>
@@ -460,6 +523,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         body.querySelector('.cats').addEventListener('click', (e) => {
           const b = e.target.closest('button[data-area]');
           if (!b) return;
+          if (area === 'optik' && b.dataset.area !== 'optik') { optik.leave(); garage.hold = false; }
+          if (area !== 'optik') lastArea = area;
           area = tuneArea = b.dataset.area;
           view = null;
           resetPreview();
@@ -468,6 +533,18 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           sound.play('tap', { gain: 0.4 });
         });
         tb.addEventListener('click', (e) => {
+          if (e.target.closest('[data-oback]')) {
+            optik.leave(); garage.hold = false;
+            area = tuneArea = lastArea || 'motor'; view = null; resetPreview(); render(); sound.play('tap', { gain: 0.4 }); return;
+          }
+          const os = e.target.closest('button[data-osub]');
+          if (os) {
+            if (os.dataset.osub === 'extras' && osub !== 'extras') optik.leave();
+            osub = tuneOsub = os.dataset.osub;
+            pick = custom[ocat] ? custom[ocat].sel : null;
+            render(); sound.play('tap', { gain: 0.4 }); return;
+          }
+          if (area === 'optik' && osub !== 'extras' && optik.click(e)) return;
           const sb = e.target.closest('button[data-n]');
           if (sb) { view = Number(sb.dataset.n); render(); sound.play('tap', { gain: 0.4 }); return; }
           const pk = e.target.closest('button[data-pack]');
@@ -495,6 +572,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           if (sw) { pick = sw.dataset.k; render(); sound.play('tap', { gain: 0.4 }); }
         });
         btn.addEventListener('click', () => {
+          if (area === 'optik' && osub !== 'extras') { optik.button(); return; }
           if (area !== 'optik') {
             const a = areaOf(area), s = t[area];
             if (view <= s.lvl) { if (installStage(save, car.key, area, view)) { sound.play('tap', { gain: 0.6 }); apply(); render(); } return; }
@@ -523,12 +601,23 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           }
           const slot = custom[ocat];
           if (!slot.owned.includes(pick)) {
-            const price = priceOf(ocat);
+            // Preis und Guthaben vor dem Kauf, abgebucht wird einmal nach Bestätigung
+            const price = priceOf(ocat), cat = SHOP_CATS.find((c) => c.key === ocat), item = pick;
             if (save.coins < price) return;
-            save.coins -= price;
-            slot.owned.push(pick);
-            sound.play('coins');
-          } else sound.play('tap', { gain: 0.6 });
+            modal(`<div class="buyconf"><h3>${cat.name}: ${esc(optionOf(ocat, item)[1])}</h3><p class="bname">${esc(car.name)}</p>
+                <dl><dt>Preis</dt><dd>${crTxt(price)}</dd><dt>Guthaben</dt><dd>${crTxt(save.coins)}</dd><dt>Danach</dt><dd>${crTxt(save.coins - price)}</dd></dl>
+                <button class="carbtn buy wide" data-buy>Kaufen und übernehmen</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
+              m.querySelector('[data-buy]').addEventListener('click', () => {
+                closeModal();
+                if (save.coins < price || slot.owned.includes(item)) return;
+                save.coins -= price; slot.owned.push(item); slot.sel = item;
+                writeSave(save); sound.play('coins');
+                refresh(); apply(); render();
+              });
+            });
+            return;
+          }
+          sound.play('tap', { gain: 0.6 });
           slot.sel = pick;
           writeSave(save);
           refresh(); apply(); render();
@@ -542,7 +631,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         };
         body.querySelector('.tucar .arrow.l').addEventListener('click', () => flip(-1));
         body.querySelector('.tucar .arrow.r').addEventListener('click', () => flip(1));
-        dragRotate(body.querySelector('#carstage'));
+        const place = (type, e) => optik.pointer(type, e);
+        place.active = () => area === 'optik' && osub === 'sticker' && optik.placing();
+        stageInput(body.querySelector('#carstage'), place);
         if (!save.cars.owned.includes(car.key)) car = CARS.find((c) => c.key === save.cars.selected) || CARS[0];
         loadCar(1);
         render();
@@ -859,6 +950,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   };
 
   function open(name) {
+    runLeave();
     const s = screens[name];
     openName = name;
     garage.nitroPreview(false);
@@ -876,6 +968,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === tab));
   }
   function close() {
+    runLeave();
     if (!openName) return;
     openName = null;
     screen.className = '';

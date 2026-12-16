@@ -1,38 +1,38 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216143648';
-import { vfOf } from './ghost.js?v=20261216143648';
-import { createWorld, laneX } from './world.js?v=20261216143648';
-import { Player } from './player.js?v=20261216143648';
-import { Traffic } from './traffic.js?v=20261216143648';
-import { ChaseCamera } from './camera.js?v=20261216143648';
-import { createInput } from './input.js?v=20261216143648';
-import { Features } from './features.js?v=20261216143648';
-import { Score } from './scoring.js?v=20261216143648';
-import { Police } from './police.js?v=20261216143648';
-import { Particles } from './particles.js?v=20261216143648';
-import { damageCar, repairCar } from './damage.js?v=20261216143648';
-import { RAIL_INNER } from './world.js?v=20261216143648';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216143648';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216143648';
-import { createAdmin } from './admin.js?v=20261216143648';
-import { applyCustom } from './custom.js?v=20261216143648';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216143648';
-import { ShoulderEvents } from './shoulder.js?v=20261216143648';
-import { Kontrollverlust } from './kontrolle.js?v=20261216143648';
-import { loadModel } from './glbcar.js?v=20261216143648';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216143648';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216143648';
-import { finishRun, refreshMissions } from './missions.js?v=20261216143648';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216143648';
-import { Tacho } from './tacho.js?v=20261216143648';
-import { Weather } from './weather.js?v=20261216143648';
-import { createUI } from './ui.js?v=20261216143648';
-import { Overlay } from './overlay.js?v=20261216143648';
-import { Skidmarks } from './skidmarks.js?v=20261216143648';
-import { Garage, carByKey } from './garage.js?v=20261216143648';
-import { Sound } from './audio.js?v=20261216143648';
-import { Music } from './music.js?v=20261216143648';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216171207';
+import { vfOf } from './ghost.js?v=20261216171207';
+import { createWorld, laneX } from './world.js?v=20261216171207';
+import { Player } from './player.js?v=20261216171207';
+import { Traffic } from './traffic.js?v=20261216171207';
+import { ChaseCamera } from './camera.js?v=20261216171207';
+import { createInput } from './input.js?v=20261216171207';
+import { Features } from './features.js?v=20261216171207';
+import { Score } from './scoring.js?v=20261216171207';
+import { Police } from './police.js?v=20261216171207';
+import { Particles } from './particles.js?v=20261216171207';
+import { damageCar, repairCar } from './damage.js?v=20261216171207';
+import { RAIL_INNER } from './world.js?v=20261216171207';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216171207';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216171207';
+import { createAdmin } from './admin.js?v=20261216171207';
+import { applyCustom } from './custom.js?v=20261216171207';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216171207';
+import { ShoulderEvents } from './shoulder.js?v=20261216171207';
+import { Kontrollverlust } from './kontrolle.js?v=20261216171207';
+import { loadModel } from './glbcar.js?v=20261216171207';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216171207';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216171207';
+import { finishRun, refreshMissions } from './missions.js?v=20261216171207';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216171207';
+import { Tacho } from './tacho.js?v=20261216171207';
+import { Weather } from './weather.js?v=20261216171207';
+import { createUI } from './ui.js?v=20261216171207';
+import { Overlay } from './overlay.js?v=20261216171207';
+import { Skidmarks } from './skidmarks.js?v=20261216171207';
+import { Garage, carByKey } from './garage.js?v=20261216171207';
+import { Sound } from './audio.js?v=20261216171207';
+import { Music } from './music.js?v=20261216171207';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -100,6 +100,7 @@ const music = new Music(sound);
 music.volume = save.settings.music / 100;
 const vib = (p) => { if (save.settings.vibration && navigator.vibrate) navigator.vibrate(p); };
 const garage = new Garage(scene.environment);
+garage.canvas = renderer.domElement;
 // dein Auto mit gewählter Optik und Kennzeichen
 function applyPlayerCar() {
   const c = carByKey(save.cars.selected);
@@ -1166,4 +1167,4 @@ function renderNow() {
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, pauseRun, resumeRun, kv, kvForce: () => kv.force() } });
+Object.assign(window, { renderer, scene, game: { setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor } });

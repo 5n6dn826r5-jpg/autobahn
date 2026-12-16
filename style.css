@@ -1224,3 +1224,95 @@ html, body {
 .carspec .csep { width: 1px; height: 14px; background: var(--ho-rule); display: inline-block; }
 .tlogo { width: 26px; height: 26px; object-fit: contain; vertical-align: -7px; margin-right: 7px; }
 .rlogo { width: 14px; height: 14px; object-fit: contain; vertical-align: -2px; margin-right: 4px; }
+
+/* ============ HIGHWAY OVERDOSE – Optik: Lack, Felgen, Sticker ============ */
+.otabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; overflow: visible; }
+.otabs button { min-width: 0; padding: 0 4px; font-size: 16px; }
+.obody { width: 100%; max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; padding: 8px 1px 2px; scrollbar-width: thin; }
+.tusub2 { margin-top: 8px; }
+.paintrow { display: flex; align-items: center; gap: 14px; }
+.cwheel { width: min(38vw, 148px); height: auto; aspect-ratio: 1; flex: none; touch-action: none; cursor: crosshair; }
+.pcol { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pfield { height: 52px; clip-path: var(--ho-shape); box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.28); }
+.phex { font-family: var(--cond); font-weight: 700; font-size: 16px; color: var(--ho-silver); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.werk { appearance: none; border: 0; height: 36px; cursor: pointer; font-family: var(--cond); font-weight: 700; font-size: 16px; color: var(--ho-white); background: var(--ho-anth-2); clip-path: var(--ho-shape); }
+.werk.on { background: var(--ho-white); color: var(--ho-black); }
+.osl { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; margin-top: 8px; font-family: var(--cond); font-weight: 600; font-size: 15px; color: var(--ho-silver); }
+.osl input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; margin: 0; touch-action: pan-y; }
+.osl input[type=range]::-webkit-slider-runnable-track { height: 8px; background: linear-gradient(90deg, var(--a, #2a2d33), var(--b, #d9dde3)); }
+.osl input[type=range]::-moz-range-track { height: 8px; background: linear-gradient(90deg, var(--a, #2a2d33), var(--b, #d9dde3)); }
+.osl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--ho-red), 0 2px 6px rgba(0, 0, 0, 0.5); }
+.osl input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--ho-red); }
+#pval { --a: #000; }
+.osl.hue input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.osl.hue input[type=range]::-moz-range-track { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.fins { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px; }
+.fins button { appearance: none; border: 0; height: 40px; padding: 0 2px; cursor: pointer; font-family: var(--cond); font-weight: 700; font-size: 15px; color: var(--ho-white); background: var(--ho-anth-2); clip-path: var(--ho-shape); white-space: nowrap; }
+.fins button[aria-checked="true"] { background: var(--ho-white); color: var(--ho-black); box-shadow: inset 0 -3px 0 var(--ho-red); }
+.pearl[hidden] { display: none; }
+.pinfo { margin: 10px 0 0; font-family: var(--cond); font-weight: 600; font-size: 14px; line-height: 1.25; color: var(--ho-silver); }
+.pinfo svg { vertical-align: -2px; color: #2ee07a; }
+.osec { margin-bottom: 12px; }
+.oh { font-family: var(--cond); font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ho-silver); margin-bottom: 6px; }
+.oh small { letter-spacing: 0.04em; text-transform: none; font-weight: 600; opacity: 0.75; }
+.wmount { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--ho-anth-2); clip-path: var(--ho-shape); }
+.wmount .wn { flex: 1; display: flex; flex-direction: column; font-family: var(--cond); }
+.wmount .wn b { font-size: 18px; font-style: italic; }
+.wmount .wn small { font-size: 13px; color: var(--ho-silver); font-weight: 600; }
+.wst { font-family: var(--cond); font-weight: 700; font-size: 14px; color: #2ee07a; display: inline-flex; align-items: center; gap: 4px; }
+.wic { color: var(--ho-silver); display: inline-flex; }
+.wgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.wcard { appearance: none; border: 0; cursor: pointer; padding: 10px 4px 8px; background: var(--ho-anth-2); color: var(--ho-white); clip-path: var(--ho-shape); display: flex; flex-direction: column; align-items: center; gap: 3px; font-family: var(--cond); text-align: center; }
+.wcard b { font-size: 15px; font-style: italic; line-height: 1.05; }
+.wcard small { font-size: 12px; font-weight: 700; color: var(--ho-gold); }
+.wcard em { font-style: normal; font-size: 11px; color: var(--ho-silver); }
+.wcard.soon .wic { opacity: 0.55; }
+.wbig { display: flex; justify-content: center; color: var(--ho-silver); margin: 6px 0; opacity: 0.8; }
+.stbar { display: flex; align-items: center; gap: 6px; }
+.seg { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.seg button { appearance: none; border: 0; height: 40px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--cond); font-weight: 700; font-size: 16px; color: var(--ho-white); background: var(--ho-anth-2); clip-path: var(--ho-shape); }
+.seg button[aria-checked="true"] { background: var(--ho-red); }
+.ib { appearance: none; border: 0; width: 42px; height: 40px; flex: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--ho-white); background: var(--ho-anth-2); clip-path: var(--ho-shape); }
+.ib:disabled { opacity: 0.35; cursor: default; }
+.ib.del { color: #ff6b7a; }
+.stcats { margin-top: 8px; }
+.stcats button { height: 34px; font-size: 15px; }
+.stlist { display: flex; gap: 6px; overflow-x: auto; padding: 6px 1px 2px; scrollbar-width: none; }
+.stk { flex: none; appearance: none; border: 0; width: 62px; height: 62px; padding: 4px; cursor: pointer; background: #3a3e46; clip-path: var(--ho-shape); }
+.stk img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.stk.armed { background: var(--ho-red); }
+.sthint { margin: 6px 0 0; min-height: 34px; font-family: var(--cond); font-weight: 600; font-size: 14px; line-height: 1.2; color: var(--ho-silver); }
+.sthint.warn { color: #ff8a95; }
+.sttools { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--ho-rule); }
+.stsel { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--cond); }
+.stsel b { font-size: 17px; font-style: italic; }
+.stsel small { font-size: 13px; color: var(--ho-silver); font-weight: 600; }
+.stbtns { display: flex; gap: 6px; margin-top: 8px; justify-content: flex-end; }
+#strot, #stsize { --a: #2a2d33; --b: #d9dde3; }
+/* Optik: kompaktes Panel – die 3D-Vorschau bekommt den Platz */
+.tunepanel.optikmode .cats { display: none; }
+.tunepanel.optikmode .tucar { margin-bottom: 4px; }
+.tunepanel.optikmode .tucar .arrow { width: 34px; height: 34px; }
+.tunepanel.optikmode #tucar { font-size: 17px; }
+.tunepanel.optikmode #tucar .tlogo { width: 20px; height: 20px; vertical-align: -4px; margin-right: 5px; }
+.tunepanel.optikmode #tucar small { display: inline; margin-left: 6px; font-size: 12px; }
+.tunepanel.optikmode .tubody { min-height: 0; padding-top: 4px; }
+.otabs { grid-template-columns: 38px repeat(4, 1fr); }
+.otabs .oback { padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.obody { max-height: max(150px, calc(64svh - 330px)); }
+.paintrow { align-items: flex-start; gap: 12px; }
+.cwheel { width: min(31vw, 124px); }
+.pfrow { display: flex; gap: 6px; }
+.pfrow .pfield { flex: 1; height: 36px; }
+.pfrow .werk { padding: 0 10px; height: 36px; font-size: 15px; }
+.phex { font-size: 14px; }
+.pcol .osl { grid-template-columns: 1fr; gap: 0; margin-top: 2px; font-size: 13px; }
+.fins { margin-top: 8px; }
+.fins button { height: 36px; font-size: 14px; }
+.pinfo { font-size: 13px; margin-top: 6px; }
+.stsel { align-items: center; gap: 8px; }
+.stsel small { margin-left: auto; }
+.stnew { appearance: none; border: 0; height: 30px; padding: 0 10px; cursor: pointer; font-family: var(--cond); font-weight: 700; font-size: 14px; color: var(--ho-white); background: var(--ho-anth-2); clip-path: var(--ho-shape); }
+.sthint { min-height: 0; margin: 4px 0; }
+.sttools .osl { margin-top: 4px; }
+.stbtns { margin-top: 4px; }

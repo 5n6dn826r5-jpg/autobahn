@@ -1,6 +1,7 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor } from './cars.js?v=20261216143648';
+import { recolor } from './cars.js?v=20261216171207';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216171207';
 
 export const SHOP_CATS = [
   {
@@ -41,6 +42,24 @@ export function defaultCustom(paintKey = 'blau') {
 
 export const optionOf = (cat, key) => SHOP_CATS.find((c) => c.key === cat).options.find((o) => o[0] === key);
 
+/** neue Optik-Felder ergänzen und alte Käufe übernehmen (fx = freier Lack, paintUnlock, wheels, stickers) */
+export function normalizeOptik(c, factoryKey) {
+  if (c.fx === undefined) {
+    // vor der freien Lackwahl gekaufter Lack: als freier Lack übernehmen (Farbe + bisherige Oberfläche)
+    const sel = c.paint && c.paint.sel, o = sel && sel !== factoryKey ? optionOf('paint', sel) : null;
+    c.fx = o ? { hex: o[2], finish: oldFinish(o[2]), pearl: 0x6fa8ff, amt: 0.6 } : null;
+  }
+  if (c.paintUnlock === undefined) c.paintUnlock = !!(c.paint && Array.isArray(c.paint.owned) && c.paint.owned.some((k) => k !== factoryKey));
+  c.paintUnlock = !!c.paintUnlock;
+  c.fx = sanitizeFx(c.fx);
+  if (!c.fx && c.paint) c.paint.sel = factoryKey;
+  if (!c.wheels || typeof c.wheels !== 'object') c.wheels = {};
+  c.wheels.owned = Array.isArray(c.wheels.owned) ? [...new Set(c.wheels.owned.filter((x) => typeof x === 'string'))] : [];
+  if (typeof c.wheels.mounted !== 'string' || (c.wheels.mounted !== 'serie' && !c.wheels.owned.includes(c.wheels.mounted))) c.wheels.mounted = 'serie';
+  c.stickers = sanitizeStickers(c.stickers);
+  return c;
+}
+
 const cache = new Map();
 const cached = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
 const rimMat = (hex) => cached(`rim${hex}`, () => new THREE.MeshStandardMaterial({ color: hex, metalness: 0.9, roughness: hex === 0xeef1f4 ? 0.08 : hex === 0x1d1f22 ? 0.4 : 0.25 }));
@@ -64,8 +83,10 @@ function glowTexture() {
 
 /** wendet die gewählte Optik auf ein gebautes Auto an (sel: { paint, rims, tint, glow } als Schlüssel) */
 export function applyCustom(car, sel) {
-  const p = optionOf('paint', sel.paint);
-  if (p) recolor(car, p[2]);
+  // freier Lack (eigenes Material je Auto) oder Werkslack
+  if (sel.fx) applyPaintFx(car, sel.fx);
+  else { const p = optionOf('paint', sel.paint); if (p) recolor(car, p[2]); }
+  setStickers(car, sel.stickers || []);
   const r = optionOf('rims', sel.rims);
   if (r && car.meshes.rim) car.meshes.rim.material = rimMat(r[2]);
   const t = optionOf('tint', sel.tint);
