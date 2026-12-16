@@ -48,7 +48,7 @@ def config():
 def api(method, path, body=None, prefer=None):
     url, key = config()
     req = urllib.request.Request(f'{url}/rest/v1/{path}', method=method, data=None if body is None else json.dumps(body).encode(),
-                                 headers={'apikey': key, 'Authorization': f'Bearer {key}', 'Content-Type': 'application/json', **({'Prefer': prefer} if prefer else {})})
+                                 headers={'apikey': key, **({} if key.startswith('sb_') else {'Authorization': f'Bearer {key}'}), 'Content-Type': 'application/json', **({'Prefer': prefer} if prefer else {})})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             t = r.read().decode()
