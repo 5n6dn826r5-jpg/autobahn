@@ -21,8 +21,8 @@
   <link rel="icon" href="icons/ho-favicon.ico" sizes="48x48">
   <link rel="icon" href="icons/ho-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/ho-apple-touch-icon.png">
-  <link rel="manifest" href="manifest.webmanifest?v=20261216025718">
-  <link rel="stylesheet" href="style.css?v=20261216025718">
+  <link rel="manifest" href="manifest.webmanifest?v=20261216033758">
+  <link rel="stylesheet" href="style.css?v=20261216033758">
   <script type="importmap">
   {
     "imports": {
@@ -42,6 +42,29 @@
       <div id="chasebar"><span class="cl">Polizei</span><span class="cb"><span id="chasefill"></span></span><span id="chasetime">30</span></div>
     </div>
     <div id="build" aria-hidden="true"></div>
+    <button id="pausebtn" data-ui aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13"/></svg></button>
+    <div id="pause" data-ui role="dialog" aria-modal="true" aria-labelledby="pausetitle">
+      <div class="pcard">
+        <div class="pt" id="pausetitle">Pause</div>
+        <div class="pstat" id="pausestat"></div>
+        <button class="carbtn go wide" id="presume">Weiterfahren</button>
+        <div class="set">
+          <label for="psound">Sound <output id="psoundv"></output></label>
+          <input id="psound" type="range" min="0" max="100" step="5">
+        </div>
+        <div class="set">
+          <label for="pmusic">Musik <output id="pmusicv"></output></label>
+          <input id="pmusic" type="range" min="0" max="100" step="5">
+        </div>
+        <div class="set row">
+          <span>Vibration</span>
+          <button id="pvib" class="toggle" role="switch" aria-checked="true"><i></i></button>
+        </div>
+        <button class="carbtn wide pquit" id="pquit">Runde beenden</button>
+        <p class="pnote">Beenden zählt die Runde: Punkte, Kilometer und Credits bleiben.</p>
+      </div>
+    </div>
+    <div id="countdown" aria-live="assertive"><span id="countnum"></span></div>
     <div id="dash">
       <div id="tacho"></div>
       <button id="nitrobtn" data-ui aria-label="Nitro zünden">
@@ -85,7 +108,7 @@
       } catch { /* ältere Browser: nur die festen Etappen */ }
     </script>
   </div>
-  <script type="module" src="src/gate.js?v=20261216025718"></script>
-  <script type="module" src="src/main.js?v=20261216025718"></script>
+  <script type="module" src="src/gate.js?v=20261216033758"></script>
+  <script type="module" src="src/main.js?v=20261216033758"></script>
 </body>
 </html>

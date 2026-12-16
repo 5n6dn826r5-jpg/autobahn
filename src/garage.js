@@ -1,8 +1,8 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { lowerCar } from './tuning.js?v=20261216025718';
+import { lowerCar } from './tuning.js?v=20261216033758';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216025718';
-import { applyCustom } from './custom.js?v=20261216025718';
+import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216033758';
+import { applyCustom } from './custom.js?v=20261216033758';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion

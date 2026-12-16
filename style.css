@@ -1126,3 +1126,39 @@ html, body {
 .buyconf .tueff { margin: 4px 0 10px; }
 /* geschlossenes Fenster: auch Knöpfe mit eigenem pointer-events dürfen keine Tipps mehr abfangen */
 #modal:not(.show) .mcard, #modal:not(.show) .mcard * { pointer-events: none !important; }
+
+/* ============ HIGHWAY OVERDOSE – Pause ============ */
+#pausebtn {
+  position: absolute; z-index: 4; top: calc(env(safe-area-inset-top) + 12px); right: calc(env(safe-area-inset-right) + 12px);
+  width: 46px; height: 46px; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer;
+  background: rgba(9, 10, 13, 0.62); color: var(--ho-white); clip-path: var(--ho-shape);
+  opacity: 0; pointer-events: none; transition: opacity var(--ho-fast);
+}
+#pausebtn.show { opacity: 1; pointer-events: auto; }
+#pausebtn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: square; }
+#pausebtn:active { background: var(--ho-red-press); }
+#pause {
+  position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; padding: 20px;
+  background: rgba(5, 6, 8, 0.66); opacity: 0; pointer-events: none; transition: opacity 0.18s;
+}
+#pause.show { opacity: 1; pointer-events: auto; }
+#pause:not(.show) * { pointer-events: none !important; }
+#pause .pcard {
+  width: min(100%, 380px); max-height: 92vh; overflow-y: auto; padding: 20px 20px 16px; color: var(--ho-white);
+  background: var(--ho-anth); box-shadow: inset 0 3px 0 var(--ho-red), 0 14px 40px rgba(0, 0, 0, 0.5);
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  transform: translateX(var(--ho-move)); transition: transform var(--ho-mid) var(--ho-ease);
+}
+#pause.show .pcard { transform: none; }
+#pause .pt { font-family: var(--cond); font-weight: 800; font-style: italic; font-size: 38px; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; }
+#pause .pstat { margin: 6px 0 4px; font-family: var(--cond); font-weight: 600; font-size: 16px; color: var(--ho-silver); font-variant-numeric: tabular-nums; }
+#pause .carbtn.go { margin-bottom: 10px; }
+#pause .set { border-top-color: var(--ho-rule); }
+#pause .pquit { margin-top: 10px; background: var(--ho-anth-2); color: var(--ho-red); box-shadow: none; }
+#pause .pnote { margin-top: 8px; font-size: 12.5px; color: var(--ho-silver); text-align: center; }
+#countdown { position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; pointer-events: none; opacity: 0; }
+#countdown.show { opacity: 1; }
+#countnum { font-family: var(--cond); font-weight: 800; font-style: italic; font-size: 132px; line-height: 1; color: var(--ho-white); text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6), 0 0 2px rgba(0, 0, 0, 0.8); }
+#countnum.pop { animation: countPop 0.75s var(--ho-ease) both; }
+@keyframes countPop { 0% { transform: scale(1.5); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(0.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #countnum.pop { animation: none; } }
