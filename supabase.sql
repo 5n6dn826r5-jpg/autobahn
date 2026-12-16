@@ -170,6 +170,9 @@ alter table public.autobahn_codes enable row level security;
 alter table public.autobahn_redemptions enable row level security;
 alter table public.autobahn_code_fails enable row level security;
 revoke all on public.autobahn_codes, public.autobahn_redemptions, public.autobahn_code_fails from anon, authenticated;
+-- Verwaltungswerkzeug (tools/giftcodes.py, geheimer Schlüssel = Rolle service_role) darf Codes anlegen, ansehen, abschalten
+grant select, insert, update on public.autobahn_codes to service_role;
+grant select on public.autobahn_redemptions to service_role;
 
 -- Einlösen: atomar (Zeilensperre), Server entscheidet über die Belohnung. Ergebnis:
 --   {ok:true, tx, rewards} · {ok:false, reason: auth|rate|unknown|used|expired|disabled|other|owned}
