@@ -1,14 +1,15 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216134747';
-import { CARS } from './garage.js?v=20261216134747';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216134747';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216134747';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216134747';
-import { NITRO } from './config.js?v=20261216134747';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216134747';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216134747';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216134747';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216134747';
+import { ACTIONS } from './scoring.js?v=20261216143648';
+import { CARS } from './garage.js?v=20261216143648';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216143648';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216143648';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216143648';
+import { NITRO } from './config.js?v=20261216143648';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216143648';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216143648';
+import { vehicleInfo } from './marken.js?v=20261216143648';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216143648';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216143648';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -49,7 +50,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   const avatar = (name, src, cls = '') => (src
     ? `<span class="av ${cls}"><img src="${esc(src)}" alt=""></span>`
     : `<span class="av ${cls}"><b>${esc((name || '?').slice(0, 1).toUpperCase())}</b></span>`);
-  const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || '–';
+  const carName = (k) => (k ? vehicleInfo(k).name : '–');
+  // Herstellerlogo als kleines Bild (lädt erst, wenn es gebraucht wird)
+  const logoImg = (src, cls, size) => (src ? `<img class="${cls}" src="${src}" alt="" width="${size}" height="${size}" decoding="async" loading="lazy">` : '');
   const NITRO_IC = '<svg class="nic" viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="5" width="8" height="13" rx="3" fill="#D9DDE3"/><rect x="8" y="2.5" width="4" height="3" rx="1" fill="#D9DDE3"/></svg>';
   const rewardTxt = (r) => `${crTxt(r.coins)}${r.nitro ? ` <span class="rn2">${NITRO_IC}${r.nitro}</span>` : ''}`;
 
@@ -258,9 +261,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           else garage.empty();
           body.querySelector('#phsym').hidden = !!c;
           body.querySelector('.carpanel').classList.toggle('sel', st.status === 'selected');
-          body.querySelector('#carname').textContent = v.name;
+          // Hersteller-Emblem, Marke (+ Performance-Abteilung), Modell
+          body.querySelector('#carname').innerHTML = `${logoImg(v.logo, 'blogo', 52)}<span class="bname"><span>${esc(v.brandName)}</span>${v.perfLogo ? `<img class="plogo" src="${v.perfLogo}" alt="${esc(v.perf)}" title="${esc(v.perfName)}" height="18" decoding="async">` : ''}</span><span class="mname">${esc(v.model)}</span>`;
+          body.querySelector('#carname').setAttribute('aria-label', v.name);
           body.querySelector('#carspec').innerHTML = c
-            ? `<span class="cv">${c.variant}</span><span class="cs"><b>${c.ps}</b> PS</span><span class="cs"><b>${dec(c.t100)}</b> s auf 100</span><span class="cs"><b>${c.vmax}</b> km/h</span>`
+            ? `<span class="cs"><b>${c.ps}</b> PS</span><i class="csep"></i><span class="cs"><b>${dec(c.t100)}</b> s auf 100</span><i class="csep"></i><span class="cs"><b>${c.vmax}</b> km/h</span>`
             : `<span class="soon">${svg('clock', 15)}Demnächst verfügbar</span>`;
           // Freischaltung: Preis, Kilometer (mit Fortschritt) oder Sonderaufgabe
           let u = '';
@@ -374,7 +379,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           tuneCar = car.key;
           garage.show(CARS.indexOf(car), dir, preview, plateOf(save, car.key), true);
           garage.lower(steerOf(t).lower);
-          body.querySelector('#tucar').innerHTML = `${esc(car.name)}${isSel() ? '' : ' <small>nicht gewählt</small>'}`;
+          body.querySelector('#tucar').innerHTML = `${logoImg(vehicleInfo(car.key).logoSmall, 'tlogo', 26)}${esc(car.name)}${isSel() ? '' : ' <small>nicht gewählt</small>'}`;
           const many = owned().length > 1;
           body.querySelectorAll('.tucar .arrow').forEach((x) => { x.hidden = !many; });
           view = null;
@@ -732,7 +737,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             const list = await board(t);
             if (id !== req) return;
             lb.innerHTML = list.length ? list.map((r, i) => `<li class="${r.player === save.profile.pid ? 'me' : ''}" data-p="${esc(r.player)}">
-                <span class="rk">${i + 1}</span>${avatar(r.name, r.avatar, 'sm')}<span class="rname">${esc(r.name)}<small>${esc(carName(r.car))}</small></span>
+                <span class="rk">${i + 1}</span>${avatar(r.name, r.avatar, 'sm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
                 <span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
               : `<li class="empty">${t === 'week' ? 'Diese Woche ist noch niemand gefahren – sei der Erste!' : 'Noch keine Einträge – sei der Erste!'}</li>`;
           } catch {

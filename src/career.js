@@ -5,8 +5,9 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { CARS } from './garage.js?v=20261216134747';
-import { writeSave } from './save.js?v=20261216134747';
+import { vehicleInfo, fullName } from './marken.js?v=20261216143648';
+import { CARS } from './garage.js?v=20261216143648';
+import { writeSave } from './save.js?v=20261216143648';
 
 /** Belohnungen in Credits */
 export const CR = {
@@ -31,59 +32,61 @@ export const CR_LABELS = {
 };
 
 // Reihenfolge der Garage. Vorhandene Spielerautos behalten ihre IDs (golf, mx5, e60, …).
-// km = ab welcher Gesamtstrecke der Kauf freigeschaltet wird, price in CR.
+// [ID, km, Preis]: km = ab welcher Gesamtstrecke der Kauf freigeschaltet wird, Preis in CR. Namen und Marken: marken.js
 const REGULAR = [
-  ['golf', 'VW Golf', 0, 0],
-  ['mx5', 'Mazda MX-5', 0, 1000],                         // vorhanden, steht nicht in der neuen Liste: Preis wie bisher
-  ['rs3', 'Audi RS3 8Y', 10, 12000],
-  ['m3e46csl', 'BMW M3 E46 CSL', 20, 20000],
-  ['c63w204', 'Mercedes C 63 AMG W204', 35, 35000],
-  ['supra', 'Toyota Supra MK4', 45, 45000],
-  ['r34', 'Nissan Skyline GT-R R34', 60, 60000],
-  ['cls63', 'Mercedes CLS 63 AMG C218', 75, 75000],
-  ['e60', 'BMW M5 E60 LCI', 100, 100000],
-  ['hellcat', 'Dodge Challenger SRT Hellcat', 125, 105000],
-  ['m4f82', 'BMW M4 F82 Competition', 150, 110000],
-  ['rs6', 'Audi RS6 Avant', 175, 125000],
-  ['gtr', 'Nissan GT-R R35', 200, 140000],
-  ['m3', 'BMW M3 G80', 230, 150000],
-  ['g63', 'Mercedes-AMG G 63', 260, 155000],
-  ['panamera', 'Porsche Panamera Turbo S', 300, 165000],
-  ['m5f90', 'BMW M5 F90 Competition', 350, 185000],
-  ['gt63', 'Mercedes-AMG GT 63', 400, 205000],
-  ['c8', 'Chevrolet Corvette C8', 450, 210000],
-  ['urus', 'Lamborghini Urus', 500, 225000],
-  ['r8', 'Audi R8 V10', 575, 245000],
-  ['gt3rs', 'Porsche 911 GT3 RS', 650, 280000],
-  ['f812', 'Ferrari 812 Superfast', 750, 330000],
-  ['aventador', 'Lamborghini Aventador', 850, 400000],
-  ['chiron', 'Bugatti Chiron', 1000, 570000],
-  ['jesko', 'Koenigsegg Jesko', 1250, 750000],
+  ['golf', 0, 0],
+  ['mx5', 0, 1000],                         // vorhanden, steht nicht in der neuen Liste: Preis wie bisher
+  ['rs3', 10, 12000],
+  ['m3e46csl', 20, 20000],
+  ['c63w204', 35, 35000],
+  ['supra', 45, 45000],
+  ['r34', 60, 60000],
+  ['cls63', 75, 75000],
+  ['e60', 100, 100000],
+  ['hellcat', 125, 105000],
+  ['m4f82', 150, 110000],
+  ['rs6', 175, 125000],
+  ['gtr', 200, 140000],
+  ['m3', 230, 150000],
+  ['g63', 260, 155000],
+  ['panamera', 300, 165000],
+  ['m5f90', 350, 185000],
+  ['gt63', 400, 205000],
+  ['c8', 450, 210000],
+  ['urus', 500, 225000],
+  ['r8', 575, 245000],
+  ['gt3rs', 650, 280000],
+  ['f812', 750, 330000],
+  ['aventador', 850, 400000],
+  ['chiron', 1000, 570000],
+  ['jesko', 1250, 750000],
 ];
 
 // Sonderfahrzeuge: dauerhaft, ohne Zeitlimit. value(c) = Fortschritt aus save.career, goal = Ziel.
 const SPECIAL = [
-  { key: 'multipla', name: 'Fiat Multipla', task: '100 Runden mit je mindestens 1 km beenden', goal: 100, value: (c) => c.runs1km, unit: 'Runden' },
-  { key: 'manta', name: 'Opel Manta B', task: 'Alle neun Ruhrgebiet-Ausfahrten in einer Runde passieren', goal: 9, value: (c) => c.bestExitsRun, unit: 'Ausfahrten' },
-  { key: 'm3e30', name: 'BMW M3 E30', task: 'Mit ein und demselben Auto insgesamt 100 km fahren', goal: 100000, value: (c) => Math.max(0, ...Object.values(c.carMeters)), unit: 'km' },
-  { key: 'evo2', name: 'Mercedes 190 E Evo II', task: '500-mal knapp oder sehr knapp vorbeifahren', goal: 500, value: (c) => c.nearMisses, unit: 'Manöver' },
-  { key: 'quattro', name: 'Audi Sport quattro', task: 'In einer einzigen Runde 25 km schaffen', goal: 25000, value: (c) => c.bestRunMeters, unit: 'km' },
-  { key: 'm3gtr', name: 'BMW M3 E46 GTR', task: 'Insgesamt 1.000.000 Punkte über alle Runden sammeln', goal: 1000000, value: (c) => c.totalScore, unit: 'Punkte' },
-  { key: 'carreragt', name: 'Porsche Carrera GT', task: 'Im Geisterfahrer-Modus fünf Minuten in einer Runde durchhalten', goal: 300, value: (c) => c.bestGhostTime, unit: 'Sekunden' },
+  { key: 'multipla', name: fullName('multipla'), task: '100 Runden mit je mindestens 1 km beenden', goal: 100, value: (c) => c.runs1km, unit: 'Runden' },
+  { key: 'manta', name: fullName('manta'), task: 'Alle neun Ruhrgebiet-Ausfahrten in einer Runde passieren', goal: 9, value: (c) => c.bestExitsRun, unit: 'Ausfahrten' },
+  { key: 'm3e30', name: fullName('m3e30'), task: 'Mit ein und demselben Auto insgesamt 100 km fahren', goal: 100000, value: (c) => Math.max(0, ...Object.values(c.carMeters)), unit: 'km' },
+  { key: 'evo2', name: fullName('evo2'), task: '500-mal knapp oder sehr knapp vorbeifahren', goal: 500, value: (c) => c.nearMisses, unit: 'Manöver' },
+  { key: 'quattro', name: fullName('quattro'), task: 'In einer einzigen Runde 25 km schaffen', goal: 25000, value: (c) => c.bestRunMeters, unit: 'km' },
+  { key: 'm3gtr', name: fullName('m3gtr'), task: 'Insgesamt 1.000.000 Punkte über alle Runden sammeln', goal: 1000000, value: (c) => c.totalScore, unit: 'Punkte' },
+  { key: 'carreragt', name: fullName('carreragt'), task: 'Im Geisterfahrer-Modus fünf Minuten in einer Runde durchhalten', goal: 300, value: (c) => c.bestGhostTime, unit: 'Sekunden' },
 ];
 
 const MODEL = new Map(CARS.filter((c) => c.model).map((c) => [c.key, c]));
 
 /** komplette Garage: reguläre Autos, dann Sonderfahrzeuge; vorhandene Autos, die in keiner Liste stehen, hinten */
+// Jedes Fahrzeug: interne ID, Name, Hersteller, Modell, Logos und Performance-Abteilung (marken.js),
+// technische Daten (car aus garage.js, nur bei eingebauten Modellen), Preis, Kilometer-Freischaltung oder Sonderaufgabe
 export const VEHICLES = [
-  ...REGULAR.map(([key, name, km, price]) => ({ key, name, km, price, special: null })),
-  ...SPECIAL.map((s) => ({ key: s.key, name: s.name, km: 0, price: 0, special: s })),
+  ...REGULAR.map(([key, km, price]) => ({ key, km, price, special: null })),
+  ...SPECIAL.map((s) => ({ key: s.key, km: 0, price: 0, special: s })),
 ];
-for (const c of CARS) if (!VEHICLES.some((v) => v.key === c.key)) VEHICLES.push({ key: c.key, name: c.name, km: 0, price: c.price, special: null });
+for (const c of CARS) if (!VEHICLES.some((v) => v.key === c.key)) VEHICLES.push({ key: c.key, km: 0, price: c.price, special: null });
 for (const v of VEHICLES) {
+  Object.assign(v, vehicleInfo(v.key));      // name, brand, brandName, model, logo, logoSmall, perf, perfLogo, perfName
   v.car = MODEL.get(v.key) || null;          // Spielerauto mit Modell
   v.playable = !!v.car;
-  if (v.car) v.name = v.car.name;            // vorhandene Autos behalten ihren Namen
 }
 export const vehicle = (key) => VEHICLES.find((v) => v.key === key) || null;
 export const isPlayable = (key) => !!(vehicle(key) || {}).playable;
