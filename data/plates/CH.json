@@ -1,0 +1,316 @@
+{
+ "iso": "CH",
+ "vc": "CH",
+ "font": "din",
+ "regionField": "canton",
+ "src": [
+  "https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de",
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+  "Kantonswappen: ch-canton-symbols (NZZ, CC BY-SA 4.0)"
+ ],
+ "notes": "Maße vorn 300 × 80, hinten 500 × 110 oder 300 × 160 (Wikipedia/VTS). Schrift: D-DIN als Annäherung an die Schweizer Schilderschrift. Höchstens 6 Ziffern; kantonale Höchstwerte nicht einzeln belegt. Rand und Schrifthöhen aus Referenzbildern abgeleitet.",
+ "fields": [
+  {
+   "k": "canton",
+   "type": "region",
+   "label": "Kanton",
+   "opts": [
+    {
+     "id": "AG",
+     "n": "Aargau",
+     "e": "shield:assets/plates/emblems/ch/ag.svg"
+    },
+    {
+     "id": "AI",
+     "n": "Appenzell Innerrhoden",
+     "e": "shield:assets/plates/emblems/ch/ai.svg"
+    },
+    {
+     "id": "AR",
+     "n": "Appenzell Ausserrhoden",
+     "e": "shield:assets/plates/emblems/ch/ar.svg"
+    },
+    {
+     "id": "BE",
+     "n": "Bern",
+     "e": "shield:assets/plates/emblems/ch/be.svg"
+    },
+    {
+     "id": "BL",
+     "n": "Basel-Landschaft",
+     "e": "shield:assets/plates/emblems/ch/bl.svg"
+    },
+    {
+     "id": "BS",
+     "n": "Basel-Stadt",
+     "e": "shield:assets/plates/emblems/ch/bs.svg"
+    },
+    {
+     "id": "FR",
+     "n": "Freiburg",
+     "e": "shield:assets/plates/emblems/ch/fr.svg"
+    },
+    {
+     "id": "GE",
+     "n": "Genf",
+     "e": "shield:assets/plates/emblems/ch/ge.svg"
+    },
+    {
+     "id": "GL",
+     "n": "Glarus",
+     "e": "shield:assets/plates/emblems/ch/gl.svg"
+    },
+    {
+     "id": "GR",
+     "n": "Graubünden",
+     "e": "shield:assets/plates/emblems/ch/gr.svg"
+    },
+    {
+     "id": "JU",
+     "n": "Jura",
+     "e": "shield:assets/plates/emblems/ch/ju.svg"
+    },
+    {
+     "id": "LU",
+     "n": "Luzern",
+     "e": "shield:assets/plates/emblems/ch/lu.svg"
+    },
+    {
+     "id": "NE",
+     "n": "Neuenburg",
+     "e": "shield:assets/plates/emblems/ch/ne.svg"
+    },
+    {
+     "id": "NW",
+     "n": "Nidwalden",
+     "e": "shield:assets/plates/emblems/ch/nw.svg"
+    },
+    {
+     "id": "OW",
+     "n": "Obwalden",
+     "e": "shield:assets/plates/emblems/ch/ow.svg"
+    },
+    {
+     "id": "SG",
+     "n": "St. Gallen",
+     "e": "shield:assets/plates/emblems/ch/sg.svg"
+    },
+    {
+     "id": "SH",
+     "n": "Schaffhausen",
+     "e": "shield:assets/plates/emblems/ch/sh.svg"
+    },
+    {
+     "id": "SO",
+     "n": "Solothurn",
+     "e": "shield:assets/plates/emblems/ch/so.svg"
+    },
+    {
+     "id": "SZ",
+     "n": "Schwyz",
+     "e": "shield:assets/plates/emblems/ch/sz.svg"
+    },
+    {
+     "id": "TG",
+     "n": "Thurgau",
+     "e": "shield:assets/plates/emblems/ch/tg.svg"
+    },
+    {
+     "id": "TI",
+     "n": "Tessin",
+     "e": "shield:assets/plates/emblems/ch/ti.svg"
+    },
+    {
+     "id": "UR",
+     "n": "Uri",
+     "e": "shield:assets/plates/emblems/ch/ur.svg"
+    },
+    {
+     "id": "VD",
+     "n": "Waadt",
+     "e": "shield:assets/plates/emblems/ch/vd.svg"
+    },
+    {
+     "id": "VS",
+     "n": "Wallis",
+     "e": "shield:assets/plates/emblems/ch/vs.svg"
+    },
+    {
+     "id": "ZG",
+     "n": "Zug",
+     "e": "shield:assets/plates/emblems/ch/zg.svg"
+    },
+    {
+     "id": "ZH",
+     "n": "Zürich",
+     "e": "shield:assets/plates/emblems/ch/zh.svg"
+    }
+   ]
+  },
+  {
+   "k": "number",
+   "type": "num",
+   "label": "Nummer",
+   "min": 1,
+   "max": 6
+  }
+ ],
+ "text": "{canton} {number}",
+ "example": {
+  "canton": "ZH",
+  "number": "60"
+ },
+ "rear": [
+  {
+   "id": "long",
+   "n": "Langformat 500 × 110"
+  },
+  {
+   "id": "tall",
+   "n": "Hochformat 300 × 160"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "300 × 80"
+  }
+ ],
+ "layouts": {
+  "front-std": {
+   "mm": [
+    300,
+    80
+   ],
+   "r": 4,
+   "bg": "#f7f7f5",
+   "fg": "#111",
+   "border": {
+    "w": 0.9,
+    "c": "#111",
+    "inset": 1.2,
+    "r": 3
+   },
+   "pad": 8,
+   "rows": [
+    {
+     "y": 40,
+     "h": 50,
+     "font": "din",
+     "gap": 3,
+     "parts": [
+      "{canton}",
+      {
+       "e": "dot",
+       "w": 5,
+       "h": 5
+      },
+      "{number}"
+     ]
+    }
+   ]
+  },
+  "rear-long": {
+   "mm": [
+    500,
+    110
+   ],
+   "r": 4,
+   "bg": "#f7f7f5",
+   "fg": "#111",
+   "border": {
+    "w": 0.9,
+    "c": "#111",
+    "inset": 1.2,
+    "r": 3
+   },
+   "pad": 56,
+   "rows": [
+    {
+     "y": 55,
+     "h": 70,
+     "font": "din",
+     "gap": 5,
+     "parts": [
+      "{canton}",
+      {
+       "e": "dot",
+       "w": 7,
+       "h": 7
+      },
+      "{number}"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "e": "chshield",
+     "x": 28,
+     "y": 55,
+     "w": 36,
+     "h": 44
+    },
+    {
+     "e": "{canton.e}",
+     "x": 472,
+     "y": 55,
+     "w": 36,
+     "h": 44
+    }
+   ]
+  },
+  "rear-tall": {
+   "mm": [
+    300,
+    160
+   ],
+   "r": 4,
+   "bg": "#f7f7f5",
+   "fg": "#111",
+   "border": {
+    "w": 0.9,
+    "c": "#111",
+    "inset": 1.2,
+    "r": 3
+   },
+   "rows": [
+    {
+     "y": 40,
+     "h": 50,
+     "font": "din",
+     "x0": 60,
+     "x1": 240,
+     "parts": [
+      "{canton}"
+     ]
+    },
+    {
+     "y": 115,
+     "h": 62,
+     "font": "din",
+     "x0": 12,
+     "x1": 288,
+     "parts": [
+      "{number}"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "e": "chshield",
+     "x": 32,
+     "y": 40,
+     "w": 32,
+     "h": 40
+    },
+    {
+     "e": "{canton.e}",
+     "x": 268,
+     "y": 40,
+     "w": 32,
+     "h": 40
+    }
+   ]
+  }
+ }
+}

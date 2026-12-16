@@ -1,0 +1,908 @@
+{
+ "iso": "AT",
+ "vc": "A",
+ "font": "din",
+ "regionField": "bezirk",
+ "src": [
+  "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria",
+  "Kraftfahrgesetz-Durchführungsverordnung (KDV) 1967"
+ ],
+ "notes": "520 × 120 bzw. 300 × 200, Schrifthöhe 67 mm, rot-weiß-rote Randstreifen (Streifenhöhe 8 mm geschätzt). Landeswappen stark vereinfacht mit Landesname. Schrift: D-DIN als Annäherung. Behördenkürzel (BH, BP, FV, JW, Landesregierungen) nicht wählbar. Kürzel B = Bregenz (die Quelle nennt B auch für die Burgenländische Landesregierung).",
+ "fields": [
+  {
+   "k": "bezirk",
+   "type": "region",
+   "label": "Bezirk",
+   "opts": [
+    {
+     "id": "AM",
+     "n": "Amstetten",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "B",
+     "n": "Bregenz",
+     "st": "V",
+     "e": "at:V",
+     "cap": true
+    },
+    {
+     "id": "BA",
+     "n": "Bad Aussee",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "BL",
+     "n": "Bruck an der Leitha",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "BM",
+     "n": "Bruck-Mürzzuschlag",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "BN",
+     "n": "Baden",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "BR",
+     "n": "Braunau am Inn",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "BZ",
+     "n": "Bludenz",
+     "st": "V",
+     "e": "at:V"
+    },
+    {
+     "id": "DL",
+     "n": "Deutschlandsberg",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "DO",
+     "n": "Dornbirn",
+     "st": "V",
+     "e": "at:V"
+    },
+    {
+     "id": "E",
+     "n": "Eisenstadt",
+     "st": "B",
+     "e": "at:B",
+     "cap": true
+    },
+    {
+     "id": "EF",
+     "n": "Eferding",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "EU",
+     "n": "Eisenstadt-Umgebung",
+     "st": "B",
+     "e": "at:B"
+    },
+    {
+     "id": "FE",
+     "n": "Feldkirchen",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "FK",
+     "n": "Feldkirch",
+     "st": "V",
+     "e": "at:V"
+    },
+    {
+     "id": "FR",
+     "n": "Freistadt",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "G",
+     "n": "Graz",
+     "st": "ST",
+     "e": "at:ST",
+     "cap": true
+    },
+    {
+     "id": "GB",
+     "n": "Gröbming",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "GD",
+     "n": "Gmünd",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "GF",
+     "n": "Gänserndorf",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "GM",
+     "n": "Gmunden",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "GR",
+     "n": "Grieskirchen",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "GS",
+     "n": "Güssing",
+     "st": "B",
+     "e": "at:B"
+    },
+    {
+     "id": "GU",
+     "n": "Graz-Umgebung",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "HA",
+     "n": "Hallein",
+     "st": "S",
+     "e": "at:S"
+    },
+    {
+     "id": "HE",
+     "n": "Hermagor",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "HF",
+     "n": "Hartberg-Fürstenfeld",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "HL",
+     "n": "Hollabrunn",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "HO",
+     "n": "Horn",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "I",
+     "n": "Innsbruck",
+     "st": "T",
+     "e": "at:T",
+     "cap": true
+    },
+    {
+     "id": "IL",
+     "n": "Innsbruck-Land",
+     "st": "T",
+     "e": "at:T"
+    },
+    {
+     "id": "IM",
+     "n": "Imst",
+     "st": "T",
+     "e": "at:T"
+    },
+    {
+     "id": "JE",
+     "n": "Jennersdorf",
+     "st": "B",
+     "e": "at:B"
+    },
+    {
+     "id": "JO",
+     "n": "St. Johann im Pongau",
+     "st": "S",
+     "e": "at:S"
+    },
+    {
+     "id": "K",
+     "n": "Klagenfurt am Wörthersee",
+     "st": "K",
+     "e": "at:K",
+     "cap": true
+    },
+    {
+     "id": "KB",
+     "n": "Kitzbühel",
+     "st": "T",
+     "e": "at:T"
+    },
+    {
+     "id": "KG",
+     "n": "Klosterneuburg",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "KI",
+     "n": "Kirchdorf an der Krems",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "KL",
+     "n": "Klagenfurt-Land",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "KO",
+     "n": "Korneuburg",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "KR",
+     "n": "Krems-Land",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "KS",
+     "n": "Krems an der Donau",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "KU",
+     "n": "Kufstein",
+     "st": "T",
+     "e": "at:T"
+    },
+    {
+     "id": "L",
+     "n": "Linz",
+     "st": "O",
+     "e": "at:O",
+     "cap": true
+    },
+    {
+     "id": "LA",
+     "n": "Landeck",
+     "st": "T",
+     "e": "at:T"
+    },
+    {
+     "id": "LB",
+     "n": "Leibnitz",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "LE",
+     "n": "Leoben (Stadt)",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "LF",
+     "n": "Lilienfeld",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "LI",
+     "n": "Liezen",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "LL",
+     "n": "Linz-Land",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "LN",
+     "n": "Leoben (Bezirk)",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "LZ",
+     "n": "Lienz",
+     "st": "T",
+     "e": "at:T"
+    },
+    {
+     "id": "MA",
+     "n": "Mattersburg",
+     "st": "B",
+     "e": "at:B"
+    },
+    {
+     "id": "MD",
+     "n": "Mödling",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "ME",
+     "n": "Melk",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "MI",
+     "n": "Mistelbach",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "MT",
+     "n": "Murtal",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "MU",
+     "n": "Murau",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "ND",
+     "n": "Neusiedl am See",
+     "st": "B",
+     "e": "at:B"
+    },
+    {
+     "id": "NK",
+     "n": "Neunkirchen",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "OP",
+     "n": "Oberpullendorf",
+     "st": "B",
+     "e": "at:B"
+    },
+    {
+     "id": "OW",
+     "n": "Oberwart",
+     "st": "B",
+     "e": "at:B"
+    },
+    {
+     "id": "P",
+     "n": "St. Pölten",
+     "st": "N",
+     "e": "at:N",
+     "cap": true
+    },
+    {
+     "id": "PE",
+     "n": "Perg",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "PL",
+     "n": "St. Pölten-Land",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "RE",
+     "n": "Reutte",
+     "st": "T",
+     "e": "at:T"
+    },
+    {
+     "id": "RI",
+     "n": "Ried im Innkreis",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "RO",
+     "n": "Rohrbach",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "S",
+     "n": "Salzburg",
+     "st": "S",
+     "e": "at:S",
+     "cap": true
+    },
+    {
+     "id": "SB",
+     "n": "Scheibbs",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "SD",
+     "n": "Schärding",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "SE",
+     "n": "Steyr-Land",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "SL",
+     "n": "Salzburg-Umgebung",
+     "st": "S",
+     "e": "at:S"
+    },
+    {
+     "id": "SO",
+     "n": "Südoststeiermark",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "SP",
+     "n": "Spittal an der Drau",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "SR",
+     "n": "Steyr",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "SV",
+     "n": "St. Veit an der Glan",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "SW",
+     "n": "Schwechat",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "SZ",
+     "n": "Schwaz",
+     "st": "T",
+     "e": "at:T"
+    },
+    {
+     "id": "TA",
+     "n": "Tamsweg",
+     "st": "S",
+     "e": "at:S"
+    },
+    {
+     "id": "TU",
+     "n": "Tulln",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "VB",
+     "n": "Vöcklabruck",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "VI",
+     "n": "Villach",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "VK",
+     "n": "Völkermarkt",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "VL",
+     "n": "Villach-Land",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "VO",
+     "n": "Voitsberg",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "W",
+     "n": "Wien",
+     "st": "W",
+     "e": "at:W",
+     "cap": true,
+     "w": 8
+    },
+    {
+     "id": "WB",
+     "n": "Wiener Neustadt-Land",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "WE",
+     "n": "Wels",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "WL",
+     "n": "Wels-Land",
+     "st": "O",
+     "e": "at:O"
+    },
+    {
+     "id": "WN",
+     "n": "Wiener Neustadt",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "WO",
+     "n": "Wolfsberg",
+     "st": "K",
+     "e": "at:K"
+    },
+    {
+     "id": "WT",
+     "n": "Waidhofen an der Thaya",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "WY",
+     "n": "Waidhofen an der Ybbs",
+     "st": "N",
+     "e": "at:N"
+    },
+    {
+     "id": "WZ",
+     "n": "Weiz",
+     "st": "ST",
+     "e": "at:ST"
+    },
+    {
+     "id": "ZE",
+     "n": "Zell am See",
+     "st": "S",
+     "e": "at:S"
+    },
+    {
+     "id": "ZT",
+     "n": "Zwettl",
+     "st": "N",
+     "e": "at:N"
+    }
+   ],
+   "search": true
+  },
+  {
+   "k": "kind",
+   "type": "choice",
+   "label": "Art",
+   "opts": [
+    {
+     "id": "normal",
+     "n": "Normalkennzeichen",
+     "w": 4
+    },
+    {
+     "id": "wunsch",
+     "n": "Wunschkennzeichen",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "k": "serial",
+   "type": "text",
+   "label": "Zahlen und Buchstaben",
+   "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789",
+   "min": 3,
+   "max": 6
+  }
+ ],
+ "text": "{bezirk} {serial}",
+ "example": {
+  "bezirk": "W",
+  "kind": "normal",
+  "serial": "12345A"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "Einzeilig 520 × 120"
+  },
+  {
+   "id": "tall",
+   "n": "Zweizeilig 300 × 200"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "Einzeilig 520 × 120"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    120
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "stripes": [
+    {
+     "c": "#e1001a",
+     "y": 0,
+     "h": 8
+    },
+    {
+     "c": "#e1001a",
+     "y": 112,
+     "h": 8
+    }
+   ],
+   "bands": [
+    {
+     "side": "l",
+     "w": 40,
+     "x": 0,
+     "y": 0,
+     "h": 120,
+     "bg": "#0b3ea8",
+     "r": [
+      4,
+      0,
+      0,
+      4
+     ],
+     "items": [
+      {
+       "stars": 27,
+       "y": 36
+      },
+      {
+       "t": "A",
+       "y": 86,
+       "h": 20,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "border": {
+    "w": 0.8,
+    "c": "#111",
+    "inset": 0.6,
+    "r": 4.4
+   },
+   "rows": [
+    {
+     "y": 60,
+     "h": 67,
+     "font": "din",
+     "gap": 12,
+     "parts": [
+      "{bezirk}",
+      {
+       "gap": 4
+      },
+      {
+       "e": "{bezirk.e}",
+       "w": 30,
+       "h": 46
+      },
+      {
+       "gap": 4
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    120
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "stripes": [
+    {
+     "c": "#e1001a",
+     "y": 0,
+     "h": 8
+    },
+    {
+     "c": "#e1001a",
+     "y": 112,
+     "h": 8
+    }
+   ],
+   "bands": [
+    {
+     "side": "l",
+     "w": 40,
+     "x": 0,
+     "y": 0,
+     "h": 120,
+     "bg": "#0b3ea8",
+     "r": [
+      4,
+      0,
+      0,
+      4
+     ],
+     "items": [
+      {
+       "stars": 27,
+       "y": 36
+      },
+      {
+       "t": "A",
+       "y": 86,
+       "h": 20,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "border": {
+    "w": 0.8,
+    "c": "#111",
+    "inset": 0.6,
+    "r": 4.4
+   },
+   "rows": [
+    {
+     "y": 60,
+     "h": 67,
+     "font": "din",
+     "gap": 12,
+     "parts": [
+      "{bezirk}",
+      {
+       "gap": 4
+      },
+      {
+       "e": "{bezirk.e}",
+       "w": 30,
+       "h": 46
+      },
+      {
+       "gap": 4
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "rear-tall": {
+   "mm": [
+    300,
+    200
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "stripes": [
+    {
+     "c": "#e1001a",
+     "y": 0,
+     "h": 8
+    },
+    {
+     "c": "#e1001a",
+     "y": 192,
+     "h": 8
+    }
+   ],
+   "bands": [
+    {
+     "side": "l",
+     "w": 40,
+     "x": 0,
+     "y": 8,
+     "h": 100,
+     "bg": "#0b3ea8",
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "items": [
+      {
+       "stars": 27,
+       "y": 36
+      },
+      {
+       "t": "A",
+       "y": 86,
+       "h": 20,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    }
+   ],
+   "border": {
+    "w": 0.8,
+    "c": "#111",
+    "inset": 0.6,
+    "r": 4.4
+   },
+   "rows": [
+    {
+     "y": 58,
+     "h": 67,
+     "font": "din",
+     "x0": 52,
+     "x1": 290,
+     "gap": 10,
+     "parts": [
+      "{bezirk}",
+      {
+       "e": "{bezirk.e}",
+       "w": 30,
+       "h": 46
+      }
+     ]
+    },
+    {
+     "y": 146,
+     "h": 67,
+     "font": "din",
+     "x0": 12,
+     "x1": 288,
+     "gap": 12,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

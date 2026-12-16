@@ -1303,3 +1303,36 @@ html, body {
 .sthint { min-height: 0; margin: 4px 0; }
 .sttools .osl { margin-top: 4px; }
 .stbtns { margin-top: 4px; }
+
+/* ============ HIGHWAY OVERDOSE – Kennzeichen weltweit (plateui.js) ============ */
+.plateform.pw .pviews { position: relative; margin: 4px 0 14px; }
+.plateform.pw #pvcan { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 420; margin: 0; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5)); }
+.pside { justify-content: center; margin-top: 8px; }
+.pcountry { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 16px; padding: 10px 14px; appearance: none; border: 0; cursor: pointer; text-align: left;
+  background: var(--ho-anth-2); color: var(--ho-white); clip-path: var(--ho-shape); box-shadow: inset 0 -3px 0 var(--ho-red); }
+.pcountry img { width: 42px; height: 31px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.pcountry span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.pcountry b { font-family: var(--cond); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.pcountry small { font-size: 13px; color: var(--ho-silver); }
+.pcountry i { font-style: normal; font-size: 22px; opacity: 0.7; }
+.psel { appearance: none; font-size: 20px; letter-spacing: 0.02em; text-transform: none; }
+.chips.pick { flex-wrap: wrap; overflow: visible; }
+.chips.pick button { min-width: 42px; font-size: 20px; }
+.pbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 10px; }
+.pbtns .carbtn { width: 100%; }
+.plateform .psrc { font-size: 12.5px; opacity: 0.75; }
+#pcancel { margin-top: 8px; }
+.cpick h3 { font-family: var(--cond); font-size: 24px; text-transform: uppercase; margin-bottom: 10px; }
+.cpick .csearch { text-transform: none; font-size: 20px; letter-spacing: 0.01em; }
+.cpick .cct { margin: 10px 0 8px; }
+.clist { list-style: none; max-height: 52vh; overflow-y: auto; margin: 0 0 12px; overscroll-behavior: contain; }
+.clist li { display: flex; align-items: stretch; gap: 4px; margin-bottom: 4px; }
+.clist .csec { display: block; font-family: var(--cond); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ho-silver); margin: 10px 0 6px; }
+.crow { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; appearance: none; border: 0; cursor: pointer; text-align: left; color: var(--ho-white); background: var(--ho-anth-2); }
+.crow img { width: 34px; height: 25px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.crow span { display: flex; flex-direction: column; min-width: 0; }
+.crow b { font-family: var(--cond); font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crow small { font-size: 12.5px; color: var(--ho-silver); }
+.crow.off { opacity: 0.45; cursor: default; }
+.cfav { flex: none; width: 44px; appearance: none; border: 0; cursor: pointer; font-size: 20px; color: rgba(255, 255, 255, 0.35); background: var(--ho-anth-2); }
+.cfav.on { color: var(--ho-gold); }

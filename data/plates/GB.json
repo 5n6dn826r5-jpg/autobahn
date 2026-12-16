@@ -1,0 +1,2087 @@
+{
+ "iso": "GB",
+ "vc": "UK",
+ "font": "din-b",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+  "The Road Vehicles (Display of Registration Marks) Regulations 2001"
+ ],
+ "notes": "Vorn weiß, hinten gelb, Zeichenhöhe 79 mm, Gruppenabstand 33 mm. Die vorgeschriebene Schrift (Charles Wright 2001) ist nicht frei: D-DIN Bold als Annäherung. Ortskennung: erster Buchstabe nach DVLA-Gebieten (ohne I, Q, Z), zweiter ohne I, Q, Z (nicht jede Kombination ist tatsächlich vergeben). Nordirland-Format noch offen.",
+ "fields": [
+  {
+   "k": "tag",
+   "type": "choice",
+   "label": "Ortskennung",
+   "opts": [
+    {
+     "id": "AA",
+     "n": "AA"
+    },
+    {
+     "id": "AB",
+     "n": "AB"
+    },
+    {
+     "id": "AC",
+     "n": "AC"
+    },
+    {
+     "id": "AD",
+     "n": "AD"
+    },
+    {
+     "id": "AE",
+     "n": "AE"
+    },
+    {
+     "id": "AF",
+     "n": "AF"
+    },
+    {
+     "id": "AG",
+     "n": "AG"
+    },
+    {
+     "id": "AH",
+     "n": "AH"
+    },
+    {
+     "id": "AJ",
+     "n": "AJ"
+    },
+    {
+     "id": "AK",
+     "n": "AK"
+    },
+    {
+     "id": "AL",
+     "n": "AL"
+    },
+    {
+     "id": "AM",
+     "n": "AM"
+    },
+    {
+     "id": "AN",
+     "n": "AN"
+    },
+    {
+     "id": "AO",
+     "n": "AO"
+    },
+    {
+     "id": "AP",
+     "n": "AP"
+    },
+    {
+     "id": "AR",
+     "n": "AR"
+    },
+    {
+     "id": "AS",
+     "n": "AS"
+    },
+    {
+     "id": "AT",
+     "n": "AT"
+    },
+    {
+     "id": "AU",
+     "n": "AU"
+    },
+    {
+     "id": "AV",
+     "n": "AV"
+    },
+    {
+     "id": "AW",
+     "n": "AW"
+    },
+    {
+     "id": "AX",
+     "n": "AX"
+    },
+    {
+     "id": "AY",
+     "n": "AY"
+    },
+    {
+     "id": "BA",
+     "n": "BA"
+    },
+    {
+     "id": "BB",
+     "n": "BB"
+    },
+    {
+     "id": "BC",
+     "n": "BC"
+    },
+    {
+     "id": "BD",
+     "n": "BD"
+    },
+    {
+     "id": "BE",
+     "n": "BE"
+    },
+    {
+     "id": "BF",
+     "n": "BF"
+    },
+    {
+     "id": "BG",
+     "n": "BG"
+    },
+    {
+     "id": "BH",
+     "n": "BH"
+    },
+    {
+     "id": "BJ",
+     "n": "BJ"
+    },
+    {
+     "id": "BK",
+     "n": "BK"
+    },
+    {
+     "id": "BL",
+     "n": "BL"
+    },
+    {
+     "id": "BM",
+     "n": "BM"
+    },
+    {
+     "id": "BN",
+     "n": "BN"
+    },
+    {
+     "id": "BO",
+     "n": "BO"
+    },
+    {
+     "id": "BP",
+     "n": "BP"
+    },
+    {
+     "id": "BR",
+     "n": "BR"
+    },
+    {
+     "id": "BS",
+     "n": "BS"
+    },
+    {
+     "id": "BT",
+     "n": "BT"
+    },
+    {
+     "id": "BU",
+     "n": "BU"
+    },
+    {
+     "id": "BV",
+     "n": "BV"
+    },
+    {
+     "id": "BW",
+     "n": "BW"
+    },
+    {
+     "id": "BX",
+     "n": "BX"
+    },
+    {
+     "id": "BY",
+     "n": "BY"
+    },
+    {
+     "id": "CA",
+     "n": "CA"
+    },
+    {
+     "id": "CB",
+     "n": "CB"
+    },
+    {
+     "id": "CC",
+     "n": "CC"
+    },
+    {
+     "id": "CD",
+     "n": "CD"
+    },
+    {
+     "id": "CE",
+     "n": "CE"
+    },
+    {
+     "id": "CF",
+     "n": "CF"
+    },
+    {
+     "id": "CG",
+     "n": "CG"
+    },
+    {
+     "id": "CH",
+     "n": "CH"
+    },
+    {
+     "id": "CJ",
+     "n": "CJ"
+    },
+    {
+     "id": "CK",
+     "n": "CK"
+    },
+    {
+     "id": "CL",
+     "n": "CL"
+    },
+    {
+     "id": "CM",
+     "n": "CM"
+    },
+    {
+     "id": "CN",
+     "n": "CN"
+    },
+    {
+     "id": "CO",
+     "n": "CO"
+    },
+    {
+     "id": "CP",
+     "n": "CP"
+    },
+    {
+     "id": "CR",
+     "n": "CR"
+    },
+    {
+     "id": "CS",
+     "n": "CS"
+    },
+    {
+     "id": "CT",
+     "n": "CT"
+    },
+    {
+     "id": "CU",
+     "n": "CU"
+    },
+    {
+     "id": "CV",
+     "n": "CV"
+    },
+    {
+     "id": "CW",
+     "n": "CW"
+    },
+    {
+     "id": "CX",
+     "n": "CX"
+    },
+    {
+     "id": "CY",
+     "n": "CY"
+    },
+    {
+     "id": "DA",
+     "n": "DA"
+    },
+    {
+     "id": "DB",
+     "n": "DB"
+    },
+    {
+     "id": "DC",
+     "n": "DC"
+    },
+    {
+     "id": "DD",
+     "n": "DD"
+    },
+    {
+     "id": "DE",
+     "n": "DE"
+    },
+    {
+     "id": "DF",
+     "n": "DF"
+    },
+    {
+     "id": "DG",
+     "n": "DG"
+    },
+    {
+     "id": "DH",
+     "n": "DH"
+    },
+    {
+     "id": "DJ",
+     "n": "DJ"
+    },
+    {
+     "id": "DK",
+     "n": "DK"
+    },
+    {
+     "id": "DL",
+     "n": "DL"
+    },
+    {
+     "id": "DM",
+     "n": "DM"
+    },
+    {
+     "id": "DN",
+     "n": "DN"
+    },
+    {
+     "id": "DO",
+     "n": "DO"
+    },
+    {
+     "id": "DP",
+     "n": "DP"
+    },
+    {
+     "id": "DR",
+     "n": "DR"
+    },
+    {
+     "id": "DS",
+     "n": "DS"
+    },
+    {
+     "id": "DT",
+     "n": "DT"
+    },
+    {
+     "id": "DU",
+     "n": "DU"
+    },
+    {
+     "id": "DV",
+     "n": "DV"
+    },
+    {
+     "id": "DW",
+     "n": "DW"
+    },
+    {
+     "id": "DX",
+     "n": "DX"
+    },
+    {
+     "id": "DY",
+     "n": "DY"
+    },
+    {
+     "id": "EA",
+     "n": "EA"
+    },
+    {
+     "id": "EB",
+     "n": "EB"
+    },
+    {
+     "id": "EC",
+     "n": "EC"
+    },
+    {
+     "id": "ED",
+     "n": "ED"
+    },
+    {
+     "id": "EE",
+     "n": "EE"
+    },
+    {
+     "id": "EF",
+     "n": "EF"
+    },
+    {
+     "id": "EG",
+     "n": "EG"
+    },
+    {
+     "id": "EH",
+     "n": "EH"
+    },
+    {
+     "id": "EJ",
+     "n": "EJ"
+    },
+    {
+     "id": "EK",
+     "n": "EK"
+    },
+    {
+     "id": "EL",
+     "n": "EL"
+    },
+    {
+     "id": "EM",
+     "n": "EM"
+    },
+    {
+     "id": "EN",
+     "n": "EN"
+    },
+    {
+     "id": "EO",
+     "n": "EO"
+    },
+    {
+     "id": "EP",
+     "n": "EP"
+    },
+    {
+     "id": "ER",
+     "n": "ER"
+    },
+    {
+     "id": "ES",
+     "n": "ES"
+    },
+    {
+     "id": "ET",
+     "n": "ET"
+    },
+    {
+     "id": "EU",
+     "n": "EU"
+    },
+    {
+     "id": "EV",
+     "n": "EV"
+    },
+    {
+     "id": "EW",
+     "n": "EW"
+    },
+    {
+     "id": "EX",
+     "n": "EX"
+    },
+    {
+     "id": "EY",
+     "n": "EY"
+    },
+    {
+     "id": "FA",
+     "n": "FA"
+    },
+    {
+     "id": "FB",
+     "n": "FB"
+    },
+    {
+     "id": "FC",
+     "n": "FC"
+    },
+    {
+     "id": "FD",
+     "n": "FD"
+    },
+    {
+     "id": "FE",
+     "n": "FE"
+    },
+    {
+     "id": "FF",
+     "n": "FF"
+    },
+    {
+     "id": "FG",
+     "n": "FG"
+    },
+    {
+     "id": "FH",
+     "n": "FH"
+    },
+    {
+     "id": "FJ",
+     "n": "FJ"
+    },
+    {
+     "id": "FK",
+     "n": "FK"
+    },
+    {
+     "id": "FL",
+     "n": "FL"
+    },
+    {
+     "id": "FM",
+     "n": "FM"
+    },
+    {
+     "id": "FN",
+     "n": "FN"
+    },
+    {
+     "id": "FO",
+     "n": "FO"
+    },
+    {
+     "id": "FP",
+     "n": "FP"
+    },
+    {
+     "id": "FR",
+     "n": "FR"
+    },
+    {
+     "id": "FS",
+     "n": "FS"
+    },
+    {
+     "id": "FT",
+     "n": "FT"
+    },
+    {
+     "id": "FU",
+     "n": "FU"
+    },
+    {
+     "id": "FV",
+     "n": "FV"
+    },
+    {
+     "id": "FW",
+     "n": "FW"
+    },
+    {
+     "id": "FX",
+     "n": "FX"
+    },
+    {
+     "id": "FY",
+     "n": "FY"
+    },
+    {
+     "id": "GA",
+     "n": "GA"
+    },
+    {
+     "id": "GB",
+     "n": "GB"
+    },
+    {
+     "id": "GC",
+     "n": "GC"
+    },
+    {
+     "id": "GD",
+     "n": "GD"
+    },
+    {
+     "id": "GE",
+     "n": "GE"
+    },
+    {
+     "id": "GF",
+     "n": "GF"
+    },
+    {
+     "id": "GG",
+     "n": "GG"
+    },
+    {
+     "id": "GH",
+     "n": "GH"
+    },
+    {
+     "id": "GJ",
+     "n": "GJ"
+    },
+    {
+     "id": "GK",
+     "n": "GK"
+    },
+    {
+     "id": "GL",
+     "n": "GL"
+    },
+    {
+     "id": "GM",
+     "n": "GM"
+    },
+    {
+     "id": "GN",
+     "n": "GN"
+    },
+    {
+     "id": "GO",
+     "n": "GO"
+    },
+    {
+     "id": "GP",
+     "n": "GP"
+    },
+    {
+     "id": "GR",
+     "n": "GR"
+    },
+    {
+     "id": "GS",
+     "n": "GS"
+    },
+    {
+     "id": "GT",
+     "n": "GT"
+    },
+    {
+     "id": "GU",
+     "n": "GU"
+    },
+    {
+     "id": "GV",
+     "n": "GV"
+    },
+    {
+     "id": "GW",
+     "n": "GW"
+    },
+    {
+     "id": "GX",
+     "n": "GX"
+    },
+    {
+     "id": "GY",
+     "n": "GY"
+    },
+    {
+     "id": "HA",
+     "n": "HA"
+    },
+    {
+     "id": "HB",
+     "n": "HB"
+    },
+    {
+     "id": "HC",
+     "n": "HC"
+    },
+    {
+     "id": "HD",
+     "n": "HD"
+    },
+    {
+     "id": "HE",
+     "n": "HE"
+    },
+    {
+     "id": "HF",
+     "n": "HF"
+    },
+    {
+     "id": "HG",
+     "n": "HG"
+    },
+    {
+     "id": "HH",
+     "n": "HH"
+    },
+    {
+     "id": "HJ",
+     "n": "HJ"
+    },
+    {
+     "id": "HK",
+     "n": "HK"
+    },
+    {
+     "id": "HL",
+     "n": "HL"
+    },
+    {
+     "id": "HM",
+     "n": "HM"
+    },
+    {
+     "id": "HN",
+     "n": "HN"
+    },
+    {
+     "id": "HO",
+     "n": "HO"
+    },
+    {
+     "id": "HP",
+     "n": "HP"
+    },
+    {
+     "id": "HR",
+     "n": "HR"
+    },
+    {
+     "id": "HS",
+     "n": "HS"
+    },
+    {
+     "id": "HT",
+     "n": "HT"
+    },
+    {
+     "id": "HU",
+     "n": "HU"
+    },
+    {
+     "id": "HV",
+     "n": "HV"
+    },
+    {
+     "id": "HW",
+     "n": "HW"
+    },
+    {
+     "id": "HX",
+     "n": "HX"
+    },
+    {
+     "id": "HY",
+     "n": "HY"
+    },
+    {
+     "id": "KA",
+     "n": "KA"
+    },
+    {
+     "id": "KB",
+     "n": "KB"
+    },
+    {
+     "id": "KC",
+     "n": "KC"
+    },
+    {
+     "id": "KD",
+     "n": "KD"
+    },
+    {
+     "id": "KE",
+     "n": "KE"
+    },
+    {
+     "id": "KF",
+     "n": "KF"
+    },
+    {
+     "id": "KG",
+     "n": "KG"
+    },
+    {
+     "id": "KH",
+     "n": "KH"
+    },
+    {
+     "id": "KJ",
+     "n": "KJ"
+    },
+    {
+     "id": "KK",
+     "n": "KK"
+    },
+    {
+     "id": "KL",
+     "n": "KL"
+    },
+    {
+     "id": "KM",
+     "n": "KM"
+    },
+    {
+     "id": "KN",
+     "n": "KN"
+    },
+    {
+     "id": "KO",
+     "n": "KO"
+    },
+    {
+     "id": "KP",
+     "n": "KP"
+    },
+    {
+     "id": "KR",
+     "n": "KR"
+    },
+    {
+     "id": "KS",
+     "n": "KS"
+    },
+    {
+     "id": "KT",
+     "n": "KT"
+    },
+    {
+     "id": "KU",
+     "n": "KU"
+    },
+    {
+     "id": "KV",
+     "n": "KV"
+    },
+    {
+     "id": "KW",
+     "n": "KW"
+    },
+    {
+     "id": "KX",
+     "n": "KX"
+    },
+    {
+     "id": "KY",
+     "n": "KY"
+    },
+    {
+     "id": "LA",
+     "n": "LA"
+    },
+    {
+     "id": "LB",
+     "n": "LB"
+    },
+    {
+     "id": "LC",
+     "n": "LC"
+    },
+    {
+     "id": "LD",
+     "n": "LD"
+    },
+    {
+     "id": "LE",
+     "n": "LE"
+    },
+    {
+     "id": "LF",
+     "n": "LF"
+    },
+    {
+     "id": "LG",
+     "n": "LG"
+    },
+    {
+     "id": "LH",
+     "n": "LH"
+    },
+    {
+     "id": "LJ",
+     "n": "LJ"
+    },
+    {
+     "id": "LK",
+     "n": "LK"
+    },
+    {
+     "id": "LL",
+     "n": "LL"
+    },
+    {
+     "id": "LM",
+     "n": "LM"
+    },
+    {
+     "id": "LN",
+     "n": "LN"
+    },
+    {
+     "id": "LO",
+     "n": "LO"
+    },
+    {
+     "id": "LP",
+     "n": "LP"
+    },
+    {
+     "id": "LR",
+     "n": "LR"
+    },
+    {
+     "id": "LS",
+     "n": "LS"
+    },
+    {
+     "id": "LT",
+     "n": "LT"
+    },
+    {
+     "id": "LU",
+     "n": "LU"
+    },
+    {
+     "id": "LV",
+     "n": "LV"
+    },
+    {
+     "id": "LW",
+     "n": "LW"
+    },
+    {
+     "id": "LX",
+     "n": "LX"
+    },
+    {
+     "id": "LY",
+     "n": "LY"
+    },
+    {
+     "id": "MA",
+     "n": "MA"
+    },
+    {
+     "id": "MB",
+     "n": "MB"
+    },
+    {
+     "id": "MC",
+     "n": "MC"
+    },
+    {
+     "id": "MD",
+     "n": "MD"
+    },
+    {
+     "id": "ME",
+     "n": "ME"
+    },
+    {
+     "id": "MF",
+     "n": "MF"
+    },
+    {
+     "id": "MG",
+     "n": "MG"
+    },
+    {
+     "id": "MH",
+     "n": "MH"
+    },
+    {
+     "id": "MJ",
+     "n": "MJ"
+    },
+    {
+     "id": "MK",
+     "n": "MK"
+    },
+    {
+     "id": "ML",
+     "n": "ML"
+    },
+    {
+     "id": "MM",
+     "n": "MM"
+    },
+    {
+     "id": "MN",
+     "n": "MN"
+    },
+    {
+     "id": "MO",
+     "n": "MO"
+    },
+    {
+     "id": "MP",
+     "n": "MP"
+    },
+    {
+     "id": "MR",
+     "n": "MR"
+    },
+    {
+     "id": "MS",
+     "n": "MS"
+    },
+    {
+     "id": "MT",
+     "n": "MT"
+    },
+    {
+     "id": "MU",
+     "n": "MU"
+    },
+    {
+     "id": "MV",
+     "n": "MV"
+    },
+    {
+     "id": "MW",
+     "n": "MW"
+    },
+    {
+     "id": "MX",
+     "n": "MX"
+    },
+    {
+     "id": "MY",
+     "n": "MY"
+    },
+    {
+     "id": "NA",
+     "n": "NA"
+    },
+    {
+     "id": "NB",
+     "n": "NB"
+    },
+    {
+     "id": "NC",
+     "n": "NC"
+    },
+    {
+     "id": "ND",
+     "n": "ND"
+    },
+    {
+     "id": "NE",
+     "n": "NE"
+    },
+    {
+     "id": "NF",
+     "n": "NF"
+    },
+    {
+     "id": "NG",
+     "n": "NG"
+    },
+    {
+     "id": "NH",
+     "n": "NH"
+    },
+    {
+     "id": "NJ",
+     "n": "NJ"
+    },
+    {
+     "id": "NK",
+     "n": "NK"
+    },
+    {
+     "id": "NL",
+     "n": "NL"
+    },
+    {
+     "id": "NM",
+     "n": "NM"
+    },
+    {
+     "id": "NN",
+     "n": "NN"
+    },
+    {
+     "id": "NO",
+     "n": "NO"
+    },
+    {
+     "id": "NP",
+     "n": "NP"
+    },
+    {
+     "id": "NR",
+     "n": "NR"
+    },
+    {
+     "id": "NS",
+     "n": "NS"
+    },
+    {
+     "id": "NT",
+     "n": "NT"
+    },
+    {
+     "id": "NU",
+     "n": "NU"
+    },
+    {
+     "id": "NV",
+     "n": "NV"
+    },
+    {
+     "id": "NW",
+     "n": "NW"
+    },
+    {
+     "id": "NX",
+     "n": "NX"
+    },
+    {
+     "id": "NY",
+     "n": "NY"
+    },
+    {
+     "id": "OA",
+     "n": "OA"
+    },
+    {
+     "id": "OB",
+     "n": "OB"
+    },
+    {
+     "id": "OC",
+     "n": "OC"
+    },
+    {
+     "id": "OD",
+     "n": "OD"
+    },
+    {
+     "id": "OE",
+     "n": "OE"
+    },
+    {
+     "id": "OF",
+     "n": "OF"
+    },
+    {
+     "id": "OG",
+     "n": "OG"
+    },
+    {
+     "id": "OH",
+     "n": "OH"
+    },
+    {
+     "id": "OJ",
+     "n": "OJ"
+    },
+    {
+     "id": "OK",
+     "n": "OK"
+    },
+    {
+     "id": "OL",
+     "n": "OL"
+    },
+    {
+     "id": "OM",
+     "n": "OM"
+    },
+    {
+     "id": "ON",
+     "n": "ON"
+    },
+    {
+     "id": "OO",
+     "n": "OO"
+    },
+    {
+     "id": "OP",
+     "n": "OP"
+    },
+    {
+     "id": "OR",
+     "n": "OR"
+    },
+    {
+     "id": "OS",
+     "n": "OS"
+    },
+    {
+     "id": "OT",
+     "n": "OT"
+    },
+    {
+     "id": "OU",
+     "n": "OU"
+    },
+    {
+     "id": "OV",
+     "n": "OV"
+    },
+    {
+     "id": "OW",
+     "n": "OW"
+    },
+    {
+     "id": "OX",
+     "n": "OX"
+    },
+    {
+     "id": "OY",
+     "n": "OY"
+    },
+    {
+     "id": "PA",
+     "n": "PA"
+    },
+    {
+     "id": "PB",
+     "n": "PB"
+    },
+    {
+     "id": "PC",
+     "n": "PC"
+    },
+    {
+     "id": "PD",
+     "n": "PD"
+    },
+    {
+     "id": "PE",
+     "n": "PE"
+    },
+    {
+     "id": "PF",
+     "n": "PF"
+    },
+    {
+     "id": "PG",
+     "n": "PG"
+    },
+    {
+     "id": "PH",
+     "n": "PH"
+    },
+    {
+     "id": "PJ",
+     "n": "PJ"
+    },
+    {
+     "id": "PK",
+     "n": "PK"
+    },
+    {
+     "id": "PL",
+     "n": "PL"
+    },
+    {
+     "id": "PM",
+     "n": "PM"
+    },
+    {
+     "id": "PN",
+     "n": "PN"
+    },
+    {
+     "id": "PO",
+     "n": "PO"
+    },
+    {
+     "id": "PP",
+     "n": "PP"
+    },
+    {
+     "id": "PR",
+     "n": "PR"
+    },
+    {
+     "id": "PS",
+     "n": "PS"
+    },
+    {
+     "id": "PT",
+     "n": "PT"
+    },
+    {
+     "id": "PU",
+     "n": "PU"
+    },
+    {
+     "id": "PV",
+     "n": "PV"
+    },
+    {
+     "id": "PW",
+     "n": "PW"
+    },
+    {
+     "id": "PX",
+     "n": "PX"
+    },
+    {
+     "id": "PY",
+     "n": "PY"
+    },
+    {
+     "id": "RA",
+     "n": "RA"
+    },
+    {
+     "id": "RB",
+     "n": "RB"
+    },
+    {
+     "id": "RC",
+     "n": "RC"
+    },
+    {
+     "id": "RD",
+     "n": "RD"
+    },
+    {
+     "id": "RE",
+     "n": "RE"
+    },
+    {
+     "id": "RF",
+     "n": "RF"
+    },
+    {
+     "id": "RG",
+     "n": "RG"
+    },
+    {
+     "id": "RH",
+     "n": "RH"
+    },
+    {
+     "id": "RJ",
+     "n": "RJ"
+    },
+    {
+     "id": "RK",
+     "n": "RK"
+    },
+    {
+     "id": "RL",
+     "n": "RL"
+    },
+    {
+     "id": "RM",
+     "n": "RM"
+    },
+    {
+     "id": "RN",
+     "n": "RN"
+    },
+    {
+     "id": "RO",
+     "n": "RO"
+    },
+    {
+     "id": "RP",
+     "n": "RP"
+    },
+    {
+     "id": "RR",
+     "n": "RR"
+    },
+    {
+     "id": "RS",
+     "n": "RS"
+    },
+    {
+     "id": "RT",
+     "n": "RT"
+    },
+    {
+     "id": "RU",
+     "n": "RU"
+    },
+    {
+     "id": "RV",
+     "n": "RV"
+    },
+    {
+     "id": "RW",
+     "n": "RW"
+    },
+    {
+     "id": "RX",
+     "n": "RX"
+    },
+    {
+     "id": "RY",
+     "n": "RY"
+    },
+    {
+     "id": "SA",
+     "n": "SA"
+    },
+    {
+     "id": "SB",
+     "n": "SB"
+    },
+    {
+     "id": "SC",
+     "n": "SC"
+    },
+    {
+     "id": "SD",
+     "n": "SD"
+    },
+    {
+     "id": "SE",
+     "n": "SE"
+    },
+    {
+     "id": "SF",
+     "n": "SF"
+    },
+    {
+     "id": "SG",
+     "n": "SG"
+    },
+    {
+     "id": "SH",
+     "n": "SH"
+    },
+    {
+     "id": "SJ",
+     "n": "SJ"
+    },
+    {
+     "id": "SK",
+     "n": "SK"
+    },
+    {
+     "id": "SL",
+     "n": "SL"
+    },
+    {
+     "id": "SM",
+     "n": "SM"
+    },
+    {
+     "id": "SN",
+     "n": "SN"
+    },
+    {
+     "id": "SO",
+     "n": "SO"
+    },
+    {
+     "id": "SP",
+     "n": "SP"
+    },
+    {
+     "id": "SR",
+     "n": "SR"
+    },
+    {
+     "id": "SS",
+     "n": "SS"
+    },
+    {
+     "id": "ST",
+     "n": "ST"
+    },
+    {
+     "id": "SU",
+     "n": "SU"
+    },
+    {
+     "id": "SV",
+     "n": "SV"
+    },
+    {
+     "id": "SW",
+     "n": "SW"
+    },
+    {
+     "id": "SX",
+     "n": "SX"
+    },
+    {
+     "id": "SY",
+     "n": "SY"
+    },
+    {
+     "id": "TA",
+     "n": "TA"
+    },
+    {
+     "id": "TB",
+     "n": "TB"
+    },
+    {
+     "id": "TC",
+     "n": "TC"
+    },
+    {
+     "id": "TD",
+     "n": "TD"
+    },
+    {
+     "id": "TE",
+     "n": "TE"
+    },
+    {
+     "id": "TF",
+     "n": "TF"
+    },
+    {
+     "id": "TG",
+     "n": "TG"
+    },
+    {
+     "id": "TH",
+     "n": "TH"
+    },
+    {
+     "id": "TJ",
+     "n": "TJ"
+    },
+    {
+     "id": "TK",
+     "n": "TK"
+    },
+    {
+     "id": "TL",
+     "n": "TL"
+    },
+    {
+     "id": "TM",
+     "n": "TM"
+    },
+    {
+     "id": "TN",
+     "n": "TN"
+    },
+    {
+     "id": "TO",
+     "n": "TO"
+    },
+    {
+     "id": "TP",
+     "n": "TP"
+    },
+    {
+     "id": "TR",
+     "n": "TR"
+    },
+    {
+     "id": "TS",
+     "n": "TS"
+    },
+    {
+     "id": "TT",
+     "n": "TT"
+    },
+    {
+     "id": "TU",
+     "n": "TU"
+    },
+    {
+     "id": "TV",
+     "n": "TV"
+    },
+    {
+     "id": "TW",
+     "n": "TW"
+    },
+    {
+     "id": "TX",
+     "n": "TX"
+    },
+    {
+     "id": "TY",
+     "n": "TY"
+    },
+    {
+     "id": "VA",
+     "n": "VA"
+    },
+    {
+     "id": "VB",
+     "n": "VB"
+    },
+    {
+     "id": "VC",
+     "n": "VC"
+    },
+    {
+     "id": "VD",
+     "n": "VD"
+    },
+    {
+     "id": "VE",
+     "n": "VE"
+    },
+    {
+     "id": "VF",
+     "n": "VF"
+    },
+    {
+     "id": "VG",
+     "n": "VG"
+    },
+    {
+     "id": "VH",
+     "n": "VH"
+    },
+    {
+     "id": "VJ",
+     "n": "VJ"
+    },
+    {
+     "id": "VK",
+     "n": "VK"
+    },
+    {
+     "id": "VL",
+     "n": "VL"
+    },
+    {
+     "id": "VM",
+     "n": "VM"
+    },
+    {
+     "id": "VN",
+     "n": "VN"
+    },
+    {
+     "id": "VO",
+     "n": "VO"
+    },
+    {
+     "id": "VP",
+     "n": "VP"
+    },
+    {
+     "id": "VR",
+     "n": "VR"
+    },
+    {
+     "id": "VS",
+     "n": "VS"
+    },
+    {
+     "id": "VT",
+     "n": "VT"
+    },
+    {
+     "id": "VU",
+     "n": "VU"
+    },
+    {
+     "id": "VV",
+     "n": "VV"
+    },
+    {
+     "id": "VW",
+     "n": "VW"
+    },
+    {
+     "id": "VX",
+     "n": "VX"
+    },
+    {
+     "id": "VY",
+     "n": "VY"
+    },
+    {
+     "id": "WA",
+     "n": "WA"
+    },
+    {
+     "id": "WB",
+     "n": "WB"
+    },
+    {
+     "id": "WC",
+     "n": "WC"
+    },
+    {
+     "id": "WD",
+     "n": "WD"
+    },
+    {
+     "id": "WE",
+     "n": "WE"
+    },
+    {
+     "id": "WF",
+     "n": "WF"
+    },
+    {
+     "id": "WG",
+     "n": "WG"
+    },
+    {
+     "id": "WH",
+     "n": "WH"
+    },
+    {
+     "id": "WJ",
+     "n": "WJ"
+    },
+    {
+     "id": "WK",
+     "n": "WK"
+    },
+    {
+     "id": "WL",
+     "n": "WL"
+    },
+    {
+     "id": "WM",
+     "n": "WM"
+    },
+    {
+     "id": "WN",
+     "n": "WN"
+    },
+    {
+     "id": "WO",
+     "n": "WO"
+    },
+    {
+     "id": "WP",
+     "n": "WP"
+    },
+    {
+     "id": "WR",
+     "n": "WR"
+    },
+    {
+     "id": "WS",
+     "n": "WS"
+    },
+    {
+     "id": "WT",
+     "n": "WT"
+    },
+    {
+     "id": "WU",
+     "n": "WU"
+    },
+    {
+     "id": "WV",
+     "n": "WV"
+    },
+    {
+     "id": "WW",
+     "n": "WW"
+    },
+    {
+     "id": "WX",
+     "n": "WX"
+    },
+    {
+     "id": "WY",
+     "n": "WY"
+    },
+    {
+     "id": "YA",
+     "n": "YA"
+    },
+    {
+     "id": "YB",
+     "n": "YB"
+    },
+    {
+     "id": "YC",
+     "n": "YC"
+    },
+    {
+     "id": "YD",
+     "n": "YD"
+    },
+    {
+     "id": "YE",
+     "n": "YE"
+    },
+    {
+     "id": "YF",
+     "n": "YF"
+    },
+    {
+     "id": "YG",
+     "n": "YG"
+    },
+    {
+     "id": "YH",
+     "n": "YH"
+    },
+    {
+     "id": "YJ",
+     "n": "YJ"
+    },
+    {
+     "id": "YK",
+     "n": "YK"
+    },
+    {
+     "id": "YL",
+     "n": "YL"
+    },
+    {
+     "id": "YM",
+     "n": "YM"
+    },
+    {
+     "id": "YN",
+     "n": "YN"
+    },
+    {
+     "id": "YO",
+     "n": "YO"
+    },
+    {
+     "id": "YP",
+     "n": "YP"
+    },
+    {
+     "id": "YR",
+     "n": "YR"
+    },
+    {
+     "id": "YS",
+     "n": "YS"
+    },
+    {
+     "id": "YT",
+     "n": "YT"
+    },
+    {
+     "id": "YU",
+     "n": "YU"
+    },
+    {
+     "id": "YV",
+     "n": "YV"
+    },
+    {
+     "id": "YW",
+     "n": "YW"
+    },
+    {
+     "id": "YX",
+     "n": "YX"
+    },
+    {
+     "id": "YY",
+     "n": "YY"
+    }
+   ],
+   "search": true
+  },
+  {
+   "k": "age",
+   "type": "text",
+   "label": "Altersangabe",
+   "letters": "0123456789",
+   "min": 2,
+   "max": 2
+  },
+  {
+   "k": "rand",
+   "type": "text",
+   "label": "Zufallsbuchstaben",
+   "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+   "min": 3,
+   "max": 3
+  }
+ ],
+ "text": "{tag}{age} {rand}",
+ "example": {
+  "tag": "AB",
+  "age": "26",
+  "rand": "CDE"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 111"
+  },
+  {
+   "id": "uk",
+   "n": "520 × 111 mit UK-Feld"
+  },
+  {
+   "id": "tall",
+   "n": "285 × 203 zweizeilig"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 111"
+  },
+  {
+   "id": "uk",
+   "n": "520 × 111 mit UK-Feld"
+  }
+ ],
+ "layouts": {
+  "front-std": {
+   "mm": [
+    520,
+    111
+   ],
+   "r": 4,
+   "bg": "#f7f7f5",
+   "fg": "#111",
+   "pad": 11,
+   "rows": [
+    {
+     "y": 55.5,
+     "h": 79,
+     "font": "din-b",
+     "gap": 33,
+     "track": 5,
+     "parts": [
+      "{tag}{age} {rand}"
+     ]
+    }
+   ]
+  },
+  "front-uk": {
+   "mm": [
+    520,
+    111
+   ],
+   "r": 4,
+   "bg": "#f7f7f5",
+   "fg": "#111",
+   "pad": 11,
+   "rows": [
+    {
+     "y": 55.5,
+     "h": 79,
+     "font": "din-b",
+     "gap": 33,
+     "track": 5,
+     "parts": [
+      "{tag}{age} {rand}"
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "side": "l",
+     "w": 50,
+     "x": 2,
+     "y": 2,
+     "h": 107,
+     "bg": "#00247d",
+     "r": [
+      3,
+      0,
+      0,
+      3
+     ],
+     "items": [
+      {
+       "e": "flag:gb",
+       "y": 34,
+       "w": 38,
+       "h": 28
+      },
+      {
+       "t": "UK",
+       "y": 80,
+       "h": 22,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    }
+   ]
+  },
+  "rear-std": {
+   "mm": [
+    520,
+    111
+   ],
+   "r": 4,
+   "bg": "#f7d117",
+   "fg": "#111",
+   "pad": 11,
+   "rows": [
+    {
+     "y": 55.5,
+     "h": 79,
+     "font": "din-b",
+     "gap": 33,
+     "track": 5,
+     "parts": [
+      "{tag}{age} {rand}"
+     ]
+    }
+   ]
+  },
+  "rear-uk": {
+   "mm": [
+    520,
+    111
+   ],
+   "r": 4,
+   "bg": "#f7d117",
+   "fg": "#111",
+   "pad": 11,
+   "rows": [
+    {
+     "y": 55.5,
+     "h": 79,
+     "font": "din-b",
+     "gap": 33,
+     "track": 5,
+     "parts": [
+      "{tag}{age} {rand}"
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "side": "l",
+     "w": 50,
+     "x": 2,
+     "y": 2,
+     "h": 107,
+     "bg": "#00247d",
+     "r": [
+      3,
+      0,
+      0,
+      3
+     ],
+     "items": [
+      {
+       "e": "flag:gb",
+       "y": 34,
+       "w": 38,
+       "h": 28
+      },
+      {
+       "t": "UK",
+       "y": 80,
+       "h": 22,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    }
+   ]
+  },
+  "rear-tall": {
+   "mm": [
+    285,
+    203
+   ],
+   "r": 4,
+   "bg": "#f7d117",
+   "fg": "#111",
+   "rows": [
+    {
+     "y": 55,
+     "h": 79,
+     "font": "din-b",
+     "track": 5,
+     "parts": [
+      "{tag}{age}"
+     ]
+    },
+    {
+     "y": 148,
+     "h": 79,
+     "font": "din-b",
+     "track": 5,
+     "parts": [
+      "{rand}"
+     ]
+    }
+   ]
+  }
+ }
+}

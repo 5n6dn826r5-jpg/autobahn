@@ -1,0 +1,570 @@
+{
+ "iso": "TR",
+ "vc": "TR",
+ "font": "din-b",
+ "regionField": "il",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
+  "Karayolları Trafik Yönetmeliği (Provinzcodes 01–81)"
+ ],
+ "notes": "520 × 110, blauer TR-Streifen ohne EU-Sterne. Schrift nicht benannt: D-DIN Bold als Annäherung. Buchstaben ohne Ç Ğ İ Ö Ş Ü Q W X; nach dem Provinzcode höchstens 6 Zeichen.",
+ "fields": [
+  {
+   "k": "il",
+   "type": "region",
+   "label": "Provinz",
+   "opts": [
+    {
+     "id": "01",
+     "n": "Adana",
+     "w": 1
+    },
+    {
+     "id": "02",
+     "n": "Adıyaman",
+     "w": 1
+    },
+    {
+     "id": "03",
+     "n": "Afyonkarahisar",
+     "w": 1
+    },
+    {
+     "id": "04",
+     "n": "Ağrı",
+     "w": 1
+    },
+    {
+     "id": "05",
+     "n": "Amasya",
+     "w": 1
+    },
+    {
+     "id": "06",
+     "n": "Ankara",
+     "w": 6
+    },
+    {
+     "id": "07",
+     "n": "Antalya",
+     "w": 1
+    },
+    {
+     "id": "08",
+     "n": "Artvin",
+     "w": 1
+    },
+    {
+     "id": "09",
+     "n": "Aydın",
+     "w": 1
+    },
+    {
+     "id": "10",
+     "n": "Balıkesir",
+     "w": 1
+    },
+    {
+     "id": "11",
+     "n": "Bilecik",
+     "w": 1
+    },
+    {
+     "id": "12",
+     "n": "Bingöl",
+     "w": 1
+    },
+    {
+     "id": "13",
+     "n": "Bitlis",
+     "w": 1
+    },
+    {
+     "id": "14",
+     "n": "Bolu",
+     "w": 1
+    },
+    {
+     "id": "15",
+     "n": "Burdur",
+     "w": 1
+    },
+    {
+     "id": "16",
+     "n": "Bursa",
+     "w": 1
+    },
+    {
+     "id": "17",
+     "n": "Çanakkale",
+     "w": 1
+    },
+    {
+     "id": "18",
+     "n": "Çankırı",
+     "w": 1
+    },
+    {
+     "id": "19",
+     "n": "Çorum",
+     "w": 1
+    },
+    {
+     "id": "20",
+     "n": "Denizli",
+     "w": 1
+    },
+    {
+     "id": "21",
+     "n": "Diyarbakır",
+     "w": 1
+    },
+    {
+     "id": "22",
+     "n": "Edirne",
+     "w": 1
+    },
+    {
+     "id": "23",
+     "n": "Elazığ",
+     "w": 1
+    },
+    {
+     "id": "24",
+     "n": "Erzincan",
+     "w": 1
+    },
+    {
+     "id": "25",
+     "n": "Erzurum",
+     "w": 1
+    },
+    {
+     "id": "26",
+     "n": "Eskişehir",
+     "w": 1
+    },
+    {
+     "id": "27",
+     "n": "Gaziantep",
+     "w": 1
+    },
+    {
+     "id": "28",
+     "n": "Giresun",
+     "w": 1
+    },
+    {
+     "id": "29",
+     "n": "Gümüşhane",
+     "w": 1
+    },
+    {
+     "id": "30",
+     "n": "Hakkâri",
+     "w": 1
+    },
+    {
+     "id": "31",
+     "n": "Hatay",
+     "w": 1
+    },
+    {
+     "id": "32",
+     "n": "Isparta",
+     "w": 1
+    },
+    {
+     "id": "33",
+     "n": "Mersin",
+     "w": 1
+    },
+    {
+     "id": "34",
+     "n": "İstanbul",
+     "w": 6
+    },
+    {
+     "id": "35",
+     "n": "İzmir",
+     "w": 6
+    },
+    {
+     "id": "36",
+     "n": "Kars",
+     "w": 1
+    },
+    {
+     "id": "37",
+     "n": "Kastamonu",
+     "w": 1
+    },
+    {
+     "id": "38",
+     "n": "Kayseri",
+     "w": 1
+    },
+    {
+     "id": "39",
+     "n": "Kırklareli",
+     "w": 1
+    },
+    {
+     "id": "40",
+     "n": "Kırşehir",
+     "w": 1
+    },
+    {
+     "id": "41",
+     "n": "Kocaeli",
+     "w": 1
+    },
+    {
+     "id": "42",
+     "n": "Konya",
+     "w": 1
+    },
+    {
+     "id": "43",
+     "n": "Kütahya",
+     "w": 1
+    },
+    {
+     "id": "44",
+     "n": "Malatya",
+     "w": 1
+    },
+    {
+     "id": "45",
+     "n": "Manisa",
+     "w": 1
+    },
+    {
+     "id": "46",
+     "n": "Kahramanmaraş",
+     "w": 1
+    },
+    {
+     "id": "47",
+     "n": "Mardin",
+     "w": 1
+    },
+    {
+     "id": "48",
+     "n": "Muğla",
+     "w": 1
+    },
+    {
+     "id": "49",
+     "n": "Muş",
+     "w": 1
+    },
+    {
+     "id": "50",
+     "n": "Nevşehir",
+     "w": 1
+    },
+    {
+     "id": "51",
+     "n": "Niğde",
+     "w": 1
+    },
+    {
+     "id": "52",
+     "n": "Ordu",
+     "w": 1
+    },
+    {
+     "id": "53",
+     "n": "Rize",
+     "w": 1
+    },
+    {
+     "id": "54",
+     "n": "Sakarya",
+     "w": 1
+    },
+    {
+     "id": "55",
+     "n": "Samsun",
+     "w": 1
+    },
+    {
+     "id": "56",
+     "n": "Siirt",
+     "w": 1
+    },
+    {
+     "id": "57",
+     "n": "Sinop",
+     "w": 1
+    },
+    {
+     "id": "58",
+     "n": "Sivas",
+     "w": 1
+    },
+    {
+     "id": "59",
+     "n": "Tekirdağ",
+     "w": 1
+    },
+    {
+     "id": "60",
+     "n": "Tokat",
+     "w": 1
+    },
+    {
+     "id": "61",
+     "n": "Trabzon",
+     "w": 1
+    },
+    {
+     "id": "62",
+     "n": "Tunceli",
+     "w": 1
+    },
+    {
+     "id": "63",
+     "n": "Şanlıurfa",
+     "w": 1
+    },
+    {
+     "id": "64",
+     "n": "Uşak",
+     "w": 1
+    },
+    {
+     "id": "65",
+     "n": "Van",
+     "w": 1
+    },
+    {
+     "id": "66",
+     "n": "Yozgat",
+     "w": 1
+    },
+    {
+     "id": "67",
+     "n": "Zonguldak",
+     "w": 1
+    },
+    {
+     "id": "68",
+     "n": "Aksaray",
+     "w": 1
+    },
+    {
+     "id": "69",
+     "n": "Bayburt",
+     "w": 1
+    },
+    {
+     "id": "70",
+     "n": "Karaman",
+     "w": 1
+    },
+    {
+     "id": "71",
+     "n": "Kırıkkale",
+     "w": 1
+    },
+    {
+     "id": "72",
+     "n": "Batman",
+     "w": 1
+    },
+    {
+     "id": "73",
+     "n": "Şırnak",
+     "w": 1
+    },
+    {
+     "id": "74",
+     "n": "Bartın",
+     "w": 1
+    },
+    {
+     "id": "75",
+     "n": "Ardahan",
+     "w": 1
+    },
+    {
+     "id": "76",
+     "n": "Iğdır",
+     "w": 1
+    },
+    {
+     "id": "77",
+     "n": "Yalova",
+     "w": 1
+    },
+    {
+     "id": "78",
+     "n": "Karabük",
+     "w": 1
+    },
+    {
+     "id": "79",
+     "n": "Kilis",
+     "w": 1
+    },
+    {
+     "id": "80",
+     "n": "Osmaniye",
+     "w": 1
+    },
+    {
+     "id": "81",
+     "n": "Düzce",
+     "w": 1
+    }
+   ],
+   "search": true
+  },
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Buchstaben und Zahlen",
+   "letters": "ABCDEFGHIJKLMNOPRSTUVYZ",
+   "formats": [
+    {
+     "p": "X 9999",
+     "w": 2
+    },
+    {
+     "p": "X 99999",
+     "w": 1
+    },
+    {
+     "p": "XX 999",
+     "w": 3
+    },
+    {
+     "p": "XX 9999",
+     "w": 4
+    },
+    {
+     "p": "XXX 99",
+     "w": 2
+    },
+    {
+     "p": "XXX 999",
+     "w": 3
+    }
+   ],
+   "msg": "Nach der Provinz: 1 Buchstabe + 4–5 Ziffern, 2 Buchstaben + 3–4 Ziffern oder 3 Buchstaben + 2–3 Ziffern."
+  }
+ ],
+ "text": "{il} {serial}",
+ "example": {
+  "il": "34",
+  "serial": "ABC123"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.2,
+    "c": "#111",
+    "inset": 1.4,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 40,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "t": "TR",
+       "y": 72,
+       "h": 20,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55,
+     "h": 70,
+     "font": "din-b",
+     "gap": 16,
+     "parts": [
+      "{il} {serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.2,
+    "c": "#111",
+    "inset": 1.4,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 40,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "t": "TR",
+       "y": 72,
+       "h": 20,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55,
+     "h": 70,
+     "font": "din-b",
+     "gap": 16,
+     "parts": [
+      "{il} {serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

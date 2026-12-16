@@ -1,0 +1,148 @@
+{
+ "iso": "LI",
+ "vc": "FL",
+ "font": "din",
+ "src": [
+  "https://www.llv.li/de/privatpersonen/mobilitaet-reisen-und-ausland/kontrollschilder/schilderarten-und-formate",
+  "https://www.gesetze.li/konso/pdf/1978020000",
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Liechtenstein"
+ ],
+ "notes": "Weiße Schrift auf Schwarz, Eckenradius 1 cm, kleines Staatswappen (gold/rot geteilt, schwarz umrandet) zwischen FL und Nummer. Schrift wie in der Schweiz: D-DIN als Annäherung. Bis 5 Ziffern.",
+ "fields": [
+  {
+   "k": "fl",
+   "type": "fixed",
+   "label": "Kennung",
+   "value": "FL"
+  },
+  {
+   "k": "number",
+   "type": "num",
+   "label": "Nummer",
+   "min": 1,
+   "max": 5
+  }
+ ],
+ "text": "FL {number}",
+ "example": {
+  "number": "60"
+ },
+ "rear": [
+  {
+   "id": "long",
+   "n": "Langformat 500 × 110"
+  },
+  {
+   "id": "tall",
+   "n": "Hochformat 300 × 160"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "300 × 80"
+  }
+ ],
+ "layouts": {
+  "front-std": {
+   "mm": [
+    300,
+    80
+   ],
+   "r": 10,
+   "bg": "#0b0b0c",
+   "fg": "#f4f4f4",
+   "pad": 10,
+   "rows": [
+    {
+     "y": 40,
+     "h": 50,
+     "font": "din",
+     "c": "#f4f4f4",
+     "gap": 5,
+     "parts": [
+      "FL",
+      {
+       "e": "shieldp:#f2c400:#d5192b",
+       "w": 20,
+       "h": 25,
+       "lc": "#000"
+      },
+      "{number}"
+     ]
+    }
+   ]
+  },
+  "rear-long": {
+   "mm": [
+    500,
+    110
+   ],
+   "r": 10,
+   "bg": "#0b0b0c",
+   "fg": "#f4f4f4",
+   "pad": 16,
+   "rows": [
+    {
+     "y": 55,
+     "h": 70,
+     "font": "din",
+     "c": "#f4f4f4",
+     "gap": 7,
+     "parts": [
+      "FL",
+      {
+       "e": "shieldp:#f2c400:#d5192b",
+       "w": 28,
+       "h": 35
+      },
+      "{number}"
+     ]
+    }
+   ]
+  },
+  "rear-tall": {
+   "mm": [
+    300,
+    160
+   ],
+   "r": 10,
+   "bg": "#0b0b0c",
+   "fg": "#f4f4f4",
+   "rows": [
+    {
+     "y": 40,
+     "h": 50,
+     "font": "din",
+     "c": "#f4f4f4",
+     "align": "l",
+     "x0": 22,
+     "x1": 200,
+     "parts": [
+      "FL"
+     ]
+    },
+    {
+     "y": 115,
+     "h": 62,
+     "font": "din",
+     "c": "#f4f4f4",
+     "x0": 14,
+     "x1": 286,
+     "parts": [
+      "{number}"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "e": "shieldp:#f2c400:#d5192b",
+     "x": 258,
+     "y": 40,
+     "w": 30,
+     "h": 38
+    }
+   ]
+  }
+ }
+}

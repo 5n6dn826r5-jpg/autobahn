@@ -1,16 +1,17 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216200933';
-import { CARS } from './garage.js?v=20261216200933';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216200933';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216200933';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216200933';
-import { NITRO } from './config.js?v=20261216200933';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216200933';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216200933';
-import { vehicleInfo } from './marken.js?v=20261216200933';
-import { createOptikUI } from './optikui.js?v=20261216200933';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216200933';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216200933';
+import { ACTIONS } from './scoring.js?v=20261216205235';
+import { CARS } from './garage.js?v=20261216205235';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216205235';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216205235';
+import { drawPlate } from './plates.js?v=20261216205235';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261216205235';
+import { NITRO } from './config.js?v=20261216205235';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216205235';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216205235';
+import { vehicleInfo } from './marken.js?v=20261216205235';
+import { createOptikUI } from './optikui.js?v=20261216205235';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216205235';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216205235';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -641,123 +642,40 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     },
     plate: {
       title: 'Kennzeichen',
-      body() {
-        return `<div class="scroll plateform">
-            <canvas id="platebig" width="1024" height="228" aria-label="Vorschau Kennzeichen"></canvas>
-            <div class="field"><span class="fl">Land</span>
-              <div class="chips" id="countries">${COUNTRIES.map(([c]) => `<button data-c="${c}">${c}</button>`).join('')}</div></div>
-            <div class="field"><label class="fl" for="pcode">Kürzel</label>
-              <input id="pcode" class="pin" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false">
-              <div class="hint" id="pcodename"></div>
-              <ul class="matches" id="pmatches"></ul></div>
-            <div class="field two">
-              <div><label class="fl" for="plet">Buchstaben</label><input id="plet" class="pin" maxlength="2" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
-              <div><label class="fl" for="pnum">Zahlen</label><input id="pnum" class="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
-            </div>
-            <p class="err" id="perr" role="alert"></p>
-            <button class="carbtn go wide" id="psave">Übernehmen</button>
-            <p class="note" id="pfree">${save.profile.name ? 'Jedes Kennzeichen gibt es nur einmal: vergebene sind gesperrt.' : 'Lege im Profil einen Namen an, dann wird dein Kennzeichen für dich gesperrt.'}</p>
-            <p class="credit">Kürzel-Liste: german-license-plate-prefixes von Jannis R, CC BY 3.0</p>
-          </div>`;
-      },
+      body() { return plateBody({ forCar: plateCar }); },
       bind(body) {
         // eigenes Kennzeichen eines Autos (aus dem Tuning) oder das Profil-Kennzeichen
         const forCar = plateCar;
         const cur = forCar ? plateOf(save, forCar) : save.plate;
-        const p = { ...cur };
-        if (forCar) {
-          body.querySelector('#pfree').textContent = 'Nur für dieses Auto. Dein Profil-Kennzeichen in der Bestenliste bleibt gleich.';
-          const back = el(`<button class="carbtn wide" id="pback">Zurück zum Tuning</button>`);
-          body.querySelector('#psave').after(back);
-          back.addEventListener('click', () => { tuneReturn = true; open('tuning'); });
-        }
-        const canvas = body.querySelector('#platebig');
-        const code = body.querySelector('#pcode'), let_ = body.querySelector('#plet'), num = body.querySelector('#pnum');
-        const err = body.querySelector('#perr'), saveBtn = body.querySelector('#psave');
-        code.value = p.code; let_.value = p.letters; num.value = p.number;
-        let codes = null;          // Map Kürzel -> Bezirk
-        const update = () => {
-          drawPlate(canvas, p);
-          body.querySelectorAll('#countries button').forEach((b) => b.classList.toggle('on', b.dataset.c === (p.country || 'D')));
-          if (!codes) return;
-          const msg = checkPlate(p, codes);
-          err.textContent = msg;
-          body.querySelector('#pcodename').textContent = codes.get(p.code) || '';
-          const same = p.country === cur.country && p.code === cur.code && p.letters === cur.letters && p.number === cur.number && !(forCar && !tuneOf(save, forCar).plate);
-          saveBtn.disabled = !!msg || same || taken;
-          saveBtn.textContent = same && !msg ? (forCar ? 'Hängt an diesem Auto' : 'Ist dein Kennzeichen') : taken ? 'Schon vergeben' : 'Übernehmen';
-          garage.setPlate(p);
-          if (!msg && !same) checkFree();
-        };
-        // online prüfen, ob es schon jemand hat (kurz warten, bis fertig getippt ist)
-        let taken = false, freeT = 0, freeReq = 0;
-        const checkFree = () => {
-          clearTimeout(freeT);
-          freeT = setTimeout(async () => {
-            const id = ++freeReq;
-            const free = await plateFree(save, p);
-            if (id !== freeReq) return;
-            const was = taken;
-            taken = free === false;
-            body.querySelector('#pfree').textContent = free === null ? 'Offline: Ob das Kennzeichen frei ist, wird beim Speichern geprüft.'
-              : taken ? 'Dieses Kennzeichen hat schon jemand.' : 'Frei ✓';
-            if (was !== taken) update();
-          }, 450);
-        };
-        const matches = () => {
-          const q = code.value;
-          const ul = body.querySelector('#pmatches');
-          if (!codes || !q || codes.has(q) && document.activeElement !== code) { ul.innerHTML = ''; return; }
-          const list = [...codes].filter(([k]) => k.startsWith(q)).slice(0, 6);
-          ul.innerHTML = list.map(([k, n]) => `<li><button data-k="${k}"><b>${k}</b>${n}</button></li>`).join('');
-        };
-        fetch(`data/kuerzel.json?v=${sound.version}`).then((r) => r.json()).then((list) => { codes = new Map(list); update(); matches(); }).catch(() => {});
-        const clean = (v, re) => v.toUpperCase().replace(re, '');
-        code.addEventListener('input', () => { code.value = clean(code.value, /[^A-ZÄÖÜ]/g); p.code = code.value; update(); matches(); });
-        code.addEventListener('blur', () => setTimeout(matches, 150));
-        let_.addEventListener('input', () => { let_.value = clean(let_.value, /[^A-Z]/g); p.letters = let_.value; update(); });
-        num.addEventListener('input', () => { num.value = num.value.replace(/[^0-9]/g, ''); p.number = num.value; update(); });
-        body.querySelector('#pmatches').addEventListener('click', (e) => {
-          const b = e.target.closest('button[data-k]');
-          if (!b) return;
-          code.value = p.code = b.dataset.k;
-          code.blur();
-          update(); matches();
-        });
-        body.querySelector('#countries').addEventListener('click', (e) => {
-          const b = e.target.closest('button[data-c]');
-          if (!b) return;
-          p.country = b.dataset.c;
-          update();
-          sound.play('tap', { gain: 0.4 });
-        });
-        saveBtn.addEventListener('click', async () => {
-          if (!codes || checkPlate(p, codes) || taken) return;
-          if (forCar) {
-            // nur lokal am Auto; online bleibt das Profil-Kennzeichen
-            const tt = tuneOf(save, forCar);
-            if (!tt.plateBought) return;
-            tt.plate = { ...p };
+        const back = () => { if (forCar) { tuneReturn = true; open('tuning'); } else open('profil'); };
+        bindPlateEditor({
+          body, cur, forCar, modal, closeModal, sound, garage,
+          freeNote: save.profile.name ? 'Jedes Kennzeichen gibt es nur einmal: vergebene sind gesperrt.' : 'Lege im Profil einen Namen an, dann wird dein Kennzeichen für dich gesperrt.',
+          checkFree: forCar ? null : (p) => plateFree(save, p),
+          onCancel: back,
+          async onSave(p) {
+            if (forCar) {
+              // nur lokal am Auto; online bleibt das Profil-Kennzeichen
+              const tt = tuneOf(save, forCar);
+              if (!tt.plateBought) return false;
+              tt.plate = { ...p };
+              writeSave(save);
+              if (forCar === save.cars.selected) onCar();
+              sound.play('exit', { gain: 0.6 });
+              back();
+              return true;
+            }
+            if (save.profile.name && navigator.onLine) {
+              try { if (!(await claimPlate(save, p))) return 'Dieses Kennzeichen hat schon jemand.'; } catch { /* offline: wird später gesichert */ }
+            }
+            save.plate = { ...p };
             writeSave(save);
-            if (forCar === save.cars.selected) onCar();
+            onCar();
             sound.play('exit', { gain: 0.6 });
-            tuneReturn = true;
-            open('tuning');
-            return;
-          }
-          if (save.profile.name && navigator.onLine) {
-            try {
-              const ok = await claimPlate(save, p);
-              if (!ok) { taken = true; body.querySelector('#pfree').textContent = 'Dieses Kennzeichen hat schon jemand.'; update(); return; }
-            } catch { /* offline: wird später gesichert */ }
-          }
-          save.plate = { ...p };
-          writeSave(save);
-          onCar();
-          sound.play('exit', { gain: 0.6 });
-          update();
+            open('plate');
+            return true;
+          },
         });
-        update();
       },
     },
     aufgaben: {

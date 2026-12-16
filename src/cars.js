@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216200933';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216200933';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216205235';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216205235';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,9 +27,10 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261216200933';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216200933';
-import { drawPlate, randomPlate } from './plates.js?v=20261216200933';
+import { buildBody } from './carbody.js?v=20261216205235';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216205235';
+import { randomPlate } from './plates.js?v=20261216205235';
+import { drawPlateSide, whenReady, normalizePlate, profileSync } from './platecore.js?v=20261216205235';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -38,7 +39,7 @@ const MATS = {
   rim: () => mat('rim', () => new THREE.MeshStandardMaterial({ color: 0xb9c0c7, metalness: 0.9, roughness: 0.25 })),
   tail: () => mat('tail', () => new THREE.MeshStandardMaterial({ color: 0x5a0508, emissive: 0xff1020, emissiveIntensity: 1.6, roughness: 0.25 })),
   head: () => mat('head', () => new THREE.MeshStandardMaterial({ color: 0xdde6ee, emissive: 0xffffff, emissiveIntensity: 0.5, metalness: 0.3, roughness: 0.15 })),
-  plate: () => mat('plate', () => new THREE.MeshStandardMaterial({ color: 0xf2f2f0, roughness: 0.5 })),
+  plate: () => mat('plate', () => new THREE.MeshStandardMaterial({ color: 0x17191c, roughness: 0.6, metalness: 0.2 })),   // Halter/Kennzeichenfläche (das Schild selbst ist eine eigene Fläche)
   tailBrake: () => mat('tailBrake', () => new THREE.MeshStandardMaterial({ color: 0x8a0a10, emissive: 0xff2030, emissiveIntensity: 4.2, roughness: 0.2 })),
   blinkOff: () => mat('blinkOff', () => new THREE.MeshStandardMaterial({ color: 0x8a5a12, roughness: 0.3 })),
   blinkOn: () => mat('blinkOn', () => new THREE.MeshStandardMaterial({ color: 0xffa21a, emissive: 0xff9a10, emissiveIntensity: 3 })),
@@ -592,7 +593,7 @@ export function buildCar(typeName, color, opts = {}) {
   sh.renderOrder = 1;
   g.add(sh);
 
-  const car = { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes, pipes: tpl.pipes, glb: !!tpl.glb };
+  const car = { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes, pipes: tpl.pipes, glb: !!tpl.glb, plateInfo: tpl.plates || null };
   attachPlate(car, tpl.platePos);
   const ct = CAR_TYPES[tkey];
   if (ct && ct.popups) attachPopups(car, ct, color);
@@ -696,27 +697,66 @@ export function updatePopups(car, dt, target) {
   for (const p of pu.pivots) p.rotation.x = k * 1.45;
 }
 
-// Kennzeichen: eigene Textur je Auto auf einer Fläche vor dem weißen Schild
-const plateGeo = new THREE.PlaneGeometry(0.512, 0.114);
-function attachPlate(car, pos) {
+// Kennzeichen: eigenes Schild je Auto in echter Größe (mm aus dem Länderprofil), davor eine Textur je Seite.
+// Hinter dem Schild sitzt ein dunkler Halter; die Kennzeichenfläche des Modells ist ebenfalls dunkel,
+// so schaut bei kleineren Formaten (Schweiz, USA, Japan …) nichts Weißes hervor.
+const unitPlane = new THREE.PlaneGeometry(1, 1);
+const holderMat = new THREE.MeshStandardMaterial({ color: 0x17191c, roughness: 0.6, metalness: 0.2 });
+function plateSide(car, pos, tilt, front, res) {
   const canvas = document.createElement('canvas');
-  canvas.width = 256; canvas.height = 57;
+  canvas.width = res; canvas.height = Math.round(res * 110 / 520);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  const m = new THREE.Mesh(plateGeo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.05 }));
-  m.position.set(pos[0], pos[1], pos[2]);
-  car.body.add(m);
-  car.plate = { canvas, tex, mesh: m, value: null };
+  tex.anisotropy = 8;
+  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.38, metalness: 0.08, transparent: true, alphaTest: 0.4,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const g = new THREE.Group();
+  g.position.set(pos[0], pos[1], pos[2]);
+  if (front) g.rotation.y = Math.PI;
+  const inner = new THREE.Group();
+  inner.rotation.x = tilt;      // Neigung schon je Seite berechnet (glbcar.js plateSpots)
+  g.add(inner);
+  const holder = new THREE.Mesh(unitPlane, holderMat);
+  holder.position.z = -0.0014;
+  const mesh = new THREE.Mesh(unitPlane, mat);
+  inner.add(holder, mesh);
+  car.body.add(g);
+  return { canvas, tex, mesh, holder, group: g };
+}
+function attachPlate(car, pos) {
+  const tpl = car.plateInfo || {};
+  const res = car.glb ? 1024 : 320;          // Verkehr: kleinere Textur
+  car.plate = { value: null, rear: plateSide(car, pos, tpl.rearTilt || 0, false, res), front: null };
+  if (tpl.front) car.plate.front = plateSide(car, tpl.front, tpl.frontTilt || 0, true, res);
   setPlate(car, randomPlate());
 }
 
-/** Kennzeichen eines Autos ändern */
+/** Schild einer Seite in passender Größe zeichnen; false = Daten fehlen noch */
+function drawSide(s, p, side) {
+  if (!s) return true;
+  const size = drawPlateSide(s.canvas, p, side);
+  if (!size) {
+    // kein Schild an dieser Seite (z. B. US-Staaten ohne Frontkennzeichen) oder Profil lädt noch
+    s.group.visible = !!profileSync(p.iso || 'DE') ? false : s.group.visible;
+    return !!profileSync(p.iso || 'DE');
+  }
+  s.group.visible = true;
+  const w = size.w / 1000, h = size.h / 1000;
+  s.mesh.scale.set(w, h, 1);
+  s.holder.scale.set(w + 0.012, h + 0.012, 1);
+  s.tex.needsUpdate = true;
+  return true;
+}
+
+/** Kennzeichen eines Autos ändern (Texturen nur hier, nie pro Frame) */
 export function setPlate(car, p) {
   if (!car.plate) return;
-  car.plate.value = p;
-  drawPlate(car.plate.canvas, p);
-  car.plate.tex.needsUpdate = true;
+  const q = normalizePlate(p);
+  car.plate.value = q;
+  const ok = drawSide(car.plate.rear, q, 'rear') && drawSide(car.plate.front, q, 'front');
+  // Schriften, Wappen oder Profil laden; danach einmal neu zeichnen
+  whenReady(q).then(() => { if (car.plate.value === q) { drawSide(car.plate.rear, q, 'rear'); drawSide(car.plate.front, q, 'front'); } }).catch(() => {});
+  return ok;
 }
 
 /** gemeinsames Material der Rücklichter (nachts heller) */

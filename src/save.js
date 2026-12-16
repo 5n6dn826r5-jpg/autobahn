@@ -1,8 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261216200933';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261216200933';
+import { randomPlate } from './plates.js?v=20261216205235';
+import { normalizePlate } from './platecore.js?v=20261216205235';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261216205235';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -51,7 +52,8 @@ function migrateMode(m) {
   };
 }
 
-const validPlate = (p) => p && typeof p.code === 'string' && typeof p.letters === 'string' && typeof p.number === 'string';
+// alte (deutsche) und neue (weltweite) Kennzeichen; alte werden ohne Datenverlust umgewandelt (platecore.js migratePlate)
+export const validPlate = (p) => !!p && typeof p === 'object' && ((typeof p.iso === 'string' && p.f && typeof p.f === 'object') || (typeof p.code === 'string' && typeof p.letters === 'string' && typeof p.number === 'string'));
 
 function migrate(d) {
   const f = fresh();
@@ -66,7 +68,7 @@ function migrate(d) {
       music: Number.isFinite(d.settings?.music) ? Math.max(0, Math.min(100, d.settings.music)) : f.settings.music,
       vibration: typeof d.settings?.vibration === 'boolean' ? d.settings.vibration : f.settings.vibration,
     },
-    plate: validPlate(d.plate) ? { country: d.plate.country || 'D', code: d.plate.code, letters: d.plate.letters, number: d.plate.number } : f.plate,
+    plate: validPlate(d.plate) ? normalizePlate(d.plate) : f.plate,
     cars: {
       owned: Array.isArray(d.cars?.owned) && d.cars.owned.includes('golf') ? d.cars.owned.filter((k) => typeof k === 'string') : ['golf'],
       selected: typeof d.cars?.selected === 'string' ? d.cars.selected : 'golf',

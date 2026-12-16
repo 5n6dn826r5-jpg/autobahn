@@ -3,9 +3,13 @@
 Auftrag vom 16.12.2026: Jedes Land bekommt sein eigenes Kennzeichen (Design, Maße, Schrift, Eingaberegeln), Vorder- und Heckschild, Zufallsgenerator, Speicherung je Auto. Diese Datei wird nach jedem fertigen Land aktualisiert (Prüfliste unten: `python3 tools/plates_progress.py`).
 
 ## Nächster Arbeitsschritt
-1. Kern bauen: Länderprofile (`data/plates/<ISO>.json`), Zeichen-Engine (`src/platedraw.js`), Regeln/Zufall/Migration (`src/platecore.js`), neues Kennzeichen-Menü, Schildgröße am Auto.
-2. Danach die zehn Grundländer in dieser Reihenfolge: DE, NL, CH, LI, TR, AT, GB, US, JP, AE.
-3. Danach alle übrigen Länder nach Kontinenten (Europa → Asien → Afrika → Nordamerika → Südamerika → Ozeanien).
+**Nutzerauftrag 16.12.2026 20:49:** Kennzeichen-Grundstand fertigstellen, NICHT veröffentlichen, danach direkt das Fahrerprofil (docs/PROFIL-FORTSCHRITT.md) umsetzen; erst dann beides zusammen pushen.
+
+Stand Kennzeichen (lokal, nicht gepusht):
+- Fertig gebaut: `src/platedraw.js` (Engine), `src/platecore.js` (Regeln, Zufall, Migration, Online-Schlüssel), `src/plateui.js` (Menü mit Ländersuche, Favoriten, Zuletzt, Vorschau vorn/hinten), Schilder in echter Größe vorn+hinten am Auto (`cars.js`, Lage aus `glbcar.js plateSpots`).
+- Profile: DE, NL, CH, LI, TR, AT, GB (`data/plates/*.json`, AT/TR/GB über `tools/plates_build_tr_at_gb.py`).
+- Offen: ui.js-Seite „plate“ auf plateui umstellen, CSS, Test; danach US (51), JP, AE, dann alle übrigen Länder nach Kontinenten.
+- Hinweis aus dem Profil-Auftrag: Ein persönliches Kennzeichen gilt für alle eigenen Autos (ersetzt die Kennzeichen je Auto; alte je-Auto-Kennzeichen werden gesichert und beim Einrichten zur Auswahl angeboten).
 
 ## Sicherung (vor Beginn, 16.12.2026 20:24)
 - Git-Zweig `sicherung-vor-kennzeichen` (Stand 949beaf), auch auf GitHub.
@@ -44,7 +48,7 @@ Nicht erreichbar aus der Arbeitsumgebung: Wikimedia/Wikipedia per Download (nur 
 
 ## Länder-Prüfliste
 <!-- TABELLE -->
-**Stand:** 0 von 228 Ländern/Gebieten mit eigenem System fertig, 0 als unvollständig markiert. 22 Gebiete nutzen fremde oder keine Kennzeichen.
+**Stand:** 7 von 228 Ländern/Gebieten mit eigenem System fertig, 0 als unvollständig markiert. 22 Gebiete nutzen fremde oder keine Kennzeichen.
 
 Zeichen: ✓ erledigt · ~ teilweise · – offen. Ein Land ist erst fertig, wenn Design, Regeln, Maße und Darstellung geprüft sind.
 
@@ -59,7 +63,7 @@ Zeichen: ✓ erledigt · ~ teilweise · – offen. Ein Land ist erst fertig, wen
 | BE | B | Belgien | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | BA | BIH | Bosnien und Herzegowina | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | BG | BG | Bulgarien | – | – | – | – | – | – | – | – | – | – | – | – | offen |
-| DE | D | Deutschland | – | – | – | – | – | – | – | – | – | – | – | – | offen |
+| DE | D | Deutschland | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | **fertig** – Plaketten vereinfacht |
 | DK | DK | Dänemark | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | EE | EST | Estland | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | FI | FIN | Finnland | – | – | – | – | – | – | – | – | – | – | – | – | offen |
@@ -76,14 +80,14 @@ Zeichen: ✓ erledigt · ~ teilweise · – offen. Ein Land ist erst fertig, wen
 | XK | RKS | Kosovo | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | HR | HR | Kroatien | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | LV | LV | Lettland | – | – | – | – | – | – | – | – | – | – | – | – | offen |
-| LI | FL | Liechtenstein | – | – | – | – | – | – | – | – | – | – | – | – | offen |
+| LI | FL | Liechtenstein | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **fertig** – Schrift angenähert |
 | LT | LT | Litauen | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | LU | L | Luxemburg | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | MT | M | Malta | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | MD | MD | Moldawien | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | MC | MC | Monaco | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | ME | MNE | Montenegro | – | – | – | – | – | – | – | – | – | – | – | – | offen |
-| NL | NL | Niederlande | – | – | – | – | – | – | – | – | – | – | – | – | offen |
+| NL | NL | Niederlande | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **fertig** – Schrift angenähert; Aufteilung 340 × 210 nicht belegt |
 | MK | NMK | Nordmazedonien | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | NO | N | Norwegen | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | PL | PL | Polen | – | – | – | – | – | – | – | – | – | – | – | – | offen |
@@ -92,21 +96,21 @@ Zeichen: ✓ erledigt · ~ teilweise · – offen. Ein Land ist erst fertig, wen
 | RU | RUS | Russische Föderation | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | SM | RSM | San Marino | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | SE | S | Schweden | – | – | – | – | – | – | – | – | – | – | – | – | offen |
-| CH | CH | Schweiz | – | – | – | – | – | – | – | – | – | – | – | – | offen |
+| CH | CH | Schweiz | ✓ | ✓ | ✓ | ~ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **fertig** – Schrift angenähert; kantonale Höchststellen nicht einzeln belegt |
 | RS | SRB | Serbien | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | SK | SK | Slowakei | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | SI | SLO | Slowenien | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | ES | E | Spanien | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | SJ | – | Svalbard und Jan Mayen | – | – | – | – | – | – | – | – | – | – | – | – | nutzt Kennzeichen von NO |
 | CZ | CZ | Tschechische Republik | – | – | – | – | – | – | – | – | – | – | – | – | offen |
-| TR | TR | Türkei | – | – | – | – | – | – | – | – | – | – | – | – | offen |
+| TR | TR | Türkei | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **fertig** – Schrift angenähert |
 | UA | UA | Ukraine | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | HU | H | Ungarn | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | VA | V | Vatikanstadt | – | – | – | – | – | – | – | – | – | – | – | – | offen |
-| GB | UK | Vereinigtes Königreich | – | – | – | – | – | – | – | – | – | – | – | – | offen |
+| GB | UK | Vereinigtes Königreich | ✓ | ✓ | ✓ | ~ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **fertig** – Schrift angenähert; Nordirland offen |
 | CY | CY | Zypern | – | – | – | – | – | – | – | – | – | – | – | – | offen |
 | AX | AX | Åland | – | – | – | – | – | – | – | – | – | – | – | – | offen |
-| AT | A | Österreich | – | – | – | – | – | – | – | – | – | – | – | – | offen |
+| AT | A | Österreich | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | **fertig** – Landeswappen vereinfacht, Schrift angenähert |
 
 ### Asien (51)
 

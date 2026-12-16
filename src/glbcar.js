@@ -4,7 +4,7 @@
 // Lack, Felgen, Tönung, Bremslicht, Blinker, Schaden und Tuning ohne Sonderfälle.
 // Geladen wird erst bei Bedarf (gewähltes Auto, Garage); danach liegt das Modell im Speicher und offline im Service Worker.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216200933';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216205235';
 
 const MODEL_V = 1;    // bei neuen Modelldateien erhöhen, dann lädt jedes Handy sie neu
 
@@ -132,10 +132,38 @@ export function loadModel(key) {
   return pending.get(key);
 }
 
+/** Lage der Kennzeichenflächen im Modell (vorn: z < 0, hinten: z > 0) mit Neigung */
+function plateSpots(geo, rearPos) {
+  if (!geo) return null;
+  const P = geo.attributes.position, out = {};
+  for (const side of ['front', 'rear']) {
+    let n = 0, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, zf = side === 'front' ? 1e9 : -1e9;
+    const pts = [];
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+      if ((side === 'front') !== (z < 0)) continue;
+      n++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      zf = side === 'front' ? Math.min(zf, z) : Math.max(zf, z);
+      pts.push([y, z]);
+    }
+    if (n < 4) continue;
+    // Neigung: Außenfläche oben gegen unten
+    const ym = (y0 + y1) / 2, top = pts.filter((q) => q[0] > ym), bot = pts.filter((q) => q[0] <= ym);
+    const ext = (a) => a.reduce((m, q) => (side === 'front' ? Math.min(m, q[1]) : Math.max(m, q[1])), side === 'front' ? 1e9 : -1e9);
+    const slope = (ext(top) - ext(bot)) / Math.max(0.01, y1 - y0);
+    out[side] = { pos: [(x0 + x1) / 2, ym, zf + (side === 'front' ? -0.003 : 0.003)], tilt: side === 'front' ? -Math.atan(slope) : Math.atan(slope) };
+  }
+  return {
+    front: out.front ? out.front.pos : null, frontTilt: out.front ? out.front.tilt : 0,
+    rearTilt: out.rear ? out.rear.tilt : 0,
+  };
+}
+
 /** Vorlage für buildCar: Geometrien je Bauteil, Hitbox, Kennzeichen, Endrohre */
 export function glbTemplate(key) {
   const m = ready.get(key), d = GLB_CARS[key];
   return {
+    plates: plateSpots(m.geos.plate, d.plate),
     merged: { ...m.geos },
     len: d.len, wid: d.wid,
     platePos: [d.plate[0], d.plate[1], d.plate[2] + 0.003],

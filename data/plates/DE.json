@@ -1,0 +1,206 @@
+{
+ "iso": "DE",
+ "vc": "D",
+ "font": "fe",
+ "regionField": "code",
+ "src": [
+  "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html",
+  "https://www.gesetze-im-internet.de/fzv_2023/anlage_1.html",
+  "german-license-plate-prefixes (Jannis R, CC BY 3.0) – Ortskürzel"
+ ],
+ "notes": "FE-Mittelschrift (GL-Nummernschild, frei), bei zu langer Kombination Engschrift wie in der FZV. Plaketten vereinfacht gezeichnet. Euro-Feld 44 mm über die Innenhöhe (Quelle nennt 45 × 88 mm, Darstellung nach Referenzfotos).",
+ "fields": [
+  {
+   "k": "code",
+   "type": "list",
+   "label": "Ortskürzel",
+   "src": "data/kuerzel.json",
+   "search": true,
+   "chars": "A-ZÄÖÜ",
+   "max": 3,
+   "hint": "Stadt oder Kürzel suchen"
+  },
+  {
+   "k": "letters",
+   "type": "text",
+   "label": "Buchstaben",
+   "letters": "A-Z",
+   "min": 1,
+   "max": 2,
+   "block": [
+    "HJ",
+    "KZ",
+    "NS",
+    "SA",
+    "SS",
+    "AH",
+    "HH",
+    "IS",
+    "SD"
+   ]
+  },
+  {
+   "k": "number",
+   "type": "num",
+   "label": "Zahlen",
+   "min": 1,
+   "max": 4
+  }
+ ],
+ "total": {
+  "max": 8,
+  "of": [
+   "code",
+   "letters",
+   "number"
+  ]
+ },
+ "text": "{code}-{letters} {number}",
+ "example": {
+  "code": "GE",
+  "letters": "MT",
+  "number": "2006"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "Einzeilig 520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "Einzeilig 520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.2,
+    "c": "#111",
+    "inset": 1.4,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "D",
+       "y": 78,
+       "h": 20,
+       "font": "fe",
+       "c": "#fff"
+      }
+     ]
+    }
+   ],
+   "pad": 8,
+   "rows": [
+    {
+     "y": 55,
+     "h": 75,
+     "font": "fe",
+     "alt": "fe-eng",
+     "gap": 14,
+     "minScale": 0.88,
+     "parts": [
+      "{code}",
+      {
+       "gap": 8
+      },
+      {
+       "e": "seals2",
+       "w": 45,
+       "h": 100
+      },
+      {
+       "gap": 8
+      },
+      "{letters} {number}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.2,
+    "c": "#111",
+    "inset": 1.4,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "D",
+       "y": 78,
+       "h": 20,
+       "font": "fe",
+       "c": "#fff"
+      }
+     ]
+    }
+   ],
+   "pad": 8,
+   "rows": [
+    {
+     "y": 55,
+     "h": 75,
+     "font": "fe",
+     "alt": "fe-eng",
+     "gap": 14,
+     "minScale": 0.88,
+     "parts": [
+      "{code}",
+      {
+       "gap": 8
+      },
+      {
+       "e": "seal-de",
+       "w": 45,
+       "h": 45
+      },
+      {
+       "gap": 8
+      },
+      "{letters} {number}"
+     ]
+    }
+   ]
+  }
+ }
+}
