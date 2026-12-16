@@ -1,9 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261216211149';
-import { normalizePlate } from './platecore.js?v=20261216211149';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261216211149';
+import { randomPlate } from './plates.js?v=20261216213306';
+import { normalizePlate } from './platecore.js?v=20261216213306';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261216213306';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -81,6 +81,11 @@ function migrate(d) {
     carRuns: d.carRuns && typeof d.carRuns === 'object' ? d.carRuns : {},
     missions: d.missions && Array.isArray(d.missions.daily) && Array.isArray(d.missions.weekly) ? d.missions : f.missions,
     daily: d.daily && typeof d.daily.last === 'string' ? { last: d.daily.last, streak: Math.max(0, d.daily.streak | 0), best: Math.max(0, d.daily.best | 0) } : f.daily,
+    // Geschenkcodes: verbuchte Transaktionen (nie doppelt) und noch nicht enthüllte Lieferungen
+    gifts: {
+      applied: Array.isArray(d.gifts?.applied) ? d.gifts.applied.filter((x) => typeof x === 'string').slice(-500) : [],
+      pending: Array.isArray(d.gifts?.pending) ? d.gifts.pending.filter((x) => x && typeof x.tx === 'string') : [],
+    },
     profile: {
       pid: typeof d.profile?.pid === 'string' && d.profile.pid.length >= 32 ? d.profile.pid : f.profile.pid,
       name: typeof d.profile?.name === 'string' ? d.profile.name.slice(0, 16) : '',

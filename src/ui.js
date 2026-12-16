@@ -1,19 +1,19 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216211149';
-import { CARS } from './garage.js?v=20261216211149';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216211149';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216211149';
-import { drawPlate } from './plates.js?v=20261216211149';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261216211149';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261216211149';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261216211149';
-import { NITRO } from './config.js?v=20261216211149';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216211149';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216211149';
-import { vehicleInfo } from './marken.js?v=20261216211149';
-import { createOptikUI } from './optikui.js?v=20261216211149';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216211149';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemCode } from './online.js?v=20261216211149';
+import { ACTIONS } from './scoring.js?v=20261216213306';
+import { CARS } from './garage.js?v=20261216213306';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216213306';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216213306';
+import { drawPlate } from './plates.js?v=20261216213306';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261216213306';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261216213306';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261216213306';
+import { NITRO } from './config.js?v=20261216213306';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216213306';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216213306';
+import { vehicleInfo } from './marken.js?v=20261216213306';
+import { createOptikUI } from './optikui.js?v=20261216213306';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216213306';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261216213306';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -47,7 +47,7 @@ const svg = (name, size = 24) =>
 export const COIN = '<span class="cr" aria-hidden="true">CR</span>';
 export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="cru"> CR</span>`;
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, sound, garage }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -157,6 +157,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   stage.appendChild(screen);
   let openName = null;
   let carIndex = 0;
+  let focusKey = null;     // Garage mit diesem Auto öffnen (z. B. nach einer Lieferung)
   let tuneCar = null, tuneArea = null;   // zuletzt im Tuning gezeigtes Auto und Bereich
   let tuneOsub = null;                  // zuletzt gezeigter Optik-Tab (lack, sticker, extras)
   let tuneReturn = false, ocatStart = null;
@@ -353,6 +354,37 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     });
   }
 
+  // ---------- Code einlösen: Eingabe XXXX-XXXX-XXXX-XXXX, Prüfung nur auf dem Server ----------
+  function redeemDialog() {
+    modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
+        <div class="gic">${svg('gift', 34)}</div><h3>Code einlösen</h3>
+        <p class="gdesc">Gib deinen Geschenkcode ein, um exklusive Belohnungen zu erhalten.</p>
+        <div class="gfield"><input id="gcode" class="pin" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" maxlength="19" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Geschenkcode">
+          <button class="gpaste" id="gpaste" aria-label="Aus der Zwischenablage einfügen">Einfügen</button></div>
+        <p class="err" id="gmsg" role="alert"></p>
+        <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn go" id="gredeem" disabled>Einlösen</button></div></div>`, (c) => {
+      const inp = c.querySelector('#gcode'), btn = c.querySelector('#gredeem'), msg = c.querySelector('#gmsg');
+      const fmt = (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16).replace(/(.{4})(?=.)/g, '$1-');
+      const upd = () => { const v = fmt(inp.value); if (inp.value !== v) inp.value = v; btn.disabled = v.replace(/-/g, '').length < 16; msg.textContent = ''; };
+      inp.addEventListener('input', upd);
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !btn.disabled) btn.click(); });
+      inp.addEventListener('focus', () => setTimeout(() => inp.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300));   // Tastatur verdeckt nichts
+      c.querySelector('#gpaste').addEventListener('click', async () => { try { inp.value = await navigator.clipboard.readText(); upd(); inp.focus(); } catch { msg.textContent = 'Einfügen nicht erlaubt – bitte lange tippen und „Einfügen“ wählen.'; } });
+      btn.addEventListener('click', async () => {
+        if (btn.disabled) return;
+        btn.disabled = true; btn.classList.add('busy'); inp.disabled = true;
+        btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Prüfe …';
+        const r = await redeemGift(save, inp.value);
+        btn.classList.remove('busy'); inp.disabled = false; btn.textContent = 'Einlösen';
+        if (!r.ok) { btn.disabled = false; msg.textContent = r.msg; c.querySelector('.gift').classList.remove('shake'); void c.offsetWidth; c.querySelector('.gift').classList.add('shake'); sound.play('tap', { gain: 0.5, rate: 0.6 }); return; }
+        btn.classList.add('flash');
+        refresh();
+        setTimeout(() => { closeModal(); if (onGift) onGift(r.items); }, 260);
+      });
+      setTimeout(() => inp.focus(), 120);
+    });
+  }
+
   const screens = {
     garage: {
       title: 'Garage',
@@ -469,7 +501,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         body.querySelector('.arrow.l').addEventListener('click', () => { step(-1); sound.play('tap', { gain: 0.5 }); });
         body.querySelector('.arrow.r').addEventListener('click', () => { step(1); sound.play('tap', { gain: 0.5 }); });
         dragRotate(body.querySelector('#carstage'));
-        carIndex = Math.max(0, VEHICLES.findIndex((v) => v.key === save.cars.selected));
+        carIndex = Math.max(0, VEHICLES.findIndex((v) => v.key === (focusKey || save.cars.selected))); focusKey = null;
         show(carIndex, 1);
       },
     },
@@ -862,9 +894,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             <h3 class="th">Credits</h3>
             ${row('Insgesamt verdient', crTxt(st.coinsEarned || 0))}${row('Insgesamt ausgegeben', crTxt(st.coinsSpent || 0), since)}
             ${row('Aktuelles Guthaben', crTxt(save.coins))}
-            <h3 class="th">Geschenkcode</h3>
-            <div class="field two gcode"><input id="gcode" class="pin" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"><button class="carbtn go" id="gredeem">Einlösen</button></div>
-            <p class="err" id="gmsg" role="status"></p>
             <button class="carbtn wide alt" id="psettings">${svg('settings', 18)}Einstellungen</button>
           </div>`;
       },
@@ -876,22 +905,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = 'Fahrer-ID kopiert ✓'; } catch { e.target.textContent = `Fahrer-ID: ${save.profile.driverId}`; }
         });
         body.querySelector('#pedit').addEventListener('click', () => editProfile(() => open('profil')));
-        const gbtn = body.querySelector('#gredeem'), gmsg = body.querySelector('#gmsg');
-        gbtn.addEventListener('click', async () => {
-          const code = body.querySelector('#gcode').value.trim();
-          if (!code || gbtn.disabled) return;
-          gbtn.disabled = true; gmsg.textContent = 'Wird geprüft …';
-          const r = await redeemCode(save, code);
-          gmsg.textContent = r.msg; gbtn.disabled = false;
-          if (r.ok) { sound.play('coins', { gain: 0.8 }); refresh(); }
-        });
       },
     },
     settings: {
       title: 'Einstellungen',
       body() {
         const s = save.settings;
-        return `<div class="scroll"><div class="set">
+        return `<div class="scroll"><button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>
+          <div class="set">
             <label for="setsound">Sound <output id="setsoundv">${s.sound} %</output></label>
             <input id="setsound" type="range" min="0" max="100" step="5" value="${s.sound}">
           </div>
@@ -906,6 +927,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           </div>`;
       },
       bind(body) {
+        body.querySelector('#setgift').addEventListener('click', () => redeemDialog());
         const r = body.querySelector('#setsound');
         r.addEventListener('input', () => {
           save.settings.sound = Number(r.value);
@@ -1054,5 +1076,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   refresh();
 
   renderChip();
-  return { onboard, renderChip, showIdle, refresh, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
+  const showGarage = (key) => { focusKey = key || null; open('garage'); };
+  return { onboard, renderChip, showGarage, showIdle, refresh, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
 }

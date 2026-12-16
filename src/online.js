@@ -2,18 +2,18 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261216211149';
-import { publicAvatar } from './profile.js?v=20261216211149';
-import { CARS } from './garage.js?v=20261216211149';
-import { weekKey } from './missions.js?v=20261216211149';
+import { writeSave } from './save.js?v=20261216213306';
+import { publicAvatar } from './profile.js?v=20261216213306';
+import { CARS } from './garage.js?v=20261216213306';
+import { weekKey } from './missions.js?v=20261216213306';
 
 const SB_URL = 'https://wzxwssutpvlzlkohkypy.supabase.co';
 const KEY = 'sb_publishable_5T8P3V4ggpwTPR30UnQQqQ_Cacz3imq';
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261216211149';
-import { plateKey } from './platecore.js?v=20261216211149';
+export { plateKey } from './platecore.js?v=20261216213306';
+import { plateKey } from './platecore.js?v=20261216213306';
 
 async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
@@ -146,27 +146,61 @@ export function shrinkImage(file) {
   });
 }
 
-/**
- * Geschenkcode einlösen. Nur der zugeordnete Spieler (Fahrer-ID + geheimer Token) kann ihn einlösen; der Server prüft alles
- * und markiert den Code als verbraucht. Fahrzeuge bekommen automatisch das persönliche Kennzeichen (gilt für alle Autos).
- */
-export async function redeemCode(save, code) {
-  const c = String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
-  if (c.length < 6) return { ok: false, msg: 'Bitte den vollständigen Code eingeben.' };
-  if (!navigator.onLine) return { ok: false, msg: 'Zum Einlösen brauchst du Internet.' };
-  let r;
-  try { r = await rpc('autobahn_redeem', { p_player: save.profile.pid, p_secret: save.profile.token, p_code: c }); } catch (e) {
-    return { ok: false, msg: e.status === 404 ? 'Geschenkcodes sind auf dem Server noch nicht eingerichtet.' : 'Der Server ist gerade nicht erreichbar.' };
-  }
-  if (!r || !r.ok) {
-    const why = { unknown: 'Diesen Code gibt es nicht.', used: 'Dieser Code wurde schon eingelöst.', other: 'Dieser Code gehört zu einem anderen Fahrer.', auth: 'Dein Profil konnte nicht bestätigt werden.' };
-    return { ok: false, msg: why[r && r.reason] || 'Der Code ist ungültig.' };
-  }
-  const coins = Math.max(0, Math.floor(Number(r.coins) || 0));
-  const cars = (Array.isArray(r.cars) ? r.cars : []).filter((k) => CARS.some((x) => x.key === k && x.model) && !save.cars.owned.includes(k));
+const GIFT_MSG = {
+  unknown: 'Dieser Code ist ungültig. Überprüfe deine Eingabe.', other: 'Dieser Code ist ungültig. Überprüfe deine Eingabe.',
+  used: 'Dieser Code wurde bereits eingelöst.', expired: 'Dieser Code ist leider abgelaufen.', disabled: 'Dieser Code ist nicht mehr verfügbar.',
+  owned: 'Du besitzt dieses Fahrzeug bereits.', rate: 'Zu viele ungültige Versuche. Bitte warte einen Moment.',
+  auth: 'Dein Fahrerprofil konnte nicht bestätigt werden.', offline: 'Zum Einlösen eines Codes benötigst du eine Internetverbindung.',
+  server: 'Die Verbindung zum Server konnte nicht hergestellt werden. Versuche es später erneut.',
+};
+export const giftsOf = (save) => (save.gifts ||= { applied: [], pending: [] });
+/** Belohnung einer Server-Transaktion genau einmal gutschreiben (vor jeder Animation gespeichert) */
+export function applyGift(save, tx, rewards) {
+  const g = giftsOf(save);
+  if (!tx || g.applied.includes(tx)) return null;            // nie doppelt
+  const coins = Math.max(0, Math.floor(Number(rewards && rewards.coins) || 0));
+  const cars = (Array.isArray(rewards && rewards.cars) ? rewards.cars : []).filter((k) => CARS.some((x) => x.key === k && x.model));
   save.coins += coins;
-  save.cars.owned.push(...cars);
+  for (const k of cars) if (!save.cars.owned.includes(k)) save.cars.owned.push(k);
+  g.applied.push(tx);
+  const item = { tx, coins, cars, at: new Date().toISOString() };
+  g.pending.push(item);                                      // noch zu enthüllen (Midnight Delivery)
   writeSave(save);
-  const names = cars.map((k) => CARS.find((x) => x.key === k).name);
-  return { ok: true, coins, cars, msg: `Eingelöst: ${[coins ? `${coins.toLocaleString('de-DE')} CR` : '', ...names].filter(Boolean).join(' + ') || 'nichts Neues'}` };
+  return item;
+}
+/** Enthüllung abgeschlossen */
+export function giftShown(save, tx) {
+  const g = giftsOf(save);
+  g.pending = g.pending.filter((x) => x.tx !== tx);
+  writeSave(save);
+  rpc('autobahn_gift_revealed', { p_player: save.profile.pid, p_secret: save.profile.token, p_tx: tx }).catch(() => {});
+}
+/** verpasste Einlösungen (z. B. Verbindungsabbruch) vom Server nachholen */
+export async function recoverGifts(save) {
+  if (!navigator.onLine || !save.profile.token) return [];
+  try {
+    const list = await rpc('autobahn_my_gifts', { p_player: save.profile.pid, p_secret: save.profile.token });
+    return (Array.isArray(list) ? list : []).map((x) => applyGift(save, x.tx, x.rewards)).filter(Boolean);
+  } catch { return []; }
+}
+/**
+ * Geschenkcode einlösen. Der Server prüft und vergibt atomar (einmalig, Ablauf, Fahrer-Bindung, Fehlversuche);
+ * das Spiel schreibt nur gut, was der Server bestätigt, und zwar vor der Animation.
+ */
+export async function redeemGift(save, code) {
+  const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (c.length < 12) return { ok: false, msg: GIFT_MSG.unknown };
+  if (!navigator.onLine) return { ok: false, msg: GIFT_MSG.offline };
+  let r;
+  try {
+    r = await rpc('autobahn_redeem2', { p_player: save.profile.pid, p_secret: save.profile.token, p_code: c, p_owned: save.cars.owned });
+  } catch (e) {
+    // Antwort verloren? Ein schon verbuchter Code wird über die Wiederherstellung gutgeschrieben.
+    const got = await recoverGifts(save);
+    if (got.length) return { ok: true, item: got[got.length - 1], items: got };
+    return { ok: false, msg: e.status === 404 ? 'Geschenkcodes sind auf dem Server noch nicht eingerichtet.' : GIFT_MSG.server };
+  }
+  if (!r || !r.ok) return { ok: false, msg: GIFT_MSG[r && r.reason] || GIFT_MSG.unknown, reason: r && r.reason };
+  const item = applyGift(save, r.tx, r.rewards);
+  return item ? { ok: true, item, items: [item] } : { ok: false, msg: GIFT_MSG.used };
 }

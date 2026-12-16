@@ -129,50 +129,102 @@ begin
 exception when unique_violation then return false;
 end $$;
 
--- Geschenkcodes: nur für eine Fahrer-ID, einmal einlösbar; gespeichert wird nur der Hash des Codes
-create table if not exists public.autobahn_gifts (
-  code_hash   text primary key,
-  driver_id   text not null,
-  coins       integer not null default 0 check (coins between 0 and 10000000),
-  cars        text[]  not null default '{}',
-  note        text,
-  created_at  timestamptz not null default now(),
-  redeemed_at timestamptz,
-  redeemed_by uuid
-);
-alter table public.autobahn_gifts enable row level security;     -- keine Policy: von außen weder lesbar noch schreibbar
-revoke all on public.autobahn_gifts from anon, authenticated;
-
-create or replace function public.autobahn_redeem(p_player uuid, p_secret text, p_code text)
-returns jsonb language plpgsql security definer set search_path = public as $$
-declare g autobahn_gifts; d text;
-begin
-  if not autobahn_auth(p_player, p_secret) then return jsonb_build_object('ok', false, 'reason', 'auth'); end if;
-  select driver_id into d from autobahn_players where player = p_player;
-  select * into g from autobahn_gifts where code_hash = encode(digest(upper(p_code), 'sha256'), 'hex') for update;
-  if not found then return jsonb_build_object('ok', false, 'reason', 'unknown'); end if;
-  if g.redeemed_at is not null then return jsonb_build_object('ok', false, 'reason', 'used'); end if;
-  if d is null or g.driver_id <> d then return jsonb_build_object('ok', false, 'reason', 'other'); end if;
-  update autobahn_gifts set redeemed_at = now(), redeemed_by = p_player where code_hash = g.code_hash;
-  return jsonb_build_object('ok', true, 'coins', g.coins, 'cars', to_jsonb(g.cars));
-end $$;
-
--- Code anlegen (nur im SQL Editor, nicht aus dem Spiel aufrufbar). Beispiel:
---   select autobahn_make_gift('84729163', 100000, array['aventador'], 'Geschenk für Mert');
--- Gibt den Klartext-Code zurück; gespeichert wird nur sein Hash.
-create or replace function public.autobahn_make_gift(p_driver text, p_coins integer, p_cars text[], p_note text default null)
-returns text language plpgsql security definer set search_path = public as $$
-declare c text := upper(encode(gen_random_bytes(6), 'hex'));
-begin
-  c := substr(c, 1, 4) || '-' || substr(c, 5, 4) || '-' || substr(c, 9, 4);
-  insert into autobahn_gifts (code_hash, driver_id, coins, cars, note) values (encode(digest(c, 'sha256'), 'hex'), p_driver, coalesce(p_coins, 0), coalesce(p_cars, '{}'), p_note);
-  return c;
-end $$;
-revoke all on function public.autobahn_make_gift(text, integer, text[], text) from public, anon, authenticated;
-
 grant execute on function public.autobahn_profile2(uuid, text, text, text, text, text, jsonb) to anon, authenticated;
 grant execute on function public.autobahn_plate2(uuid, text, text) to anon, authenticated;
-grant execute on function public.autobahn_redeem(uuid, text, text) to anon, authenticated;
 revoke all on function public.autobahn_auth(uuid, text) from public, anon, authenticated;
 -- Die alten Funktionen (autobahn_profile, autobahn_plate, autobahn_score) prüfen keinen Token.
 -- Sobald alle Spieler die neue Version haben, sollten sie entfernt bzw. auf Token-Prüfung umgestellt werden.
+
+
+-- =====================================================================================================
+-- Geschenkcodes und „Midnight Delivery“ (16.12.2026)
+-- Codes werden nur als SHA-256-Hash gespeichert. Angelegt, geprüft und deaktiviert werden sie ausschließlich mit dem
+-- privaten Verwaltungswerkzeug (tools/giftcodes.py, service_role-Schlüssel nur lokal beim Entwickler).
+-- Das Spiel kann nur einlösen (mit geheimem Gerätetoken) und eigene Einlösungen wiederherstellen.
+-- =====================================================================================================
+create table if not exists public.autobahn_codes (
+  id              uuid primary key default gen_random_uuid(),
+  code_hash       text not null unique,
+  rewards         jsonb not null,                       -- {"coins": 50000, "cars": ["e60", "aventador"]}
+  max_redemptions integer not null default 1 check (max_redemptions >= 1),   -- 1 = weltweit genau einmal
+  per_player      boolean not null default true,        -- jeder Spieler höchstens einmal
+  driver_id       text,                                 -- nur für diese Fahrer-ID (optional)
+  expires_at      timestamptz,                          -- Ablauf (optional)
+  active          boolean not null default true,
+  redemptions     integer not null default 0,
+  note            text,                                 -- interne Notiz des Entwicklers
+  created_at      timestamptz not null default now()
+);
+create table if not exists public.autobahn_redemptions (
+  tx          uuid primary key default gen_random_uuid(),      -- eindeutige Transaktions-ID
+  code_id     uuid not null references public.autobahn_codes(id),
+  player      uuid not null,
+  rewards     jsonb not null,
+  created_at  timestamptz not null default now(),
+  revealed    boolean not null default false
+);
+create index if not exists autobahn_redemptions_player on public.autobahn_redemptions (player);
+create table if not exists public.autobahn_code_fails (player uuid not null, at timestamptz not null default now());
+create index if not exists autobahn_code_fails_player on public.autobahn_code_fails (player, at);
+alter table public.autobahn_codes enable row level security;
+alter table public.autobahn_redemptions enable row level security;
+alter table public.autobahn_code_fails enable row level security;
+revoke all on public.autobahn_codes, public.autobahn_redemptions, public.autobahn_code_fails from anon, authenticated;
+
+-- Einlösen: atomar (Zeilensperre), Server entscheidet über die Belohnung. Ergebnis:
+--   {ok:true, tx, rewards} · {ok:false, reason: auth|rate|unknown|used|expired|disabled|other|owned}
+create or replace function public.autobahn_redeem2(p_player uuid, p_secret text, p_code text, p_owned text[])
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare c autobahn_codes; d text; norm text; t uuid; fails int;
+begin
+  if not autobahn_auth(p_player, p_secret) then return jsonb_build_object('ok', false, 'reason', 'auth'); end if;
+  select count(*) into fails from autobahn_code_fails where player = p_player and at > now() - interval '10 minutes';
+  if fails >= 8 then return jsonb_build_object('ok', false, 'reason', 'rate'); end if;
+  norm := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
+  if char_length(norm) < 12 or char_length(norm) > 32 then
+    insert into autobahn_code_fails (player) values (p_player);
+    return jsonb_build_object('ok', false, 'reason', 'unknown');
+  end if;
+  select * into c from autobahn_codes where code_hash = encode(digest(norm, 'sha256'), 'hex') for update;
+  if not found then
+    insert into autobahn_code_fails (player) values (p_player);
+    return jsonb_build_object('ok', false, 'reason', 'unknown');
+  end if;
+  if not c.active then return jsonb_build_object('ok', false, 'reason', 'disabled'); end if;
+  if c.expires_at is not null and c.expires_at < now() then return jsonb_build_object('ok', false, 'reason', 'expired'); end if;
+  if c.driver_id is not null then
+    select driver_id into d from autobahn_players where player = p_player;
+    if d is distinct from c.driver_id then return jsonb_build_object('ok', false, 'reason', 'other'); end if;
+  end if;
+  if c.redemptions >= c.max_redemptions then return jsonb_build_object('ok', false, 'reason', 'used'); end if;
+  if c.per_player and exists (select 1 from autobahn_redemptions where code_id = c.id and player = p_player) then
+    return jsonb_build_object('ok', false, 'reason', 'used');
+  end if;
+  -- Fahrzeug schon im Besitz: Code bleibt unverbraucht (keine automatische Umwandlung in Credits)
+  if exists (select 1 from jsonb_array_elements_text(coalesce(c.rewards -> 'cars', '[]'::jsonb)) k where k = any(coalesce(p_owned, '{}'))) then
+    return jsonb_build_object('ok', false, 'reason', 'owned');
+  end if;
+  insert into autobahn_redemptions (code_id, player, rewards) values (c.id, p_player, c.rewards) returning tx into t;
+  update autobahn_codes set redemptions = redemptions + 1 where id = c.id;
+  return jsonb_build_object('ok', true, 'tx', t, 'rewards', c.rewards);
+end $$;
+
+-- Wiederherstellung: alle Einlösungen dieses Spielers (das Spiel schreibt nur fehlende Transaktionen gut)
+create or replace function public.autobahn_my_gifts(p_player uuid, p_secret text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  if not autobahn_auth(p_player, p_secret) then return '[]'::jsonb; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('tx', tx, 'rewards', rewards, 'at', created_at, 'revealed', revealed) order by created_at)
+                   from autobahn_redemptions where player = p_player), '[]'::jsonb);
+end $$;
+
+-- Enthüllung abgeschlossen (nur Statusanzeige für den Entwickler)
+create or replace function public.autobahn_gift_revealed(p_player uuid, p_secret text, p_tx uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if autobahn_auth(p_player, p_secret) then update autobahn_redemptions set revealed = true where tx = p_tx and player = p_player; end if;
+end $$;
+
+grant execute on function public.autobahn_redeem2(uuid, text, text, text[]) to anon, authenticated;
+grant execute on function public.autobahn_my_gifts(uuid, text) to anon, authenticated;
+grant execute on function public.autobahn_gift_revealed(uuid, text, uuid) to anon, authenticated;

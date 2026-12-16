@@ -1,0 +1,269 @@
+{
+ "about": "Fahrzeug-IDs für Geschenkcodes. Nur spielbare Fahrzeuge (spielbar=true) dürfen vergeben werden. Erzeugt aus src/marken.js und src/garage.js.",
+ "cars": [
+  {
+   "id": "golf",
+   "fiktiv": "Westwerk Urban",
+   "marke": "Westwerk",
+   "modell": "Urban",
+   "echt": "VW Golf 8",
+   "spielbar": true
+  },
+  {
+   "id": "mx5",
+   "fiktiv": "Takumi Kaze",
+   "marke": "Takumi",
+   "modell": "Kaze",
+   "echt": "Mazda MX-5 NA",
+   "spielbar": true
+  },
+  {
+   "id": "m3",
+   "fiktiv": "Kronwerk K3 Evolution",
+   "marke": "Kronwerk",
+   "modell": "K3 Evolution",
+   "echt": "BMW M3 G80 Competition",
+   "spielbar": true
+  },
+  {
+   "id": "rs6",
+   "fiktiv": "Vortex R6 Storm",
+   "marke": "Vortex",
+   "modell": "R6 Storm",
+   "echt": "Audi RS 6 Avant C8",
+   "spielbar": true
+  },
+  {
+   "id": "gt3rs",
+   "fiktiv": "Weissler 9R Track",
+   "marke": "Weissler",
+   "modell": "9R Track",
+   "echt": "Porsche 911 GT3 RS 992",
+   "spielbar": true
+  },
+  {
+   "id": "e60",
+   "fiktiv": "Kronwerk K5 V10",
+   "marke": "Kronwerk",
+   "modell": "K5 V10",
+   "echt": "BMW M5 E60",
+   "spielbar": true
+  },
+  {
+   "id": "urus",
+   "fiktiv": "Torvelli Toro",
+   "marke": "Torvelli",
+   "modell": "Toro",
+   "echt": "Lamborghini Urus",
+   "spielbar": true
+  },
+  {
+   "id": "gt63",
+   "fiktiv": "Falkenstein Spectre GT",
+   "marke": "Falkenstein",
+   "modell": "Spectre GT",
+   "echt": "Mercedes-AMG GT 63 4-Türer",
+   "spielbar": true
+  },
+  {
+   "id": "gtr",
+   "fiktiv": "Kaizen Shogun",
+   "marke": "Kaizen",
+   "modell": "Shogun",
+   "echt": "Nissan GT-R R35",
+   "spielbar": true
+  },
+  {
+   "id": "hellcat",
+   "fiktiv": "Outlaw Demon V8",
+   "marke": "Outlaw",
+   "modell": "Demon V8",
+   "echt": "Dodge Challenger SRT Hellcat",
+   "spielbar": true
+  },
+  {
+   "id": "aventador",
+   "fiktiv": "Torvelli Diavolo",
+   "marke": "Torvelli",
+   "modell": "Diavolo",
+   "echt": "Lamborghini Aventador",
+   "spielbar": true
+  },
+  {
+   "id": "rs3",
+   "fiktiv": "Vortex R3 Pulse",
+   "marke": "Vortex",
+   "modell": "R3 Pulse",
+   "echt": "Audi RS3 8Y",
+   "spielbar": true
+  },
+  {
+   "id": "m3e46csl",
+   "fiktiv": "Kronwerk K3 Lightweight",
+   "marke": "Kronwerk",
+   "modell": "K3 Lightweight",
+   "echt": "BMW M3 E46 CSL",
+   "spielbar": true
+  },
+  {
+   "id": "r34",
+   "fiktiv": "Kaizen Ronin",
+   "marke": "Kaizen",
+   "modell": "Ronin",
+   "echt": "Nissan Skyline GT-R R34",
+   "spielbar": true
+  },
+  {
+   "id": "cls63",
+   "fiktiv": "Falkenstein S8 Phantom",
+   "marke": "Falkenstein",
+   "modell": "S8 Phantom",
+   "echt": "Mercedes CLS 63 AMG C218",
+   "spielbar": true
+  },
+  {
+   "id": "m4f82",
+   "fiktiv": "Kronwerk K4 Apex",
+   "marke": "Kronwerk",
+   "modell": "K4 Apex",
+   "echt": "BMW M4 F82 Competition",
+   "spielbar": true
+  },
+  {
+   "id": "m5f90",
+   "fiktiv": "Kronwerk K5 Apex",
+   "marke": "Kronwerk",
+   "modell": "K5 Apex",
+   "echt": "BMW M5 F90 Competition",
+   "spielbar": true
+  },
+  {
+   "id": "r8",
+   "fiktiv": "Vortex R10",
+   "marke": "Vortex",
+   "modell": "R10",
+   "echt": "Audi R8 V10",
+   "spielbar": true
+  },
+  {
+   "id": "f812",
+   "fiktiv": "Rossanti Furia V12",
+   "marke": "Rossanti",
+   "modell": "Furia V12",
+   "echt": "Ferrari 812 Superfast",
+   "spielbar": true
+  },
+  {
+   "id": "multipla",
+   "fiktiv": "Fiorelli Famiglia",
+   "marke": "Fiorelli",
+   "modell": "Famiglia",
+   "echt": "Fiat Multipla",
+   "spielbar": true
+  },
+  {
+   "id": "m3e30",
+   "fiktiv": "Kronwerk K3 Heritage",
+   "marke": "Kronwerk",
+   "modell": "K3 Heritage",
+   "echt": "BMW M3 E30",
+   "spielbar": true
+  },
+  {
+   "id": "c63w204",
+   "fiktiv": "Falkenstein C8 Inferno",
+   "marke": "Falkenstein",
+   "modell": "C8 Inferno",
+   "echt": "Mercedes C 63 AMG W204",
+   "spielbar": true
+  },
+  {
+   "id": "supra",
+   "fiktiv": "Takumi Dragon",
+   "marke": "Takumi",
+   "modell": "Dragon",
+   "echt": "Toyota Supra MK4",
+   "spielbar": true
+  },
+  {
+   "id": "g63",
+   "fiktiv": "Falkenstein Titan V8",
+   "marke": "Falkenstein",
+   "modell": "Titan V8",
+   "echt": "Mercedes-AMG G 63",
+   "spielbar": true
+  },
+  {
+   "id": "panamera",
+   "fiktiv": "Weissler Grand Tourer",
+   "marke": "Weissler",
+   "modell": "Grand Tourer",
+   "echt": "Porsche Panamera Turbo S",
+   "spielbar": true
+  },
+  {
+   "id": "c8",
+   "fiktiv": "Redford Venom",
+   "marke": "Redford",
+   "modell": "Venom",
+   "echt": "Chevrolet Corvette C8",
+   "spielbar": true
+  },
+  {
+   "id": "chiron",
+   "fiktiv": "Beaumont Royale",
+   "marke": "Beaumont",
+   "modell": "Royale",
+   "echt": "Bugatti Chiron",
+   "spielbar": true
+  },
+  {
+   "id": "jesko",
+   "fiktiv": "Nordheim Ragnar",
+   "marke": "Nordheim",
+   "modell": "Ragnar",
+   "echt": "Koenigsegg Jesko",
+   "spielbar": true
+  },
+  {
+   "id": "manta",
+   "fiktiv": "Rheinwerk Cobra",
+   "marke": "Rheinwerk",
+   "modell": "Cobra",
+   "echt": "Opel Manta B",
+   "spielbar": true
+  },
+  {
+   "id": "evo2",
+   "fiktiv": "Falkenstein 190 Legend",
+   "marke": "Falkenstein",
+   "modell": "190 Legend",
+   "echt": "Mercedes 190 E 2.5-16 Evo II",
+   "spielbar": true
+  },
+  {
+   "id": "quattro",
+   "fiktiv": "Vortex Rally 84",
+   "marke": "Vortex",
+   "modell": "Rally 84",
+   "echt": "Audi Sport quattro",
+   "spielbar": true
+  },
+  {
+   "id": "m3gtr",
+   "fiktiv": "Kronwerk K3 Track Edition",
+   "marke": "Kronwerk",
+   "modell": "K3 Track Edition",
+   "echt": "BMW M3 GTR E46",
+   "spielbar": true
+  },
+  {
+   "id": "carreragt",
+   "fiktiv": "Weissler Legacy V10",
+   "marke": "Weissler",
+   "modell": "Legacy V10",
+   "echt": "Porsche Carrera GT",
+   "spielbar": true
+  }
+ ]
+}
