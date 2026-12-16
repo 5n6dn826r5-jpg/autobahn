@@ -1,10 +1,13 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar, setBlinker } from './cars.js?v=20261216133738';
-import { damageCar, repairCar } from './damage.js?v=20261216133738';
-import { RAIL_INNER, laneX } from './world.js?v=20261216133738';
-import { vfOf } from './ghost.js?v=20261216133738';
+import { buildCar, setBlinker } from './cars.js?v=20261216134747';
+import { damageCar, repairCar } from './damage.js?v=20261216134747';
+import { RAIL_INNER, laneX } from './world.js?v=20261216134747';
+import { vfOf } from './ghost.js?v=20261216134747';
+import { KONTROLLVERLUST } from './config.js?v=20261216134747';
+
+const KV_GAP = KONTROLLVERLUST.policeGap;
 
 const BLUE_ON = new THREE.MeshStandardMaterial({ color: 0x2a6bff, emissive: 0x1a5bff, emissiveIntensity: 4 });
 const BLUE_OFF = new THREE.MeshStandardMaterial({ color: 0x0d2a66, roughness: 0.3 });
@@ -151,8 +154,10 @@ export class Police {
   update(dt, ctx) {
     if (!this.active) return [];
     const ev = [];
-    const { player, traffic, playerSpeed, time } = ctx;
-    this.t += dt;
+    const { player, traffic, playerSpeed, time, hold } = ctx;
+    // Kontrollverlust: Verfolgung läuft weiter (Blaulicht, Sirene, folgt dir), aber mit Abstand und ohne Zugriff;
+    // die 30 s laufen so lange nicht weiter
+    if (!hold) this.t += dt;
     this.trickCool -= dt;
     // Linie des Spielers mit Verzögerung
     this.history.push({ t: time, x: player.x });
@@ -223,14 +228,16 @@ export class Police {
           u.speed = Math.max((ob ? vfOf(ob.e) : playerSpeed) - 2, u.speed - 13 * dt);
         } else {
           // weit hinten kräftig aufholen, nah dran langsam heranschieben
-          const want = playerSpeed + (u.z > 45 ? 16 : u.z > 15 ? 5 : 0.85);
+          let want = playerSpeed + (u.z > 45 ? 16 : u.z > 15 ? 5 : 0.85);
+          if (hold) want = playerSpeed + Math.max(-6, Math.min(16, (u.z - u.len / 2 - KV_GAP) * 0.35));
           u.speed += Math.max(-8 * dt, Math.min((u.z > 45 ? 10 : 6) * dt, want - u.speed));
         }
         // nah dran?
         const gapToPlayer = u.z - u.len / 2 - player.len / 2;
         u.wasClose = gapToPlayer < 8 && Math.abs(u.x - player.x) < 1.6 ? 1.2 : Math.max(0, u.wasClose - dt);
         // erwischt
-        if (gapToPlayer < 0.2 && Math.abs(u.x - player.x) < (u.wid + player.wid) / 2 * 0.9) ev.push({ type: 'caught' });
+        if (hold && gapToPlayer < 10) u.speed = Math.min(u.speed, playerSpeed - 3);
+        else if (!hold && gapToPlayer < 0.2 && Math.abs(u.x - player.x) < (u.wid + player.wid) / 2 * 0.9) ev.push({ type: 'caught' });
         // in ein anderes Auto gekracht
         for (const e of traffic.cars) {
           if (Math.abs(e.z - u.z) < (e.len + u.len) / 2 * 0.92 && Math.abs(e.x - u.x) < (e.wid + u.wid) / 2 * 0.86) {
@@ -253,7 +260,7 @@ export class Police {
     // abgehängt: alle Streifenwagen weit hinten oder gecrasht
     // abgehängt: alle 2,5 s lang weiter als 140 m weg, oder alle gecrasht und keine Verstärkung mehr
     const waiting = !anyActive && this.reserve > 0;
-    if (allFar && !waiting) this.farT += dt; else this.farT = 0;
+    if (allFar && !waiting && !hold) this.farT += dt; else this.farT = 0;
     if (this.farT > 2.5 || (!anyActive && !waiting)) ev.push({ type: 'escaped', crashedAll: !anyActive });
     else if (this.t > 30) ev.push({ type: 'gaveup' });
     return ev;

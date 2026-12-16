@@ -1,38 +1,38 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216133738';
-import { vfOf } from './ghost.js?v=20261216133738';
-import { createWorld, laneX } from './world.js?v=20261216133738';
-import { Player } from './player.js?v=20261216133738';
-import { Traffic } from './traffic.js?v=20261216133738';
-import { ChaseCamera } from './camera.js?v=20261216133738';
-import { createInput } from './input.js?v=20261216133738';
-import { Features } from './features.js?v=20261216133738';
-import { Score } from './scoring.js?v=20261216133738';
-import { Police } from './police.js?v=20261216133738';
-import { Particles } from './particles.js?v=20261216133738';
-import { damageCar, repairCar } from './damage.js?v=20261216133738';
-import { RAIL_INNER } from './world.js?v=20261216133738';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216133738';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216133738';
-import { createAdmin } from './admin.js?v=20261216133738';
-import { applyCustom } from './custom.js?v=20261216133738';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216133738';
-import { ShoulderEvents } from './shoulder.js?v=20261216133738';
-import { Kontrollverlust } from './kontrolle.js?v=20261216133738';
-import { loadModel } from './glbcar.js?v=20261216133738';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216133738';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216133738';
-import { finishRun, refreshMissions } from './missions.js?v=20261216133738';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216133738';
-import { Tacho } from './tacho.js?v=20261216133738';
-import { Weather } from './weather.js?v=20261216133738';
-import { createUI } from './ui.js?v=20261216133738';
-import { Overlay } from './overlay.js?v=20261216133738';
-import { Skidmarks } from './skidmarks.js?v=20261216133738';
-import { Garage, carByKey } from './garage.js?v=20261216133738';
-import { Sound } from './audio.js?v=20261216133738';
-import { Music } from './music.js?v=20261216133738';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216134747';
+import { vfOf } from './ghost.js?v=20261216134747';
+import { createWorld, laneX } from './world.js?v=20261216134747';
+import { Player } from './player.js?v=20261216134747';
+import { Traffic } from './traffic.js?v=20261216134747';
+import { ChaseCamera } from './camera.js?v=20261216134747';
+import { createInput } from './input.js?v=20261216134747';
+import { Features } from './features.js?v=20261216134747';
+import { Score } from './scoring.js?v=20261216134747';
+import { Police } from './police.js?v=20261216134747';
+import { Particles } from './particles.js?v=20261216134747';
+import { damageCar, repairCar } from './damage.js?v=20261216134747';
+import { RAIL_INNER } from './world.js?v=20261216134747';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216134747';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216134747';
+import { createAdmin } from './admin.js?v=20261216134747';
+import { applyCustom } from './custom.js?v=20261216134747';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216134747';
+import { ShoulderEvents } from './shoulder.js?v=20261216134747';
+import { Kontrollverlust } from './kontrolle.js?v=20261216134747';
+import { loadModel } from './glbcar.js?v=20261216134747';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216134747';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216134747';
+import { finishRun, refreshMissions } from './missions.js?v=20261216134747';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216134747';
+import { Tacho } from './tacho.js?v=20261216134747';
+import { Weather } from './weather.js?v=20261216134747';
+import { createUI } from './ui.js?v=20261216134747';
+import { Overlay } from './overlay.js?v=20261216134747';
+import { Skidmarks } from './skidmarks.js?v=20261216134747';
+import { Garage, carByKey } from './garage.js?v=20261216134747';
+import { Sound } from './audio.js?v=20261216134747';
+import { Music } from './music.js?v=20261216134747';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -382,7 +382,7 @@ function updatePolice(dt) {
   }
   if (!police.active) return;
 
-  const events = police.update(dt, { player, traffic, playerSpeed: state.speed, time: state.time });
+  const events = police.update(dt, { player, traffic, playerSpeed: state.speed, time: state.time, hold: kv.holdPolice });
   for (const ev of events) {
     if (ev.type === 'tricked') score.action('ausgetrickst');
     else if (ev.type === 'backup') { banner('Verstärkung!'); sound.play('siren_start', { gain: 0.6 }); }
@@ -431,7 +431,7 @@ function updatePolice(dt) {
 const kv = new Kontrollverlust({
   state, player, traffic, chase, fx, skid, sound, score, credits, save, features, shoulder: shoulderEv, police,
   railInner: RAIL_INNER,
-  isBlocked: (prep) => !!(state.paused || ui.screen || ui.sheetOpen || ui.resultOpen || admin.photo || police.active || (!prep && state.slowT > 0)),
+  isBlocked: (prep) => !!(state.paused || ui.screen || ui.sheetOpen || ui.resultOpen || admin.photo || (!prep && state.slowT > 0)),
   onBegin() { if (state.nitroT > 0) nitroEnd(); keys = { left: false, right: false }; },
   onSuccess() { overlay.doFlash(0.4, '46,224,122'); },
   onFail(sign) {
@@ -944,7 +944,7 @@ function step(dt) {
     if (kv.shielded) prevX = player.x;          // Rutschen zählt nicht als Spurwechsel
     else detectLaneChanges();
     score.update(dt);
-    if ((!state.god || state.godPolice) && !kv.shielded) updatePolice(dt);
+    if (!state.god || state.godPolice) updatePolice(dt);
     if (state.mode !== 'run') return;
     if (state.god || kv.shielded) return;        // beim Schleudern ist der Raum frei: entschieden wird nur durchs Tippen
     const hit = traffic.collide(player);

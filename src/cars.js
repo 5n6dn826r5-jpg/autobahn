@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216133738';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216133738';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216134747';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216134747';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,9 +27,9 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261216133738';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216133738';
-import { drawPlate, randomPlate } from './plates.js?v=20261216133738';
+import { buildBody } from './carbody.js?v=20261216134747';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216134747';
+import { drawPlate, randomPlate } from './plates.js?v=20261216134747';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),

@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Event „Kontrollverlust“: das Heck bricht aus, die Welt läuft in Zeitlupe,
 // der Spieler fängt das Auto durch schnelles Tippen ab. Der Verkehr macht vorher unauffällig Platz
 // (traffic.js reactKv/kvClear), damit nur die Reaktion zählt. Alle Werte: config.js KONTROLLVERLUST.
-import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261216133738';
+import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261216134747';
 
 const HALF = ROAD.lanes * ROAD.laneWidth / 2;
 const RING = 2 * Math.PI * 84;                 // Umfang des Fortschrittskreises (SVG r = 84)
@@ -59,6 +59,8 @@ export class Kontrollverlust {
   /** während Schleudern keine Kollisionen (der Raum ist frei; entschieden wird nur über das Tippen) */
   get shielded() { return this.phase === 'active' || this.phase === 'align'; }
   get busy() { return this.phase !== 'off'; }
+  /** Polizei hält Abstand: beim Schleudern, Ausrichten und kurz danach */
+  get holdPolice() { return this.phase === 'active' || this.phase === 'align' || this.phase === 'free'; }
 
   /** Zustand für den Verkehr */
   trafficCtx() {
@@ -77,14 +79,13 @@ export class Kontrollverlust {
 
   // ------------------------------------------------------------------ Auslösen
   eligible(prep = false) {
-    const { state, player, features, shoulder } = this.d;
+    const { state, player, features } = this.d;
     if (state.mode !== 'run' || this.d.isBlocked(prep)) return false;
     if (state.speed * 3.6 < KV.minKmh) return false;
     if (Math.abs(player.x) > HALF - 0.7) return false;                       // nicht vom Standstreifen aus
     const rP = state.scroll;
-    if (features.zones.some((z) => z.r1 > rP - 60 && z.r0 < rP + KV.obstacleClear)) return false;
-    if (shoulder.list.some((e) => e.r > rP - 40 && e.r - (e.triD || 0) < rP + KV.obstacleClear)) return false;
-    return true;
+    if (features.zones.some((z) => z.r1 > rP - 60 && z.r0 < rP + KV.zoneClear)) return false;
+    return true;                // Blitzer und Pannenautos voraus werden beim Ausbrechen entfernt, Polizei fährt langsamer
   }
 
   beginPrep(forced = false) {
@@ -95,6 +96,7 @@ export class Kontrollverlust {
     this.aborted = false;
     const sh = this.d.shoulder, f = this.d.features, rP = this.d.state.scroll;
     sh.nextR = Math.max(sh.nextR, rP + 1800);
+    sh.clearAhead(rP + 30, rP + KV.shoulderClear, true);     // noch nicht sichtbare gleich weg
     // und keine neue Baustelle, solange das Ereignis läuft
     if (Number.isFinite(f.nextZoneR)) f.nextZoneR = Math.max(f.nextZoneR, rP + 2600);
   }
@@ -116,6 +118,8 @@ export class Kontrollverlust {
     this.x0 = player.x;
     this.v0 = state.speed;
     player.locked = true;
+    // Blitzer und Pannenautos voraus entfernen, sobald das Heck ausbricht
+    this.d.shoulder.clearAhead(state.scroll + 25, state.scroll + KV.shoulderClear);
     chase.skidTarget = 1;
     chase.skidSide = -this.sign;
     chase.shake(0.25);

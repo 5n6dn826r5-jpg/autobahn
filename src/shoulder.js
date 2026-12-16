@@ -2,11 +2,11 @@
 // Beide blockieren den Standstreifen (Kollision wie bei Baustellen), die drei Fahrspuren bleiben frei.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (wie features.js).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261216133738';
-import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261216133738';
-import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261216133738';
-import { damageCar } from './damage.js?v=20261216133738';
-import { DECEL_START } from './features.js?v=20261216133738';
+import { ROADX } from './world.js?v=20261216134747';
+import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261216134747';
+import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261216134747';
+import { damageCar } from './damage.js?v=20261216134747';
+import { DECEL_START } from './features.js?v=20261216134747';
 
 const { HALF } = ROADX;
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -92,6 +92,20 @@ export class ShoulderEvents {
     if (e.group) this.scene.remove(e.group);
     if (e.tri) this.scene.remove(e.tri);
     e.group = null; e.tri = null;
+  }
+
+  /** Kontrollverlust: Blitzer und Pannenautos im Bereich [from, to] (Streckenmeter) entfernen; unbuiltOnly: nur noch nicht sichtbare */
+  clearAhead(from, to, unbuiltOnly = false) {
+    const keep = [];
+    for (const e of this.list) {
+      const inside = e.r - (e.triD || 0) < to && e.r > from;
+      if (inside && (!unbuiltOnly || !e.group)) this.drop(e);
+      else keep.push(e);
+    }
+    const n = this.list.length - keep.length;
+    this.list = keep;
+    this.features.reserved = this.list.map((x) => this.span(x));
+    return n;
   }
 
   /** belegter Abschnitt eines Ereignisses (mit Dreieck davor) */

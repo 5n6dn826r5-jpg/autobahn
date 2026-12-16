@@ -146,13 +146,15 @@ export const SHOULDER_EVENTS = {
 // Event „Kontrollverlust“: Schleudern, Spieler stabilisiert durch schnelles Tippen. Alles hier zentral einstellbar.
 export const KONTROLLVERLUST = {
   minKmh: 160,              // erst ab diesem Tempo
-  firstAfter: [45, 90],     // erste Gelegenheit nach so vielen Sekunden Runde (zufällig dazwischen)
+  firstAfter: [45, 75],     // erste Gelegenheit nach so vielen Sekunden Runde (zufällig dazwischen)
   gap: [90, 180],           // Abstand zwischen zwei Gelegenheiten (s)
   cooldown: 60,             // nach einem Kontrollverlust zusätzlich so lange Ruhe (s)
-  chance: [0.25, 0.6],      // Wahrscheinlichkeit je Gelegenheit bei 160 km/h ... ab 320 km/h
+  chance: [0.5, 0.85],      // Wahrscheinlichkeit je Gelegenheit bei 160 km/h ... ab 320 km/h
   nitroBoost: 1.3,          // während Nitro etwas wahrscheinlicher
-  retry: 6,                 // Gelegenheit blockiert (Hindernis, Polizei …): so viele Sekunden später neu prüfen
-  obstacleClear: 1400,      // so viele Meter voraus keine Baustelle, kein Blitzer, kein Pannenauto
+  retry: 6,                 // Gelegenheit blockiert (Baustelle, Zeitlupe …): so viele Sekunden später neu prüfen
+  zoneClear: 1000,          // so viele Meter voraus keine Baustelle
+  shoulderClear: 1400,      // Blitzer und Pannenautos bis so weit voraus werden beim Ausbrechen entfernt
+  policeGap: 24,            // Polizei während des Ereignisses: hält etwa so viel Abstand (m), fängt dich nicht
   // freier Raum um dich (m): vorn wächst er mit dem Tempo
   clearAhead: 28, clearAheadPerMs: 0.35, clearBehind: 14,
   prepMax: 9,               // so lange (Spielzeit) darf die Vorbereitung dauern, sonst verschieben
