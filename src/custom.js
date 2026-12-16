@@ -1,7 +1,7 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor } from './cars.js?v=20261216222832';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216222832';
+import { recolor } from './cars.js?v=20261216232614';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216232614';
 
 export const SHOP_CATS = [
   {
@@ -54,6 +54,11 @@ export function normalizeOptik(c, factoryKey) {
   c.fx = sanitizeFx(c.fx);
   if (!c.fx && c.paint) c.paint.sel = factoryKey;
   c.stickers = sanitizeStickers(c.stickers);
+  // Felgenfarbe frei wählbar (wie Lack): früher gekaufte Felgenfarbe bleibt montiert und gilt als freigeschaltet
+  if (c.rimUnlock === undefined) c.rimUnlock = !!(c.rims && Array.isArray(c.rims.owned) && c.rims.owned.some((k) => k !== 'silber'));
+  c.rimUnlock = !!c.rimUnlock;
+  if (c.rimFx === undefined) { const o = c.rims && c.rims.sel !== 'silber' ? optionOf('rims', c.rims.sel) : null; c.rimFx = o ? o[2] : null; }
+  if (!(Number.isInteger(c.rimFx) && c.rimFx >= 0 && c.rimFx <= 0xffffff)) c.rimFx = null;
   return c;
 }
 
@@ -84,8 +89,12 @@ export function applyCustom(car, sel) {
   if (sel.fx) applyPaintFx(car, sel.fx);
   else { const p = optionOf('paint', sel.paint); if (p) recolor(car, p[2]); }
   setStickers(car, sel.stickers || []);
-  const r = optionOf('rims', sel.rims);
-  if (r && car.meshes.rim) car.meshes.rim.material = rimMat(r[2]);
+  // Felgen: Serienfelge des Modells behält ihre eigene Oberfläche; eine gewählte Felgenfarbe (Farbkreis) ersetzt sie
+  if (car.meshes.rim) {
+    const m = car.meshes.rim;
+    if (!m.userData.orig) m.userData.orig = m.material;
+    m.material = Number.isInteger(sel.rimFx) ? rimMat(sel.rimFx) : m.userData.orig;
+  }
   const t = optionOf('tint', sel.tint);
   if (t && car.meshes.glass) car.meshes.glass.material = glassMat(t[2]);
   const gl = optionOf('glow', sel.glow);

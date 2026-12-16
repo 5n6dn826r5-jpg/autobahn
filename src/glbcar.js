@@ -4,9 +4,9 @@
 // Lack, Felgen, Tönung, Bremslicht, Blinker, Schaden und Tuning ohne Sonderfälle.
 // Geladen wird erst bei Bedarf (gewähltes Auto, Garage); danach liegt das Modell im Speicher und offline im Service Worker.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216222832';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216232614';
 
-const MODEL_V = 1;    // bei neuen Modelldateien erhöhen, dann lädt jedes Handy sie neu
+const MODEL_V = 2;    // bei neuen Modelldateien erhöhen, dann lädt jedes Handy sie neu
 
 // Maße (Hitbox), Kennzeichen und Endrohre (für die Nitro-Flammen) aus den Messdateien des Blender-Generators
 export const GLB_CARS = {
@@ -74,16 +74,31 @@ function parseGLB(buf) {
   const binOff = 20 + jsonLen;
   const bin = new Uint8Array(buf, binOff + 8, dv.getUint32(binOff, true));
   const lists = {}, mats = {};
+  // eingebettete Bilder (Embleme, Felgenlogos): einmal als Textur, Bild kommt asynchron nach
+  const texCache = {};
+  const texOf = (ti) => {
+    if (texCache[ti]) return texCache[ti];
+    const img = json.images[json.textures[ti].source], bv = json.bufferViews[img.bufferView];
+    const t = new THREE.Texture();
+    t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    createImageBitmap(new Blob([bin.slice(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength)], { type: img.mimeType || 'image/png' }), { imageOrientation: 'none' })
+      .then((bmp) => { t.image = bmp; t.needsUpdate = true; }).catch(() => {});
+    return (texCache[ti] = t);
+  };
   const visit = (ni, parent) => {
     const n = json.nodes[ni];
     const m = parent.clone().multiply(nodeMatrix(n));
     if (n.mesh !== undefined) {
       for (const p of json.meshes[n.mesh].primitives) {
         const def = json.materials[p.material] || {};
-        const key = def.name || json.meshes[n.mesh].name;
+        const tex = def.pbrMetallicRoughness?.baseColorTexture;
+        // Felgen aus dem Felgenprojekt heißen <auto>_<felge>_felge|reifen|scheibe|sattel → Spielteile (Felgenfarbe, Reifen …)
+        let key = def.name || json.meshes[n.mesh].name;
+        if (!tex) key = key.replace(/^.+_felge\d*$/, 'rim').replace(/^.+_reifen$/, 'tire').replace(/^.+_scheibe$/, 'disc').replace(/^.+_sattel$/, 'caliper');
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(accessor(json, bin, p.attributes.POSITION), 3));
         if (p.attributes.NORMAL !== undefined) g.setAttribute('normal', new THREE.BufferAttribute(accessor(json, bin, p.attributes.NORMAL), 3));
+        if (p.attributes.TEXCOORD_0 !== undefined) g.setAttribute('uv', new THREE.BufferAttribute(accessor(json, bin, p.attributes.TEXCOORD_0), 2));
         if (p.indices !== undefined) g.setIndex(new THREE.BufferAttribute(accessor(json, bin, p.indices), 1));
         g.applyMatrix4(m);
         if (!g.attributes.normal) g.computeVertexNormals();
@@ -92,6 +107,7 @@ function parseGLB(buf) {
         mats[key] = {
           color: pbr.baseColorFactor || [1, 1, 1, 1], metal: pbr.metallicFactor ?? 1, rough: pbr.roughnessFactor ?? 1,
           emissive: def.emissiveFactor || [0, 0, 0], emissiveStrength: def.extensions?.KHR_materials_emissive_strength?.emissiveStrength ?? 1,
+          map: tex ? texOf(tex.index) : null, blend: def.alphaMode === 'BLEND', coat: def.extensions?.KHR_materials_clearcoat?.clearcoatFactor || 0,
         };
       }
     }
@@ -183,9 +199,10 @@ export function glbMaterial(model, key) {
     const alpha = d.color[3] ?? 1;
     extraMats.set(id, new THREE.MeshPhysicalMaterial({
       color: lin(d.color), metalness: d.metal, roughness: d.rough, emissive: lin(d.emissive), emissiveIntensity: d.emissiveStrength,
-      clearcoat: key === 'taillens' || key === 'lampglass' ? 1 : 0, clearcoatRoughness: 0.03,
-      // Leuchtenabdeckungen sind im GLB durchsichtig
-      transparent: alpha < 1, opacity: alpha, depthWrite: !(alpha < 1),
+      clearcoat: key === 'taillens' || key === 'lampglass' ? 1 : (d.coat || 0), clearcoatRoughness: 0.03,
+      map: d.map || null,
+      // Leuchtenabdeckungen und Felgenlogos sind im GLB durchsichtig
+      transparent: alpha < 1 || !!d.blend, opacity: alpha, depthWrite: !(alpha < 1 || d.blend),
     }));
   }
   return extraMats.get(id);

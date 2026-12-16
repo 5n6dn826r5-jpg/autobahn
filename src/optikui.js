@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261216222832';
-import { selOf } from './save.js?v=20261216222832';
-import { PAINT_PRICE, FINISHES, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261216222832';
+import { optionOf } from './custom.js?v=20261216232614';
+import { selOf } from './save.js?v=20261216232614';
+import { PAINT_PRICE, FINISHES, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261216232614';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -35,6 +35,7 @@ function hexToHsv(n) {
   if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
   return { h: ((h * 60) + 360) % 360, s: mx ? d / mx : 0, v: mx };
 }
+const RIM_PRICE = 3000;      // Felgenfarbe: einmal je Auto (wie früher eine Felgenfarbe), danach jede Farbe gratis
 const SIZE = { nummer: 0.42, streifen: 0.6, form: 0.5, flamme: 1.15, sponsor: 0.62 };
 const sizeOf = (t) => (t === 'side' ? 1.6 : t === 'twin' || t === 'twinB' ? 0.55 : SIZE[STICKERS[t].cat]);
 
@@ -51,12 +52,13 @@ export function createOptikUI(h) {
   const factoryHex = () => optionOf('paint', car.paint)[2];
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(saved);
   const needsPay = () => !!draft.fx && !cust.paintUnlock && JSON.stringify(draft.fx) !== JSON.stringify(saved.fx);
-  const previewSel = () => ({ ...selOf(cust), paint: car.paint, fx: draft.fx, stickers: draft.stickers });
+  const needsRimPay = () => draft.rimFx !== null && !cust.rimUnlock && draft.rimFx !== saved.rimFx;
+  const previewSel = () => ({ ...selOf(cust), paint: car.paint, fx: draft.fx, rimFx: draft.rimFx, stickers: draft.stickers });
   const preview = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => garage.preview(previewSel())); };
 
   function enter(c, cu) {
     car = c; cust = cu;
-    saved = { fx: clone(cust.fx), stickers: clone(cust.stickers) };
+    saved = { fx: clone(cust.fx), stickers: clone(cust.stickers), rimFx: cust.rimFx ?? null };
     draft = clone(saved);
     hsv = hexToHsv(draft.fx ? draft.fx.hex : factoryHex());
     if (draft.fx) pearlHsv = hexToHsv(draft.fx.pearl);
@@ -77,6 +79,7 @@ export function createOptikUI(h) {
     tb = target; btn = button; tab = which;
     garage.hold = true;
     if (tab === 'lack') renderPaint();
+    else if (tab === 'felgen') renderRim();
     else renderStickers();
     setButton();
     h.fit3d();
@@ -85,12 +88,71 @@ export function createOptikUI(h) {
   function setButton() {
     btn.className = 'carbtn'; btn.disabled = false;
     if (!dirty()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; return; }
+    if (needsRimPay()) {
+      if (save.coins < RIM_PRICE) { btn.innerHTML = `${svg('lock', 18)}Felgenfarbe · noch ${crTxt(RIM_PRICE - save.coins)}`; btn.disabled = true; }
+      else { btn.innerHTML = `Felgenfarbe freischalten · ${crTxt(RIM_PRICE)}`; btn.classList.add('buy'); }
+      return;
+    }
     if (needsPay()) {
       if (save.coins < PAINT_PRICE) { btn.innerHTML = `${svg('lock', 18)}Freie Lackwahl · noch ${crTxt(PAINT_PRICE - save.coins)}`; btn.disabled = true; }
       else { btn.innerHTML = `Lack freischalten · ${crTxt(PAINT_PRICE)}`; btn.classList.add('buy'); }
       return;
     }
     btn.textContent = 'Übernehmen'; btn.classList.add('go');
+  }
+
+  // ---------------------------------------------------------------- Felgen: nur Farbe (Farbkreis wie beim Lack)
+  let rimHsv = { h: 0, s: 0, v: 0.75 };
+  function renderRim() {
+    if (draft.rimFx !== null) rimHsv = hexToHsv(draft.rimFx);
+    tb.innerHTML = `<div class="paintrow">
+        <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="Farbkreis: Felgenfarbe"></canvas>
+        <div class="pcol">
+          <div class="pfrow"><div class="pfield" id="pfield"></div><button class="werk${draft.rimFx === null ? ' on' : ''}" data-rimserie>Serie</button></div>
+          <div class="phex" id="phex"></div>
+          <label class="osl"><span>Sättigung</span><input type="range" id="psat" min="0" max="100" step="0.5"></label>
+          <label class="osl"><span>Helligkeit</span><input type="range" id="pval" min="0" max="100" step="0.5"></label>
+        </div>
+      </div><p class="pinfo" id="pinfo"></p>`;
+    drawWheel();
+    syncRim();
+    const wh = tb.querySelector('#cwheel');
+    const pickAt = (e) => {
+      const r = wh.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      rimHsv.h = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360; rimHsv.s = Math.min(1, Math.hypot(x, y) / 0.47);
+      if (rimHsv.v < 0.05) rimHsv.v = 0.75;
+      rimChange();
+    };
+    let down = false;
+    wh.addEventListener('pointerdown', (e) => { down = true; wh.setPointerCapture(e.pointerId); pickAt(e); });
+    wh.addEventListener('pointermove', (e) => { if (down) pickAt(e); });
+    wh.addEventListener('pointerup', () => { down = false; });
+    wh.addEventListener('pointercancel', () => { down = false; });
+    tb.querySelector('#psat').addEventListener('input', (e) => { rimHsv.s = e.target.value / 100; rimChange(); });
+    tb.querySelector('#pval').addEventListener('input', (e) => { rimHsv.v = e.target.value / 100; rimChange(); });
+    tb.querySelector('[data-rimserie]').addEventListener('click', () => { draft.rimFx = null; syncRim(); preview(); setButton(); sound.play('tap', { gain: 0.4 }); });
+  }
+  function rimChange() { draft.rimFx = hsvToHex(rimHsv.h, rimHsv.s, rimHsv.v); syncRim(); preview(); setButton(); }
+  function syncRim() {
+    const c = tb.querySelector('#cwheel'), q = (x) => tb.querySelector(x);
+    if (c && c._base) {
+      const g = c.getContext('2d'), W = c.width, R = W * 0.47;
+      g.putImageData(c._base, 0, 0);
+      if (draft.rimFx !== null) {
+        const a = (rimHsv.h * Math.PI) / 180, x = W / 2 + Math.cos(a) * rimHsv.s * R, y = W / 2 + Math.sin(a) * rimHsv.s * R;
+        g.lineWidth = 5; g.strokeStyle = '#0a0b0d'; g.beginPath(); g.arc(x, y, 13, 0, Math.PI * 2); g.stroke();
+        g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(x, y, 13, 0, Math.PI * 2); g.stroke();
+      }
+    }
+    q('#pfield').style.background = draft.rimFx === null ? 'linear-gradient(135deg,#d9dde2,#7d848c)' : hex6(draft.rimFx);
+    q('#phex').textContent = draft.rimFx === null ? 'Serienfelge' : hex6(draft.rimFx);
+    q('[data-rimserie]').classList.toggle('on', draft.rimFx === null);
+    q('#psat').value = rimHsv.s * 100; q('#pval').value = rimHsv.v * 100;
+    q('#psat').style.setProperty('--a', hex6(hsvToHex(rimHsv.h, 0, rimHsv.v))); q('#psat').style.setProperty('--b', hex6(hsvToHex(rimHsv.h, 1, rimHsv.v)));
+    q('#pval').style.setProperty('--b', hex6(hsvToHex(rimHsv.h, rimHsv.s, 1)));
+    q('#pinfo').innerHTML = cust.rimUnlock
+      ? `${svg('check', 14)} Felgenfarbe für dieses Auto freigeschaltet – alle Farben gratis.`
+      : `Felgenfarbe: einmalig ${crTxt(RIM_PRICE)} für dieses Auto, danach alle Farben gratis. Serienfelge ist immer kostenlos. Guthaben: ${crTxt(save.coins)}`;
   }
 
   // ---------------------------------------------------------------- Lack
@@ -318,6 +380,7 @@ export function createOptikUI(h) {
     cust.fx = clone(draft.fx);
     if (!cust.fx) cust.paint.sel = car.paint;
     cust.stickers = clone(draft.stickers);
+    cust.rimFx = draft.rimFx;
     writeSave(save);
     saved = clone(draft);
     h.refresh(); h.onApply();
@@ -325,6 +388,13 @@ export function createOptikUI(h) {
   }
   function button() {
     if (!dirty()) return;
+    if (needsRimPay()) {
+      confirmBuy('Felgenfarbe', RIM_PRICE, () => {
+        if (cust.rimUnlock || save.coins < RIM_PRICE) return false;
+        save.coins -= RIM_PRICE; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + RIM_PRICE; cust.rimUnlock = true; return true;
+      }, () => { commit(); if (tab === 'felgen') syncRim(); setButton(); });
+      return;
+    }
     if (needsPay()) {
       confirmBuy('Freie Lackwahl', PAINT_PRICE, () => {
         if (cust.paintUnlock || save.coins < PAINT_PRICE) return false;
@@ -333,7 +403,7 @@ export function createOptikUI(h) {
       return;
     }
     commit(); sound.play('tap', { gain: 0.6 });
-    if (tab === 'lack') syncPaint(); else renderStickers();
+    if (tab === 'lack') syncPaint(); else if (tab === 'felgen') syncRim(); else renderStickers();
     setButton();
   }
   function confirmBuy(what, price, pay, done) {
