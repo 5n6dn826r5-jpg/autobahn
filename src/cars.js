@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216024451';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216024451';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216025718';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216025718';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,8 +27,8 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261216024451';
-import { drawPlate, randomPlate } from './plates.js?v=20261216024451';
+import { buildBody } from './carbody.js?v=20261216025718';
+import { drawPlate, randomPlate } from './plates.js?v=20261216025718';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -708,6 +708,12 @@ export const tailMaterial = () => MATS.tail();
 export function recolor(car, hex) {
   car.meshes.paint.material = paint(hex);
   if (car.popups) for (const p of car.popups.pivots) p.children[0].material = paint(hex);
+}
+
+/** Warnblinker: beide Seiten zusammen (Pannenautos) */
+export function setHazard(car, on) {
+  car.meshes.blinkL.material = on ? MATS.blinkOn() : MATS.blinkOff();
+  car.meshes.blinkR.material = on ? MATS.blinkOn() : MATS.blinkOff();
 }
 
 export function setBlinker(car, side, on) {

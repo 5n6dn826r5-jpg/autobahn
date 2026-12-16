@@ -2,10 +2,10 @@
 // Ausfahrten (Schilder, Baken, Ausfahrtsspur, Abfahrt) und Baustellen.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (rP = Position des Spielers).
 import * as THREE from 'three';
-import { ROADX, laneX, guardrailGeometry } from './world.js?v=20261216024451';
-import { asphaltTexture, grainNormalTexture } from './textures.js?v=20261216024451';
-import * as S from './signs.js?v=20261216024451';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216024451';
+import { ROADX, laneX, guardrailGeometry } from './world.js?v=20261216025718';
+import { asphaltTexture, grainNormalTexture } from './textures.js?v=20261216025718';
+import * as S from './signs.js?v=20261216025718';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216025718';
 
 export const CITIES = ['Kamp-Lintfort', 'Duisburg', 'Oberhausen', 'Bottrop', 'Essen', 'Gelsenkirchen', 'Herne', 'Castrop-Rauxel', 'Dortmund'];
 
@@ -46,6 +46,7 @@ export class Features {
     this.nextZoneR = Infinity;
     this.running = false;
     this.listeners = { exit: [], zone: [], closure: [] };
+    this.reserved = [];           // belegte Abschnitte [von, bis] (Ereignisse auf dem Standstreifen), Baustellen weichen aus
 
     // gemeinsame Instanz-Meshes für die rechte Seite
     const railUnit = guardrailGeometry(1, -1);
@@ -147,10 +148,11 @@ export class Features {
       let r0 = this.nextZoneR;
       const len = 280 + Math.random() * 120;
       const exitsNear = [...this.exits.map((e) => e.rg), this.nextExitR];
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 6; i++) {
         const hit = exitsNear.find((rg) => r0 - 250 < rg + 120 && r0 + len + 300 > rg - DECEL_START - 60);
-        if (hit === undefined) break;
-        r0 = hit + 180;
+        const res = this.reserved.find(([a, b]) => r0 - 460 < b && r0 + len + 120 > a);
+        if (hit === undefined && !res) break;
+        r0 = hit !== undefined ? hit + 180 : res[1] + 470;
       }
       if (r0 < rP + 1000) r0 = rP + 1100;
       const lane = Math.random() < 0.55 ? 2 : 0;

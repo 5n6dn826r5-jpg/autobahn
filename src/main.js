@@ -1,35 +1,36 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216024451';
-import { vfOf } from './ghost.js?v=20261216024451';
-import { createWorld, laneX } from './world.js?v=20261216024451';
-import { Player } from './player.js?v=20261216024451';
-import { Traffic } from './traffic.js?v=20261216024451';
-import { ChaseCamera } from './camera.js?v=20261216024451';
-import { createInput } from './input.js?v=20261216024451';
-import { Features } from './features.js?v=20261216024451';
-import { Score } from './scoring.js?v=20261216024451';
-import { Police } from './police.js?v=20261216024451';
-import { Particles } from './particles.js?v=20261216024451';
-import { damageCar, repairCar } from './damage.js?v=20261216024451';
-import { RAIL_INNER } from './world.js?v=20261216024451';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216024451';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216024451';
-import { createAdmin } from './admin.js?v=20261216024451';
-import { applyCustom } from './custom.js?v=20261216024451';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216024451';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216024451';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216024451';
-import { finishRun, refreshMissions } from './missions.js?v=20261216024451';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216024451';
-import { Tacho } from './tacho.js?v=20261216024451';
-import { Weather } from './weather.js?v=20261216024451';
-import { createUI } from './ui.js?v=20261216024451';
-import { Overlay } from './overlay.js?v=20261216024451';
-import { Skidmarks } from './skidmarks.js?v=20261216024451';
-import { Garage, carByKey } from './garage.js?v=20261216024451';
-import { Sound } from './audio.js?v=20261216024451';
-import { Music } from './music.js?v=20261216024451';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216025718';
+import { vfOf } from './ghost.js?v=20261216025718';
+import { createWorld, laneX } from './world.js?v=20261216025718';
+import { Player } from './player.js?v=20261216025718';
+import { Traffic } from './traffic.js?v=20261216025718';
+import { ChaseCamera } from './camera.js?v=20261216025718';
+import { createInput } from './input.js?v=20261216025718';
+import { Features } from './features.js?v=20261216025718';
+import { Score } from './scoring.js?v=20261216025718';
+import { Police } from './police.js?v=20261216025718';
+import { Particles } from './particles.js?v=20261216025718';
+import { damageCar, repairCar } from './damage.js?v=20261216025718';
+import { RAIL_INNER } from './world.js?v=20261216025718';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216025718';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216025718';
+import { createAdmin } from './admin.js?v=20261216025718';
+import { applyCustom } from './custom.js?v=20261216025718';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216025718';
+import { ShoulderEvents } from './shoulder.js?v=20261216025718';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216025718';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216025718';
+import { finishRun, refreshMissions } from './missions.js?v=20261216025718';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216025718';
+import { Tacho } from './tacho.js?v=20261216025718';
+import { Weather } from './weather.js?v=20261216025718';
+import { createUI } from './ui.js?v=20261216025718';
+import { Overlay } from './overlay.js?v=20261216025718';
+import { Skidmarks } from './skidmarks.js?v=20261216025718';
+import { Garage, carByKey } from './garage.js?v=20261216025718';
+import { Sound } from './audio.js?v=20261216025718';
+import { Music } from './music.js?v=20261216025718';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -70,6 +71,7 @@ const player = new Player(scene);
 const traffic = new Traffic(scene);
 const chase = new ChaseCamera();
 const fx = new Particles(scene);
+const shoulderEv = new ShoulderEvents(scene, features, fx);   // Blitzer und Pannenautos auf dem Standstreifen
 const police = new Police(scene);
 const score = new Score({ score: $('#score'), mult: $('#mult'), bar: $('#combobar'), popups: $('#popups') });
 const skid = new Skidmarks(scene);
@@ -133,6 +135,7 @@ function prewarm() {
   damageCar(pc.car, new THREE.Vector3(0, 0.6, -pc.car.len / 2), new THREE.Vector3(0, 0, 1), 0.6, false);
   damageCar(pc.car, new THREE.Vector3(0, 0.6, pc.car.len / 2), new THREE.Vector3(0, 0, -1), 0.6, false);
   undo.push(() => repairCar(pc.car));
+  undo.push(shoulderEv.warm());
   if (weather.rainLines && !weather.rainLines.visible) { weather.rainLines.visible = true; undo.push(() => { weather.rainLines.visible = false; }); }
   try {
     renderer.compile(scene, chase.cam);
@@ -426,6 +429,7 @@ function toIdle() {
   chase.policeTarget = 0;
   traffic.reset(player.lane);
   features.stopRun();
+  shoulderEv.stopRun();
   chase.snap(player.x);
   prevX = player.x;
   state.result = null;
@@ -454,6 +458,7 @@ function startRun() {
   score.factor = ghostMode() ? GHOST.scoreFactor : 1;
   if (ghostMode()) traffic.ghost.startRun();
   features.startRun(state.scroll);
+  shoulderEv.startRun(state.scroll);
   crossings = []; passTimes = []; elephantsDone.clear();
   prevX = player.x;
   hud.hint.classList.remove('show');
@@ -785,6 +790,16 @@ function step(dt) {
   state.nitroK += ((state.nitroT > 0 ? 1 : 0) - state.nitroK) * (1 - Math.exp(-(state.nitroT > 0 ? 14 : 5) * dt));
   setNitro(player.car, state.nitroK, state.time);
   features.update(dt, rP, state.time);
+  const shoulderOut = shoulderEv.update(dt, rP, state.time, { speed: state.speed, playerX: player.x, playerHalfW: player.wid / 2, camZ: chase.cam.position.z });
+  if (state.mode === 'run') {
+    for (const ev of shoulderOut) {
+      // Blitzer: gemessenes Tempo und Punkte kurz einblenden, einmal je Vorbeifahrt
+      if (ev.type === 'radar' && ev.pts > 0) {
+        score.action('blitzer', `Geblitzt · ${ev.kmh} km/h`, ev.pts);
+        sound.play('tap', { gain: 0.8, rate: 1.7 });
+      }
+    }
+  }
   fx.update(dt, state.speed);
   skid.update(dt, player, rP);
   updatePopups(player.car, dt, state.mode === 'run' ? 1 : 0);
@@ -814,7 +829,10 @@ function step(dt) {
     if (features.hitsConstruction(rP, player.x, player.wid / 2 * 0.9, player.len / 2 * 0.95)) {
       state.crashCause = 'baustelle';
       crashSide(player.x > 0 ? 1 : -1);
+      return;
     }
+    const sh = shoulderEv.hits(rP, player.x, player.wid / 2 * 0.9, player.len / 2 * 0.95);
+    if (sh) { state.crashCause = sh.kind === 'blitzer' ? 'blitzer' : 'pannenauto'; crashSide(player.x < sh.x ? 1 : -1); }
   }
 }
 
@@ -1011,4 +1029,4 @@ function renderNow() {
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun } });
+Object.assign(window, { renderer, scene, game: { setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv } });

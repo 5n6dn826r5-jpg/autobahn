@@ -123,6 +123,10 @@ export class Particles {
     }
   }
 
+  /** einzelne Teilchen für stehende Objekte (Pannenautos): Flamme (leuchtend) oder Rauch mit eigenen Werten */
+  flame(p) { this.sparks.add({ ...p, kind: 'flame', age: p.age || 0 }); }
+  puff(p) { this.smoke.add({ ...p, custom: true, age: p.age || 0 }); }
+
   /** Rauch aus dem Motorraum: folgt einem Objekt */
   smokeFrom(getPos, strength, { dur = Infinity, light = false } = {}) {
     this.emitters.push({ getPos, strength, t: 0, acc: 0, dur, light });
@@ -149,6 +153,16 @@ export class Particles {
       const p = S[i];
       p.age += dt;
       if (p.age > p.life) { S.splice(i, 1); continue; }
+      if (p.kind === 'flame') {
+        // Flamme: steigt auf, wird kleiner und röter
+        const k = p.age / p.life;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.z += (playerSpeed - p.vRoad) * dt;
+        p.size = p.s0 * (1 - k * 0.65);
+        p.alpha = Math.min(1, p.age * 12) * (1 - k);
+        p.r = 1; p.g = 0.75 - k * 0.5; p.b = 0.25 - k * 0.2;
+        continue;
+      }
       p.vy -= 14 * dt;
       p.x += p.vx * dt; p.y += p.vy * dt;
       p.z += (playerSpeed - p.vRoad) * dt + p.vz * dt;
@@ -181,8 +195,18 @@ export class Particles {
       p.age += dt;
       if (p.age > p.life) { M.splice(i, 1); continue; }
       p.x += p.vx * dt; p.y += p.vy * dt;
-      p.vy *= Math.exp(-0.4 * dt);
       p.z += (playerSpeed - p.vRoad) * dt;
+      if (p.custom) {
+        // Rauch von stehenden Objekten: Größe, Deckkraft und Farbe aus den eigenen Werten
+        const q = p.age / p.life;
+        p.vy *= Math.exp(-(p.drag || 0) * dt);
+        p.size = p.s0 + q * p.grow;
+        p.alpha = p.a0 * (1 - q) * Math.min(1, p.age * 3);
+        const c = p.c0 + q * (p.c1 - p.c0);
+        p.r = c; p.g = c; p.b = c + 0.02;
+        continue;
+      }
+      p.vy *= Math.exp(-0.4 * dt);
       const k = p.age / p.life;
       p.size = p.light ? 0.5 + k * 2.2 : 0.7 + k * 3.2;
       p.alpha = (p.light ? 0.38 : 0.7) * (1 - k) * Math.min(1, p.age * 4);

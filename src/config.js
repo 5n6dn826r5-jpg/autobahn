@@ -120,4 +120,27 @@ export const CRASH = {
   haarscharfTime: 0.3,      // ... für so viele Sekunden
 };
 
+// Ereignisse auf dem Standstreifen: mobiler Blitzer und Pannenautos. Alles hier zentral einstellbar.
+export const SHOULDER_EVENTS = {
+  firstAfter: [1300, 2200],  // erstes Ereignis nach so vielen Metern Runde (zufällig dazwischen)
+  minGap: 1100,             // gemeinsame Mindestpause zwischen zwei Ereignissen (m) ...
+  extraGap: 1700,           // ... plus zufällig bis zu so viel mehr
+  planAhead: 1000,          // so weit voraus wird ein Ereignis eingeplant (Ausfahrten und Baustellen sind dann bekannt)
+  buildAhead: 470,          // ab hier wird es gebaut und ist im Dunst zu sehen (bei 360 km/h > 4 s Reaktionszeit)
+  minAhead: 520,            // nie näher als so viel vor dem Spieler einplanen
+  exitClear: [330, 140],    // Abstand vor/nach einer Ausfahrt (dort ist der Standstreifen Ausfahrtsspur)
+  zoneClear: [460, 120],    // Abstand vor/nach einer Baustelle (Warnschild 400 m vorher)
+  share: { blitzer: 0.42, panne: 0.58 },
+  // Blitzer: Punkte nach gemessenem Tempo (höchste erreichte Stufe zählt, darunter nichts)
+  radar: [[240, 800], [200, 500], [160, 250], [120, 100]],
+  radarLine: 18,            // m: Messlinie quer über alle Spuren, so weit vor dem Gerät (dort wird gemessen und geblitzt)
+  flashTime: 0.22,          // s, so lange leuchtet der Blitz
+  flashRadius: 7,           // m, so weit erhellt er die Umgebung
+  // Pannenautos: Schadensvarianten (Anteile) und Warndreieck
+  variants: { reifen: 0.33, motor: 0.32, unfall: 0.30, brand: 0.05 },
+  triangle: 25,             // m vor dem Pannenauto ...
+  triangleSec: 0.5,         // ... bei hohem Tempo mehr: mindestens so viele Sekunden Fahrt dazwischen ...
+  triangleMax: 60,          // ... höchstens so viele Meter
+};
+
 export const kmh = (v) => v / 3.6;

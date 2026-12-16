@@ -21,6 +21,7 @@ export const ACTIONS = {
   abgehaengt:  { label: 'Polizei abgehängt', pts: 2000 },
   gecrasht:    { label: 'Polizei gecrasht', pts: 1500 },
   ausgetrickst:{ label: 'Polizei ausgetrickst', pts: 300 },
+  blitzer:     { label: 'Geblitzt', pts: 0, flat: true },   // Punkte nach Tempo (config.js SHOULDER_EVENTS.radar)
 };
 
 const COMBO_TIME = 4;
@@ -53,12 +54,12 @@ export class Score {
     return c >= 10 ? 5 : c >= 7 ? 4 : c >= 4 ? 3 : c >= 2 ? 2 : 1;
   }
 
-  action(key, label) {
+  action(key, label, flatPts) {
     const a = ACTIONS[key];
     let pts;
     let m = 1;
     if (a.flat) {
-      pts = a.pts;
+      pts = flatPts ?? a.pts;
     } else {
       this.count++;
       this.comboT = COMBO_TIME;
