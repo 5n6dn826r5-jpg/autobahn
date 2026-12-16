@@ -162,7 +162,7 @@ export class Weather {
     this.beam.material.opacity = n * 0.55;
     this.beam.visible = n > 0.02;
     this.beam.position.set(px + Math.sin(yaw) * -15, 0.03, -2.2 - 13 * Math.cos(yaw));
-    this.beam.rotation.y = -yaw;
+    this.beam.rotation.y = yaw;            // gleiche Drehung wie das Auto (vorher gespiegelt)
     if (this.tailMat) this.tailMat.emissiveIntensity = 1.6 + n * 2.2;
 
     // Regenstriche um die Kamera
