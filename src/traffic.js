@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217000232';
-import { randomPlate } from './plates.js?v=20261217000232';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217000232';
-import { repairCar } from './damage.js?v=20261217000232';
-import { laneX } from './world.js?v=20261217000232';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217000232';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261217000232';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217001229';
+import { randomPlate } from './plates.js?v=20261217001229';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217001229';
+import { repairCar } from './damage.js?v=20261217001229';
+import { laneX } from './world.js?v=20261217001229';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217001229';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261217001229';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -422,6 +422,12 @@ export class Traffic {
       this.ghost.pause = !!hold;
       if (ctx.spawning || ctx.idleSpawn) this.ghost.update(dt, ctx);
     } else {
+      // gerade abgefangen: neuer Verkehr setzt nah vor dir ein (nicht erst weit vorn im Dunst), damit du sofort wieder ausweichen musst
+      if (this.kvHeld && !hold && kv) {
+        const near = 55 + ps * 0.55;
+        if (this.lastRowZ < -near) { this.lastRowZ = -near; this.laneLast = [null, null, null]; }
+      }
+      this.kvHeld = !!hold;
       if (hold) this.lastRowZ = Math.min(this.lastRowZ, -this.aheadNow + this.lastHalf + 29);
       else if (ctx.spawning) {
         while (this.lastRowZ - this.lastHalf - 30 > -this.aheadNow) {

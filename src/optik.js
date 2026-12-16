@@ -4,7 +4,7 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261217000232';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261217001229';
 
 // ------------------------------------------------------------------ Lack
 export const PAINT_PRICE = 1500;
