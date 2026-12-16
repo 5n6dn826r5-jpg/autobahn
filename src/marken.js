@@ -60,7 +60,7 @@ export const MODELS = {
   f812: ['rossanti', 'Furia V12', null],
   multipla: ['fiorelli', 'Famiglia', null],
   m3e30: ['kronwerk', 'K3 Heritage', 'krp'],
-  // Platzhalter (noch ohne 3D-Modell)
+  // seit 16.12.2026 ebenfalls mit Blender-Modell spielbar
   c63w204: ['falkenstein', 'C8 Inferno', 'fsp'],
   supra: ['takumi', 'Dragon', null],
   g63: ['falkenstein', 'Titan V8', 'fsp'],

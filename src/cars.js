@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216173948';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216173948';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216200933';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216200933';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,9 +27,9 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261216173948';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216173948';
-import { drawPlate, randomPlate } from './plates.js?v=20261216173948';
+import { buildBody } from './carbody.js?v=20261216200933';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216200933';
+import { drawPlate, randomPlate } from './plates.js?v=20261216200933';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -553,15 +553,20 @@ function buildTemplate(typeName) {
 }
 
 // Ersatzform, solange ein Blender-Modell lädt oder nicht geladen werden konnte (nur für Autos ohne eigenes Code-Modell)
-const FALLBACK = { rs3: 'golf', m3e46csl: 'm3', r34: 'gtr', cls63: 'gt63', m4f82: 'm3', m5f90: 'e60', r8: 'gt3rs', f812: 'aventador', multipla: 'kombi', m3e30: 'm3' };
+const FALLBACK = {
+  rs3: 'golf', m3e46csl: 'm3', r34: 'gtr', cls63: 'gt63', m4f82: 'm3', m5f90: 'e60', r8: 'gt3rs', f812: 'aventador', multipla: 'kombi', m3e30: 'm3',
+  c63w204: 'gt63', supra: 'gtr', g63: 'suv', panamera: 'gt63', c8: 'gt3rs', chiron: 'aventador', jesko: 'aventador',
+  manta: 'sedan', evo2: 'sedan', quattro: 'golf', m3gtr: 'm3', carreragt: 'gt3rs',
+};
 /** Wird dieses Auto gerade mit dem Blender-Modell gebaut? */
 export const usesModel = (typeName) => !!modelReady(typeName);
 export { hasModel };
 
-/** Baut ein Auto. Gibt { group, body, len, wid, ... } zurück. */
-export function buildCar(typeName, color) {
+/** Baut ein Auto. Gibt { group, body, len, wid, ... } zurück.
+ *  opts.code: immer das leichte Code-Modell (Verkehr – sonst würde jeder Verkehrs-Golf das schwere Blender-Modell bekommen) */
+export function buildCar(typeName, color, opts = {}) {
   // Blender-Modell (GLB), sobald geladen; sonst das Code-Modell bzw. eine Ersatzform
-  const glb = !!modelReady(typeName);
+  const glb = !opts.code && !!modelReady(typeName);
   const tkey = glb ? `glb:${typeName}` : (CAR_TYPES[typeName] ? typeName : FALLBACK[typeName] || 'sedan');
   if (!templates.has(tkey)) templates.set(tkey, glb ? glbTemplate(typeName) : buildTemplate(tkey));
   const tpl = templates.get(tkey);

@@ -4,7 +4,7 @@
 // Lack, Felgen, Tönung, Bremslicht, Blinker, Schaden und Tuning ohne Sonderfälle.
 // Geladen wird erst bei Bedarf (gewähltes Auto, Garage); danach liegt das Modell im Speicher und offline im Service Worker.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216173948';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216200933';
 
 const MODEL_V = 1;    // bei neuen Modelldateien erhöhen, dann lädt jedes Handy sie neu
 
@@ -23,6 +23,27 @@ export const GLB_CARS = {
   f812: { len: 4.66, wid: 1.962, plate: [0.0, 0.6167, 2.315], pipes: [[0.609, 0.335, 2.226, 0.045], [0.737, 0.335, 2.152, 0.045], [-0.609, 0.335, 2.226, 0.045], [-0.737, 0.335, 2.152, 0.045]], src: 'ferrari_812_a3' },
   multipla: { len: 4.089, wid: 1.87, plate: [0.0, 0.57, 2.0353], pipes: [[-0.45, 0.24, 1.935, 0.028]], src: 'multipla_a3' },
   m3e30: { len: 4.346, wid: 1.676, plate: [0.0, 0.68, 2.1464], pipes: [[-0.565, 0.288, 2.158, 0.028], [-0.495, 0.288, 2.158, 0.028]], src: 'm3_e30_a5' },
+  // ab 16.12.2026 abends: alle übrigen fertigen Blender-Fahrzeuge (ersetzen die Code-Modelle bzw. neu)
+  golf: { len: 4.291, wid: 1.789, plate: [0.0, 0.47, 2.1395], pipes: [], src: 'golf8_a11' },
+  mx5: { len: 3.978, wid: 1.676, plate: [0.0, 0.655, 1.9211], pipes: [[0.5, 0.3, 1.99, 0.032]], src: 'mx5_na_a2' },
+  gt3rs: { len: 4.573, wid: 1.917, plate: [0.0, 0.5091, 2.2855], pipes: [[-0.062, 0.281, 2.279, 0.046], [0.062, 0.281, 2.279, 0.046]], src: 'gt3rs_992_a6' },
+  urus: { len: 5.118, wid: 2.025, plate: [0.0, 0.855, 2.5173], pipes: [[0.705, 0.39, 2.315, 0.045], [0.849, 0.39, 2.146, 0.045], [-0.705, 0.39, 2.283, 0.045], [-0.849, 0.39, 2.143, 0.045]], src: 'urus_a4' },
+  gt63: { len: 5.054, wid: 1.959, plate: [0.0, 0.5387, 2.5191], pipes: [[0.57, 0.298, 2.463, 0.035], [0.73, 0.298, 2.352, 0.035], [-0.57, 0.298, 2.463, 0.035], [-0.73, 0.298, 2.352, 0.035]], src: 'amg_gt63_4tuerer_a3' },
+  gtr: { len: 4.703, wid: 1.9, plate: [0.0, 0.6334, 2.2923], pipes: [[0.555, 0.378, 2.327, 0.048], [0.665, 0.378, 2.327, 0.048], [-0.555, 0.378, 2.327, 0.048], [-0.665, 0.378, 2.327, 0.048]], src: 'gtr_r35_a3' },
+  hellcat: { len: 5.018, wid: 1.926, plate: [0.0, 0.5036, 2.4854], pipes: [[0.395, 0.334, 2.472, 0.04], [0.535, 0.334, 2.472, 0.04], [-0.395, 0.334, 2.472, 0.04], [-0.535, 0.334, 2.472, 0.04]], src: 'challenger_hellcat_a3' },
+  aventador: { len: 4.78, wid: 2.035, plate: [0.0, 0.615, 2.3477], pipes: [[0.0, 0.342, 2.363, 0.1]], src: 'aventador_lp700_a5' },
+  c63w204: { len: 4.718, wid: 1.804, plate: [0.0, 0.82, 2.2303], pipes: [[0.435, 0.315, 2.338, 0.032], [0.565, 0.315, 2.303, 0.032], [-0.435, 0.315, 2.338, 0.032], [-0.565, 0.315, 2.303, 0.032]], src: 'c63_w204_a8' },
+  supra: { len: 4.522, wid: 1.81, plate: [0.0, 0.615, 2.2545], pipes: [[-0.59, 0.3, 2.212, 0.048]], src: 'supra_a80_a5' },
+  g63: { len: 4.818, wid: 1.98, plate: [0.0, 0.625, 2.403], pipes: [[0.93, 0.335, 0.618, 0.032], [0.93, 0.335, 0.808, 0.032], [-0.93, 0.335, 0.618, 0.032], [-0.93, 0.335, 0.808, 0.032]], src: 'g63_a3' },
+  panamera: { len: 5.057, wid: 1.962, plate: [0.0, 0.665, 2.477], pipes: [[0.565, 0.375, 2.461, 0.042], [0.665, 0.375, 2.461, 0.042], [-0.565, 0.375, 2.461, 0.042], [-0.665, 0.375, 2.461, 0.042]], src: 'panamera_a5' },
+  c8: { len: 4.641, wid: 1.933, plate: [0.0, 0.53, 2.3245], pipes: [[0.665, 0.33, 2.287, 0.042], [0.795, 0.33, 2.288, 0.042], [-0.665, 0.33, 2.287, 0.042], [-0.795, 0.33, 2.288, 0.042]], src: 'corvette_c8_a3' },
+  chiron: { len: 4.562, wid: 2.038, plate: [0.0, 0.57, 2.262], pipes: [[0.16, 0.35, 2.266, 0.06], [-0.16, 0.35, 2.266, 0.06]], src: 'chiron_a3' },
+  jesko: { len: 4.631, wid: 2.03, plate: [0.0, 0.31, 2.2735], pipes: [[-0.078, 0.502, 2.303, 0.04], [0.078, 0.502, 2.303, 0.04]], src: 'jesko_attack_a4' },
+  manta: { len: 4.465, wid: 1.649, plate: [0.0, 0.6765, 2.1345], pipes: [[-0.45, 0.342, 2.107, 0.024]], src: 'manta_b_a3' },
+  evo2: { len: 4.442, wid: 1.722, plate: [0.0, 0.6695, 2.207], pipes: [[0.45, 0.255, 2.196, 0.035]], src: '190e_evo2_a3' },
+  quattro: { len: 4.168, wid: 1.79, plate: [0.0, 0.812, 2.0108], pipes: [[-0.4, 0.24, 2.05, 0.027], [-0.326, 0.24, 2.05, 0.027]], src: 'sport_quattro_a4' },
+  m3gtr: { len: 4.618, wid: 1.782, plate: [0.0, 0.7663, 2.204], pipes: [[0.246, 0.319, 2.304, 0.03], [0.324, 0.319, 2.304, 0.03], [-0.246, 0.319, 2.304, 0.03], [-0.324, 0.319, 2.304, 0.03]], src: 'm3_e46_gtr_a5' },
+  carreragt: { len: 4.624, wid: 1.922, plate: [0.0, 0.4951, 2.2959], pipes: [[0.333, 0.486, 2.299, 0.045], [-0.333, 0.486, 2.299, 0.045]], src: 'carrera_gt_a3' },
 };
 
 const COMP = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
@@ -118,7 +139,8 @@ export function glbTemplate(key) {
     merged: { ...m.geos },
     len: d.len, wid: d.wid,
     platePos: [d.plate[0], d.plate[1], d.plate[2] + 0.003],
-    pipes: d.pipes.map(([x, y, z, r]) => ({ x, y, z, r })),
+    // ohne sichtbares Endrohr (z. B. Golf): Nitro-Flamme unter dem Heck links
+    pipes: d.pipes.length ? d.pipes.map(([x, y, z, r]) => ({ x, y, z, r })) : [{ x: -d.wid * 0.3, y: 0.28, z: d.len / 2 - 0.06, r: 0.04 }],
     glb: key,
   };
 }

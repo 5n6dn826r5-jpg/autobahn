@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261216173948';
-import { randomPlate } from './plates.js?v=20261216173948';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261216173948';
-import { repairCar } from './damage.js?v=20261216173948';
-import { laneX } from './world.js?v=20261216173948';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261216173948';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261216173948';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261216200933';
+import { randomPlate } from './plates.js?v=20261216200933';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261216200933';
+import { repairCar } from './damage.js?v=20261216200933';
+import { laneX } from './world.js?v=20261216200933';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261216200933';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261216200933';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -38,7 +38,7 @@ export class Traffic {
     for (const t of new Set(TRAFFIC_TYPES)) {
       const list = [];
       for (let i = 0; i < 6; i++) {
-        const c = buildCar(t, pick(TRAFFIC_COLORS));
+        const c = buildCar(t, pick(TRAFFIC_COLORS), { code: true });
         c.group.visible = false;
         scene.add(c.group);
         list.push(c);
@@ -59,7 +59,7 @@ export class Traffic {
     const list = this.pool.get(type);
     let c = list.pop();
     if (!c) {
-      c = type === 'truck' ? buildTruck(pick(TRAILER_COLORS), pick(CAB_COLORS)) : buildCar(type, pick(TRAFFIC_COLORS));
+      c = type === 'truck' ? buildTruck(pick(TRAILER_COLORS), pick(CAB_COLORS)) : buildCar(type, pick(TRAFFIC_COLORS), { code: true });
       this.scene.add(c.group);
     }
     if (type === 'truck') recolorTruck(c, pick(TRAILER_COLORS), pick(CAB_COLORS));
