@@ -5,8 +5,8 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { CARS } from './garage.js?v=20261216121132';
-import { writeSave } from './save.js?v=20261216121132';
+import { CARS } from './garage.js?v=20261216133738';
+import { writeSave } from './save.js?v=20261216133738';
 
 /** Belohnungen in Credits */
 export const CR = {
@@ -27,7 +27,7 @@ export const CR = {
 /** Bezeichnungen für die Auswertung */
 export const CR_LABELS = {
   strecke: 'Strecke', knapp: 'Knapp vorbei', haarscharf: 'Sehr knapp vorbei', luecke: 'Durch die Lücke', slalom: 'Slalom',
-  serie: 'Serie', nitro: 'Nitro-Manöver', ausfahrt: 'Ausfahrten', geister5km: 'Geisterfahrer 5 km',
+  serie: 'Serie', nitro: 'Nitro-Manöver', ausfahrt: 'Ausfahrten', geister5km: 'Geisterfahrer 5 km', kontrolle: 'Kontrolle zurückgewonnen',
 };
 
 // Reihenfolge der Garage. Vorhandene Spielerautos behalten ihre IDs (golf, mx5, e60, …).

@@ -1,14 +1,14 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216121132';
-import { CARS } from './garage.js?v=20261216121132';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216121132';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216121132';
-import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216121132';
-import { NITRO } from './config.js?v=20261216121132';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216121132';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216121132';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216121132';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216121132';
+import { ACTIONS } from './scoring.js?v=20261216133738';
+import { CARS } from './garage.js?v=20261216133738';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216133738';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216133738';
+import { COUNTRIES, drawPlate, checkPlate } from './plates.js?v=20261216133738';
+import { NITRO } from './config.js?v=20261216133738';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216133738';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216133738';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216133738';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216133738';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');

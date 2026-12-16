@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216121132';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216121132';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216133738';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216133738';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,9 +27,9 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261216121132';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216121132';
-import { drawPlate, randomPlate } from './plates.js?v=20261216121132';
+import { buildBody } from './carbody.js?v=20261216133738';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216133738';
+import { drawPlate, randomPlate } from './plates.js?v=20261216133738';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -39,6 +39,7 @@ const MATS = {
   tail: () => mat('tail', () => new THREE.MeshStandardMaterial({ color: 0x5a0508, emissive: 0xff1020, emissiveIntensity: 1.6, roughness: 0.25 })),
   head: () => mat('head', () => new THREE.MeshStandardMaterial({ color: 0xdde6ee, emissive: 0xffffff, emissiveIntensity: 0.5, metalness: 0.3, roughness: 0.15 })),
   plate: () => mat('plate', () => new THREE.MeshStandardMaterial({ color: 0xf2f2f0, roughness: 0.5 })),
+  tailBrake: () => mat('tailBrake', () => new THREE.MeshStandardMaterial({ color: 0x8a0a10, emissive: 0xff2030, emissiveIntensity: 4.2, roughness: 0.2 })),
   blinkOff: () => mat('blinkOff', () => new THREE.MeshStandardMaterial({ color: 0x8a5a12, roughness: 0.3 })),
   blinkOn: () => mat('blinkOn', () => new THREE.MeshStandardMaterial({ color: 0xffa21a, emissive: 0xff9a10, emissiveIntensity: 3 })),
   chrome: () => mat('chromeCar', () => new THREE.MeshStandardMaterial({ color: 0xd6dbe0, metalness: 1, roughness: 0.15 })),
@@ -719,6 +720,11 @@ export const tailMaterial = () => MATS.tail();
 export function recolor(car, hex) {
   car.meshes.paint.material = paint(hex);
   if (car.popups) for (const p of car.popups.pivots) p.children[0].material = paint(hex);
+}
+
+/** Bremslicht eines Fremdautos an/aus (nur dieses Auto) */
+export function setBrake(car, on) {
+  if (car.meshes.tail) car.meshes.tail.material = on ? MATS.tailBrake() : MATS.tail();
 }
 
 /** Warnblinker: beide Seiten zusammen (Pannenautos) */

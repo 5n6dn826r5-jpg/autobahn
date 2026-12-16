@@ -71,6 +71,18 @@
   ],
   "nitro_loop": [
    "nitro_loop.wav"
+  ],
+  "kv_skid": [
+   "kv_skid.mp3"
+  ],
+  "kv_warn": [
+   "kv_warn.mp3"
+  ],
+  "kv_ok": [
+   "kv_ok.mp3"
+  ],
+  "kv_tap": [
+   "kv_tap.mp3"
   ]
  }
 }

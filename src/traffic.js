@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, kmh } from './config.js?v=20261216121132';
-import { randomPlate } from './plates.js?v=20261216121132';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261216121132';
-import { repairCar } from './damage.js?v=20261216121132';
-import { laneX } from './world.js?v=20261216121132';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261216121132';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261216121132';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261216133738';
+import { randomPlate } from './plates.js?v=20261216133738';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261216133738';
+import { repairCar } from './damage.js?v=20261216133738';
+import { laneX } from './world.js?v=20261216133738';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261216133738';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261216133738';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -68,12 +68,15 @@ export class Traffic {
     c.group.rotation.set(0, 0, 0);
     c.body.rotation.set(0, 0, 0);
     setBlinker(c, null, false);
+    setBrake(c, false);
     setPlate(c, randomPlate());
     return c;
   }
 
   release(e) {
     repairCar(e.car);
+    setBrake(e.car, false);
+    setBlinker(e.car, null, false);
     e.car.group.visible = false;
     this.pool.get(e.car.type).push(e.car);
   }
@@ -402,15 +405,26 @@ export class Traffic {
     for (const l of this.laneLast) if (l) l.z += rel * dt;
     // bei hohem Tempo weiter vorn erzeugen, damit die Reaktionszeit reicht
     this.aheadNow = Math.min(400, Math.max(TRAFFIC.spawnAhead, rel * 4.4));
+    // Kontrollverlust: keine neuen Autos (sie erscheinen später wieder hinten im Dunst), keine Spurwechsel
+    const kv = ctx.kv && ctx.kv.phase ? ctx.kv : null;
+    const hold = kv && kv.hold;
+    const kvR = kv && kv.react ? kv : null;      // Autos reagieren (Vorbereitung, Schleudern, freier Fahrraum, Unfall)
     if (this.oncoming) {
+      this.ghost.pause = !!hold;
       if (ctx.spawning || ctx.idleSpawn) this.ghost.update(dt, ctx);
     } else {
-      if (ctx.spawning) {
-        while (this.lastRowZ - this.lastHalf - 30 > -this.aheadNow) this.spawnNext(ctx);
+      if (hold) this.lastRowZ = Math.min(this.lastRowZ, -this.aheadNow + this.lastHalf + 29);
+      else if (ctx.spawning) {
+        while (this.lastRowZ - this.lastHalf - 30 > -this.aheadNow) {
+          this.spawnNext(ctx);
+          // Wiederaufbau: erst größere Abstände, dann normal
+          if (kv && kv.phase === 'rebuild') this.lastRowZ -= 40 * (1 - kv.k);
+        }
       }
-      if (ctx.allowChanger && ctx.spawning) this.planChanges(dt, ctx, rel);
+      if (ctx.allowChanger && ctx.spawning && !hold) this.planChanges(dt, ctx, rel);
     }
     const p = ctx.player;
+    this.plenKv = p ? p.len : 4.6;
     const pLane = p ? Math.max(0, Math.min(ROAD.lanes - 1, Math.round(p.x / ROAD.laneWidth + (ROAD.lanes - 1) / 2))) : -1;
     const plen = p.len, pwid = p.wid;
 
@@ -428,9 +442,13 @@ export class Traffic {
       } else if (e.dir === -1) {
         // Gegenverkehr: bleibt in seiner Spur; nach deinem Crash bremsen alle
         if (ctx.brake) e.speed = Math.max(0, e.speed - 8 * dt);
+        // Kontrollverlust: wer schon an dir vorbei ist, bremst und schaltet den Warnblinker ein
+        if (kvR || e.kvBase !== undefined) this.reactKv(e, kvR, dt, ps, off);
       } else {
+        if (kvR || e.kvBase !== undefined) this.reactKv(e, kvR, dt, ps, off);
         // Spurwechsler
         const c = e.changer;
+        if (c && kvR && (c.state === 'wait' || c.state === 'blink')) { c.state = 'done'; setBlinker(e.car, null, false); }
         if (c && c.state !== 'done') {
           c.t += dt;
           if (c.state === 'wait' && e.z > -200 && e.z < -40) {
@@ -547,6 +565,89 @@ export class Traffic {
       }
     }
     return ev;
+  }
+
+  /**
+   * Reaktion auf deinen Kontrollverlust (je Auto, leicht zeitversetzt):
+   * vorn gibt Gas und vergrößert den Abstand, daneben und dahinter wird gebremst – Bremslicht und Warnblinker.
+   * Danach (kv = null): Warnblinker zeitversetzt aus, sanft zurück aufs eigene Tempo.
+   */
+  reactKv(e, kv, dt, ps, off) {
+    if (e.hit || e.exiting) return;
+    const per = 1 / KV.hazardHz;
+    if (kv) {
+      if (e.kvBase === undefined) {
+        e.kvBase = e.speed;
+        e.kvT = 0; e.hazT = 0; e.kvOff = 0;
+        e.kvDelay = KV.reactDelay[0] + Math.random() * (KV.reactDelay[1] - KV.reactDelay[0]) + Math.max(0, e.z) * KV.reactPerM;
+      }
+      e.kvT += dt;
+      if (e.dir === -1) {
+        // Gegenverkehr: nur wer schon vorbei ist, reagiert
+        if (e.z > 0 && e.kvT > e.kvDelay) { e.speed = Math.max(e.kvBase * KV.brakeTo, e.speed - KV.brakeDecel * dt); e.kvBrake = true; e.kvHaz = true; }
+      } else if (e.z < -(e.len / 2 + 3)) {
+        // vorausfahrend: wer weit genug vorn ist, zieht davon und bleibt vorn; wer näher ist, fährt normal
+        // weiter und wird noch vor dem Ereignis überholt – so leert sich der Raum vor dir ohne Auffälligkeiten
+        if (e.kvPull === undefined) {
+          const gap = -e.z - (e.len + this.plenKv) / 2;
+          const closing = e.speed < ps ? (ps - e.speed) ** 2 / (2 * KV.aheadAccel) : 0;
+          e.kvPull = gap - closing > KV.clearAhead + ps * KV.clearAheadPerMs + 10;
+        }
+        if (e.kvPull) e.speed = Math.min(Math.max(e.kvBase, ps + KV.pullAway), e.speed + KV.aheadAccel * dt);
+        e.kvBrake = false;
+      } else if (e.kvT > e.kvDelay) {
+        // daneben und dahinter: deutlich bremsen, kurz danach Warnblinker
+        const floor = kv.phase === 'fail' ? 0 : e.kvBase * KV.brakeTo;
+        const before = e.speed;
+        e.speed = Math.max(floor, e.speed - KV.brakeDecel * dt);
+        // nie auf dich auffahren: Tempo so begrenzen, dass sie mit Abstand hinter dir stehen bleiben
+        const room = e.z - (e.len + this.plenKv) / 2 - 8;
+        const allowed = Math.max(0, ps) + Math.sqrt(2 * 7 * Math.max(0, room));
+        if (e.z > 0 && e.speed > allowed) e.speed = Math.max(allowed, e.speed - 14 * dt);
+        e.kvBrake = e.speed < before - 0.01 || (kv.phase === 'fail' && e.speed > 0.2);
+        if (e.kvT > e.kvDelay + 0.25) e.kvHaz = true;
+      } else if (e.z > 0 && kv.phase === 'fail') e.kvT = Math.max(e.kvT, e.kvDelay);
+    } else {
+      // Wiederaufbau: Warnblinker zeitversetzt aus, Tempo sanft zurück
+      e.kvOff += dt;
+      if (e.kvOffAt === undefined) e.kvOffAt = 0.4 + Math.random() * 2.2;
+      if (e.kvOff > e.kvOffAt) e.kvHaz = false;
+      const d = e.kvBase - e.speed;
+      e.kvBrake = d < -0.5 && e.dir !== -1 && e.z > 0;     // nur wer wirklich bremst, zeigt Bremslicht
+      e.speed += Math.sign(d) * Math.min(Math.abs(d), (d > 0 ? 1.6 : 1.2) * dt);
+      if (Math.abs(d) < 0.05 && !e.kvHaz) {
+        setBrake(e.car, false); setHazard(e.car, false);
+        delete e.kvBase; delete e.kvOffAt; delete e.kvPull; e.kvBrake = false; e.kvHazOn = undefined; e.kvBrakeOn = undefined;
+        return;
+      }
+    }
+    if (off) return;           // hinter der Kamera: nichts umschalten
+    if (e.kvBrake !== e.kvBrakeOn) { e.kvBrakeOn = e.kvBrake; setBrake(e.car, e.kvBrake); }
+    if (e.kvHaz) {
+      e.hazT += dt;
+      const on = (e.hazT % per) < per * 0.55;
+      if (on !== e.kvHazOn) { e.kvHazOn = on; setHazard(e.car, on); }
+    } else if (e.kvHazOn) { e.kvHazOn = false; setHazard(e.car, false); }
+  }
+
+  /** Ist um dich herum genug Platz für den Kontrollverlust? (vorn mit Blick auf Autos, die noch beschleunigen) */
+  kvClear(player, ps) {
+    const plen = player.len;
+    const ahead = KV.clearAhead + ps * KV.clearAheadPerMs;
+    for (const e of this.cars) {
+      const gap = Math.abs(e.z) - (e.len + plen) / 2;
+      if (e.hit && gap < 150) return false;
+      if (e.dir === -1) {
+        if (e.z < 0 && -e.z < (ps + e.speed) * KV.ghostWindow) return false;
+        if (e.z >= 0 && gap < KV.clearBehind) return false;
+      } else if (e.z < 0) {
+        // wer nicht davonzieht, muss erst überholt sein
+        if (!e.kvPull) return false;
+        const closing = e.speed < ps ? (ps - e.speed) ** 2 / (2 * KV.aheadAccel) : 0;
+        if (gap - closing < ahead) return false;
+      } else if (gap < KV.clearBehind) return false;
+    }
+    return true;
   }
 
   /** Zeit bis zum Aufprall auf das nächste Fahrzeug vor dir in einer Spur (s) */

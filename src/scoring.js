@@ -21,7 +21,8 @@ export const ACTIONS = {
   abgehaengt:  { label: 'Polizei abgehängt', pts: 2000 },
   gecrasht:    { label: 'Polizei gecrasht', pts: 1500 },
   ausgetrickst:{ label: 'Polizei ausgetrickst', pts: 300 },
-  blitzer:     { label: 'Geblitzt', pts: 0, flat: true },   // Punkte nach Tempo (config.js SHOULDER_EVENTS.radar)
+  blitzer:     { label: 'Geblitzt', pts: 0, flat: true },
+  kontrolle:   { label: 'Kontrolle zurückgewonnen', pts: 1000, flat: true },   // Punkte aus config.js KONTROLLVERLUST   // Punkte nach Tempo (config.js SHOULDER_EVENTS.radar)
 };
 
 const COMBO_TIME = 4;

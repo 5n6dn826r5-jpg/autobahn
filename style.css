@@ -1165,3 +1165,51 @@ html, body {
 /* Garage: Favorit (Herz) bei gekauften Autos */
 .wishbtn.fav[aria-pressed="true"] { background: var(--ho-red); color: var(--ho-white); }
 .wishbtn.fav[aria-pressed="true"] svg path { fill: currentColor; }
+
+/* ---------- Kontrollverlust: Tipp-Kreis über dem Auto, Erfolgs-Meldung ---------- */
+#kv {
+  --kv-red: #FF2438; --kv-orange: #FF8A1F; --kv-yellow: #F2C230; --kv-green: #2EE07A;
+  position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: calc(env(safe-area-inset-top) + 19vh); opacity: 0; pointer-events: none; touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.22s var(--ho-ease);
+}
+#kv.show { opacity: 1; pointer-events: auto; }
+#kv .kvvig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(255, 36, 56, 0.28) 85%, rgba(120, 0, 10, 0.55) 100%); animation: kvVig 0.9s ease-in-out infinite alternate; }
+#kv .kvring { position: relative; width: min(46vw, 210px); aspect-ratio: 1; --kv-col: var(--kv-orange); animation: kvPulse 0.7s ease-in-out infinite; }
+#kv .kvring.crit { animation-duration: 0.38s; }
+#kv .kvring.crit + .kvt { color: var(--kv-red); }
+#kv .kvring.hit svg { animation: kvHit 0.16s var(--ho-ease); }
+#kv .kvring.done { animation: kvDone 0.6s var(--ho-ease) both; --kv-col: var(--kv-green); }
+#kv .kvring.lost { animation: kvLost 0.45s ease-in both; }
+#kv svg { width: 100%; height: 100%; overflow: visible; display: block; }
+#kv .kvbg { fill: rgba(9, 10, 13, 0.62); stroke: rgba(217, 221, 227, 0.14); stroke-width: 2; }
+#kv .kvtrack { fill: none; stroke: rgba(217, 221, 227, 0.16); stroke-width: 12; }
+#kv .kvbar { fill: none; stroke: var(--kv-col); stroke-width: 12; stroke-linecap: round; filter: drop-shadow(0 0 7px var(--kv-col)); transition: stroke-dashoffset 0.08s linear, stroke 0.2s; }
+#kv .kvwheel { stroke: var(--ho-white); fill: var(--ho-white); }
+#kv .kvwheel circle:first-child { fill: none; }
+#kvpct { font-family: var(--cond); font-weight: 800; font-style: italic; font-size: 26px; fill: var(--ho-white); }
+#kv .kvt { margin-top: 14px; font-family: var(--cond); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(30px, 9vw, 46px); line-height: 1; color: var(--ho-white); text-shadow: var(--ho-tshadow), 0 0 18px rgba(255, 36, 56, 0.55); transform: skewX(calc(var(--ho-slant) * -1)); }
+#kv .kvs { margin-top: 6px; font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; font-size: clamp(15px, 4.4vw, 20px); color: var(--ho-silver); text-shadow: var(--ho-tshadow); animation: kvBlink 0.5s steps(2, jump-none) infinite; }
+@keyframes kvPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes kvHit { 0% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes kvDone { 0% { transform: scale(1); } 35% { transform: scale(1.22); filter: drop-shadow(0 0 24px var(--kv-green)); } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes kvLost { to { transform: scale(0.7) rotate(-25deg); opacity: 0; } }
+@keyframes kvVig { from { opacity: 0.75; } to { opacity: 1; } }
+@keyframes kvBlink { 50% { opacity: 0.45; } }
+#kvok { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 18vh); z-index: 5; text-align: center; pointer-events: none; opacity: 0; }
+#kvok.show { animation: kvOk 2.6s var(--ho-ease) both; }
+#kvok .kvokt { font-family: var(--cond); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(26px, 7.6vw, 40px); line-height: 1; color: var(--kv-green, #2EE07A); text-shadow: var(--ho-tshadow), 0 0 16px rgba(46, 224, 122, 0.6); transform: skewX(calc(var(--ho-slant) * -1)); }
+#kvok .kvokd { margin-top: 6px; font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 18px; color: var(--ho-white); text-shadow: var(--ho-tshadow); }
+#kvok .kvokr { margin-top: 8px; display: flex; justify-content: center; gap: 14px; font-family: var(--cond); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 24px; text-shadow: var(--ho-tshadow); }
+#kvok #kvpts { color: var(--ho-white); }
+#kvok #kvcr { color: var(--ho-gold); }
+@keyframes kvOk { 0% { opacity: 0; transform: translateX(var(--ho-move)) scale(1.15); } 10% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+#stage.kv-on #pausebtn { z-index: 6; }
+/* während des Ereignisses: Nebenanzeigen ausblenden (Punkte und Pause bleiben) */
+#multwrap, #dist, #dots, #chasebar, #build, #dash, #popups { transition: opacity 0.25s; }
+#stage.kv-on #multwrap, #stage.kv-on #dist, #stage.kv-on #dots, #stage.kv-on #chasebar, #stage.kv-on #build, #stage.kv-on #dash, #stage.kv-on #popups { opacity: 0 !important; pointer-events: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #kv .kvring, #kv .kvring.crit, #kv .kvvig, #kv .kvs { animation: none; }
+}
+#crash .ct.long { font-size: clamp(30px, 10.5vw, 58px); letter-spacing: 0.03em; }

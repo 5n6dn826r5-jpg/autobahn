@@ -1,37 +1,38 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216121132';
-import { vfOf } from './ghost.js?v=20261216121132';
-import { createWorld, laneX } from './world.js?v=20261216121132';
-import { Player } from './player.js?v=20261216121132';
-import { Traffic } from './traffic.js?v=20261216121132';
-import { ChaseCamera } from './camera.js?v=20261216121132';
-import { createInput } from './input.js?v=20261216121132';
-import { Features } from './features.js?v=20261216121132';
-import { Score } from './scoring.js?v=20261216121132';
-import { Police } from './police.js?v=20261216121132';
-import { Particles } from './particles.js?v=20261216121132';
-import { damageCar, repairCar } from './damage.js?v=20261216121132';
-import { RAIL_INNER } from './world.js?v=20261216121132';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216121132';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216121132';
-import { createAdmin } from './admin.js?v=20261216121132';
-import { applyCustom } from './custom.js?v=20261216121132';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216121132';
-import { ShoulderEvents } from './shoulder.js?v=20261216121132';
-import { loadModel } from './glbcar.js?v=20261216121132';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216121132';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216121132';
-import { finishRun, refreshMissions } from './missions.js?v=20261216121132';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216121132';
-import { Tacho } from './tacho.js?v=20261216121132';
-import { Weather } from './weather.js?v=20261216121132';
-import { createUI } from './ui.js?v=20261216121132';
-import { Overlay } from './overlay.js?v=20261216121132';
-import { Skidmarks } from './skidmarks.js?v=20261216121132';
-import { Garage, carByKey } from './garage.js?v=20261216121132';
-import { Sound } from './audio.js?v=20261216121132';
-import { Music } from './music.js?v=20261216121132';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216133738';
+import { vfOf } from './ghost.js?v=20261216133738';
+import { createWorld, laneX } from './world.js?v=20261216133738';
+import { Player } from './player.js?v=20261216133738';
+import { Traffic } from './traffic.js?v=20261216133738';
+import { ChaseCamera } from './camera.js?v=20261216133738';
+import { createInput } from './input.js?v=20261216133738';
+import { Features } from './features.js?v=20261216133738';
+import { Score } from './scoring.js?v=20261216133738';
+import { Police } from './police.js?v=20261216133738';
+import { Particles } from './particles.js?v=20261216133738';
+import { damageCar, repairCar } from './damage.js?v=20261216133738';
+import { RAIL_INNER } from './world.js?v=20261216133738';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216133738';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216133738';
+import { createAdmin } from './admin.js?v=20261216133738';
+import { applyCustom } from './custom.js?v=20261216133738';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216133738';
+import { ShoulderEvents } from './shoulder.js?v=20261216133738';
+import { Kontrollverlust } from './kontrolle.js?v=20261216133738';
+import { loadModel } from './glbcar.js?v=20261216133738';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216133738';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216133738';
+import { finishRun, refreshMissions } from './missions.js?v=20261216133738';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216133738';
+import { Tacho } from './tacho.js?v=20261216133738';
+import { Weather } from './weather.js?v=20261216133738';
+import { createUI } from './ui.js?v=20261216133738';
+import { Overlay } from './overlay.js?v=20261216133738';
+import { Skidmarks } from './skidmarks.js?v=20261216133738';
+import { Garage, carByKey } from './garage.js?v=20261216133738';
+import { Sound } from './audio.js?v=20261216133738';
+import { Music } from './music.js?v=20261216133738';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -258,7 +259,7 @@ function refreshNitro() {
   hud.nitroBtn.classList.toggle('empty', n <= 0 && state.nitroT <= 0);
 }
 function fireNitro() {
-  if (state.mode !== 'run' || state.paused || state.nitroT > 0 || ui.sheetOpen || ui.resultOpen) return;
+  if (state.mode !== 'run' || state.paused || state.nitroT > 0 || ui.sheetOpen || ui.resultOpen || kv.driving) return;
   if ((save.nitro || 0) <= 0) { banner('Kein Nitro – im Tuning kaufen'); sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
   save.nitro--;
   writeSave(save);
@@ -286,6 +287,7 @@ hud.nitroBtn.addEventListener('click', (e) => e.preventDefault());
 window.addEventListener('keydown', (e) => {
   if (e.repeat || (e.target && e.target.closest && e.target.closest('input, textarea, select'))) return;
   if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (state.paused === 'menu') resumeRun(); else pauseRun(); return; }
+  if (kv.phase === 'active') { if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); kv.tap(); } return; }
   if (e.key === 'n' || e.key === 'N' || e.key === 'Shift' || e.key === ' ') fireNitro();
 });
 refreshNitro();
@@ -425,7 +427,30 @@ function updatePolice(dt) {
   chase.policeTarget = d < 45 ? 1 : 0.4;
 }
 
+// Kontrollverlust (kontrolle.js): Zeitlupe, Tipp-Kreis, Verkehr macht Platz
+const kv = new Kontrollverlust({
+  state, player, traffic, chase, fx, skid, sound, score, credits, save, features, shoulder: shoulderEv, police,
+  railInner: RAIL_INNER,
+  isBlocked: (prep) => !!(state.paused || ui.screen || ui.sheetOpen || ui.resultOpen || admin.photo || police.active || (!prep && state.slowT > 0)),
+  onBegin() { if (state.nitroT > 0) nitroEnd(); keys = { left: false, right: false }; },
+  onSuccess() { overlay.doFlash(0.4, '46,224,122'); },
+  onFail(sign) {
+    // vollständiger Kontrollverlust: das Auto dreht sich um die Hochachse und rutscht aus, viel Reifenqualm
+    player.crash(sign * (3.2 + state.speed * 0.035), sign * 2.4);
+    sound.play('squeal', { gain: 0.95, rate: 0.9 });
+    sound.play('scrape', { gain: 0.35, delay: 0.5 });
+    fx.smokeFrom(() => {
+      const p = toWorld(player.x, player.yaw, 0, 0, 0.3, player.len / 2 - 0.7);
+      return { x: p.x, y: p.y, z: p.z, vRoad: state.speed * 0.6 };
+    }, 2.2, { dur: 1.8, light: true });
+    chase.shake(0.7);
+    state.crashCause = 'kontrollverlust';
+    endRun('Kontrollverlust');
+  },
+});
+
 function toIdle() {
+  kv.reset();
   stage.classList.remove('running');
   if (state.carSwapPending) { state.carSwapPending = false; applyPlayerCar(); }
   state.paused = false;
@@ -492,6 +517,7 @@ function startRun() {
   ui.showIdle(false);
   weather.startRun();
   sound.play('start', { gain: 0.8 });
+  kv.startRun();
 }
 
 features.on('exit', (ex) => {
@@ -513,7 +539,7 @@ createInput(stage, {
   onDown() { sound.unlock(); },
   accept: (e) => !e.target.closest('[data-ui]') && !ui.sheetOpen && !ui.resultOpen && !admin.photo && !state.paused,
   onDrag(dxPx, widthPx) {
-    if (state.mode === 'crash') return;
+    if (state.mode === 'crash' || kv.driving) return;
     if (state.mode === 'idle') {
       dragSum += Math.abs(dxPx);
       if (dragSum < 10) return;          // kleine Zuckungen starten noch nicht
@@ -598,9 +624,11 @@ const speedFrac = () => Math.max(0, Math.min(1, (state.speed * 3.6 - 140) / 200)
 
 function endRun(title = 'Crash') {
   if (state.nitroT > 0) nitroEnd();
+  if (kv.phase !== 'fail') kv.reset();      // Runde anders beendet (Crash in der Vorbereitung, Menü): Ereignis sofort weg
   state.mode = 'crash';
   state.crashT = 0;
   hud.crash.querySelector('.ct').textContent = title;
+  hud.crash.querySelector('.ct').classList.toggle('long', title.length > 13);   // „Kontrollverlust“ passt sonst nicht auf schmale Handys
   hud.crashScore.textContent = `${score.format()} Punkte · ${fmtKm(state.distance)} km`;
   hud.crash.classList.add('show');
   hud.crash.classList.toggle('police', title !== 'Crash');
@@ -843,7 +871,9 @@ function step(dt) {
       aMul = N.accelMult;
       if (state.nitroT === 0) nitroEnd();
     }
-    if (state.speed < target) {
+    if (kv.driving) {
+      // Schleudern: kein Vortrieb, das Tempo nimmt in kv.drive leicht ab
+    } else if (state.speed < target) {
       // Beschleunigung aus der echten 0–100-Zeit, nimmt zur Vmax hin ab
       const a0 = (100 / 3.6) / car.t100 * SPEED.accelFactor * aMul;
       const fall = Math.max(0.08, 1 - (state.speed / lim) ** 2);
@@ -872,12 +902,14 @@ function step(dt) {
   state.scroll += state.speed * dt;
   const rP = state.scroll;
 
+  // Kontrollverlust: auslösen, Ablauf, beim Schleudern führt das Ereignis das Auto (keine Lenkung)
+  if (state.mode === 'run' || kv.phase === 'fail') kv.step(dt);
   const kd = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-  if (kd !== 0 && state.mode !== 'crash') {
+  if (kd !== 0 && state.mode !== 'crash' && !kv.driving) {
     if (state.mode === 'idle') startRun();
     player.drag(kd * STEER.keySpeed * dt);
   }
-  player.update(dt, state.speed);
+  if (!kv.driving) player.update(dt, state.speed);
   state.nitroK += ((state.nitroT > 0 ? 1 : 0) - state.nitroK) * (1 - Math.exp(-(state.nitroT > 0 ? 14 : 5) * dt));
   setNitro(player.car, state.nitroK, state.time);
   features.update(dt, rP, state.time);
@@ -904,15 +936,17 @@ function step(dt) {
     allowTruck: run && d > 1000, allowChanger: run && d > 600, allowSabotage: run && d > 1200, allowElephant: run && d > 4000,
     features, rP, player, scoring: run,
     idleSpawn: state.mode === 'idle', brake: state.mode === 'crash', nitroReady: state.nitroT <= 0 && save.nitro > 0,
+    kv: kv.trafficCtx(),
   });
 
   if (run) {
     handleEvents(events);
-    detectLaneChanges();
+    if (kv.shielded) prevX = player.x;          // Rutschen zählt nicht als Spurwechsel
+    else detectLaneChanges();
     score.update(dt);
-    if (!state.god || state.godPolice) updatePolice(dt);
+    if ((!state.god || state.godPolice) && !kv.shielded) updatePolice(dt);
     if (state.mode !== 'run') return;
-    if (state.god) return;
+    if (state.god || kv.shielded) return;        // beim Schleudern ist der Raum frei: entschieden wird nur durchs Tippen
     const hit = traffic.collide(player);
     if (hit) { state.crashCause = (hit.truck ? 'lkw' : 'auto') + (hit.changer && hit.changer.state !== 'wait' && hit.changer.state !== 'done' ? '-wechsel' : '') + (hit.exiting ? '-ausfahrt' : '') + (hit.sab ? '-draengler' : '') + (hit.changer && hit.changer.state === 'done' ? '-gewechselt' : '') + ' z' + hit.z.toFixed(1) + ' x' + (hit.x - player.x).toFixed(1); crash(hit); return; }
     const rail = player.railContact();
@@ -1003,6 +1037,9 @@ const mainLoop = () => {
     state.slowT -= real;
     scale = CRASH.haarscharfSlowmo;
   }
+  // Kontrollverlust: Tippen und Anzeige in Echtzeit, Welt in Zeitlupe (weich übergeblendet)
+  kv.realUpdate(real);
+  scale = Math.min(scale, kv.scale);
   let dt = real * scale * admin.timeScale;
   // kleine Teilschritte, damit bei hohem Tempo nichts durchrutscht
   const tStep = performance.now();
@@ -1063,7 +1100,7 @@ score.onAction = (key, pts, m) => {
   if (mult > lastMult && mult >= 2) vib(15);
   lastMult = mult;
 };
-const ACTION_FLAT = new Set(['ausfahrt', 'rausch', 'meister']);
+const ACTION_FLAT = new Set(['ausfahrt', 'rausch', 'meister', 'kontrolle']);
 
 // Motor, Fahrtwind, Martinshorn, Blinker
 let blinkOn = false, sirenPrev = 0;
@@ -1072,11 +1109,12 @@ function updateSound(real, frac) {
   const run = state.mode === 'run', crashMode = state.mode === 'crash';
   const sp = state.speed / kmh(state.vmax || 250);
   const fade = crashMode ? Math.max(0, 1 - state.crashT * 1.5) : 1;
-  sound.loop('engine').set(0.7 + sp * 0.85, (run ? 0.13 : 0.07) * fade);
-  sound.loop('rain').set(1, weather.rain * 0.55);
+  const ks = kv.scale;                         // Zeitlupe beim Kontrollverlust: Motor tiefer, Umgebung leiser
+  sound.loop('engine').set((0.7 + sp * 0.85) * (0.8 + 0.2 * ks), (run ? 0.13 : 0.07) * fade * (0.75 + 0.25 * ks));
+  sound.loop('rain').set(1, weather.rain * 0.55 * (0.5 + 0.5 * ks));
   const ws = Math.min(1.3, state.speed / kmh(300));
   sound.loop('nitro_loop').set(0.9 + state.nitroK * 0.2, state.nitroK * 0.5 * fade);
-  sound.loop('wind').set(0.85 + ws * 0.4, (0.05 + ws * 0.32) * (crashMode ? Math.max(0, 1 - state.crashT) : 1));
+  sound.loop('wind').set((0.85 + ws * 0.4) * (0.85 + 0.15 * ks), (0.05 + ws * 0.32) * (crashMode ? Math.max(0, 1 - state.crashT) : 1) * (0.45 + 0.55 * ks));
   // Martinshorn: lauter, je näher, Tonhöhe nach Annäherung (Doppler)
   if (police.active && run) {
     const d = police.nearest(player);
@@ -1128,4 +1166,4 @@ function renderNow() {
   features.updateRoadside(state.scroll);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, pauseRun, resumeRun } });
+Object.assign(window, { renderer, scene, game: { setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, pauseRun, resumeRun, kv, kvForce: () => kv.force() } });

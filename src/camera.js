@@ -1,7 +1,7 @@
 // Verfolgerkamera: schwebt hinter und über dem Auto, folgt seitlich gedämpft,
 // wird bei hohem Tempo etwas weiter und wackelt beim Crash.
 import * as THREE from 'three';
-import { CAMERA } from './config.js?v=20261216121132';
+import { CAMERA } from './config.js?v=20261216133738';
 
 export class ChaseCamera {
   constructor() {
@@ -13,6 +13,9 @@ export class ChaseCamera {
     this.look = new THREE.Vector3();
     this.policeF = 0;
     this.policeTarget = 0;
+    this.skidF = 0;          // Kontrollverlust: Kamera etwas weiter weg, höher, seitlich versetzt
+    this.skidTarget = 0;
+    this.skidSide = 1;
   }
 
   resize(aspect) {
@@ -68,8 +71,12 @@ export class ChaseCamera {
 
     // bei Tempo etwas zurück und tiefer; bei Polizei hinter dir weiter zurück und höher
     this.policeF += (this.policeTarget - this.policeF) * (1 - Math.exp(-2.5 * dt));
-    const back = CAMERA.back + 1.0 * speedFrac + 4.5 * this.policeF;
-    const height = CAMERA.height - 0.25 * speedFrac + 1.8 * this.policeF;
+    this.skidF += (this.skidTarget - this.skidF) * (1 - Math.exp(-2.4 * dt));
+    const kf = this.skidF;
+    const back = CAMERA.back + 1.0 * speedFrac + 4.5 * this.policeF + 2.6 * kf;
+    const height = CAMERA.height - 0.25 * speedFrac + 1.8 * this.policeF + 1.2 * kf;
+    // dezente Bewegung: etwas zur Seite, langsames Pendeln
+    const kx = kf * (this.skidSide * 1.5 + Math.sin(this.t * 1.3) * 0.35);
 
     // Wackeln (trauma² für natürliches Abklingen)
     this.trauma = Math.max(0, this.trauma - dt * 1.4);
@@ -78,8 +85,8 @@ export class ChaseCamera {
     const sx = s * 0.9 * n(37, 0.3);
     const sy = s * 0.6 * n(41, 1.1);
 
-    this.cam.position.set(this.x + sx, height + sy, back);
-    this.look.set(this.x * 0.6, CAMERA.lookY, -CAMERA.lookAhead);
+    this.cam.position.set(this.x + sx + kx, height + sy, back);
+    this.look.set(this.x * 0.6 + kx * 0.25, CAMERA.lookY - 0.3 * kf, -CAMERA.lookAhead * (1 - 0.35 * kf));
     this.cam.lookAt(this.look);
     // leichte Neigung beim Spurwechsel
     this.cam.rotation.z += (playerX * CAMERA.followX - this.x) * -0.012 + s * 0.04 * n(29, 2.0);

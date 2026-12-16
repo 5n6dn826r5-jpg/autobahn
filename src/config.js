@@ -143,4 +143,34 @@ export const SHOULDER_EVENTS = {
   triangleMax: 60,          // ... höchstens so viele Meter
 };
 
+// Event „Kontrollverlust“: Schleudern, Spieler stabilisiert durch schnelles Tippen. Alles hier zentral einstellbar.
+export const KONTROLLVERLUST = {
+  minKmh: 160,              // erst ab diesem Tempo
+  firstAfter: [45, 90],     // erste Gelegenheit nach so vielen Sekunden Runde (zufällig dazwischen)
+  gap: [90, 180],           // Abstand zwischen zwei Gelegenheiten (s)
+  cooldown: 60,             // nach einem Kontrollverlust zusätzlich so lange Ruhe (s)
+  chance: [0.25, 0.6],      // Wahrscheinlichkeit je Gelegenheit bei 160 km/h ... ab 320 km/h
+  nitroBoost: 1.3,          // während Nitro etwas wahrscheinlicher
+  retry: 6,                 // Gelegenheit blockiert (Hindernis, Polizei …): so viele Sekunden später neu prüfen
+  obstacleClear: 1400,      // so viele Meter voraus keine Baustelle, kein Blitzer, kein Pannenauto
+  // freier Raum um dich (m): vorn wächst er mit dem Tempo
+  clearAhead: 28, clearAheadPerMs: 0.35, clearBehind: 14,
+  prepMax: 9,               // so lange (Spielzeit) darf die Vorbereitung dauern, sonst verschieben
+  ghostWindow: 7,           // Geisterfahrer: so viele Sekunden Fahrt voraus kein Gegenverkehr
+  // Tippen (Echtzeit, unabhängig von Zeitlupe und Bildrate)
+  fillStart: 40, drain: 20, tap: 12, maxTime: 6, warnBelow: 20,
+  // Zeitlupe und Schleudern
+  slowmo: 0.4, slowIn: 0.35, slowOut: 0.7,   // Weltgeschwindigkeit; Übergänge in Sekunden
+  yawMax: 0.6, yawMin: 0.16, swayHz: 1.15,   // Ausschlag um die Hochachse (rad) bei 0 % / kurz vor 100 %, Pendeltakt (Spielzeit)
+  speedLoss: 2.5,           // m/s² Tempoverlust beim Schleudern (Spielzeit)
+  // Belohnung
+  points: 1000, credits: 250, reactBonus: [[1.5, 500], [2.5, 250]],
+  // Verkehr
+  freeAfter: 3, rebuild: 5,                  // freier Fahrraum danach, dann Verkehr schrittweise zurück (s)
+  aheadAccel: 5, pullAway: 4,                // weit vorausfahrende Autos: Beschleunigung (m/s²) und Vorsprung (m/s)
+  brakeDecel: 5, brakeTo: 0.55,              // nachfolgende Autos: Bremsen (m/s²) bis auf diesen Anteil ihres Tempos
+  reactDelay: [0.15, 0.9], reactPerM: 0.006, // Reaktionszeit je Auto, plus je Meter Abstand (Welle nach hinten)
+  hazardHz: 1.5,                             // Warnblinker-Takt (Zyklen pro Sekunde)
+};
+
 export const kmh = (v) => v / 3.6;

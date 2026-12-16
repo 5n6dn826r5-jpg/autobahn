@@ -2,11 +2,11 @@
 // Beide blockieren den Standstreifen (Kollision wie bei Baustellen), die drei Fahrspuren bleiben frei.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (wie features.js).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261216121132';
-import { SHOULDER_EVENTS as SE } from './config.js?v=20261216121132';
-import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261216121132';
-import { damageCar } from './damage.js?v=20261216121132';
-import { DECEL_START } from './features.js?v=20261216121132';
+import { ROADX } from './world.js?v=20261216133738';
+import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261216133738';
+import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261216133738';
+import { damageCar } from './damage.js?v=20261216133738';
+import { DECEL_START } from './features.js?v=20261216133738';
 
 const { HALF } = ROADX;
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -309,7 +309,7 @@ export class ShoulderEvents {
         // Rauchsäule beim Brand schon beim Aufbau füllen, damit sie beim Auftauchen steht
         if (e.variant === 'brand' && !e.filled) { e.filled = true; for (let i = 0; i < 26; i++) this.column(e, z, Math.random() * 6.5); }
         if (e.variant !== 'brand') {
-          const on = (t % 0.8) < 0.42;
+          const per = 1 / KONTROLLVERLUST.hazardHz, on = ((t + e.r * 0.013) % per) < per * 0.55;   // 1,5 Hz wie bei allen Warnblinkern
           if (on !== e.blink) { e.blink = on; setHazard(e.car, on); }
         }
         if (z > -420 && z < 30) this.effects(e, dt, z);
