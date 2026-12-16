@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Tuning: Motor, Federung, Handling, Nitro (je 3 Stufen) und Optik, alles je Auto gespeichert.
 // Die Stufen wirken nur über Werte, die die Fahrphysik wirklich kennt: Beschleunigung und Vmax (main.js),
 // Lenkfeder, Grip und Quertempo (player.js), Wanken, Schräglage und Höhe der Karosserie, Nitro-Dauer und -Schub.
-import { NITRO, STEER } from './config.js?v=20261216205235';
-import { writeSave, validPlate } from './save.js?v=20261216205235';
-import { normalizePlate } from './platecore.js?v=20261216205235';
+import { NITRO, STEER } from './config.js?v=20261216211149';
+import { writeSave, validPlate } from './save.js?v=20261216211149';
+import { normalizePlate } from './platecore.js?v=20261216211149';
 
 // Leistungsstufen: Preis in CR und Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet)
 export const AREAS = [
@@ -72,7 +72,7 @@ export function buyStage(save, key, area) {
   const s = tuneOf(save, key)[area];
   const st = a && a.stages[s.lvl];
   if (!st || save.coins < st.price) return false;
-  save.coins -= st.price;
+  save.coins -= st.price; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + st.price;
   s.lvl += 1;
   s.on = s.lvl;
   writeSave(save);
@@ -92,17 +92,15 @@ export function installStage(save, key, area, n) {
 export function buyPlate(save, key) {
   const t = tuneOf(save, key);
   if (t.plateBought || save.coins < OPTIK_PRICE.plate) return false;
-  save.coins -= OPTIK_PRICE.plate;
+  save.coins -= OPTIK_PRICE.plate; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + OPTIK_PRICE.plate;
   t.plateBought = true;
   writeSave(save);
   return true;
 }
 
 /** Kennzeichen, das an diesem Auto hängt: eigenes (falls gekauft und gesetzt) sonst das aus dem Profil */
-export const plateOf = (save, key) => {
-  const t = save.tuning && save.tuning[key];
-  return t && t.plateBought && t.plate ? t.plate : save.plate;
-};
+// seit dem Fahrerprofil: ein persönliches Kennzeichen für alle eigenen Autos (alte Kennzeichen je Auto bleiben gespeichert)
+export const plateOf = (save) => save.plate;
 
 const stageOf = (area, n) => (n > 0 ? areaOf(area).stages[n - 1] : null);
 

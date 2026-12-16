@@ -2,7 +2,7 @@
 // Live-Vorschau vorn/hinten und am Auto, Zufall, Zurücksetzen, Abbrechen, Übernehmen.
 // Es erscheinen nur die Felder, die das gewählte Land wirklich braucht.
 import { loadIndex, indexSync, countryOf, loadProfile, profileSync, fieldsOf, optionsOf, validate, randomOf, whenReady,
-  drawPlateSide, normalizePlate, plateKey, plateText, fixLegacy, charset } from './platecore.js?v=20261216205235';
+  drawPlateSide, normalizePlate, plateKey, plateText, fixLegacy, charset } from './platecore.js?v=20261216211149';
 
 const CT = [['', 'Alle'], ['EU', 'Europa'], ['AS', 'Asien'], ['AF', 'Afrika'], ['NA', 'Nordamerika'], ['SA', 'Südamerika'], ['OC', 'Ozeanien']];
 const UIKEY = 'highway.plates.ui';      // zuletzt verwendet und Favoriten (eigener Schlüssel, alte Spielstände bleiben unberührt)
@@ -22,7 +22,7 @@ export function plateBody(h) {
       <p class="err" id="perr" role="alert"></p>
       <div class="pbtns"><button class="carbtn" id="prand">Zufall</button><button class="carbtn" id="preset">Zurücksetzen</button></div>
       <button class="carbtn go wide" id="psave">Übernehmen</button>
-      <button class="carbtn wide" id="pcancel">${h.forCar ? 'Abbrechen · zurück zum Tuning' : 'Abbrechen'}</button>
+      <button class="carbtn wide" id="pcancel">Abbrechen</button>
       <p class="note" id="pfree"></p>
       <p class="note psrc" id="psrc"></p>
       <p class="credit">Schriften: GL-Nummernschild (frei), D-DIN (OFL) · Flaggen: flag-icons (MIT) · Kantonswappen: ch-canton-symbols (CC BY-SA 4.0) · DE-Kürzel: german-license-plate-prefixes (CC BY 3.0)</p>
@@ -40,8 +40,10 @@ export function bindPlateEditor(h) {
   const drafts = new Map();       // Eingaben je Land bleiben erhalten, solange das Menü offen ist
   let p = saved, prof = null, side = 'rear', taken = false, freeT = 0, freeReq = 0;
   const canvas = $('#pvcan');
+  if (h.cancelLabel) $('#pcancel').textContent = h.cancelLabel;
+  if (h.hint) $('#pfree').insertAdjacentHTML('beforebegin', h.hint);
 
-  const setP = (np) => { p = np; drafts.set(p.iso, p); };
+  const setP = (np) => { p = np; drafts.set(p.iso, p); if (h.onDraft) h.onDraft(p); };
   async function useCountry(iso, keep) {
     const c = countryOf(iso);
     const real = c && c.uses ? c.uses : iso;
@@ -168,7 +170,7 @@ export function bindPlateEditor(h) {
     const isSaved = same(p, saved) && !h.needsSave;
     const btn = $('#psave');
     btn.disabled = !!msg || isSaved || taken;
-    btn.textContent = isSaved && !msg ? (h.forCar ? 'Hängt an diesem Auto' : 'Ist dein Kennzeichen') : taken ? 'Schon vergeben' : 'Übernehmen';
+    btn.textContent = isSaved && !msg ? 'Ist dein Kennzeichen' : taken ? 'Schon vergeben' : (h.saveLabel || 'Übernehmen');
     if (!msg && !isSaved && h.checkFree) checkFree();
     else if (!h.forCar) $('#pfree').textContent = h.freeNote || '';
   }

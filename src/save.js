@@ -1,9 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261216205235';
-import { normalizePlate } from './platecore.js?v=20261216205235';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261216205235';
+import { randomPlate } from './plates.js?v=20261216211149';
+import { normalizePlate } from './platecore.js?v=20261216211149';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261216211149';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -11,7 +11,7 @@ const NITRO_GIFT = 3;       // Kanister zum Ausprobieren (auch für alte Spielst
 
 // Statistik fürs Profil (Zähler, alle Zahlen)
 export const STAT_KEYS = ['runs', 'meters', 'playTime', 'haarscharf', 'knapp', 'escapes', 'policeCrashed', 'draengler',
-  'nitro', 'crashes', 'exits', 'bestMeters', 'bestMult', 'topSpeed', 'coinsEarned', 'missions'];
+  'nitro', 'crashes', 'exits', 'bestMeters', 'bestMult', 'topSpeed', 'coinsEarned', 'missions', 'coinsSpent'];   // coinsSpent: erst ab dem Fahrerprofil gezählt
 const freshStats = () => Object.fromEntries(STAT_KEYS.map((k) => [k, 0]));
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID()
   : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
@@ -84,7 +84,14 @@ function migrate(d) {
     profile: {
       pid: typeof d.profile?.pid === 'string' && d.profile.pid.length >= 32 ? d.profile.pid : f.profile.pid,
       name: typeof d.profile?.name === 'string' ? d.profile.name.slice(0, 16) : '',
-      avatar: typeof d.profile?.avatar === 'string' && d.profile.avatar.length < 30000 ? d.profile.avatar : '',
+      avatar: typeof d.profile?.avatar === 'string' && d.profile.avatar.length < 140000 ? d.profile.avatar : '',
+      // Fahrerprofil (profile.js): geheimer Token, öffentliche Fahrer-ID, Einrichtung, bezahlte Kennzeichenänderungen
+      ...(typeof d.profile?.token === 'string' ? { token: d.profile.token } : {}),
+      ...(typeof d.profile?.driverId === 'string' ? { driverId: d.profile.driverId } : {}),
+      ...(typeof d.profile?.createdAt === 'string' ? { createdAt: d.profile.createdAt } : {}),
+      ...(typeof d.profile?.statsFrom === 'string' ? { statsFrom: d.profile.statsFrom } : {}),
+      setup: d.profile?.setup === true,
+      plateChanges: Number.isFinite(d.profile?.plateChanges) && d.profile.plateChanges >= 0 ? Math.floor(d.profile.plateChanges) : 0,
     },
     online: d.online && typeof d.online === 'object' ? { best: d.online.best || 0, week: d.online.week || '', weekBest: d.online.weekBest || 0, plate: d.online.plate || '' } : f.online,
     admin: d.admin && typeof d.admin.pin === 'string' ? { pin: d.admin.pin } : {},
@@ -114,7 +121,7 @@ export function loadSave() {
 }
 
 export function writeSave(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* voll oder privater Modus */ }
+  try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* voll oder privater Modus */ }
 }
 
 /** Runde eintragen: Rekord und Top-10-Liste. Credits sind schon während der Runde gutgeschrieben (career.js),

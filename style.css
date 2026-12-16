@@ -1336,3 +1336,108 @@ html, body {
 .crow.off { opacity: 0.45; cursor: default; }
 .cfav { flex: none; width: 44px; appearance: none; border: 0; cursor: pointer; font-size: 20px; color: rgba(255, 255, 255, 0.35); background: var(--ho-anth-2); }
 .cfav.on { color: var(--ho-gold); }
+
+/* ============ HIGHWAY OVERDOSE – Fahrerprofil (onboard.js, profile.js) ============ */
+.hoav { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.hoav svg { display: block; width: 100%; height: 100%; }
+img.hoav { object-fit: cover; }
+.hoav.big { width: 112px; height: 112px; }
+
+/* Einrichtung: dunkle Bühne über der Garage, rote Lichtstreifen, Carbon */
+#onboard { position: fixed; inset: 0; z-index: 60; display: grid; place-items: stretch; color: var(--ho-white); opacity: 0; transition: opacity 0.45s var(--ho-ease);
+  background: radial-gradient(120% 80% at 50% 0%, rgba(255, 36, 56, 0.16), transparent 60%), linear-gradient(180deg, rgba(9, 10, 13, 0.82), rgba(9, 10, 13, 0.96)),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 3px, transparent 3px 6px); }
+#onboard.show { opacity: 1; }
+#onboard.out { opacity: 0; }
+.ob-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ob-bg i { position: absolute; left: -40%; width: 60%; height: 2px; background: linear-gradient(90deg, transparent, var(--ho-red), transparent); opacity: 0.55; animation: obstreak 6s linear infinite; }
+.ob-bg i:nth-child(1) { top: 18%; } .ob-bg i:nth-child(2) { top: 56%; animation-delay: -2.2s; animation-duration: 7.5s; } .ob-bg i:nth-child(3) { top: 83%; animation-delay: -4s; }
+@keyframes obstreak { to { transform: translateX(260%); } }
+.ob-wrap { position: relative; overflow-y: auto; padding: calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 24px); max-width: 520px; width: 100%; margin: 0 auto; }
+.ob-prog { display: flex; gap: 6px; margin-bottom: 18px; }
+.ob-prog span { flex: 1; font-family: var(--cond); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; color: rgba(217, 221, 227, 0.45); padding-top: 6px; border-top: 3px solid rgba(217, 221, 227, 0.18); transition: color 0.3s, border-color 0.3s; }
+.ob-prog span.on { color: var(--ho-white); border-color: var(--ho-red); }
+.ob-body.in { animation: obin 0.42s var(--ho-ease) both; }
+@keyframes obin { from { opacity: 0; transform: translateX(18px); } }
+.ob-k { font-family: var(--cond); font-weight: 700; font-size: 14px; letter-spacing: 0.14em; color: var(--ho-red); margin-bottom: 6px; }
+.ob-h { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: clamp(30px, 9vw, 42px); line-height: 0.98; text-transform: uppercase; margin-bottom: 8px; }
+.ob-h span { color: var(--ho-white); text-shadow: 0 0 22px rgba(255, 36, 56, 0.45); }
+.ob-sub { color: var(--ho-silver); font-size: 16px; margin-bottom: 20px; }
+.ob-av { position: relative; display: block; margin: 8px auto 18px; width: 116px; height: 116px; padding: 2px; border: 0; border-radius: 50%; cursor: pointer; background: transparent; }
+.ob-av .cam { position: absolute; right: 2px; bottom: 6px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--ho-red); color: #fff; font: 700 22px var(--cond); box-shadow: 0 0 0 3px var(--ho-black); }
+.ob-name .pin { text-transform: none; letter-spacing: 0.02em; font-size: 24px; }
+.ob-cnt { display: flex; justify-content: space-between; gap: 10px; min-height: 18px; margin-top: 6px; font-size: 13.5px; color: var(--ho-silver); }
+.ob-cnt span:first-child { color: #ff7b88; }
+.ob-free { display: flex; flex-direction: column; gap: 2px; margin: 0 0 14px; padding: 10px 14px; background: rgba(255, 36, 56, 0.12); box-shadow: inset 3px 0 0 var(--ho-red); }
+.ob-free b { font-family: var(--cond); font-size: 19px; letter-spacing: 0.06em; }
+.ob-free small { color: var(--ho-silver); font-size: 13.5px; }
+.ob-plate .plateform { padding: 0; }
+
+/* Fahrerkarte */
+.dcard { perspective: 900px; margin: 10px auto 16px; max-width: 420px; outline: none; }
+.dc-in { position: relative; overflow: hidden; border-radius: 18px; padding: 16px 16px 14px; transition: transform 0.18s ease-out; transform-style: preserve-3d;
+  background: linear-gradient(135deg, #2b2f37 0%, #15171c 42%, #20242b 70%, #0d0f12 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 36, 56, 0.25); }
+.dc-in::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 5px); pointer-events: none; }
+.dc-in::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--ho-red), transparent); }
+.dc-glare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, 0.16), transparent 60%); }
+.dc-top { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--cond); letter-spacing: 0.08em; }
+.dc-logo { font-style: italic; font-weight: 700; font-size: 17px; } .dc-logo b { color: var(--ho-red); }
+.dc-type { font-size: 11px; color: var(--ho-silver); }
+.dc-mid { display: flex; align-items: center; gap: 14px; margin: 14px 0 12px; }
+.dc-mid .hoav { width: 74px; height: 74px; flex: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2); }
+.dc-who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.dc-name { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 30px; line-height: 1; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-k { margin-top: 6px; font: 700 11px var(--cond); letter-spacing: 0.14em; color: var(--ho-silver); }
+.dc-id { font: 700 18px var(--cond); letter-spacing: 0.06em; }
+.dc-flag { width: 40px; height: 30px; object-fit: cover; align-self: flex-start; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.dc-plate { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 300; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6)); }
+.dc-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font: 700 16px var(--cond); letter-spacing: 0.04em; }
+.dc-foot span { display: flex; flex-direction: column; } .dc-foot span:last-child { text-align: right; }
+.dc-foot i { font-style: normal; font-size: 11px; letter-spacing: 0.14em; color: var(--ho-silver); }
+
+/* Willkommensanimation */
+#onboard.wel .ob-prog { visibility: hidden; }
+.wl-card { transform: translateY(40px) scale(0.92); opacity: 0; transition: transform 0.8s var(--ho-ease), opacity 0.6s; }
+#onboard.w1 .wl-card { transform: none; opacity: 1; }
+#onboard.w1 .wl-card .dc-in::after { animation: wlsweep 1.1s 0.3s var(--ho-ease) both; height: 100%; width: 40%; left: -40%; right: auto; background: linear-gradient(90deg, transparent, rgba(255, 36, 56, 0.55), transparent); }
+@keyframes wlsweep { to { left: 120%; } }
+#onboard.w2 { background-color: transparent; transition: background 0.8s; background: linear-gradient(180deg, rgba(9, 10, 13, 0.25), rgba(9, 10, 13, 0.7)); }
+#onboard.w2 .wl-card { transform: translateY(-14px) scale(0.86); opacity: 0.0; transition-delay: 0.2s; }
+.wl-greet { text-align: center; margin-top: 18vh; opacity: 0; transform: translateY(12px); transition: opacity 0.6s, transform 0.6s var(--ho-ease); }
+#onboard.w3 .wl-greet { opacity: 1; transform: none; }
+.wl-greet h1 { font: italic 700 clamp(32px, 10vw, 48px) var(--cond); text-transform: uppercase; text-shadow: var(--ho-tshadow); }
+.wl-greet p { font: 700 16px var(--cond); letter-spacing: 0.16em; color: var(--ho-silver); }
+.wl-skip { position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 14px); }
+#onboard.w2 .wl-card { position: absolute; }
+
+/* Profil-Chip oben links im Hauptmenü */
+#pchip { position: fixed; z-index: 5; top: calc(env(safe-area-inset-top) + 10px); left: 10px; display: flex; align-items: center; gap: 8px; max-width: 46vw; padding: 4px 12px 4px 4px; appearance: none; border: 0; cursor: pointer;
+  background: rgba(9, 10, 13, 0.62); color: var(--ho-white); border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(217, 221, 227, 0.18); backdrop-filter: blur(6px); }
+#pchip[hidden] { display: none; }
+#pchip .hoav { width: 38px; height: 38px; flex: none; }
+#pchip span { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+#pchip b { font: italic 700 17px var(--cond); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pchip small { font: 600 11px var(--cond); letter-spacing: 0.08em; color: var(--ho-silver); }
+
+/* Profil-Seite, Bestätigung, Avatar-Auswahl */
+.prof2 .srow { display: flex; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--ho-rule); }
+.prof2 .srow span { flex: 1; color: var(--ho-silver); } .prof2 .srow b { font: 700 19px var(--cond); }
+.prof2 .srow small { flex-basis: 100%; order: 3; margin-left: auto; font-size: 12px; color: var(--ho-silver); opacity: 0.8; text-align: right; }
+.prof2 .srow { flex-wrap: wrap; }
+.prof2 .sbar { height: 6px; background: var(--ho-anth-2); margin: 4px 0 6px; } .prof2 .sbar i { display: block; height: 100%; background: var(--ho-red); }
+.prof2 .gcode { grid-template-columns: 1fr auto; } .prof2 .gcode .pin { text-transform: uppercase; }
+.pconf canvas { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 300; margin: 4px 0 10px; }
+.pconf dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 8px 0 12px; } .pconf dd { font: 700 18px var(--cond); text-align: right; }
+.avgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+.avopt { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; aspect-ratio: 1; }
+.avopt.on, .avopt:focus-visible { box-shadow: 0 0 0 3px var(--ho-white); }
+.avfile { display: grid; place-items: center; cursor: pointer; }
+.crop { position: relative; width: min(100%, 300px); margin: 8px auto 12px; aspect-ratio: 1; touch-action: none; }
+.crop canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.crop i { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 999px rgba(9, 10, 13, 0.6), inset 0 0 0 2px var(--ho-white); pointer-events: none; }
+.avcrop input[type=range] { width: 100%; margin-bottom: 12px; accent-color: var(--ho-red); }
+@media (prefers-reduced-motion: reduce) { .ob-bg i, .ob-body.in { animation: none; } .dc-in { transition: none; } }
+body:has(#onboard) #modal { z-index: 70; position: fixed; }   /* Dialoge (Avatar, Land) über der Einrichtung */
+body:has(#onboard) #title, body:has(#onboard) #menubar, body:has(#onboard) #modesel { visibility: hidden; }   /* Einrichtung: nur das Auto im Hintergrund */
+body:has(#pchip:not([hidden])) #title { padding-top: 44px; }   /* Profil-Chip oben links, Logo rückt nach unten */

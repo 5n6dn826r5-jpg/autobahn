@@ -5,9 +5,9 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261216205235';
-import { CARS } from './garage.js?v=20261216205235';
-import { writeSave } from './save.js?v=20261216205235';
+import { vehicleInfo, fullName } from './marken.js?v=20261216211149';
+import { CARS } from './garage.js?v=20261216211149';
+import { writeSave } from './save.js?v=20261216211149';
 
 /** Belohnungen in Credits */
 export const CR = {
@@ -166,7 +166,7 @@ export function carState(save, key) {
 export function buyCar(save, key) {
   const s = carState(save, key);
   if (!s.v.playable || s.owned || s.v.special || !s.kmOk || save.coins < s.v.price) return false;
-  save.coins -= s.v.price;
+  save.coins -= s.v.price; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + s.v.price;
   save.cars.owned.push(key);
   writeSave(save);
   return true;

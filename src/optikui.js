@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261216205235';
-import { selOf } from './save.js?v=20261216205235';
-import { PAINT_PRICE, FINISHES, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261216205235';
+import { optionOf } from './custom.js?v=20261216211149';
+import { selOf } from './save.js?v=20261216211149';
+import { PAINT_PRICE, FINISHES, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261216211149';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -328,7 +328,7 @@ export function createOptikUI(h) {
     if (needsPay()) {
       confirmBuy('Freie Lackwahl', PAINT_PRICE, () => {
         if (cust.paintUnlock || save.coins < PAINT_PRICE) return false;
-        save.coins -= PAINT_PRICE; cust.paintUnlock = true; return true;
+        save.coins -= PAINT_PRICE; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + PAINT_PRICE; cust.paintUnlock = true; return true;
       }, () => { commit(); if (tab === 'lack') syncPaint(); setButton(); });
       return;
     }

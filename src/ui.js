@@ -1,17 +1,19 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216205235';
-import { CARS } from './garage.js?v=20261216205235';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216205235';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216205235';
-import { drawPlate } from './plates.js?v=20261216205235';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261216205235';
-import { NITRO } from './config.js?v=20261216205235';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216205235';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216205235';
-import { vehicleInfo } from './marken.js?v=20261216205235';
-import { createOptikUI } from './optikui.js?v=20261216205235';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216205235';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync } from './online.js?v=20261216205235';
+import { ACTIONS } from './scoring.js?v=20261216211149';
+import { CARS } from './garage.js?v=20261216211149';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216211149';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216211149';
+import { drawPlate } from './plates.js?v=20261216211149';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261216211149';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261216211149';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261216211149';
+import { NITRO } from './config.js?v=20261216211149';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216211149';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216211149';
+import { vehicleInfo } from './marken.js?v=20261216211149';
+import { createOptikUI } from './optikui.js?v=20261216211149';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216211149';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemCode } from './online.js?v=20261216211149';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -49,9 +51,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const avatar = (name, src, cls = '') => (src
-    ? `<span class="av ${cls}"><img src="${esc(src)}" alt=""></span>`
-    : `<span class="av ${cls}"><b>${esc((name || '?').slice(0, 1).toUpperCase())}</b></span>`);
+  // Avatar: eigenes Foto (nur lokal), vorgefertigter Avatar (av:…) oder Initialen – gleicher Stil wie die Fahrerkarte
+  const avatar = (name, src, cls = '') => `<span class="av ${cls}">${avatarMarkup(name, src && (src.startsWith('av:') || src.startsWith('data:image/')) ? src : '')}</span>`;
   const carName = (k) => (k ? vehicleInfo(k).name : '–');
   // Herstellerlogo als kleines Bild (lädt erst, wenn es gebraucht wird)
   const logoImg = (src, cls, size) => (src ? `<img class="${cls}" src="${src}" alt="" width="${size}" height="${size}" decoding="async" loading="lazy">` : '');
@@ -159,7 +160,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   let tuneCar = null, tuneArea = null;   // zuletzt im Tuning gezeigtes Auto und Bereich
   let tuneOsub = null;                  // zuletzt gezeigter Optik-Tab (lack, sticker, extras)
   let tuneReturn = false, ocatStart = null;
-  let plateCar = null;                    // Kennzeichen-Seite bearbeitet das eigene Kennzeichen dieses Autos (sonst das Profil-Kennzeichen)
+  let plateCar = null;                    // (alt) Kennzeichen je Auto – seit dem Fahrerprofil gilt ein persönliches Kennzeichen
+  let plateFrom = 'profil';               // wohin „Abbrechen“ auf der Kennzeichen-Seite zurückführt
   let lbTab = 'week';
 
   // Statistik als Kacheln (eigene oder von anderen aus der Online-Liste)
@@ -267,6 +269,89 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   }
   let leaveHook = null;       // Optik verlassen (Menü zu oder andere Seite): gespeicherten Zustand wiederherstellen
   const runLeave = () => { if (leaveHook) { const f = leaveHook; leaveHook = null; f(); } };
+
+  // ---------- Kennzeichen ändern: Bestätigung mit Vorschau alt/neu, Preis, Guthaben ----------
+  function confirmPlate(np, back) {
+    return new Promise((resolve) => {
+      const cost = nextPlateCost(save.profile.plateChanges), have = save.coins, ok = have >= cost;
+      modal(`<div class="pconf"><h3>${ok ? 'Kennzeichen ändern?' : 'Nicht genug Credits'}</h3>
+          <span class="fl">Bisheriges Kennzeichen</span><canvas width="1024" height="300" id="pcold"></canvas>
+          <span class="fl">Neues Kennzeichen</span><canvas width="1024" height="300" id="pcnew"></canvas>
+          ${ok ? `<dl><dt>Aktuelles Guthaben</dt><dd>${crTxt(have)}</dd><dt>Änderungskosten</dt><dd>${crTxt(cost)}</dd><dt>Verbleibendes Guthaben</dt><dd>${crTxt(have - cost)}</dd><dt>Nächste Änderung</dt><dd>${crTxt(nextPlateCost(save.profile.plateChanges + 1))}</dd></dl>`
+            : `<p class="tuinfo">Für diese Kennzeichenänderung benötigst du ${crTxt(cost)}.<br>Dein Guthaben beträgt ${crTxt(have)}.<br>Dir fehlen noch ${crTxt(cost - have)}.</p>`}
+          <p class="err" id="pcerr" role="alert"></p>
+          <div class="pbtns"><button class="carbtn" id="pcno">Abbrechen</button><button class="carbtn buy" id="pcyes" ${ok ? '' : 'disabled'}>Für ${cost.toLocaleString('de-DE')} CR ändern</button></div></div>`, (c) => {
+        drawPlate(c.querySelector('#pcold'), save.plate);
+        drawPlate(c.querySelector('#pcnew'), np);
+        c.querySelector('#pcno').addEventListener('click', () => { closeModal(); resolve(false); });
+        const yes = c.querySelector('#pcyes');
+        yes.addEventListener('click', async () => {
+          if (yes.disabled) return;
+          yes.disabled = true;                       // mehrfaches Tippen bucht nicht doppelt ab
+          if (navigator.onLine) {
+            try { if (!(await claimPlate(save, np))) { c.querySelector('#pcerr').textContent = 'Dieses Kennzeichen hat schon jemand.'; resolve('Dieses Kennzeichen hat schon jemand.'); return; } } catch { /* offline: später */ }
+          }
+          const r = changePersonalPlate(save, np);
+          if (!r.ok) { c.querySelector('#pcerr').textContent = r.msg; yes.disabled = false; return; }
+          closeModal(); onCar(); refresh(); sound.play('coins', { gain: 0.7 });
+          resolve(true); back();
+        });
+      });
+    });
+  }
+
+  // ---------- Fahrerprofil: Einrichtung, Profil-Chip oben links ----------
+  const chip = el('<button id="pchip" data-ui aria-label="Fahrerprofil öffnen"></button>');
+  $('#title').appendChild(chip);
+  chip.addEventListener('click', () => open('profil'));
+  function renderChip() {
+    const p = save.profile;
+    chip.hidden = !p.setup;
+    chip.innerHTML = `${avatarMarkup(p.name, p.avatar, 'chipav')}<span><b>${esc(p.name)}</b><small>#${esc(p.driverId || '')}</small></span>`;
+  }
+  function onboard() {
+    startOnboarding({
+      stage, save, garage, sound, modal, closeModal,
+      carName: (k) => (CARS.find((c) => c.key === k) || {}).name || k,
+      checkFree: (p) => plateFree(save, p),
+      async claim(p, name) {
+        if (!navigator.onLine) return true;            // offline: Sperre wird beim nächsten Abgleich nachgeholt
+        const was = save.profile.name;
+        try {
+          save.profile.name = name;
+          await pushProfile(save);
+          return (await claimPlate(save, p)) ? true : 'Dieses Kennzeichen hat schon jemand. Bitte ein anderes wählen.';
+        } catch { return true; } finally { save.profile.name = was; }
+      },
+      sync: () => sync(save).catch(() => {}),
+      showCar: () => onCar(),
+      onDone: () => { renderChip(); refresh(); },
+    });
+  }
+
+  // Profil bearbeiten: Name und Bild (kostenlos); interne ID, Fahrer-ID und Fortschritt bleiben gleich
+  function editProfile(done, init = {}) {
+    let av = init.av ?? save.profile.avatar;
+    const nm = init.name ?? save.profile.name;
+    modal(`<div class="pedit"><h3>Profil bearbeiten</h3>
+        <button class="ob-av" id="peav" aria-label="Profilbild wählen">${avatarMarkup(nm, av, 'big')}<span class="cam">+</span></button>
+        ${av ? '<button class="glink" id="pedel">Profilbild entfernen</button>' : ''}
+        <div class="field"><input id="pename" class="pin" maxlength="24" value="${esc(nm)}" placeholder="Dein Spielername"><div class="ob-cnt"><span id="pemsg" role="status"></span><span id="pecnt"></span></div></div>
+        <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn go" id="pesave">Speichern</button></div></div>`, (c) => {
+      const inp = c.querySelector('#pename'), msg = c.querySelector('#pemsg'), btn = c.querySelector('#pesave');
+      const upd = () => { const m = validName(inp.value); msg.textContent = m; btn.disabled = !!m; c.querySelector('#pecnt').textContent = `${[...cleanName(inp.value)].length}/16`; };
+      inp.addEventListener('input', upd); upd();
+      c.querySelector('#pedel')?.addEventListener('click', (e) => { av = ''; c.querySelector('#peav').innerHTML = `${avatarMarkup(inp.value, '', 'big')}<span class="cam">+</span>`; e.target.remove(); });
+      c.querySelector('#peav').addEventListener('click', () => chooseAvatar({ modal, closeModal, name: inp.value, current: av, onPick: (a) => setTimeout(() => editProfile(done, { name: inp.value, av: a }), 0) }));
+      btn.addEventListener('click', () => {
+        if (validName(inp.value)) return;
+        save.profile.name = cleanName(inp.value); save.profile.avatar = av;
+        writeSave(save); renderChip(); closeModal(); sound.play('exit', { gain: 0.6 });
+        sync(save).catch(() => {});
+        done();
+      });
+    });
+  }
 
   const screens = {
     garage: {
@@ -491,14 +576,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           garage.hold = false;
           const sub = `${tabs}<div class="chips tusub2">${SHOP_CATS.filter((c) => c.key === 'tint' || c.key === 'glow').map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}<button data-o="plate" class="${ocat === 'plate' ? 'on' : ''}">Kennzeichen</button></div>`;
           if (ocat === 'plate') {
-            const own = !!(t.plateBought && t.plate);
-            tb.innerHTML = `${sub}<canvas class="tuplate" id="tuplate" width="1024" height="228" aria-label="Kennzeichen dieses Autos"></canvas>
-              <div class="chips tusub2">${t.plateBought ? `<button data-pl="profil" class="${own ? '' : 'on'}">Profil-Kennzeichen</button><button data-pl="eigen" class="${own ? 'on' : ''}">Eigenes</button>` : ''}</div>
-              <div class="carname small" id="optname">${own ? 'Eigenes Kennzeichen für dieses Auto' : 'Dein Profil-Kennzeichen'}</div>`;
-            drawPlate(tb.querySelector('#tuplate'), plateOf(save, car.key));
-            if (t.plateBought) { btn.textContent = own ? 'Kennzeichen bearbeiten' : 'Eigenes Kennzeichen anlegen'; btn.classList.add('go'); }
-            else if (save.coins < priceOf('plate')) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(priceOf('plate') - save.coins)}`; btn.disabled = true; }
-            else { btn.innerHTML = `Eigenes Kennzeichen · ${crTxt(priceOf('plate'))}`; btn.classList.add('buy'); }
+            // ein persönliches Kennzeichen für alle eigenen Autos (Fahrerprofil); Format passt sich am Auto an
+            tb.innerHTML = `${sub}<canvas class="tuplate" id="tuplate" width="1024" height="228" aria-label="Dein persönliches Kennzeichen"></canvas>
+              <div class="carname small" id="optname">Dein persönliches Kennzeichen – gilt für alle deine Autos</div>`;
+            drawPlate(tb.querySelector('#tuplate'), save.plate);
+            btn.textContent = 'Kennzeichen ändern'; btn.classList.add('go');
             fit3d(body);
             return;
           }
@@ -553,7 +635,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             // Nitro-Kanister (gelten für alle Autos), sofort gekauft wie bisher
             const n = Number(pk.dataset.pack), price = n > 1 ? NITRO.packPrice : NITRO.price;
             if (save.coins < price) { sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
-            save.coins -= price;
+            save.coins -= price; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + price;
             save.nitro = (save.nitro || 0) + n;
             writeSave(save);
             sound.play('coins');
@@ -595,8 +677,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             return;
           }
           if (ocat === 'plate') {
-            if (!t.plateBought) { if (!buyPlate(save, car.key)) return; sound.play('coins'); refresh(); }
-            plateCar = car.key;
+            plateFrom = 'tuning';
             open('plate');
             return;
           }
@@ -611,7 +692,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               m.querySelector('[data-buy]').addEventListener('click', () => {
                 closeModal();
                 if (save.coins < price || slot.owned.includes(item)) return;
-                save.coins -= price; slot.owned.push(item); slot.sel = item;
+                save.coins -= price; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + price; slot.owned.push(item); slot.sel = item;
                 writeSave(save); sound.play('coins');
                 refresh(); apply(); render();
               });
@@ -642,38 +723,22 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     },
     plate: {
       title: 'Kennzeichen',
-      body() { return plateBody({ forCar: plateCar }); },
+      body() { return plateBody({}); },
       bind(body) {
-        // eigenes Kennzeichen eines Autos (aus dem Tuning) oder das Profil-Kennzeichen
-        const forCar = plateCar;
-        const cur = forCar ? plateOf(save, forCar) : save.plate;
-        const back = () => { if (forCar) { tuneReturn = true; open('tuning'); } else open('profil'); };
+        const back = () => { if (plateFrom === 'tuning') { tuneReturn = true; open('tuning'); } else open('profil'); };
         bindPlateEditor({
-          body, cur, forCar, modal, closeModal, sound, garage,
-          freeNote: save.profile.name ? 'Jedes Kennzeichen gibt es nur einmal: vergebene sind gesperrt.' : 'Lege im Profil einen Namen an, dann wird dein Kennzeichen für dich gesperrt.',
-          checkFree: forCar ? null : (p) => plateFree(save, p),
+          body, cur: save.plate, modal, closeModal, sound, garage,
+          hint: `<p class="note pcost">Nächste Kennzeichenänderung: <b>${crTxt(nextPlateCost(save.profile.plateChanges))}</b>. Ausprobieren, Zufall und ein anderes Schildformat sind kostenlos.</p>`,
+          freeNote: 'Jedes Kennzeichen gibt es nur einmal: vergebene sind gesperrt.',
+          checkFree: (p) => plateFree(save, p),
           onCancel: back,
           async onSave(p) {
-            if (forCar) {
-              // nur lokal am Auto; online bleibt das Profil-Kennzeichen
-              const tt = tuneOf(save, forCar);
-              if (!tt.plateBought) return false;
-              tt.plate = { ...p };
-              writeSave(save);
-              if (forCar === save.cars.selected) onCar();
-              sound.play('exit', { gain: 0.6 });
-              back();
-              return true;
+            if (isFormatOnly(save.plate, p)) {              // nur anderes Format: kostenlos
+              const r = changePersonalPlate(save, p);
+              if (r.ok) { onCar(); sound.play('exit', { gain: 0.6 }); back(); }
+              return r.ok || r.msg;
             }
-            if (save.profile.name && navigator.onLine) {
-              try { if (!(await claimPlate(save, p))) return 'Dieses Kennzeichen hat schon jemand.'; } catch { /* offline: wird später gesichert */ }
-            }
-            save.plate = { ...p };
-            writeSave(save);
-            onCar();
-            sound.play('exit', { gain: 0.6 });
-            open('plate');
-            return true;
+            return confirmPlate(p, back);
           },
         });
       },
@@ -745,7 +810,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           try {
             const list = await board(t);
             if (id !== req) return;
-            lb.innerHTML = list.length ? list.map((r, i) => `<li class="${r.player === save.profile.pid ? 'me' : ''}" data-p="${esc(r.player)}">
+            lb.innerHTML = list.length ? list.map((r, i) => `<li class="${(r.driver_id ? r.driver_id === save.profile.driverId : r.player === save.profile.pid) ? 'me' : ''}" data-p="${esc(r.driver_id || r.player)}">
                 <span class="rk">${i + 1}</span>${avatar(r.name, r.avatar, 'sm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
                 <span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
               : `<li class="empty">${t === 'week' ? 'Diese Woche ist noch niemand gefahren – sei der Erste!' : 'Noch keine Einträge – sei der Erste!'}</li>`;
@@ -769,60 +834,57 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       },
     },
     profil: {
-      title: 'Profil',
+      title: 'Fahrerprofil',
       body() {
-        const p = save.profile;
-        return `<div class="scroll prof">
-            <div class="phead">
-              <button class="avbtn" id="pav" aria-label="Profilbild wählen">${avatar(p.name, p.avatar, 'big')}<span class="cam">${svg('camera', 16)}</span></button>
-              <input type="file" id="pfile" accept="image/*" hidden>
-              <div class="pfield"><label class="fl" for="pname">Name</label>
-                <input id="pname" class="pin" maxlength="16" autocomplete="nickname" placeholder="z. B. Mert" value="${esc(p.name)}"></div>
-            </div>
-            ${p.avatar ? '<button class="glink" id="pavdel">Bild entfernen</button>' : ''}
-            <button class="carbtn go wide" id="psaveprof">Speichern</button>
-            <p class="err" id="pmsg" role="status"></p>
-            <div class="pplate"><canvas id="pplatec" width="512" height="114" aria-label="Dein Kennzeichen"></canvas>
-              <button class="carbtn" id="pplatebtn">${svg('plate', 18)}Kennzeichen ändern</button></div>
-            <h3 class="th">Statistik</h3>
-            ${statsHTML(localStats(), save.best)}
+        const st = save.stats, km = (m) => `${(Math.round((m || 0) / 100) / 10).toLocaleString('de-DE')} km`;
+        const since = save.profile.statsFrom ? `seit ${monthYear(save.profile.statsFrom)}` : 'ab jetzt';
+        const playable = CARS.filter((c) => c.model);
+        const cm = Object.entries(save.career?.carMeters || {}).sort((a, b) => b[1] - a[1])[0];
+        const name = (k) => (CARS.find((c) => c.key === k) || {}).name || k;
+        const row = (k, v, note) => `<div class="srow"><span>${k}</span><b>${v}</b>${note ? `<small>${note}</small>` : ''}</div>`;
+        const mins = Math.round((st.playTime || 0) / 60);
+        return `<div class="scroll prof2">
+            ${cardHTML(save)}
+            <div class="pbtns"><button class="carbtn" id="pedit">Profil bearbeiten</button><button class="carbtn" id="pplatebtn">Kennzeichen ändern</button></div>
+            <button class="carbtn wide alt" id="pcopy">Fahrer-ID #${esc(save.profile.driverId)} kopieren</button>
+            <h3 class="th">Fahrstatistiken</h3>
+            ${row('Gefahrene Kilometer', km(st.meters))}${row('Fahrten', (st.runs || 0).toLocaleString('de-DE'))}
+            ${row('Höchstgeschwindigkeit', `${Math.round(st.topSpeed || 0)} km/h`)}${row('Längste Fahrt', km(st.bestMeters))}
+            ${row('Highscore', Math.round(save.best || 0).toLocaleString('de-DE'))}
+            ${row('Knappe Überholmanöver', ((st.knapp || 0) + (st.haarscharf || 0)).toLocaleString('de-DE'))}
+            ${row('Überholte Fahrzeuge', '–', 'wird bisher nicht erfasst')}
+            ${row('Spielzeit', mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`)}
+            <h3 class="th">Fahrzeuge</h3>
+            ${row('Eigene Fahrzeuge', `${save.cars.owned.length} von ${playable.length}`)}
+            <div class="sbar"><i style="width:${Math.round(100 * save.cars.owned.length / Math.max(1, playable.length))}%"></i></div>
+            ${row('Meistgefahren', cm ? esc(name(cm[0])) : '–', cm ? km(cm[1]) : '')}
+            ${row('Ausgewählt', esc(name(save.cars.selected)))}
+            <h3 class="th">Credits</h3>
+            ${row('Insgesamt verdient', crTxt(st.coinsEarned || 0))}${row('Insgesamt ausgegeben', crTxt(st.coinsSpent || 0), since)}
+            ${row('Aktuelles Guthaben', crTxt(save.coins))}
+            <h3 class="th">Geschenkcode</h3>
+            <div class="field two gcode"><input id="gcode" class="pin" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"><button class="carbtn go" id="gredeem">Einlösen</button></div>
+            <p class="err" id="gmsg" role="status"></p>
             <button class="carbtn wide alt" id="psettings">${svg('settings', 18)}Einstellungen</button>
           </div>`;
       },
       bind(body) {
-        drawPlate(body.querySelector('#pplatec'), save.plate);
-        const name = body.querySelector('#pname'), msg = body.querySelector('#pmsg');
-        const file = body.querySelector('#pfile');
-        let pendingAv = null;
-        body.querySelector('#pav').addEventListener('click', () => file.click());
-        file.addEventListener('change', async () => {
-          const f = file.files && file.files[0];
-          if (!f) return;
-          try {
-            pendingAv = await shrinkImage(f);
-            body.querySelector('#pav').innerHTML = `${avatar(name.value, pendingAv, 'big')}<span class="cam">${svg('camera', 16)}</span>`;
-            msg.textContent = 'Bild gewählt – jetzt speichern';
-          } catch { msg.textContent = 'Das Bild konnte nicht geladen werden.'; }
-        });
-        const del = body.querySelector('#pavdel');
-        if (del) del.addEventListener('click', () => { pendingAv = ''; body.querySelector('#pav').innerHTML = `${avatar(name.value, '', 'big')}<span class="cam">${svg('camera', 16)}</span>`; del.remove(); msg.textContent = 'Bild entfernt – jetzt speichern'; });
-        body.querySelector('#psaveprof').addEventListener('click', async () => {
-          const n = name.value.trim().replace(/\s+/g, ' ');
-          if (n.length < 2) { msg.textContent = 'Der Name braucht mindestens 2 Zeichen.'; return; }
-          if (!/^[\p{L}\p{N} ._-]+$/u.test(n)) { msg.textContent = 'Bitte nur Buchstaben, Zahlen, Leerzeichen, Punkt, Strich.'; return; }
-          save.profile.name = n;
-          if (pendingAv !== null) save.profile.avatar = pendingAv;
-          writeSave(save);
-          sound.play('exit', { gain: 0.6 });
-          msg.textContent = 'Gespeichert';
-          try {
-            await pushProfile(save);
-            await sync(save);
-            msg.textContent = 'Gespeichert – du bist in der Online-Bestenliste';
-          } catch { msg.textContent = 'Gespeichert – wird hochgeladen, sobald du online bist'; }
-        });
-        body.querySelector('#pplatebtn').addEventListener('click', () => { plateCar = null; open('plate'); });
+        fillCard(body, save.plate);
+        body.querySelector('#pplatebtn').addEventListener('click', () => { plateFrom = 'profil'; open('plate'); });
         body.querySelector('#psettings').addEventListener('click', () => open('settings'));
+        body.querySelector('#pcopy').addEventListener('click', async (e) => {
+          try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = 'Fahrer-ID kopiert ✓'; } catch { e.target.textContent = `Fahrer-ID: ${save.profile.driverId}`; }
+        });
+        body.querySelector('#pedit').addEventListener('click', () => editProfile(() => open('profil')));
+        const gbtn = body.querySelector('#gredeem'), gmsg = body.querySelector('#gmsg');
+        gbtn.addEventListener('click', async () => {
+          const code = body.querySelector('#gcode').value.trim();
+          if (!code || gbtn.disabled) return;
+          gbtn.disabled = true; gmsg.textContent = 'Wird geprüft …';
+          const r = await redeemCode(save, code);
+          gmsg.textContent = r.msg; gbtn.disabled = false;
+          if (r.ok) { sound.play('coins', { gain: 0.8 }); refresh(); }
+        });
       },
     },
     settings: {
@@ -991,5 +1053,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   }
   refresh();
 
-  return { showIdle, refresh, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
+  renderChip();
+  return { onboard, renderChip, showIdle, refresh, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
 }
