@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217001229';
-import { randomPlate } from './plates.js?v=20261217001229';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217001229';
-import { repairCar } from './damage.js?v=20261217001229';
-import { laneX } from './world.js?v=20261217001229';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217001229';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261217001229';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217001655';
+import { randomPlate } from './plates.js?v=20261217001655';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217001655';
+import { repairCar } from './damage.js?v=20261217001655';
+import { laneX } from './world.js?v=20261217001655';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217001655';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261217001655';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -424,8 +424,18 @@ export class Traffic {
     } else {
       // gerade abgefangen: neuer Verkehr setzt nah vor dir ein (nicht erst weit vorn im Dunst), damit du sofort wieder ausweichen musst
       if (this.kvHeld && !hold && kv) {
-        const near = 55 + ps * 0.55;
-        if (this.lastRowZ < -near) { this.lastRowZ = -near; this.laneLast = [null, null, null]; }
+        // Autos, die Platz gemacht haben, fahren sofort wieder normal (du holst sie ein) – sie sind der erste Verkehr
+        let far = -(55 + ps * 0.55);
+        this.laneLast = [null, null, null];
+        for (const e of this.cars) {
+          if (!e.kvPull || e.dir === -1 || e.hit || e.z >= 0) continue;
+          e.speed = this.speed; e.kvPull = false; e.kvBrake = false;
+          const l = Math.max(0, Math.min(ROAD.lanes - 1, Math.round(e.x / ROAD.laneWidth + (ROAD.lanes - 1) / 2)));
+          if (!this.laneLast[l] || e.z < this.laneLast[l].z) this.laneLast[l] = { z: e.z, half: e.len / 2 };
+          far = Math.min(far, e.z);
+        }
+        // neue Reihen direkt dahinter, nicht erst weit vorn
+        if (this.lastRowZ < far) this.lastRowZ = far;
       }
       this.kvHeld = !!hold;
       if (hold) this.lastRowZ = Math.min(this.lastRowZ, -this.aheadNow + this.lastHalf + 29);
@@ -433,7 +443,7 @@ export class Traffic {
         while (this.lastRowZ - this.lastHalf - 30 > -this.aheadNow) {
           this.spawnNext(ctx);
           // Wiederaufbau: erst größere Abstände, dann normal
-          if (kv && (kv.phase === 'rebuild' || kv.phase === 'free')) this.lastRowZ -= 25 * (1 - kv.k);
+
         }
       }
       if (ctx.allowChanger && ctx.spawning && !hold) this.planChanges(dt, ctx, rel);
