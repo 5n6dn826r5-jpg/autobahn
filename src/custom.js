@@ -1,7 +1,7 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor } from './cars.js?v=20261216213745';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216213745';
+import { recolor } from './cars.js?v=20261216222044';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261216222044';
 
 export const SHOP_CATS = [
   {

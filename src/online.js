@@ -2,18 +2,18 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261216213745';
-import { publicAvatar } from './profile.js?v=20261216213745';
-import { CARS } from './garage.js?v=20261216213745';
-import { weekKey } from './missions.js?v=20261216213745';
+import { writeSave } from './save.js?v=20261216222044';
+import { publicAvatar } from './profile.js?v=20261216222044';
+import { CARS } from './garage.js?v=20261216222044';
+import { weekKey } from './missions.js?v=20261216222044';
 
 const SB_URL = 'https://wzxwssutpvlzlkohkypy.supabase.co';
 const KEY = 'sb_publishable_5T8P3V4ggpwTPR30UnQQqQ_Cacz3imq';
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261216213745';
-import { plateKey } from './platecore.js?v=20261216213745';
+export { plateKey } from './platecore.js?v=20261216222044';
+import { plateKey } from './platecore.js?v=20261216222044';
 
 async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
