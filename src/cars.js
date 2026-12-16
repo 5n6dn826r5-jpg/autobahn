@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216033758';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216033758';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261216120050';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216120050';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,8 +27,9 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261216033758';
-import { drawPlate, randomPlate } from './plates.js?v=20261216033758';
+import { buildBody } from './carbody.js?v=20261216120050';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261216120050';
+import { drawPlate, randomPlate } from './plates.js?v=20261216120050';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -550,10 +551,19 @@ function buildTemplate(typeName) {
   return { merged, len: L, wid: W, platePos: [0, plateY, rearZ(plateY) + 0.0215], pipes };
 }
 
+// Ersatzform, solange ein Blender-Modell lädt oder nicht geladen werden konnte (nur für Autos ohne eigenes Code-Modell)
+const FALLBACK = { rs3: 'golf', m3e46csl: 'm3', r34: 'gtr', cls63: 'gt63', m4f82: 'm3', m5f90: 'e60', r8: 'gt3rs', f812: 'aventador', multipla: 'kombi', m3e30: 'm3' };
+/** Wird dieses Auto gerade mit dem Blender-Modell gebaut? */
+export const usesModel = (typeName) => !!modelReady(typeName);
+export { hasModel };
+
 /** Baut ein Auto. Gibt { group, body, len, wid, ... } zurück. */
 export function buildCar(typeName, color) {
-  if (!templates.has(typeName)) templates.set(typeName, buildTemplate(typeName));
-  const tpl = templates.get(typeName);
+  // Blender-Modell (GLB), sobald geladen; sonst das Code-Modell bzw. eine Ersatzform
+  const glb = !!modelReady(typeName);
+  const tkey = glb ? `glb:${typeName}` : (CAR_TYPES[typeName] ? typeName : FALLBACK[typeName] || 'sedan');
+  if (!templates.has(tkey)) templates.set(tkey, glb ? glbTemplate(typeName) : buildTemplate(tkey));
+  const tpl = templates.get(tkey);
   const g = new THREE.Group();
   const body = new THREE.Group();   // kippt beim Spurwechsel, Schatten bleibt am Boden
   g.add(body);
@@ -563,7 +573,7 @@ export function buildCar(typeName, color) {
     let m;
     if (key === 'paint') m = paint(color);
     else if (key === 'blinkL' || key === 'blinkR') m = MATS.blinkOff();
-    else m = MATS[key]();
+    else m = MATS[key] ? MATS[key]() : glbMaterial(tpl.glb, key);
     const mesh = new THREE.Mesh(geo, m);
     mesh.castShadow = key === 'paint' || key === 'glass' || key === 'tire';
     meshes[key] = mesh;
@@ -576,9 +586,10 @@ export function buildCar(typeName, color) {
   sh.renderOrder = 1;
   g.add(sh);
 
-  const car = { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes, pipes: tpl.pipes };
+  const car = { group: g, body, len: tpl.len, wid: tpl.wid, type: typeName, meshes, pipes: tpl.pipes, glb: !!tpl.glb };
   attachPlate(car, tpl.platePos);
-  if (CAR_TYPES[typeName].popups) attachPopups(car, CAR_TYPES[typeName], color);
+  const ct = CAR_TYPES[tkey];
+  if (ct && ct.popups) attachPopups(car, ct, color);
   return car;
 }
 

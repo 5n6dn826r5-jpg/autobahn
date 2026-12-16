@@ -5,8 +5,8 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { CARS } from './garage.js?v=20261216033758';
-import { writeSave } from './save.js?v=20261216033758';
+import { CARS } from './garage.js?v=20261216120050';
+import { writeSave } from './save.js?v=20261216120050';
 
 /** Belohnungen in Credits */
 export const CR = {
@@ -187,7 +187,12 @@ export function setWish(save, key) {
 export function checkSpecials(save) {
   const done = [];
   for (const v of VEHICLES) {
-    if (!v.special || save.career.specialDone[v.key]) continue;
+    if (!v.special) continue;
+    if (save.career.specialDone[v.key]) {
+      // früher erfüllt, als das Auto noch ein Platzhalter war: jetzt eingebaut -> nachträglich freischalten
+      if (v.playable && !save.cars.owned.includes(v.key)) save.cars.owned.push(v.key);
+      continue;
+    }
     if (v.special.value(save.career) < v.special.goal) continue;
     save.career.specialDone[v.key] = Date.now();
     if (v.playable && !save.cars.owned.includes(v.key)) save.cars.owned.push(v.key);

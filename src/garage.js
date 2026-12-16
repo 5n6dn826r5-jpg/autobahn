@@ -1,8 +1,9 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { lowerCar } from './tuning.js?v=20261216033758';
+import { lowerCar } from './tuning.js?v=20261216120050';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro } from './cars.js?v=20261216033758';
-import { applyCustom } from './custom.js?v=20261216033758';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261216120050';
+import { loadModel } from './glbcar.js?v=20261216120050';
+import { applyCustom } from './custom.js?v=20261216120050';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -21,6 +22,17 @@ export const CARS = [
   { key: 'gtr', name: 'Nissan GT-R R35', variant: 'Nismo', ps: 600, t100: 2.8, vmax: 315, tacho: 340, price: 14000, shape: 'gtr', model: true, paint: 'silber' },
   { key: 'hellcat', name: 'Dodge Challenger Hellcat', variant: 'SRT Redeye', ps: 808, t100: 3.6, vmax: 327, tacho: 360, price: 17000, shape: 'hellcat', model: true, paint: 'violett' },
   { key: 'aventador', name: 'Lamborghini Aventador', variant: 'LP 780-4 Ultimae', ps: 780, t100: 2.8, vmax: 355, tacho: 400, price: 20000, shape: 'aventador', model: true, paint: 'orange' },
+  // Blender-Modelle (models/cars); Fahrleistungen der stärksten Serienversion
+  { key: 'rs3', name: 'Audi RS3', variant: 'Sportback 8Y', ps: 400, t100: 3.8, vmax: 290, tacho: 320, price: 12000, shape: 'rs3', model: true, paint: 'gruen' },
+  { key: 'm3e46csl', name: 'BMW M3 CSL', variant: 'E46', ps: 360, t100: 4.9, vmax: 250, tacho: 300, price: 20000, shape: 'm3e46csl', model: true, paint: 'silber' },
+  { key: 'r34', name: 'Nissan Skyline GT-R', variant: 'R34 · V-Spec', ps: 280, t100: 4.9, vmax: 250, tacho: 300, price: 60000, shape: 'r34', model: true, paint: 'blau' },
+  { key: 'cls63', name: 'Mercedes CLS 63 AMG', variant: 'S 4MATIC · C218', ps: 585, t100: 3.6, vmax: 300, tacho: 330, price: 75000, shape: 'cls63', model: true, paint: 'weiss' },
+  { key: 'm4f82', name: 'BMW M4 Competition', variant: 'F82', ps: 450, t100: 4.0, vmax: 280, tacho: 330, price: 110000, shape: 'm4f82', model: true, paint: 'gelb' },
+  { key: 'm5f90', name: 'BMW M5 Competition', variant: 'F90 · LCI', ps: 625, t100: 3.3, vmax: 305, tacho: 330, price: 185000, shape: 'm5f90', model: true, paint: 'petrol' },
+  { key: 'r8', name: 'Audi R8 V10', variant: 'performance quattro', ps: 620, t100: 3.1, vmax: 331, tacho: 360, price: 245000, shape: 'r8', model: true, paint: 'rot' },
+  { key: 'f812', name: 'Ferrari 812 Superfast', variant: 'V12', ps: 800, t100: 2.9, vmax: 340, tacho: 360, price: 330000, shape: 'f812', model: true, paint: 'rot' },
+  { key: 'multipla', name: 'Fiat Multipla', variant: '1.9 Multijet 120 · Facelift', ps: 120, t100: 12.1, vmax: 178, tacho: 220, price: 0, shape: 'multipla', model: true, paint: 'babyblau' },
+  { key: 'm3e30', name: 'BMW M3', variant: 'E30 · Sport Evolution', ps: 238, t100: 6.5, vmax: 248, tacho: 280, price: 0, shape: 'm3e30', model: true, paint: 'weiss' },
 ];
 export const carByKey = (k) => CARS.find((c) => c.key === k) || CARS[0];
 
@@ -130,7 +142,14 @@ export class Garage {
     if (i === this.index && !force) { if (sel) this.preview(sel); if (plate) this.setPlate(plate); return; }
     this.index = i;
     const c = CARS[i];
+    this.last = { sel, plate };
     if (this.car) this.table.remove(this.car.group);
+    // Blender-Modell noch nicht geladen: Drehscheibe kurz leer, dann erscheint das Auto
+    if (hasModel(c.shape) && !usesModel(c.shape)) {
+      this.car = null;
+      loadModel(c.shape).then(() => { if (this.index === i) { this.index = -1; this.show(i, dir, this.last.sel, this.last.plate, true); } });
+      return;
+    }
     const car = buildCar(c.shape, 0x3a3f46);
     if (c.model && sel) applyCustom(car, sel);
     if (plate) setPlate(car, plate);
@@ -144,6 +163,7 @@ export class Garage {
       car.body.scale.set(1.03, 1.02, 1.02);
     }
     this.car = car;
+    if (this.lowerM) lowerCar(car, this.lowerM);
     this.popT = 0;
     this.table.add(car.group);
     this.radius = car.len / 2 + 0.5;
@@ -167,7 +187,7 @@ export class Garage {
   setPlate(p) { if (this.car) setPlate(this.car, p); }
 
   /** Tieferlegung (Tuning: Federung) auf der Drehscheibe zeigen */
-  lower(m) { if (this.car && this.index >= 0 && CARS[this.index].model) lowerCar(this.car, m); }
+  lower(m) { this.lowerM = m; if (this.car && this.index >= 0 && CARS[this.index].model) lowerCar(this.car, m); }
 
   /** Tuning: Nitro-Flammen an den Endrohren zeigen */
   nitroPreview(on) {

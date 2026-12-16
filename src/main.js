@@ -1,36 +1,37 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216033758';
-import { vfOf } from './ghost.js?v=20261216033758';
-import { createWorld, laneX } from './world.js?v=20261216033758';
-import { Player } from './player.js?v=20261216033758';
-import { Traffic } from './traffic.js?v=20261216033758';
-import { ChaseCamera } from './camera.js?v=20261216033758';
-import { createInput } from './input.js?v=20261216033758';
-import { Features } from './features.js?v=20261216033758';
-import { Score } from './scoring.js?v=20261216033758';
-import { Police } from './police.js?v=20261216033758';
-import { Particles } from './particles.js?v=20261216033758';
-import { damageCar, repairCar } from './damage.js?v=20261216033758';
-import { RAIL_INNER } from './world.js?v=20261216033758';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216033758';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216033758';
-import { createAdmin } from './admin.js?v=20261216033758';
-import { applyCustom } from './custom.js?v=20261216033758';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro } from './cars.js?v=20261216033758';
-import { ShoulderEvents } from './shoulder.js?v=20261216033758';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216033758';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216033758';
-import { finishRun, refreshMissions } from './missions.js?v=20261216033758';
-import { sync as onlineSync, pushScore } from './online.js?v=20261216033758';
-import { Tacho } from './tacho.js?v=20261216033758';
-import { Weather } from './weather.js?v=20261216033758';
-import { createUI } from './ui.js?v=20261216033758';
-import { Overlay } from './overlay.js?v=20261216033758';
-import { Skidmarks } from './skidmarks.js?v=20261216033758';
-import { Garage, carByKey } from './garage.js?v=20261216033758';
-import { Sound } from './audio.js?v=20261216033758';
-import { Music } from './music.js?v=20261216033758';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216120050';
+import { vfOf } from './ghost.js?v=20261216120050';
+import { createWorld, laneX } from './world.js?v=20261216120050';
+import { Player } from './player.js?v=20261216120050';
+import { Traffic } from './traffic.js?v=20261216120050';
+import { ChaseCamera } from './camera.js?v=20261216120050';
+import { createInput } from './input.js?v=20261216120050';
+import { Features } from './features.js?v=20261216120050';
+import { Score } from './scoring.js?v=20261216120050';
+import { Police } from './police.js?v=20261216120050';
+import { Particles } from './particles.js?v=20261216120050';
+import { damageCar, repairCar } from './damage.js?v=20261216120050';
+import { RAIL_INNER } from './world.js?v=20261216120050';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216120050';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216120050';
+import { createAdmin } from './admin.js?v=20261216120050';
+import { applyCustom } from './custom.js?v=20261216120050';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216120050';
+import { ShoulderEvents } from './shoulder.js?v=20261216120050';
+import { loadModel } from './glbcar.js?v=20261216120050';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216120050';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216120050';
+import { finishRun, refreshMissions } from './missions.js?v=20261216120050';
+import { sync as onlineSync, pushScore } from './online.js?v=20261216120050';
+import { Tacho } from './tacho.js?v=20261216120050';
+import { Weather } from './weather.js?v=20261216120050';
+import { createUI } from './ui.js?v=20261216120050';
+import { Overlay } from './overlay.js?v=20261216120050';
+import { Skidmarks } from './skidmarks.js?v=20261216120050';
+import { Garage, carByKey } from './garage.js?v=20261216120050';
+import { Sound } from './audio.js?v=20261216120050';
+import { Music } from './music.js?v=20261216120050';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -84,6 +85,7 @@ const save = loadSave();
 // Karriere (Credits, Kilometer, Sonderaufgaben) auf Stand bringen; Platzhalter sind nie im Besitz oder ausgewählt
 save.career = migrateCareer(save.career, save);
 initCareer(save);
+checkSpecials(save);    // schon erfüllte Sonderaufgaben: jetzt eingebaute Autos freischalten
 writeSave(save);
 const credits = new RunCredits(save);
 let creditSaveT = 0;
@@ -111,8 +113,22 @@ function applyPlayerCar() {
   state.car = tc;
   state.vmax = tc.vmax;
   tacho.setCar(tc);
+  // Blender-Modell lädt noch: sobald es da ist, das Auto im Menü austauschen (nie mitten in der Fahrt)
+  if (hasModel(c.shape) && !usesModel(c.shape)) {
+    loadModel(c.shape).then((ok) => {
+      if (!ok || save.cars.selected !== c.key) return;
+      if (state.mode === 'idle') applyPlayerCar(); else state.carSwapPending = true;
+    });
+  }
 }
-loadSignFont().then(() => { applyPlayerCar(); requestAnimationFrame(prewarm); });
+// Start: Schrift und das Modell deines Autos laden (höchstens 6 s warten, sonst Ersatzmodell, das später getauscht wird)
+const firstModel = Promise.race([loadModel(carByKey(save.cars.selected).shape), new Promise((r) => setTimeout(r, 6000))]);
+Promise.all([loadSignFont(), firstModel]).then(() => { applyPlayerCar(); requestAnimationFrame(prewarm); });
+// danach im Hintergrund die Modelle deiner anderen Autos holen (nacheinander, damit das Netz frei bleibt)
+setTimeout(() => {
+  let chain = Promise.resolve();
+  for (const k of save.cars.owned) chain = chain.then(() => loadModel(carByKey(k).shape));
+}, 5000);
 refreshMissions(save);
 // Tagesbelohnung anbieten (nicht über der Installationsseite) und online abgleichen
 setTimeout(() => { if (state.mode === 'idle' && !document.getElementById('gate')) ui.showDaily(); }, 1600);
@@ -411,6 +427,7 @@ function updatePolice(dt) {
 
 function toIdle() {
   stage.classList.remove('running');
+  if (state.carSwapPending) { state.carSwapPending = false; applyPlayerCar(); }
   state.paused = false;
   $('#pause').classList.remove('show');
   $('#countdown').classList.remove('show');
