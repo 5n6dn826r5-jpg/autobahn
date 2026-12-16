@@ -1,8 +1,8 @@
 // Spielstand im Browser-Speicher: Rekord, Münzen, beste Runden, Einstellungen.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261216011632';
-import { defaultCustom } from './custom.js?v=20261216011632';
+import { randomPlate } from './plates.js?v=20261216012315';
+import { defaultCustom } from './custom.js?v=20261216012315';
 
 const KEY = 'autobahn.save';
 const VERSION = 2;          // 2: Kennzeichen, Autos, Optik je Auto

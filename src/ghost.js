@@ -9,9 +9,9 @@
 //   Reaktionszeit und Querbewegung noch durch alle Autos kommst, die dir bis dahin begegnen.
 //   Geht das nicht, kommt das Auto in eine andere Spur oder fällt weg.
 // - In derselben Spur holt ein schnelleres Auto nie ein langsameres ein, es gibt keine Spurwechsel.
-import { ROAD, GHOST, kmh } from './config.js?v=20261216011632';
-import { TRAFFIC_TYPES } from './cars.js?v=20261216011632';
-import { laneX } from './world.js?v=20261216011632';
+import { ROAD, GHOST, kmh } from './config.js?v=20261216012315';
+import { TRAFFIC_TYPES } from './cars.js?v=20261216012315';
+import { laneX } from './world.js?v=20261216012315';
 
 /** Geschwindigkeit in deiner Fahrtrichtung (Gegenverkehr negativ) */
 export const vfOf = (e) => (e.dir === -1 ? -e.speed : e.speed);
@@ -89,11 +89,11 @@ export class GhostSpawner {
   plan() {
     const L = this.level(this.t);
     const calm = this.calm;
-    const gap = L.gap * (calm ? GHOST.calmFactor : 1) * (0.85 + Math.random() * 0.4);
+    const gap = L.gap * (calm ? GHOST.calmFactor : 1) * (0.7 + Math.random() * 0.6);   // unregelmäßig, damit es verteilt wirkt
     const lanes = [0, 1, 2];
     const other = (l) => pick(lanes.filter((x) => x !== l));
     const single = () => {
-      const w = lanes.map((l) => (l === this.lastLane ? 0.45 : 1));
+      const w = lanes.map((l) => (l === this.lastLane ? 0.3 : 1));   // über alle Spuren verteilt
       let x = Math.random() * w.reduce((s, v) => s + v, 0), l = 0;
       while (l < 2 && x > w[l]) { x -= w[l]; l++; }
       return l;
@@ -124,7 +124,7 @@ export class GhostSpawner {
     } else if (Math.random() < L.two) {
       // zwei nebeneinander: eine Lücke
       const free = single();
-      items = lanes.filter((l) => l !== free).map((l, i) => car(l, i === 0 ? gap : 0));
+      items = lanes.filter((l) => l !== free).map((l, i) => car(l, i === 0 ? gap : Math.random() * 0.14));   // leicht versetzt statt in Reihe
     } else items = [car(single(), gap)];
     this.queue.push(...items);
   }

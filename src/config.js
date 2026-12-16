@@ -74,14 +74,14 @@ export const TRAFFIC = {
 // Anteil Zweiergruppen, Tempo-Streuung (km/h), LKW-Anteil, Anteil besonderer Muster (versetzt, Slalom, Kolonne)
 export const GHOST = {
   curve: [
-    [0,   2.3,  0,    0,  0,    0],
-    [15,  1.55, 0.16, 10, 0.04, 0.1],
-    [30,  1.12, 0.32, 22, 0.08, 0.25],
-    [60,  0.82, 0.46, 32, 0.1,  0.35],
-    [120, 0.62, 0.56, 40, 0.12, 0.4],
-    [240, 0.52, 0.6,  44, 0.12, 0.42],   // Obergrenze
+    [0,   1.35, 0.14, 8,  0.03, 0.12],
+    [10,  0.98, 0.3,  18, 0.06, 0.25],
+    [25,  0.74, 0.42, 28, 0.08, 0.35],
+    [45,  0.58, 0.52, 36, 0.1,  0.4],
+    [80,  0.48, 0.58, 42, 0.12, 0.44],
+    [150, 0.42, 0.62, 44, 0.12, 0.46],   // Obergrenze
   ],
-  calmFrom: 50,             // ab hier ab und zu kurz durchatmen ...
+  calmFrom: 40,             // ab hier ab und zu kurz durchatmen ...
   calmEvery: [24, 34],      // ... alle 24–34 s ...
   calmLen: 3.5,             // ... für 3,5 s
   calmFactor: 2.2,          // dann so viel mehr Abstand
