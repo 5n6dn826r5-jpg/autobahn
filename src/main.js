@@ -1,41 +1,41 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { needsSetup, ensureIdentity } from './profile.js?v=20261216235252';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261216235627';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216235252';
-import { vfOf } from './ghost.js?v=20261216235252';
-import { createWorld, laneX } from './world.js?v=20261216235252';
-import { Player } from './player.js?v=20261216235252';
-import { Traffic } from './traffic.js?v=20261216235252';
-import { ChaseCamera } from './camera.js?v=20261216235252';
-import { createInput } from './input.js?v=20261216235252';
-import { Features } from './features.js?v=20261216235252';
-import { Score } from './scoring.js?v=20261216235252';
-import { Police } from './police.js?v=20261216235252';
-import { Particles } from './particles.js?v=20261216235252';
-import { damageCar, repairCar } from './damage.js?v=20261216235252';
-import { RAIL_INNER } from './world.js?v=20261216235252';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261216235252';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216235252';
-import { createAdmin } from './admin.js?v=20261216235252';
-import { applyCustom } from './custom.js?v=20261216235252';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216235252';
-import { ShoulderEvents } from './shoulder.js?v=20261216235252';
-import { Kontrollverlust } from './kontrolle.js?v=20261216235252';
-import { loadModel } from './glbcar.js?v=20261216235252';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216235252';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216235252';
-import { finishRun, refreshMissions } from './missions.js?v=20261216235252';
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261216235252';
-import { createDelivery } from './delivery.js?v=20261216235252';
-import { tickUnderglow } from './underglow.js?v=20261216235252';
-import { Tacho } from './tacho.js?v=20261216235252';
-import { Weather } from './weather.js?v=20261216235252';
-import { createUI } from './ui.js?v=20261216235252';
-import { Overlay } from './overlay.js?v=20261216235252';
-import { Skidmarks } from './skidmarks.js?v=20261216235252';
-import { Garage, carByKey } from './garage.js?v=20261216235252';
-import { Sound } from './audio.js?v=20261216235252';
-import { Music } from './music.js?v=20261216235252';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261216235627';
+import { vfOf } from './ghost.js?v=20261216235627';
+import { createWorld, laneX } from './world.js?v=20261216235627';
+import { Player } from './player.js?v=20261216235627';
+import { Traffic } from './traffic.js?v=20261216235627';
+import { ChaseCamera } from './camera.js?v=20261216235627';
+import { createInput } from './input.js?v=20261216235627';
+import { Features } from './features.js?v=20261216235627';
+import { Score } from './scoring.js?v=20261216235627';
+import { Police } from './police.js?v=20261216235627';
+import { Particles } from './particles.js?v=20261216235627';
+import { damageCar, repairCar } from './damage.js?v=20261216235627';
+import { RAIL_INNER } from './world.js?v=20261216235627';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261216235627';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261216235627';
+import { createAdmin } from './admin.js?v=20261216235627';
+import { applyCustom } from './custom.js?v=20261216235627';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261216235627';
+import { ShoulderEvents } from './shoulder.js?v=20261216235627';
+import { Kontrollverlust } from './kontrolle.js?v=20261216235627';
+import { loadModel } from './glbcar.js?v=20261216235627';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261216235627';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261216235627';
+import { finishRun, refreshMissions } from './missions.js?v=20261216235627';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261216235627';
+import { createDelivery } from './delivery.js?v=20261216235627';
+import { tickUnderglow } from './underglow.js?v=20261216235627';
+import { Tacho } from './tacho.js?v=20261216235627';
+import { Weather } from './weather.js?v=20261216235627';
+import { createUI } from './ui.js?v=20261216235627';
+import { Overlay } from './overlay.js?v=20261216235627';
+import { Skidmarks } from './skidmarks.js?v=20261216235627';
+import { Garage, carByKey } from './garage.js?v=20261216235627';
+import { Sound } from './audio.js?v=20261216235627';
+import { Music } from './music.js?v=20261216235627';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -59,9 +59,11 @@ export const BUILD = (() => {
 $('#build').textContent = `Version ${BUILD}`;
 loadSignFont();
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-// scharf auf dem Handy: bis zu 2-fache Auflösung, wird bei Ruckeln automatisch etwas gesenkt
-let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+// Android (z. B. Galaxy S20 FE, Note 20): viele Pixel, 120-Hz-Bildschirm, wird schnell warm → sparsamer starten
+const ANDROID = /Android/i.test(navigator.userAgent);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: ANDROID ? 'default' : 'high-performance' });
+// scharf auf dem Handy, aber nicht mehr Pixel als nötig; wird bei Ruckeln automatisch gesenkt
+let pixelRatio = Math.min(window.devicePixelRatio || 1, ANDROID ? 1.35 : 1.75);
 renderer.setPixelRatio(pixelRatio);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -1003,16 +1005,20 @@ function step(dt) {
 let qT = 0, qFrames = 0, qChecks = 0, qWarm = 0;
 const fixedQuality = location.search.includes('fix');
 function adaptQuality(real) {
-  if (qChecks >= 3 || fixedQuality) return;
+  if (qChecks >= 12 || fixedQuality) return;
   if (qWarm < 1.5) { qWarm += real; return; }
   qT += real; qFrames++;
   if (qT < 2.5) return;
   const fps = qFrames / qT;
   qT = 0; qFrames = 0; qChecks++;
-  if (fps < 48 && pixelRatio > 1.25) {
-    pixelRatio = Math.max(1.25, pixelRatio - 0.35);
+  if (fps < 50 && pixelRatio > 1) {
+    pixelRatio = Math.max(1, pixelRatio - 0.2);
     renderer.setPixelRatio(pixelRatio);
     resize();
+  } else if (fps < 45 && renderer.shadowMap.enabled) {
+    // immer noch zu langsam: Schatten aus (größter Einzelposten nach der Auflösung)
+    renderer.shadowMap.enabled = false;
+    scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); });
   }
 }
 
@@ -1027,7 +1033,11 @@ const frameCost = { step: 0, render: 0 };
 const timer = new THREE.Timer();
 timer.connect(document);
 
-const mainLoop = () => {
+// höchstens 60 Bilder pro Sekunde: 120-Hz-Handys rechnen sonst doppelt so viel und werden heiß
+let lastFrameT = 0;
+const mainLoop = (now) => {
+  if (now && now - lastFrameT < 1000 / 62) return;
+  lastFrameT = now || performance.now();
   timer.update();
   const raw = Math.max(timer.getDelta(), 0);
   const real = Math.min(raw, 0.1);

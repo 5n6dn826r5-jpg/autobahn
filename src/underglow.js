@@ -154,9 +154,10 @@ export function setUnderglow(car, u) {
     };
     const mul = mk(false), add = mk(true);
     // Farbschimmer an Schwellern, Stoßfängern und Reifen
+    // Punktlicht kostet auf jedem Material etwas: auf Android weglassen (Farbschimmer am Auto entfällt dort)
     const light = new THREE.PointLight(0xffffff, 0, Math.max(2.2, d.wid * 1.2), 2);
     light.position.set(0, Math.max(0.05, d.clear * 0.5), 0);
-    car.group.add(light);
+    if (!lowEnd) car.group.add(light);
     car.ug = { mul, add, light, d, set: null, t: 0, wave: 0, spd: 0, env: { night: 1, wet: 0 }, gain: 0 };
   }
   car.ug.set = u;
@@ -248,4 +249,4 @@ export function tickUnderglow(car, dt, env) {
   }
   g.light.intensity = (lowEnd ? 0 : 1) * gain * (0.35 + 0.9 * n);
 }
-const lowEnd = typeof navigator !== 'undefined' && ((navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2);
+const lowEnd = typeof navigator !== 'undefined' && (/Android/i.test(navigator.userAgent) || (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2);

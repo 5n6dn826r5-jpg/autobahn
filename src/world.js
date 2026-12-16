@@ -2,9 +2,9 @@
 // Schutzplanken, Gegenfahrbahn, Wiese und Bäume.
 // Alles Wiederholte steckt in Gruppen, die beim Fahren um ihre Periode verschoben werden.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216235252';
-import { ROAD } from './config.js?v=20261216235252';
-import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261216235252';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261216235627';
+import { ROAD } from './config.js?v=20261216235627';
+import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261216235627';
 
 const LW = ROAD.laneWidth;
 const HALF = (ROAD.lanes * LW) / 2;            // 5,625 m: Fahrbahnrand links/rechts der Spuren
@@ -172,7 +172,7 @@ export function createWorld(scene, renderer) {
   // --- Sonne mit Schatten (Kamera folgt dem Auto seitlich) ---
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(/Android/i.test(navigator.userAgent) ? 1024 : 2048, /Android/i.test(navigator.userAgent) ? 1024 : 2048);
   const sc = sun.shadow.camera;
   sc.left = -14; sc.right = 14; sc.top = 30; sc.bottom = -30;
   sc.near = 1; sc.far = 120;
