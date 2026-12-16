@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261216222044';
-import { randomPlate } from './plates.js?v=20261216222044';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261216222044';
-import { repairCar } from './damage.js?v=20261216222044';
-import { laneX } from './world.js?v=20261216222044';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261216222044';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261216222044';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261216222832';
+import { randomPlate } from './plates.js?v=20261216222832';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261216222832';
+import { repairCar } from './damage.js?v=20261216222832';
+import { laneX } from './world.js?v=20261216222832';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261216222832';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261216222832';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -205,6 +205,13 @@ export class Traffic {
     // wechselt die freie Spur, braucht man genug Platz für einen Spurwechsel bei diesem Tempo
     if (this.safeLane !== prevSafe) clear = Math.max(clear, Math.max(ctx.rel || 0, 12) * 0.55 + 5);
     const z = this.lastRowZ - this.lastHalf - clear - half;
+    // nach einem Kontrollverlust: Spur überspringen, solange dort ein davonziehendes altes Auto noch nicht vorbei ist
+    const fast = this.cars.filter((o) => o.kvPull && !o.kvGone && o.dir !== -1 && !o.hit && o.z > z - 60);
+    if (fast.length) {
+      const busyLane = (l) => fast.some((o) => Math.abs(o.x - laneX(l)) < ROAD.laneWidth * 0.75);
+      const drop = new Set(vehicles.filter((v) => busyLane(v.lane)).map((v) => v.elephant || v));
+      for (let i = vehicles.length - 1; i >= 0; i--) if (drop.has(vehicles[i].elephant || vehicles[i])) vehicles.splice(i, 1);
+    }
     for (const v of vehicles) {
       const car = this.take(v.type);
       // in derselben Spur genug Abstand zum letzten Fahrzeug, trotz Versatz
@@ -250,6 +257,8 @@ export class Traffic {
       if (o === self) continue;
       const moving = o.changer && (o.changer.state === 'blink' || o.changer.state === 'move');
       if ((o.lane === lane || (moving && o.changer.to === lane)) && Math.abs(o.z - z) < (o.len + len) / 2 + margin) return false;
+      // davonziehendes Auto nach einem Kontrollverlust: schneller als alle anderen, Spur dahinter freihalten
+      if (o.kvPull && !o.kvGone && (o.lane === lane || Math.abs(o.x - laneX(lane)) < ROAD.laneWidth * 0.75) && o.z > z - 80) return false;
     }
     return true;
   }
@@ -346,7 +355,7 @@ export class Traffic {
     const blinkT = 0.9, moveT = r > 30 ? 1.6 : 2.0;
     const zNear = -(r * (blinkT + moveT + 0.35) + 15), zFar = -(this.aheadNow - 15);
     if (zNear < zFar) return false;
-    const cands = this.cars.filter((e) => !e.hit && !e.exiting && !e.elephant && e.z < zNear && e.z > zFar
+    const cands = this.cars.filter((e) => !e.hit && e.kvBase === undefined && !e.exiting && !e.elephant && e.z < zNear && e.z > zFar
       && (!e.changer || e.changer.state === 'done') && Math.abs(e.x - laneX(e.lane)) < 0.4 && (!e.truck || Math.random() < 0.1));
     for (let i = cands.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [cands[i], cands[j]] = [cands[j], cands[i]]; }
     cands.length = Math.min(cands.length, 4);          // wenige Versuche pro Mal, damit es nie ruckelt
@@ -374,7 +383,7 @@ export class Traffic {
     const P = Math.max(0, Math.min(ROAD.lanes - 1, Math.round(px / ROAD.laneWidth + (ROAD.lanes - 1) / 2)));
     if (Math.abs(px - laneX(P)) > 1.2) return false;                   // du wechselst gerade
     const zNear = -(r * 1.5 + 14), zFar = -(r * 2.5 + 26);
-    const cands = this.cars.filter((e) => !e.hit && !e.truck && !e.exiting && !e.elephant && Math.abs(e.lane - P) === 1
+    const cands = this.cars.filter((e) => !e.hit && e.kvBase === undefined && !e.truck && !e.exiting && !e.elephant && Math.abs(e.lane - P) === 1
       && e.z < zNear && e.z > zFar && (!e.changer || e.changer.state === 'done') && Math.abs(e.x - laneX(e.lane)) < 0.4);
     cands.sort(() => Math.random() - 0.5);
     cands.length = Math.min(cands.length, 3);
@@ -418,7 +427,7 @@ export class Traffic {
         while (this.lastRowZ - this.lastHalf - 30 > -this.aheadNow) {
           this.spawnNext(ctx);
           // Wiederaufbau: erst größere Abstände, dann normal
-          if (kv && kv.phase === 'rebuild') this.lastRowZ -= 40 * (1 - kv.k);
+          if (kv && (kv.phase === 'rebuild' || kv.phase === 'free')) this.lastRowZ -= 25 * (1 - kv.k);
         }
       }
       if (ctx.allowChanger && ctx.spawning && !hold) this.planChanges(dt, ctx, rel);
@@ -559,7 +568,7 @@ export class Traffic {
         }
       }
 
-      if (e.z > TRAFFIC.despawnBehind || e.z < -TRAFFIC.spawnAhead - 200 || e.x > 48) {
+      if (e.z > TRAFFIC.despawnBehind || e.z < -TRAFFIC.spawnAhead - 200 || e.x > 48 || e.kvGone) {
         this.release(e);
         this.cars.splice(i, 1);
       }
@@ -612,6 +621,13 @@ export class Traffic {
       e.kvOff += dt;
       if (e.kvOffAt === undefined) e.kvOffAt = 0.4 + Math.random() * 2.2;
       if (e.kvOff > e.kvOffAt) e.kvHaz = false;
+      if (e.kvPull && e.z < 0 && e.dir !== -1 && !e.hit) {
+        // vor dir davongezogen: fährt weiter davon und verschwindet hinter der Erzeugungslinie im Dunst,
+        // statt abzubremsen und auf die neu erzeugten Autos aufzufahren (und den Verkehr zu verdoppeln)
+        e.speed = Math.max(e.speed, Math.min(ps + KV.pullAway + 14, e.speed + 2 * KV.aheadAccel * dt));
+        e.kvBrake = false;
+        if (e.z < -((this.aheadNow || TRAFFIC.spawnAhead) + 30)) e.kvGone = true;
+      } else {
       const d = e.kvBase - e.speed;
       e.kvBrake = d < -0.5 && e.dir !== -1 && e.z > 0;     // nur wer wirklich bremst, zeigt Bremslicht
       e.speed += Math.sign(d) * Math.min(Math.abs(d), (d > 0 ? 1.6 : 1.2) * dt);
@@ -619,6 +635,7 @@ export class Traffic {
         setBrake(e.car, false); setHazard(e.car, false);
         delete e.kvBase; delete e.kvOffAt; delete e.kvPull; e.kvBrake = false; e.kvHazOn = undefined; e.kvBrakeOn = undefined;
         return;
+      }
       }
     }
     if (off) return;           // hinter der Kamera: nichts umschalten

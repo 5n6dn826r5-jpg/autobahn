@@ -2,7 +2,7 @@
 // Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261216222044';
+import { writeSave } from './save.js?v=20261216222832';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });

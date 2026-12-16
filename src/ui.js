@@ -1,19 +1,19 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261216222044';
-import { CARS } from './garage.js?v=20261216222044';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261216222044';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216222044';
-import { drawPlate } from './plates.js?v=20261216222044';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261216222044';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261216222044';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261216222044';
-import { NITRO } from './config.js?v=20261216222044';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216222044';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216222044';
-import { vehicleInfo } from './marken.js?v=20261216222044';
-import { createOptikUI } from './optikui.js?v=20261216222044';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216222044';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261216222044';
+import { ACTIONS } from './scoring.js?v=20261216222832';
+import { CARS } from './garage.js?v=20261216222832';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261216222832';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261216222832';
+import { drawPlate } from './plates.js?v=20261216222832';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261216222832';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261216222832';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261216222832';
+import { NITRO } from './config.js?v=20261216222832';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261216222832';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261216222832';
+import { vehicleInfo } from './marken.js?v=20261216222832';
+import { createOptikUI } from './optikui.js?v=20261216222832';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261216222832';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261216222832';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');

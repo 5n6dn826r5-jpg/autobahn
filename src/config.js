@@ -168,7 +168,7 @@ export const KONTROLLVERLUST = {
   // Belohnung
   points: 1000, credits: 250, reactBonus: [[1.5, 500], [2.5, 250]],
   // Verkehr
-  freeAfter: 3, rebuild: 5,                  // freier Fahrraum danach, dann Verkehr schrittweise zurück (s)
+  freeAfter: 1.5, rebuild: 3,                // freier Fahrraum danach, dann Verkehr schrittweise zurück (s)
   aheadAccel: 5, pullAway: 4,                // weit vorausfahrende Autos: Beschleunigung (m/s²) und Vorsprung (m/s)
   brakeDecel: 5, brakeTo: 0.55,              // nachfolgende Autos: Bremsen (m/s²) bis auf diesen Anteil ihres Tempos
   reactDelay: [0.15, 0.9], reactPerM: 0.006, // Reaktionszeit je Auto, plus je Meter Abstand (Welle nach hinten)
