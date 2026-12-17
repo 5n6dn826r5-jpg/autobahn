@@ -21,8 +21,8 @@
   <link rel="icon" href="icons/ho-favicon.ico" sizes="48x48">
   <link rel="icon" href="icons/ho-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/ho-apple-touch-icon.png">
-  <link rel="manifest" href="manifest.webmanifest?v=20261217105146">
-  <link rel="stylesheet" href="style.css?v=20261217105146">
+  <link rel="manifest" href="manifest.webmanifest?v=20261217110616">
+  <link rel="stylesheet" href="style.css?v=20261217110616">
   <script type="importmap">
   {
     "imports": {
@@ -131,8 +131,31 @@
         }).observe({ type: 'resource', buffered: true });
       } catch { /* ältere Browser: nur die festen Etappen */ }
     </script>
+    <script>
+      // Hängt der Start, zeigt der Ladebildschirm den Grund und einen Knopf zum Neuladen (leert nur den Datei-Speicher, nie Spielstände)
+      (function () {
+        var shown = false;
+        function show(msg) {
+          if (window.__booted || shown) return; shown = true;
+          var l = document.getElementById('loader'); if (!l) return;
+          var d = document.createElement('div');
+          d.style.cssText = 'position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);color:#fff;font:600 14px/1.35 sans-serif;text-align:center;pointer-events:auto;z-index:5';
+          d.innerHTML = 'Der Start hängt.<br><small style="color:#c9ccd2">' + String(msg || '').slice(0, 220).replace(/[<&]/g, ' ') + '</small><br><button style="margin-top:12px;padding:12px 22px;font:700 16px sans-serif;background:#e10600;color:#fff;border:0;border-radius:4px">Neu laden</button>';
+          d.querySelector('button').onclick = function () {
+            var clear = (window.caches && caches.keys) ? caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }) : Promise.resolve();
+            var unreg = (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) ? navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }) : Promise.resolve();
+            Promise.all([clear, unreg]).then(function () { location.reload(); }, function () { location.reload(); });
+          };
+          l.appendChild(d);
+        }
+        window.__bootFail = show;
+        window.addEventListener('error', function (e) { show((e.message || 'Datei konnte nicht geladen werden') + (e.filename ? ' (' + String(e.filename).split('/').pop().split('?')[0] + ':' + e.lineno + ')' : e.target && e.target.src ? ' (' + String(e.target.src).split('/').pop().split('?')[0] + ')' : '')); }, true);
+        window.addEventListener('unhandledrejection', function (e) { show(e.reason && (e.reason.stack || e.reason.message) || e.reason); });
+        setTimeout(function () { show('Zeitüberschreitung beim Laden'); }, 25000);
+      })();
+    </script>
   </div>
-  <script type="module" src="src/gate.js?v=20261217105146"></script>
-  <script type="module" src="src/main.js?v=20261217105146"></script>
+  <script type="module" src="src/gate.js?v=20261217110616"></script>
+  <script type="module" src="src/main.js?v=20261217110616"></script>
 </body>
 </html>

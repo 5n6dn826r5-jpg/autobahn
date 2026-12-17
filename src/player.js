@@ -1,10 +1,10 @@
 // Dein Auto: folgt dem Finger frei über alle Spuren und den Standstreifen.
 // Es zieht nicht sprunghaft hinterher, sondern wie ein echtes Auto: gedämpft, mit begrenzter
 // Quergeschwindigkeit, schräg in Fahrtrichtung und mit leichter Seitenneigung.
-import { ROAD, STEER } from './config.js?v=20261217105146';
-import { repairCar } from './damage.js?v=20261217105146';
-import { buildCar, setBlinker } from './cars.js?v=20261217105146';
-import { laneX, RAIL_INNER } from './world.js?v=20261217105146';
+import { ROAD, STEER } from './config.js?v=20261217110616';
+import { repairCar } from './damage.js?v=20261217110616';
+import { buildCar, setBlinker } from './cars.js?v=20261217110616';
+import { laneX, RAIL_INNER } from './world.js?v=20261217110616';
 
 export class Player {
   constructor(scene) {
