@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Entwickler-Werkzeug: rendert einmalig Standbilder der Pass-Autos (transparenter Hintergrund).
+     Wird nicht im Spiel geladen. Aufruf über tools/carshots.mjs. -->
+<html><head><meta charset="utf-8"><base href="../">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<style>html,body{margin:0;background:transparent}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+// gleiche Modul-Adressen wie im Spiel (mit ?v=…), sonst gibt es zwei getrennte Modell-Speicher
+const src = await (await fetch('src/cars.js')).text();
+const v = (src.match(/glbcar\.js\?v=(\d+)/) || [])[1];
+const q = v ? `?v=${v}` : '';
+const { loadModel } = await import(`./src/glbcar.js${q}`);
+const { buildCar } = await import(`./src/cars.js${q}`);
+const { CARS } = await import(`./src/garage.js${q}`);
+const { SHOP_CATS } = await import(`./src/custom.js${q}`);
+
+const W = +new URLSearchParams(location.search).get('w') || 640, H = Math.round(W * 0.5625);
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+// Studio-Umgebung: dunkle Kuppel mit hellen Lichtflächen (Spiegelungen auf Lack)
+const env = new THREE.Scene();
+env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({ color: 0x15171c, side: THREE.BackSide })));
+const panel = (w, h, x, y, z, c = 0xffffff) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+panel(40, 6, 0, 30, 0); panel(20, 10, -30, 8, 10); panel(20, 10, 30, 8, -10); panel(30, 4, 0, 4, 35, 0xff3344);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(env, 0.03).texture;
+scene.environmentIntensity = 1.0;
+scene.add(new THREE.HemisphereLight(0xdfe6f0, 0x202020, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 7, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff4455, 1.6); rim.position.set(5, 2, -6); scene.add(rim);
+
+const camera = new THREE.PerspectiveCamera(26, W / H, 0.1, 100);
+
+window.shoot = async (k) => {
+  const info = CARS.find((c) => c.key === k);
+  await loadModel(k);
+  const hex = (SHOP_CATS.find((c) => c.key === 'paint') || SHOP_CATS[0]).options.find((o) => o[0] === (info && info.paint))?.[2] ?? 0xb4b9bf;
+  const car = buildCar(k, hex).group;
+  scene.add(car);
+  car.rotation.y = Math.PI * 0.80;   // Dreiviertel von vorne links
+  car.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(car), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const r = Math.max(size.x, size.z) * 0.5;
+  camera.position.set(c.x + r * 0.15, c.y + r * 0.55, c.z + r * 2.75);
+  camera.lookAt(c.x, c.y - size.y * 0.05, c.z);
+  renderer.render(scene, camera);
+  const url = canvas.toDataURL('image/png');
+  scene.remove(car);
+  return url;
+};
+window.ready = true;
+</script></body></html>

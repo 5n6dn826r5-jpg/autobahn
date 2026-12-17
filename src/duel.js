@@ -3,11 +3,11 @@
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
 import * as THREE from 'three';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261217112045';
-import { buildCar } from './cars.js?v=20261217112045';
-import { avatarMarkup } from './profile.js?v=20261217112045';
-import { framed, safeCos } from './cosmetics.js?v=20261217112045';
-import { writeSave } from './save.js?v=20261217112045';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261217114706';
+import { buildCar } from './cars.js?v=20261217114706';
+import { avatarMarkup } from './profile.js?v=20261217114706';
+import { framed, safeCos } from './cosmetics.js?v=20261217114706';
+import { writeSave } from './save.js?v=20261217114706';
 
 const ROUNDS = 3, LOST_AFTER = 10000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

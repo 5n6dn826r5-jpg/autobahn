@@ -1,9 +1,9 @@
 // Admin-Modus „Leitstelle“: im Stil der LED-Anzeigen über der Autobahn.
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
-import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261217112045';
-import { writeSave } from './save.js?v=20261217112045';
-import { CARS } from './garage.js?v=20261217112045';
-import { SHOP_CATS } from './custom.js?v=20261217112045';
+import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261217114706';
+import { writeSave } from './save.js?v=20261217114706';
+import { CARS } from './garage.js?v=20261217114706';
+import { SHOP_CATS } from './custom.js?v=20261217114706';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);

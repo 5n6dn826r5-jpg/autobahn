@@ -5,9 +5,9 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261217112045';
-import { CARS } from './garage.js?v=20261217112045';
-import { writeSave } from './save.js?v=20261217112045';
+import { vehicleInfo, fullName } from './marken.js?v=20261217114706';
+import { CARS } from './garage.js?v=20261217114706';
+import { writeSave } from './save.js?v=20261217114706';
 
 /** Belohnungen in Credits */
 export const CR = {
