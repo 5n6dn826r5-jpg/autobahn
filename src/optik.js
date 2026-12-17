@@ -4,7 +4,8 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261217181819';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261217184526';
+import { TAGS } from './tags.js?v=20261217184526';
 
 // ------------------------------------------------------------------ Lack
 export const PAINT_PRICE = 1500;
@@ -112,7 +113,45 @@ function flames(g, w, h, cols) {
     g.quadraticCurveTo(w * 0.2 * s, h * 0.78, 0, h * 0.5 + h * 0.34 * s); g.closePath(); g.fill();
   }
 }
-export const STICKER_CATS = [['nummer', 'Nummern'], ['streifen', 'Streifen'], ['form', 'Formen'], ['flamme', 'Flammen'], ['sponsor', 'Sponsoren']];
+export const STICKER_CATS = [['nummer', 'Nummern'], ['streifen', 'Streifen'], ['form', 'Formen'], ['flamme', 'Flammen'], ['sponsor', 'Sponsoren'], ['tag', 'Tags']];
+
+// HAYAT-Tags (Merts Graffiti, Vektor): Pfade per Path2D, scharf in jeder Größe
+const tagPaths = new Map();
+const tagPath = (d) => { if (!tagPaths.has(d)) tagPaths.set(d, new Path2D(d)); return tagPaths.get(d); };
+function drawTag(g, w, h, key, color, soft) {
+  const t = TAGS[key];
+  g.save();
+  g.scale(w / t.w, h / t.h);
+  let fill = color;
+  if (color === 'chrom') {                   // Chrom/Silber: harter Metallverlauf mit Lichtkante
+    const gr = g.createLinearGradient(0, 0, t.w * 0.25, t.h);
+    [[0, '#f7f9fb'], [0.28, '#9aa3ad'], [0.46, '#eef1f4'], [0.5, '#ffffff'], [0.62, '#7d858f'], [0.85, '#d9dee4'], [1, '#8e969f']].forEach(([o, c]) => gr.addColorStop(o, c));
+    fill = gr;
+  }
+  for (const [c, d] of t.s) {
+    g.fillStyle = fill || c;
+    if (soft) { g.shadowColor = typeof fill === 'string' ? fill : c; g.shadowBlur = Math.max(1, w * 0.006); }   // weiche Sprühkante
+    g.fill(tagPath(d));
+  }
+  g.restore();
+}
+const TAG_VARIANTS = [['classic', 'Classic'], ['bogen', 'Bogen'], ['pink', 'Pink', true], ['neon', 'Neon']];
+const TAG_COLORS = [['w', 'Weiß', '#f4f6f9'], ['b', 'Schwarz', '#121316'], ['r', 'Racing Red', '#d0142c'], ['c', 'Chrom', 'chrom']];
+function tagStickers() {
+  const o = {};
+  for (const [k, n, soft] of TAG_VARIANTS) {
+    const t = TAGS[k]; if (!t) continue;
+    const aspect = t.w / t.h;
+    const darkOriginal = t.s.every(([c]) => c === '#111317');
+    o[`tag_${k}`] = { cat: 'tag', name: `HAYAT ${n}`, aspect, thumbBg: darkOriginal ? '#d9dde3' : null, draw(g, w, h) { drawTag(g, w, h, k, null, soft); } };
+    const blackOriginal = t.s.every(([c]) => c === '#111317');   // Classic/Bogen sind schon schwarz
+    for (const [ck, cn, col] of TAG_COLORS) {
+      if (ck === 'b' && blackOriginal) continue;
+      o[`tag_${k}_${ck}`] = { cat: 'tag', name: `HAYAT ${n} ${cn}`, aspect, thumbBg: ck === 'b' || ck === 'r' ? '#d9dde3' : null, draw(g, w, h) { drawTag(g, w, h, k, col, soft); } };
+    }
+  }
+  return o;
+}
 export const STICKERS = {
   n7: { cat: 'nummer', name: 'Nr. 7', ...num(7, '#ffffff', '#111317') },
   n13: { cat: 'nummer', name: 'Nr. 13', ...num(13, '#111317', '#ffffff') },
@@ -143,6 +182,7 @@ export const STICKERS = {
     g.fillStyle = '#ff2438'; g.beginPath(); g.moveTo(w * 0.02, h * 0.86); g.lineTo(w * 0.09, h * 0.14); g.lineTo(w * 0.15, h * 0.14); g.lineTo(w * 0.08, h * 0.86); g.fill();
     g.fillStyle = '#ffffff'; g.font = `italic 800 ${h * 0.36}px ${FONT}`; g.textBaseline = 'middle'; g.fillText('HIGHWAY', w * 0.19, h * 0.33, w * 0.78); g.fillText('OVERDOSE', w * 0.19, h * 0.7, w * 0.78);
   } },
+  ...tagStickers(),
 };
 export const MAX_STICKERS = 24;
 
@@ -166,10 +206,11 @@ const thumbCache = new Map();
 export function stickerThumb(t) {
   if (!thumbCache.has(t)) {
     const d = STICKERS[t];
-    const c = document.createElement('canvas'); c.width = 96; c.height = 96;
+    const S = d.cat === 'tag' ? 192 : 96, I = S * 0.92;   // Tags: feine Striche -> doppelte Auflösung
+    const c = document.createElement('canvas'); c.width = S; c.height = S;
     const g = c.getContext('2d');
-    const w = d.aspect >= 1 ? 88 : 88 * d.aspect, h = d.aspect >= 1 ? 88 / d.aspect : 88;
-    g.translate((96 - w) / 2, (96 - h) / 2); d.draw(g, w, h);
+    const w = d.aspect >= 1 ? I : I * d.aspect, h = d.aspect >= 1 ? I / d.aspect : I;
+    g.translate((S - w) / 2, (S - h) / 2); d.draw(g, w, h);
     thumbCache.set(t, c.toDataURL());
   }
   return thumbCache.get(t);

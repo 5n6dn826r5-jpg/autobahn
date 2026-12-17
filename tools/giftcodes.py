@@ -125,10 +125,17 @@ def cmd_create(a):
         rewards['skip_owned'] = True          # Server überspringt schon vorhandene Fahrzeuge (supabase-unlockall.sql)
     if a.pass_premium:
         rewards['pass'] = a.pass_premium      # Battle-Pass-Premium für diese Saison (z. B. S1)
+    if a.code:
+        if len(norm(a.code)) < 12 or len(norm(a.code)) > 32:
+            sys.exit('Eigener Code: 12 bis 32 Buchstaben/Ziffern.')
+        if not a.driver:
+            sys.exit('Eigener (erratbarer) Code nur mit --driver, sonst könnte ihn jeder einlösen.')
+        if a.count != 1:
+            sys.exit('Eigener Code geht nur mit --count 1.')
     made = []
     for _ in range(a.count):
         for attempt in range(5):           # bei (sehr unwahrscheinlicher) Dopplung neuen Code ziehen
-            code = new_code()
+            code = norm(a.code) if a.code else new_code()   # eigener Code-Text (nur mit --driver sinnvoll)
             row = {'code_hash': hash_of(code), 'rewards': rewards, 'max_redemptions': a.max, 'per_player': not a.repeat_per_player,
                    'driver_id': a.driver, 'expires_at': expires, 'note': a.note}
             st, res = api('POST', 'autobahn_codes', row, prefer='return=representation')
@@ -194,7 +201,7 @@ def cmd_cars(_):
 def main():
     p = argparse.ArgumentParser(description='Geschenkcodes für HIGHWAY OVERDOSE')
     sub = p.add_subparsers(dest='cmd', required=True)
-    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--all-cars', action='store_true'); c.add_argument('--all-cosmetics', action='store_true'); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--pass-premium', dest='pass_premium', default=None); c.add_argument('--frame', action='append')
+    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--all-cars', action='store_true'); c.add_argument('--code'); c.add_argument('--all-cosmetics', action='store_true'); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--pass-premium', dest='pass_premium', default=None); c.add_argument('--frame', action='append')
     c.add_argument('--count', type=int, default=1); c.add_argument('--expires-days', type=float); c.add_argument('--expires')
     c.add_argument('--max', type=int, default=1, help='maximale Einlösungen insgesamt (Standard 1 = weltweit einmal)')
     c.add_argument('--repeat-per-player', action='store_true', help='ein Spieler darf mehrfach einlösen (nur ausdrücklich)')

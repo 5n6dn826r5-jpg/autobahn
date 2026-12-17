@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261217181819';
-import { selOf } from './save.js?v=20261217181819';
-import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261217181819';
+import { optionOf } from './custom.js?v=20261217184526';
+import { selOf } from './save.js?v=20261217184526';
+import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261217184526';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -38,8 +38,10 @@ function hexToHsv(n) {
 const BOOST_PRICE = 7500;    // Boost-Farbe: einmal je Auto, Original bleibt gratis – nur Optik, kein Leistungsplus
 const BOOST_PRESETS = [['Neonblau', 0x1f6bff], ['Eisblau', 0x9fd8ff], ['Cyan', 0x00e5ff], ['Rot', 0xff2a1a], ['Orange', 0xff7a00], ['Giftgrün', 0x5cff1f], ['Violett', 0x8a3dff], ['Pink', 0xff2fb4], ['Goldgelb', 0xffc21a], ['Weiß', 0xf4f7ff]];
 const RIM_PRICE = 3000;      // Felgenfarbe: einmal je Auto (wie früher eine Felgenfarbe), danach jede Farbe gratis
-const SIZE = { nummer: 0.42, streifen: 0.6, form: 0.5, flamme: 1.15, sponsor: 0.62 };
-const sizeOf = (t) => (t === 'side' ? 1.6 : t === 'twin' || t === 'twinB' ? 0.55 : SIZE[STICKERS[t].cat]);
+const SIZE = { nummer: 0.42, streifen: 0.6, form: 0.5, flamme: 1.15, sponsor: 0.62, tag: 0.8 };
+const sizeOf = (t) => (t === 'side' ? 1.6 : t === 'twin' || t === 'twinB' ? 0.55
+  : STICKERS[t].cat === 'tag' ? SIZE.tag * Math.min(1, STICKERS[t].aspect)   // Tags: längste Seite 0,8 m (Neon steht hochkant)
+  : SIZE[STICKERS[t].cat]);
 
 export function createOptikUI(h) {
   // h: { save, garage, crTxt, esc, svg, modal, closeModal, sound, writeSave, refresh, fit3d, onApply }
@@ -353,7 +355,7 @@ export function createOptikUI(h) {
         <button class="ib" data-redo aria-label="Wiederholen"${fut.length ? '' : ' disabled'}>${ic('redo')}</button>
       </div>
       ${s ? '' : `<div class="chips stcats">${STICKER_CATS.map(([k, nm]) => `<button data-stcat="${k}" class="${k === stCat ? 'on' : ''}">${nm}</button>`).join('')}</div>
-      <div class="stlist">${Object.entries(STICKERS).filter(([, d]) => d.cat === stCat).map(([k, d]) => `<button class="stk${armed === k ? ' armed' : ''}" data-st="${k}" aria-label="${esc(d.name)}"><img src="${stickerThumb(k)}" alt=""></button>`).join('')}</div>`}
+      <div class="stlist">${Object.entries(STICKERS).filter(([, d]) => d.cat === stCat).map(([k, d]) => `<button class="stk${armed === k ? ' armed' : ''}" data-st="${k}"${d.thumbBg ? ` style="background:${d.thumbBg}"` : ''} aria-label="${esc(d.name)}"><img src="${stickerThumb(k)}" alt=""></button>`).join('')}</div>`}
       <p class="sthint" id="sthint">${hint()}</p>
       ${s ? `<div class="sttools">
         <div class="stsel"><b>${esc(STICKERS[s.t].name)}</b><small>${sel + 1} von ${n}</small><button class="stnew" data-act="new">+ Neuer Sticker</button></div>
