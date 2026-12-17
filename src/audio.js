@@ -87,7 +87,61 @@ export class Sound {
     }
     await Promise.all(jobs);
     this.ready = true;
+    this.engineDefault = this.buffers.engine;
     for (const [name, l] of Object.entries(this.loops)) if (!l.src) this.startLoop(name, l);
+    if (this.engineKey) this.applyEngine(this.engineKey);
+  }
+
+  /** Motorsound des Autos (sounds/engine/<key>.wav, nach der Motorisierung berechnet); lädt erst bei Bedarf */
+  engineBuf(key) {
+    this.engineCache = this.engineCache || {};
+    if (!this.engineCache[key]) {
+      this.engineCache[key] = fetch(`sounds/engine/${key}.wav?v=${this.version}`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('fehlt'))))
+        .then((a) => new Promise((ok, bad) => this.ctx.decodeAudioData(a, ok, bad)))
+        .catch(() => { delete this.engineCache[key]; return null; });
+    }
+    return this.engineCache[key];
+  }
+
+  /** aktives Auto für die Motorschleife; ohne eigene Datei bleibt der bisherige Motorsound */
+  useEngine(key) {
+    if (!key || this.engineKey === key) return;
+    this.engineKey = key;
+    if (this.ctx && this.ready) this.applyEngine(key);
+  }
+
+  applyEngine(key) {
+    this.engineBuf(key).then((b) => {
+      if (this.engineKey !== key) return;
+      this.buffers.engine = b ? [b] : this.engineDefault;
+      const l = this.loops.engine;
+      if (!l || !l.src || !this.buffers.engine || l.src.buffer === this.buffers.engine[0]) return;
+      // weich überblenden: alte Schleife aus, neue mit gleichem Tempo und gleicher Lautstärke an
+      const old = l.src, og = l.g, t = this.ctx.currentTime;
+      og.gain.setTargetAtTime(0, t, 0.08);
+      old.stop(t + 0.5);
+      l.src = null; l.g = null;
+      this.startLoop('engine', l);
+      l.g.gain.setValueAtTime(0, t);
+      l.g.gain.setTargetAtTime(l.gain, t, 0.08);
+    });
+  }
+
+  /** Motor eines bestimmten Autos einmal abspielen (Showroom „Motor starten“) */
+  engineShot(key, { rate = 1, gain = 1, delay = 0 } = {}) {
+    if (!this.ctx) return;
+    if (this.ctx.state !== 'running') { this.wake(); return; }
+    this.engineBuf(key).then((b) => {
+      if (!b) { this.play('engine', { rate, gain, delay, gap: 0 }); return; }
+      const t = this.ctx.currentTime + delay, src = this.ctx.createBufferSource(), g = this.ctx.createGain();
+      src.buffer = b; src.playbackRate.value = rate;
+      const dur = b.duration / rate;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.04);
+      g.gain.setValueAtTime(gain, t + dur - 0.15); g.gain.linearRampToValueAtTime(0, t + dur);
+      src.connect(g).connect(this.master);
+      src.start(t); src.stop(t + dur);
+    });
   }
 
   /** Hall (Tunnel): 0 aus … 1 voll. Kurzes Echo mit Rückkopplung, kaum Rechenaufwand */
