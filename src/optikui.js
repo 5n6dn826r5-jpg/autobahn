@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261217020536';
-import { selOf } from './save.js?v=20261217020536';
-import { PAINT_PRICE, FINISHES, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261217020536';
+import { optionOf } from './custom.js?v=20261217021501';
+import { selOf } from './save.js?v=20261217021501';
+import { PAINT_PRICE, FINISHES, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261217021501';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -35,6 +35,8 @@ function hexToHsv(n) {
   if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
   return { h: ((h * 60) + 360) % 360, s: mx ? d / mx : 0, v: mx };
 }
+const BOOST_PRICE = 7500;    // Boost-Farbe: einmal je Auto, Original bleibt gratis – nur Optik, kein Leistungsplus
+const BOOST_PRESETS = [['Neonblau', 0x1f6bff], ['Eisblau', 0x9fd8ff], ['Cyan', 0x00e5ff], ['Rot', 0xff2a1a], ['Orange', 0xff7a00], ['Giftgrün', 0x5cff1f], ['Violett', 0x8a3dff], ['Pink', 0xff2fb4], ['Goldgelb', 0xffc21a], ['Weiß', 0xf4f7ff]];
 const RIM_PRICE = 3000;      // Felgenfarbe: einmal je Auto (wie früher eine Felgenfarbe), danach jede Farbe gratis
 const SIZE = { nummer: 0.42, streifen: 0.6, form: 0.5, flamme: 1.15, sponsor: 0.62 };
 const sizeOf = (t) => (t === 'side' ? 1.6 : t === 'twin' || t === 'twinB' ? 0.55 : SIZE[STICKERS[t].cat]);
@@ -52,13 +54,14 @@ export function createOptikUI(h) {
   const factoryHex = () => optionOf('paint', car.paint)[2];
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(saved);
   const needsPay = () => !!draft.fx && !cust.paintUnlock && JSON.stringify(draft.fx) !== JSON.stringify(saved.fx);
+  const needsBoostPay = () => draft.boost !== null && !cust.boostUnlock && draft.boost !== saved.boost;
   const needsRimPay = () => draft.rimFx !== null && !cust.rimUnlock && draft.rimFx !== saved.rimFx;
-  const previewSel = () => ({ ...selOf(cust), paint: car.paint, fx: draft.fx, rimFx: draft.rimFx, stickers: draft.stickers });
+  const previewSel = () => ({ ...selOf(cust), paint: car.paint, fx: draft.fx, rimFx: draft.rimFx, boost: draft.boost, stickers: draft.stickers });
   const preview = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => garage.preview(previewSel())); };
 
   function enter(c, cu) {
     car = c; cust = cu;
-    saved = { fx: clone(cust.fx), stickers: clone(cust.stickers), rimFx: cust.rimFx ?? null };
+    saved = { fx: clone(cust.fx), stickers: clone(cust.stickers), rimFx: cust.rimFx ?? null, boost: cust.boost ?? null };
     draft = clone(saved);
     hsv = hexToHsv(draft.fx ? draft.fx.hex : factoryHex());
     if (draft.fx) pearlHsv = hexToHsv(draft.fx.pearl);
@@ -69,6 +72,7 @@ export function createOptikUI(h) {
     if (!car) return;
     cancelAnimationFrame(raf);
     draft = clone(saved); sel = -1; armed = null; mode = 'drehen';
+    garage.boostPreview(false);
     garage.preview(selOf(cust));
     garage.resetView();
   }
@@ -78,8 +82,10 @@ export function createOptikUI(h) {
   function render(target, button, which) {
     tb = target; btn = button; tab = which;
     garage.hold = true;
+    garage.boostPreview(tab === 'boost');
     if (tab === 'lack') renderPaint();
     else if (tab === 'felgen') renderRim();
+    else if (tab === 'boost') renderBoost();
     else renderStickers();
     setButton();
     h.fit3d();
@@ -88,6 +94,11 @@ export function createOptikUI(h) {
   function setButton() {
     btn.className = 'carbtn'; btn.disabled = false;
     if (!dirty()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; return; }
+    if (needsBoostPay()) {
+      if (save.coins < BOOST_PRICE) { btn.innerHTML = `${svg('lock', 18)}Boost-Farbe · noch ${crTxt(BOOST_PRICE - save.coins)}`; btn.disabled = true; }
+      else { btn.innerHTML = `Boost-Farbe freischalten · ${crTxt(BOOST_PRICE)}`; btn.classList.add('buy'); }
+      return;
+    }
     if (needsRimPay()) {
       if (save.coins < RIM_PRICE) { btn.innerHTML = `${svg('lock', 18)}Felgenfarbe · noch ${crTxt(RIM_PRICE - save.coins)}`; btn.disabled = true; }
       else { btn.innerHTML = `Felgenfarbe freischalten · ${crTxt(RIM_PRICE)}`; btn.classList.add('buy'); }
@@ -153,6 +164,69 @@ export function createOptikUI(h) {
     q('#pinfo').innerHTML = cust.rimUnlock
       ? `${svg('check', 14)} Felgenfarbe für dieses Auto freigeschaltet – alle Farben gratis.`
       : `Felgenfarbe: einmalig ${crTxt(RIM_PRICE)} für dieses Auto, danach alle Farben gratis. Serienfelge ist immer kostenlos. Guthaben: ${crTxt(save.coins)}`;
+  }
+
+  // ---------------------------------------------------------------- Boost-Farbe: Vorlagen + Farbkreis, Vorschau mit Boost-Stößen
+  let boostHsv = { h: 215, s: 0.9, v: 1 };
+  function renderBoost() {
+    if (draft.boost !== null) boostHsv = hexToHsv(draft.boost);
+    tb.innerHTML = `<div class="bpre" role="group" aria-label="Boost-Farben">
+        <button data-bpre="-1" class="bp"><i style="background:linear-gradient(135deg,#cdeeff,#2f7dff)"></i>Original</button>
+        ${BOOST_PRESETS.map(([n, c], i) => `<button data-bpre="${i}" class="bp"><i style="background:${hex6(c)}"></i>${n}</button>`).join('')}
+      </div>
+      <div class="paintrow">
+        <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="Farbkreis: Boost-Farbe"></canvas>
+        <div class="pcol">
+          <div class="pfrow"><div class="pfield" id="pfield"></div></div>
+          <div class="phex" id="phex"></div>
+          <label class="osl"><span>Sättigung</span><input type="range" id="psat" min="0" max="100" step="0.5"></label>
+          <label class="osl"><span>Helligkeit</span><input type="range" id="pval" min="20" max="100" step="0.5"></label>
+        </div>
+      </div><p class="pinfo" id="pinfo"></p>`;
+    drawWheel();
+    syncBoost();
+    const wh = tb.querySelector('#cwheel');
+    const pickAt = (e) => {
+      const r = wh.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      boostHsv.h = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360; boostHsv.s = Math.min(1, Math.hypot(x, y) / 0.47);
+      if (boostHsv.v < 0.3) boostHsv.v = 1;
+      boostChange();
+    };
+    let down = false;
+    wh.addEventListener('pointerdown', (e) => { down = true; wh.setPointerCapture(e.pointerId); pickAt(e); });
+    wh.addEventListener('pointermove', (e) => { if (down) pickAt(e); });
+    wh.addEventListener('pointerup', () => { down = false; });
+    wh.addEventListener('pointercancel', () => { down = false; });
+    tb.querySelector('#psat').addEventListener('input', (e) => { boostHsv.s = e.target.value / 100; boostChange(); });
+    tb.querySelector('#pval').addEventListener('input', (e) => { boostHsv.v = e.target.value / 100; boostChange(); });
+    tb.querySelectorAll('[data-bpre]').forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.bpre;
+      draft.boost = i < 0 ? null : BOOST_PRESETS[i][1];
+      if (draft.boost !== null) boostHsv = hexToHsv(draft.boost);
+      syncBoost(); preview(); setButton(); sound.play('tap', { gain: 0.4 });
+    }));
+  }
+  function boostChange() { draft.boost = hsvToHex(boostHsv.h, boostHsv.s, boostHsv.v); syncBoost(); preview(); setButton(); }
+  function syncBoost() {
+    const c = tb.querySelector('#cwheel'), q = (x) => tb.querySelector(x);
+    if (c && c._base) {
+      const g = c.getContext('2d'), W = c.width, R = W * 0.47;
+      g.putImageData(c._base, 0, 0);
+      if (draft.boost !== null) {
+        const a = (boostHsv.h * Math.PI) / 180, x = W / 2 + Math.cos(a) * boostHsv.s * R, y = W / 2 + Math.sin(a) * boostHsv.s * R;
+        g.lineWidth = 5; g.strokeStyle = '#0a0b0d'; g.beginPath(); g.arc(x, y, 13, 0, Math.PI * 2); g.stroke();
+        g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(x, y, 13, 0, Math.PI * 2); g.stroke();
+      }
+    }
+    q('#pfield').style.background = draft.boost === null ? 'linear-gradient(135deg,#cdeeff,#2f7dff)' : hex6(draft.boost);
+    q('#phex').textContent = draft.boost === null ? 'Original' : hex6(draft.boost);
+    tb.querySelectorAll('[data-bpre]').forEach((b) => { const i = +b.dataset.bpre; b.classList.toggle('on', i < 0 ? draft.boost === null : draft.boost === BOOST_PRESETS[i][1]); });
+    q('#psat').value = boostHsv.s * 100; q('#pval').value = boostHsv.v * 100;
+    q('#psat').style.setProperty('--a', hex6(hsvToHex(boostHsv.h, 0, boostHsv.v))); q('#psat').style.setProperty('--b', hex6(hsvToHex(boostHsv.h, 1, boostHsv.v)));
+    q('#pval').style.setProperty('--b', hex6(hsvToHex(boostHsv.h, boostHsv.s, 1)));
+    q('#pinfo').innerHTML = cust.boostUnlock
+      ? `${svg('check', 14)} Boost-Farbe für dieses Auto freigeschaltet – alle Farben gratis. Nur Optik, der Boost bleibt gleich stark.`
+      : `Boost-Farbe: einmalig ${crTxt(BOOST_PRICE)} für dieses Auto, danach alle Farben gratis. Original ist immer kostenlos. Nur Optik, kein Leistungsplus. Guthaben: ${crTxt(save.coins)}`;
   }
 
   // ---------------------------------------------------------------- Lack
@@ -381,6 +455,7 @@ export function createOptikUI(h) {
     if (!cust.fx) cust.paint.sel = car.paint;
     cust.stickers = clone(draft.stickers);
     cust.rimFx = draft.rimFx;
+    cust.boost = cust.boostUnlock ? draft.boost : null;
     writeSave(save);
     saved = clone(draft);
     h.refresh(); h.onApply();
@@ -388,6 +463,13 @@ export function createOptikUI(h) {
   }
   function button() {
     if (!dirty()) return;
+    if (needsBoostPay()) {
+      confirmBuy('Boost-Farbe', BOOST_PRICE, () => {
+        if (cust.boostUnlock || save.coins < BOOST_PRICE) return false;      // keine doppelte Abbuchung, nie ins Minus
+        save.coins -= BOOST_PRICE; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + BOOST_PRICE; cust.boostUnlock = true; return true;
+      }, () => { commit(); if (tab === 'boost') syncBoost(); setButton(); });
+      return;
+    }
     if (needsRimPay()) {
       confirmBuy('Felgenfarbe', RIM_PRICE, () => {
         if (cust.rimUnlock || save.coins < RIM_PRICE) return false;
@@ -403,7 +485,7 @@ export function createOptikUI(h) {
       return;
     }
     commit(); sound.play('tap', { gain: 0.6 });
-    if (tab === 'lack') syncPaint(); else if (tab === 'felgen') syncRim(); else renderStickers();
+    if (tab === 'lack') syncPaint(); else if (tab === 'felgen') syncRim(); else if (tab === 'boost') syncBoost(); else renderStickers();
     setButton();
   }
   function confirmBuy(what, price, pay, done) {

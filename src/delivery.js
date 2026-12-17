@@ -4,12 +4,12 @@
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261217020536';
-import { loadModel } from './glbcar.js?v=20261217020536';
-import { applyCustom } from './custom.js?v=20261217020536';
-import { customFor, selOf } from './save.js?v=20261217020536';
-import { CARS } from './garage.js?v=20261217020536';
-import { vehicleInfo } from './marken.js?v=20261217020536';
+import { buildCar, setPlate } from './cars.js?v=20261217021501';
+import { loadModel } from './glbcar.js?v=20261217021501';
+import { applyCustom } from './custom.js?v=20261217021501';
+import { customFor, selOf } from './save.js?v=20261217021501';
+import { CARS } from './garage.js?v=20261217021501';
+import { vehicleInfo } from './marken.js?v=20261217021501';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound

@@ -1284,7 +1284,9 @@ html, body {
 .tunepanel.optikmode #tucar .tlogo { width: 20px; height: 20px; vertical-align: -4px; margin-right: 5px; }
 .tunepanel.optikmode #tucar small { display: inline; margin-left: 6px; font-size: 12px; }
 .tunepanel.optikmode .tubody { min-height: 0; padding-top: 4px; }
-.otabs { grid-template-columns: 38px repeat(4, 1fr); }
+.otabs { grid-template-columns: 34px repeat(5, 1fr); }
+.otabs button { font-size: 14px; gap: 2px; display: inline-flex; align-items: center; justify-content: center; }
+.otabs button svg { flex: none; }
 .otabs .oback { padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 .obody { max-height: max(150px, calc(64svh - 330px)); }
 .paintrow { align-items: flex-start; gap: 12px; }
@@ -1590,3 +1592,10 @@ body:has(#delivery) #stage > :not(#c):not(#delivery) { visibility: hidden !impor
 .ugbox .cwheel { width: 92px; height: 92px; flex: none; }
 .ugpre { grid-template-columns: repeat(14, 1fr); gap: 3px; margin-top: 4px; }
 .ugbox .pinfo { margin: 0; font-size: 12px; }
+
+/* Boost-Farbe: Vorlagen als kleine Farbchips */
+.bpre { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
+.bpre::-webkit-scrollbar { display: none; }
+.bpre .bp { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 6px; border-radius: 16px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #e8eaee; font: 600 14px/1 'Barlow Condensed', sans-serif; letter-spacing: .02em; }
+.bpre .bp i { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 8px rgba(255,255,255,.18) inset; }
+.bpre .bp.on { border-color: #fff; background: rgba(255,255,255,.12); }

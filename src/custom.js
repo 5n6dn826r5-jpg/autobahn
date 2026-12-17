@@ -1,8 +1,8 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor } from './cars.js?v=20261217020536';
-import { setUnderglow, sanitizeUg } from './underglow.js?v=20261217020536';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261217020536';
+import { recolor, setNitroColor } from './cars.js?v=20261217021501';
+import { setUnderglow, sanitizeUg } from './underglow.js?v=20261217021501';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261217021501';
 
 export const SHOP_CATS = [
   {
@@ -60,6 +60,10 @@ export function normalizeOptik(c, factoryKey) {
   c.rimUnlock = !!c.rimUnlock;
   if (c.rimFx === undefined) { const o = c.rims && c.rims.sel !== 'silber' ? optionOf('rims', c.rims.sel) : null; c.rimFx = o ? o[2] : null; }
   if (!(Number.isInteger(c.rimFx) && c.rimFx >= 0 && c.rimFx <= 0xffffff)) c.rimFx = null;
+  // Boost-Farbe: einmal je Auto kaufen, Original bleibt gratis
+  c.boostUnlock = !!c.boostUnlock;
+  if (!(Number.isInteger(c.boost) && c.boost >= 0 && c.boost <= 0xffffff)) c.boost = null;
+  if (!c.boostUnlock) c.boost = null;
   // Unterboden: wer früher eine Farbe gekauft hat, besitzt die neue Beleuchtung (alle Farben und Modi gratis)
   if (c.glowUnlock === undefined) c.glowUnlock = !!(c.glow && Array.isArray(c.glow.owned) && c.glow.owned.some((k) => k !== 'aus'));
   c.glowUnlock = !!c.glowUnlock;
@@ -79,6 +83,7 @@ export function applyCustom(car, sel) {
   if (sel.fx) applyPaintFx(car, sel.fx);
   else { const p = optionOf('paint', sel.paint); if (p) recolor(car, p[2]); }
   setStickers(car, sel.stickers || []);
+  setNitroColor(car, Number.isInteger(sel.boost) ? sel.boost : null);   // Boost-Farbe (null = Original)
   // Felgen: Serienfelge des Modells behält ihre eigene Oberfläche; eine gewählte Felgenfarbe (Farbkreis) ersetzt sie
   if (car.meshes.rim) {
     const m = car.meshes.rim;

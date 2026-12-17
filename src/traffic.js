@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217020536';
-import { randomPlate } from './plates.js?v=20261217020536';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217020536';
-import { repairCar } from './damage.js?v=20261217020536';
-import { laneX } from './world.js?v=20261217020536';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217020536';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261217020536';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217021501';
+import { randomPlate } from './plates.js?v=20261217021501';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217021501';
+import { repairCar } from './damage.js?v=20261217021501';
+import { laneX } from './world.js?v=20261217021501';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217021501';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261217021501';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -452,6 +452,23 @@ export class Traffic {
     this.plenKv = p ? p.len : 4.6;
     const pLane = p ? Math.max(0, Math.min(ROAD.lanes - 1, Math.round(p.x / ROAD.laneWidth + (ROAD.lanes - 1) / 2))) : -1;
     const plen = p.len, pwid = p.wid;
+    // Kontrollverlust: Autos auf deiner Bahn weichen im letzten Moment in eine freie Nachbarspur aus
+    if (ctx.dodge && p) {
+      const LW = ROAD.laneWidth, xs = [laneX(0), laneX(1), laneX(2), laneX(2) + 3.3];
+      const reach = Math.max(18, Math.abs(rel) * 1.4 + 12);
+      for (const e of this.cars) {
+        if (e.hit || e.dodge || e.exiting) continue;
+        const near = e.dir === -1 ? (e.z < 4 && -e.z < (ps + e.speed) * 1.4 + 12) : (e.z < 5 && e.z > -reach);
+        if (!near || Math.abs(e.x - p.x) > (pwid + e.wid) / 2 + 0.5) continue;
+        const free = (x) => !this.cars.some((o) => o !== e && !o.hit && Math.abs(o.x - x) < 1.7 && Math.abs(o.z - e.z) < (o.len + e.len) / 2 + 5);
+        const opts = xs.filter((x) => Math.abs(x - e.x) > 1 && Math.abs(x - e.x) < LW * 1.2 && Math.abs(x - p.x) > (pwid + e.wid) / 2 + 0.5);
+        const pick = opts.filter(free).sort((a, b) => Math.abs(b - p.x) - Math.abs(a - p.x))[0] ?? opts.sort((a, b) => Math.abs(b - p.x) - Math.abs(a - p.x))[0];
+        if (pick === undefined) continue;
+        if (e.changer) e.changer.state = 'done';
+        e.dodge = { x0: e.x, x1: pick, t: 0 };
+        setBlinker(e.car, pick > e.x ? 'right' : 'left', true);
+      }
+    }
 
     for (let i = this.cars.length - 1; i >= 0; i--) {
       const e = this.cars[i];
@@ -543,6 +560,13 @@ export class Traffic {
         const fwd = Math.max(e.speed, 5);
         e.yaw += (-Math.atan2(vx, fwd) * 0.9 - e.yaw) * (1 - Math.exp(-12 * dt));
         e.car.group.rotation.y = e.yaw;
+      }
+      if (e.dodge) {
+        const d = e.dodge;
+        d.t += dt;
+        const k = Math.min(1, d.t / 0.5);
+        e.x = lerp(d.x0, d.x1, smooth(k));
+        if (k >= 1) { e.lane = Math.max(0, Math.min(ROAD.lanes - 1, Math.round(e.x / ROAD.laneWidth + (ROAD.lanes - 1) / 2))); e.dodge = null; setBlinker(e.car, null, false); }
       }
       // Folgeabstand: kein Auto fährt in seinen Vordermann (z. B. nach dem Platzmachen beim Kontrollverlust)
       if (!e.hit && e.dir !== -1 && !(e.changer && e.changer.state === 'move')) {

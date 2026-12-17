@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261217020536';
-import { lowerCar } from './tuning.js?v=20261217020536';
+import { fullName } from './marken.js?v=20261217021501';
+import { lowerCar } from './tuning.js?v=20261217021501';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261217020536';
-import { loadModel } from './glbcar.js?v=20261217020536';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261217020536';
-import { applyCustom } from './custom.js?v=20261217020536';
-import { stickerEuler } from './optik.js?v=20261217020536';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261217021501';
+import { loadModel } from './glbcar.js?v=20261217021501';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261217021501';
+import { applyCustom } from './custom.js?v=20261217021501';
+import { stickerEuler } from './optik.js?v=20261217021501';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -264,6 +264,12 @@ export class Garage {
   lower(m) { this.lowerM = m; if (this.car && this.index >= 0 && CARS[this.index].model) lowerCar(this.car, m); }
 
   /** Tuning: Nitro-Flammen an den Endrohren zeigen */
+  /** Optik → Boost: kurze Boost-Stöße in der gewählten Farbe, Blick schräg von hinten (kein echter Boost) */
+  boostPreview(on) {
+    this.boostOn = on; this.boostT = 0;
+    if (on) { this.hold = true; this.spin = 0; }
+    else if (this.car && this.car.nitro && !this.nitroOn) setNitro(this.car, 0, 0);
+  }
   nitroPreview(on) {
     this.nitroOn = on;
     if (!on && this.car && this.car.nitro) setNitro(this.car, 0, 0);
@@ -282,6 +288,12 @@ export class Garage {
     if (this.car && this.car.ug) tickUnderglow(this.car, dt, { night: this.night ? 1 : 0.8, wet: 0, speed: (0.5 - 0.5 * Math.cos(this.popT * 0.9)) * 75 });
     if (this.car) updatePopups(this.car, dt, (this.popT % 5.6) > 1.2 && (this.popT % 5.6) < 4.2 ? 1 : 0);
     if (this.car && this.nitroOn) setNitro(this.car, 0.85 + 0.15 * Math.sin(this.popT * 3), this.popT);
+    else if (this.car && this.boostOn) {
+      this.boostT += dt;
+      const c = this.boostT % 2.4, k = c < 0.15 ? c / 0.15 : c < 1.1 ? 1 : c < 1.45 ? 1 - (c - 1.1) / 0.35 : 0;   // ein-/ausblenden
+      setNitro(this.car, k * (0.9 + 0.1 * Math.sin(this.boostT * 9)), this.popT);
+      if (!this.dragging && Math.abs(this.spin) < 0.05) this.angle += (Math.atan2(Math.sin(0.55 - this.angle), Math.cos(0.55 - this.angle))) * (1 - Math.exp(-3 * dt));
+    }
     if (!this.dragging) {
       this.spin *= Math.exp(-2.5 * dt);
       const auto = this.hold ? 0 : 0.25;                     // langsames Drehen von selbst (nicht in der Optik)

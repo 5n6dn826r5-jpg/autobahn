@@ -1,20 +1,20 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217020536';
-import { CARS } from './garage.js?v=20261217020536';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261217020536';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217020536';
-import { drawPlate } from './plates.js?v=20261217020536';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217020536';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217020536';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217020536';
-import { NITRO } from './config.js?v=20261217020536';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217020536';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217020536';
-import { vehicleInfo } from './marken.js?v=20261217020536';
-import { createOptikUI } from './optikui.js?v=20261217020536';
-import { createGlowUI } from './glowui.js?v=20261217020536';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217020536';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217020536';
+import { ACTIONS } from './scoring.js?v=20261217021501';
+import { CARS } from './garage.js?v=20261217021501';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261217021501';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217021501';
+import { drawPlate } from './plates.js?v=20261217021501';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217021501';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217021501';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217021501';
+import { NITRO } from './config.js?v=20261217021501';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217021501';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217021501';
+import { vehicleInfo } from './marken.js?v=20261217021501';
+import { createOptikUI } from './optikui.js?v=20261217021501';
+import { createGlowUI } from './glowui.js?v=20261217021501';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217021501';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217021501';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -605,7 +605,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           }
           // Optik: Lack, Sticker (optikui.js) – Extras: Tönung, Unterboden, Kennzeichen (wie bisher je Auto)
           garage.lower(steerOf(t).lower);
-          const tabs = `<div class="chips tusub otabs" role="tablist"><button class="oback" data-oback aria-label="Zurück zu Motor, Federung, Handling, Nitro">${svg('left', 18)}</button>${[['lack', 'Lack'], ['felgen', 'Felgen'], ['sticker', 'Sticker'], ['extras', 'Extras']].map(([k, n]) => `<button role="tab" data-osub="${k}" aria-selected="${k === osub}" class="${k === osub ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+          const tabs = `<div class="chips tusub otabs" role="tablist"><button class="oback" data-oback aria-label="Zurück zu Motor, Federung, Handling, Nitro">${svg('left', 18)}</button>${[['lack', 'Lack'], ['felgen', 'Felgen'], ['boost', 'Boost'], ['sticker', 'Sticker'], ['extras', 'Extras']].map(([k, n]) => `<button role="tab" data-osub="${k}" aria-selected="${k === osub}" class="${k === osub ? 'on' : ''}">${k === 'boost' ? svg('flame', 15) : ''}${n}</button>`).join('')}</div>`;
           if (osub !== 'extras') {
             tb.innerHTML = `${tabs}<div class="obody" id="obody"></div>`;
             optik.render(tb.querySelector('#obody'), btn, osub);
