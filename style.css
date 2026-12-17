@@ -2359,3 +2359,17 @@ body.tt-fxtop #passfx { z-index: 460; }
   .tt-stamp.go, .tt-sec.go, .tt-now.go { animation-duration: 0.9s; animation-name: ttFade; }
   @keyframes ttFade { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
 }
+/* Tutorial: schmale Leiste nach dem Lesen (freie Sicht auf die Straße) */
+.tt-mini {
+  position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 142px); width: min(440px, calc(100% - 20px));
+  display: flex; align-items: center; gap: 8px; padding: 5px 8px 7px 12px; background: rgba(23, 25, 30, 0.78); clip-path: var(--ho-shape);
+  transform: translate(-50%, -8px); opacity: 0; transition: transform var(--ho-mid) var(--ho-ease), opacity var(--ho-mid) var(--ho-ease);
+}
+.tt-mini.show { transform: translate(-50%, 0); opacity: 1; }
+.tt-mst { font-size: 14px; font-weight: 700; color: var(--ho-silver); white-space: nowrap; }
+.tt-mh { flex: 1; min-width: 0; font-size: 17px; font-weight: 800; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-msk { background: none; border: 0; color: var(--ho-silver); font-size: 13px; font-weight: 600; padding: 4px 2px; min-height: 30px; white-space: nowrap; }
+.tt-mini .tt-skip { font-size: 13px; padding: 3px 8px; min-height: 30px; }
+.tt-mbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ho-red); transform-origin: 0 50%; transform: scaleX(0); }
+#tut.kvhide .tt-card, #tut.kvhide .tt-mini, #tut.kvhide .tt-finger { opacity: 0 !important; pointer-events: none; }
+#tut.kvhide button { pointer-events: none; }

@@ -1,8 +1,8 @@
 // HIGHWAY OVERDOSE – Tutorial: Willkommen, spielbare Fahrstunde (Klassik) und Menü-Tour.
 // Alle Texte stehen in tutorial-texte.js. Das Tutorial ändert keine Spielregeln: es setzt nur gezielt Verkehr,
 // bremst kurz die Zeit und fängt Crashs ab (Station neu statt Rundenende). Nichts davon wird gewertet.
-import { TUT_TEXT as T } from './tutorial-texte.js?v=20261217233749';
-import { burst, countUp, reduced } from './passfx.js?v=20261217233749';
+import { TUT_TEXT as T } from './tutorial-texte.js?v=20261217235452';
+import { burst, countUp, reduced } from './passfx.js?v=20261217235452';
 
 export const TUT_REWARD = { cr: 2500, nitro: 5 };
 const CAP = 150;                       // Tempo im Tutorial (km/h)
@@ -185,6 +185,7 @@ export function createTutorial(G) {
         <div class="tt-body"><h3 class="tt-h"></h3><p class="tt-p"></p><p class="tt-tip"></p><p class="tt-fail"></p>
           <div class="tt-acts"><button class="tt-next" type="button">${esc(T.bar.next)}</button><button class="tt-sskip" type="button">${esc(T.bar.skipStation)}</button></div></div>
       </div>
+      <div class="tt-mini"><span class="tt-mst"></span><b class="tt-mh"></b><button class="tt-msk" type="button">${esc(T.bar.skipStationShort)}</button><button class="tt-skip" type="button">${esc(T.bar.skip)}</button><i class="tt-mbar"></i></div>
       <div class="tt-finger" aria-hidden="true"><i class="tt-tr t3"></i><i class="tt-tr t2"></i><i class="tt-tr t1"></i><i class="tt-tip0"></i></div>
       <div class="tt-stamp" aria-hidden="true"><b>✓</b><span></span></div>
       <div class="tt-sec" aria-hidden="true"><span></span></div>
@@ -195,15 +196,18 @@ export function createTutorial(G) {
     finger = root.querySelector('.tt-finger');
     stamp = root.querySelector('.tt-stamp');
     secEl = root.querySelector('.tt-sec');
-    root.querySelector('.tt-skip').addEventListener('click', askSkip);
-    root.querySelector('.tt-sskip').addEventListener('click', () => { if (D.phase === 'live' || D.phase === 'intro') next(false); });
+    root.querySelectorAll('.tt-skip').forEach((b) => b.addEventListener('click', askSkip));
+    root.querySelectorAll('.tt-sskip, .tt-msk').forEach((b) => b.addEventListener('click', () => { if (D.phase === 'live' || D.phase === 'intro') next(false); }));
     root.querySelector('.tt-next').addEventListener('click', () => { if (D.phase === 'live') success(); });
   }
   function unmount() { if (root) root.remove(); root = null; clearHl(); }
 
   function setCard(key) {
     const s = T.stations[key], S = ST[key];
-    card.classList.remove('show');
+    const same = D.cardKey === key && card.classList.contains('show');
+    D.cardKey = key;
+    root.querySelector('.tt-mini').classList.remove('show');
+    if (!same) card.classList.remove('show');
     card.classList.toggle('mid', key === 'losfahren');
     card.querySelector('.tt-st').textContent = fill(T.bar.station, { i: D.idx + 1, n: N });
     card.querySelector('.tt-bar i').style.transform = `scaleX(${(D.idx + 1) / N})`;
@@ -212,13 +216,43 @@ export function createTutorial(G) {
     const tip = card.querySelector('.tt-tip');
     tip.textContent = s.tip ? `${T.bar.tipLabel}: ${s.tip}` : '';
     tip.classList.remove('show');
-    card.querySelector('.tt-fail').classList.remove('show');
+    const fl = card.querySelector('.tt-fail');
+    fl.textContent = D.failText || '';
+    fl.classList.toggle('show', !!D.failText);
     card.querySelector('.tt-next').hidden = !S.info;
     card.querySelector('.tt-sskip').hidden = !!S.info || key === 'losfahren';
-    requestAnimationFrame(() => requestAnimationFrame(() => card && card.classList.add('show')));
+    if (!same) requestAnimationFrame(() => requestAnimationFrame(() => card && card.classList.add('show')));
   }
-  function showTip() { const t = card && card.querySelector('.tt-tip'); if (t && t.textContent) t.classList.add('show'); }
+  /** nach dem Lesen: großer Hinweis weg, nur noch eine schmale Leiste ganz oben (freie Sicht) */
+  function collapse(key) {
+    const m = root.querySelector('.tt-mini');
+    m.querySelector('.tt-mst').textContent = `${D.idx + 1}/${N}`;
+    m.querySelector('.tt-mh').textContent = T.stations[key].goal || T.stations[key].title;
+    m.querySelector('.tt-mbar').style.transform = `scaleX(${(D.idx + 1) / N})`;
+    m.querySelector('.tt-msk').hidden = key === 'crash';
+    card.classList.remove('show');
+    D.cardKey = null;
+    m.classList.add('show');
+  }
+  /** Lesezeit für den großen Hinweis (s) */
+  const readTime = (key) => {
+    const s = T.stations[key];
+    const words = `${s.text} ${D.failText || ''} ${D.tries >= 3 && s.tip ? s.tip : ''}`.split(/\s+/).length;
+    return Math.min(6, 1.6 + words * 0.17);
+  };
+  function showTip() {
+    const t = card && card.querySelector('.tt-tip');
+    if (!t || !t.textContent || t.classList.contains('show')) return;
+    if (D.phase === 'live' && !card.classList.contains('show')) {      // eingeklappt: kurz wieder groß zeigen
+      const key = cur();
+      setCard(key);
+      later(readTime(key), () => { if (D.on && cur() === key && D.phase === 'live') collapse(key); });
+    }
+    t.classList.add('show');
+  }
   function showFail(text) {
+    D.failText = text;
+    setCard(cur());
     const f = card.querySelector('.tt-fail');
     f.textContent = text;
     f.classList.remove('show');
@@ -297,7 +331,7 @@ export function createTutorial(G) {
     const key = cur(), s = ST[key], sec = ORDER[D.idx][1];
     D.phase = 'intro'; D.t = 0; D.live = 0; D.missT = 0; D.targets = []; D.f = {}; D.ts = 1; D.zone = null;
     if (!again) {
-      D.tries = 0; const t = tut(); t.drive.idx = D.idx; persist();
+      D.tries = 0; D.failText = ''; const t = tut(); t.drive.idx = D.idx; persist();
       // nach der Polizei-Station: übrigen Verkehr weiter vorn wegnehmen (nahe Autos fahren noch vorbei)
       if (D.idx > 0 && ST[ORDER[D.idx - 1][0]].traffic) for (const e of G.traffic.cars.slice()) if (e.z < -45) { G.traffic.release(e); G.traffic.cars.splice(G.traffic.cars.indexOf(e), 1); }
     }
@@ -312,9 +346,12 @@ export function createTutorial(G) {
       if (D.tries >= 3 && !s.noTip) showTip();
       setGesture(s.gesture);
       setHl(s.hl);
-      later(s.info || s.wait || key === 'losfahren' ? 0.1 : (s.delay ?? 1.1), () => {
+      const info = s.info || key === 'losfahren';
+      later(info ? 0.1 : Math.max(readTime(key), s.delay ?? 0), () => {
         if (!D.on || cur() !== key) return;
         if (key !== 'losfahren' && G.state.mode !== 'run') return;    // wartet auf respawn/Start
+        if (!info) collapse(key);
+        D.failText = '';
         if (s.setup) s.setup();
         D.phase = 'live'; D.live = 0;
       });
@@ -403,6 +440,7 @@ export function createTutorial(G) {
 
   function update(real) {
     if (!D.on) return;
+    if (root) root.classList.toggle('kvhide', G.kv.phase !== 'off');   // Ausbrechen: Tipp-Kreis frei lassen
     // Zeitgeber laufen auch während der Crash-Animation (Echtzeit), aber nicht in Pause oder Abfrage
     if (G.state.paused || D.confirm) return;
     for (const t of D.timers.slice()) { t.t -= real; if (t.t <= 0) { D.timers.splice(D.timers.indexOf(t), 1); t.fn(); } }
@@ -412,7 +450,7 @@ export function createTutorial(G) {
       if (s.check && s.check(real)) { success(); }
       else if (D.f.miss) miss();
       else if (D.targets.length && D.targets.every(gone)) { D.missT += real; if (D.missT > 0.45) miss(); }
-      if (s.wait && !s.noTip && D.live > 10) showTip();
+      if (s.wait && !s.noTip && D.live > 10 && !D.f.tip) { D.f.tip = true; showTip(); }
       D.ts = s.slow ? s.slow() : (D.targets.length && near() ? (D.tries >= 2 ? 0.42 : 0.55) : 1);
     } else D.ts = 1;
     const want = D.ts * D.adminTs;
