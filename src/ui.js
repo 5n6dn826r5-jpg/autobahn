@@ -1,28 +1,28 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217123209';
-import { CARS } from './garage.js?v=20261217123209';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261217123209';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217123209';
-import { drawPlate } from './plates.js?v=20261217123209';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217123209';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217123209';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217123209';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217123209';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217123209';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217123209';
-import { PASS_PAINTS } from './optik.js?v=20261217123209';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217123209';
-import * as P from './pass.js?v=20261217123209';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217123209';
-import { EVENTS } from './config.js?v=20261217123209';
-import { NITRO } from './config.js?v=20261217123209';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217123209';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217123209';
-import { vehicleInfo } from './marken.js?v=20261217123209';
-import { createOptikUI } from './optikui.js?v=20261217123209';
-import { createGlowUI } from './glowui.js?v=20261217123209';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217123209';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217123209';
+import { ACTIONS } from './scoring.js?v=20261217123540';
+import { CARS } from './garage.js?v=20261217123540';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261217123540';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217123540';
+import { drawPlate } from './plates.js?v=20261217123540';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217123540';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217123540';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217123540';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217123540';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217123540';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217123540';
+import { PASS_PAINTS } from './optik.js?v=20261217123540';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217123540';
+import * as P from './pass.js?v=20261217123540';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217123540';
+import { EVENTS } from './config.js?v=20261217123540';
+import { NITRO } from './config.js?v=20261217123540';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217123540';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217123540';
+import { vehicleInfo } from './marken.js?v=20261217123540';
+import { createOptikUI } from './optikui.js?v=20261217123540';
+import { createGlowUI } from './glowui.js?v=20261217123540';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217123540';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217123540';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -1135,16 +1135,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           panel.innerHTML = `<div class="shcar">${logoImg(vi.logo, 'blogo', 40)}<div class="shcn"><span>${esc(vi.brandName)}</span><b>${esc(vi.model)}</b></div>
               <button class="shlike${liked ? ' on' : ''}" id="shlike" ${r.me ? 'disabled title="Eigene Fahrzeuge kannst du nicht liken"' : ''} aria-pressed="${liked}" aria-label="Gefällt mir">${svg('heart', 22)}<span>${fmt(likes)}</span></button></div>
             <p class="sherr" id="sherr" hidden></p>
-            <details class="shsec" open><summary>Fahrzeugdaten</summary>
+            <div class="shsec open"><button class="shsum" aria-expanded="true">Fahrzeugdaten</button><div class="shin"><div class="shinner">
               ${cmp('Leistung', `${base.ps} PS`, `${base.ps} PS`)}
               ${cmp('Höchstgeschwindigkeit', `${base.vmax} km/h`, `${tc.vmax} km/h`, true)}
               ${cmp('0–100 km/h', `${String(base.t100).replace('.', ',')} s`, `${String(tc.t100).replace('.', ',')} s`, true)}
               ${r.stats_hidden && !r.me ? '' : `<div class="shst"><span>Mit diesem Auto gefahren</span><b>${String(cfg.km || 0).replace('.', ',')} km</b></div>`}
-            </details>
-            <details class="shsec"><summary>Tuning</summary>
-              ${TUNE_AREAS.map((a) => `<div class="shst"><span>${esc(a.name)}</span><b>${lv(a.key) ? `Stufe ${ROMAN[lv(a.key) - 1] || lv(a.key)}` : 'Serie'}</b></div>`).join('')}
-            </details>
-            ${r.stats_hidden && !r.me ? '' : `<details class="shsec"><summary>Fahrerstatistik</summary>
+            </div></div></div>
+            <div class="shsec"><button class="shsum" aria-expanded="false">Tuning</button><div class="shin"><div class="shinner">
+              ${TUNE_AREAS.map((a) => `<div class="shst"><span>${esc(a.name)}</span><b>${lv(a.key) ? `Stufe ${ROMAN[lv(a.key)] || lv(a.key)}` : 'Serie'}</b></div>`).join('')}
+            </div></div></div>
+            ${r.stats_hidden && !r.me ? '' : `<div class="shsec"><button class="shsum" aria-expanded="false">Fahrerstatistik</button><div class="shin"><div class="shinner">
               <div class="shst"><span>Highscore</span><b>${fmt(r.best || 0)}</b></div>
               <div class="shst"><span>Höchstgeschwindigkeit</span><b>${fmt(stats.topSpeed || 0)} km/h</b></div>
               <div class="shst"><span>Gefahrene Kilometer</span><b>${String(stats.km || 0).replace('.', ',')} km</b></div>
@@ -1153,7 +1153,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               ${stats.fav ? `<div class="shst"><span>Meistgefahren</span><b>${esc(carName(stats.fav))}</b></div>` : ''}
               ${Number.isFinite(stats.missions) ? `<div class="shst"><span>Abgeschlossene Missionen</span><b>${fmt(stats.missions)}</b></div>` : ''}
               <div class="shst"><span>Erhaltene Likes</span><b>${fmt(r.likes_total || 0)}</b></div>
-            </details>`}`;
+            </div></div></div>`}`;
           // Vorschau-Leiste (nur vorübergehend, ändert nichts am Fahrzeug des Besitzers)
           tools.hidden = false;
           tools.innerHTML = [['light', 'light', 'Licht: Tag/Nacht mit Scheinwerfern'], ...(ug ? [['ug', 'smoke', 'Unterboden']] : []), ['engine', 'key', 'Motor starten'], ['boost', 'flame', 'Boost'], ['cam', 'swap', 'Kamera zurücksetzen']]
@@ -1178,7 +1178,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               requestAnimationFrame(shake);
             }
           });
-          panel.querySelectorAll('.shsec').forEach((d) => d.addEventListener('toggle', () => { if (d.open) panel.querySelectorAll('.shsec').forEach((o) => { if (o !== d) o.open = false; }); }));
+          // Bereiche: immer nur einer offen; Öffnen und Schließen laufen gleichzeitig weich (Höhe über grid-template-rows)
+          panel.querySelectorAll('.shsum').forEach((b) => b.addEventListener('click', () => {
+            const sec = b.parentElement, open = !sec.classList.contains('open');
+            panel.querySelectorAll('.shsec').forEach((o) => { const on = o === sec && open; o.classList.toggle('open', on); o.querySelector('.shsum').setAttribute('aria-expanded', String(on)); });
+            sound.play('tap', { gain: 0.3 });
+            if (open) setTimeout(() => { if (sec.isConnected && sec.offsetTop + sec.offsetHeight > panel.scrollTop + panel.clientHeight) panel.scrollTo({ top: sec.offsetTop - 8, behavior: reduced() ? 'auto' : 'smooth' }); }, 330);
+          }));
           const lb = panel.querySelector('#shlike'), err = panel.querySelector('#sherr');
           lb.addEventListener('click', async () => {
             if (pending || r.me) return;

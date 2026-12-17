@@ -2102,3 +2102,12 @@ body:has(#pchip:not([hidden])) #title { padding-top: 104px; }
 .ppaints { flex-wrap: wrap; max-width: 100%; gap: 5px; }
 .ppaints button { width: 31px; height: 31px; flex: none; }
 .ppaints button i { width: 24px; height: 24px; }
+/* Showroom-Bereiche: weiches Auf- und Zuklappen (nur Höhe und Deckkraft) */
+.shsec .shsum { appearance: none; border: 0; background: none; color: #fff; width: 100%; cursor: pointer; display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0; font: italic 700 17px var(--cond); text-transform: uppercase; }
+.shsec .shsum::after { content: ''; width: 8px; height: 8px; border: solid var(--ho-silver); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: -4px 4px 0 0; transition: transform .32s cubic-bezier(.2,.8,.2,1), margin .32s cubic-bezier(.2,.8,.2,1); }
+.shsec.open .shsum::after { transform: rotate(-135deg); margin-top: 4px; }
+.shsec .shin { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s cubic-bezier(.2,.8,.2,1), opacity .22s ease; }
+.shsec.open .shin { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .32s cubic-bezier(.2,.8,.2,1), opacity .26s .06s ease; }
+.shsec .shinner { overflow: hidden; min-height: 0; }
+.shsec .shinner > .shst:last-child { margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { .shsec .shin, .shsec .shsum::after { transition: none; } }
