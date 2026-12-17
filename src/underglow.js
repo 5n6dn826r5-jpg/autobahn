@@ -17,6 +17,8 @@ export const UG = {
     ['weiss', 'Reinweiß', 0xf4f8ff], ['warmweiss', 'Warmweiß', 0xffd9a0],
   ],
   modes: [['static', 'Static'], ['breath', 'Breathing'], ['rainbow', 'Rainbow'], ['wave', 'Wave'], ['dual', 'Dual Color'], ['speed', 'Speed']],
+  // Battle-Pass-Modi: [Modus, Name, Pass-Belohnung, feste Farbe (true) oder eigene Farben]
+  passModes: [['pulse', 'Pulsieren', 'ug_pulse', false], ['cycle', 'Farbwechsel', 'ug_cycle', false], ['glut', 'Zechenglut', 'ug_glut', true], ['police', 'Polizei-Blitz', 'ug_police', true], ['nightblue', 'Nachtblau', 'ug_nightblue', true]],
   defaultInt: 75,
   // Licht auf dem Belag (Faktor, Nacht/Tag) und Leuchten in der Luft
   mulNight: 1.0, mulDay: 0.45, addNight: 0.55, addDay: 0.09,
@@ -25,7 +27,7 @@ export const UG = {
   breathHz: 0.32, rainbowSec: 9, waveSec: 1.9,
 };
 const LEGACY = { blau: 0x2f7bff, rot: 0xff2a3a, gruen: 0x22ff77, lila: 0xb04bff, weiss: 0xffffff };
-const MODES = new Set(UG.modes.map((m) => m[0]));
+const MODES = new Set([...UG.modes.map((m) => m[0]), ...UG.passModes.map((m) => m[0])]);
 
 /** gespeicherte Einstellungen prüfen (ältere Spielstände, kaputte Werte) */
 export function sanitizeUg(u, legacySel) {
@@ -228,6 +230,25 @@ export function tickUnderglow(car, dt, env) {
     const span = g.d.len + 3, ph = (g.t / UG.waveSec) % 1;
     g.wave = -span / 2 + ph * span; wave = 0.85;
   }
+  // Battle-Pass-Modi
+  let pcol = null;
+  if (u.mode === 'pulse') {                                   // Herzschlag: zwei kurze Schläge
+    const ph = (g.t * 1.1) % 1, d2 = ph - 0.2;
+    mod = 0.3 + 0.95 * Math.min(1, Math.exp(-ph * 12) + (d2 >= 0 ? 0.8 * Math.exp(-d2 * 12) : 0));
+  } else if (u.mode === 'cycle') {                            // weicher Wechsel zwischen den beiden Farben
+    const k = 0.5 - 0.5 * Math.cos(g.t * Math.PI * 2 / 4.5);
+    lightColor(tmpA, u.hex, u.sat); lightColor(tmpB, u.hex2, u.sat); pcol = tmpA.lerp(tmpB, k);
+  } else if (u.mode === 'glut') {                             // glimmende Kohle: Orange bis Rot, unruhig
+    const nz = (Math.sin(g.t * 7.3) + Math.sin(g.t * 11.1 + 1) + Math.sin(g.t * 3.7 + 2)) / 3;
+    tmpA.setHex(0xff2a0a).lerp(tmpB.setHex(0xff9a1a), 0.5 + 0.5 * nz); pcol = tmpA; mod = 0.72 + 0.28 * nz;
+  } else if (u.mode === 'police') {                           // Blau-Blau, Rot-Rot mit kurzen Pausen
+    const st = Math.floor(g.t * 9) % 8;
+    pcol = tmpA.setHex(st < 4 ? 0x1f4dff : 0xff1020); mod = st % 2 ? 0.08 : 1.15;
+  } else if (u.mode === 'nightblue') {                        // tiefes Nachtblau mit langsamem Schimmer
+    pcol = tmpA.setHex(0x2236ff); mod = 0.82 + 0.18 * Math.sin(g.t * 0.9);
+    const span = g.d.len + 3; g.wave = -span / 2 + ((g.t / 4.2) % 1) * span; wave = 0.35;
+  }
+  if (pcol) { for (const x of [g.mul, g.add]) x.material.uniforms.uColA.value.copy(pcol); g.light.color.copy(pcol); }
   if (u.mode === 'rainbow') {
     tmpA.setHSL((g.t / UG.rainbowSec) % 1, Math.max(0.6, u.sat), 0.5);
     const m = Math.max(tmpA.r, tmpA.g, tmpA.b, 1e-3); tmpA.multiplyScalar(1 / m);

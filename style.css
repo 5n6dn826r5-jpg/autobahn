@@ -2111,3 +2111,19 @@ body:has(#pchip:not([hidden])) #title { padding-top: 104px; }
 .shsec .shinner { overflow: hidden; min-height: 0; }
 .shsec .shinner > .shst:last-child { margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) { .shsec .shin, .shsec .shsum::after { transition: none; } }
+/* Hupen-Knopf links neben Nitro */
+#hornbtn { position: absolute; right: calc(clamp(74px, 21vw, 90px) + 22px); bottom: 14px; width: 50px; height: 50px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+  color: #fff; background: rgba(9,10,13,.78); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); pointer-events: auto; touch-action: none; }
+#hornbtn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#hornbtn:active { transform: scale(.92); background: rgba(255,36,56,.85); }
+#dash:not(.show) #hornbtn { pointer-events: none; }
+.hornlist { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin-top: 8px; }
+.hornbtn { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border-radius: 6px; text-align: left; color: #fff; font: 700 15px var(--cond); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); pointer-events: auto; }
+.hornbtn span { flex: 1; }
+.hornbtn small { font: 600 11px var(--cond); color: #F2B530; }
+.hornbtn.on { box-shadow: inset 0 0 0 2px #F2B530; background: rgba(242,181,48,.12); }
+.hornbtn[disabled] { opacity: .45; cursor: default; }
+.ugmodes .ugpass { color: #F2B530; box-shadow: inset 0 0 0 1px rgba(242,181,48,.45); }
+.ugmodes .ugpass.on { color: #0a0b0d; background: #F2B530; }
+/* Unterboden-Modi umbrechen statt seitlich scrollen (alle Modi auf einen Blick, auch die Pass-Modi) */
+.chips.ugmodes { flex-wrap: wrap !important; overflow: visible !important; row-gap: 6px; }

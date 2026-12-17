@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Unterboden im Optik-Menü (Extras → Unterboden): Ein/Aus, Modus, Farbkreis, Neon-Farben, Intensität,
 // Tag/Nacht nur für die Vorschau. Alles wirkt sofort am Auto in der Garage; gespeichert wird erst mit „Übernehmen“.
 // Kauf wie bisher einmal je Auto (Preis unverändert); danach alle Farben und Modi gratis. Wer früher eine Farbe hatte, hat sie frei.
-import { UG, sanitizeUg } from './underglow.js?v=20261217123540';
+import { UG, sanitizeUg } from './underglow.js?v=20261217123948';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const hex6 = (n) => `#${n.toString(16).padStart(6, '0').toUpperCase()}`;
@@ -42,15 +42,19 @@ export function createGlowUI(h) {
     cust = null;
   }
 
+  // Battle-Pass-Modi: nur, wenn im Pass abgeholt (die Unterbodenbeleuchtung am Auto braucht es trotzdem)
+  const passModes = () => UG.passModes.filter((x) => save.pass && (save.pass.soon || []).includes(x[2]));
+  const FIXED = new Set(UG.passModes.filter((x) => x[3]).map((x) => x[0]));
+
   function render(target, button) {
     tb = target; btn = button;
     const m = draft.mode;
     tb.innerHTML = `<div class="ugbox">
       <div class="ugtop"><label class="ugon"><button class="toggle" role="switch" id="ugon" aria-checked="${draft.on}" aria-label="Unterbodenbeleuchtung ein"><i></i></button><span>Unterboden</span></label>
         <div class="ugdn" role="radiogroup" aria-label="Vorschau">${['Tag', 'Nacht'].map((n, i) => `<button role="radio" data-ugdn="${i}" aria-checked="${garage.night === !!i}">${n}</button>`).join('')}</div></div>
-      <div class="chips ugmodes" role="radiogroup" aria-label="Modus">${UG.modes.map(([k, n]) => `<button role="radio" data-ugm="${k}" class="${k === m ? 'on' : ''}" aria-checked="${k === m}">${n}</button>`).join('')}</div>
-      <div class="ugcol"${m === 'rainbow' ? ' hidden' : ''}>
-        ${m === 'dual' ? `<div class="ugab" role="radiogroup" aria-label="Farbe bearbeiten">${[['a', 'Vorne'], ['b', 'Hinten']].map(([k, n]) => `<button role="radio" data-uga="${k}" aria-checked="${edit === k}"><i style="--c:${hex6(k === 'a' ? draft.hex : draft.hex2)}"></i>${n}</button>`).join('')}</div>` : ''}
+      <div class="chips ugmodes" role="radiogroup" aria-label="Modus">${UG.modes.map(([k, n]) => `<button role="radio" data-ugm="${k}" class="${k === m ? 'on' : ''}" aria-checked="${k === m}">${n}</button>`).join('')}${passModes().map(([k, n]) => `<button role="radio" data-ugm="${k}" class="ugpass${k === m ? ' on' : ''}" aria-checked="${k === m}" title="Battle Pass">★ ${n}</button>`).join('')}</div>
+      <div class="ugcol"${m === 'rainbow' || FIXED.has(m) ? ' hidden' : ''}>
+        ${m === 'dual' || m === 'cycle' ? `<div class="ugab" role="radiogroup" aria-label="Farbe bearbeiten">${(m === 'cycle' ? [['a', 'Farbe 1'], ['b', 'Farbe 2']] : [['a', 'Vorne'], ['b', 'Hinten']]).map(([k, n]) => `<button role="radio" data-uga="${k}" aria-checked="${edit === k}"><i style="--c:${hex6(k === 'a' ? draft.hex : draft.hex2)}"></i>${n}</button>`).join('')}</div>` : ''}
         <div class="paintrow">
           <canvas class="cwheel" id="ugwheel" width="320" height="320" aria-label="Farbkreis: Farbton und Sättigung"></canvas>
           <div class="pcol">
@@ -98,7 +102,7 @@ export function createGlowUI(h) {
     const dn = t.closest('[data-ugdn]');
     if (dn) { garage.setNight(dn.dataset.ugdn === '1'); tb.querySelectorAll('[data-ugdn]').forEach((b) => b.setAttribute('aria-checked', String(b === dn))); sound.play('tap', { gain: 0.4 }); return; }
     const md = t.closest('[data-ugm]');
-    if (md) { draft.mode = md.dataset.ugm; if (draft.mode !== 'dual') edit = 'a'; if (!draft.on) draft.on = true; render(tb, btn); sound.play('tap', { gain: 0.4 }); return; }
+    if (md) { draft.mode = md.dataset.ugm; if (draft.mode !== 'dual' && draft.mode !== 'cycle') edit = 'a'; if (!draft.on) draft.on = true; render(tb, btn); sound.play('tap', { gain: 0.4 }); return; }
     const ab = t.closest('[data-uga]');
     if (ab) { edit = ab.dataset.uga; render(tb, btn); sound.play('tap', { gain: 0.4 }); return; }
     const p = t.closest('[data-ugp]');

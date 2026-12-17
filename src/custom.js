@@ -1,8 +1,8 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor, setNitroColor } from './cars.js?v=20261217123540';
-import { setUnderglow, sanitizeUg } from './underglow.js?v=20261217123540';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261217123540';
+import { recolor, setNitroColor } from './cars.js?v=20261217123948';
+import { setUnderglow, sanitizeUg } from './underglow.js?v=20261217123948';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261217123948';
 
 export const SHOP_CATS = [
   {
@@ -32,6 +32,16 @@ export const SHOP_CATS = [
 ];
 
 /** Standard-Optik eines Autos (kostenlos) */
+/** Hupen: Standard für alle, die anderen aus dem Battle Pass (Schlüssel = Pass-Belohnung) */
+export const HORNS = {
+  std: { name: 'Standard', snd: 'horn_std' },
+  horn_retro: { name: 'Retro-Doppelhorn', snd: 'horn_retro' },
+  horn_zeche: { name: 'Zechensirene', snd: 'horn_zeche' },
+  horn_italo: { name: 'Italo-Fanfare', snd: 'horn_italo' },
+  horn_schiff: { name: 'Schiffshorn', snd: 'horn_schiff' },
+};
+export const hornSound = (k) => (HORNS[k] || HORNS.std).snd;
+
 export function defaultCustom(paintKey = 'blau') {
   return {
     paint: { owned: [paintKey], sel: paintKey },
@@ -55,6 +65,7 @@ export function normalizeOptik(c, factoryKey) {
   c.fx = sanitizeFx(c.fx);
   if (!c.fx && c.paint) c.paint.sel = factoryKey;
   c.stickers = sanitizeStickers(c.stickers);
+  if (!HORNS[c.horn]) c.horn = 'std';
   // Felgenfarbe frei wählbar (wie Lack): früher gekaufte Felgenfarbe bleibt montiert und gilt als freigeschaltet
   if (c.rimUnlock === undefined) c.rimUnlock = !!(c.rims && Array.isArray(c.rims.owned) && c.rims.owned.some((k) => k !== 'silber'));
   c.rimUnlock = !!c.rimUnlock;

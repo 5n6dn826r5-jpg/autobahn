@@ -83,6 +83,21 @@
   ],
   "kv_tap": [
    "kv_tap.mp3"
+  ],
+  "horn_retro": [
+   "horn_retro.mp3"
+  ],
+  "horn_zeche": [
+   "horn_zeche.mp3"
+  ],
+  "horn_italo": [
+   "horn_italo.mp3"
+  ],
+  "horn_schiff": [
+   "horn_schiff.mp3"
+  ],
+  "horn_std": [
+   "horn_1.mp3"
   ]
  }
 }
