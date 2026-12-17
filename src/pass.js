@@ -1,11 +1,12 @@
 // Battle Pass: Saison, XP, Stufen, Belohnungen, Missionen und Boosts. Zahlen in pass-config.js.
 // Spielstand: save.pass (neuer Schlüssel im Spielstand, alte Spielstände bekommen ihn beim Laden).
-import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261217133952';
-import { EVENTS } from './config.js?v=20261217133952';
-import { rpc } from './online.js?v=20261217133952';
+import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261217173837';
+import { EVENTS } from './config.js?v=20261217173837';
+import { rpc } from './online.js?v=20261217173837';
 
 const DAY = 86400000;
 let season = null;                // { id, start (ms), end (ms) } – vom Server oder Fallback
+let seasonFromServer = false;     // erst wenn der Server die Saison bestätigt hat, darf ein Saisonwechsel den Fortschritt zurücksetzen
 
 export function seasonInfo() {
   if (!season) { const s = Date.parse(PASS.fallback.start); season = { id: PASS.fallback.id, start: s, end: s + PASS.days * DAY }; }
@@ -18,6 +19,7 @@ export async function syncPass(save) {
     const r = p.pid && p.token ? await rpc('autobahn_pass_status', { p_player: p.pid, p_secret: p.token }) : await rpc('autobahn_season_get', {});
     if (r && r.id && r.starts_at) {
       season = { id: r.id, start: Date.parse(r.starts_at), end: Date.parse(r.ends_at) };
+      seasonFromServer = true;
       const st = passOf(save);
       if (r.premium && st.premium !== season.id) st.premium = season.id;
     }
@@ -34,6 +36,11 @@ export const nextDaily = () => { const d = shift(); const n = new Date(d.getFull
 export function passOf(save) {
   const s = seasonInfo(), key = `${s.id}@${s.start}`;
   let p = save.pass;
+  if (p && typeof p === 'object' && p.key !== key) {
+    // gleiche Saison (nur anderes Startdatum, z. B. Fallback vs. Server) oder Server noch nicht gefragt: Fortschritt behalten
+    const sameSeason = typeof p.key === 'string' && p.key.split('@')[0] === s.id;
+    if (sameSeason || !seasonFromServer) { if (sameSeason) p.key = key; p.claimed ||= { f: [], p: [] }; p.boosts ||= {}; p.active ||= {}; return p; }
+  }
   if (!p || typeof p !== 'object' || p.key !== key) {
     const keep = p && typeof p === 'object' ? p : {};
     p = save.pass = {

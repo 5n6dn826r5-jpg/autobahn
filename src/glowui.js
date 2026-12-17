@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Unterboden im Optik-Menü (Extras → Unterboden): Ein/Aus, Modus, Farbkreis, Neon-Farben, Intensität,
 // Tag/Nacht nur für die Vorschau. Alles wirkt sofort am Auto in der Garage; gespeichert wird erst mit „Übernehmen“.
 // Kauf wie bisher einmal je Auto (Preis unverändert); danach alle Farben und Modi gratis. Wer früher eine Farbe hatte, hat sie frei.
-import { UG, sanitizeUg } from './underglow.js?v=20261217133952';
+import { UG, sanitizeUg } from './underglow.js?v=20261217173837';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const hex6 = (n) => `#${n.toString(16).padStart(6, '0').toUpperCase()}`;
