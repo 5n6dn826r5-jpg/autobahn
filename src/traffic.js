@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217220049';
-import { randomPlate } from './plates.js?v=20261217220049';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217220049';
-import { repairCar } from './damage.js?v=20261217220049';
-import { laneX } from './world.js?v=20261217220049';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217220049';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261217220049';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217233749';
+import { randomPlate } from './plates.js?v=20261217233749';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217233749';
+import { repairCar } from './damage.js?v=20261217233749';
+import { laneX } from './world.js?v=20261217233749';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217233749';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261217233749';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -108,6 +108,26 @@ export class Traffic {
     car.group.position.set(e.x, 0, e.z);
     this.cars.push(e);
     return e;
+  }
+
+  /** Tutorial: ein Fahrzeug gezielt setzen (Spur, Abstand vor dir, Tempo m/s, optional Elefantenrennen-ID) */
+  spawnAt(type, lane, z, { speed = this.speed, elephant = 0 } = {}) {
+    const car = this.take(type);
+    const e = {
+      car, lane, x: laneX(lane), z, speed, len: car.len, wid: car.wid, truck: type === 'truck',
+      elephant, changer: null, exiting: null, exitChecked: 0,
+      spin: 0, vx: 0, yaw: 0, hit: false, sab: false,
+      ov: false, passed: false, minGap: 99, right: false, luecke: false, drafting: false, draftDone: false,
+    };
+    car.group.position.set(e.x, 0, e.z);
+    this.cars.push(e);
+    return e;
+  }
+
+  /** Tutorial: Drängler – Auto zieht mit kurzem Blinken in die Spur „to“ */
+  cutIn(e, to) {
+    e.changer = { to, from: e.lane, state: 'blink', t: 0, blinkT: 0.5, moveT: 1.05, sab: true };
+    e.sab = true;
   }
 
   reset(playerLane) {

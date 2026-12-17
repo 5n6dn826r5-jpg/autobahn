@@ -3,16 +3,16 @@
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
 import * as THREE from 'three';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261217220049';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261217220049';
-import { loadModel } from './glbcar.js?v=20261217220049';
-import { CARS } from './garage.js?v=20261217220049';
-import { applyCustom } from './custom.js?v=20261217220049';
-import { customFor, selOf, writeSave } from './save.js?v=20261217220049';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261217220049';
-import { cleanSel } from './showroom.js?v=20261217220049';
-import { avatarMarkup } from './profile.js?v=20261217220049';
-import { framed, safeCos } from './cosmetics.js?v=20261217220049';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261217233749';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261217233749';
+import { loadModel } from './glbcar.js?v=20261217233749';
+import { CARS } from './garage.js?v=20261217233749';
+import { applyCustom } from './custom.js?v=20261217233749';
+import { customFor, selOf, writeSave } from './save.js?v=20261217233749';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261217233749';
+import { cleanSel } from './showroom.js?v=20261217233749';
+import { avatarMarkup } from './profile.js?v=20261217233749';
+import { framed, safeCos } from './cosmetics.js?v=20261217233749';
 
 const ROUNDS = 3, LOST_AFTER = 10000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

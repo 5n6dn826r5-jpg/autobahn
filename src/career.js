@@ -5,9 +5,9 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261217220049';
-import { CARS } from './garage.js?v=20261217220049';
-import { writeSave } from './save.js?v=20261217220049';
+import { vehicleInfo, fullName } from './marken.js?v=20261217233749';
+import { CARS } from './garage.js?v=20261217233749';
+import { writeSave } from './save.js?v=20261217233749';
 
 /** Belohnungen in Credits */
 export const CR = {
@@ -238,6 +238,7 @@ export class RunCredits {
   }
 
   pay(kind, cr) {
+    if (this.mute) return;          // Tutorial: keine Credits
     const r = this.rows[kind] || (this.rows[kind] = { n: 0, cr: 0 });
     r.n++; r.cr += cr;
     this.total += cr;

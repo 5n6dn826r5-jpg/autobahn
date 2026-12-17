@@ -1,31 +1,31 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217220049';
-import { CARS } from './garage.js?v=20261217220049';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217220049';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217220049';
-import { drawPlate } from './plates.js?v=20261217220049';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217220049';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217220049';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217220049';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217220049';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217220049';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217220049';
-import { PASS_PAINTS } from './optik.js?v=20261217220049';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217220049';
-import { PLATE_FRAMES } from './plateframe.js?v=20261217220049';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261217220049';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217220049';
-import * as P from './pass.js?v=20261217220049';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217220049';
-import { EVENTS } from './config.js?v=20261217220049';
-import { NITRO } from './config.js?v=20261217220049';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217220049';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217220049';
-import { vehicleInfo } from './marken.js?v=20261217220049';
-import { createOptikUI } from './optikui.js?v=20261217220049';
-import { createGlowUI } from './glowui.js?v=20261217220049';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217220049';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217220049';
+import { ACTIONS } from './scoring.js?v=20261217233749';
+import { CARS } from './garage.js?v=20261217233749';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217233749';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217233749';
+import { drawPlate } from './plates.js?v=20261217233749';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217233749';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217233749';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217233749';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217233749';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217233749';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217233749';
+import { PASS_PAINTS } from './optik.js?v=20261217233749';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217233749';
+import { PLATE_FRAMES } from './plateframe.js?v=20261217233749';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261217233749';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217233749';
+import * as P from './pass.js?v=20261217233749';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217233749';
+import { EVENTS } from './config.js?v=20261217233749';
+import { NITRO } from './config.js?v=20261217233749';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217233749';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217233749';
+import { vehicleInfo } from './marken.js?v=20261217233749';
+import { createOptikUI } from './optikui.js?v=20261217233749';
+import { createGlowUI } from './glowui.js?v=20261217233749';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217233749';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217233749';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -71,7 +71,7 @@ const svg = (name, size = 24) =>
 export const COIN = '<span class="cr" aria-hidden="true">CR</span>';
 export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="cru"> CR</span>`;
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, onDuel, sound, garage }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, onDuel, onTutorial, onOnboarded, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -380,7 +380,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       },
       sync: () => sync(save).catch(() => {}),
       showCar: () => onCar(),
-      onDone: () => { renderChip(); refresh(); },
+      onDone: () => { renderChip(); refresh(); if (onOnboarded) onOnboarded(); },
     });
   }
 
@@ -1474,6 +1474,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         const s = save.settings;
         return `<div class="scroll"><button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>
           <button class="set row giftrow" id="settransfer">${svg('swap', 22)}<span>Spielstand übertragen</span><i aria-hidden="true">▸</i></button>
+          <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>Fahrt-Tutorial wiederholen</span><i aria-hidden="true">▸</i></button>
+          <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>Menü-Tour wiederholen</span><i aria-hidden="true">▸</i></button></div>
           <div class="set">
             <label for="setsound">Sound <output id="setsoundv">${s.sound} %</output></label>
             <input id="setsound" type="range" min="0" max="100" step="5" value="${s.sound}">
@@ -1495,6 +1497,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       bind(body) {
         body.querySelector('#setgift').addEventListener('click', () => redeemDialog());
         body.querySelector('#settransfer').addEventListener('click', () => transferDialog());
+        body.querySelector('#settutdrive').addEventListener('click', () => onTutorial && onTutorial('drive'));
+        body.querySelector('#settuttour').addEventListener('click', () => onTutorial && onTutorial('tour'));
         body.querySelectorAll('[data-priv]').forEach((b) => b.addEventListener('click', () => {
           const on = b.getAttribute('aria-checked') !== 'true';
           b.setAttribute('aria-checked', String(on));

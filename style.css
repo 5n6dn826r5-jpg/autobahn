@@ -2239,3 +2239,123 @@ canvas.pplate { width: 92%; height: auto; display: block; filter: drop-shadow(0 
 /* Modus-Auswahl unter dem Logo (statt oben am Rand) */
 #modetab { position: relative; top: auto; left: auto; transform: none; width: max-content; margin: 4px auto 6px; z-index: 7; }
 #title, body:has(#pchip:not([hidden])) #title { padding-top: 44px; }
+
+/* ================================================================ Tutorial (tutorial.js)
+   nur transform/opacity, keine Unschärfe, keine Daueranimationen außerhalb der Hinweise */
+#tut { position: fixed; inset: 0; z-index: 86; pointer-events: none; font-family: var(--cond); color: var(--ho-white); }
+#tut button { pointer-events: auto; font-family: var(--cond); cursor: pointer; }
+.tt-card {
+  position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 118px); width: min(440px, calc(100% - 20px));
+  background: var(--ho-panel); clip-path: var(--ho-shape); padding: 9px 16px 12px;
+  transform: translate(-50%, -10px); opacity: 0; transition: transform var(--ho-mid) var(--ho-ease), opacity var(--ho-mid) var(--ho-ease);
+  border-left: 3px solid var(--ho-red);
+}
+.tt-card.show { transform: translate(-50%, 0); opacity: 1; }
+.tt-card.mid { top: 50%; }
+.tt-top { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: var(--ho-silver); }
+.tt-st { white-space: nowrap; }
+.tt-bar { flex: 1; height: 4px; background: var(--ho-rule); overflow: hidden; }
+.tt-bar i { display: block; height: 100%; background: var(--ho-red); transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.6s var(--ho-ease); }
+.tt-skip { background: none; border: 1px solid var(--ho-rule); color: var(--ho-silver); font-size: 14px; font-weight: 600; padding: 5px 10px; min-height: 32px; }
+.tt-h { margin: 6px 0 2px; font-size: 27px; font-weight: 800; font-style: italic; line-height: 1.05; letter-spacing: 0.01em; }
+.tt-p { margin: 0; font-size: 19px; line-height: 1.22; font-weight: 500; color: #eef0f3; }
+.tt-tip, .tt-fail { margin: 0; max-height: 0; opacity: 0; overflow: hidden; font-size: 17px; line-height: 1.2; transition: opacity var(--ho-mid), max-height 0s var(--ho-mid); }
+.tt-tip.show, .tt-fail.show { max-height: 90px; opacity: 1; margin-top: 6px; transition: opacity var(--ho-mid); }
+.tt-tip { color: var(--ho-gold); font-weight: 600; }
+.tt-fail { color: #ff6a77; font-weight: 700; }
+.tt-acts { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+.tt-next { background: var(--ho-red); color: #fff; border: 0; clip-path: var(--ho-shape); font-size: 19px; font-weight: 800; font-style: italic; padding: 8px 22px; min-height: 44px; }
+.tt-sskip { margin-left: auto; background: none; border: 0; color: var(--ho-silver); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; min-height: 32px; opacity: 0.85; }
+.tt-hl { outline: 2px solid var(--ho-red); outline-offset: 4px; animation: ttHl 1.1s ease-in-out infinite; }
+@keyframes ttHl { 50% { outline-color: rgba(255, 36, 56, 0.15); } }
+
+/* Finger-Geste mit Leuchten und Spur */
+.tt-finger { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 0.25s; }
+.tt-finger.show { opacity: 1; }
+.tt-finger i { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; }
+.tt-finger .tt-tip0 { background: rgba(255, 255, 255, 0.95); box-shadow: 0 0 0 5px rgba(255, 36, 56, 0.55), 0 0 18px 4px rgba(255, 36, 56, 0.55); }
+.tt-finger .tt-tr { background: rgba(255, 255, 255, 0.5); }
+.tt-finger .t1 { opacity: 0.45; } .tt-finger .t2 { opacity: 0.25; transform: scale(0.8); } .tt-finger .t3 { opacity: 0.12; transform: scale(0.6); }
+.tt-finger:not([style*="translate"]) { left: 50%; top: 72%; }
+.tt-finger.g-swipe i { animation: ttSwipe 1.6s var(--ho-ease) infinite; }
+.tt-finger.g-right i { animation: ttRight 1.8s var(--ho-ease) infinite; }
+.tt-finger.g-left i { animation: ttLeft 1.8s var(--ho-ease) infinite; }
+.tt-finger.g-zigzag i { animation: ttZig 1.2s linear infinite; }
+.tt-finger.g-taps i, .tt-finger.g-tapNitro i { animation: ttTap 0.5s ease-in-out infinite; }
+.tt-finger.g-taps { left: 50%; top: 64%; }
+.tt-finger.g-tapNitro .tt-tr { display: none; }
+.tt-finger .t1 { animation-delay: 0.05s !important; } .tt-finger .t2 { animation-delay: 0.1s !important; } .tt-finger .t3 { animation-delay: 0.15s !important; }
+@keyframes ttSwipe { 0%, 100% { transform: translateX(-110px); } 50% { transform: translateX(110px); } }
+@keyframes ttRight { 0%, 15% { transform: translateX(0); } 45%, 60% { transform: translateX(130px); } 90%, 100% { transform: translateX(0); } }
+@keyframes ttLeft { 0%, 15% { transform: translateX(0); } 55%, 100% { transform: translateX(-140px); } }
+@keyframes ttZig { 0% { transform: translateX(-90px); } 33% { transform: translateX(90px); } 66% { transform: translateX(-90px); } 100% { transform: translateX(-90px); } }
+@keyframes ttTap { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.72); } }
+
+/* Erfolgs-Stempel, Abschnittskarte, „Jetzt!“ */
+.tt-stamp { position: absolute; left: 50%; top: 40%; display: grid; justify-items: center; gap: 4px; transform: translate(-50%, -50%); opacity: 0; }
+.tt-stamp b { width: 78px; height: 78px; display: grid; place-items: center; border-radius: 50%; background: var(--ho-red); font-size: 50px; font-weight: 800; color: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9); }
+.tt-stamp span { font-size: 30px; font-weight: 800; font-style: italic; text-shadow: var(--ho-tshadow); white-space: nowrap; }
+.tt-stamp.go { animation: ttStamp 1.15s var(--ho-ease) both; }
+@keyframes ttStamp { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } 30% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -58%) scale(0.96); } }
+.tt-sec { position: absolute; left: 0; right: 0; top: 34%; text-align: center; opacity: 0; }
+.tt-sec span { display: inline-block; background: var(--ho-red); clip-path: var(--ho-shape); padding: 6px 34px; font-size: 40px; font-weight: 800; font-style: italic; letter-spacing: 0.02em; }
+.tt-sec.go { animation: ttSec 1.15s var(--ho-ease) both; }
+@keyframes ttSec { 0% { opacity: 0; transform: translateX(var(--ho-move)); } 20%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(14px); } }
+.tt-now { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font-size: 56px; font-weight: 800; font-style: italic; color: #fff; text-shadow: 0 0 16px rgba(255, 36, 56, 0.9), var(--ho-tshadow); opacity: 0; }
+.tt-now.go { animation: ttNow 1.1s ease-out both; }
+@keyframes ttNow { 0% { opacity: 0; transform: scale(1.5); } 15% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Dialoge: Willkommen, Überspringen, Ergebnis, Feier */
+.tt-modal { position: fixed; inset: 0; z-index: 420; display: grid; place-items: center; padding: 18px; background: rgba(9, 10, 13, 0.82); opacity: 0; transition: opacity var(--ho-mid) var(--ho-ease); font-family: var(--cond); color: var(--ho-white); }
+.tt-modal.show { opacity: 1; }
+.tt-panel { width: min(420px, 100%); background: var(--ho-anth); clip-path: var(--ho-shape); padding: 22px 22px 20px; transform: translateX(var(--ho-move)); transition: transform var(--ho-mid) var(--ho-ease); border-left: 3px solid var(--ho-red); }
+.tt-modal.show .tt-panel { transform: none; }
+.tt-panel h2 { margin: 0 0 8px; font-size: 32px; font-weight: 800; font-style: italic; line-height: 1.02; }
+.tt-panel p { margin: 0 0 12px; font-size: 19px; line-height: 1.25; color: #e6e9ee; }
+.tt-logo { font-size: 20px; font-weight: 800; font-style: italic; line-height: 0.9; letter-spacing: 0.02em; color: var(--ho-red); margin-bottom: 12px; transform: skewX(calc(var(--ho-slant) * -1)); transform-origin: 0 100%; }
+.tt-kick { font-size: 16px; font-weight: 700; letter-spacing: 0.06em; color: var(--ho-silver); margin-bottom: 6px; }
+.tt-kick.gold { color: var(--ho-gold); margin-bottom: 16px; }
+.tt-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.tt-btns.col { flex-direction: column; }
+.tt-b { flex: 1; min-height: 48px; border: 1px solid var(--ho-rule); background: var(--ho-anth-2); color: #fff; font: 700 19px var(--cond); clip-path: var(--ho-shape); padding: 8px 16px; cursor: pointer; }
+.tt-b.red { background: var(--ho-red); border-color: var(--ho-red); font-style: italic; font-weight: 800; }
+.tt-b.red:active { background: var(--ho-red-press); }
+.tt-b.big { min-height: 60px; font-size: 25px; }
+.tt-rows { display: grid; gap: 4px; margin: 4px 0 12px; }
+.tt-rows div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--ho-rule); font-size: 19px; }
+.tt-rows span { color: var(--ho-silver); }
+.tt-rows b { font-size: 22px; font-weight: 800; }
+.tt-done { text-align: center; }
+.tt-done .tt-btns { text-align: left; }
+.tt-check { width: 74px; height: 74px; margin: 0 auto 10px; display: grid; place-items: center; border-radius: 50%; background: var(--ho-red); font-size: 46px; font-weight: 800; animation: ttStampIn 0.6s var(--ho-ease) both; }
+@keyframes ttStampIn { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+.tt-rew { margin: 4px 0 14px; padding: 12px 0; border-top: 1px solid var(--ho-rule); border-bottom: 1px solid var(--ho-rule); }
+.tt-rewrow { display: flex; justify-content: center; align-items: baseline; gap: 8px; }
+.tt-rewrow b { font-size: 44px; font-weight: 800; font-style: italic; color: var(--ho-gold); font-variant-numeric: tabular-nums; }
+.tt-rewrow span { font-size: 18px; font-weight: 700; color: var(--ho-silver); margin-right: 10px; }
+.tt-modes { font-size: 17px !important; color: var(--ho-silver) !important; }
+.tt-mute { color: var(--ho-silver) !important; }
+body.tt-fxtop #passfx { z-index: 460; }
+
+/* Menü-Tour: Spotlight (Rest abgedunkelt), pulsierender Ring, Sprechblase */
+#ttour { position: fixed; inset: 0; z-index: 400; font-family: var(--cond); color: #fff; cursor: pointer; }
+#ttour .tt-spot, #ttour .tt-ring { position: absolute; left: 0; top: 0; width: 100px; height: 100px; transform-origin: 0 0; border-radius: 12px; transition: transform 0.42s var(--ho-ease); }
+#ttour .tt-spot { box-shadow: 0 0 0 300vmax rgba(9, 10, 13, 0.76); }
+#ttour .tt-ring { border: 2px solid var(--ho-red); }
+#ttour .tt-ring.go { animation: ttRing 1.4s ease-out 0.45s infinite; }
+@keyframes ttRing { 0% { opacity: 1; } 70%, 100% { opacity: 0.15; } }
+#ttour .tt-bub { position: absolute; background: var(--ho-anth); clip-path: var(--ho-shape); border-left: 3px solid var(--ho-red); padding: 10px 16px 12px; opacity: 0; transform: translateY(8px); transition: opacity var(--ho-mid) var(--ho-ease), transform var(--ho-mid) var(--ho-ease); }
+#ttour .tt-bub.up { transform: translateY(-8px); }
+#ttour .tt-bub.show { opacity: 1; transform: none; }
+#ttour .tt-bt { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--ho-silver); }
+#ttour .tt-bend { background: none; border: 1px solid var(--ho-rule); color: var(--ho-silver); font: 600 14px var(--cond); padding: 5px 10px; min-height: 32px; cursor: pointer; }
+#ttour h3 { margin: 4px 0 2px; font-size: 26px; font-weight: 800; font-style: italic; }
+#ttour p { margin: 0 0 6px; font-size: 18px; line-height: 1.22; color: #e6e9ee; }
+#ttour small { font-size: 14px; color: var(--ho-silver); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-card, .tt-panel, #ttour .tt-spot, #ttour .tt-ring, #ttour .tt-bub, .tt-bar i { transition: opacity 0.15s !important; }
+  .tt-finger i, .tt-hl, #ttour .tt-ring.go, .tt-check { animation: none !important; }
+  .tt-stamp.go, .tt-sec.go, .tt-now.go { animation-duration: 0.9s; animation-name: ttFade; }
+  @keyframes ttFade { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
+}
