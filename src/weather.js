@@ -73,6 +73,7 @@ export class Weather {
       new THREE.PlaneGeometry(18, 34).rotateX(-Math.PI / 2),   // breit genug, damit die Kegel nie an der Kante abgeschnitten werden
       new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+        polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,   // liegt immer sauber vor dem Asphalt (kein Flackern in der Ferne)
         uniforms: { opacity: { value: 0 }, color: { value: new THREE.Color(0xfff1da) } },
         vertexShader: /* glsl */`
           varying vec2 vUv;
@@ -95,7 +96,7 @@ export class Weather {
             const float X0 = 0.10;                 // Scheinwerfer ca. 0,9 m links/rechts der Mitte
             float l = cone(x, v, -X0), r = cone(x, v, X0);
             float both = max(l, r) + 0.15 * min(l, r);                          // Überlappung nicht doppelt so hell
-            float along = smoothstep(0.0, 0.05, v) * pow(1.0 - v, 1.7);         // sanft rein, weich nach vorn aus
+            float along = smoothstep(0.0, 0.05, v) * pow(1.0 - v, 1.7) * (1.0 - smoothstep(0.6, 0.95, v));   // hinten früher und weich aus         // sanft rein, weich nach vorn aus
             float a = (both * along + 0.45 * (hot(x, v, -X0) + hot(x, v, X0))) * opacity;
             a += (ign(gl_FragCoord.xy) - 0.5) / 255.0;                           // Dithering gegen Banding
             gl_FragColor = vec4(color * max(a, 0.0), 1.0);
@@ -191,7 +192,7 @@ export class Weather {
     this.spot.target.position.set(px + Math.sin(yaw) * -26, 0, -26 * Math.cos(yaw));
     this.beam.material.uniforms.opacity.value = n * 0.45;
     this.beam.visible = n > 0.02;
-    this.beam.position.set(px + Math.sin(yaw) * -19, 0.03, -2.2 - 17 * Math.cos(yaw));
+    this.beam.position.set(px + Math.sin(yaw) * -19, 0.06, -2.2 - 17 * Math.cos(yaw));
     this.beam.rotation.y = yaw;            // gleiche Drehung wie das Auto (vorher gespiegelt)
     if (this.tailMat) this.tailMat.emissiveIntensity = 1.6 + n * 2.2;
 

@@ -1,7 +1,7 @@
 // Spielstand übertragen (z. B. vom Browser in die Android-App): Code auf dem alten Gerät erstellen, auf dem neuen eingeben.
 // Verschlüsselt mit dem Code (PBKDF2 + AES-GCM) – der Server sieht nur Kauderwelsch und einen Hash des Codes.
 // Danach ist das neue Gerät dasselbe Online-Profil (gleiche Fahrer-ID, Bestenliste, Freunde).
-import { rpc } from './online.js?v=20261217215807';
+import { rpc } from './online.js?v=20261217220049';
 
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const enc = new TextEncoder();
