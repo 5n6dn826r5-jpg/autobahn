@@ -4,7 +4,8 @@
 
 const ua = navigator.userAgent;
 const standalone = matchMedia('(display-mode: standalone)').matches
-  || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+  || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true
+  || /HighwayOverdoseApp/.test(ua);   // Android-App (Capacitor-Hülle)
 const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/i.test(ua);
 const inApp = /Instagram|FBAN|FBAV|Snapchat|TikTok|musical_ly|WhatsApp|Line\//i.test(ua);

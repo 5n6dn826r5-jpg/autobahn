@@ -1,0 +1,7 @@
+{
+  "appId": "de.highwayoverdose.game",
+  "appName": "Highway Overdose",
+  "webDir": "www",
+  "server": { "url": "https://5n6dn826r5-jpg.github.io/autobahn/", "androidScheme": "https", "cleartext": false },
+  "android": { "appendUserAgent": "HighwayOverdoseApp", "backgroundColor": "#0a0b0d", "allowMixedContent": false }
+}

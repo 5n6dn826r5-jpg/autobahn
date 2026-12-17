@@ -1,0 +1,53 @@
+# Baut die Android-App (APK) für Highway Overdose und legt sie als Download in die Release „apk“.
+# Die App lädt das Spiel live von GitHub Pages: Spiel-Updates brauchen keine neue APK.
+name: Android-APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android-app/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: android-actions/setup-android@v3
+      - name: Capacitor
+        working-directory: android-app
+        run: |
+          npm install --no-audit --no-fund
+          npx cap sync android
+      - name: Signierschlüssel
+        # Gibt es das Secret ANDROID_KEYSTORE_B64, wird damit signiert (gleicher Schlüssel = Updates ohne Neuinstallation).
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > android-app/android/app/release.jks; else
+            keytool -genkeypair -v -keystore android-app/android/app/release.jks -alias ho -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass highway -keypass highway -dname "CN=Highway Overdose, O=Mert, C=DE"; fi
+      - name: APK bauen
+        working-directory: android-app/android
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS || 'highway' }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file=$PWD/app/release.jks \
+            -Pandroid.injected.signing.store.password=$KS_PASS \
+            -Pandroid.injected.signing.key.alias=ho \
+            -Pandroid.injected.signing.key.password=$KS_PASS
+          cp app/build/outputs/apk/release/app-release.apk ../../HighwayOverdose.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: HighwayOverdose-apk, path: HighwayOverdose.apk }
+      - name: Download-Link aktualisieren (Release „apk“)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk HighwayOverdose.apk --title "Highway Overdose – Android-App" --notes "Zum Installieren die Datei HighwayOverdose.apk auf dem Handy öffnen. Gebaut aus ${GITHUB_SHA::7}."

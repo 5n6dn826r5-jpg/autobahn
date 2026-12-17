@@ -1,22 +1,23 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217110616';
-import { CARS } from './garage.js?v=20261217110616';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261217110616';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217110616';
-import { drawPlate } from './plates.js?v=20261217110616';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217110616';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217110616';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217110616';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217110616';
-import { EVENTS } from './config.js?v=20261217110616';
-import { NITRO } from './config.js?v=20261217110616';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217110616';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217110616';
-import { vehicleInfo } from './marken.js?v=20261217110616';
-import { createOptikUI } from './optikui.js?v=20261217110616';
-import { createGlowUI } from './glowui.js?v=20261217110616';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217110616';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217110616';
+import { ACTIONS } from './scoring.js?v=20261217111201';
+import { CARS } from './garage.js?v=20261217111201';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261217111201';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217111201';
+import { drawPlate } from './plates.js?v=20261217111201';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217111201';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217111201';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217111201';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217111201';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217111201';
+import { EVENTS } from './config.js?v=20261217111201';
+import { NITRO } from './config.js?v=20261217111201';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217111201';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217111201';
+import { vehicleInfo } from './marken.js?v=20261217111201';
+import { createOptikUI } from './optikui.js?v=20261217111201';
+import { createGlowUI } from './glowui.js?v=20261217111201';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217111201';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217111201';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -42,6 +43,7 @@ const ICON = {
   profile: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>',
   camera: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
   flame: '<path d="M12 21c-3.9 0-6.5-2.7-6.5-6.2 0-3.8 3.1-5.4 3.6-9.3 2.4 1.5 3.6 3.7 3.4 6.3 1.2-.8 1.9-2 2-3.5 2.2 1.8 4 4.1 4 6.6 0 3.5-2.6 6.1-6.5 6.1z"/>',
+  swap: '<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 12 4 4-4 4"/><path d="M21 16H7"/>',
   gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M3.5 13h17M12 9v11.5"/><path d="M12 9C9.5 9 7 8 7 6s2.5-2.2 5 3c2.5-5.2 5-5 5-3s-2.5 3-5 3z"/>',
 };
 const svg = (name, size = 24) =>
@@ -402,6 +404,44 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         setTimeout(() => { closeModal(); if (onGift) onGift(r.items); }, 260);
       });
       setTimeout(() => inp.focus(), 120);
+    });
+  }
+
+  /** Spielstand übertragen: alter Gerät → Code, neues Gerät → Code eingeben (z. B. vom Browser in die Android-App) */
+  function transferDialog() {
+    modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
+        <div class="gic">${svg('swap', 34)}</div><h3>Spielstand übertragen</h3>
+        <p class="gdesc">Auf dem <b>alten Gerät</b> einen Code erstellen und auf dem <b>neuen</b> eingeben, z. B. vom Browser in die Android-App. Danach ist es dasselbe Online-Profil. Der Code gilt 30 Minuten und nur einmal.</p>
+        <div class="pbtns"><button class="carbtn go" id="tmake">Code erstellen</button></div>
+        <p class="tcode" id="tcode" hidden></p>
+        <div class="gfield"><input id="tin" class="pin" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="XXXXX-XXXXX" aria-label="Übertragungscode">
+          <button class="gpaste" id="tget" disabled>Laden</button></div>
+        <p class="err" id="tmsg" role="alert"></p></div>`, (c) => {
+      const msg = c.querySelector('#tmsg'), inp = c.querySelector('#tin'), get = c.querySelector('#tget'), make = c.querySelector('#tmake'), out = c.querySelector('#tcode');
+      make.addEventListener('click', async () => {
+        make.disabled = true; make.textContent = 'Erstelle …'; msg.textContent = '';
+        const r = await createTransfer(save);
+        make.disabled = false; make.textContent = 'Neuen Code erstellen';
+        if (!r.ok) { msg.textContent = r.msg; return; }
+        out.hidden = false; out.innerHTML = `<b>${r.code}</b><small>Auf dem neuen Gerät unter Einstellungen → Spielstand übertragen eingeben.</small>`;
+        try { await navigator.clipboard.writeText(r.code); } catch { /* egal */ }
+      });
+      inp.addEventListener('input', () => { const v = fmtCode(inp.value); if (inp.value !== v) inp.value = v; get.disabled = v.replace('-', '').length < 10; msg.textContent = ''; });
+      get.addEventListener('click', async () => {
+        get.disabled = true; get.textContent = '…';
+        const r = await fetchTransfer(inp.value);
+        get.textContent = 'Laden';
+        if (!r.ok) { get.disabled = false; msg.textContent = r.msg; return; }
+        const s2 = r.save;
+        c.querySelector('.gift').innerHTML = `<h3>Spielstand gefunden</h3><p class="gdesc"><b>${esc(s2.profile.name || 'Fahrer')}</b> · ${(s2.cars.owned || []).length} Autos · ${Math.round(s2.coins || 0).toLocaleString('de-DE')} CR<br>Der Spielstand auf <b>diesem</b> Gerät wird ersetzt (eine Sicherung bleibt auf dem Gerät).</p>
+          <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn go" id="tok">Übernehmen</button></div>`;
+        c.querySelector('[data-close]').addEventListener('click', () => closeModal());
+        c.querySelector('#tok').addEventListener('click', () => {
+          try { localStorage.setItem('autobahn.save.vorUebertragung', JSON.stringify(save)); } catch { /* voll */ }
+          if (!writeSave(s2)) { c.querySelector('.gdesc').textContent = 'Speichern ging nicht (Speicher voll?).'; return; }
+          location.reload();
+        });
+      });
     });
   }
 
@@ -971,6 +1011,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       body() {
         const s = save.settings;
         return `<div class="scroll"><button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>
+          <button class="set row giftrow" id="settransfer">${svg('swap', 22)}<span>Spielstand übertragen</span><i aria-hidden="true">▸</i></button>
           <div class="set">
             <label for="setsound">Sound <output id="setsoundv">${s.sound} %</output></label>
             <input id="setsound" type="range" min="0" max="100" step="5" value="${s.sound}">
@@ -987,6 +1028,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       },
       bind(body) {
         body.querySelector('#setgift').addEventListener('click', () => redeemDialog());
+        body.querySelector('#settransfer').addEventListener('click', () => transferDialog());
         const r = body.querySelector('#setsound');
         r.addEventListener('input', () => {
           save.settings.sound = Number(r.value);
