@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Tuning: Motor, Federung, Handling, Nitro (je 3 Stufen) und Optik, alles je Auto gespeichert.
 // Die Stufen wirken nur über Werte, die die Fahrphysik wirklich kennt: Beschleunigung und Vmax (main.js),
 // Lenkfeder, Grip und Quertempo (player.js), Wanken, Schräglage und Höhe der Karosserie, Nitro-Dauer und -Schub.
-import { NITRO, STEER } from './config.js?v=20261217124732';
-import { writeSave, validPlate } from './save.js?v=20261217124732';
-import { normalizePlate } from './platecore.js?v=20261217124732';
+import { NITRO, STEER } from './config.js?v=20261217125244';
+import { writeSave, validPlate } from './save.js?v=20261217125244';
+import { normalizePlate } from './platecore.js?v=20261217125244';
 
 // Leistungsstufen: Preis in CR und Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet)
 export const AREAS = [
@@ -100,7 +100,8 @@ export function buyPlate(save, key) {
 
 /** Kennzeichen, das an diesem Auto hängt: eigenes (falls gekauft und gesetzt) sonst das aus dem Profil */
 // seit dem Fahrerprofil: ein persönliches Kennzeichen für alle eigenen Autos (alte Kennzeichen je Auto bleiben gespeichert)
-export const plateOf = (save) => save.plate;
+/** persönliches Kennzeichen; mit Pass-Rahmen (save.plateFrame) als Zusatzfeld frame */
+export const plateOf = (save) => (save.plateFrame && save.plate && typeof save.plate === 'object' ? { ...save.plate, frame: save.plateFrame } : save.plate);
 
 const stageOf = (area, n) => (n > 0 ? areaOf(area).stages[n - 1] : null);
 

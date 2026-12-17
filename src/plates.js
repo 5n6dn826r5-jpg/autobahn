@@ -1,6 +1,7 @@
 // Kfz-Kennzeichen: zufällige für den Verkehr (Städte der Ausfahrten, deutsch), Zeichnen für Menüs.
 // Das weltweite System (Länderprofile, Regeln, Zufall) steckt in platecore.js, die Zeichen-Engine in platedraw.js.
-import { loadProfile, whenReady, drawPlateSide, normalizePlate, plateText as textOf, loadIndex } from './platecore.js?v=20261217124732';
+import { drawPlateFrame } from './plateframe.js?v=20261217125244';
+import { loadProfile, whenReady, drawPlateSide, normalizePlate, plateText as textOf, loadIndex } from './platecore.js?v=20261217125244';
 
 // Kürzel der Städte an den Ausfahrten: Kamp-Lintfort (Kreis Wesel: WES, MO), Duisburg, Oberhausen, Bottrop,
 // Essen, Gelsenkirchen, Herne, Castrop-Rauxel, Dortmund
@@ -33,7 +34,13 @@ export const plateText = (p) => textOf(normalizePlate(p));
 export function drawPlate(canvas, p, side = 'rear') {
   const q = normalizePlate(p);
   canvas._plate = q;
+  const frame = (sz) => {   // Rahmen um das eingepasste Schild
+    if (!sz || !q.frame) return;
+    const k = Math.min(canvas.width / sz.w, canvas.height / sz.h) * 0.98;
+    drawPlateFrame(canvas, q.frame, { x: (canvas.width - sz.w * k) / 2, y: (canvas.height - sz.h * k) / 2, w: sz.w * k, h: sz.h * k });
+  };
   const done = drawPlateSide(canvas, q, side, { fit: true });
-  whenReady(q).then(() => { if (canvas._plate === q) drawPlateSide(canvas, q, side, { fit: true }); }).catch(() => {});
+  frame(done);
+  whenReady(q).then(() => { if (canvas._plate === q) frame(drawPlateSide(canvas, q, side, { fit: true })); }).catch(() => {});
   return done;
 }

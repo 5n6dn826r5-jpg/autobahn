@@ -1,10 +1,10 @@
 // Öffentliches Fahrerprofil: eigenes Ausstellungsfahrzeug, Privatsphäre, Hochladen der gespeicherten Konfiguration.
 // Hochgeladen wird nur, was im Spielstand gespeichert ist (keine Optik-Vorschau), und nur bei Änderungen.
-import { CARS } from './garage.js?v=20261217124732';
-import { customFor, selOf, writeSave } from './save.js?v=20261217124732';
-import { tuneOf, AREAS } from './tuning.js?v=20261217124732';
-import { pushShowroom, pushPrivacy } from './online.js?v=20261217124732';
-import { sanitizeStickers } from './optik.js?v=20261217124732';
+import { CARS } from './garage.js?v=20261217125244';
+import { customFor, selOf, writeSave } from './save.js?v=20261217125244';
+import { tuneOf, AREAS } from './tuning.js?v=20261217125244';
+import { pushShowroom, pushPrivacy } from './online.js?v=20261217125244';
+import { sanitizeStickers } from './optik.js?v=20261217125244';
 
 export const PRIV_DEFAULT = { profile: true, showroom: true, plate: false, stats: true };
 /** neutrales Kennzeichen, wenn der Besitzer seins nicht freigibt (die echte Kombination wird dann nicht übertragen) */
@@ -28,7 +28,7 @@ export function configOf(save, key) {
   const t = tuneOf(save, key);
   const tune = {};
   for (const a of AREAS) tune[a.key] = t[a.key].on;
-  return { v: 1, sel, tune, km: Math.round(((save.career && save.career.carMeters && save.career.carMeters[key]) || 0) / 100) / 10 };
+  return { v: 1, sel, tune, frame: save.plateFrame || null, km: Math.round(((save.career && save.career.carMeters && save.career.carMeters[key]) || 0) / 100) / 10 };
 }
 
 /** Ausstellungsfahrzeug wählen (null = keins); lädt sofort hoch */
