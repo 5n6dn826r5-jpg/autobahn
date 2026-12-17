@@ -30,3 +30,10 @@ Simulation (30 min Spielzeit): Geometrien 124 und Texturen 37 konstant, Szenenob
 
 ## H Testlücken
 Keine echten Handys, nur Chromium (kein WebKit/Firefox), keine echten FPS/Wärme, kein 30–60-min-Echtzeitlauf (nur simuliert), Blitzer/Pannenauto nicht gezielt gezählt, Bots einfach (Blinker werden ignoriert), keine Videos, Sound ungetestet, Menüs nur über vorhandene Einzeltests.
+
+## Phase 2 (17.12.2026, freigegeben: alles außer HO-BUG-002)
+- HO-BUG-001 behoben (traffic.js Folgeabstand). Regression: normal 100, events 50, kv 100, aggro 50 → 0 Überlappungen (vorher 13/3/1).
+- HO-BUG-003 behoben (crashCause 'polizei').
+- HO-BUG-004 nicht bestätigt: 6 Seeds × 6 Bildraten, Mittelwerte 6 280–7 688 Punkte ohne Trend, Strecke gleich → kein Fehler.
+- HO-BUG-005 kein Fehler: alle „verschwundenen“ Autos sind Ausfahrer, 48 m neben der Fahrbahn auf der Rampe entfernt.
+- HO-BUG-002 bleibt absichtlich (Nutzerwunsch).

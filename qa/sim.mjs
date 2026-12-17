@@ -79,7 +79,7 @@ const out = await page.evaluate(async ({ scen, RUNS }) => {
         if (!seen.has(e)) { seen.add(e); if (e.z < -5 && e.z > -120 && e.dir !== -1) { R.anomalies.popIn++; if (R.det.popIn.length < 6) R.det.popIn.push({ t: +R.t.toFixed(1), z: +e.z.toFixed(0), kv: g.kv.phase, ch: e.changer && e.changer.state, ex: !!e.exiting, sh: !!e.shoulder }); } }
         if (e.dir !== -1 && e.z < 0 && !e.hit && e.speed > ps + 9 && g.kv.phase === 'off') R.anomalies.fastAway++;
       }
-      for (const [e, z] of prev) if (!now.has(e) && z < 5 && z > -140 && !e.hit) R.anomalies.vanish++;
+      for (const [e, z] of prev) if (!now.has(e) && z < 5 && z > -140 && !e.hit) { R.anomalies.vanish++; if (R.det.vanish.length < 6) R.det.vanish.push({ t: +R.t.toFixed(1), z: +z.toFixed(0), x: +e.x.toFixed(1), kv: g.kv.phase, ex: e.exiting ? e.exiting.state : null, sh: !!e.shoulder, gone: !!e.kvGone }); }
       prev = now;
       if (!(Number.isFinite(g.player.x) && Number.isFinite(ps) && Number.isFinite(g.state.distance))) R.anomalies.nan++;
       const live = cars.filter((e) => !e.hit && e.dir !== -1);
