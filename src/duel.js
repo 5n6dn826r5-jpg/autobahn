@@ -3,11 +3,16 @@
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
 import * as THREE from 'three';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261217114706';
-import { buildCar } from './cars.js?v=20261217114706';
-import { avatarMarkup } from './profile.js?v=20261217114706';
-import { framed, safeCos } from './cosmetics.js?v=20261217114706';
-import { writeSave } from './save.js?v=20261217114706';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261217121034';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261217121034';
+import { loadModel } from './glbcar.js?v=20261217121034';
+import { CARS } from './garage.js?v=20261217121034';
+import { applyCustom } from './custom.js?v=20261217121034';
+import { customFor, selOf, writeSave } from './save.js?v=20261217121034';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261217121034';
+import { cleanSel } from './showroom.js?v=20261217121034';
+import { avatarMarkup } from './profile.js?v=20261217121034';
+import { framed, safeCos } from './cosmetics.js?v=20261217121034';
 
 const ROUNDS = 3, LOST_AFTER = 10000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,10 +54,15 @@ class Channel {
 export function createDuel(h) {
   // h: { save, stage, scene, sound, startRound(seed), endRound(title), toIdle(), getRun(): {mode, runT, d, x, speed, score, car} , modal, closeModal, svg }
   const { save, stage } = h;
-  const me = () => ({ id: save.profile.driverId, name: save.profile.name, avatar: (save.profile.avatar || '').startsWith('av:') ? save.profile.avatar : null, car: save.cars.selected, cos: safeCos(save.cosmetics && { b: save.cosmetics.banner, f: save.cosmetics.frame }) });
+  const myLook = () => {
+    const k = save.cars.selected, info = CARS.find((c) => c.key === k);
+    try { return { sel: info && info.model ? selOf(customFor(save, k, info.paint)) : null, low: steerOf(tuneOf(save, k)).lower }; } catch { return { sel: null, low: 0 }; }
+  };
+  const me = () => ({ id: save.profile.driverId, name: save.profile.name, avatar: (save.profile.avatar || '').startsWith('av:') ? save.profile.avatar : null, car: save.cars.selected, cos: safeCos(save.cosmetics && { b: save.cosmetics.banner, f: save.cosmetics.frame }), ...myLook() });
   const auth = () => ({ p_player: save.profile.pid, p_secret: save.profile.token });
   let friends = [], lobbyOpen = false, pollT = null, waitInv = null, shownInv = new Set();
   let M = null;               // laufendes Match
+  let lastOpp = null;         // letzter Gegner (Revanche erkennen)
 
   const root = document.createElement('div'); root.id = 'duel'; root.hidden = true; root.dataset.ui = '';
   const hud = document.createElement('div'); hud.id = 'duelhud'; hud.hidden = true;
@@ -122,13 +132,13 @@ export function createDuel(h) {
   }
 
   // ---------------------------------------------------------------- Einladungen
-  async function invite(f) {
+  async function invite(f, rematch = false) {
     if (!f) return;
     try {
       const r = await rpc('autobahn_invite', { ...auth(), p_friend: f.id });
       if (!r || !r.ok) { openLobby(ERR[r && r.err] || 'Einladung ging nicht.'); return; }
       waitInv = { id: r.id, seed: r.seed, opp: f, t0: Date.now() };
-      show(`<div class="dpanel dwaitp">${av(f, 'big')}<h2>Warte auf ${esc(f.name)} …</h2><p class="dmsg" id="dwm">Einladung gesendet. Sie gilt 2 Minuten.</p><button class="carbtn wide" id="dcancel">Abbrechen</button></div>`, (el) => {
+      show(`<div class="dpanel dwaitp">${av(f, 'big')}<h2>Warte auf ${esc(f.name)} …</h2><p class="dmsg" id="dwm">${rematch ? 'Revanche angefragt' : 'Einladung gesendet'}. ${esc(f.name)} muss annehmen – die Anfrage gilt 2 Minuten.</p><button class="carbtn wide" id="dcancel">Abbrechen</button></div>`, (el) => {
         el.querySelector('#dcancel').addEventListener('click', () => { rpc('autobahn_invite_set', { ...auth(), p_invite: waitInv.id, p_action: 'cancel' }).catch(() => {}); waitInv = null; openLobby(); });
       });
       startPolling(2000);
@@ -160,7 +170,8 @@ export function createDuel(h) {
   function askInvite(inv) {
     const f = inv.from;
     h.sound.play('coins', { gain: 0.5 });
-    show(`<div class="dpanel dwaitp">${av(f, 'big')}<h2>${esc(f.name)} fordert dich heraus!</h2><p class="dmsg">1v1 · 3 Runden</p>
+    const rev = lastOpp && lastOpp.id && lastOpp.id === f.id && Date.now() - lastOpp.t < 300000;
+    show(`<div class="dpanel dwaitp">${av(f, 'big')}<h2>${esc(f.name)} ${rev ? 'will eine Revanche!' : 'fordert dich heraus!'}</h2><p class="dmsg">1v1 · 3 Runden</p>
       <button class="carbtn go wide" id="dacc">Annehmen</button><button class="carbtn wide" id="ddec">Ablehnen</button></div>`, (el) => {
       el.querySelector('#dacc').addEventListener('click', async () => {
         try {
@@ -195,7 +206,9 @@ export function createDuel(h) {
     if (ev === 'hi') {
       if (!M.heard) {
         M.heard = true; clearInterval(M.hiT); M.ch.send('hi', { ...me(), host: M.host });
-        Object.assign(M.opp, { name: p.name || M.opp.name, avatar: p.avatar ?? M.opp.avatar, car: p.car, cos: p.cos });
+        Object.assign(M.opp, { name: p.name || M.opp.name, avatar: p.avatar ?? M.opp.avatar, car: p.car, cos: p.cos, sel: p.sel || null, low: Number.isFinite(p.low) ? Math.max(0, Math.min(0.1, p.low)) : 0, id: p.id || M.opp.id });
+        const oi = CARS.find((c) => c.key === p.car);
+        if (oi && hasModel(oi.shape)) loadModel(oi.shape);      // Modell des Gegners schon während des Countdowns laden
         if (M.host) setTimeout(() => nextRound(), 1200);
       }
     } else if (ev === 'go') { if (!M.host) countdown(p.r); }
@@ -283,7 +296,18 @@ export function createDuel(h) {
     h.toIdle();
     show(`<div class="dpanel dres"><p class="dk">Match beendet</p><h2 class="${won ? 'win' : 'loss'}">${won ? 'Du gewinnst das Match!' : `${esc(opp.name)} gewinnt`}</h2>
       <div class="dvs"><span>${av(me())}<b>${esc(save.profile.name)}</b></span><strong>${w[0]} : ${w[1]}</strong><span>${av(opp)}<b>${esc(opp.name)}</b></span></div>
-      <p class="dmsg">1v1-Siege gesamt: ${C.wins1v1}</p><button class="carbtn go wide" data-x>Fertig</button></div>`);
+      <p class="dmsg">1v1-Siege gesamt: ${C.wins1v1}</p>
+      ${won ? '<button class="carbtn go wide" data-x>Fertig</button>' : '<p class="dmsg">Revanche?</p><button class="carbtn go wide" id="drev">Revanche fordern</button><button class="carbtn wide" data-x>Nein, fertig</button>'}</div>`, (el) => {
+      const b = el.querySelector('#drev');
+      if (b) b.addEventListener('click', async () => {
+        b.disabled = true;
+        try { if (!friends.some((f) => f.id === opp.id)) await loadFriends(); } catch { /* unten */ }
+        const f = friends.find((x) => x.id === opp.id && x.status === 'accepted') || (opp.id ? { ...opp } : null);
+        if (!f) { openLobby('Revanche ging nicht – lade über die Freundesliste ein.'); return; }
+        invite(f, true);
+      });
+    });
+    lastOpp = { id: opp.id, t: Date.now() };
   }
   function abort(text, mine = false) {
     if (!M) return;
@@ -308,19 +332,26 @@ export function createDuel(h) {
   // ---------------------------------------------------------------- Gegner: Geisterauto und Anzeige
   function buildGhost() {
     stage.classList.add('duel');
-    if (M.ghost && M.ghost.key === M.opp.car) { M.ghost.car.group.visible = false; return; }
+    const info = CARS.find((c) => c.key === M.opp.car) || CARS[0];
+    const ready = !hasModel(info.shape) || usesModel(info.shape);
+    const key = `${info.key}:${ready}`;
+    if (M.ghost && M.ghost.key === key) { M.ghost.car.group.visible = false; return; }
     if (M.ghost) h.scene.remove(M.ghost.car.group);
+    // Modell noch nicht geladen: kurz Ersatz, danach das echte Auto des Gegners
+    if (!ready) loadModel(info.shape).then(() => { if (M && M.ghost && M.ghost.key === key) { const v = M.ghost.car.group.visible; buildGhost(); if (M.ghost) M.ghost.car.group.visible = v; } });
     let car;
-    try { car = buildCar(M.opp.car || 'golf', 0xd9dde1); } catch { car = buildCar('golf', 0xd9dde1, { code: true }); }
+    try { car = buildCar(info.shape, 0xd9dde1); } catch { car = buildCar('golf', 0xd9dde1, { code: true }); }
+    if (info.model && M.opp.sel) { try { applyCustom(car, cleanSel(M.opp.sel)); } catch (e) { console.warn('1v1: Optik des Gegners nicht übernommen', e); } }
+    if (M.opp.low) lowerCar(car, M.opp.low);
     car.group.traverse((o) => {
       if (!o.isMesh) return;
-      o.material = [].concat(o.material).map((m) => { const c = m.clone(); c.transparent = true; c.opacity = 0.42; c.depthWrite = false; return c; });
+      o.material = [].concat(o.material).map((m) => { const c = m.clone(); c.transparent = true; c.opacity = 0.55; c.depthWrite = false; return c; });
       if (o.material.length === 1) o.material = o.material[0];
       o.castShadow = false;
     });
     car.group.visible = false;
     h.scene.add(car.group);
-    M.ghost = { car, key: M.opp.car };
+    M.ghost = { car, key };
   }
   function hideGhost() { if (M && M.ghost) M.ghost.car.group.visible = false; }
   function updateHud() {

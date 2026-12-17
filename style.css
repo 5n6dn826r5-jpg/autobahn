@@ -1990,3 +1990,85 @@ li.lbbn.bn-asphalt { background: none !important; }
 @media (min-width: 700px) { .pass .phero { height: 250px; } .pass .phcar { width: 48%; } }
 .pass .pmt, .pass .pmt span { color: #fff; }
 .pass .prow-l { background: linear-gradient(90deg, var(--ho-black) 78%, transparent); width: 26px; }
+
+/* ================================================================ Öffentliches Fahrerprofil / Showroom */
+.showrow { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 0; margin: 2px 0 4px; }
+.showrow:empty { display: none; }
+.showbtn, .showlink { pointer-events: auto; appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border-radius: 15px; font: 700 13px var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+.showbtn { color: var(--ho-white); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(217,221,227,.3); }
+.showlink { color: var(--ho-silver); background: transparent; text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: 0; font-size: 14px; padding: 0 4px; }
+.showtag { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; border-radius: 14px; font: 800 13px var(--cond); letter-spacing: .08em; text-transform: uppercase; color: #0a0b0d; background: #F2B530; }
+/* Bestenliste: Showroom-Reiter und Suche */
+.lbseg { grid-template-columns: repeat(4, 1fr) !important; }
+.lbseg button { font-size: 14px !important; }
+.lbsub .seg { grid-template-columns: 1fr 1fr; margin: -4px 0 10px; }
+.lbsub .seg button { height: 32px; font-size: 13px; }
+.lbfind { display: flex; gap: 6px; margin: 0 0 10px; }
+.lbfind input { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 0; border-radius: 4px; color: #fff; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); font: 600 15px var(--cond); }
+.lbfind input::placeholder { color: #8d939a; }
+.lbfind button { width: 42px; border: 0; border-radius: 4px; color: #fff; background: rgba(255,255,255,.1); display: grid; place-items: center; cursor: pointer; }
+.lb li[data-p] { cursor: pointer; }
+.shrow .shthumb { width: 58px; height: 32px; object-fit: contain; flex: none; }
+.shrow .shlikes { display: inline-flex; align-items: center; gap: 4px; min-width: 46px; justify-content: flex-end; font: italic 800 17px var(--cond); color: #fff; }
+.shrow .shlikes svg { color: var(--ho-red); }
+.shrow.top1 .rk { color: #0a0b0d; background: #F2B530; border-radius: 4px; }
+.shrow.top2 .rk { color: #0a0b0d; background: #D9DDE3; border-radius: 4px; }
+.shrow.top3 .rk { color: #0a0b0d; background: #C98A4B; border-radius: 4px; }
+/* Showroom-Seite */
+.s-showroom #screenbody { position: relative; }
+.s-showroom .shtop { position: absolute; left: 12px; right: 12px; top: 8px; z-index: 2; pointer-events: none; animation: shin .35s ease-out both; }
+.shid { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(9,10,13,.72); box-shadow: inset 0 0 0 1px rgba(217,221,227,.14); pointer-events: auto; }
+.shname { flex: 1; min-width: 0; display: grid; }
+.shname b { font: italic 800 20px/1.1 var(--cond); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shname small { font: 600 12.5px var(--cond); color: var(--ho-silver); }
+.shtotal { display: inline-flex; align-items: center; gap: 4px; font: italic 800 18px var(--cond); }
+.shtotal svg { color: var(--ho-red); }
+.s-showroom .shtools { position: absolute; right: 10px; z-index: 2; top: 92px; display: grid; gap: 6px; animation: shin .35s .1s ease-out both; }
+.s-showroom .shtools[hidden] { display: none; }
+.shtools button { width: 42px; height: 42px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--ho-white); background: rgba(9,10,13,.7); box-shadow: inset 0 0 0 1px rgba(217,221,227,.2); }
+.shtools button.on { color: #0a0b0d; background: var(--ho-white); }
+.shtools button:active { transform: scale(.92); }
+.s-showroom .shpanel { max-height: 44vh; overflow-y: auto; overscroll-behavior: contain; animation: shup .4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes shin { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes shup { from { opacity: 0; transform: translateY(24px); } }
+.shload { display: grid; justify-items: center; gap: 10px; padding: 26px 0; font: 600 15px var(--cond); color: var(--ho-silver); }
+.shload i { width: 38px; height: 38px; border-radius: 50%; border: 4px solid #2a2d33; border-top-color: var(--ho-red); animation: shspin .8s linear infinite; }
+@keyframes shspin { to { transform: rotate(360deg); } }
+.shmsg { display: grid; justify-items: center; gap: 6px; padding: 18px 12px; text-align: center; color: var(--ho-silver); }
+.shmsg p { margin: 0; font: 600 16px/1.3 var(--cond); color: #fff; }
+.shcar { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.shcn { flex: 1; min-width: 0; display: grid; }
+.shcn span { font: 700 12px var(--cond); letter-spacing: .18em; text-transform: uppercase; color: var(--ho-silver); }
+.shcn b { font: italic 800 26px/1 var(--cond); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shlike { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border: 0; border-radius: 22px; cursor: pointer; color: #fff; font: italic 800 19px var(--cond);
+  background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(217,221,227,.3); transition: background-color .25s, color .25s, box-shadow .25s; }
+.shlike svg path { transition: fill .25s; }
+.shlike.on { background: rgba(255,36,56,.14); box-shadow: inset 0 0 0 1.5px var(--ho-red); }
+.shlike.on svg { color: var(--ho-red); }
+.shlike.on svg path { fill: currentColor; }
+.shlike[disabled] { opacity: .55; cursor: default; }
+.shlike.pop svg { animation: shpop .42s cubic-bezier(.3,1.6,.5,1); }
+.shlike.pop::after { content: ''; position: absolute; left: 10px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ho-red); animation: shring .5s ease-out forwards; }
+@keyframes shpop { 40% { transform: scale(1.35); } }
+@keyframes shring { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+.sherr { margin: 0 0 6px; font: 600 14px var(--cond); color: #ff7a72; }
+.shsec { border-top: 1px solid rgba(255,255,255,.1); padding: 4px 0; }
+.shsec summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; height: 38px; font: italic 700 17px var(--cond); text-transform: uppercase; }
+.shsec summary::-webkit-details-marker { display: none; }
+.shsec summary::after { content: ''; width: 8px; height: 8px; border: solid var(--ho-silver); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: 4px; transition: transform .2s; }
+.shsec[open] summary::after { transform: rotate(-135deg); }
+.shst { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font: 600 15px var(--cond); color: var(--ho-silver); }
+.shst b { color: #fff; font-weight: 700; text-align: right; }
+.shst b i { font-style: normal; color: #9ea4ab; }
+.shst b i.up { color: #5bd16b; }
+.setnote { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .s-showroom .shtop, .s-showroom .shtools, .s-showroom .shpanel, .shlike.pop svg, .shlike.pop::after { animation: none !important; } }
+.s-showroom .shpanel, .s-showroom .shpanel * , .shtools, .shtools * { pointer-events: auto; }
+.view3d .carpanel.shpanel { align-items: stretch; text-align: left; padding: 12px 22px 14px; }
+.shpanel .shcar, .shpanel .shsec { width: 100%; }
+.shpanel .shmsg, .shpanel .shload { text-align: center; }
+.shrow.top1 .rk, .shrow.top2 .rk, .shrow.top3 .rk { display: inline-grid; place-items: center; min-width: 24px; height: 24px; }
+/* Modus-Tab in eigener Zeile unter Profil-Chip und Versionsnummer: frei von Kamera-Loch, Notch und Dynamic Island
+   (im Vollbild melden viele Android-Handys den Kamera-Ausschnitt nicht als safe-area) */
+#modetab { top: calc(env(safe-area-inset-top) + 62px); }
+body:has(#pchip:not([hidden])) #title { padding-top: 104px; }

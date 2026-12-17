@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261217114706';
-import { lowerCar } from './tuning.js?v=20261217114706';
+import { fullName } from './marken.js?v=20261217121034';
+import { lowerCar } from './tuning.js?v=20261217121034';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261217114706';
-import { loadModel } from './glbcar.js?v=20261217114706';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261217114706';
-import { applyCustom } from './custom.js?v=20261217114706';
-import { stickerEuler } from './optik.js?v=20261217114706';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261217121034';
+import { loadModel } from './glbcar.js?v=20261217121034';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261217121034';
+import { applyCustom } from './custom.js?v=20261217121034';
+import { stickerEuler } from './optik.js?v=20261217121034';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -75,6 +75,14 @@ function floorTexture() {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
+}
+
+/** Ressourcen eines nur im Showroom gezeigten Autos freigeben (Kennzeichen-Texturen, Sticker, eigenes Scheinwerfer-Material) */
+function disposeVisitor(car) {
+  for (const sd of [car.plate && car.plate.rear, car.plate && car.plate.front]) if (sd && sd.tex) sd.tex.dispose();
+  for (const m of car.stickerMeshes || []) if (m) m.geometry.dispose();
+  const h = car.meshes && car.meshes.head;
+  if (h && h.userData.ownMat) h.material.dispose();
 }
 
 export class Garage {
@@ -219,7 +227,8 @@ export class Garage {
     this.index = i;
     const c = CARS[i];
     this.last = { sel, plate };
-    if (this.car) this.table.remove(this.car.group);
+    if (this.hl) this.headlights(false);
+    if (this.car) { this.table.remove(this.car.group); if (this.car.visitor) disposeVisitor(this.car); }
     // Blender-Modell noch nicht geladen: Drehscheibe kurz leer, dann erscheint das Auto
     if (hasModel(c.shape) && !usesModel(c.shape)) {
       this.car = null;
@@ -227,6 +236,7 @@ export class Garage {
       return;
     }
     const car = buildCar(c.shape, 0x3a3f46);
+    car.visitor = !!this.showroom;          // Showroom-Auto: beim Entfernen Texturen und Sticker freigeben
     if (c.model && sel) applyCustom(car, sel);
     if (plate) setPlate(car, plate);
     car.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
@@ -250,7 +260,8 @@ export class Garage {
 
   /** kein Auto auf der Drehscheibe (Platzhalter ohne Modell) */
   empty() {
-    if (this.car) this.table.remove(this.car.group);
+    if (this.hl) this.headlights(false);
+    if (this.car) { this.table.remove(this.car.group); if (this.car.visitor) disposeVisitor(this.car); }
     this.car = null;
     this.index = -1;
   }
@@ -268,6 +279,58 @@ export class Garage {
     this.night = !!on;
     for (const [l, i] of this.lights) l.intensity = i * (on ? 0.14 : 1);
     this.scene.environmentIntensity = on ? 0.1 : 0.7;
+  }
+
+  // ---------------------------------------------------------------- Showroom (öffentliches Profil)
+  /** Showroom-Ausstattung ein/aus: Rückwand mit Logo, rote LED-Leisten, glänzenderer Boden. Normale Garage bleibt unverändert. */
+  setShowroom(on) {
+    this.showroom = !!on;
+    if (on && !this.deco) {
+      const g = (this.deco = new THREE.Group());
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 384;
+      const cx = cv.getContext('2d');
+      const grd = cx.createLinearGradient(0, 0, 0, 384); grd.addColorStop(0, '#0c0d10'); grd.addColorStop(1, '#16181d');
+      cx.fillStyle = grd; cx.fillRect(0, 0, 1024, 384);
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const img = new Image();
+      img.onload = () => { cx.globalAlpha = 0.16; const w = 560, h = w * img.height / img.width; cx.drawImage(img, (1024 - w) / 2, 300 - h / 2, w, h); tex.needsUpdate = true; };
+      img.src = 'brand/logo.svg';
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(26, 9.75), new THREE.MeshBasicMaterial({ map: tex, fog: false }));
+      wall.position.set(0, 3.2, -14);
+      const led = new THREE.MeshBasicMaterial({ color: 0xff2438, fog: false });
+      const strip1 = new THREE.Mesh(new THREE.BoxGeometry(26, 0.05, 0.05), led); strip1.position.set(0, 0.03, -13.9);
+      const strip2 = new THREE.Mesh(new THREE.BoxGeometry(26, 0.05, 0.05), led); strip2.position.set(0, 1.6, -13.9);
+      g.add(wall, strip1, strip2);
+      this.scene.add(g);
+      this.floorMat = this.scene.children.find((o) => o.isMesh && o.geometry.type === 'CircleGeometry')?.material;
+    }
+    if (this.deco) this.deco.visible = this.showroom;
+    if (this.floorMat) { this.floorMat.roughness = on ? 0.55 : 0.9; this.floorMat.metalness = on ? 0.25 : 0; }
+    this.scene.fog.far = on ? 60 : 40;
+    if (!on) { this.headlights(false); this.setNight(false); this.boostPreview(false); this.hold = false; this.zoom = 1; this.elev = 17; this.frame(); }
+  }
+
+  /** Scheinwerfer der Vorschau ein/aus (eigenes Material nur für dieses Auto, zwei Spotlights) */
+  headlights(on) {
+    const car = this.car;
+    if (this.hl) { this.hl.forEach((l) => { l.parent && l.parent.remove(l); l.dispose && l.dispose(); }); this.hl = null; }
+    if (!car || !car.meshes.head) return false;
+    const m = car.meshes.head;
+    if (!m.userData.ownMat) { m.material = m.material.clone(); m.userData.ownMat = true; m.userData.baseInt = m.material.emissiveIntensity; }
+    m.material.emissiveIntensity = on ? 4 : m.userData.baseInt;
+    if (!on) return false;
+    const box = new THREE.Box3().setFromObject(m), c = box.getCenter(new THREE.Vector3());
+    car.group.worldToLocal(c);
+    const dir = Math.sign(c.z) || -1;
+    this.hl = [];
+    for (const sx of [-1, 1]) {
+      const l = new THREE.SpotLight(0xfff3e0, 40, 14, 0.5, 0.6, 1.5);
+      l.position.set(sx * 0.55, c.y, c.z);
+      l.target.position.set(sx * 0.8, 0, c.z + dir * 6);
+      car.group.add(l, l.target);
+      this.hl.push(l, l.target);
+    }
+    return true;
   }
 
   /** Tieferlegung (Tuning: Federung) auf der Drehscheibe zeigen */

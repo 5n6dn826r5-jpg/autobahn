@@ -1,31 +1,33 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217114706';
-import { CARS } from './garage.js?v=20261217114706';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261217114706';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217114706';
-import { drawPlate } from './plates.js?v=20261217114706';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217114706';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217114706';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217114706';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217114706';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217114706';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217114706';
-import * as P from './pass.js?v=20261217114706';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217114706';
-import { EVENTS } from './config.js?v=20261217114706';
-import { NITRO } from './config.js?v=20261217114706';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217114706';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217114706';
-import { vehicleInfo } from './marken.js?v=20261217114706';
-import { createOptikUI } from './optikui.js?v=20261217114706';
-import { createGlowUI } from './glowui.js?v=20261217114706';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217114706';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217114706';
+import { ACTIONS } from './scoring.js?v=20261217121034';
+import { CARS } from './garage.js?v=20261217121034';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261217121034';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217121034';
+import { drawPlate } from './plates.js?v=20261217121034';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217121034';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217121034';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217121034';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217121034';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217121034';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217121034';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217121034';
+import * as P from './pass.js?v=20261217121034';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217121034';
+import { EVENTS } from './config.js?v=20261217121034';
+import { NITRO } from './config.js?v=20261217121034';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217121034';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217121034';
+import { vehicleInfo } from './marken.js?v=20261217121034';
+import { createOptikUI } from './optikui.js?v=20261217121034';
+import { createGlowUI } from './glowui.js?v=20261217121034';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217121034';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217121034';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
 
 const ICON = {
+  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
   paint: '<path d="M12 3.5c3.2 4.2 5.5 7.4 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.8 2.3-6 5.5-10.2z"/>',
   rim: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.5v6.3M12 14.2v6.3M3.5 12h6.3M14.2 12h6.3"/>',
   horn: '<path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',
@@ -206,7 +208,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   let tuneReturn = false, ocatStart = null;
   let plateCar = null;                    // (alt) Kennzeichen je Auto – seit dem Fahrerprofil gilt ein persönliches Kennzeichen
   let plateFrom = 'profil';               // wohin „Abbrechen“ auf der Kennzeichen-Seite zurückführt
-  let lbTab = 'week';
+  let lbTab = 'week', lbShow = 'week';
+  let showTarget = null, showReq = 0, showLeave = null;
+  /** öffentliches Fahrerprofil mit 3D-Showroom öffnen (driver = öffentliche Fahrer-ID) */
+  function openShowroom(driver) { if (!driver) return; showTarget = String(driver); closeModal(); open('showroom'); }
+  /** Showroom verlassen: Vorschau verwerfen, Garage wieder normal, nächstes Garagen-Bild mit eigenem Auto neu aufbauen */
+  function leaveShowroom() { showReq++; if (showLeave) { showLeave(); showLeave = null; } garage.setShowroom(false); garage.empty(); }
 
   // Statistik als Kacheln (eigene oder von anderen aus der Online-Liste)
   function localStats() {
@@ -526,6 +533,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             </div>
             <div class="carspec" id="carspec"></div>
             <div class="unlock" id="unlock"></div>
+            <div class="showrow" id="showrow"></div>
             <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="Als Wunschauto markieren">${svg('star', 22)}</button><button class="wishbtn fav" id="favbtn" aria-pressed="false" aria-label="Als Favorit markieren" hidden>${svg('heart', 22)}</button><button class="wishbtn tunego" id="tunego" aria-label="Dieses Auto tunen" hidden>${svg('tuning', 22)}<span>Tuning</span></button></div>
           </div>`;
       },
@@ -595,11 +603,24 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           // Favorit nur bei gekauften Autos
           favBtn.hidden = !st.owned;
           body.querySelector('#tunego').hidden = !(st.owned && c);
+          const sr = showroomOf(save), sw = body.querySelector('#showrow');
+          sw.innerHTML = st.owned && canExhibit(save, v.key)
+            ? (sr.car === v.key ? `<span class="showtag">${svg('star', 14)}Im Showroom</span><button class="showlink" data-myshow>Meinen Showroom ansehen</button>`
+              : `<button class="showbtn" data-exh="${v.key}">${svg('star', 14)}Im Showroom ausstellen</button>`) : '';
           const isFav = favs().includes(v.key);
           favBtn.setAttribute('aria-pressed', String(isFav));
           favBtn.setAttribute('aria-label', isFav ? 'Favorit entfernen' : 'Als Favorit markieren');
           fit3d(body);
         };
+        body.querySelector('#showrow').addEventListener('click', async (e) => {
+          if (e.target.closest('[data-myshow]')) { openShowroom(save.profile.driverId); return; }
+          const b = e.target.closest('[data-exh]');
+          if (!b) return;
+          if (!save.profile.name) { modal(`<h3>Showroom</h3><p class="note">Leg zuerst ein Fahrerprofil an, damit andere dein Auto sehen können.</p><button class="carbtn go wide" data-close>Okay</button>`); return; }
+          await exhibit(save, b.dataset.exh);
+          sound.play('coins', { gain: 0.5 });
+          show(carIndex, 0);
+        });
         body.querySelector('#tunego').addEventListener('click', () => { tuneStart = VEHICLES[carIndex].key; sound.play('tap', { gain: 0.5 }); open('tuning'); });
         btn.addEventListener('click', () => {
           const v = VEHICLES[carIndex];
@@ -659,7 +680,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         let car = CARS.find((c) => c.key === (tuneReturn && tuneCar ? tuneCar : tuneStart || save.cars.selected)) || CARS[0];
         tuneStart = null;
         let area = tuneArea || 'motor';
-        if (tuneReturn) ocatStart = 'plate';
         tuneReturn = false;
         let view = null;                          // angezeigte Stufe
         let lastArea = null;                      // Leistungsbereich vor der Optik (Zurück-Pfeil)
@@ -744,7 +764,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             return;
           }
           garage.hold = false;
-          const sub = `${tabs}<div class="chips tusub2">${SHOP_CATS.filter((c) => c.key === 'tint' || c.key === 'glow').map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}<button data-o="plate" class="${ocat === 'plate' ? 'on' : ''}">Kennzeichen</button></div>`;
+          const sub = `${tabs}<div class="chips tusub2">${SHOP_CATS.filter((c) => c.key === 'tint' || c.key === 'glow').map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}</div>`;
+          if (ocat === 'plate') ocat = 'tint';     // Kennzeichen gibt es nur noch im Profil
           if (ocat === 'plate') {
             // ein persönliches Kennzeichen für alle eigenen Autos (Fahrerprofil); Format passt sich am Auto an
             tb.innerHTML = `${sub}<canvas class="tuplate" id="tuplate" width="1024" height="228" aria-label="Dein persönliches Kennzeichen"></canvas>
@@ -1051,6 +1072,126 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         body.querySelectorAll('[data-title]').forEach((b) => b.addEventListener('click', () => { save.cosmetics.title = b.dataset.title || null; writeSave(save); pushProfile(save).catch(() => {}); renderChip(); re(); }));
       },
     },
+    showroom: {
+      title: 'Showroom',
+      body() {
+        return `<div class="stagearea" id="carstage"></div>
+          <div class="shtop" id="shtop"></div>
+          <div class="shtools" id="shtools" hidden></div>
+          <div class="carpanel shpanel" id="shpanel"><div class="shload"><i></i><span>Showroom lädt …</span></div></div>`;
+      },
+      bind(body) {
+        const driver = showTarget, my = ++showReq;
+        const top = body.querySelector('#shtop'), tools = body.querySelector('#shtools'), panel = body.querySelector('#shpanel');
+        const st = body.querySelector('#carstage');
+        garage.setShowroom(true);
+        garage.empty();
+        garage.angle = -2.5; garage.hold = true; garage.zoom = 1; garage.elev = 14; garage.frame();
+        stageInput(st);
+        // automatische Präsentation nach einigen Sekunden ohne Eingabe; jede Berührung hält sie an
+        let idle = null;
+        const wake = () => { garage.hold = true; clearTimeout(idle); idle = setTimeout(() => { if (openName === 'showroom') garage.hold = false; }, 5000); };
+        st.addEventListener('pointerdown', wake);
+        st.addEventListener('wheel', wake, { passive: true });
+        showLeave = () => clearTimeout(idle);
+        let lastTap = 0;
+        const reset = () => { garage.angle = -2.5; garage.spin = 0; garage.zoom = 1; garage.elev = 14; garage.frame(); wake(); };
+        st.addEventListener('pointerup', (e) => { const n = performance.now(); if (n - lastTap < 320) reset(); lastTap = n; });
+        wake();
+        fit3d(body);
+        const fail = (msg) => { if (my !== showReq) return; panel.innerHTML = `<div class="shmsg">${svg('car', 40)}<p>${msg}</p></div>`; fit3d(body); };
+        if (!navigator.onLine) { fail('Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.'); return; }
+        publicProfile(save, driver).then((r) => {
+          if (my !== showReq || openName !== 'showroom') return;
+          if (!r || r.error === 'missing') return fail('Kein öffentliches Fahrerprofil gefunden.');
+          if (r.error === 'private') return fail('Dieses Fahrerprofil ist privat.');
+          const sh = r.showroom, stats = r.stats || {}, cos = safeCos(stats.cos);
+          const plateShown = sh && sh.plate && typeof sh.plate === 'object' ? sh.plate : null;
+          top.innerHTML = `<div class="shid bn-${cos.b}">${framed(avatar(r.name, r.avatar, 'md'), cos.f, 'frmd')}
+              <div class="shname"><b>${esc(r.name)}</b><small>#${esc(r.driver)}${plateShown && flagOf(plateShown.iso) ? ` · ${flagOf(plateShown.iso)}` : ''}</small>
+              <small>${r.rank ? `Platz ${fmt(r.rank)} · ` : ''}dabei seit ${esc(monthYear(r.since))}</small></div>
+              <span class="shtotal" title="Likes für alle Fahrzeuge">${svg('heart', 15)}${fmt(r.likes_total || 0)}</span></div>`;
+          if (!sh) return fail(r.me ? 'Du hast noch kein Fahrzeug ausgestellt. Tippe in der Garage auf „Im Showroom ausstellen“.' : 'Dieser Spieler hat noch kein Fahrzeug ausgestellt.');
+          if (sh.hidden) return fail('Dieser Showroom ist nicht öffentlich.');
+          const idx = CARS.findIndex((c) => c.key === sh.car);
+          if (idx < 0 || !CARS[idx].model) return fail('Dieses Fahrzeug ist in deiner aktuellen Spielversion noch nicht verfügbar.');
+          const cfg = sh.config && typeof sh.config === 'object' ? sh.config : {};
+          const tune = cfg.tune && typeof cfg.tune === 'object' ? cfg.tune : {};
+          try {
+            garage.show(idx, 1, cleanSel(cfg.sel), plateShown || NEUTRAL_PLATE, true);
+            garage.lower(steerOf(null, Math.min(3, Math.max(0, tune.federung | 0)), 0).lower);
+          } catch (e) {
+            console.warn('Showroom: Konfiguration fehlerhaft, Serienzustand gezeigt', e);
+            try { garage.show(idx, 1, null, NEUTRAL_PLATE, true); } catch { return fail('Das Fahrzeug konnte nicht geladen werden.'); }
+          }
+          const vi = vehicleInfo(sh.car), base = CARS[idx], tc = tunedCar(base, null, Math.min(3, Math.max(0, tune.motor | 0)));
+          const lv = (k) => Math.min(3, Math.max(0, tune[k] | 0));
+          const cmp = (name, a, b, better) => `<div class="shst"><span>${name}</span><b>${a}${b !== a ? ` <i class="${better ? 'up' : ''}">→ ${b}</i>` : ''}</b></div>`;
+          const ug = cfg.sel && cfg.sel.ug && cfg.sel.ug.on;
+          let liked = !!sh.liked, likes = sh.likes | 0, pending = false;
+          panel.innerHTML = `<div class="shcar">${logoImg(vi.logo, 'blogo', 40)}<div class="shcn"><span>${esc(vi.brandName)}</span><b>${esc(vi.model)}</b></div>
+              <button class="shlike${liked ? ' on' : ''}" id="shlike" ${r.me ? 'disabled title="Eigene Fahrzeuge kannst du nicht liken"' : ''} aria-pressed="${liked}" aria-label="Gefällt mir">${svg('heart', 22)}<span>${fmt(likes)}</span></button></div>
+            <p class="sherr" id="sherr" hidden></p>
+            <details class="shsec" open><summary>Fahrzeugdaten</summary>
+              ${cmp('Leistung', `${base.ps} PS`, `${base.ps} PS`)}
+              ${cmp('Höchstgeschwindigkeit', `${base.vmax} km/h`, `${tc.vmax} km/h`, true)}
+              ${cmp('0–100 km/h', `${String(base.t100).replace('.', ',')} s`, `${String(tc.t100).replace('.', ',')} s`, true)}
+              ${r.stats_hidden && !r.me ? '' : `<div class="shst"><span>Mit diesem Auto gefahren</span><b>${String(cfg.km || 0).replace('.', ',')} km</b></div>`}
+            </details>
+            <details class="shsec"><summary>Tuning</summary>
+              ${TUNE_AREAS.map((a) => `<div class="shst"><span>${esc(a.name)}</span><b>${lv(a.key) ? `Stufe ${ROMAN[lv(a.key) - 1] || lv(a.key)}` : 'Serie'}</b></div>`).join('')}
+            </details>
+            ${r.stats_hidden && !r.me ? '' : `<details class="shsec"><summary>Fahrerstatistik</summary>
+              <div class="shst"><span>Highscore</span><b>${fmt(r.best || 0)}</b></div>
+              <div class="shst"><span>Höchstgeschwindigkeit</span><b>${fmt(stats.topSpeed || 0)} km/h</b></div>
+              <div class="shst"><span>Gefahrene Kilometer</span><b>${String(stats.km || 0).replace('.', ',')} km</b></div>
+              <div class="shst"><span>Fahrten</span><b>${fmt(stats.runs || 0)}</b></div>
+              <div class="shst"><span>Fahrzeuge</span><b>${fmt(stats.cars || 0)} / ${CARS.filter((c) => c.model).length}</b></div>
+              ${stats.fav ? `<div class="shst"><span>Meistgefahren</span><b>${esc(carName(stats.fav))}</b></div>` : ''}
+              ${Number.isFinite(stats.missions) ? `<div class="shst"><span>Abgeschlossene Missionen</span><b>${fmt(stats.missions)}</b></div>` : ''}
+              <div class="shst"><span>Erhaltene Likes</span><b>${fmt(r.likes_total || 0)}</b></div>
+            </details>`}`;
+          // Vorschau-Leiste (nur vorübergehend, ändert nichts am Fahrzeug des Besitzers)
+          tools.hidden = false;
+          tools.innerHTML = [['light', 'light', 'Scheinwerfer'], ...(ug ? [['ug', 'smoke', 'Unterboden']] : []), ['engine', 'key', 'Motor starten'], ['boost', 'flame', 'Boost'], ['night', 'clock', 'Tag/Nacht'], ['cam', 'swap', 'Kamera zurücksetzen']]
+            .map(([k, ic, n]) => `<button data-tool="${k}" aria-label="${n}" title="${n}">${svg(ic, 20)}</button>`).join('');
+          let lightOn = false, night = false, ugOn = true, boostT = null;
+          tools.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-tool]');
+            if (!b) return;
+            const k = b.dataset.tool;
+            wake();
+            if (k === 'light') { lightOn = garage.headlights(!lightOn); b.classList.toggle('on', lightOn); }
+            else if (k === 'night') { night = !night; garage.setNight(night); b.classList.toggle('on', night); }
+            else if (k === 'ug') { ugOn = !ugOn; garage.previewGlow({ ...cfg.sel.ug, on: ugOn }); if (ugOn && !night) { night = true; garage.setNight(true); tools.querySelector('[data-tool="night"]').classList.add('on'); } b.classList.toggle('on', !ugOn); }
+            else if (k === 'cam') reset();
+            else if (k === 'boost') { clearTimeout(boostT); garage.boostPreview(true); sound.play('nitro', { gain: 0.5 }); boostT = setTimeout(() => garage.boostPreview(false), 2600); }
+            else if (k === 'engine') {
+              sound.play('engine', { rate: 0.55, gain: 0.6 });
+              setTimeout(() => sound.play('engine', { rate: 1.25, gain: 0.75 }), 700);
+              const car = garage.car, t0 = performance.now();
+              const shake = (now) => { if (!car || garage.car !== car) return; const k2 = (now - t0) / 1000; car.body.rotation.z = k2 < 1.3 ? Math.sin(k2 * 60) * 0.006 * (1 - k2 / 1.3) : 0; if (k2 < 1.3) requestAnimationFrame(shake); };
+              requestAnimationFrame(shake);
+            }
+          });
+          const lb = panel.querySelector('#shlike'), err = panel.querySelector('#sherr');
+          lb.addEventListener('click', async () => {
+            if (pending || r.me) return;
+            if (!save.profile.name || !save.profile.token) { err.hidden = false; err.textContent = 'Leg zuerst ein Fahrerprofil an, um Likes zu vergeben.'; return; }
+            pending = true; err.hidden = true;
+            const want = !liked;
+            liked = want; likes = Math.max(0, likes + (want ? 1 : -1));
+            const paint = () => { lb.classList.toggle('on', liked); lb.setAttribute('aria-pressed', String(liked)); lb.querySelector('span').textContent = fmt(likes); };
+            paint();
+            if (want) { lb.classList.remove('pop'); void lb.offsetWidth; lb.classList.add('pop'); sound.play('tap', { gain: 0.5 }); if (save.settings.vibration && navigator.vibrate) navigator.vibrate(12); }
+            try { const n = await likeCar(save, r.driver, want); if (Number.isInteger(n)) { likes = Math.max(0, n); paint(); } }
+            catch { liked = !want; likes = Math.max(0, likes + (want ? -1 : 1)); paint(); err.hidden = false; err.textContent = 'Dein Like konnte nicht gespeichert werden. Versuche es erneut.'; }
+            pending = false;
+          });
+          fit3d(body);
+        }).catch(() => fail(navigator.onLine ? 'Das Fahrzeug konnte nicht geladen werden.' : 'Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.'));
+      },
+    },
     aufgaben: {
       title: 'Aufgaben',
       body() {
@@ -1093,7 +1234,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       title: 'Bestenliste',
       body() {
         return `<div class="scroll">
-            <div class="seg" role="tablist"><button data-t="week">Diese Woche</button><button data-t="all">Allzeit</button><button data-t="mine">Meine Runden</button></div>
+            <div class="seg lbseg" role="tablist"><button data-t="week">Woche</button><button data-t="all">Allzeit</button><button data-t="show">Showroom</button><button data-t="mine">Meine</button></div>
+            <div class="lbsub" id="lbsub" hidden><div class="seg"><button data-s="week">Diese Woche</button><button data-s="all">Gesamt</button></div></div>
+            <form class="lbfind" id="lbfind"><input type="search" inputmode="search" maxlength="20" placeholder="Fahrer suchen: #12345678 oder Name" aria-label="Fahrer suchen"><button type="submit" aria-label="Suchen">${svg('search', 18)}</button></form>
             <ol class="rows ranks lb" id="lb"></ol>
             <div id="lbjoin"></div>
           </div>`;
@@ -1108,6 +1251,19 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           join.innerHTML = save.profile.name ? '' : '<button class="carbtn go wide" id="lbname">Namen wählen, um mitzumachen</button>';
           const jb = join.querySelector('#lbname');
           if (jb) jb.addEventListener('click', () => open('profil'));
+          body.querySelector('#lbsub').hidden = t !== 'show';
+          if (t === 'show') {
+            lb.innerHTML = '<li class="empty">Lädt …</li>';
+            try {
+              const list = await showroomBoard(lbShow);
+              if (id !== req) return;
+              lb.innerHTML = list.length ? list.map((r, i) => `<li class="lbbn shrow bn-${safeCos(r.cos).b} ${i < 3 ? `top${i + 1}` : ''} ${r.driver === save.profile.driverId ? 'me' : ''}" data-p="${esc(r.driver)}">
+                  <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
+                  <img class="shthumb" src="assets/cars/${esc(r.car)}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="shlikes">${svg('heart', 15)}${fmt(r.likes)}</span></li>`).join('')
+                : `<li class="empty">${lbShow === 'week' ? 'Diese Woche hat noch niemand Likes bekommen.' : 'Noch keine ausgestellten Fahrzeuge.'}</li>`;
+            } catch { if (id === req) lb.innerHTML = '<li class="empty">Showroom-Liste gerade nicht erreichbar (offline?)</li>'; }
+            return;
+          }
           if (t === 'mine') {
             lb.innerHTML = save.runs.length
               ? save.runs.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
@@ -1127,9 +1283,29 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           }
         };
         body.querySelector('.seg').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) { show(b.dataset.t); sound.play('tap', { gain: 0.4 }); } });
+        const sub = body.querySelector('#lbsub .seg');
+        const markSub = () => sub.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.s === lbShow)));
+        markSub();
+        sub.addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b) { lbShow = b.dataset.s; markSub(); show('show'); } });
+        // Suche: erst beim Absenden (keine Anfrage je Tastendruck)
+        body.querySelector('#lbfind').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const q = e.target.querySelector('input').value.trim();
+          if (q.replace(/[^0-9a-zäöüß]/gi, '').length < 2) return;
+          const id = ++req;
+          lb.innerHTML = '<li class="empty">Sucht …</li>';
+          try {
+            const list = await findDrivers(q);
+            if (id !== req) return;
+            lb.innerHTML = list.length ? list.map((r) => `<li class="lbbn bn-${safeCos(r.cos).b}" data-p="${esc(r.driver)}">${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}
+                <span class="rname">${esc(r.name)}<small>#${esc(r.driver)}</small></span><span class="rv">${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}</span></li>`).join('')
+              : '<li class="empty">Kein öffentliches Fahrerprofil gefunden.</li>';
+          } catch { if (id === req) lb.innerHTML = '<li class="empty">Zum Suchen anderer Fahrerprofile benötigst du eine Internetverbindung.</li>'; }
+        });
         lb.addEventListener('click', async (e) => {
           const li = e.target.closest('li[data-p]');
           if (!li) return;
+          if (/^[1-9][0-9]{7}$/.test(li.dataset.p)) { sound.play('tap', { gain: 0.4 }); openShowroom(li.dataset.p); return; }
           modal('<p class="note">Lädt …</p>');
           try {
             const p = await profileOf(li.dataset.p);
@@ -1227,11 +1403,21 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             <span>Vibration</span>
             <button id="setvib" class="toggle" role="switch" aria-checked="${s.vibration}"><i></i></button>
           </div>
+          <h3 class="th">Privatsphäre</h3>
+          ${[['profile', 'Öffentliches Profil'], ['showroom', 'Showroom sichtbar'], ['plate', 'Kennzeichen anzeigen'], ['stats', 'Fahrzeugstatistiken anzeigen']].map(([k, n]) => `<div class="set row">
+            <span>${n}</span><button class="toggle" role="switch" data-priv="${k}" aria-checked="${showroomOf(save).priv[k]}"><i></i></button></div>`).join('')}
+          <p class="pnote setnote">Dein Kennzeichen wird nur übertragen, wenn „Kennzeichen anzeigen“ an ist. Sonst sehen andere ein neutrales Schild.</p>
           </div>`;
       },
       bind(body) {
         body.querySelector('#setgift').addEventListener('click', () => redeemDialog());
         body.querySelector('#settransfer').addEventListener('click', () => transferDialog());
+        body.querySelectorAll('[data-priv]').forEach((b) => b.addEventListener('click', () => {
+          const on = b.getAttribute('aria-checked') !== 'true';
+          b.setAttribute('aria-checked', String(on));
+          setPrivacy(save, b.dataset.priv, on);
+          sound.play('tap', { gain: 0.4 });
+        }));
         const r = body.querySelector('#setsound');
         r.addEventListener('input', () => {
           save.settings.sound = Number(r.value);
@@ -1257,11 +1443,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   function open(name) {
     runLeave();
+    if (openName === 'showroom' && name !== 'showroom') leaveShowroom();
+    if (openName === 'tuning' || openName === 'garage') syncShowroom(save);
     const s = screens[name];
     openName = name;
     garage.nitroPreview(false);
     if (name !== 'plate') plateCar = null;
-    screen.className = `open s-${name}${name === 'garage' || name === 'tuning' ? ' view3d' : ''}`;
+    screen.className = `open s-${name}${name === 'garage' || name === 'tuning' || name === 'showroom' ? ' view3d' : ''}`;
     screen.querySelector('.hc').hidden = !(name === 'garage' || name === 'tuning' || name === 'pass');
     stage.classList.add('menu');
     $('#screentitle').textContent = s.title;
@@ -1270,12 +1458,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     body.innerHTML = s.body();
     onOpen(name);
     if (s.bind) s.bind(body);
-    const tab = name === 'plate' ? (plateCar ? 'garage' : 'profil') : name === 'settings' ? 'profil' : name === 'tuning' ? 'garage' : name;
+    const tab = name === 'plate' ? (plateCar ? 'garage' : 'profil') : name === 'settings' ? 'profil' : name === 'tuning' ? 'garage' : name === 'showroom' ? 'liste' : name;
     bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === tab));
   }
   function close() {
     runLeave();
     if (!openName) return;
+    if (openName === 'showroom') leaveShowroom();
+    if (openName === 'tuning' || openName === 'garage') syncShowroom(save);
     openName = null;
     screen.className = '';
     stage.classList.remove('menu');
@@ -1383,5 +1573,5 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   renderChip();
   const showGarage = (key) => { focusKey = key || null; open('garage'); };
-  return { onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
+  return { onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
 }

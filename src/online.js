@@ -2,19 +2,19 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261217114706';
-import { publicAvatar } from './profile.js?v=20261217114706';
-import { CARS } from './garage.js?v=20261217114706';
-import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261217114706';
-import { weekKey } from './missions.js?v=20261217114706';
+import { writeSave } from './save.js?v=20261217121034';
+import { publicAvatar } from './profile.js?v=20261217121034';
+import { CARS } from './garage.js?v=20261217121034';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261217121034';
+import { weekKey } from './missions.js?v=20261217121034';
 
 export const SB_URL = 'https://wzxwssutpvlzlkohkypy.supabase.co';
 export const KEY = 'sb_publishable_5T8P3V4ggpwTPR30UnQQqQ_Cacz3imq';
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261217114706';
-import { plateKey } from './platecore.js?v=20261217114706';
+export { plateKey } from './platecore.js?v=20261217121034';
+import { plateKey } from './platecore.js?v=20261217121034';
 
 export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
@@ -35,7 +35,7 @@ function publicStats(save) {
   return {
     runs: s.runs, km: Math.round(s.meters / 100) / 10, bestKm: Math.round(s.bestMeters / 100) / 10,
     escapes: s.escapes, haarscharf: s.haarscharf, topSpeed: s.topSpeed, cars: save.cars.owned.length,
-    fav: fav ? fav[0] : save.cars.selected, streak: save.daily.best || 0,
+    fav: fav ? fav[0] : save.cars.selected, streak: save.daily.best || 0, missions: s.missions || 0,
     cos: { ...cosCurrent(save), t: (save.cosmetics && save.cosmetics.title) || null }, w1v1: (save.career && save.career.wins1v1) || 0,
   };
 }
@@ -70,6 +70,8 @@ export async function claimPlate(save, plate) {
 
 /** ist dieses Kennzeichen frei? (null = unbekannt, offline) */
 export async function plateFree(save, plate) {
+  // neuer Server: Kennzeichen sind nicht mehr öffentlich lesbar, geprüft wird per Funktion
+  try { const r = await rpc('autobahn_plate_free', { p_plate: plateKey(plate), p_driver: save.profile.driverId || null }); if (typeof r === 'boolean') return r; } catch { /* alter Server: unten */ }
   try {
     const q = (col) => get(`autobahn_players?select=${col}&plate=eq.${encodeURIComponent(plateKey(plate))}&limit=1`);
     // nach dem Server-Update ist die interne ID nicht mehr lesbar: Vergleich über die öffentliche Fahrer-ID
@@ -214,4 +216,31 @@ export async function redeemGift(save, code) {
   if (!r || !r.ok) return { ok: false, msg: GIFT_MSG[r && r.reason] || GIFT_MSG.unknown, reason: r && r.reason };
   const item = applyGift(save, r.tx, r.rewards);
   return item ? { ok: true, item, items: [item] } : { ok: false, msg: GIFT_MSG.used };
+}
+
+// ---------------------------------------------------------------- Öffentliche Fahrerprofile und Showroom
+/** öffentliches Profil mit Showroom (nur freigegebene Daten); mit eigenem Token steht dabei, ob schon geliked */
+export async function publicProfile(save, driver) {
+  const p = save.profile;
+  return rpc('autobahn_public_profile', { p_driver: String(driver), p_viewer: p.pid || null, p_secret: p.token || null });
+}
+/** Ausstellungsfahrzeug hochladen (car = null: nichts ausstellen) */
+export async function pushShowroom(save, car, config, plate) {
+  const p = save.profile;
+  return rpc('autobahn_showroom_set', { p_player: p.pid, p_secret: p.token, p_car: car, p_config: config, p_plate: plate || null });
+}
+export async function pushPrivacy(save, priv) {
+  const p = save.profile;
+  return rpc('autobahn_privacy', { p_player: p.pid, p_secret: p.token, p_priv: priv });
+}
+/** Like setzen oder zurücknehmen; gibt die neue Anzahl zurück */
+export async function likeCar(save, driver, on) {
+  const p = save.profile;
+  return rpc('autobahn_like', { p_player: p.pid, p_secret: p.token, p_driver: String(driver), p_on: !!on });
+}
+export async function showroomBoard(kind, limit = 30, offset = 0) {
+  return (await rpc('autobahn_showroom_board', { p_kind: kind, p_limit: limit, p_offset: offset })) || [];
+}
+export async function findDrivers(q) {
+  return (await rpc('autobahn_find', { p_q: String(q || '').slice(0, 20) })) || [];
 }

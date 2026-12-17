@@ -1,44 +1,45 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { needsSetup, ensureIdentity } from './profile.js?v=20261217114706';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261217121034';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261217114706';
-import { vfOf } from './ghost.js?v=20261217114706';
-import { createWorld, laneX } from './world.js?v=20261217114706';
-import { Player } from './player.js?v=20261217114706';
-import { Traffic } from './traffic.js?v=20261217114706';
-import { ChaseCamera } from './camera.js?v=20261217114706';
-import { createInput } from './input.js?v=20261217114706';
-import { Features } from './features.js?v=20261217114706';
-import { Score } from './scoring.js?v=20261217114706';
-import { Police } from './police.js?v=20261217114706';
-import { Particles } from './particles.js?v=20261217114706';
-import { damageCar, repairCar } from './damage.js?v=20261217114706';
-import { RAIL_INNER } from './world.js?v=20261217114706';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261217114706';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261217114706';
-import { createAdmin } from './admin.js?v=20261217114706';
-import { applyCustom } from './custom.js?v=20261217114706';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261217114706';
-import { ShoulderEvents } from './shoulder.js?v=20261217114706';
-import { Kontrollverlust } from './kontrolle.js?v=20261217114706';
-import { loadModel } from './glbcar.js?v=20261217114706';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261217114706';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261217114706';
-import { finishRun, refreshMissions } from './missions.js?v=20261217114706';
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261217114706';
-import { createDelivery } from './delivery.js?v=20261217114706';
-import { tickUnderglow } from './underglow.js?v=20261217114706';
-import { Tacho } from './tacho.js?v=20261217114706';
-import { EventDirector, mulberry32 } from './events.js?v=20261217114706';
-import { createDuel } from './duel.js?v=20261217114706';
-import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261217114706';
-import { Weather } from './weather.js?v=20261217114706';
-import { createUI } from './ui.js?v=20261217114706';
-import { Overlay } from './overlay.js?v=20261217114706';
-import { Skidmarks } from './skidmarks.js?v=20261217114706';
-import { Garage, carByKey } from './garage.js?v=20261217114706';
-import { Sound } from './audio.js?v=20261217114706';
-import { Music } from './music.js?v=20261217114706';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261217121034';
+import { vfOf } from './ghost.js?v=20261217121034';
+import { createWorld, laneX } from './world.js?v=20261217121034';
+import { Player } from './player.js?v=20261217121034';
+import { Traffic } from './traffic.js?v=20261217121034';
+import { ChaseCamera } from './camera.js?v=20261217121034';
+import { createInput } from './input.js?v=20261217121034';
+import { Features } from './features.js?v=20261217121034';
+import { Score } from './scoring.js?v=20261217121034';
+import { Police } from './police.js?v=20261217121034';
+import { Particles } from './particles.js?v=20261217121034';
+import { damageCar, repairCar } from './damage.js?v=20261217121034';
+import { RAIL_INNER } from './world.js?v=20261217121034';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261217121034';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261217121034';
+import { createAdmin } from './admin.js?v=20261217121034';
+import { applyCustom } from './custom.js?v=20261217121034';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261217121034';
+import { ShoulderEvents } from './shoulder.js?v=20261217121034';
+import { Kontrollverlust } from './kontrolle.js?v=20261217121034';
+import { loadModel } from './glbcar.js?v=20261217121034';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261217121034';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261217121034';
+import { finishRun, refreshMissions } from './missions.js?v=20261217121034';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261217121034';
+import { syncShowroom } from './showroom.js?v=20261217121034';
+import { createDelivery } from './delivery.js?v=20261217121034';
+import { tickUnderglow } from './underglow.js?v=20261217121034';
+import { Tacho } from './tacho.js?v=20261217121034';
+import { EventDirector, mulberry32 } from './events.js?v=20261217121034';
+import { createDuel } from './duel.js?v=20261217121034';
+import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261217121034';
+import { Weather } from './weather.js?v=20261217121034';
+import { createUI } from './ui.js?v=20261217121034';
+import { Overlay } from './overlay.js?v=20261217121034';
+import { Skidmarks } from './skidmarks.js?v=20261217121034';
+import { Garage, carByKey } from './garage.js?v=20261217121034';
+import { Sound } from './audio.js?v=20261217121034';
+import { Music } from './music.js?v=20261217121034';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -150,7 +151,7 @@ function afterStart() {
   if (needsSetup(save)) ui.onboard(); else if (!resumeGifts()) ui.showDaily();
 }
 setTimeout(afterStart, 1600);
-setTimeout(() => onlineSync(save), 2500);
+setTimeout(() => onlineSync(save).then(() => syncShowroom(save)), 2500);
 window.addEventListener('online', () => onlineSync(save));
 
 // Alle Effekte einmal vorab übersetzen (Polizei, Nitro, Regen), damit es beim ersten Auftauchen nicht hängt
@@ -742,6 +743,7 @@ function endRun(title = 'Crash') {
   // online melden (im Hintergrund) – die Bestenliste ist die des klassischen Modus
   if (mode === 'klassisch' && !duel && !state.boosted) pushScore(save, score.total, state.distance).then(() => onlineSync(save)).catch(() => {});
   else onlineSync(save).catch(() => {});
+  setTimeout(() => syncShowroom(save), 4000);
   score.clearPopups();
   vib([60, 30, 120]);
 }
@@ -1141,7 +1143,7 @@ const mainLoop = (now) => {
   }
   // Vollbild-Menü offen: Spiel pausiert; in der Garage läuft nur die 3D-Vorschau
   if (ui.screen) {
-    if (ui.screen === 'garage' || ui.screen === 'tuning') {
+    if (ui.screen === 'garage' || ui.screen === 'tuning' || ui.screen === 'showroom') {
       garage.update(real);
       renderer.render(garage.scene, garage.cam);
     }
