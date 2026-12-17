@@ -2072,3 +2072,4 @@ li.lbbn.bn-asphalt { background: none !important; }
    (im Vollbild melden viele Android-Handys den Kamera-Ausschnitt nicht als safe-area) */
 #modetab { top: calc(env(safe-area-inset-top) + 62px); }
 body:has(#pchip:not([hidden])) #title { padding-top: 104px; }
+#title.show #pchip { pointer-events: auto; }   /* Profil-Chip antippbar (Profil liegt nicht mehr in der Leiste) */
