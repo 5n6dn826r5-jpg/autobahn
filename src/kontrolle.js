@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Event „Kontrollverlust“: das Heck bricht aus, die Welt läuft in Zeitlupe,
 // der Spieler fängt das Auto durch schnelles Tippen ab. Der Verkehr macht vorher unauffällig Platz
 // (traffic.js reactKv/kvClear), damit nur die Reaktion zählt. Alle Werte: config.js KONTROLLVERLUST.
-import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261217015755';
+import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261217020536';
 
 const HALF = ROAD.lanes * ROAD.laneWidth / 2;
 const RING = 2 * Math.PI * 84;                 // Umfang des Fortschrittskreises (SVG r = 84)
@@ -64,7 +64,8 @@ export class Kontrollverlust {
 
   /** Zustand für den Verkehr */
   trafficCtx() {
-    if (this.phase === 'off') return null;
+    // Verkehr bleibt beim Kontrollverlust und danach unverändert: kein Platzmachen, kein Freiraum, kein Neuaufbau
+    if (KV.trafficUntouched || this.phase === 'off') return null;
     const react = this.phase === 'prep' || this.phase === 'active' || this.phase === 'align' || this.phase === 'free' || this.phase === 'fail';
     const hold = react && this.phase !== 'free';      // nach dem Abfangen kommt sofort wieder Verkehr nach
     return { phase: this.phase, hold, react, k: this.k };
@@ -256,7 +257,7 @@ export class Kontrollverlust {
     if (this.phase === 'prep') {
       this.t += dt;
       if (!this.forced && !this.eligible(true)) { this.abortPrep(); return; }
-      if (this.t > 0.6 && traffic.kvClear(player, state.speed)) { this.begin(); return; }
+      if (this.t > 0.6 && (KV.trafficUntouched || traffic.kvClear(player, state.speed))) { this.begin(); return; }
       if (this.t > KV.prepMax) this.abortPrep();
       return;
     }

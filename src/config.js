@@ -145,6 +145,7 @@ export const SHOULDER_EVENTS = {
 
 // Event „Kontrollverlust“: Schleudern, Spieler stabilisiert durch schnelles Tippen. Alles hier zentral einstellbar.
 export const KONTROLLVERLUST = {
+  trafficUntouched: true,   // Verkehr wird für das Ereignis nicht angepasst (keine Toleranz, kein freier Raum)
   minKmh: 130,              // erst ab diesem Tempo
   firstAfter: [15, 30],     // erste Gelegenheit nach so vielen Sekunden Runde (zufällig dazwischen)
   gap: [30, 60],            // Abstand zwischen zwei Gelegenheiten (s)
