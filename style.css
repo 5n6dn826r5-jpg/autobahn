@@ -2211,3 +2211,7 @@ canvas.pplate { width: 92%; height: auto; display: block; filter: drop-shadow(0 
 .ptplate { max-width: 94%; }
 .ptplate b { font-size: 12px; overflow-wrap: anywhere; hyphens: auto; }
 .pass .pcol.hl .ptplate b { font-size: 14px; }
+/* Showroom: Fahrer steht unten im Feld über dem Fahrzeug, nicht mehr über dem Auto */
+.shpanel .shid { width: 100%; margin: 0 0 10px; padding: 6px 8px; }
+.shpanel .shid .shname b { font-size: 18px; }
+.s-showroom .shtools { top: 10px; }   /* oben ist frei, seit der Fahrer unten im Feld steht */

@@ -1,31 +1,31 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217133718';
-import { CARS } from './garage.js?v=20261217133718';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217133718';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217133718';
-import { drawPlate } from './plates.js?v=20261217133718';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217133718';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217133718';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217133718';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217133718';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217133718';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217133718';
-import { PASS_PAINTS } from './optik.js?v=20261217133718';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217133718';
-import { PLATE_FRAMES } from './plateframe.js?v=20261217133718';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261217133718';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217133718';
-import * as P from './pass.js?v=20261217133718';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217133718';
-import { EVENTS } from './config.js?v=20261217133718';
-import { NITRO } from './config.js?v=20261217133718';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217133718';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217133718';
-import { vehicleInfo } from './marken.js?v=20261217133718';
-import { createOptikUI } from './optikui.js?v=20261217133718';
-import { createGlowUI } from './glowui.js?v=20261217133718';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217133718';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217133718';
+import { ACTIONS } from './scoring.js?v=20261217133952';
+import { CARS } from './garage.js?v=20261217133952';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217133952';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217133952';
+import { drawPlate } from './plates.js?v=20261217133952';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217133952';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217133952';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217133952';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217133952';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217133952';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217133952';
+import { PASS_PAINTS } from './optik.js?v=20261217133952';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217133952';
+import { PLATE_FRAMES } from './plateframe.js?v=20261217133952';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261217133952';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217133952';
+import * as P from './pass.js?v=20261217133952';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217133952';
+import { EVENTS } from './config.js?v=20261217133952';
+import { NITRO } from './config.js?v=20261217133952';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217133952';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217133952';
+import { vehicleInfo } from './marken.js?v=20261217133952';
+import { createOptikUI } from './optikui.js?v=20261217133952';
+import { createGlowUI } from './glowui.js?v=20261217133952';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217133952';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217133952';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -1170,10 +1170,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           if (r.error === 'private') return fail('Dieses Fahrerprofil ist privat.');
           const sh = r.showroom, stats = r.stats || {}, cos = safeCos(stats.cos);
           const plateShown = sh && sh.plate && typeof sh.plate === 'object' ? sh.plate : null;
-          top.innerHTML = `<div class="shid bn-${cos.b}">${framed(avatar(r.name, r.avatar, 'md'), cos.f, 'frmd')}
+          const idHtml = `<div class="shid bn-${cos.b}">${framed(avatar(r.name, r.avatar, 'md'), cos.f, 'frmd')}
               <div class="shname"><b>${esc(r.name)}</b><small>#${esc(r.driver)}${plateShown && flagOf(plateShown.iso) ? ` · ${flagOf(plateShown.iso)}` : ''}</small>
-              <small>${r.rank ? `Platz ${fmt(r.rank)} · ` : ''}dabei seit ${esc(monthYear(r.since))}</small></div>
+              ${r.rank ? `<small>Platz ${fmt(r.rank)}</small>` : ''}</div>
               <span class="shtotal" title="Likes für alle Fahrzeuge">${svg('heart', 15)}${fmt(r.likes_total || 0)}</span></div>`;
+          top.innerHTML = idHtml;   // nur solange kein Auto steht (Meldungen); mit Auto wandert der Fahrer unten ins Feld
           if (!sh) return fail(r.me ? 'Du hast noch kein Fahrzeug ausgestellt. Tippe in der Garage auf „Im Showroom ausstellen“.' : 'Dieser Spieler hat noch kein Fahrzeug ausgestellt.');
           if (sh.hidden) return fail('Dieser Showroom ist nicht öffentlich.');
           const idx = CARS.findIndex((c) => c.key === sh.car);
@@ -1214,6 +1215,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               ${Number.isFinite(stats.missions) ? `<div class="shst"><span>Abgeschlossene Missionen</span><b>${fmt(stats.missions)}</b></div>` : ''}
               <div class="shst"><span>Erhaltene Likes</span><b>${fmt(r.likes_total || 0)}</b></div>
             </div></div></div>`}`;
+          top.innerHTML = '';
+          panel.insertAdjacentHTML('afterbegin', idHtml);
           // Vorschau-Leiste (nur vorübergehend, ändert nichts am Fahrzeug des Besitzers)
           tools.hidden = false;
           tools.innerHTML = [['light', 'light', 'Licht: Tag/Nacht mit Scheinwerfern'], ...(ug ? [['ug', 'smoke', 'Unterboden']] : []), ['engine', 'key', 'Motor starten'], ['horn', 'horn', 'Hupe'], ['boost', 'flame', 'Boost'], ['cam', 'swap', 'Kamera zurücksetzen']]
