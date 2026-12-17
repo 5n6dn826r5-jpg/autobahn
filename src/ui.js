@@ -1,31 +1,31 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217214837';
-import { CARS } from './garage.js?v=20261217214837';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217214837';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217214837';
-import { drawPlate } from './plates.js?v=20261217214837';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217214837';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217214837';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217214837';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217214837';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217214837';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217214837';
-import { PASS_PAINTS } from './optik.js?v=20261217214837';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217214837';
-import { PLATE_FRAMES } from './plateframe.js?v=20261217214837';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261217214837';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217214837';
-import * as P from './pass.js?v=20261217214837';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217214837';
-import { EVENTS } from './config.js?v=20261217214837';
-import { NITRO } from './config.js?v=20261217214837';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217214837';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217214837';
-import { vehicleInfo } from './marken.js?v=20261217214837';
-import { createOptikUI } from './optikui.js?v=20261217214837';
-import { createGlowUI } from './glowui.js?v=20261217214837';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217214837';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217214837';
+import { ACTIONS } from './scoring.js?v=20261217215807';
+import { CARS } from './garage.js?v=20261217215807';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217215807';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217215807';
+import { drawPlate } from './plates.js?v=20261217215807';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217215807';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217215807';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217215807';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217215807';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217215807';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217215807';
+import { PASS_PAINTS } from './optik.js?v=20261217215807';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217215807';
+import { PLATE_FRAMES } from './plateframe.js?v=20261217215807';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261217215807';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217215807';
+import * as P from './pass.js?v=20261217215807';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217215807';
+import { EVENTS } from './config.js?v=20261217215807';
+import { NITRO } from './config.js?v=20261217215807';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217215807';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217215807';
+import { vehicleInfo } from './marken.js?v=20261217215807';
+import { createOptikUI } from './optikui.js?v=20261217215807';
+import { createGlowUI } from './glowui.js?v=20261217215807';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217215807';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217215807';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -166,7 +166,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       <button class="mtab" aria-haspopup="menu" aria-expanded="false"><span class="mk">Modus</span><b id="mtabname"></b><i class="mchev"></i></button>
       <div class="mmenu" role="menu" hidden>${MODES.map((m) => `<button role="menuitemradio" data-mode="${m.k}">${svg(m.ic, 20)}<span><b>${m.n}</b><small>${m.d}</small></span><i class="mck">${svg('check', 18)}</i></button>`).join('')}</div>
     </div>`);
-  $('#title').appendChild(modesel);
+  $('#logo').after(modesel);   // Modus-Auswahl direkt unter dem Logo
   const mtab = modesel.querySelector('.mtab'), mmenu = modesel.querySelector('.mmenu');
   const setMenu = (on) => { mmenu.hidden = !on; mtab.setAttribute('aria-expanded', String(on)); modesel.classList.toggle('open', on); };
   mtab.addEventListener('click', (e) => { e.stopPropagation(); setMenu(mmenu.hidden); sound.play('tap', { gain: 0.35 }); });

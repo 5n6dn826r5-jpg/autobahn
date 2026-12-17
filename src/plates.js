@@ -1,7 +1,7 @@
 // Kfz-Kennzeichen: zufällige für den Verkehr (Städte der Ausfahrten, deutsch), Zeichnen für Menüs.
 // Das weltweite System (Länderprofile, Regeln, Zufall) steckt in platecore.js, die Zeichen-Engine in platedraw.js.
-import { drawPlateFrame } from './plateframe.js?v=20261217214837';
-import { loadProfile, whenReady, drawPlateSide, normalizePlate, plateText as textOf, loadIndex } from './platecore.js?v=20261217214837';
+import { drawPlateFrame } from './plateframe.js?v=20261217215807';
+import { loadProfile, whenReady, drawPlateSide, normalizePlate, plateText as textOf, loadIndex } from './platecore.js?v=20261217215807';
 
 // Kürzel der Städte an den Ausfahrten: Kamp-Lintfort (Kreis Wesel: WES, MO), Duisburg, Oberhausen, Bottrop,
 // Essen, Gelsenkirchen, Herne, Castrop-Rauxel, Dortmund

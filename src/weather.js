@@ -64,13 +64,13 @@ export class Weather {
     this.offset = 0;
 
     // Scheinwerfer deines Autos: Spotlicht plus heller Fleck auf der Straße
-    this.spot = new THREE.SpotLight(0xfff0d8, 0, 85, 0.46, 0.9, 1.1);   // breiter, weicherer Rand
+    this.spot = new THREE.SpotLight(0xfff0d8, 0, 85, 0.75, 1.0, 1.1);   // breites, ganz weiches Grundlicht (Form zeigen die zwei Kegel)
     this.spot.castShadow = false;
     scene.add(this.spot, this.spot.target);
     // Lichtkegel auf der Straße: pro Pixel im Shader berechnet (kein gestrecktes Bild mehr -> keine Pixel/Stufen),
     // weicher Rand, zwei Scheinwerfer-Flecken, sanftes Ausblenden nach vorn, Dithering gegen Farbstufen auf dunklem Asphalt
     this.beam = new THREE.Mesh(
-      new THREE.PlaneGeometry(11, 34).rotateX(-Math.PI / 2),
+      new THREE.PlaneGeometry(18, 34).rotateX(-Math.PI / 2),   // breit genug, damit die Kegel nie an der Kante abgeschnitten werden
       new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
         uniforms: { opacity: { value: 0 }, color: { value: new THREE.Color(0xfff1da) } },
@@ -80,14 +80,23 @@ export class Weather {
         fragmentShader: /* glsl */`
           uniform float opacity; uniform vec3 color; varying vec2 vUv;
           float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+          // ein Scheinwerfer: Kegel ab seiner Position an der Front (x0), wird nach vorn breiter
+          float cone(float x, float v, float x0) {
+            float hw = mix(0.04, 0.55, pow(v, 0.7));
+            float cx = x0 * (1.0 + v * 0.5);                                   // leicht nach außen gerichtet
+            return 1.0 - smoothstep(0.1, 1.0, abs(x - cx) / hw);
+          }
+          float hot(float x, float v, float x0) {                               // heller Fleck kurz vor jedem Scheinwerfer
+            return exp(-pow((x - x0 * 1.2) / 0.05, 2.0)) * exp(-pow((v - 0.14) / 0.10, 2.0));
+          }
           void main() {
             float v = vUv.y;                       // 0 = am Auto, 1 = weit vorn
-            float x = (vUv.x - 0.5) * 2.0;         // -1 links … 1 rechts
-            float half = mix(0.16, 1.0, pow(v, 0.8));
-            float side = 1.0 - smoothstep(0.35, 1.0, abs(x) / half);          // weicher Rand quer
-            float along = smoothstep(0.0, 0.10, v) * pow(1.0 - v, 1.35);       // sanft rein, weich nach vorn aus
-            float hot = exp(-pow((abs(x) - 0.30 * half) / (0.30 * half), 2.0)) * exp(-pow((v - 0.22) / 0.20, 2.0)) * 0.35;  // zwei Scheinwerfer-Flecken
-            float a = (side * along + hot * side) * opacity;
+            float x = (vUv.x - 0.5) * 2.0;         // -1 links … 1 rechts (1 = 9 m)
+            const float X0 = 0.10;                 // Scheinwerfer ca. 0,9 m links/rechts der Mitte
+            float l = cone(x, v, -X0), r = cone(x, v, X0);
+            float both = max(l, r) + 0.15 * min(l, r);                          // Überlappung nicht doppelt so hell
+            float along = smoothstep(0.0, 0.05, v) * pow(1.0 - v, 1.7);         // sanft rein, weich nach vorn aus
+            float a = (both * along + 0.45 * (hot(x, v, -X0) + hot(x, v, X0))) * opacity;
             a += (ign(gl_FragCoord.xy) - 0.5) / 255.0;                           // Dithering gegen Banding
             gl_FragColor = vec4(color * max(a, 0.0), 1.0);
           }`,
@@ -177,10 +186,10 @@ export class Weather {
     // Scheinwerfer
     const n = this.mood.night;
     const px = player.x, yaw = player.yaw;
-    this.spot.intensity = n * 70;
+    this.spot.intensity = n * 30;   // Grundlicht; die Form zeigen die zwei Lichtkegel auf der Straße
     this.spot.position.set(px + Math.sin(yaw) * -2.2, 0.75, -2.2 * Math.cos(yaw));
     this.spot.target.position.set(px + Math.sin(yaw) * -26, 0, -26 * Math.cos(yaw));
-    this.beam.material.uniforms.opacity.value = n * 0.42;
+    this.beam.material.uniforms.opacity.value = n * 0.45;
     this.beam.visible = n > 0.02;
     this.beam.position.set(px + Math.sin(yaw) * -19, 0.03, -2.2 - 17 * Math.cos(yaw));
     this.beam.rotation.y = yaw;            // gleiche Drehung wie das Auto (vorher gespiegelt)

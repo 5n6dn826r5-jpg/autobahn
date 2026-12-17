@@ -2236,3 +2236,6 @@ canvas.pplate { width: 92%; height: auto; display: block; filter: drop-shadow(0 
 .ugpre { margin-top: 2px; }
 /* Sticker-Kategorien umbrechen, damit auch „Tags“ ohne Wischen sichtbar ist */
 .chips.stcats { flex-wrap: wrap; row-gap: 5px; overflow: visible; }
+/* Modus-Auswahl unter dem Logo (statt oben am Rand) */
+#modetab { position: relative; top: auto; left: auto; transform: none; width: max-content; margin: 4px auto 6px; z-index: 7; }
+#title, body:has(#pchip:not([hidden])) #title { padding-top: 44px; }
