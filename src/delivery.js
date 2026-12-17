@@ -3,13 +3,14 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
+import { find as cosFind } from './cosmetics.js?v=20261217032552';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261217021501';
-import { loadModel } from './glbcar.js?v=20261217021501';
-import { applyCustom } from './custom.js?v=20261217021501';
-import { customFor, selOf } from './save.js?v=20261217021501';
-import { CARS } from './garage.js?v=20261217021501';
-import { vehicleInfo } from './marken.js?v=20261217021501';
+import { buildCar, setPlate } from './cars.js?v=20261217032552';
+import { loadModel } from './glbcar.js?v=20261217032552';
+import { applyCustom } from './custom.js?v=20261217032552';
+import { customFor, selOf } from './save.js?v=20261217032552';
+import { CARS } from './garage.js?v=20261217032552';
+import { vehicleInfo } from './marken.js?v=20261217032552';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound
@@ -320,6 +321,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     for (const it of items) {
       if (it.coins) rewards.push({ kind: 'coins', n: it.coins, tier: creditTier(it.coins), tx: it.tx });
       for (const k of it.cars || []) rewards.push({ kind: 'car', key: k, tier: (DELIVERY_CARS[k] || ['sport'])[0], tx: it.tx });
+      for (const x of it.items || []) rewards.push({ kind: 'item', id: x, tier: 'legendary', tx: it.tx });   // Banner/Rahmen
     }
     if (!rewards.length) { opts.onDone && opts.onDone({}); return; }
     const q = { low: lowEnd(), reduce: reduced(), tier: { ...TIERS.standard, key: 'standard' } };
@@ -395,7 +397,10 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     label();
     later(1300, summary);
   }
-  const frontHTML = (r) => (r.kind === 'coins'
+  const itemName = (id) => { const [k, key] = id.split(':'); const it = cosFind(k, key); return [k === 'banner' ? 'BANNER' : 'PROFILRAHMEN', it ? it.name : key]; };
+  const frontHTML = (r) => (r.kind === 'item'
+    ? (() => { const [cat, nm] = itemName(r.id); return `<span class="dl-cat">${cat}</span><span class="dl-val car">${esc(nm)}</span><span class="dl-tier">${TIERS[r.tier].name}</span>`; })()
+    : r.kind === 'coins'
     ? `<span class="dl-cat">CREDITS</span><span class="dl-val">+${fmt(r.n)}<small>CR</small></span><span class="dl-tier">${TIERS[r.tier].name}</span>`
     : (() => { const v = vehicleInfo(r.key); return `<span class="dl-cat">NEUES FAHRZEUG</span>${v.logo ? `<img class="dl-blogo" alt="" src="${esc(v.logo)}">` : ''}<span class="dl-val car">${esc(v.brandName || '')}<br>${esc(v.model || v.name)}</span><span class="dl-tier">${TIERS[r.tier].name}</span>`; })());
 
@@ -404,7 +409,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     const { el, rewards } = st, r = rewards[i];
     st.busy = true;                     // mehrfaches Tippen startet nichts doppelt
     const card = el.querySelector(`.dl-card[data-i="${i}"]`);
-    card.querySelector('.dl-front').innerHTML = `<span class="dl-cat">${r.kind === 'car' ? 'FAHRZEUG' : 'CREDITS'}</span><span class="dl-tier">${TIERS[r.tier].name}</span>`;
+    card.querySelector('.dl-front').innerHTML = `<span class="dl-cat">${r.kind === 'car' ? 'FAHRZEUG' : r.kind === 'item' ? itemName(r.id)[0] : 'CREDITS'}</span><span class="dl-tier">${TIERS[r.tier].name}</span>`;
     card.style.setProperty('--ta', TIERS[r.tier].a); card.style.setProperty('--tb', TIERS[r.tier].b);
     el.classList.add('focus'); card.classList.add('sel');
     sfx.tap(); vib(15);
@@ -417,6 +422,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
       card.classList.add('done');
       card.querySelector('.dl-front').innerHTML = frontHTML(r);
       if (r.kind === 'car') carReveal(r).then(() => { if (st && st.phase !== 'sum') back(); });
+      else if (r.kind === 'item') later(900, back);
       else coinReveal(r).then(back);
     });
   }

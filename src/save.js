@@ -1,9 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261217021501';
-import { normalizePlate } from './platecore.js?v=20261217021501';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261217021501';
+import { randomPlate } from './plates.js?v=20261217032552';
+import { normalizePlate } from './platecore.js?v=20261217032552';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261217032552';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -36,6 +36,7 @@ function fresh() {
     mode: 'klassisch',                          // zuletzt gewählter Spielmodus
     modes: { geister: freshMode() },            // eigene Rekorde je weiterem Modus (klassisch: best, runs, stats wie bisher)
     career: null,                               // Karriere (career.js legt sie an und bringt sie auf Stand)
+    cosmetics: { banner: 'asphalt', frame: 'schlicht', gifts: [] },   // Banner/Profilrahmen (gifts: nur per Geschenkcode)
     tuning: {},                                 // je Auto: Motor, Federung, Handling, Nitro (gekauft/eingebaut), eigenes Kennzeichen
   };
 }
@@ -103,6 +104,11 @@ function migrate(d) {
     mode: d.mode === 'geister' ? 'geister' : 'klassisch',
     modes: { geister: migrateMode(d.modes?.geister) },
     career: d.career && typeof d.career === 'object' ? d.career : null,
+    cosmetics: {
+      banner: typeof d.cosmetics?.banner === 'string' ? d.cosmetics.banner : 'asphalt',
+      frame: typeof d.cosmetics?.frame === 'string' ? d.cosmetics.frame : 'schlicht',
+      gifts: Array.isArray(d.cosmetics?.gifts) ? d.cosmetics.gifts.filter((k) => typeof k === 'string').slice(0, 50) : [],
+    },
   };
 }
 

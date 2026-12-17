@@ -2,20 +2,21 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261217021501';
-import { publicAvatar } from './profile.js?v=20261217021501';
-import { CARS } from './garage.js?v=20261217021501';
-import { weekKey } from './missions.js?v=20261217021501';
+import { writeSave } from './save.js?v=20261217032552';
+import { publicAvatar } from './profile.js?v=20261217032552';
+import { CARS } from './garage.js?v=20261217032552';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261217032552';
+import { weekKey } from './missions.js?v=20261217032552';
 
-const SB_URL = 'https://wzxwssutpvlzlkohkypy.supabase.co';
-const KEY = 'sb_publishable_5T8P3V4ggpwTPR30UnQQqQ_Cacz3imq';
+export const SB_URL = 'https://wzxwssutpvlzlkohkypy.supabase.co';
+export const KEY = 'sb_publishable_5T8P3V4ggpwTPR30UnQQqQ_Cacz3imq';
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261217021501';
-import { plateKey } from './platecore.js?v=20261217021501';
+export { plateKey } from './platecore.js?v=20261217032552';
+import { plateKey } from './platecore.js?v=20261217032552';
 
-async function rpc(fn, body) {
+export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
   if (!r.ok) { const e = new Error(`${fn} ${r.status}`); e.status = r.status; throw e; }
   const t = await r.text();
@@ -35,6 +36,7 @@ function publicStats(save) {
     runs: s.runs, km: Math.round(s.meters / 100) / 10, bestKm: Math.round(s.bestMeters / 100) / 10,
     escapes: s.escapes, haarscharf: s.haarscharf, topSpeed: s.topSpeed, cars: save.cars.owned.length,
     fav: fav ? fav[0] : save.cars.selected, streak: save.daily.best || 0,
+    cos: cosCurrent(save), w1v1: (save.career && save.career.wins1v1) || 0,
   };
 }
 
@@ -108,7 +110,7 @@ export async function sync(save) {
 let newCols = null;      // true = Server mit Fahrer-ID (supabase.sql Fahrerprofil), false = alter Stand
 export async function board(kind, limit = 30) {
   if (newCols === null) { try { await get('autobahn_players?select=driver_id&limit=1'); newCols = true; } catch { newCols = false; } }
-  const sel = `${newCols ? 'driver_id' : 'player'},name,avatar,car,best,best_km,week_best,week_km`;
+  const sel = `${newCols ? 'driver_id' : 'player'},name,avatar,car,best,best_km,week_best,week_km,cos:stats->cos`;
   if (kind === 'week') {
     const rows = await get(`autobahn_players?select=${sel}&week=eq.${weekKey()}&week_best=gt.0&order=week_best.desc,updated_at.asc&limit=${limit}`);
     return rows.map((r) => ({ ...r, score: r.week_best, km: r.week_km }));
@@ -160,10 +162,14 @@ export function applyGift(save, tx, rewards) {
   if (!tx || g.applied.includes(tx)) return null;            // nie doppelt
   const coins = Math.max(0, Math.floor(Number(rewards && rewards.coins) || 0));
   const cars = (Array.isArray(rewards && rewards.cars) ? rewards.cars : []).filter((k) => CARS.some((x) => x.key === k && x.model));
+  // Banner/Rahmen nur per Code: "banner:midnight", "frame:codeblack"
+  const items = (Array.isArray(rewards && rewards.items) ? rewards.items : []).filter((x) => typeof x === 'string' && /^(banner|frame):[a-z]+$/.test(x) && cosFind(x.split(':')[0], x.split(':')[1]));
   save.coins += coins;
   for (const k of cars) if (!save.cars.owned.includes(k)) save.cars.owned.push(k);
+  save.cosmetics ||= { banner: 'asphalt', frame: 'schlicht', gifts: [] };
+  for (const x of items) if (!save.cosmetics.gifts.includes(x)) save.cosmetics.gifts.push(x);
   g.applied.push(tx);
-  const item = { tx, coins, cars, at: new Date().toISOString() };
+  const item = { tx, coins, cars, items, at: new Date().toISOString() };
   g.pending.push(item);                                      // noch zu enthüllen (Midnight Delivery)
   writeSave(save);
   return item;

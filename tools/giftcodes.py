@@ -93,14 +93,25 @@ def cmd_create(a):
     coins = int(a.coins or 0)
     if coins < 0 or coins > 10_000_000:
         sys.exit('Credits: 0 bis 10.000.000.')
-    if not coins and not cars:
-        sys.exit('Keine Belohnung angegeben (--coins und/oder --car).')
+    # Banner/Profilrahmen, die es nur per Code gibt (Liste in src/cosmetics.js, c: ['gift'])
+    GIFT_ITEMS = {'banner': {'midnight': 'Midnight', 'silberpfeil': 'Silberpfeil'}, 'frame': {'codeblack': 'Code Black'}}
+    items = []
+    for kind, vals in (('banner', a.banner or []), ('frame', a.frame or [])):
+        for v in vals:
+            key = next((k for k, n in GIFT_ITEMS[kind].items() if v.lower().replace(' ', '') in (k, n.lower().replace(' ', ''))), None)
+            if not key:
+                sys.exit(f"Unbekannt: {kind} '{v}'. Möglich: {', '.join(GIFT_ITEMS[kind].values())}")
+            items.append(f'{kind}:{key}')
+    if not coins and not cars and not items:
+        sys.exit('Keine Belohnung angegeben (--coins, --car, --banner oder --frame).')
     expires = None
     if a.expires_days:
         expires = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=a.expires_days)).isoformat()
     elif a.expires:
         expires = dt.datetime.fromisoformat(a.expires).astimezone(dt.timezone.utc).isoformat()
     rewards = {'coins': coins, 'cars': [c['id'] for c in cars]}
+    if items:
+        rewards['items'] = items
     made = []
     for _ in range(a.count):
         for attempt in range(5):           # bei (sehr unwahrscheinlicher) Dopplung neuen Code ziehen
@@ -134,7 +145,7 @@ def code_row(code):
 def describe(r):
     names = {c['id']: f"{c['echt']} ({c['fiktiv']})" for c in CARS}
     rw = r['rewards']
-    return {'belohnung': ([f"{rw.get('coins', 0):,} CR".replace(',', '.')] if rw.get('coins') else []) + [names.get(k, k) for k in rw.get('cars', [])],
+    return {'belohnung': ([f"{rw.get('coins', 0):,} CR".replace(',', '.')] if rw.get('coins') else []) + [names.get(k, k) for k in rw.get('cars', [])] + list(rw.get('items', [])),
             'aktiv': r['active'], 'eingelöst': f"{r['redemptions']} von {r['max_redemptions']}", 'je Spieler einmal': r['per_player'],
             'nur Fahrer-ID': r['driver_id'], 'Ablauf': r['expires_at'], 'erstellt': r['created_at'], 'Notiz': r['note'],
             'Einlösungen': [{'Zeit': x['created_at'], 'Transaktion': x['tx'], 'enthüllt': x['revealed']} for x in r.get('autobahn_redemptions', [])]}
@@ -170,7 +181,7 @@ def cmd_cars(_):
 def main():
     p = argparse.ArgumentParser(description='Geschenkcodes für HIGHWAY OVERDOSE')
     sub = p.add_subparsers(dest='cmd', required=True)
-    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--car', action='append')
+    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--frame', action='append')
     c.add_argument('--count', type=int, default=1); c.add_argument('--expires-days', type=float); c.add_argument('--expires')
     c.add_argument('--max', type=int, default=1, help='maximale Einlösungen insgesamt (Standard 1 = weltweit einmal)')
     c.add_argument('--repeat-per-player', action='store_true', help='ein Spieler darf mehrfach einlösen (nur ausdrücklich)')

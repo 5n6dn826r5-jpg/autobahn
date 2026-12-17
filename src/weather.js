@@ -24,6 +24,7 @@ const MOODS = {
 // Regen legt sich über jede Tageszeit
 const RAIN = { zenith: C(0x5b636c), mid: C(0x7a838c), horizon: C(0x9aa2a9), cloudCol: C(0x8c939a), cloud: 1.6, fog: C(0x8f979e) };
 
+const TUNNEL_FOG = new THREE.Color(0x1a1712);
 const KEYS = ['zenith', 'mid', 'horizon', 'ground', 'cloudCol', 'sunCol', 'sunLight', 'hemiSky', 'hemiGround', 'fog'];
 const NUMS = ['cloud', 'stars', 'sunGlow', 'sunI', 'hemiI', 'envI', 'fogNear', 'fogFar', 'exposure', 'night'];
 
@@ -56,7 +57,10 @@ export class Weather {
     this.rainTarget = 0;
     this.nextRainCheck = 1500;
     this.force = null;          // Leitstelle: 'tag' | 'daemmerung' | 'nacht'
-    this.forceRain = null;      // Leitstelle: true | false
+    this.forceRain = null;
+    this.stormT = 0; this.storm = 0;   // Unwetter-Event: Starkregen, schlechte Sicht
+    this.tunnel = 0;                   // Tunnel-Event: 0 draußen … 1 drinnen
+    this.rnd = Math.random;            // 1v1: gemeinsamer Zufall      // Leitstelle: true | false
     this.offset = 0;
 
     // Scheinwerfer deines Autos: Spotlicht plus heller Fleck auf der Straße
@@ -121,8 +125,8 @@ export class Weather {
   }
 
   /** neue Runde: Tag, kein Regen, etwas zufälliger Start im Tag */
-  startRun() { this.offset = Math.random() * 1200; this.rainTarget = 0; this.nextRainCheck = 1500 + Math.random() * 1500; }
-  toIdle() { this.rainTarget = 0; this.rain = 0; this.offset = 0; }
+  startRun(rnd = Math.random) { this.rnd = rnd; this.offset = rnd() * 1200; this.rainTarget = 0; this.nextRainCheck = 1500 + rnd() * 1500; this.stormT = 0; this.storm = 0; this.tunnel = 0; }
+  toIdle() { this.rainTarget = 0; this.rain = 0; this.offset = 0; this.stormT = 0; this.storm = 0; this.tunnel = 0; this.rnd = Math.random; }
 
   moodAt(d) {
     const x = (d + this.offset) % CYCLE.at(-1)[0];
@@ -145,11 +149,15 @@ export class Weather {
     lerpMood(this.mood, m, Math.min(1, dt * 1.5), this.mood);
     // Regen: alle 1,5 bis 3 km eine Chance, dann 1 bis 2 km lang
     if (running && this.forceRain === null && distance > this.nextRainCheck) {
-      if (this.rainTarget > 0) { this.rainTarget = 0; this.nextRainCheck = distance + 1500 + Math.random() * 1500; }
-      else if (Math.random() < 0.35) { this.rainTarget = 0.7 + Math.random() * 0.3; this.nextRainCheck = distance + 1000 + Math.random() * 1000; }
-      else this.nextRainCheck = distance + 1500 + Math.random() * 1500;
+      const R = this.rnd;
+      if (this.rainTarget > 0) { this.rainTarget = 0; this.nextRainCheck = distance + 1500 + R() * 1500; }
+      else if (R() < 0.35) { this.rainTarget = 0.7 + R() * 0.3; this.nextRainCheck = distance + 1000 + R() * 1000; }
+      else this.nextRainCheck = distance + 1500 + R() * 1500;
     }
-    const target = this.forceRain === null ? (running ? this.rainTarget : 0) : (this.forceRain ? 1 : 0);
+    if (this.stormT > 0) this.stormT = Math.max(0, this.stormT - dt);
+    this.storm += ((this.stormT > 0 && running ? 1 : 0) - this.storm) * Math.min(1, dt * 0.6);
+    let target = this.forceRain === null ? (running ? this.rainTarget : 0) : (this.forceRain ? 1 : 0);
+    if (this.stormT > 0 && running) target = 1;
     this.rain += Math.sign(target - this.rain) * Math.min(Math.abs(target - this.rain), dt * 0.25);
     this.apply(this.mood, this.rain);
 
@@ -190,6 +198,18 @@ export class Weather {
       a.fogFar = m.fogFar * (1 - rain * 0.35);
     }
     a.wet = rain;
+    if (this.storm > 0.01) {
+      // Unwetter: deutlich schlechtere Sicht, dunkler Himmel
+      const k = this.storm;
+      a.fogNear *= 1 - 0.6 * k; a.fogFar *= 1 - 0.45 * k; a.sunI *= 1 - 0.5 * k; a.exposure *= 1 - 0.12 * k;
+    }
+    if (this.tunnel > 0.01) {
+      // Tunnel: kein Himmelslicht, Lampenlicht, Fahrbahn glänzt stärker (Neon spiegelt sich)
+      const k = this.tunnel;
+      a.sunI *= 1 - 0.9 * k; a.hemiI *= 1 - 0.55 * k; a.envI *= 1 - 0.4 * k; a.sunGlow *= 1 - k;
+      a.fog.lerp(TUNNEL_FOG, 0.8 * k); a.fogFar *= 1 - 0.35 * k;
+      a.wet = Math.max(a.wet, 0.55 * k);
+    }
     this.world.setAtmosphere(a);
     this.renderer.toneMappingExposure = a.exposure;
   }

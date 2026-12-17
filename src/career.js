@@ -5,9 +5,9 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261217021501';
-import { CARS } from './garage.js?v=20261217021501';
-import { writeSave } from './save.js?v=20261217021501';
+import { vehicleInfo, fullName } from './marken.js?v=20261217032552';
+import { CARS } from './garage.js?v=20261217032552';
+import { writeSave } from './save.js?v=20261217032552';
 
 /** Belohnungen in Credits */
 export const CR = {
@@ -106,6 +106,9 @@ export function freshCareer(save) {
     bestGhostTime: 0,
     specialDone: {},                              // erfüllte Sonderaufgaben (Datum), auch bei Platzhaltern
     wish: null,                                   // Wunschauto
+    events: {},                                   // abgeschlossene Events je Art (Banner/Rahmen)
+    evSeen: [],                                   // Events, deren Freischaltung schon gemeldet wurde
+    wins1v1: 0, matches1v1: 0,                    // 1v1 gegen Freunde
   };
 }
 
@@ -124,6 +127,9 @@ export function migrateCareer(c, save) {
     bestGhostTime: num(c.bestGhostTime, 0),
     specialDone: c.specialDone && typeof c.specialDone === 'object' ? c.specialDone : {},
     wish: typeof c.wish === 'string' && vehicle(c.wish) ? c.wish : null,
+    events: c.events && typeof c.events === 'object' ? Object.fromEntries(Object.entries(c.events).filter(([, v]) => Number.isFinite(v) && v >= 0)) : {},
+    evSeen: Array.isArray(c.evSeen) ? c.evSeen.filter((k) => typeof k === 'string') : [],
+    wins1v1: num(c.wins1v1, 0), matches1v1: num(c.matches1v1, 0),
   };
 }
 

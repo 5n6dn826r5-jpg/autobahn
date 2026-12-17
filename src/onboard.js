@@ -1,10 +1,10 @@
 // HIGHWAY OVERDOSE – Fahrerprofil: Pflicht-Einrichtung (3 Schritte), Avatar-Auswahl mit Bildausschnitt, Fahrerkarte,
 // Willkommensanimation (einmalig, überspringbar).
-import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261217021501';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217021501';
-import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261217021501';
-import { drawPlate } from './plates.js?v=20261217021501';
-import { writeSave } from './save.js?v=20261217021501';
+import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261217032552';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217032552';
+import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261217032552';
+import { drawPlate } from './plates.js?v=20261217032552';
+import { writeSave } from './save.js?v=20261217032552';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,14 +12,16 @@ const flagSrc = (iso) => new URL(`../assets/plates/flags/${String(iso || 'de').t
 
 // ---------------------------------------------------------------- Fahrerkarte
 /** Karte als HTML; Kennzeichen wird danach mit fillCard gezeichnet */
+import { current as currentCos, framed } from './cosmetics.js?v=20261217032552';
 export function cardHTML(save, d = {}) {
   const p = save.profile, plate = normalizePlate(d.plate || save.plate);
   const c = countryOf(plate.iso);
   const km = Math.floor((save.stats.meters || 0) / 1000);
-  return `<div class="dcard" tabindex="0" aria-label="Deine Fahrerkarte">
+  const cos = d.cos || currentCos(save);
+  return `<div class="dcard bn-${cos.b}" tabindex="0" aria-label="Deine Fahrerkarte">
     <div class="dc-in">
       <div class="dc-top"><span class="dc-logo">HIGHWAY <b>OVERDOSE</b></span><span class="dc-type">DRIVER CARD</span></div>
-      <div class="dc-mid">${avatarMarkup(d.name ?? p.name, d.avatar ?? p.avatar, 'dc-av')}
+      <div class="dc-mid">${framed(avatarMarkup(d.name ?? p.name, d.avatar ?? p.avatar, 'dc-av'), cos.f, 'dc-fr')}
         <div class="dc-who"><span class="dc-name">${esc(cleanName(d.name ?? p.name) || 'Fahrer')}</span>
           <span class="dc-k">DRIVER ID</span><span class="dc-id">#${esc(p.driverId)}</span></div>
         <img class="dc-flag" alt="${esc(c ? c.de : '')}" src="${flagSrc(plate.iso)}"></div>

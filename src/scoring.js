@@ -14,6 +14,8 @@ export const ACTIONS = {
   windschatten:{ label: 'Windschatten', pts: 150 },
   rechts:      { label: 'Rechts überholt', pts: 150 },
   baustelle:   { label: 'Baustelle gemeistert', pts: 150 },
+  rettungsgasse: { label: 'Rettungsgasse gebildet', pts: 400 },
+  wach:        { label: 'Wach geblieben', pts: 200 },
   ausfahrt:    { label: 'Ausfahrt', pts: 500, flat: true },
   rausch:      { label: 'Ausfahrt im Rausch', pts: 1000, flat: true },
   meister:     { label: 'Combo-Meister', pts: 1000, flat: true },

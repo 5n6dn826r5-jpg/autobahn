@@ -2,10 +2,10 @@
 // Ausfahrten (Schilder, Baken, Ausfahrtsspur, Abfahrt) und Baustellen.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (rP = Position des Spielers).
 import * as THREE from 'three';
-import { ROADX, laneX, guardrailGeometry } from './world.js?v=20261217021501';
-import { asphaltTexture, grainNormalTexture } from './textures.js?v=20261217021501';
-import * as S from './signs.js?v=20261217021501';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217021501';
+import { ROADX, laneX, guardrailGeometry } from './world.js?v=20261217032552';
+import { asphaltTexture, grainNormalTexture } from './textures.js?v=20261217032552';
+import * as S from './signs.js?v=20261217032552';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217032552';
 
 export const CITIES = ['Kamp-Lintfort', 'Duisburg', 'Oberhausen', 'Bottrop', 'Essen', 'Gelsenkirchen', 'Herne', 'Castrop-Rauxel', 'Dortmund'];
 
@@ -45,6 +45,7 @@ export class Features {
     this.cityIdx = 0;
     this.nextZoneR = Infinity;
     this.running = false;
+    this.autoZones = true;      // false: Baustellen kommen nur noch als Event
     this.listeners = { exit: [], zone: [], closure: [] };
     this.reserved = [];           // belegte Abschnitte [von, bis] (Ereignisse auf dem Standstreifen), Baustellen weichen aus
 
@@ -143,24 +144,28 @@ export class Features {
       this.cityIdx++;
       this.nextExitR += EXIT_SPACING + (Math.random() * 2 - 1) * 150;
     }
-    // Baustellen ab ~6 km, rechtzeitig (1100 m) vorher angekündigt, nie an einer Ausfahrt
-    if (rP + 1100 > this.nextZoneR) {
-      let r0 = this.nextZoneR;
-      const len = 280 + Math.random() * 120;
-      const exitsNear = [...this.exits.map((e) => e.rg), this.nextExitR];
-      for (let i = 0; i < 6; i++) {
-        const hit = exitsNear.find((rg) => r0 - 250 < rg + 120 && r0 + len + 300 > rg - DECEL_START - 60);
-        const res = this.reserved.find(([a, b]) => r0 - 460 < b && r0 + len + 120 > a);
-        if (hit === undefined && !res) break;
-        r0 = hit !== undefined ? hit + 180 : res[1] + 470;
-      }
-      if (r0 < rP + 1000) r0 = rP + 1100;
-      const lane = Math.random() < 0.55 ? 2 : 0;
-      const zone = { r0, r1: r0 + len, lane, group: null, passed: false, bakes: [], props: [] };
-      this.zones.push(zone);
-      this.nextZoneR = zone.r1 + 2500 + Math.random() * 1500;
-      this.emit('closure', zone);
+    // Baustellen: ohne Event-System von selbst ab ~6 km; mit Event-System nur, wenn das Event sie anfordert
+    if (this.autoZones && rP + 1100 > this.nextZoneR) this.addZone(rP, this.nextZoneR);
+  }
+
+  /** Baustelle anlegen (rechtzeitig, 1100 m vorher, angekündigt, nie an einer Ausfahrt) */
+  addZone(rP, at = rP + 1100, rnd = Math.random) {
+    let r0 = at;
+    const len = 280 + rnd() * 120;
+    const exitsNear = [...this.exits.map((e) => e.rg), this.nextExitR];
+    for (let i = 0; i < 6; i++) {
+      const hit = exitsNear.find((rg) => r0 - 250 < rg + 120 && r0 + len + 300 > rg - DECEL_START - 60);
+      const res = this.reserved.find(([a, b]) => r0 - 460 < b && r0 + len + 120 > a);
+      if (hit === undefined && !res) break;
+      r0 = hit !== undefined ? hit + 180 : res[1] + 470;
     }
+    if (r0 < rP + 1000) r0 = rP + 1100;
+    const lane = rnd() < 0.55 ? 2 : 0;
+    const zone = { r0, r1: r0 + len, lane, group: null, passed: false, bakes: [], props: [] };
+    this.zones.push(zone);
+    this.nextZoneR = zone.r1 + 2500 + rnd() * 1500;
+    this.emit('closure', zone);
+    return zone;
   }
 
   // ---------------------------------------------------------------- rechte Seite

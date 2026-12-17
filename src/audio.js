@@ -90,6 +90,20 @@ export class Sound {
     for (const [name, l] of Object.entries(this.loops)) if (!l.src) this.startLoop(name, l);
   }
 
+  /** Hall (Tunnel): 0 aus … 1 voll. Kurzes Echo mit Rückkopplung, kaum Rechenaufwand */
+  setReverb(k) {
+    if (!this.ctx || !this.master) return;
+    if (!this.rev) {
+      if (k < 0.01) return;
+      const c = this.ctx, send = c.createGain(), d1 = c.createDelay(0.5), d2 = c.createDelay(0.5), fb = c.createGain(), lp = c.createBiquadFilter();
+      send.gain.value = 0; d1.delayTime.value = 0.067; d2.delayTime.value = 0.113; fb.gain.value = 0.42; lp.type = 'lowpass'; lp.frequency.value = 2400;
+      this.master.connect(send); send.connect(d1); d1.connect(lp); lp.connect(d2); d2.connect(fb); fb.connect(d1);
+      lp.connect(c.destination); d2.connect(c.destination);
+      this.rev = send;
+    }
+    this.rev.gain.setTargetAtTime(Math.max(0, Math.min(1, k)) * 0.55, this.ctx.currentTime, 0.15);
+  }
+
   setVolume(v) {
     this.volume = v;
     if (this.master) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05);

@@ -177,3 +177,22 @@ export const KONTROLLVERLUST = {
 };
 
 export const kmh = (v) => v / 3.6;
+
+// ---------------------------------------------------------------- Zufällige Events
+// unlockKm: ab so vielen Gesamt-Kilometern (Profil) kann das Event kommen. Hier einfach ändern.
+export const EVENTS = {
+  firstAfter: 60,            // Sekunden: in der ersten Minute eines Laufs kein Event
+  gap: [35, 70],             // Sekunden Pause nach einem Event
+  tunnelGap: [80, 150],      // Tunnel darf zusätzlich laufen, eigener Abstand
+  list: {
+    stau:      { name: 'Stauende',          unlockKm: 0 },
+    baustelle: { name: 'Baustelle',         unlockKm: 0 },
+    ladung:    { name: 'Verlorene Ladung',  unlockKm: 25 },
+    tunnel:    { name: 'Tunnel',            unlockKm: 25 },
+    rtw:       { name: 'Rettungsgasse',     unlockKm: 75 },
+    schwer:    { name: 'Schwertransport',   unlockKm: 150 },
+    unwetter:  { name: 'Unwetter',          unlockKm: 300 },
+    konvoi:    { name: 'Sportwagen-Konvoi', unlockKm: 500 },
+    schlaf:    { name: 'Sekundenschlaf',    unlockKm: 800 },
+  },
+};

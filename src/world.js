@@ -2,9 +2,9 @@
 // Schutzplanken, Gegenfahrbahn, Wiese und Bäume.
 // Alles Wiederholte steckt in Gruppen, die beim Fahren um ihre Periode verschoben werden.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217021501';
-import { ROAD } from './config.js?v=20261217021501';
-import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261217021501';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217032552';
+import { ROAD } from './config.js?v=20261217032552';
+import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261217032552';
 
 const LW = ROAD.laneWidth;
 const HALF = (ROAD.lanes * LW) / 2;            // 5,625 m: Fahrbahnrand links/rechts der Spuren

@@ -1,20 +1,22 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217021501';
-import { CARS } from './garage.js?v=20261217021501';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261217021501';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217021501';
-import { drawPlate } from './plates.js?v=20261217021501';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217021501';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217021501';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217021501';
-import { NITRO } from './config.js?v=20261217021501';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217021501';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217021501';
-import { vehicleInfo } from './marken.js?v=20261217021501';
-import { createOptikUI } from './optikui.js?v=20261217021501';
-import { createGlowUI } from './glowui.js?v=20261217021501';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217021501';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217021501';
+import { ACTIONS } from './scoring.js?v=20261217032552';
+import { CARS } from './garage.js?v=20261217032552';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261217032552';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217032552';
+import { drawPlate } from './plates.js?v=20261217032552';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217032552';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217032552';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217032552';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217032552';
+import { EVENTS } from './config.js?v=20261217032552';
+import { NITRO } from './config.js?v=20261217032552';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217032552';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217032552';
+import { vehicleInfo } from './marken.js?v=20261217032552';
+import { createOptikUI } from './optikui.js?v=20261217032552';
+import { createGlowUI } from './glowui.js?v=20261217032552';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217032552';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217032552';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -48,11 +50,26 @@ const svg = (name, size = 24) =>
 export const COIN = '<span class="cr" aria-hidden="true">CR</span>';
 export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="cru"> CR</span>`;
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, sound, garage }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, onDuel, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Avatar: eigenes Foto (nur lokal), vorgefertigter Avatar (av:…) oder Initialen – gleicher Stil wie die Fahrerkarte
+  function cosTiles(kind) {
+    const cur = cosCurrent(save)[kind === 'banner' ? 'b' : 'f'];
+    return (kind === 'banner' ? BANNERS : FRAMES).map((it) => {
+      const ok = cosStatus(save, kind, it).ok;
+      const prev = kind === 'banner' ? `<span class="cprev bn-${it.key}"></span>` : `<span class="cprev fprev">${framed(avatar(save.profile.name, save.profile.avatar, 'cav'), it.key)}</span>`;
+      return `<button class="cos rr-${it.r}${ok ? '' : ' lock'}${it.key === cur ? ' on' : ''}" data-k="${it.key}" aria-label="${esc(it.name)}${ok ? '' : ' (gesperrt)'}">${prev}<b>${esc(it.name)}</b><small>${ok ? RARITY[it.r] : esc(condText(it.c))}</small></button>`;
+    }).join('');
+  }
+  function evOverview() {
+    const kmNow = (save.career?.meters || 0) / 1000, done = save.career?.events || {};
+    return Object.entries(EVENTS.list).map(([k, v]) => {
+      const open = kmNow >= v.unlockKm;
+      return `<div class="srow ev${open ? '' : ' lock'}"><span>${open ? '' : svg('lock', 14)}${esc(v.name)}</span><b>${open ? `${done[k] || 0}× geschafft` : `ab ${v.unlockKm.toLocaleString('de-DE')} km`}</b></div>`;
+    }).join('');
+  }
   const avatar = (name, src, cls = '') => `<span class="av ${cls}">${avatarMarkup(name, src && (src.startsWith('av:') || src.startsWith('data:image/')) ? src : '')}</span>`;
   const carName = (k) => (k ? vehicleInfo(k).name : '–');
   // Herstellerlogo als kleines Bild (lädt erst, wenn es gebraucht wird)
@@ -123,8 +140,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   const modesel = el(`<div id="modesel" data-ui>
       <div class="seg" role="tablist"><button data-mode="klassisch" role="tab">Klassisch</button><button data-mode="geister" role="tab">Geisterfahrer</button></div>
       <div class="mdesc"></div>
+      <button class="duelbtn" id="duelbtn">1v1 gegen Freunde</button>
     </div>`);
   $('#title').appendChild(modesel);
+  modesel.querySelector('#duelbtn').addEventListener('click', (e) => { e.stopPropagation(); if (onDuel) onDuel(); });
   modesel.querySelector('.seg').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-mode]');
     if (b && b.dataset.mode !== save.mode && onMode) onMode(b.dataset.mode);
@@ -856,8 +875,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           try {
             const list = await board(t);
             if (id !== req) return;
-            lb.innerHTML = list.length ? list.map((r, i) => `<li class="${(r.driver_id ? r.driver_id === save.profile.driverId : r.player === save.profile.pid) ? 'me' : ''}" data-p="${esc(r.driver_id || r.player)}">
-                <span class="rk">${i + 1}</span>${avatar(r.name, r.avatar, 'sm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
+            lb.innerHTML = list.length ? list.map((r, i) => `<li class="lbbn bn-${safeCos(r.cos).b} ${(r.driver_id ? r.driver_id === save.profile.driverId : r.player === save.profile.pid) ? 'me' : ''}" data-p="${esc(r.driver_id || r.player)}">
+                <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
                 <span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
               : `<li class="empty">${t === 'week' ? 'Diese Woche ist noch niemand gefahren – sei der Erste!' : 'Noch keine Einträge – sei der Erste!'}</li>`;
           } catch {
@@ -893,6 +912,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             ${cardHTML(save)}
             <div class="pbtns"><button class="carbtn" id="pedit">Profil bearbeiten</button><button class="carbtn" id="pplatebtn">Kennzeichen ändern</button></div>
             <button class="carbtn wide alt" id="pcopy">Fahrer-ID #${esc(save.profile.driverId)} kopieren</button>
+            <h3 class="th">Banner &amp; Rahmen</h3>
+            <div class="cosrow" data-kind="banner">${cosTiles('banner')}</div>
+            <div class="cosrow" data-kind="frame">${cosTiles('frame')}</div>
+            <p class="cosinfo" id="cosinfo">Tippe auf ein Banner oder einen Rahmen.</p>
+            <h3 class="th">Events</h3>
+            <div class="evlist">${evOverview()}</div>
             <h3 class="th">Fahrstatistiken</h3>
             ${row('Gefahrene Kilometer', km(st.meters))}${row('Fahrten', (st.runs || 0).toLocaleString('de-DE'))}
             ${row('Höchstgeschwindigkeit', `${Math.round(st.topSpeed || 0)} km/h`)}${row('Längste Fahrt', km(st.bestMeters))}
@@ -919,6 +944,26 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = 'Fahrer-ID kopiert ✓'; } catch { e.target.textContent = `Fahrer-ID: ${save.profile.driverId}`; }
         });
         body.querySelector('#pedit').addEventListener('click', () => editProfile(() => open('profil')));
+        body.querySelectorAll('.cosrow').forEach((rowEl) => rowEl.addEventListener('click', (e) => {
+          const b = e.target.closest('button[data-k]');
+          if (!b) return;
+          const kind = rowEl.dataset.kind, item = (kind === 'banner' ? BANNERS : FRAMES).find((x) => x.key === b.dataset.k);
+          const stt = cosStatus(save, kind, item), info = body.querySelector('#cosinfo');
+          if (!stt.ok) {
+            info.innerHTML = `${svg('lock', 14)} <b>${esc(item.name)}</b> (${RARITY[item.r]}): ${esc(condText(item.c))}${item.c && item.c[0] !== 'gift' ? ` – ${Math.floor((stt.p || 0) * 100)} %` : ''}`;
+            sound.play('tap', { gain: 0.3, rate: 0.8 });
+            return;
+          }
+          save.cosmetics[kind] = item.key;
+          writeSave(save);
+          pushProfile(save).catch(() => {});
+          sound.play('tap', { gain: 0.6 });
+          rowEl.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+          const cos = cosCurrent(save), card = body.querySelector('.dcard');
+          card.className = card.className.replace(/\bbn-[a-z]+/, `bn-${cos.b}`);
+          const fr = card.querySelector('.fr'); if (fr) fr.className = fr.className.replace(/\bfr-[a-z]+/, `fr-${cos.f}`);
+          info.innerHTML = `${svg('check', 14)} <b>${esc(item.name)}</b> ausgewählt – auch in Bestenliste, Freundesliste und im 1v1 sichtbar.`;
+        }));
       },
     },
     settings: {
