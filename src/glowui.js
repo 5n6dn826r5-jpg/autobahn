@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Unterboden im Optik-Menü (Extras → Unterboden): Ein/Aus, Modus, Farbkreis, Neon-Farben, Intensität,
 // Tag/Nacht nur für die Vorschau. Alles wirkt sofort am Auto in der Garage; gespeichert wird erst mit „Übernehmen“.
 // Kauf wie bisher einmal je Auto (Preis unverändert); danach alle Farben und Modi gratis. Wer früher eine Farbe hatte, hat sie frei.
-import { UG, sanitizeUg } from './underglow.js?v=20261217180427';
+import { UG, sanitizeUg } from './underglow.js?v=20261217181819';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const hex6 = (n) => `#${n.toString(16).padStart(6, '0').toUpperCase()}`;
@@ -143,9 +143,9 @@ export function createGlowUI(h) {
     if (q('#ugint')) q('#ugint').value = draft.on ? draft.int : 0;
     if (q('#ugintv')) q('#ugintv').textContent = draft.on ? `${draft.int} %` : 'aus';
     if (q('#uginfo')) {
-      q('#uginfo').innerHTML = cust.glowUnlock
-        ? `${svg('check', 14)} Unterboden für dieses Auto freigeschaltet – alle Farben und Modi gratis.`
-        : `Unterbodenbeleuchtung: einmalig ${crTxt(h.price)} für dieses Auto, danach alle Farben und Modi gratis. Ausprobieren kostet nichts. Guthaben: ${crTxt(save.coins)}`;
+      // kurz halten: das Menü soll den Bereich unter dem Auto (wo das Licht leuchtet) nicht verdecken
+      q('#uginfo').hidden = !!cust.glowUnlock;
+      q('#uginfo').innerHTML = cust.glowUnlock ? '' : `Einmalig ${crTxt(h.price)} für dieses Auto, dann alle Farben und Modi gratis.`;
     }
   }
   function setButton() {
