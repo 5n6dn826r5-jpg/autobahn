@@ -48,10 +48,10 @@ CARS = {
     'm4f82':     ('i6', 3.0, 7300, 'tt', dict(rough=.06, rasp=.50, muff=.55, deep=.50)),
     'm3':        ('i6', 3.0, 7200, 'tt', dict(rough=.06, rasp=.55, muff=.55, deep=.55)),
     'm2g87':     ('i6', 3.0, 7200, 'tt', dict(rough=.06, rasp=.55, muff=.55, deep=.55)),
-    'gtr':       ('v6', 3.8, 7100, 'tt', dict(rough=.06, rasp=.40, muff=.60, deep=.55)),
-    'gt3rs':     ('f6', 4.0, 9000, 'na', dict(rough=.04, rasp=.95, muff=.30, deep=.40)),
+    'gtr':       ('v6', 3.8, 7100, 'tt', dict(kern=1, rough=.06, rasp=.40, muff=.60, deep=.55)),
+    'gt3rs':     ('f6', 4.0, 9000, 'na', dict(kern=1, rough=.04, rasp=.95, muff=.30, deep=.40)),
     'c63w204':   ('v8x', 6.2, 7200, 'na', dict(rough=.12, rasp=.65, muff=.35, deep=.95)),
-    'slsblack':  ('v8x', 6.2, 8000, 'na', dict(rough=.10, rasp=.75, muff=.30, deep=.90)),
+    'slsblack':  ('v8x', 6.2, 8000, 'na', dict(kern=1, rough=.10, rasp=.75, muff=.30, deep=.90)),
     'c8':        ('v8x', 6.2, 6600, 'na', dict(rough=.12, rasp=.55, muff=.40, deep=1.0)),
     'hellcat':   ('v8x', 6.2, 6200, 'sc', dict(rough=.14, rasp=.55, muff=.40, deep=1.0)),
     'cls63':     ('v8x', 5.5, 6400, 'tt', dict(rough=.10, rasp=.50, muff=.50, deep=.90)),
@@ -63,17 +63,17 @@ CARS = {
     'm5f90':     ('v8x', 4.4, 7200, 'tt', dict(rough=.08, rasp=.45, muff=.55, deep=.80)),
     'panamera':  ('v8x', 4.0, 6800, 'tt', dict(rough=.08, rasp=.45, muff=.55, deep=.80)),
     'm3gtr':     ('v8x', 4.0, 9000, 'na', dict(rough=.10, rasp=1.0, muff=.10, deep=.80, race=1)),
-    'jesko':     ('v8f', 5.0, 8500, 'tt', dict(rough=.06, rasp=.75, muff=.35, deep=.60)),
-    'f40':       ('v8f', 2.9, 7750, 'tt', dict(rough=.10, rasp=.70, muff=.30, deep=.55)),
-    'mcl750':    ('v8f', 4.0, 8500, 'tt', dict(rough=.06, rasp=.60, muff=.45, deep=.55)),
-    'sf90':      ('v8f', 4.0, 8000, 'tt', dict(rough=.06, rasp=.60, muff=.45, deep=.55)),
-    'e60':       ('v10', 5.0, 8250, 'na', dict(rough=.05, rasp=.72, muff=.35, deep=.60)),
-    'r8':        ('v10', 5.2, 8700, 'na', dict(rough=.05, rasp=.90, muff=.30, deep=.60)),
-    'carreragt': ('v10', 5.7, 8400, 'na', dict(rough=.05, rasp=1.0, muff=.25, deep=.60)),
-    'aventador': ('v12', 6.5, 8500, 'na', dict(rough=.04, rasp=.90, muff=.30, deep=.65)),
-    'f812':      ('v12', 6.5, 8900, 'na', dict(rough=.03, rasp=1.0, muff=.25, deep=.60)),
-    'revuelto':  ('v12', 6.5, 9500, 'na', dict(rough=.03, rasp=.95, muff=.30, deep=.60)),
-    'chiron':    ('w16', 8.0, 6700, 'qt', dict(rough=.05, rasp=.35, muff=.60, deep=.95)),
+    'jesko':     ('v8f', 5.0, 8500, 'tt', dict(kern=1, rough=.06, rasp=.75, muff=.35, deep=.60)),
+    'f40':       ('v8f', 2.9, 7750, 'tt', dict(kern=1, rough=.10, rasp=.70, muff=.30, deep=.55)),
+    'mcl750':    ('v8f', 4.0, 8500, 'tt', dict(kern=1, rough=.06, rasp=.60, muff=.45, deep=.55)),
+    'sf90':      ('v8f', 4.0, 8000, 'tt', dict(kern=1, rough=.06, rasp=.60, muff=.45, deep=.55)),
+    'e60':       ('v10', 5.0, 8250, 'na', dict(kern=1, rough=.05, rasp=.72, muff=.35, deep=.60)),
+    'r8':        ('v10', 5.2, 8700, 'na', dict(kern=1, rough=.05, rasp=.90, muff=.30, deep=.60)),
+    'carreragt': ('v10', 5.7, 8400, 'na', dict(kern=1, rough=.05, rasp=1.0, muff=.25, deep=.60)),
+    'aventador': ('v12', 6.5, 8500, 'na', dict(kern=1, rough=.04, rasp=.90, muff=.30, deep=.65)),
+    'f812':      ('v12', 6.5, 8900, 'na', dict(kern=1, rough=.03, rasp=1.0, muff=.25, deep=.60)),
+    'revuelto':  ('v12', 6.5, 9500, 'na', dict(kern=1, rough=.03, rasp=.95, muff=.30, deep=.60)),
+    'chiron':    ('w16', 8.0, 6700, 'qt', dict(kern=1, rough=.05, rasp=.35, muff=.60, deep=.95)),
 }
 
 TARGET_RMS = None  # wird aus sounds/engine.wav übernommen
@@ -102,11 +102,13 @@ def render(key):
     lay, disp, redline, boost, ch = CARS[key]
     rough, rasp, muff, deep = ch['rough'], ch['rasp'], ch['muff'], ch['deep']
     race = ch.get('race', 0)
+    kern = ch.get('kern', 0)   # kerniger/tiefer: weniger Drehzahl, tiefere Resonanzen, mehr Bass und Unruhe
+    deep = min(1.3, deep + 0.4 * kern); rough += 0.04 * kern
     angles, banks = LAYOUT[lay]
     cyl = len(angles)
     rng = np.random.default_rng(zlib.crc32(key.encode()))
 
-    rpm = ref_rpm(redline)
+    rpm = ref_rpm(redline) * (1 - 0.2 * kern)
     cycle = 120.0 / rpm                         # ein Arbeitsspiel = 2 Umdrehungen
     k = max(1, round(LOOP_S / cycle))
     N = int(round(k * cycle * SR))
@@ -118,7 +120,7 @@ def render(key):
     nb = max(banks) + 1
     # feste Unterschiede je Zylinder (wie bei echten Motoren) + kleine Streuung je Zündung
     cyl_amp = 1 + rng.normal(0, 0.03 + rough * 0.25, cyl)
-    bank_gain = [1.0, 0.82, 0.92, 0.75][:nb]
+    bank_gain = [1.0, 0.82 - 0.12 * kern, 0.92, 0.75][:nb]
 
     # Zündimpulse je Bank als Spektrum (bandbegrenzt, exakt periodisch)
     P = [np.zeros(len(f), complex) for _ in range(nb)]
@@ -134,6 +136,7 @@ def render(key):
 
     # Auspuff: Resonanzen hängen vom Hubraum/Rohrlänge ab (groß = tiefer)
     base = 95 * (6.5 / max(disp, 1.0)) ** 0.35 * (1 + 0.35 * (redline - 6500) / 3000)
+    base *= 1 - 0.3 * kern
     irn = int(0.09 * SR)
     sig = np.zeros(len(f), complex)
     for b in range(nb):
@@ -151,6 +154,7 @@ def render(key):
     # Dämpfung (Schalldämpfer); Turbos glätten die Pulse zusätzlich
     turbo = boost in ('t', 'tt', 'qt')
     hi = 900 + 6500 * (1 - muff) - (500 if turbo else 0)
+    hi *= 1 - 0.25 * kern
     sig *= bandshape(f, lo=22, hi=hi, order=2)
     out = np.fft.irfft(sig, N)
 
