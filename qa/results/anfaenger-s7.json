@@ -1,0 +1,3415 @@
+{
+ "scen": "anfaenger",
+ "wallS": 7,
+ "res": [
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -72,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -89,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -110,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 5.7666666666666515,
+   "km": 0.2,
+   "cause": "auto z-3.5 x-0.8",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 20
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -55,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -71,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -86,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -103,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 9.466666666666717,
+   "km": 0.36,
+   "cause": "auto z-4.1 x-0.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 30
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -98,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -113,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 9.900000000000071,
+   "km": 0.38,
+   "cause": "auto z1.4 x1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 480
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -55,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -70,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -88,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -104,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -114,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 44.53333333333209,
+   "km": 2.02,
+   "cause": "lkw z-0.8 x1.8",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 3700
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -58,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -58,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -78,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -94,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -110,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 85.71666666666309,
+   "km": 4.29,
+   "cause": "auto-gewechselt z-4.1 x-0.2",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 6570
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -47,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -48,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -70,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -85,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -94,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -108,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 40.59999999999898,
+   "km": 1.82,
+   "cause": "auto z-3.8 x-0.0",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 2630
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -58,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -70,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -103,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 7.499999999999979,
+   "km": 0.28,
+   "cause": "auto z-0.9 x1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 3,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 470
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -54,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -49,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -67,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -84,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -95,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -118,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 115.84999999999471,
+   "km": 5.98,
+   "cause": "baustelle",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 41840
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -67,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -62,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -83,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -94,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -115,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 7.98333333333331,
+   "km": 0.3,
+   "cause": "auto z-4.1 x-0.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 420
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -66,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -82,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -99,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -117,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 19.766666666666826,
+   "km": 0.82,
+   "cause": "auto z-3.9 x-1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 1630
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -55,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -70,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -86,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -83,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -97,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -113,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 5.633333333333319,
+   "km": 0.2,
+   "cause": "auto z-4.1 x-0.0",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 1,
+   "score": 510
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -55,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -73,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -91,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -107,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -118,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 9.566666666666721,
+   "km": 0.37,
+   "cause": "auto z-4.0 x-0.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 180
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -74,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -86,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -101,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -118,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 4.716666666666655,
+   "km": 0.16,
+   "cause": "auto z-3.6 x-0.0",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 760
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -57,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -72,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -85,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -100,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -113,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 13.10000000000023,
+   "km": 0.52,
+   "cause": "auto z-1.7 x1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 1850
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -55,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -68,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -88,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -101,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 21.100000000000083,
+   "km": 0.88,
+   "cause": "auto z1.0 x1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 1,
+   "score": 4880
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -57,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -74,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -88,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -105,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -118,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 78.11666666666352,
+   "km": 3.87,
+   "cause": "lkw-gewechselt z-4.1 x-1.7",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 7080
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -50,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -69,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -81,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -97,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -116,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 12.800000000000216,
+   "km": 0.51,
+   "cause": "auto z-4.0 x-0.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 1150
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -70,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -68,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -86,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -101,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 36.93333333333252,
+   "km": 1.64,
+   "cause": "auto-gewechselt z-3.5 x-0.6",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 6310
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -69,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -85,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -103,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -115,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 7.483333333333312,
+   "km": 0.28,
+   "cause": "auto z-1.9 x-1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 20
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -67,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -90,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -100,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -118,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 76.63333333333027,
+   "km": 3.78,
+   "cause": "auto-gewechselt z-3.7 x-0.8",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 1,
+   "score": 9970
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -55,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -70,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -86,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -108,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -116,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 28.483333333332997,
+   "km": 1.23,
+   "cause": "auto z-2.3 x-1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 3120
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -58,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -76,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -88,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -108,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 24.81666666666654,
+   "km": 1.06,
+   "cause": "auto z-4.1 x0.3",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 650
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -51,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -68,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -85,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -101,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -116,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 36.799999999999194,
+   "km": 1.63,
+   "cause": "lkw-gewechselt z-9.4 x-1.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0.5833333333333335,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 5060
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -66,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -69,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -87,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -103,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 7.516666666666645,
+   "km": 0.28,
+   "cause": "auto z-0.7 x1.4",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 20
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -57,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -77,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -92,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -109,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 21.73333333333338,
+   "km": 0.91,
+   "cause": "auto z-3.9 x-0.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 1240
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -66,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -86,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -97,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -112,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 25.099999999999856,
+   "km": 1.07,
+   "cause": "auto z-3.9 x-0.2",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 2800
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -48,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -69,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -88,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -96,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -114,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 8.533333333333337,
+   "km": 0.32,
+   "cause": "auto z-4.0 x-0.4",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 180
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -50,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -66,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -66,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -81,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -95,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -113,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 22.699999999999992,
+   "km": 0.96,
+   "cause": "auto z-1.6 x-1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 2490
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -68,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -78,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -96,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -117,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 8.299999999999992,
+   "km": 0.31,
+   "cause": "auto z0.7 x1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 30
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -50,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -67,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -84,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -98,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -116,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 14.10000000000028,
+   "km": 0.57,
+   "cause": "auto z-3.9 x0.4",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 1550
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -49,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -61,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -77,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -89,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -93,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -105,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 25.366666666666507,
+   "km": 1.08,
+   "cause": "auto z-3.4 x-1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 8400
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -53,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -51,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -65,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -82,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -96,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -112,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 30.699999999999537,
+   "km": 1.34,
+   "cause": "auto-gewechselt z-4.1 x0.0",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 1,
+   "score": 1780
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -53,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -48,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -66,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -78,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -95,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -110,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 10.216666666666754,
+   "km": 0.4,
+   "cause": "auto z-3.6 x-0.2",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 1030
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -50,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -71,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -86,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -100,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -116,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 51.983333333331665,
+   "km": 2.41,
+   "cause": "auto-gewechselt z-3.8 x-0.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 11090
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -54,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -77,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -92,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -108,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 5.099999999999987,
+   "km": 0.18,
+   "cause": "auto z2.0 x-1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 10
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -50,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -69,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -87,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -104,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 79.16666666666346,
+   "km": 3.93,
+   "cause": "auto-gewechselt z-3.8 x0.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 7040
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -51,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -66,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -79,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -96,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -114,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 5.433333333333319,
+   "km": 0.19,
+   "cause": "auto z-3.9 x-0.0",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 160
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -57,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -58,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -72,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -91,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -101,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -117,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 8.883333333333354,
+   "km": 0.34,
+   "cause": "auto z-4.0 x0.2",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 1,
+   "score": 880
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -53,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -67,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -82,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -104,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -119,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 93.93333333332929,
+   "km": 4.75,
+   "cause": "auto-gewechselt z-3.9 x-0.0",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 16170
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -48,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -68,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -82,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -81,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -98,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -108,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 19.916666666666817,
+   "km": 0.83,
+   "cause": "auto z-4.0 x-0.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 3380
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -77,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -93,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -105,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 6.966666666666647,
+   "km": 0.26,
+   "cause": "auto z-1.8 x-1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 170
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -72,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -89,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -100,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -119,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 39.916666666665684,
+   "km": 1.79,
+   "cause": "auto-gewechselt z-4.0 x-0.6",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 5820
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -52,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -71,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -83,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -99,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -101,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -117,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 16.75000000000033,
+   "km": 0.69,
+   "cause": "auto z-4.1 x-0.1",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 6,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 2860
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -53,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -72,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -87,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -103,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -116,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 7.499999999999979,
+   "km": 0.28,
+   "cause": "auto z-1.6 x1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 1,
+   "score": 170
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -57,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -72,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -91,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -109,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 90.96666666666279,
+   "km": 4.59,
+   "cause": "auto z-4.1 x-0.0",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0.16666666666666666,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 1,
+   "score": 14550
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -57,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -55,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -74,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -87,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -106,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 48.083333333331886,
+   "km": 2.21,
+   "cause": "auto z-4.1 x-0.2",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 5220
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -58,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -75,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -88,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -107,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 31.283333333332838,
+   "km": 1.36,
+   "cause": "auto z-4.1 x-0.4",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 3430
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -59,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -54,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -70,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -87,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -111,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 18.70000000000022,
+   "km": 0.77,
+   "cause": "auto z-3.5 x1.5",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 4170
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -59,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -76,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -88,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -104,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -104,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 15.200000000000335,
+   "km": 0.62,
+   "cause": "auto z-4.0 x-0.0",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 860
+  },
+  {
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -54,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -60,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -65,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -79,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -95,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -106,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 68.08333333333076,
+   "km": 3.3,
+   "cause": "auto z-3.8 x0.2",
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 7,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 0,
+    "ok": 0,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 11930
+  }
+ ],
+ "errors": []
+}

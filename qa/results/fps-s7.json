@@ -1,0 +1,413 @@
+{
+ "scen": "fps",
+ "wallS": 2,
+ "res": [
+  {
+   "fps": 15,
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0.1,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0.1,
+      "z": -72,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0.1,
+      "z": -89,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0.1,
+      "z": -110,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 60.0000000000013,
+   "km": 2.82,
+   "cause": null,
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 2430
+  },
+  {
+   "fps": 24,
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -51,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -69,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -82,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -83,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -117,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 60.041666666665435,
+   "km": 2.85,
+   "cause": null,
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 7780
+  },
+  {
+   "fps": 30,
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -54,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -71,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -87,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -100,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -115,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 60.033333333332486,
+   "km": 2.85,
+   "cause": null,
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 1.933333333333336,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 6530
+  },
+  {
+   "fps": 60,
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -55,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -67,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -86,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -102,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -116,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 60.01666666666454,
+   "km": 2.85,
+   "cause": null,
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 5280
+  },
+  {
+   "fps": 90,
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -51,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -66,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -82,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -99,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -112,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 60.00000000000682,
+   "km": 2.85,
+   "cause": null,
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 4330
+  },
+  {
+   "fps": 120,
+   "det": {
+    "overlap": [],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -74,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -91,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -104,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -117,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 60.00833333333057,
+   "km": 2.85,
+   "cause": null,
+   "anomalies": {
+    "overlap": 0,
+    "popIn": 5,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 1,
+    "ok": 1,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": []
+   },
+   "events": {},
+   "unfair": 0,
+   "score": 4930
+  }
+ ],
+ "errors": []
+}

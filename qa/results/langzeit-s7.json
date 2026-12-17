@@ -1,0 +1,340 @@
+{
+ "scen": "langzeit",
+ "wallS": 6,
+ "res": [
+  {
+   "det": {
+    "overlap": [
+     {
+      "t": 1613.4,
+      "kv": "off",
+      "A": {
+       "z": -219.6,
+       "x": 1.6,
+       "v": 23.6,
+       "ch": "move",
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      },
+      "B": {
+       "z": -223.5,
+       "x": 0,
+       "v": 23.6,
+       "ch": null,
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      }
+     },
+     {
+      "t": 1614.4,
+      "kv": "off",
+      "A": {
+       "z": -188.1,
+       "x": 0,
+       "v": 23.6,
+       "ch": "done",
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      },
+      "B": {
+       "z": -192.1,
+       "x": 0,
+       "v": 23.6,
+       "ch": null,
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      }
+     },
+     {
+      "t": 1615.4,
+      "kv": "off",
+      "A": {
+       "z": -155.6,
+       "x": 0,
+       "v": 23.6,
+       "ch": "done",
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      },
+      "B": {
+       "z": -159.6,
+       "x": 0,
+       "v": 23.6,
+       "ch": null,
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      }
+     },
+     {
+      "t": 1616.4,
+      "kv": "off",
+      "A": {
+       "z": -123.1,
+       "x": 0,
+       "v": 23.6,
+       "ch": "done",
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      },
+      "B": {
+       "z": -127.1,
+       "x": 0,
+       "v": 23.6,
+       "ch": null,
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      }
+     },
+     {
+      "t": 1617.4,
+      "kv": "off",
+      "A": {
+       "z": -90.6,
+       "x": 0,
+       "v": 23.6,
+       "ch": "done",
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      },
+      "B": {
+       "z": -94.6,
+       "x": 0,
+       "v": 23.6,
+       "ch": null,
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      }
+     },
+     {
+      "t": 1618.4,
+      "kv": "off",
+      "A": {
+       "z": -58.1,
+       "x": 0,
+       "v": 23.6,
+       "ch": "done",
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      },
+      "B": {
+       "z": -62.1,
+       "x": 0,
+       "v": 23.6,
+       "ch": null,
+       "ex": 0,
+       "el": 0,
+       "tr": false,
+       "sab": false
+      }
+     }
+    ],
+    "popIn": [
+     {
+      "t": 0,
+      "z": -56,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -72,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -89,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     },
+     {
+      "t": 0,
+      "z": -110,
+      "kv": "off",
+      "ch": null,
+      "ex": false,
+      "sh": false
+     }
+    ],
+    "vanish": []
+   },
+   "t": 1800.0166666653583,
+   "km": 100.48,
+   "cause": null,
+   "anomalies": {
+    "overlap": 461,
+    "popIn": 4,
+    "vanish": 0,
+    "fastAway": 0,
+    "nan": 0
+   },
+   "kv": {
+    "n": 2,
+    "ok": 2,
+    "fail": 0,
+    "gapMax": 0,
+    "backT": [],
+    "prep": 2
+   },
+   "events": {},
+   "unfair": 0,
+   "samples": [
+    {
+     "t": 120,
+     "cars": 5,
+     "objs": 841,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 43
+    },
+    {
+     "t": 240,
+     "cars": 13,
+     "objs": 863,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 55
+    },
+    {
+     "t": 360,
+     "cars": 19,
+     "objs": 933,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 60
+    },
+    {
+     "t": 480,
+     "cars": 7,
+     "objs": 965,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 59
+    },
+    {
+     "t": 600,
+     "cars": 21,
+     "objs": 969,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 63
+    },
+    {
+     "t": 720,
+     "cars": 18,
+     "objs": 969,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 59
+    },
+    {
+     "t": 840,
+     "cars": 11,
+     "objs": 998,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 66
+    },
+    {
+     "t": 960,
+     "cars": 22,
+     "objs": 1003,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 55
+    },
+    {
+     "t": 1080,
+     "cars": 15,
+     "objs": 1003,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 69
+    },
+    {
+     "t": 1200,
+     "cars": 15,
+     "objs": 1053,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 69
+    },
+    {
+     "t": 1320,
+     "cars": 14,
+     "objs": 1037,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 68
+    },
+    {
+     "t": 1440,
+     "cars": 17,
+     "objs": 1037,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 71
+    },
+    {
+     "t": 1560,
+     "cars": 10,
+     "objs": 1084,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 66
+    },
+    {
+     "t": 1680,
+     "cars": 15,
+     "objs": 1084,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 62
+    },
+    {
+     "t": 1800,
+     "cars": 21,
+     "objs": 1076,
+     "geo": 124,
+     "tex": 40,
+     "heapMB": 79
+    }
+   ],
+   "why": {
+    "wartezeit": 32,
+    "zeitlupe": 407,
+    "baustelle": 157
+   },
+   "score": 2933290
+  }
+ ],
+ "errors": []
+}

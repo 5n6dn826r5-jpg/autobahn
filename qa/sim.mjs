@@ -68,7 +68,7 @@ const out = await page.evaluate(async ({ scen, RUNS }) => {
         if (Math.random() < BOT.err) target = lanes[(Math.random() * lanes.length) | 0];
         g.player.targetX = target;
       }
-      if (opt.kv && g.kv.phase === 'active') { const late = opt.kvLate ? 0.06 : 0.25; if (Math.random() < late) g.kv.tap(); }
+      if ((opt.kv || opt.god) && g.kv.phase === 'active') { const late = opt.kvLate ? 0.06 : 0.25; if (Math.random() < late) g.kv.tap(); }
       g.kv.realUpdate(dt);
       g.step(dt); R.t += dt;
       // Messung
@@ -87,10 +87,16 @@ const out = await page.evaluate(async ({ scen, RUNS }) => {
         const A = live[a], B = live[b];
         if (Math.abs(A.x - B.x) < 1.6 && Math.abs(A.z - B.z) < (A.len + B.len) / 2 - 0.2) { R.anomalies.overlap++; if (R.det.overlap.length < 6 && !(R.det.overlap.at(-1) && R.t - R.det.overlap.at(-1).t < 1)) { const f = (e) => ({ z: +e.z.toFixed(1), x: +e.x.toFixed(1), v: +e.speed.toFixed(1), ch: e.changer && e.changer.state, ex: e.exiting ? 1 : 0, el: e.elephant, tr: e.truck, sab: e.sab }); R.det.overlap.push({ t: +R.t.toFixed(1), kv: g.kv.phase, A: f(A), B: f(B) }); } }
       }
+      if (opt.sample && g.kv.phase === 'off' && Math.floor(R.t / 3) !== Math.floor((R.t - dt) / 3)) {
+        const why = !(g.state.speed * 3.6 >= 130) ? 'tempo' : Math.abs(g.player.x) > 5.625 - 0.7 ? 'standstreifen' : g.features.zones.some((z) => z.r1 > g.state.scroll - 60 && z.r0 < g.state.scroll + 700) ? 'baustelle' : g.state.slowT > 0 ? 'zeitlupe' : g.state.runT < g.kv.nextT ? 'wartezeit' : 'frei';
+        R.why = R.why || {}; R.why[why] = (R.why[why] || 0) + 1;
+      }
       // Kontrollverlust
       const ph = g.kv.phase;
       if (ph !== lastKv) {
         if (ph === 'active') R.kv.n++;
+        if (ph === 'prep') R.kv.prep = (R.kv.prep || 0) + 1;
+        if (lastKv === 'prep' && ph === 'off') { R.kv.abort = (R.kv.abort || 0) + 1; R.kv.abortT = R.kv.abortT || []; if (R.kv.abortT.length < 40) R.kv.abortT.push(Math.round(R.t)); }
         if (lastKv === 'align' && ph === 'free') { R.kv.ok++; kvEnd = R.t; gapT = 0; }
         if (ph === 'fail') R.kv.fail++;
         lastKv = ph;
