@@ -25,6 +25,7 @@ export const BRANDS = Object.fromEntries([
   ['nordheim', 'Nordheim', 'Schweden'],
   ['rheinwerk', 'Rheinwerk', 'Deutschland'],
   ['fiorelli', 'Fiorelli', 'Italien'],
+  ['calder', 'Calder', 'England'],
 ].map(([key, name, land]) => [key, { key, name, land, logo: `${A}${key}/emblem.png`, logoSmall: `${A}${key}/emblem-klein.png` }]));
 
 /** Performance-Abteilungen */
@@ -73,6 +74,17 @@ export const MODELS = {
   quattro: ['vortex', 'Rally 84', null],
   m3gtr: ['kronwerk', 'K3 Track Edition', 'krp'],
   carreragt: ['weissler', 'Legacy V10', null],
+  // Saison 1 (17.12.2026)
+  gryaris: ['takumi', 'Raijin GR4', null],
+  s15: ['kaizen', 'Hayate S15', 'krd'],
+  m1e26: ['kronwerk', 'K1 Legende', null],
+  m2g87: ['kronwerk', 'K2 Furor', 'krp'],
+  rsq8: ['vortex', 'Q8 Titan', 'vrs'],
+  slsblack: ['falkenstein', 'Albatros Schwarzserie', 'fsp'],
+  f40: ['rossanti', 'Incendio', null],
+  mcl750: ['calder', 'Sabre 750', null],
+  sf90: ['rossanti', 'Fulmine', null],
+  revuelto: ['torvelli', 'Tempesta', null],
 };
 
 /** alles zu einem Fahrzeug: Hersteller, Modell, Logos (unbekannte IDs bekommen einen neutralen Namen) */

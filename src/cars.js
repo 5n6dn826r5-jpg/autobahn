@@ -2,8 +2,8 @@
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261217032552';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217032552';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261217105042';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217105042';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -27,10 +27,10 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261217032552';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261217032552';
-import { randomPlate } from './plates.js?v=20261217032552';
-import { drawPlateSide, whenReady, normalizePlate, profileSync } from './platecore.js?v=20261217032552';
+import { buildBody } from './carbody.js?v=20261217105042';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261217105042';
+import { randomPlate } from './plates.js?v=20261217105042';
+import { drawPlateSide, whenReady, normalizePlate, profileSync } from './platecore.js?v=20261217105042';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -558,6 +558,7 @@ const FALLBACK = {
   rs3: 'golf', m3e46csl: 'm3', r34: 'gtr', cls63: 'gt63', m4f82: 'm3', m5f90: 'e60', r8: 'gt3rs', f812: 'aventador', multipla: 'kombi', m3e30: 'm3',
   c63w204: 'gt63', supra: 'gtr', g63: 'suv', panamera: 'gt63', c8: 'gt3rs', chiron: 'aventador', jesko: 'aventador',
   manta: 'sedan', evo2: 'sedan', quattro: 'golf', m3gtr: 'm3', carreragt: 'gt3rs',
+  gryaris: 'golf', s15: 'gtr', m1e26: 'm3', m2g87: 'm3', rsq8: 'suv', slsblack: 'gt63', f40: 'gt3rs', mcl750: 'gt3rs', sf90: 'aventador', revuelto: 'aventador',
 };
 /** Wird dieses Auto gerade mit dem Blender-Modell gebaut? */
 export const usesModel = (typeName) => !!modelReady(typeName);

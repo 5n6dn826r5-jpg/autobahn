@@ -4,7 +4,7 @@
 // Lack, Felgen, Tönung, Bremslicht, Blinker, Schaden und Tuning ohne Sonderfälle.
 // Geladen wird erst bei Bedarf (gewähltes Auto, Garage); danach liegt das Modell im Speicher und offline im Service Worker.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217032552';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217105042';
 
 const MODEL_V = 2;    // bei neuen Modelldateien erhöhen, dann lädt jedes Handy sie neu
 
@@ -44,6 +44,17 @@ export const GLB_CARS = {
   quattro: { len: 4.168, wid: 1.79, plate: [0.0, 0.812, 2.0108], pipes: [[-0.4, 0.24, 2.05, 0.027], [-0.326, 0.24, 2.05, 0.027]], src: 'sport_quattro_a4' },
   m3gtr: { len: 4.618, wid: 1.782, plate: [0.0, 0.7663, 2.204], pipes: [[0.246, 0.319, 2.304, 0.03], [0.324, 0.319, 2.304, 0.03], [-0.246, 0.319, 2.304, 0.03], [-0.324, 0.319, 2.304, 0.03]], src: 'm3_e46_gtr_a5' },
   carreragt: { len: 4.624, wid: 1.922, plate: [0.0, 0.4951, 2.2959], pipes: [[0.333, 0.486, 2.299, 0.045], [-0.333, 0.486, 2.299, 0.045]], src: 'carrera_gt_a3' },
+  // Saison-1-Autos (17.12.2026, aus Blender mit Emblemen)
+  gryaris: { len: 4.0036, wid: 1.805, plate: [0.0, 0.655, 1.9664], pipes: [[0.515, 0.205, 1.987, 0.046], [-0.515, 0.205, 1.987, 0.046]], src: 'gr_yaris_a8' },
+  m2g87: { len: 4.5817, wid: 1.9, plate: [0.0, 0.767, 2.2795], pipes: [[0.078, 0.317, 2.246, 0.046], [0.157, 0.262, 2.188, 0.046], [-0.078, 0.317, 2.246, 0.046], [-0.157, 0.262, 2.188, 0.046]], src: 'm2_g87_a3' },
+  rsq8: { len: 5.0128, wid: 1.9987, plate: [0.0, 0.89, 2.4219], pipes: [[0.727, 0.43, 2.396, 0.08], [-0.727, 0.43, 2.396, 0.08]], src: 'rs_q8_a3' },
+  s15: { len: 4.4448, wid: 1.695, plate: [0.0, 0.455, 2.22], pipes: [[-0.4, 0.255, 2.213, 0.045]], src: 'silvia_s15_a3' },
+  m1e26: { len: 4.3628, wid: 1.8192, plate: [0.0, 0.3839, 2.1749], pipes: [[-0.54, 0.33, 2.099, 0.033], [-0.612, 0.33, 2.099, 0.033]], src: 'm1_e26_a2' },
+  slsblack: { len: 4.641, wid: 2.0104, plate: [0.0, 0.465, 2.3131], pipes: [[0.222, 0.332, 2.25, 0.032], [0.338, 0.332, 2.249, 0.032], [-0.222, 0.332, 2.25, 0.032], [-0.338, 0.332, 2.249, 0.032]], src: 'sls_black_a3' },
+  f40: { len: 4.3718, wid: 1.9758, plate: [0.0, 0.6614, 2.1746], pipes: [[-0.082, 0.36, 2.177, 0.027], [0.0, 0.36, 2.177, 0.027], [0.082, 0.36, 2.177, 0.027]], src: 'f40_a2' },
+  mcl750: { len: 4.5775, wid: 1.9363, plate: [0.0, 0.46, 2.2601], pipes: [[-0.074, 0.715, 2.176, 0.044], [0.074, 0.715, 2.176, 0.044]], src: 'mcl750_a7' },
+  sf90: { len: 4.7131, wid: 1.967, plate: [0.0, 0.455, 2.3402], pipes: [[0.229, 0.633, 2.357, 0.07], [-0.229, 0.633, 2.357, 0.07]], src: 'sf90_a3' },
+  revuelto: { len: 4.9492, wid: 2.046, plate: [0.0, 0.45, 2.4675], pipes: [[0.135, 0.795, 2.43, 0.048], [-0.135, 0.795, 2.43, 0.048]], src: 'revuelto_a5' },
 };
 
 const COMP = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };

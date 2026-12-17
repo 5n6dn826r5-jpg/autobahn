@@ -3,14 +3,14 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
-import { find as cosFind } from './cosmetics.js?v=20261217032552';
+import { find as cosFind } from './cosmetics.js?v=20261217105042';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261217032552';
-import { loadModel } from './glbcar.js?v=20261217032552';
-import { applyCustom } from './custom.js?v=20261217032552';
-import { customFor, selOf } from './save.js?v=20261217032552';
-import { CARS } from './garage.js?v=20261217032552';
-import { vehicleInfo } from './marken.js?v=20261217032552';
+import { buildCar, setPlate } from './cars.js?v=20261217105042';
+import { loadModel } from './glbcar.js?v=20261217105042';
+import { applyCustom } from './custom.js?v=20261217105042';
+import { customFor, selOf } from './save.js?v=20261217105042';
+import { CARS } from './garage.js?v=20261217105042';
+import { vehicleInfo } from './marken.js?v=20261217105042';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound
@@ -22,6 +22,7 @@ export const DELIVERY_CARS = {
   gt63: ['elite', 'v8'], c8: ['elite', 'v8'], urus: ['elite', 'v8'], r8: ['elite', 'v10'], f812: ['elite', 'v12'],
   gt3rs: ['legendary', 'f6'], aventador: ['legendary', 'v12'], chiron: ['legendary', 'w16'], jesko: ['legendary', 'v8'],
   m3gtr: ['legendary', 'v8'], carreragt: ['legendary', 'v10'],
+  gryaris: ['sport', 'i3'], s15: ['sport', 'i4'], m1e26: ['sport', 'i6'], m2g87: ['elite', 'i6'], rsq8: ['elite', 'v8'], slsblack: ['elite', 'v8'], f40: ['legendary', 'v8'], mcl750: ['legendary', 'v8'], sf90: ['legendary', 'v8'], revuelto: ['legendary', 'v12'],
 };
 export const creditTier = (n) => (n >= 250000 ? 'legendary' : n >= 50000 ? 'elite' : n >= 10000 ? 'sport' : 'standard');
 const TIERS = {

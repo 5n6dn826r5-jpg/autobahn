@@ -5,9 +5,9 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261217032552';
-import { CARS } from './garage.js?v=20261217032552';
-import { writeSave } from './save.js?v=20261217032552';
+import { vehicleInfo, fullName } from './marken.js?v=20261217105042';
+import { CARS } from './garage.js?v=20261217105042';
+import { writeSave } from './save.js?v=20261217105042';
 
 /** Belohnungen in Credits */
 export const CR = {
@@ -39,25 +39,35 @@ const REGULAR = [
   ['rs3', 10, 12000],
   ['m3e46csl', 20, 20000],
   ['c63w204', 35, 35000],
+  ['gryaris', 40, 40000],
   ['supra', 45, 45000],
+  ['s15', 50, 50000],
   ['r34', 60, 60000],
   ['cls63', 75, 75000],
+  ['m1e26', 90, 90000],
   ['e60', 100, 100000],
   ['hellcat', 125, 105000],
   ['m4f82', 150, 110000],
   ['rs6', 175, 125000],
   ['gtr', 200, 140000],
+  ['m2g87', 220, 145000],
   ['m3', 230, 150000],
   ['g63', 260, 155000],
+  ['rsq8', 280, 160000],
   ['panamera', 300, 165000],
   ['m5f90', 350, 185000],
   ['gt63', 400, 205000],
   ['c8', 450, 210000],
+  ['slsblack', 425, 215000],
   ['urus', 500, 225000],
   ['r8', 575, 245000],
+  ['f40', 600, 260000],
   ['gt3rs', 650, 280000],
+  ['mcl750', 700, 300000],
   ['f812', 750, 330000],
+  ['sf90', 800, 360000],
   ['aventador', 850, 400000],
+  ['revuelto', 900, 450000],
   ['chiron', 1000, 570000],
   ['jesko', 1250, 750000],
 ];

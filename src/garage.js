@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261217032552';
-import { lowerCar } from './tuning.js?v=20261217032552';
+import { fullName } from './marken.js?v=20261217105042';
+import { lowerCar } from './tuning.js?v=20261217105042';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261217032552';
-import { loadModel } from './glbcar.js?v=20261217032552';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261217032552';
-import { applyCustom } from './custom.js?v=20261217032552';
-import { stickerEuler } from './optik.js?v=20261217032552';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261217105042';
+import { loadModel } from './glbcar.js?v=20261217105042';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261217105042';
+import { applyCustom } from './custom.js?v=20261217105042';
+import { stickerEuler } from './optik.js?v=20261217105042';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -49,6 +49,16 @@ export const CARS = [
   { key: 'quattro', name: fullName('quattro'), ps: 306, t100: 4.8, vmax: 250, tacho: 280, price: 0, shape: 'quattro', model: true, paint: 'weiss' },
   { key: 'm3gtr', name: fullName('m3gtr'), ps: 350, t100: 4.7, vmax: 295, tacho: 320, price: 0, shape: 'm3gtr', model: true, paint: 'silber' },
   { key: 'carreragt', name: fullName('carreragt'), ps: 612, t100: 3.9, vmax: 330, tacho: 360, price: 0, shape: 'carreragt', model: true, paint: 'silber' },
+  { key: 'gryaris', name: fullName('gryaris'), ps: 280, t100: 5.5, vmax: 230, tacho: 260, price: 40000, shape: 'gryaris', model: true, paint: 'weiss' },
+  { key: 's15', name: fullName('s15'), ps: 250, t100: 5.5, vmax: 235, tacho: 260, price: 50000, shape: 's15', model: true, paint: 'silber' },
+  { key: 'm1e26', name: fullName('m1e26'), ps: 277, t100: 5.6, vmax: 262, tacho: 280, price: 90000, shape: 'm1e26', model: true, paint: 'weiss' },
+  { key: 'm2g87', name: fullName('m2g87'), ps: 530, t100: 3.8, vmax: 302, tacho: 330, price: 145000, shape: 'm2g87', model: true, paint: 'blau' },
+  { key: 'rsq8', name: fullName('rsq8'), ps: 640, t100: 3.6, vmax: 305, tacho: 330, price: 160000, shape: 'rsq8', model: true, paint: 'nardo' },
+  { key: 'slsblack', name: fullName('slsblack'), ps: 631, t100: 3.6, vmax: 315, tacho: 340, price: 215000, shape: 'slsblack', model: true, paint: 'orange' },
+  { key: 'f40', name: fullName('f40'), ps: 478, t100: 4.1, vmax: 324, tacho: 360, price: 260000, shape: 'f40', model: true, paint: 'rot' },
+  { key: 'mcl750', name: fullName('mcl750'), ps: 750, t100: 2.8, vmax: 332, tacho: 360, price: 300000, shape: 'mcl750', model: true, paint: 'orange' },
+  { key: 'sf90', name: fullName('sf90'), ps: 1000, t100: 2.5, vmax: 340, tacho: 360, price: 360000, shape: 'sf90', model: true, paint: 'rot' },
+  { key: 'revuelto', name: fullName('revuelto'), ps: 1015, t100: 2.5, vmax: 350, tacho: 380, price: 450000, shape: 'revuelto', model: true, paint: 'gelb' },
 ];
 export const carByKey = (k) => CARS.find((c) => c.key === k) || CARS[0];
 

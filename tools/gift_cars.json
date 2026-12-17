@@ -264,6 +264,86 @@
    "modell": "Legacy V10",
    "echt": "Porsche Carrera GT",
    "spielbar": true
+  },
+  {
+   "id": "gryaris",
+   "fiktiv": "Takumi Raijin GR4",
+   "marke": "Takumi",
+   "modell": "Raijin GR4",
+   "echt": "Toyota GR Yaris",
+   "spielbar": true
+  },
+  {
+   "id": "s15",
+   "fiktiv": "Kaizen Hayate S15",
+   "marke": "Kaizen",
+   "modell": "Hayate S15",
+   "echt": "Nissan Silvia S15",
+   "spielbar": true
+  },
+  {
+   "id": "m1e26",
+   "fiktiv": "Kronwerk K1 Legende",
+   "marke": "Kronwerk",
+   "modell": "K1 Legende",
+   "echt": "BMW M1 E26",
+   "spielbar": true
+  },
+  {
+   "id": "m2g87",
+   "fiktiv": "Kronwerk K2 Furor",
+   "marke": "Kronwerk",
+   "modell": "K2 Furor",
+   "echt": "BMW M2 G87 CS",
+   "spielbar": true
+  },
+  {
+   "id": "rsq8",
+   "fiktiv": "Vortex Q8 Titan",
+   "marke": "Vortex",
+   "modell": "Q8 Titan",
+   "echt": "Audi RS Q8 performance",
+   "spielbar": true
+  },
+  {
+   "id": "slsblack",
+   "fiktiv": "Falkenstein Albatros Schwarzserie",
+   "marke": "Falkenstein",
+   "modell": "Albatros Schwarzserie",
+   "echt": "Mercedes SLS AMG Black Series",
+   "spielbar": true
+  },
+  {
+   "id": "f40",
+   "fiktiv": "Rossanti Incendio",
+   "marke": "Rossanti",
+   "modell": "Incendio",
+   "echt": "Ferrari F40",
+   "spielbar": true
+  },
+  {
+   "id": "mcl750",
+   "fiktiv": "Calder Sabre 750",
+   "marke": "Calder",
+   "modell": "Sabre 750",
+   "echt": "McLaren 750S",
+   "spielbar": true
+  },
+  {
+   "id": "sf90",
+   "fiktiv": "Rossanti Fulmine",
+   "marke": "Rossanti",
+   "modell": "Fulmine",
+   "echt": "Ferrari SF90 Stradale",
+   "spielbar": true
+  },
+  {
+   "id": "revuelto",
+   "fiktiv": "Torvelli Tempesta",
+   "marke": "Torvelli",
+   "modell": "Tempesta",
+   "echt": "Lamborghini Revuelto",
+   "spielbar": true
   }
  ]
 }
