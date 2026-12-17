@@ -17,7 +17,7 @@ const car = (k) => ({ t: 'car', k });
 const b = (k) => ({ t: 'boost', k });
 const soon = (k, name) => ({ t: 'soon', k, name });
 const title = (k) => ({ t: 'title', k });
-export const TITLES = { raser: 'Ruhrpott-Raser', tunnelratte: 'Tunnelratte', polizeischreck: 'Polizeischreck', zechenkind: 'Zechenkind', standstreifen: 'Standstreifen-König', legend: 'Gelsenkirchen Legend' };
+export const TITLES = { raser: 'Ruhrpott-Raser', tunnelratte: 'Tunnelratte', polizeischreck: 'Polizeischreck', zechenkind: 'Zechenkind', standstreifen: 'Standstreifen-König', legend: 'Gelsenkirchen Legend', kumpel: 'Kumpel', nachtschicht: 'Nachtschicht', kokereikoenig: 'Kokerei-König' };
 export const BOOSTS = {
   xp: { name: 'XP-Boost', desc: '2× XP für 3 Fahrten', runs: 3 },
   cr: { name: 'Credit-Boost', desc: '2× Credits für 3 Fahrten', runs: 3 },
@@ -29,21 +29,21 @@ export const BOOSTS = {
 // [Gratis, Premium] je Stufe 1–50
 export const REWARDS = [
   [cr(1000), title('raser')], [b('xp'), cr(2000)], [cr(1000), soon('horn_retro', 'Hupe „Retro-Doppelhorn“')], [soon('smoke_white', 'Reifenqualm Weiß-Silber'), b('cr')],
-  [car('gryaris'), car('s15')], [cr(1500), soon('rim_retro', 'Felge „Kreuzspeiche Retro“')], [b('cr'), soon('paint_pearl', 'Lack „Polarweiß Perleffekt“')],
+  [car('gryaris'), car('s15')], [cr(1500), title('kumpel')], [b('cr'), soon('paint_pearl', 'Lack „Polarweiß Perleffekt“')],
   [cr(1500), soon('plate_retro', 'Kennzeichen „Schwarzes Retro“')], [{ t: 'banner', k: 'skyline' }, cr(3000)],
   [soon('paint_kohle', 'Lack „Kohle-Schwarz“'), car('m1e26')],
-  [cr(2000), soon('ug_pulse', 'Unterboden „Pulsieren“')], [b('xp'), soon('horn_zeche', 'Hupe „Zechensirene“')], [cr(2000), soon('rim_forged', 'Felge „Schmiede-Optik“')],
+  [cr(2000), soon('ug_pulse', 'Unterboden „Pulsieren“')], [b('xp'), soon('horn_zeche', 'Hupe „Zechensirene“')], [cr(2000), { t: 'banner', k: 'kokerei' }],
   [title('tunnelratte'), b('cr')], [b('chance'), soon('paint_rost', 'Lack „Zechen-Rost“')], [cr(2500), soon('brake_run', 'Bremslicht „Lauflicht“')],
   [b('puffer'), cr(4000)], [car('m2g87'), car('slsblack')], [cr(2500), soon('smoke_lila', 'Reifenqualm Lila')],
   [{ t: 'frame', k: 'grubenlampe' }, soon('exhaust_flame', 'Auspuff-Flammen')],
-  [cr(3000), title('polizeischreck')], [b('cr'), soon('rim_deepdish', 'Felge „Tiefbett-Chrom“')], [cr(3000), soon('ug_cycle', 'Unterboden „Farbwechsel“')],
+  [cr(3000), title('polizeischreck')], [b('cr'), title('nachtschicht')], [cr(3000), soon('ug_cycle', 'Unterboden „Farbwechsel“')],
   [b('start'), cr(5000)], [car('rsq8'), car('f40')], [cr(3000), soon('horn_italo', 'Hupe „Italo-Fanfare“')], [b('xp'), soon('plate_chrome', 'Kennzeichen „Chrom-Rahmen“')],
-  [cr(3500), soon('rim_turbofan', 'Felge „Turbofan“')], [soon('horn_schiff', 'Hupe „Schiffshorn“'), b('cr')], [title('zechenkind'), car('mcl750')],
+  [cr(3500), { t: 'frame', k: 'hochofen' }], [soon('horn_schiff', 'Hupe „Schiffshorn“'), b('cr')], [title('zechenkind'), car('mcl750')],
   [cr(3500), soon('ug_glut', 'Unterboden „Zechenglut“')], [b('chance'), soon('paint_chamaeleon', 'Lack „Chamäleon“')], [cr(4000), soon('brake_double', 'Bremslicht „Doppelblitz“')],
-  [b('cr'), cr(7500)], [{ t: 'banner', k: 'foerderturm' }, soon('exhaust_backfire', 'Auspuff-Fehlzündungen')], [cr(4000), soon('rim_gold', 'Felge „Gold“')],
+  [b('cr'), cr(7500)], [{ t: 'banner', k: 'foerderturm' }, soon('exhaust_backfire', 'Auspuff-Fehlzündungen')], [cr(4000), { t: 'frame', k: 'goldzeche' }],
   [b('puffer'), title('standstreifen')], [cr(4500), soon('ug_police', 'Unterboden „Polizei-Blitz“')], [b('xp'), soon('paint_chrome_red', 'Lack „Chrom Racing Red“')],
   [soon('paint_neon', 'Lack „Neon-Glow“'), car('sf90')],
-  [cr(5000), soon('rim_carbon', 'Felge „Carbon-Aero“')], [b('start'), cr(10000)], [cr(5000), soon('plate_season', 'Kennzeichen „Saison-Rahmen“')],
+  [cr(5000), title('kokereikoenig')], [b('start'), cr(10000)], [cr(5000), soon('plate_season', 'Kennzeichen „Saison-Rahmen“')],
   [soon('smoke_red', 'Reifenqualm Rot'), b('cr')], [cr(6000), soon('ug_nightblue', 'Unterboden „Nachtblau“')], [b('chance'), cr(15000)],
   [cr(7500), { t: 'frame', k: 'ruhrnights' }], [b('cr'), soon('paint_season', 'Saison-Lack „Ruhrpott Nights“')], [cr(10000), cr(25000)],
   [{ t: 'multi', list: [title('legend'), cr(20000)] }, { t: 'multi', list: [car('revuelto'), cr(50000)] }],

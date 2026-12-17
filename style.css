@@ -2073,3 +2073,13 @@ li.lbbn.bn-asphalt { background: none !important; }
 #modetab { top: calc(env(safe-area-inset-top) + 62px); }
 body:has(#pchip:not([hidden])) #title { padding-top: 104px; }
 #title.show #pchip { pointer-events: auto; }   /* Profil-Chip antippbar (Profil liegt nicht mehr in der Leiste) */
+/* Tuning-Menüs ohne Scrollen: Inhalt bekommt immer seine volle Höhe, das Auto rückt dafür etwas zusammen */
+.obody { max-height: none !important; overflow: visible !important; }
+@media (max-height: 760px) {
+  .tunepanel .obody { padding-top: 4px; }
+  .tunepanel .carname.small { margin: 0; }
+}
+@media (max-width: 380px) { .fins button { font-size: 13px !important; padding-left: 2px !important; padding-right: 2px !important; min-width: 0; } .fins { gap: 3px !important; } }
+.bn-kokerei { --bn: radial-gradient(ellipse at 30% 110%, rgba(255,120,30,.75), transparent 55%), radial-gradient(ellipse at 80% 120%, rgba(255,60,20,.55), transparent 50%), linear-gradient(180deg, #120c0a, #2a1408); }
+.fr-hochofen { --fr: linear-gradient(160deg, #ff8a2a, #b3121f 50%, #2a0c06); box-shadow: 0 0 10px rgba(255,110,40,.4); padding: 4px; }
+.fr-goldzeche { --fr: conic-gradient(#f2b530, #fff1b8, #c98a1a, #f2b530, #8a5a10, #f2b530); box-shadow: 0 0 12px rgba(242,181,48,.5); padding: 4px; }

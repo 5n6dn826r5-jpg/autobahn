@@ -1,27 +1,27 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217121203';
-import { CARS } from './garage.js?v=20261217121203';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261217121203';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217121203';
-import { drawPlate } from './plates.js?v=20261217121203';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217121203';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217121203';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217121203';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217121203';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217121203';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217121203';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217121203';
-import * as P from './pass.js?v=20261217121203';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217121203';
-import { EVENTS } from './config.js?v=20261217121203';
-import { NITRO } from './config.js?v=20261217121203';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217121203';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217121203';
-import { vehicleInfo } from './marken.js?v=20261217121203';
-import { createOptikUI } from './optikui.js?v=20261217121203';
-import { createGlowUI } from './glowui.js?v=20261217121203';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217121203';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217121203';
+import { ACTIONS } from './scoring.js?v=20261217122622';
+import { CARS } from './garage.js?v=20261217122622';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261217122622';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217122622';
+import { drawPlate } from './plates.js?v=20261217122622';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217122622';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217122622';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217122622';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217122622';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217122622';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217122622';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217122622';
+import * as P from './pass.js?v=20261217122622';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217122622';
+import { EVENTS } from './config.js?v=20261217122622';
+import { NITRO } from './config.js?v=20261217122622';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217122622';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217122622';
+import { vehicleInfo } from './marken.js?v=20261217122622';
+import { createOptikUI } from './optikui.js?v=20261217122622';
+import { createGlowUI } from './glowui.js?v=20261217122622';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217122622';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217122622';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -998,7 +998,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           ${prem ? '' : `<div class="ppremium">
             <button class="pprembtn" id="pprem"><span><b>Premium freischalten</b><small>Per Geschenkcode</small></span>${svg('star', 22)}</button>
             <div class="pprev">${premCars.map((k) => `<img src="${carImg(k)}" alt="${esc(vehicleInfo(k).name)}" loading="lazy" decoding="async">`).join('')}</div>
-            <p class="ppnote">${premCars.length} Autos · ${cnt('paint')} Lacke · ${cnt('rim')} Felgen · ${cnt('horn')} Hupen · Titel und mehr</p>
+            <p class="ppnote">${premCars.length} Autos · ${cnt('paint')} Lacke · ${cnt('horn')} Hupen · Banner, Rahmen, Titel und mehr</p>
           </div>`}
           <h3 class="th">Missionen</h3>
           <div class="ptabs" role="tablist"><button class="on" data-pt="d">Täglich<small>${fmtLeft(nd)}</small></button><button data-pt="w">Wöchentlich<small>${fmtLeft(nw)}</small></button></div>
@@ -1007,7 +1007,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           <h3 class="th">Boosts</h3>
           <div class="pboosts">${Object.entries(BOOSTS).map(([k, b]) => `<div class="pb${st.active[k] > 0 ? ' act' : ''}"><span class="pbi">${svg('flame', 20)}<i>×${st.boosts[k] || 0}</i></span><div><b>${b.name}</b><p>${b.desc}${b.unfair ? ' · zählt nicht für die Bestenliste' : ''}</p>${st.active[k] > 0 ? `<span class="pact">Aktiv · noch ${st.active[k]} ${st.active[k] === 1 ? 'Fahrt' : 'Fahrten'}</span>` : ''}</div><button class="dsmall go" data-boost="${k}" ${st.boosts[k] > 0 ? '' : 'disabled'}>Aktivieren</button></div>`).join('')}</div>
           <h3 class="th">Titel</h3>
-          <div class="ptitles">${st.titles.length ? st.titles.map((k) => `<button class="ptitle${save.cosmetics?.title === k ? ' on' : ''}" data-title="${k}">${svg('badge', 16)}${esc(TITLES[k])}</button>`).join('') + (save.cosmetics?.title ? '<button class="ptitle off" data-title="">Kein Titel</button>' : '') : '<p class="pnote">Titel gibt es im Pass auf den Stufen 1, 14, 21, 30, 37 und 50.</p>'}</div>
+          <div class="ptitles">${st.titles.length ? st.titles.map((k) => `<button class="ptitle${save.cosmetics?.title === k ? ' on' : ''}" data-title="${k}">${svg('badge', 16)}${esc(TITLES[k])}</button>`).join('') + (save.cosmetics?.title ? '<button class="ptitle off" data-title="">Kein Titel</button>' : '') : `<p class="pnote">Titel gibt es im Pass auf den Stufen ${REWARDS.map((x, i) => (x.some((r) => r.t === 'title' || (r.t === 'multi' && r.list.some((y) => y.t === 'title'))) ? i + 1 : 0)).filter(Boolean).join(', ')}.</p>`}</div>
         </div>`;
       },
       bind(body) {
@@ -1153,7 +1153,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             </details>`}`;
           // Vorschau-Leiste (nur vorübergehend, ändert nichts am Fahrzeug des Besitzers)
           tools.hidden = false;
-          tools.innerHTML = [['light', 'light', 'Scheinwerfer'], ...(ug ? [['ug', 'smoke', 'Unterboden']] : []), ['engine', 'key', 'Motor starten'], ['boost', 'flame', 'Boost'], ['night', 'clock', 'Tag/Nacht'], ['cam', 'swap', 'Kamera zurücksetzen']]
+          tools.innerHTML = [['light', 'light', 'Licht: Tag/Nacht mit Scheinwerfern'], ...(ug ? [['ug', 'smoke', 'Unterboden']] : []), ['engine', 'key', 'Motor starten'], ['boost', 'flame', 'Boost'], ['cam', 'swap', 'Kamera zurücksetzen']]
             .map(([k, ic, n]) => `<button data-tool="${k}" aria-label="${n}" title="${n}">${svg(ic, 20)}</button>`).join('');
           let lightOn = false, night = false, ugOn = true, boostT = null;
           tools.addEventListener('click', (e) => {
@@ -1161,9 +1161,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             if (!b) return;
             const k = b.dataset.tool;
             wake();
-            if (k === 'light') { lightOn = garage.headlights(!lightOn); b.classList.toggle('on', lightOn); }
-            else if (k === 'night') { night = !night; garage.setNight(night); b.classList.toggle('on', night); }
-            else if (k === 'ug') { ugOn = !ugOn; garage.previewGlow({ ...cfg.sel.ug, on: ugOn }); if (ugOn && !night) { night = true; garage.setNight(true); tools.querySelector('[data-tool="night"]').classList.add('on'); } b.classList.toggle('on', !ugOn); }
+            // Licht: Nacht mit eingeschalteten Scheinwerfern; nochmal tippen = Tag
+            const setNight = (on) => { night = on; garage.setNight(on); lightOn = garage.headlights(on); tools.querySelector('[data-tool="light"]').classList.toggle('on', on); };
+            if (k === 'light') setNight(!night);
+            else if (k === 'ug') { ugOn = !ugOn; garage.previewGlow({ ...cfg.sel.ug, on: ugOn }); if (ugOn && !night) setNight(true); b.classList.toggle('on', !ugOn); }
             else if (k === 'cam') reset();
             else if (k === 'boost') { clearTimeout(boostT); garage.boostPreview(true); sound.play('nitro', { gain: 0.5 }); boostT = setTimeout(() => garage.boostPreview(false), 2600); }
             else if (k === 'engine') {
@@ -1174,6 +1175,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               requestAnimationFrame(shake);
             }
           });
+          panel.querySelectorAll('.shsec').forEach((d) => d.addEventListener('toggle', () => { if (d.open) panel.querySelectorAll('.shsec').forEach((o) => { if (o !== d) o.open = false; }); }));
           const lb = panel.querySelector('#shlike'), err = panel.querySelector('#sherr');
           lb.addEventListener('click', async () => {
             if (pending || r.me) return;

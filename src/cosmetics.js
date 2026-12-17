@@ -24,6 +24,7 @@ export const BANNERS = [
   { key: 'silberpfeil', name: 'Silberpfeil', r: 'legendaer', c: ['gift'] },
   { key: 'skyline', name: 'Skyline Ruhrpott', r: 'episch', c: ['pass'] },
   { key: 'foerderturm', name: 'Förderturm bei Nacht', r: 'legendaer', c: ['pass'] },
+  { key: 'kokerei', name: 'Kokerei-Glut', r: 'episch', c: ['pass'] },
 ];
 export const FRAMES = [
   { key: 'schlicht', name: 'Schlicht', r: 'standard', c: null },
@@ -39,6 +40,8 @@ export const FRAMES = [
   { key: 'codeblack', name: 'Code Black', r: 'legendaer', c: ['gift'] },
   { key: 'grubenlampe', name: 'Grubenlampe', r: 'episch', c: ['pass'] },
   { key: 'ruhrnights', name: 'Ruhrpott Nights', r: 'legendaer', c: ['pass'] },
+  { key: 'hochofen', name: 'Hochofen', r: 'episch', c: ['pass'] },
+  { key: 'goldzeche', name: 'Goldene Zeche', r: 'legendaer', c: ['pass'] },
 ];
 const EV_NAMES = { rtw: 'Rettungsgasse gebildet', unwetter: 'Unwetter überstanden' };
 const de = (n) => Math.round(n).toLocaleString('de-DE');
