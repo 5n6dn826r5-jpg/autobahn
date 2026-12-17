@@ -100,10 +100,13 @@ html, body {
   text-align: center;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-8px);
-  transition: opacity 0.35s, transform 0.35s;
+  transition: opacity 0.35s;
+  /* kein transform hier: sonst richten sich Profil-Chip und Modus-Auswahl (position: fixed, Kinder von #title)
+     am Titel statt am Bildschirm aus und rutschen beim Ein-/Ausblenden aufs Logo */
 }
-#title.show { opacity: 1; transform: none; }
+#title.show { opacity: 1; }
+#title #logo { transform: translateY(-8px); transition: transform 0.35s; }
+#title.show #logo { transform: none; }
 #logo {
   width: min(72%, 300px);
   height: auto;
@@ -2071,7 +2074,7 @@ li.lbbn.bn-asphalt { background: none !important; }
 /* Modus-Tab in eigener Zeile unter Profil-Chip und Versionsnummer: frei von Kamera-Loch, Notch und Dynamic Island
    (im Vollbild melden viele Android-Handys den Kamera-Ausschnitt nicht als safe-area) */
 #modetab { top: calc(env(safe-area-inset-top) + 62px); }
-body:has(#pchip:not([hidden])) #title { padding-top: 104px; }
+#title, body:has(#pchip:not([hidden])) #title { padding-top: 104px; }   /* Platz für die Modus-Auswahl immer frei halten, auch bevor der Profil-Chip erscheint */
 #title.show #pchip { pointer-events: auto; }   /* Profil-Chip antippbar (Profil liegt nicht mehr in der Leiste) */
 /* Tuning-Menüs ohne Scrollen: Inhalt bekommt immer seine volle Höhe, das Auto rückt dafür etwas zusammen */
 .obody { max-height: none !important; overflow: visible !important; }

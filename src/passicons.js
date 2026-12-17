@@ -6,8 +6,8 @@
 //    Gold #f2b530 nur für Credits/Legendär, Weiß für Glanzlichter. Schrift Barlow Condensed kursiv.
 //  • Seltenheit steckt im Hintergrund-Schein der Bildfläche (CSS --rc), nicht im Icon selbst.
 //  • Bewegung nur über transform/opacity (CSS), läuft nur auf sichtbaren Karten (.vis) und nie bei „Animationen reduzieren“.
-import { BOOSTS, TITLES } from './pass-config.js?v=20261217133224';
-import { PASS_PAINTS } from './optik.js?v=20261217133224';
+import { BOOSTS, TITLES } from './pass-config.js?v=20261217133718';
+import { PASS_PAINTS } from './optik.js?v=20261217133718';
 
 const S = (inner, cls = '') => `<svg class="pi ${cls}" viewBox="0 0 64 64" aria-hidden="true">${inner}</svg>`;
 const MET = 'url(#hoMet)', RED = 'url(#hoRed)', GOLD = 'url(#hoGold)', DARK = '#15171c';
