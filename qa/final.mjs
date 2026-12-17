@@ -1,0 +1,20 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const errors = [], R = {};
+const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 13; SM-G781B) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36' })).newPage();
+page.on('pageerror', (e) => errors.push(e.message));
+page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+await page.route('**/rest/v1/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+const ready = () => page.waitForFunction(() => window.game && window.renderer?.info.render.calls > 0, null, { timeout: 90000 });
+await page.goto('http://localhost:8765/?fix'); await ready();
+await page.evaluate(() => { const s = window.game.save; s.profile.name = 'Mert'; s.profile.setup = true; localStorage.setItem('autobahn.save', JSON.stringify(s)); });
+await page.reload(); await ready(); await page.waitForTimeout(2500);
+for (const n of ['profil', 'garage', 'settings']) { await page.evaluate((n) => { document.querySelectorAll('#modal [data-close]').forEach((b) => b.click()); window.game.ui.open(n); }, n); await page.waitForTimeout(900); }
+await page.click('#setgift'); await page.fill('#gcode', 'ABCD-EFGH-JKLM-NPQR'); await page.click('#gredeem'); await page.waitForTimeout(800);
+R.serverMissing = await page.textContent('#gmsg');
+await page.evaluate(() => { document.querySelectorAll('#modal [data-close]').forEach((b) => b.click()); window.game.ui.close(); window.game.startRun(); });
+await page.waitForTimeout(4000);
+R.run = await page.evaluate(() => [window.game.state.mode, Math.round(window.game.state.distance)]);
+R.version = await page.textContent('#version').catch(() => null);
+console.log(JSON.stringify({ R, errors }));
+await browser.close();
