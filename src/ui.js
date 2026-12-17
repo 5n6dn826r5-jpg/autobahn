@@ -1,28 +1,29 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217123948';
-import { CARS } from './garage.js?v=20261217123948';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217123948';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217123948';
-import { drawPlate } from './plates.js?v=20261217123948';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217123948';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217123948';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217123948';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217123948';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217123948';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217123948';
-import { PASS_PAINTS } from './optik.js?v=20261217123948';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217123948';
-import * as P from './pass.js?v=20261217123948';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217123948';
-import { EVENTS } from './config.js?v=20261217123948';
-import { NITRO } from './config.js?v=20261217123948';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217123948';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217123948';
-import { vehicleInfo } from './marken.js?v=20261217123948';
-import { createOptikUI } from './optikui.js?v=20261217123948';
-import { createGlowUI } from './glowui.js?v=20261217123948';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217123948';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217123948';
+import { ACTIONS } from './scoring.js?v=20261217124732';
+import { CARS } from './garage.js?v=20261217124732';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217124732';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217124732';
+import { drawPlate } from './plates.js?v=20261217124732';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217124732';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217124732';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217124732';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217124732';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217124732';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217124732';
+import { PASS_PAINTS } from './optik.js?v=20261217124732';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217124732';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217124732';
+import * as P from './pass.js?v=20261217124732';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217124732';
+import { EVENTS } from './config.js?v=20261217124732';
+import { NITRO } from './config.js?v=20261217124732';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217124732';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217124732';
+import { vehicleInfo } from './marken.js?v=20261217124732';
+import { createOptikUI } from './optikui.js?v=20261217124732';
+import { createGlowUI } from './glowui.js?v=20261217124732';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217124732';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217124732';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -765,7 +766,22 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             return;
           }
           garage.hold = false;
-          const sub = `${tabs}<div class="chips tusub2">${SHOP_CATS.filter((c) => c.key === 'tint' || c.key === 'glow').map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}<button data-o="horn" class="${ocat === 'horn' ? 'on' : ''}">${svg('horn', 14)}Hupe</button></div>`;
+          const sub = `${tabs}<div class="chips tusub2">${SHOP_CATS.filter((c) => c.key === 'tint' || c.key === 'glow').map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}<button data-o="horn" class="${ocat === 'horn' ? 'on' : ''}">${svg('horn', 14)}Hupe</button><button data-o="smoke" class="${ocat === 'smoke' ? 'on' : ''}">Qualm</button><button data-o="exhaust" class="${ocat === 'exhaust' ? 'on' : ''}">Auspuff</button></div>`;
+          // Pass-Extras (Qualm, Auspuff): Liste wie bei der Hupe; Antippen übernimmt sofort (gratis)
+          const ownedK = (k) => k === 'std' || !!(save.pass && (save.pass.soon || []).includes(k));
+          const passList = (defs, field, icon, hint) => `${sub}<div class="hornlist">${Object.entries(defs).map(([k, d]) => {
+            const ok = ownedK(k), cur = (custom[field] || 'std') === k;
+            const dot = d.rgb ? `<i class="smdot" style="--c:rgb(${d.rgb.map((x) => Math.round(x * 255)).join(',')})"></i>` : svg(ok ? icon : 'lock', 18);
+            return `<button class="hornbtn${cur ? ' on' : ''}" data-px="${field}:${k}" ${ok ? '' : 'disabled'}>${ok ? dot : svg('lock', 18)}<span>${d.name}</span>${ok ? '' : '<small>Battle Pass</small>'}</button>`; }).join('')}</div>${hint}`;
+          if (ocat === 'smoke' || ocat === 'exhaust') {
+            const burn = ownedK('start_burnout');
+            tb.innerHTML = ocat === 'smoke'
+              ? passList(SMOKES, 'smoke', 'smoke', `${burn ? `<div class="set row burnrow"><span>Burnout beim Start</span><button class="toggle" role="switch" data-burn aria-checked="${custom.burnout !== false}"><i></i></button></div>` : ''}<div class="carname small" id="optname">Farbiger Qualm bei Doppel-, Slalom-Manövern und Kontrollverlust</div>`)
+              : passList(EXHAUSTS, 'exhaust', 'exhaust', '<div class="carname small" id="optname">Flammen beim Zünden und Ende von Nitro · Fehlzündungen knallen am Ende</div>');
+            btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.className = 'carbtn own'; btn.disabled = true;
+            fit3d(body);
+            return;
+          }
           if (ocat === 'horn') {
             // Hupe: Standard + im Battle Pass abgeholte Hupen; Antippen = probehören und sofort übernehmen (gratis)
             const own = Object.keys(HORNS).filter((k) => k === 'std' || (save.pass && (save.pass.soon || []).includes(k)));
@@ -852,6 +868,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             refresh(); render();
             return;
           }
+          const px = e.target.closest('button[data-px]');
+          if (px && !px.disabled) { const [f, k] = px.dataset.px.split(':'); custom[f] = k; writeSave(save); sound.play(f === 'exhaust' && k === 'exhaust_backfire' ? 'backfire' : 'tap', { gain: 0.6 }); render(); return; }
+          const bt = e.target.closest('[data-burn]');
+          if (bt) { custom.burnout = bt.getAttribute('aria-checked') !== 'true'; writeSave(save); sound.play(custom.burnout ? 'burnout' : 'tap', { gain: 0.5 }); render(); return; }
           const hb = e.target.closest('button[data-horn]');
           if (hb && !hb.disabled) { custom.horn = hb.dataset.horn; writeSave(save); sound.play(hornSound(custom.horn), { gain: 0.9 }); render(); return; }
           const ob = e.target.closest('button[data-o]');
@@ -970,7 +990,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             : r.t === 'cr' ? `<span class="pcr"><b>${r.n.toLocaleString('de-DE')}</b>CR</span>`
             : r.t === 'soon' && PASS_PAINTS[r.k] ? `<span class="pic pswatch fin-${PASS_PAINTS[r.k].fx.finish}" style="--c:#${PASS_PAINTS[r.k].fx.hex.toString(16).padStart(6, '0')};--p:#${PASS_PAINTS[r.k].fx.pearl.toString(16).padStart(6, '0')}"></span>`
             : `<span class="pic">${svg(iconOfR(r), HIGHLIGHTS.includes(t) ? 30 : 22)}</span>`;
-          const isSoon = (x) => x.t === 'soon' && !PASS_PAINTS[x.k] && !/^(horn|ug)_/.test(x.k);   // Lacke, Hupen, Unterboden-Modi sind fertig
+          const isSoon = (x) => x.t === 'soon' && !PASS_PAINTS[x.k] && !/^(horn|ug|smoke|exhaust)_/.test(x.k) && x.k !== 'start_burnout';   // fertig: Lacke, Hupen, Unterboden, Qualm, Auspuff, Burnout
           const soon = isSoon(r) || (r.t === 'multi' && r.list.some(isSoon));
           return `<button class="pcard r-${rar} ${tr === 'p' ? 'prem' : 'free'} ${cls}" data-t="${t}" data-tr="${tr}" data-rar="${rar}" ${cls === 'can' ? '' : 'aria-disabled="true"'} aria-label="Stufe ${t} ${tr === 'p' ? 'Premium' : 'Gratis'}: ${esc(labelOfR(r))}">
             ${vis}<span class="pl">${r.t === 'cr' ? '' : esc(labelOfR(r))}</span>${soon && cls !== 'can' ? '<small>kommt mit Update</small>' : ''}

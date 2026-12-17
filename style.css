@@ -2127,3 +2127,6 @@ body:has(#pchip:not([hidden])) #title { padding-top: 104px; }
 .ugmodes .ugpass.on { color: #0a0b0d; background: #F2B530; }
 /* Unterboden-Modi umbrechen statt seitlich scrollen (alle Modi auf einen Blick, auch die Pass-Modi) */
 .chips.ugmodes { flex-wrap: wrap !important; overflow: visible !important; row-gap: 6px; }
+.hornbtn .smdot { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c), inset 0 0 0 1px rgba(255,255,255,.4); flex: none; }
+.burnrow { width: 100%; margin-top: 8px; padding: 8px 0 0; }
+.burnrow span { font-size: 17px !important; }

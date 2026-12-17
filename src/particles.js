@@ -203,7 +203,8 @@ export class Particles {
         p.size = p.s0 + q * p.grow;
         p.alpha = p.a0 * (1 - q) * Math.min(1, p.age * 3);
         const c = p.c0 + q * (p.c1 - p.c0);
-        p.r = c; p.g = c; p.b = c + 0.02;
+        if (p.rgb) { p.r = p.rgb[0]; p.g = p.rgb[1]; p.b = p.rgb[2]; }      // farbiger Reifenqualm (Battle Pass)
+        else { p.r = c; p.g = c; p.b = c + 0.02; }
         continue;
       }
       p.vy *= Math.exp(-0.4 * dt);

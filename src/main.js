@@ -1,46 +1,47 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { needsSetup, ensureIdentity } from './profile.js?v=20261217123948';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261217124732';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261217123948';
-import { vfOf } from './ghost.js?v=20261217123948';
-import { createWorld, laneX } from './world.js?v=20261217123948';
-import { Player } from './player.js?v=20261217123948';
-import { Traffic } from './traffic.js?v=20261217123948';
-import { ChaseCamera } from './camera.js?v=20261217123948';
-import { createInput } from './input.js?v=20261217123948';
-import { Features } from './features.js?v=20261217123948';
-import { Score } from './scoring.js?v=20261217123948';
-import { Police } from './police.js?v=20261217123948';
-import { Particles } from './particles.js?v=20261217123948';
-import { damageCar, repairCar } from './damage.js?v=20261217123948';
-import { RAIL_INNER } from './world.js?v=20261217123948';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261217123948';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261217123948';
-import { createAdmin } from './admin.js?v=20261217123948';
-import { applyCustom } from './custom.js?v=20261217123948';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261217123948';
-import { ShoulderEvents } from './shoulder.js?v=20261217123948';
-import { Kontrollverlust } from './kontrolle.js?v=20261217123948';
-import { loadModel } from './glbcar.js?v=20261217123948';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261217123948';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261217123948';
-import { finishRun, refreshMissions } from './missions.js?v=20261217123948';
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261217123948';
-import { syncShowroom } from './showroom.js?v=20261217123948';
-import { hornSound } from './custom.js?v=20261217123948';
-import { createDelivery } from './delivery.js?v=20261217123948';
-import { tickUnderglow } from './underglow.js?v=20261217123948';
-import { Tacho } from './tacho.js?v=20261217123948';
-import { EventDirector, mulberry32 } from './events.js?v=20261217123948';
-import { createDuel } from './duel.js?v=20261217123948';
-import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261217123948';
-import { Weather } from './weather.js?v=20261217123948';
-import { createUI } from './ui.js?v=20261217123948';
-import { Overlay } from './overlay.js?v=20261217123948';
-import { Skidmarks } from './skidmarks.js?v=20261217123948';
-import { Garage, carByKey } from './garage.js?v=20261217123948';
-import { Sound } from './audio.js?v=20261217123948';
-import { Music } from './music.js?v=20261217123948';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261217124732';
+import { vfOf } from './ghost.js?v=20261217124732';
+import { createWorld, laneX } from './world.js?v=20261217124732';
+import { Player } from './player.js?v=20261217124732';
+import { Traffic } from './traffic.js?v=20261217124732';
+import { ChaseCamera } from './camera.js?v=20261217124732';
+import { createInput } from './input.js?v=20261217124732';
+import { Features } from './features.js?v=20261217124732';
+import { Score } from './scoring.js?v=20261217124732';
+import { Police } from './police.js?v=20261217124732';
+import { Particles } from './particles.js?v=20261217124732';
+import { damageCar, repairCar } from './damage.js?v=20261217124732';
+import { RAIL_INNER } from './world.js?v=20261217124732';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261217124732';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261217124732';
+import { createAdmin } from './admin.js?v=20261217124732';
+import { applyCustom } from './custom.js?v=20261217124732';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261217124732';
+import { ShoulderEvents } from './shoulder.js?v=20261217124732';
+import { Kontrollverlust } from './kontrolle.js?v=20261217124732';
+import { loadModel } from './glbcar.js?v=20261217124732';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261217124732';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261217124732';
+import { finishRun, refreshMissions } from './missions.js?v=20261217124732';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261217124732';
+import { syncShowroom } from './showroom.js?v=20261217124732';
+import { hornSound } from './custom.js?v=20261217124732';
+import { createDriveFx } from './drivefx.js?v=20261217124732';
+import { createDelivery } from './delivery.js?v=20261217124732';
+import { tickUnderglow } from './underglow.js?v=20261217124732';
+import { Tacho } from './tacho.js?v=20261217124732';
+import { EventDirector, mulberry32 } from './events.js?v=20261217124732';
+import { createDuel } from './duel.js?v=20261217124732';
+import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261217124732';
+import { Weather } from './weather.js?v=20261217124732';
+import { createUI } from './ui.js?v=20261217124732';
+import { Overlay } from './overlay.js?v=20261217124732';
+import { Skidmarks } from './skidmarks.js?v=20261217124732';
+import { Garage, carByKey } from './garage.js?v=20261217124732';
+import { Sound } from './audio.js?v=20261217124732';
+import { Music } from './music.js?v=20261217124732';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -330,6 +331,7 @@ function fireNitro() {
   hud.nitroBtn.classList.add('on');
   refreshNitro();
   sound.play('nitro', { gain: 0.95 });
+  drive.exhaustStart();
   overlay.doFlash(0.07, '120,180,255');
   vib([20, 30, 40]);
 }
@@ -490,6 +492,8 @@ function updatePolice(dt) {
 }
 
 // Kontrollverlust (kontrolle.js): Zeitlupe, Tipp-Kreis, Verkehr macht Platz
+// Fahr-Effekte aus dem Battle Pass (Reifenqualm, Burnout, Auspuff)
+const drive = createDriveFx({ fx, sound, player, state, custom: () => save.custom && save.custom[save.cars.selected], owned: (k) => !!(save.pass && (save.pass.soon || []).includes(k)) });
 const kv = new Kontrollverlust({
   state, player, traffic, chase, fx, skid, sound, score, credits, save, features, shoulder: shoulderEv, police,
   railInner: RAIL_INNER,
@@ -588,6 +592,8 @@ function startRun() {
   ui.showIdle(false);
   weather.startRun(seed == null ? Math.random : mulberry32(seed + 3));
   sound.play('start', { gain: 0.8 });
+  drive.clear();
+  if (!duel) drive.burnout();               // Startanimation „Burnout“ (Battle Pass)
   if (!duel) kv.startRun();
   // Battle-Pass-Boosts für diese Fahrt (im 1v1 nur XP/Credits)
   state.boost = passBeginRun(save, !duel);
@@ -982,7 +988,7 @@ function step(dt) {
       lim *= 1 + N.overVmax;
       target = Math.min(lim, target + kmh(N.plusKmh));
       aMul = N.accelMult;
-      if (state.nitroT === 0) nitroEnd();
+      if (state.nitroT === 0) { drive.exhaustEnd(); nitroEnd(); }
     }
     if (kv.driving) {
       // Schleudern: kein Vortrieb, das Tempo nimmt in kv.drive leicht ab
@@ -1039,6 +1045,7 @@ function step(dt) {
     }
   }
   fx.update(dt, state.speed);
+  drive.update(dt);
   skid.update(dt, player, rP);
   updatePopups(player.car, dt, state.mode === 'run' ? 1 : 0);
 
@@ -1236,6 +1243,7 @@ score.onAction = (key, pts, m) => {
     // nur Reifenspuren und Quietschen: Qualm hinter dem Auto stünde direkt vor der Kamera
     skid.start(0.65);
     sound.play('squeal', { gain: 0.7 });
+    drive.tyreSmoke();
   }
   if (key === 'ausfahrt') sound.play('exit', { gain: 0.8 });
   const mult = score.mult;

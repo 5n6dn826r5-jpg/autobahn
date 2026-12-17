@@ -1,8 +1,8 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor, setNitroColor } from './cars.js?v=20261217123948';
-import { setUnderglow, sanitizeUg } from './underglow.js?v=20261217123948';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261217123948';
+import { recolor, setNitroColor } from './cars.js?v=20261217124732';
+import { setUnderglow, sanitizeUg } from './underglow.js?v=20261217124732';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261217124732';
 
 export const SHOP_CATS = [
   {
@@ -66,6 +66,8 @@ export function normalizeOptik(c, factoryKey) {
   if (!c.fx && c.paint) c.paint.sel = factoryKey;
   c.stickers = sanitizeStickers(c.stickers);
   if (!HORNS[c.horn]) c.horn = 'std';
+  if (!/^(std|smoke_[a-z]+)$/.test(c.smoke || '')) c.smoke = 'std';
+  if (!/^(std|exhaust_[a-z]+)$/.test(c.exhaust || '')) c.exhaust = 'std';
   // Felgenfarbe frei wählbar (wie Lack): früher gekaufte Felgenfarbe bleibt montiert und gilt als freigeschaltet
   if (c.rimUnlock === undefined) c.rimUnlock = !!(c.rims && Array.isArray(c.rims.owned) && c.rims.owned.some((k) => k !== 'silber'));
   c.rimUnlock = !!c.rimUnlock;
