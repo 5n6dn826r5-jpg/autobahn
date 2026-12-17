@@ -16,9 +16,9 @@ const MOODS = {
     hemiSky: C(0xb39ab8), hemiGround: C(0x3a3328), hemiI: 0.3, envI: 0.55, fog: C(0xd89a78), fogNear: 90, fogFar: 380, exposure: 1.0, night: 0.45,
   },
   nacht: {
-    zenith: C(0x03060f), mid: C(0x081227), horizon: C(0x16213a), ground: C(0x0b0d12), cloudCol: C(0x1c2436), cloud: 0.6, stars: 1,
-    sunCol: C(0xcfd8ff), sunGlow: 0.6, sunDir: new THREE.Vector3(0.35, 0.55, -0.75), sunLight: C(0x8ea6ff), sunI: 0.28,
-    hemiSky: C(0x3a4a78), hemiGround: C(0x0d0f14), hemiI: 0.16, envI: 0.12, fog: C(0x0d1424), fogNear: 70, fogFar: 330, exposure: 1.0, night: 1,
+    zenith: C(0x03060f), mid: C(0x081227), horizon: C(0x22304f), ground: C(0x141821), cloudCol: C(0x1c2436), cloud: 0.6, stars: 1,
+    sunCol: C(0xcfd8ff), sunGlow: 0.6, sunDir: new THREE.Vector3(0.35, 0.55, -0.75), sunLight: C(0x9fb3ff), sunI: 0.5,
+    hemiSky: C(0x4a5c8c), hemiGround: C(0x161a22), hemiI: 0.32, envI: 0.22, fog: C(0x16203a), fogNear: 70, fogFar: 330, exposure: 1.12, night: 1,
   },
 };
 // Regen legt sich über jede Tageszeit
@@ -64,21 +64,34 @@ export class Weather {
     this.offset = 0;
 
     // Scheinwerfer deines Autos: Spotlicht plus heller Fleck auf der Straße
-    this.spot = new THREE.SpotLight(0xfff0d8, 0, 70, 0.42, 0.65, 1.2);
+    this.spot = new THREE.SpotLight(0xfff0d8, 0, 85, 0.46, 0.9, 1.1);   // breiter, weicherer Rand
     this.spot.castShadow = false;
     scene.add(this.spot, this.spot.target);
-    const c = document.createElement('canvas');
-    c.width = 64; c.height = 128;
-    const g = c.getContext('2d');
-    const grd = g.createRadialGradient(32, 120, 4, 32, 80, 90);
-    grd.addColorStop(0, 'rgba(255,240,210,0.9)');
-    grd.addColorStop(0.5, 'rgba(255,240,210,0.35)');
-    grd.addColorStop(1, 'rgba(255,240,210,0)');
-    g.fillStyle = grd;
-    g.beginPath(); g.moveTo(26, 128); g.lineTo(38, 128); g.lineTo(64, 0); g.lineTo(0, 0); g.closePath(); g.fill();
+    // Lichtkegel auf der Straße: pro Pixel im Shader berechnet (kein gestrecktes Bild mehr -> keine Pixel/Stufen),
+    // weicher Rand, zwei Scheinwerfer-Flecken, sanftes Ausblenden nach vorn, Dithering gegen Farbstufen auf dunklem Asphalt
     this.beam = new THREE.Mesh(
-      new THREE.PlaneGeometry(9, 26).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false }),
+      new THREE.PlaneGeometry(11, 34).rotateX(-Math.PI / 2),
+      new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+        uniforms: { opacity: { value: 0 }, color: { value: new THREE.Color(0xfff1da) } },
+        vertexShader: /* glsl */`
+          varying vec2 vUv;
+          void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: /* glsl */`
+          uniform float opacity; uniform vec3 color; varying vec2 vUv;
+          float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+          void main() {
+            float v = vUv.y;                       // 0 = am Auto, 1 = weit vorn
+            float x = (vUv.x - 0.5) * 2.0;         // -1 links … 1 rechts
+            float half = mix(0.16, 1.0, pow(v, 0.8));
+            float side = 1.0 - smoothstep(0.35, 1.0, abs(x) / half);          // weicher Rand quer
+            float along = smoothstep(0.0, 0.10, v) * pow(1.0 - v, 1.35);       // sanft rein, weich nach vorn aus
+            float hot = exp(-pow((abs(x) - 0.30 * half) / (0.30 * half), 2.0)) * exp(-pow((v - 0.22) / 0.20, 2.0)) * 0.35;  // zwei Scheinwerfer-Flecken
+            float a = (side * along + hot * side) * opacity;
+            a += (ign(gl_FragCoord.xy) - 0.5) / 255.0;                           // Dithering gegen Banding
+            gl_FragColor = vec4(color * max(a, 0.0), 1.0);
+          }`,
+      }),
     );
     this.beam.renderOrder = 2;
     scene.add(this.beam);
@@ -164,12 +177,12 @@ export class Weather {
     // Scheinwerfer
     const n = this.mood.night;
     const px = player.x, yaw = player.yaw;
-    this.spot.intensity = n * 55;
+    this.spot.intensity = n * 70;
     this.spot.position.set(px + Math.sin(yaw) * -2.2, 0.75, -2.2 * Math.cos(yaw));
     this.spot.target.position.set(px + Math.sin(yaw) * -26, 0, -26 * Math.cos(yaw));
-    this.beam.material.opacity = n * 0.55;
+    this.beam.material.uniforms.opacity.value = n * 0.42;
     this.beam.visible = n > 0.02;
-    this.beam.position.set(px + Math.sin(yaw) * -15, 0.03, -2.2 - 13 * Math.cos(yaw));
+    this.beam.position.set(px + Math.sin(yaw) * -19, 0.03, -2.2 - 17 * Math.cos(yaw));
     this.beam.rotation.y = yaw;            // gleiche Drehung wie das Auto (vorher gespiegelt)
     if (this.tailMat) this.tailMat.emissiveIntensity = 1.6 + n * 2.2;
 
