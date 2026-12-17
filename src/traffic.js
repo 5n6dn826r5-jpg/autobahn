@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217001655';
-import { randomPlate } from './plates.js?v=20261217001655';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217001655';
-import { repairCar } from './damage.js?v=20261217001655';
-import { laneX } from './world.js?v=20261217001655';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217001655';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261217001655';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261217015755';
+import { randomPlate } from './plates.js?v=20261217015755';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261217015755';
+import { repairCar } from './damage.js?v=20261217015755';
+import { laneX } from './world.js?v=20261217015755';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261217015755';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261217015755';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -543,6 +543,16 @@ export class Traffic {
         const fwd = Math.max(e.speed, 5);
         e.yaw += (-Math.atan2(vx, fwd) * 0.9 - e.yaw) * (1 - Math.exp(-12 * dt));
         e.car.group.rotation.y = e.yaw;
+      }
+      // Folgeabstand: kein Auto fährt in seinen Vordermann (z. B. nach dem Platzmachen beim Kontrollverlust)
+      if (!e.hit && e.dir !== -1 && !(e.changer && e.changer.state === 'move')) {
+        let lead = null, gap = 1e9;
+        for (const o of this.cars) {
+          if (o === e || o.hit || o.dir === -1 || o.z >= e.z || Math.abs(o.x - e.x) > 1.7) continue;
+          const g = e.z - o.z - (e.len + o.len) / 2;
+          if (g < gap) { gap = g; lead = o; }
+        }
+        if (lead && e.speed > lead.speed && gap < 40) e.speed = Math.max(lead.speed, Math.min(e.speed, lead.speed + (e.speed - lead.speed) * Math.max(0, (gap - 6) / 34)));
       }
       e.z += (ps - vfOf(e)) * dt;
       e.car.group.position.set(e.x, 0, e.z);
