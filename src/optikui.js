@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261217122622';
-import { selOf } from './save.js?v=20261217122622';
-import { PAINT_PRICE, FINISHES, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261217122622';
+import { optionOf } from './custom.js?v=20261217123209';
+import { selOf } from './save.js?v=20261217123209';
+import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261217123209';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -53,7 +53,11 @@ export function createOptikUI(h) {
 
   const factoryHex = () => optionOf('paint', car.paint)[2];
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(saved);
-  const needsPay = () => !!draft.fx && !cust.paintUnlock && JSON.stringify(draft.fx) !== JSON.stringify(saved.fx);
+  // Pass-Lacke: im Battle Pass abgeholt -> für jedes eigene Auto gratis
+  const passPaints = () => Object.keys(PASS_PAINTS).filter((k) => save.pass && Array.isArray(save.pass.soon) && save.pass.soon.includes(k));
+  const samefx = (a, b) => JSON.stringify(sanitizeFx(a)) === JSON.stringify(sanitizeFx(b));
+  const isPassFx = (fx) => !!fx && passPaints().some((k) => samefx(PASS_PAINTS[k].fx, fx));
+  const needsPay = () => !!draft.fx && !cust.paintUnlock && JSON.stringify(draft.fx) !== JSON.stringify(saved.fx) && !isPassFx(draft.fx);
   const needsBoostPay = () => draft.boost !== null && !cust.boostUnlock && draft.boost !== saved.boost;
   const needsRimPay = () => draft.rimFx !== null && !cust.rimUnlock && draft.rimFx !== saved.rimFx;
   const previewSel = () => ({ ...selOf(cust), paint: car.paint, fx: draft.fx, rimFx: draft.rimFx, boost: draft.boost, stickers: draft.stickers });
@@ -242,7 +246,9 @@ export function createOptikUI(h) {
         </div>
       </div>
       <div class="fins" role="radiogroup" aria-label="Oberfläche">${FINISHES.map(([k, n]) => `<button role="radio" data-fin="${k}" aria-checked="${k === fin}" title="${n}">${n}</button>`).join('')}</div>
-      <div class="pearl" id="pearl"${fin === 'perl' ? '' : ' hidden'}>
+      ${passPaints().length ? `<div class="ppaints" role="radiogroup" aria-label="Pass-Lacke"><span class="ppk">${svg('star', 13)}Pass-Lacke<b id="ppname"></b></span>${passPaints().map((k) => { const P = PASS_PAINTS[k];
+        return `<button role="radio" data-ppaint="${k}" aria-checked="${isPassFx(draft.fx) && samefx(P.fx, draft.fx)}" class="fin-${P.fx.finish}" style="--c:${hex6(P.fx.hex)};--p:${hex6(P.fx.pearl)}" title="${P.name}" aria-label="${P.name}"><i></i></button>`; }).join('')}</div>` : ''}
+      <div class="pearl" id="pearl"${fin === 'perl' && !isPassFx(draft.fx) ? '' : ' hidden'}>
         <label class="osl hue"><span>Perlfarbe</span><input type="range" id="phue" min="0" max="360" step="1"></label>
         <label class="osl"><span>Perl-Sättigung</span><input type="range" id="psat2" min="0" max="100" step="1"></label>
         <label class="osl"><span>Stärke</span><input type="range" id="pamt" min="0" max="100" step="1"></label>
@@ -272,6 +278,13 @@ export function createOptikUI(h) {
       preview(); setButton();
     };
     ['#phue', '#psat2', '#pamt'].forEach((s) => tb.querySelector(s).addEventListener('input', pearlIn));
+    tb.querySelectorAll('[data-ppaint]').forEach((b) => b.addEventListener('click', () => {
+      const P = PASS_PAINTS[b.dataset.ppaint];
+      draft.fx = { ...sanitizeFx(P.fx) };
+      hsv = hexToHsv(P.fx.hex); pearlHsv = { ...hexToHsv(P.fx.pearl), v: 1 };
+      tb.querySelectorAll('[data-ppaint]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      syncPaint(); preview(); setButton();
+    }));
   }
   function ensureFx() {
     if (!draft.fx) draft.fx = { hex: hsvToHex(hsv.h, hsv.s, hsv.v), finish: oldFinish(factoryHex()), pearl: hsvToHex(pearlHsv.h, pearlHsv.s, 1), amt: 0.6 };
@@ -316,9 +329,12 @@ export function createOptikUI(h) {
     if (q('#phue')) { q('#phue').value = pearlHsv.h; q('#psat2').value = pearlHsv.s * 100; q('#pamt').value = (draft.fx ? draft.fx.amt : 0.6) * 100; }
     if (q('[data-werk]')) q('[data-werk]').classList.toggle('on', !draft.fx);
     tb.querySelectorAll('[data-fin]').forEach((b) => b.setAttribute('aria-checked', String(!!draft.fx && b.dataset.fin === draft.fx.finish)));
-    if (q('#pearl')) q('#pearl').hidden = !(draft.fx && draft.fx.finish === 'perl');
+    tb.querySelectorAll('[data-ppaint]').forEach((b) => b.setAttribute('aria-checked', String(!!draft.fx && samefx(PASS_PAINTS[b.dataset.ppaint].fx, draft.fx))));
+    // Perl-Regler nur beim frei gewählten Perleffekt, nicht bei fertigen Pass-Lacken
+    if (q('#pearl')) q('#pearl').hidden = !(draft.fx && draft.fx.finish === 'perl' && !isPassFx(draft.fx));
+    if (q('#ppname')) { const k = Object.keys(PASS_PAINTS).find((x) => draft.fx && samefx(PASS_PAINTS[x].fx, draft.fx)); q('#ppname').textContent = k ? ` · ${PASS_PAINTS[k].name}` : ''; }
     if (q('#pinfo')) {
-      q('#pinfo').innerHTML = cust.paintUnlock
+      q('#pinfo').innerHTML = isPassFx(draft.fx) ? `${svg('star', 14)} Pass-Lack aus dem Battle Pass – für alle deine Autos gratis.` : cust.paintUnlock
         ? `${svg('check', 14)} Freie Lackwahl für dieses Auto freigeschaltet – alle Farben und Oberflächen gratis.`
         : `Freie Lackwahl: einmalig ${crTxt(PAINT_PRICE)} für dieses Auto, danach alle Farben und Oberflächen gratis. Werkslack ist immer kostenlos. Guthaben: ${crTxt(save.coins)}`;
     }

@@ -4,7 +4,7 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261217122622';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261217123209';
 
 // ------------------------------------------------------------------ Lack
 export const PAINT_PRICE = 1500;
@@ -15,7 +15,21 @@ export const FINISHES = [
   ['metallic', 'Metallic', 'Metallischer Schimmer'],
   ['perl', 'Perleffekt', 'Zweite Farbe, wechselt mit dem Blickwinkel'],
 ];
-const FIN = new Set(FINISHES.map((f) => f[0]));
+// Sonder-Oberflächen nur über Pass-Lacke (nicht frei wählbar)
+const SPECIAL = ['chrom', 'chamaeleon', 'neon'];
+const FIN = new Set([...FINISHES.map((f) => f[0]), ...SPECIAL]);
+
+/** Battle-Pass-Lacke: feste Farbe + Oberfläche, gratis für jedes eigene Auto, sobald im Pass abgeholt */
+export const PASS_PAINTS = {
+  paint_pearl: { name: 'Polarweiß Perleffekt', fx: { hex: 0xf1f2ef, finish: 'perl', pearl: 0x9fd0ff, amt: 0.85 } },
+  paint_kohle: { name: 'Kohle-Schwarz', fx: { hex: 0x1c1d21, finish: 'metallic', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_rost: { name: 'Zechen-Rost', fx: { hex: 0x8b3a1a, finish: 'satin', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_chamaeleon: { name: 'Chamäleon', fx: { hex: 0x3b1d72, finish: 'chamaeleon', pearl: 0x12d0a8, amt: 1 } },
+  paint_chrome_red: { name: 'Chrom Racing Red', fx: { hex: 0xd0142e, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_neon: { name: 'Neon-Glow', fx: { hex: 0x12e05a, finish: 'neon', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_season: { name: 'Ruhrpott Nights', fx: { hex: 0x13203f, finish: 'perl', pearl: 0xff2438, amt: 0.95 } },
+  paint_chrome: { name: 'Chrom Silber', fx: { hex: 0xdfe3e8, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
+};
 
 /** alte Lack-Logik (vor der freien Lackwahl): helle/dunkle Töne glänzend, mittlere metallic */
 export function oldFinish(hex) {
@@ -47,10 +61,13 @@ export function applyPaintFx(car, fx) {
     satin: { metalness: 0.1, roughness: 0.5, clearcoat: 0.55, clearcoatRoughness: 0.4 },
     metallic: { metalness: 0.78, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 },
     perl: { metalness: 0.22, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.04 },
-  }[f];
+    chrom: { metalness: 1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.01 },
+    chamaeleon: { metalness: 0.55, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.03 },
+    neon: { metalness: 0.05, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 },
+  }[f] || {};
   Object.assign(m, P);
   m.color.setHex(fx.hex);
-  const pearl = f === 'perl';
+  const pearl = f === 'perl' || f === 'chamaeleon';
   m.sheen = pearl ? 0.35 + 0.65 * fx.amt : 0;
   m.sheenRoughness = 0.3;
   m.sheenColor.setHex(pearl ? fx.pearl : 0x000000);
@@ -58,9 +75,13 @@ export function applyPaintFx(car, fx) {
   m.specularIntensity = 1;
   m.specularColor.copy(white);
   if (pearl) m.specularColor.lerp(new THREE.Color(fx.pearl), 0.35 + 0.6 * fx.amt);
-  m.iridescence = pearl ? 0.25 * fx.amt : 0;
-  m.iridescenceIOR = 1.6;
-  m.iridescenceThicknessRange = [220, 480];
+  m.iridescence = f === 'chamaeleon' ? 1 : pearl ? 0.25 * fx.amt : 0;
+  m.iridescenceIOR = f === 'chamaeleon' ? 1.9 : 1.6;
+  m.iridescenceThicknessRange = f === 'chamaeleon' ? [280, 820] : [220, 480];
+  // Neon: Lack leuchtet leicht von selbst (auch nachts sichtbar)
+  m.emissive.setHex(f === 'neon' ? fx.hex : 0x000000);
+  m.emissiveIntensity = f === 'neon' ? 0.14 : 1;
+  m.envMapIntensity = f === 'chrom' ? 1.8 : 1;
   if (m.userData.finish !== f) { m.userData.finish = f; m.needsUpdate = true; }
   car.meshes.paint.material = m;
   if (car.popups) for (const p of car.popups.pivots) p.children[0].material = m;

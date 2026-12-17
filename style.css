@@ -2083,3 +2083,22 @@ body:has(#pchip:not([hidden])) #title { padding-top: 104px; }
 .bn-kokerei { --bn: radial-gradient(ellipse at 30% 110%, rgba(255,120,30,.75), transparent 55%), radial-gradient(ellipse at 80% 120%, rgba(255,60,20,.55), transparent 50%), linear-gradient(180deg, #120c0a, #2a1408); }
 .fr-hochofen { --fr: linear-gradient(160deg, #ff8a2a, #b3121f 50%, #2a0c06); box-shadow: 0 0 10px rgba(255,110,40,.4); padding: 4px; }
 .fr-goldzeche { --fr: conic-gradient(#f2b530, #fff1b8, #c98a1a, #f2b530, #8a5a10, #f2b530); box-shadow: 0 0 12px rgba(242,181,48,.5); padding: 4px; }
+/* Pass-Lacke im Tuning und im Pass */
+.ppaints { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 2px; }
+.ppaints .ppk { display: inline-flex; align-items: center; gap: 4px; width: 100%; font: 700 12px var(--cond); letter-spacing: .12em; text-transform: uppercase; color: #F2B530; }
+.ppaints button { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 4px; border-radius: 16px; color: #fff; font: 600 13px var(--cond); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.ppaints button[aria-checked="true"] { box-shadow: inset 0 0 0 2px #F2B530; background: rgba(242,181,48,.12); }
+.ppaints i, .pass .pswatch { display: block; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.ppaints .fin-perl i, .pass .pswatch.fin-perl { background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.6), transparent 40%), linear-gradient(135deg, var(--c) 45%, var(--p)); }
+.ppaints .fin-chamaeleon i, .pass .pswatch.fin-chamaeleon { background: conic-gradient(from 200deg, var(--c), var(--p), #e0b0ff, var(--c)); }
+.ppaints .fin-chrom i, .pass .pswatch.fin-chrom { background: linear-gradient(160deg, #fff 0%, var(--c) 35%, #2a2d33 55%, var(--c) 75%, #fff 100%); }
+.ppaints .fin-neon i, .pass .pswatch.fin-neon { background: var(--c); box-shadow: 0 0 10px var(--c), inset 0 0 0 1px rgba(255,255,255,.4); }
+.pass .pcard .pic.pswatch { width: 40px; height: 40px; }
+.pass .pcol.hl .pcard .pic.pswatch { width: 56px; height: 56px; }
+.ppaints { gap: 7px; margin: 6px 0 0; }
+.ppaints .ppk b { font-weight: 700; color: #fff; letter-spacing: .04em; text-transform: none; font-size: 13px; }
+.ppaints button { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; }
+.ppaints button i { width: 26px; height: 26px; }
+.ppaints { flex-wrap: wrap; max-width: 100%; gap: 5px; }
+.ppaints button { width: 31px; height: 31px; flex: none; }
+.ppaints button i { width: 24px; height: 24px; }
