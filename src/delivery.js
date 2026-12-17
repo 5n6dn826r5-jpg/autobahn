@@ -3,14 +3,14 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
-import { find as cosFind } from './cosmetics.js?v=20261217173837';
+import { find as cosFind } from './cosmetics.js?v=20261217180427';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261217173837';
-import { loadModel } from './glbcar.js?v=20261217173837';
-import { applyCustom } from './custom.js?v=20261217173837';
-import { customFor, selOf } from './save.js?v=20261217173837';
-import { CARS } from './garage.js?v=20261217173837';
-import { vehicleInfo } from './marken.js?v=20261217173837';
+import { buildCar, setPlate } from './cars.js?v=20261217180427';
+import { loadModel } from './glbcar.js?v=20261217180427';
+import { applyCustom } from './custom.js?v=20261217180427';
+import { customFor, selOf } from './save.js?v=20261217180427';
+import { CARS } from './garage.js?v=20261217180427';
+import { vehicleInfo } from './marken.js?v=20261217180427';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound
@@ -368,11 +368,12 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     st.S.top.intensity = 30; st.S.back.intensity = 0;
     sfx.ambience(3);
     const row = el.querySelector('.dl-row');
+    row.classList.toggle('many', rewards.length > 9);   // z. B. Unlock-all: kleinere Karten, scrollbar
     row.innerHTML = rewards.map((r, i) => `<button class="dl-card" data-i="${i}" style="--d:${i * 0.14}s" aria-label="Belohnung ${i + 1} aufdecken">
         <span class="dl-face dl-back"><i class="dl-q">?</i><b>HIGHWAY <em>OVERDOSE</em></b></span>
         <span class="dl-face dl-front"></span></button>`).join('');
     el.querySelector('.dl-cards').hidden = false;
-    rewards.forEach((r, i) => later(200 + i * 140, () => sfx.card(i)));
+    rewards.slice(0, 9).forEach((r, i) => later(200 + i * 140, () => sfx.card(i)));
     label();
     row.onclick = (e) => { const b = e.target.closest('.dl-card'); if (!b || st.busy) return; const i = Number(b.dataset.i); if (st.revealed.has(i)) return; reveal(i); };
   }

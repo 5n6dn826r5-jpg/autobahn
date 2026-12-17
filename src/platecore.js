@@ -5,7 +5,7 @@
 // Ein Kennzeichen: { iso: 'DE', f: { Feldwerte }, rear: 'Variante', front: 'Variante' | 'none' }
 // Deutsche Kennzeichen behalten zusätzlich die alten Felder { country: 'D', code, letters, number }
 // (gleicher Online-Schlüssel wie früher, reservierte Kennzeichen bleiben gültig).
-import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261217173837';
+import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261217180427';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '1';
 const BASE = new URL('../', import.meta.url).href;

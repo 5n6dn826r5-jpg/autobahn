@@ -88,6 +88,8 @@ def find_car(q):
 
 def cmd_create(a):
     cars = [find_car(q) for q in (a.car or [])]
+    if a.all_cars:                       # alle spielbaren Fahrzeuge (Liste tools/gift_cars.json)
+        cars = [c for c in CARS if c['spielbar']]
     if len({c['id'] for c in cars}) != len(cars):
         sys.exit('Ein Fahrzeug ist doppelt angegeben.')
     coins = int(a.coins or 0)
@@ -96,6 +98,13 @@ def cmd_create(a):
     # Banner/Profilrahmen, die es nur per Code gibt (Liste in src/cosmetics.js, c: ['gift'])
     GIFT_ITEMS = {'banner': {'midnight': 'Midnight', 'silberpfeil': 'Silberpfeil'}, 'frame': {'codeblack': 'Code Black'}}
     items = []
+    if a.all_cosmetics:                  # alle Banner und Rahmen aus src/cosmetics.js (auch Pass- und Geschenk-Designs)
+        import re as _re
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'cosmetics.js'), encoding='utf-8').read()
+        b0, f0 = src.index('BANNERS'), src.index('FRAMES')
+        for kind, part in (('banner', src[b0:f0]), ('frame', src[f0:])):
+            part = part[:part.index('];')]
+            items += [f'{kind}:{k}' for k in _re.findall(r"key: '([a-z]+)'", part)]
     for kind, vals in (('banner', a.banner or []), ('frame', a.frame or [])):
         for v in vals:
             key = next((k for k, n in GIFT_ITEMS[kind].items() if v.lower().replace(' ', '') in (k, n.lower().replace(' ', ''))), None)
@@ -112,6 +121,8 @@ def cmd_create(a):
     rewards = {'coins': coins, 'cars': [c['id'] for c in cars]}
     if items:
         rewards['items'] = items
+    if a.all_cars:
+        rewards['skip_owned'] = True          # Server überspringt schon vorhandene Fahrzeuge (supabase-unlockall.sql)
     if a.pass_premium:
         rewards['pass'] = a.pass_premium      # Battle-Pass-Premium für diese Saison (z. B. S1)
     made = []
@@ -183,7 +194,7 @@ def cmd_cars(_):
 def main():
     p = argparse.ArgumentParser(description='Geschenkcodes für HIGHWAY OVERDOSE')
     sub = p.add_subparsers(dest='cmd', required=True)
-    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--pass-premium', dest='pass_premium', default=None); c.add_argument('--frame', action='append')
+    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--all-cars', action='store_true'); c.add_argument('--all-cosmetics', action='store_true'); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--pass-premium', dest='pass_premium', default=None); c.add_argument('--frame', action='append')
     c.add_argument('--count', type=int, default=1); c.add_argument('--expires-days', type=float); c.add_argument('--expires')
     c.add_argument('--max', type=int, default=1, help='maximale Einlösungen insgesamt (Standard 1 = weltweit einmal)')
     c.add_argument('--repeat-per-player', action='store_true', help='ein Spieler darf mehrfach einlösen (nur ausdrücklich)')

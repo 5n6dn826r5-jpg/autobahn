@@ -2215,3 +2215,7 @@ canvas.pplate { width: 92%; height: auto; display: block; filter: drop-shadow(0 
 .shpanel .shid { width: 100%; margin: 0 0 10px; padding: 6px 8px; }
 .shpanel .shid .shname b { font-size: 18px; }
 .s-showroom .shtools { top: 10px; }   /* oben ist frei, seit der Fahrer unten im Feld steht */
+/* sehr viele Belohnungen (Unlock all): kleine Karten in einem scrollbaren Feld */
+#delivery .dl-row.many { gap: 8px; max-height: 58vh; overflow-y: auto; padding: 6px; perspective: none; }
+#delivery .dl-row.many .dl-card { width: min(19vw, 84px); --d: 0s !important; }
+#delivery .dl-row.many .dl-back b { font-size: 7px; letter-spacing: .08em; }  #delivery .dl-row.many .dl-q { font-size: 26px; }
