@@ -1756,3 +1756,67 @@ li.lbbn.bn-asphalt { background: none !important; }
 .tcode b { display: block; font: 800 34px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .08em; color: #fff; }
 .tcode small { display: block; font: 600 13px/1.3 'Barlow Condensed', sans-serif; color: #9ea4ab; margin-top: 4px; }
 #settransfer { margin-top: 8px; }
+/* Saison-1-Banner und -Rahmen (Battle Pass) */
+.bn-skyline { --bn: linear-gradient(180deg, transparent 58%, #0a0b0f 58.5%), repeating-linear-gradient(90deg, transparent 0 9%, #14161b 9% 13%, transparent 13% 15%, #101216 15% 21%, transparent 21% 24%) 0 100% / 100% 45% no-repeat, radial-gradient(1.5px 1.5px at 30% 70%, #ffb24a, transparent), radial-gradient(1.5px 1.5px at 62% 74%, #ffb24a, transparent), linear-gradient(180deg, #0d1a33, #1d2a45 55%, #3a1f1a); }
+.bn-foerderturm { --bn: linear-gradient(90deg, transparent 47%, #0a0b0d 47% 49%, transparent 49% 51%, #0a0b0d 51% 53%, transparent 53%) 0 100% / 100% 70% no-repeat, radial-gradient(circle at 50% 34%, transparent 0 9%, #0a0b0d 9% 11%, transparent 11.5%), linear-gradient(180deg, transparent 80%, rgba(225,6,0,.35)), linear-gradient(180deg, #081022, #1b2740); }
+.fr-grubenlampe { --fr: radial-gradient(circle at 50% 0%, #ffd27a, #c9801c 45%, #3a2a12 80%); box-shadow: 0 0 12px rgba(255,190,90,.45); padding: 4px; }
+.fr-ruhrnights { --fr: conic-gradient(#0d1a33, #ffb24a, #1d2a45, #e10600, #0d1a33); padding: 4px; }
+.fr-ruhrnights::before { animation: frspin 5s linear infinite; }
+
+/* ---------------------------------------------------------------- Battle Pass */
+#menubar { grid-template-columns: repeat(6, 1fr); gap: 2px; }
+#menubar button span { font-size: 12.5px; }
+.dc-title { display: block; font: 700 italic 14px/1.1 'Barlow Condensed', sans-serif; color: #ff5a52; letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; }
+.pass .phead { display: flex; justify-content: space-between; align-items: flex-end; padding: 12px 14px; border-radius: 6px; margin-bottom: 10px;
+  background: linear-gradient(180deg, transparent 55%, rgba(10,11,13,.9)), repeating-linear-gradient(90deg, transparent 0 8%, #101318 8% 12%, transparent 12% 14%, #0c0f14 14% 20%) 0 100% / 100% 40% no-repeat, linear-gradient(180deg, #0d1a33, #1d2a45 60%, #3a1f1a); }
+.pass .pk { margin: 0; font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #c9ccd2; }
+.pass h2 { margin: 0; font: 800 italic 30px/1 'Barlow Condensed', sans-serif; color: #fff; }
+.ptime { font: 700 14px 'Barlow Condensed', sans-serif; color: #fff; background: rgba(0,0,0,.45); padding: 5px 8px; border-radius: 3px; display: inline-flex; gap: 4px; align-items: center; }
+.plv { display: flex; align-items: center; gap: 12px; margin: 4px 2px 10px; }
+.plv > b { font: 800 italic 52px/1 'Barlow Condensed', sans-serif; color: #fff; min-width: 56px; text-align: center; }
+.plx { flex: 1; } .plx span { font: 600 14px 'Barlow Condensed', sans-serif; color: #c9ccd2; }
+.pbar { height: 6px; border-radius: 3px; background: #2a2d33; overflow: hidden; margin: 4px 0; }
+.pbar.big { height: 10px; border-radius: 5px; }
+.pbar i { display: block; height: 100%; background: #e10600; }
+.ptrack { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: none; position: relative; }
+.ptrack::-webkit-scrollbar { display: none; }
+.prow-l { flex: none; display: grid; grid-template-rows: 22px 1fr 1fr; gap: 6px; width: 18px; }
+.prow-l span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 11px 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #9ea4ab; text-align: center; }
+.prow-l span:first-child { grid-row: 2; } .prow-l span:last-child { grid-row: 3; color: #ff5a52; }
+.pcol { flex: none; width: 92px; display: grid; grid-template-rows: 22px 104px 104px; gap: 6px; scroll-snap-align: center; }
+.pcol.hl { width: 124px; }
+.pcol .pn { text-align: center; font: 800 18px/22px 'Barlow Condensed', sans-serif; color: #9ea4ab; }
+.pcol.cur .pn { color: #fff; background: #e10600; border-radius: 3px; }
+.pcard { display: grid; align-content: center; justify-items: center; gap: 4px; padding: 6px; border-radius: 6px; text-align: center; color: #e8eaee; font: 600 13px/1.15 'Barlow Condensed', sans-serif; }
+.pcard.free { background: #24272d; border: 1px solid rgba(200,206,212,.4); }
+.pcard.prem { background: #0c0d10; border: 1px solid #e10600; }
+.pcol.hl .pcard { border-width: 2px; }
+.pcol.hl .pcard .pl { font-size: 14px; font-weight: 700; }
+.pcard .pic { color: #c9ccd2; } .pcard.prem .pic { color: #ff5a52; }
+.pcard .pl { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pcard small { font-size: 10.5px; color: #8d939a; }
+.pcard.locked { opacity: .5; }
+.pcard.got { opacity: .75; } .pcard.got .pic { color: #5bd16b; }
+.pcard.can { box-shadow: 0 0 0 2px #fff inset; animation: pcan 1.4s ease-in-out infinite; }
+@keyframes pcan { 50% { box-shadow: 0 0 0 2px #fff inset, 0 0 14px rgba(255,255,255,.35); } }
+.pass .carbtn.wide { width: 100%; margin-top: 6px; }
+.ptabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.ptabs button { height: 36px; border-radius: 4px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #c9ccd2; font: 700 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+.ptabs button.on { background: #fff; color: #0a0b0d; }
+.pm { padding: 8px 10px; border-radius: 5px; background: rgba(255,255,255,.04); margin-bottom: 6px; }
+.pm.done { opacity: .6; }
+.pmt { display: flex; justify-content: space-between; gap: 8px; font: 700 15px/1.2 'Barlow Condensed', sans-serif; }
+.pmt b { color: #ff5a52; white-space: nowrap; }
+.pms { display: flex; justify-content: space-between; align-items: center; font: 600 13px 'Barlow Condensed', sans-serif; color: #9ea4ab; min-height: 26px; }
+.pms .dsmall { height: 26px; font-size: 12px; }
+.pnote { font: 600 13px 'Barlow Condensed', sans-serif; color: #8d939a; margin: 4px 2px 10px; }
+.pboosts { display: grid; gap: 6px; }
+.pb { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 5px; background: rgba(255,255,255,.04); }
+.pb b { font: 700 16px 'Barlow Condensed', sans-serif; } .pb small { color: #9ea4ab; font: 700 14px 'Barlow Condensed', sans-serif; }
+.pb p { margin: 2px 0 0; font: 600 13px/1.25 'Barlow Condensed', sans-serif; color: #9ea4ab; }
+.pact { display: inline-block; margin-top: 3px; font: 700 12px 'Barlow Condensed', sans-serif; color: #5bd16b; text-transform: uppercase; letter-spacing: .05em; }
+.pb .dsmall[disabled] { opacity: .4; }
+.ptitles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.pass .pcard, .pass .pcard .pl { text-transform: none; letter-spacing: 0; font: 600 13px/1.15 'Barlow Condensed', sans-serif; }
+.pass .pcol.hl .pcard .pl { font-weight: 700; font-size: 14px; }
+.pass .pcard small { font-size: 10.5px; }

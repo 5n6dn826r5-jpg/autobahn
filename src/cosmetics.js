@@ -22,6 +22,8 @@ export const BANNERS = [
   { key: 'champion', name: 'Champion', r: 'legendaer', c: ['wins', 50] },
   { key: 'midnight', name: 'Midnight', r: 'legendaer', c: ['gift'] },
   { key: 'silberpfeil', name: 'Silberpfeil', r: 'legendaer', c: ['gift'] },
+  { key: 'skyline', name: 'Skyline Ruhrpott', r: 'episch', c: ['pass'] },
+  { key: 'foerderturm', name: 'Förderturm bei Nacht', r: 'legendaer', c: ['pass'] },
 ];
 export const FRAMES = [
   { key: 'schlicht', name: 'Schlicht', r: 'standard', c: null },
@@ -35,6 +37,8 @@ export const FRAMES = [
   { key: 'platin', name: 'Platin', r: 'legendaer', c: ['km', 2500] },
   { key: 'krone', name: 'Krone', r: 'legendaer', c: ['wins', 25] },
   { key: 'codeblack', name: 'Code Black', r: 'legendaer', c: ['gift'] },
+  { key: 'grubenlampe', name: 'Grubenlampe', r: 'episch', c: ['pass'] },
+  { key: 'ruhrnights', name: 'Ruhrpott Nights', r: 'legendaer', c: ['pass'] },
 ];
 const EV_NAMES = { rtw: 'Rettungsgasse gebildet', unwetter: 'Unwetter überstanden' };
 const de = (n) => Math.round(n).toLocaleString('de-DE');
@@ -63,12 +67,13 @@ export function condText(c) {
   if (k === 'ev') return `${n} Events abgeschlossen`;
   if (k.startsWith('ev:')) return `${n}× ${EV_NAMES[k.slice(3)] || k.slice(3)}`;
   if (k === 'gift') return 'Nur über Geschenkcode';
+  if (k === 'pass') return 'Battle Pass Saison 1';
   return '';
 }
 export function status(save, kind, item) {
   const gifts = (save.cosmetics && save.cosmetics.gifts) || [];
   if (!item.c) return { ok: true, p: 1 };
-  if (item.c[0] === 'gift') return { ok: gifts.includes(`${kind}:${item.key}`), p: 0 };
+  if (item.c[0] === 'gift' || item.c[0] === 'pass') return { ok: gifts.includes(`${kind}:${item.key}`), p: 0 };
   const v = value(save, item.c);
   return { ok: v >= item.c[1] || gifts.includes(`${kind}:${item.key}`), p: Math.min(1, v / item.c[1]), v };
 }

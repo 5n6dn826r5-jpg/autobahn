@@ -1,43 +1,44 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { needsSetup, ensureIdentity } from './profile.js?v=20261217111201';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261217112045';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261217111201';
-import { vfOf } from './ghost.js?v=20261217111201';
-import { createWorld, laneX } from './world.js?v=20261217111201';
-import { Player } from './player.js?v=20261217111201';
-import { Traffic } from './traffic.js?v=20261217111201';
-import { ChaseCamera } from './camera.js?v=20261217111201';
-import { createInput } from './input.js?v=20261217111201';
-import { Features } from './features.js?v=20261217111201';
-import { Score } from './scoring.js?v=20261217111201';
-import { Police } from './police.js?v=20261217111201';
-import { Particles } from './particles.js?v=20261217111201';
-import { damageCar, repairCar } from './damage.js?v=20261217111201';
-import { RAIL_INNER } from './world.js?v=20261217111201';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261217111201';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261217111201';
-import { createAdmin } from './admin.js?v=20261217111201';
-import { applyCustom } from './custom.js?v=20261217111201';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261217111201';
-import { ShoulderEvents } from './shoulder.js?v=20261217111201';
-import { Kontrollverlust } from './kontrolle.js?v=20261217111201';
-import { loadModel } from './glbcar.js?v=20261217111201';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261217111201';
-import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261217111201';
-import { finishRun, refreshMissions } from './missions.js?v=20261217111201';
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261217111201';
-import { createDelivery } from './delivery.js?v=20261217111201';
-import { tickUnderglow } from './underglow.js?v=20261217111201';
-import { Tacho } from './tacho.js?v=20261217111201';
-import { EventDirector, mulberry32 } from './events.js?v=20261217111201';
-import { createDuel } from './duel.js?v=20261217111201';
-import { Weather } from './weather.js?v=20261217111201';
-import { createUI } from './ui.js?v=20261217111201';
-import { Overlay } from './overlay.js?v=20261217111201';
-import { Skidmarks } from './skidmarks.js?v=20261217111201';
-import { Garage, carByKey } from './garage.js?v=20261217111201';
-import { Sound } from './audio.js?v=20261217111201';
-import { Music } from './music.js?v=20261217111201';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, kmh, paceKmh } from './config.js?v=20261217112045';
+import { vfOf } from './ghost.js?v=20261217112045';
+import { createWorld, laneX } from './world.js?v=20261217112045';
+import { Player } from './player.js?v=20261217112045';
+import { Traffic } from './traffic.js?v=20261217112045';
+import { ChaseCamera } from './camera.js?v=20261217112045';
+import { createInput } from './input.js?v=20261217112045';
+import { Features } from './features.js?v=20261217112045';
+import { Score } from './scoring.js?v=20261217112045';
+import { Police } from './police.js?v=20261217112045';
+import { Particles } from './particles.js?v=20261217112045';
+import { damageCar, repairCar } from './damage.js?v=20261217112045';
+import { RAIL_INNER } from './world.js?v=20261217112045';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261217112045';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261217112045';
+import { createAdmin } from './admin.js?v=20261217112045';
+import { applyCustom } from './custom.js?v=20261217112045';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261217112045';
+import { ShoulderEvents } from './shoulder.js?v=20261217112045';
+import { Kontrollverlust } from './kontrolle.js?v=20261217112045';
+import { loadModel } from './glbcar.js?v=20261217112045';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261217112045';
+import { initCareer, migrateCareer, RunCredits, checkSpecials, selectCar } from './career.js?v=20261217112045';
+import { finishRun, refreshMissions } from './missions.js?v=20261217112045';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261217112045';
+import { createDelivery } from './delivery.js?v=20261217112045';
+import { tickUnderglow } from './underglow.js?v=20261217112045';
+import { Tacho } from './tacho.js?v=20261217112045';
+import { EventDirector, mulberry32 } from './events.js?v=20261217112045';
+import { createDuel } from './duel.js?v=20261217112045';
+import { syncPass, beginRun as passBeginRun, addRun as passAddRun } from './pass.js?v=20261217112045';
+import { Weather } from './weather.js?v=20261217112045';
+import { createUI } from './ui.js?v=20261217112045';
+import { Overlay } from './overlay.js?v=20261217112045';
+import { Skidmarks } from './skidmarks.js?v=20261217112045';
+import { Garage, carByKey } from './garage.js?v=20261217112045';
+import { Sound } from './audio.js?v=20261217112045';
+import { Music } from './music.js?v=20261217112045';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -364,10 +365,11 @@ function banner(text, win = false) {
 
 function addDot() {
   if (police.active || state.mode !== 'run' || ghostMode()) return;   // Geisterfahrer: keine Polizei
-  pol.dots = Math.min(3, pol.dots + 1);
+  const need = state.boost && state.boost.puffer ? 5 : 3;      // Battle-Pass Polizei-Puffer
+  pol.dots = Math.min(need, pol.dots + 1);
   pol.dotT = 0;
   showDots();
-  if (pol.dots >= 3) startChase();
+  if (pol.dots >= need) startChase();
 }
 
 function startChase() {
@@ -573,6 +575,12 @@ function startRun() {
   weather.startRun(seed == null ? Math.random : mulberry32(seed + 3));
   sound.play('start', { gain: 0.8 });
   if (!duel) kv.startRun();
+  // Battle-Pass-Boosts für diese Fahrt (im 1v1 nur XP/Credits)
+  state.boost = passBeginRun(save, !duel);
+  state.boosted = !!(state.boost.puffer || state.boost.start || state.boost.chance);
+  state.shieldT = 0;
+  score.boost = state.boost.start ? 1.5 : 1;
+  if (state.boosted) banner('Geboostete Runde – zählt nicht für die Bestenliste', false);
 }
 
 features.on('exit', (ex) => {
@@ -699,13 +707,28 @@ function endRun(title = 'Crash') {
   if (mode === 'geister') C.bestGhostTime = Math.max(C.bestGhostTime, Math.round(state.runT));
   const specials = checkSpecials(save);
   // 1v1-Runden zählen nicht für Rekord und Bestenliste
-  const res = duel ? { coins: credits.total, record: false, best: save.best, bestMeters: 0 } : recordRun(save, score.total, state.distance, mode, credits.total);
+  // Battle-Pass Credit-Boost: Credits dieser Fahrt doppelt
+  const crBonus = state.boost && state.boost.cr ? Math.round(credits.total) : 0;
+  if (crBonus) save.coins += crBonus;
+  const res = (duel || state.boosted) ? { coins: credits.total + crBonus, record: false, best: save.best, bestMeters: 0 } : recordRun(save, score.total, state.distance, mode, credits.total);
+  if (crBonus && !(duel || state.boosted)) res.coins += crBonus;
   // Statistik und Aufgaben verbuchen
   const missionsDone = finishRun(save, {
     meters: state.distance, score: score.total, mult: state.maxMult, playTime: state.runT, topSpeed: state.topKmh,
     counts: score.stats, nitro: state.runNitro, policeCrashed: state.runPoliceCrashed, crashed: true,
     coins: res.coins, car: save.cars.selected, mode, near: credits.near, exitsPassed: credits.exits,
   });
+  // Battle Pass: XP und Missionen dieser Fahrt
+  const cnt = score.stats, ed = evDir.runDone || {};
+  const passLines = passAddRun(save, {
+    km: state.distance / 1000, ghost: mode === 'geister', ghostKm: mode === 'geister' ? state.distance / 1000 : 0, runKm: state.distance / 1000,
+    mult: state.maxMult, nitro: state.runNitro, exits: credits.cities.size, topKmh: state.topKmh, score: score.total, coins: res.coins, runs: 1,
+    knapp: cnt.knapp || 0, haarscharf: cnt.haarscharf || 0, abgehaengt: cnt.abgehaengt || 0, windschatten: cnt.windschatten || 0, draengler: cnt.draengler || 0,
+    rechts: cnt.rechts || 0, baustelle: cnt.baustelle || 0, blitzer: cnt.blitzer || 0,
+    events: Object.values(ed).reduce((a, b) => a + b, 0), rtw: ed.rtw || 0, tunnel: ed.tunnel || 0, unwetter: ed.unwetter || 0, schwer: ed.schwer || 0,
+  }, state.boost && state.boost.xp);
+  if (crBonus) passLines.push(`Credit-Boost: +${crBonus.toLocaleString('de-DE')} CR`);
+  missionsDone.push(...passLines);
   for (const v of specials) missionsDone.push(`Sonderaufgabe ${v.name}${v.playable ? ' – freigeschaltet' : ' – erfüllt (Auto demnächst verfügbar)'}`);
   credits.dirty = false;
   state.result = {
@@ -714,7 +737,7 @@ function endRun(title = 'Crash') {
     bestKm: mode === 'geister' ? res.bestMeters / 1000 : null, labels: mode === 'geister' ? GHOST_LABELS : null,
   };
   // online melden (im Hintergrund) – die Bestenliste ist die des klassischen Modus
-  if (mode === 'klassisch' && !duel) pushScore(save, score.total, state.distance).then(() => onlineSync(save)).catch(() => {});
+  if (mode === 'klassisch' && !duel && !state.boosted) pushScore(save, score.total, state.distance).then(() => onlineSync(save)).catch(() => {});
   else onlineSync(save).catch(() => {});
   score.clearPopups();
   vib([60, 30, 120]);
@@ -803,7 +826,21 @@ function impact(e, first) {
   return true;
 }
 
+/** Battle-Pass „Zweite Chance“: einmal pro Fahrt weiterfahren */
+function secondChance(hit) {
+  if (!state.boost || !state.boost.chance || state.mode !== 'run') return false;
+  state.boost.chance = false;
+  if (hit) { const i = traffic.cars.indexOf(hit); if (i >= 0) { traffic.release(hit); traffic.cars.splice(i, 1); } }
+  player.x = laneX(Math.max(0, Math.min(2, Math.round((player.x - laneX(0)) / (laneX(1) - laneX(0))))));
+  state.shieldT = 2.5;
+  banner('Zweite Chance!', true);
+  sound.play('record', { gain: 0.6 });
+  vib(80);
+  return true;
+}
+
 function crash(hit) {
+  if (secondChance(hit)) return;
   player.crash(0, 0);
   sound.play('crash');
   sound.play('glass', { delay: 0.06, gain: 0.8 });
@@ -817,6 +854,7 @@ function crash(hit) {
 
 // Leitplanke oder Baustelle
 function crashSide(side) {
+  if (secondChance(null)) return;
   const sp = side * (2 + state.speed * 0.05);
   player.crash(sp, -side * 3);
   sound.play('crash');
@@ -1006,7 +1044,8 @@ function step(dt) {
     score.update(dt);
     if ((!state.god || state.godPolice) && !duel) updatePolice(dt);
     if (state.mode !== 'run') return;
-    if (state.god || kv.shielded) return;        // beim Schleudern ist der Raum frei: entschieden wird nur durchs Tippen
+    if (state.shieldT > 0) state.shieldT -= dt;
+    if (state.god || kv.shielded || state.shieldT > 0) return;        // beim Schleudern ist der Raum frei: entschieden wird nur durchs Tippen
     const hit = traffic.collide(player);
     if (hit && hit.special) { state.crashCause = hit.special; crash(hit); return; }
     if (hit) { state.crashCause = (hit.truck ? 'lkw' : 'auto') + (hit.changer && hit.changer.state !== 'wait' && hit.changer.state !== 'done' ? '-wechsel' : '') + (hit.exiting ? '-ausfahrt' : '') + (hit.sab ? '-draengler' : '') + (hit.changer && hit.changer.state === 'done' ? '-gewechselt' : '') + ' z' + hit.z.toFixed(1) + ' x' + (hit.x - player.x).toFixed(1); crash(hit); return; }
@@ -1060,6 +1099,7 @@ const duelUI = createDuel({
   toIdle() { if (state.mode !== 'idle') toIdle(); },
   getRun: () => ({ mode: state.mode, runT: state.runT, d: state.distance, x: player.x, speed: state.speed, score: score.total }),
   onDuelEnd() { duel = null; },
+  onMatch(won) { passAddRun(save, { km: 0, duels: 1, duelWins: won ? 1 : 0, duelLosses: won ? 0 : 1 }); writeSave(save); },
 });
 
 const frameCost = { step: 0, render: 0 };
@@ -1231,6 +1271,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 
 toIdle();
 if (window.__load) window.__load(90);
+syncPass(save).then(() => ui.refreshPass && ui.refreshPass()).catch(() => {});
 window.__booted = true;
 requestAnimationFrame(() => requestAnimationFrame(() => { if (window.__load) window.__load(100); $('#loader').classList.add('hide'); }));
 

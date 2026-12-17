@@ -1,23 +1,25 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217111201';
-import { CARS } from './garage.js?v=20261217111201';
-import { SHOP_CATS, optionOf } from './custom.js?v=20261217111201';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217111201';
-import { drawPlate } from './plates.js?v=20261217111201';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217111201';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217111201';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217111201';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217111201';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217111201';
-import { EVENTS } from './config.js?v=20261217111201';
-import { NITRO } from './config.js?v=20261217111201';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217111201';
-import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217111201';
-import { vehicleInfo } from './marken.js?v=20261217111201';
-import { createOptikUI } from './optikui.js?v=20261217111201';
-import { createGlowUI } from './glowui.js?v=20261217111201';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217111201';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217111201';
+import { ACTIONS } from './scoring.js?v=20261217112045';
+import { CARS } from './garage.js?v=20261217112045';
+import { SHOP_CATS, optionOf } from './custom.js?v=20261217112045';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217112045';
+import { drawPlate } from './plates.js?v=20261217112045';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217112045';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217112045';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217112045';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217112045';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217112045';
+import * as P from './pass.js?v=20261217112045';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217112045';
+import { EVENTS } from './config.js?v=20261217112045';
+import { NITRO } from './config.js?v=20261217112045';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217112045';
+import { VEHICLES, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217112045';
+import { vehicleInfo } from './marken.js?v=20261217112045';
+import { createOptikUI } from './optikui.js?v=20261217112045';
+import { createGlowUI } from './glowui.js?v=20261217112045';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217112045';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift } from './online.js?v=20261217112045';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -162,6 +164,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       <button data-sheet="garage">${svg('garage')}<span>Garage</span></button>
       <button data-sheet="tuning">${svg('tuning')}<span>Tuning</span></button>
       <button data-sheet="aufgaben">${svg('tasks')}<span>Aufgaben</span><i class="bdot" id="taskdot"></i></button>
+      <button data-sheet="pass">${svg('star')}<span>Pass</span><i class="bdot" id="passdot"></i></button>
       <button data-sheet="liste">${svg('liste')}<span>Bestenliste</span></button>
       <button data-sheet="profil">${svg('profile')}<span>Profil</span></button>
     </nav>`);
@@ -377,10 +380,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   }
 
   // ---------- Code einlösen: Eingabe XXXX-XXXX-XXXX-XXXX, Prüfung nur auf dem Server ----------
-  function redeemDialog() {
+  function redeemDialog(hint) {
     modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
         <div class="gic">${svg('gift', 34)}</div><h3>Code einlösen</h3>
-        <p class="gdesc">Gib deinen Geschenkcode ein, um exklusive Belohnungen zu erhalten.</p>
+        <p class="gdesc">${hint ? esc(hint) : 'Gib deinen Geschenkcode ein, um exklusive Belohnungen zu erhalten.'}</p>
         <div class="gfield"><input id="gcode" class="pin" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" maxlength="19" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Geschenkcode">
           <button class="gpaste" id="gpaste" aria-label="Aus der Zwischenablage einfügen">Einfügen</button></div>
         <p class="err" id="gmsg" role="alert"></p>
@@ -445,6 +448,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     });
   }
 
+  function refreshPass() { const d = $('#passdot'); if (d) d.classList.toggle('on', P.claimable(save) > 0); }
+
   const screens = {
     garage: {
       title: 'Garage',
@@ -498,6 +503,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             const p = st.prog, isKm = v.special.unit === 'km';
             u = `<div class="ul">${svg('star', 15)}<span>Sonderaufgabe: ${esc(v.special.task)}</span></div>${bar(p.value, p.goal)}
               <div class="us">${isKm ? `${kmTxt(p.value)} / ${kmTxt(p.goal)} km` : `${fmt(p.value)} / ${fmt(p.goal)} ${v.special.unit}`}${p.done ? ' · Aufgabe erfüllt' + (v.playable ? '' : ' – gespeichert') : ' · danach kostenlos'}</div>`;
+          } else if (v.pass && !st.owned) {
+            u = `<div class="ul">${svg('star', 15)}<span>Nur im Battle Pass · Stufe ${v.pass.tier} (${v.pass.track === 'p' ? 'Premium' : 'Gratis'})</span></div><div class="us">Nicht im Shop kaufbar – im Pass freispielen.</div>`;
           } else if (st.owned) {
             u = `<div class="ul">${svg(st.selected ? 'check' : 'key', 15)}<span>${st.selected ? 'Ausgewählt – dein Auto' : 'Im Besitz'}${favs().includes(v.key) ? ' · Favorit' : ''}</span></div>
               <div class="us">Mit diesem Auto gefahren: ${kmTxt(save.career.carMeters[v.key] || 0)} km</div>`;
@@ -517,6 +524,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           else if (st.status === 'owned') { btn.textContent = 'Fahren'; btn.classList.add('go'); }
           else if (st.status === 'buy') { btn.innerHTML = `Kaufen · ${crTxt(v.price)}`; btn.classList.add('buy'); }
           else if (st.status === 'soon') { btn.innerHTML = `${svg('clock', 18)}Demnächst verfügbar`; btn.disabled = true; }
+          else if (st.status === 'pass') { btn.innerHTML = `${svg('star', 18)}Battle Pass · Stufe ${v.pass.tier}`; btn.disabled = true; }
           else if (st.status === 'km') { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${kmTxt(st.kmLeft)} km`; btn.disabled = true; }
           else if (st.status === 'cr') { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(st.missingCr)}`; btn.disabled = true; }
           else { btn.innerHTML = `${svg('star', 18)}Sonderaufgabe`; btn.disabled = true; }
@@ -848,6 +856,66 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         });
       },
     },
+    pass: {
+      title: 'Battle Pass',
+      body() {
+        const si = P.seasonInfo(), st = P.passOf(save), lv = P.levelOf(st.xp), prem = P.isPremium(save), m = P.missionsOf(save);
+        const left = Math.max(0, si.end - Date.now()), dd = Math.floor(left / 86400000), hh = Math.floor((left % 86400000) / 3600000);
+        const icon = (r) => r.t === 'car' ? 'car' : r.t === 'cr' ? 'gift' : r.t === 'boost' ? 'flame' : r.t === 'title' ? 'profile' : r.t === 'multi' ? icon(r.list[0]) : 'star';
+        const label = (r) => r.t === 'car' ? esc(vehicleInfo(r.k).name) : r.t === 'banner' ? `Banner „${esc((BANNERS.find((b) => b.key === r.k) || {}).name || r.k)}“` : r.t === 'frame' ? `Rahmen „${esc((FRAMES.find((b) => b.key === r.k) || {}).name || r.k)}“` : r.t === 'multi' ? r.list.map(label).join(' + ') : esc(P.rewardText(r));
+        const card = (t, tr) => {
+          const r = REWARDS[t - 1][tr === 'f' ? 0 : 1], got = st.claimed[tr].includes(t), reach = lv.lvl >= t, lockP = tr === 'p' && !prem;
+          const cls = got ? 'got' : reach && !lockP ? 'can' : 'locked';
+          return `<button class="pcard ${tr === 'p' ? 'prem' : 'free'} ${cls}" data-t="${t}" data-tr="${tr}" ${cls === 'can' ? '' : 'aria-disabled="true"'}>
+            <span class="pic">${svg(got ? 'check' : lockP ? 'lock' : icon(r), 18)}</span><span class="pl">${label(r)}</span>${r.t === 'soon' || (r.t === 'multi' && r.list.some((x) => x.t === 'soon')) ? '<small>kommt mit Update</small>' : ''}</button>`;
+        };
+        const cols = Array.from({ length: PASS.tiers }, (_, i) => i + 1).map((t) => `<div class="pcol${HIGHLIGHTS.includes(t) ? ' hl' : ''}${lv.lvl + 1 === t ? ' cur' : ''}" data-col="${t}"><b class="pn">${t}</b>${card(t, 'f')}${card(t, 'p')}</div>`).join('');
+        const mrow = (it, i, daily) => { const d = P.defOf(it.id), pct = Math.round(100 * Math.min(1, it.prog / d.goal));
+          return `<div class="pm${it.done ? ' done' : ''}"><div class="pmt"><span>${esc(d.txt)}</span><b>+${d.xp} XP</b></div><div class="pbar"><i style="width:${pct}%"></i></div>
+            <div class="pms"><span>${it.done ? 'Erledigt' : `${d.agg === 'max' || d.goal >= 1000 ? Math.floor(Math.min(it.prog, d.goal)).toLocaleString('de-DE') : Math.floor(Math.min(it.prog, d.goal) * 10) / 10} / ${d.goal.toLocaleString('de-DE')}`}</span>${daily && !it.done && !m.swapped ? `<button class="dsmall" data-swap="${i}">Tauschen</button>` : ''}</div></div>`; };
+        const nd = P.nextDaily(), ndh = Math.floor(nd / 3600000), ndm = Math.floor((nd % 3600000) / 60000);
+        const bonus = P.bonusOpen(save);
+        return `<div class="scroll pass">
+          <div class="phead"><div><p class="pk">Saison 1</p><h2>${PASS.name}</h2></div><span class="ptime">${svg('clock', 14)} noch ${dd} T ${hh} Std</span></div>
+          <div class="plv"><b>${lv.lvl}</b><div class="plx"><div class="pbar big"><i style="width:${Math.round(100 * lv.into / lv.need)}%"></i></div><span>${lv.lvl >= PASS.tiers ? `Bonus: ${lv.into.toLocaleString('de-DE')} / ${lv.need.toLocaleString('de-DE')} XP` : `${lv.into.toLocaleString('de-DE')} / ${lv.need.toLocaleString('de-DE')} XP bis Stufe ${lv.lvl + 1}`}</span></div></div>
+          <div class="ptrack" id="ptrack"><div class="prow-l"><span>Gratis</span><span>Premium</span></div>${cols}</div>
+          ${bonus ? `<button class="carbtn go wide" id="pbonus">Bonus-Kiste öffnen · ${(bonus * PASS.bonusCr).toLocaleString('de-DE')} CR</button>` : ''}
+          <button class="carbtn wide ${prem ? 'own' : 'buy'}" id="pprem" ${prem ? 'disabled' : ''}>${prem ? `${svg('check', 18)}Premium aktiv` : 'Premium freischalten'}</button>
+          <h3 class="th">Missionen</h3>
+          <div class="ptabs" role="tablist"><button class="on" data-pt="d">Täglich</button><button data-pt="w">Wöchentlich</button></div>
+          <div class="pml" data-pl="d">${m.daily.map((it, i) => mrow(it, i, true)).join('')}<p class="pnote">Neue Missionen in ${ndh} Std ${ndm} Min</p></div>
+          <div class="pml" data-pl="w" hidden>${m.weekly.map((it, i) => mrow(it, i, false)).join('')}<p class="pnote">Neue Wochenmissionen montags um 4 Uhr</p></div>
+          <h3 class="th">Boosts</h3>
+          <div class="pboosts">${Object.entries(BOOSTS).map(([k, b]) => `<div class="pb"><div><b>${b.name}</b> <small>×${st.boosts[k] || 0}</small><p>${b.desc}${b.unfair ? ' · zählt nicht für die Bestenliste' : ''}</p>${st.active[k] > 0 ? `<span class="pact">aktiv · noch ${st.active[k]} ${st.active[k] === 1 ? 'Fahrt' : 'Fahrten'}</span>` : ''}</div><button class="dsmall go" data-boost="${k}" ${st.boosts[k] > 0 ? '' : 'disabled'}>Aktivieren</button></div>`).join('')}</div>
+          <h3 class="th">Titel</h3>
+          <div class="ptitles">${st.titles.length ? st.titles.map((k) => `<button class="dsmall${save.cosmetics?.title === k ? ' go' : ''}" data-title="${k}">${esc(TITLES[k])}</button>`).join('') + (save.cosmetics?.title ? '<button class="dsmall" data-title="">Kein Titel</button>' : '') : '<p class="pnote">Titel gibt es im Pass (Stufe 1, 14, 21, 30, 37, 50).</p>'}</div>
+        </div>`;
+      },
+      bind(body) {
+        const tr = body.querySelector('#ptrack');
+        const cur = tr.querySelector('.pcol.cur') || tr.querySelector(`.pcol[data-col="${PASS.tiers}"]`);
+        if (cur) tr.scrollLeft = Math.max(0, cur.offsetLeft - tr.clientWidth / 2 + cur.clientWidth / 2);
+        const re = () => { const x = tr.scrollLeft; open('pass'); const t2 = $('#ptrack'); if (t2) t2.scrollLeft = x; refreshPass(); };
+        tr.addEventListener('click', (e) => {
+          const c = e.target.closest('.pcard.can');
+          if (!c) return;
+          const r = P.claim(save, +c.dataset.t, c.dataset.tr);
+          if (!r) return;
+          writeSave(save); pushProfile(save).catch(() => {});
+          sound.play('coins', { gain: 0.6 });
+          re();
+        });
+        body.querySelector('#pbonus')?.addEventListener('click', () => { if (P.claimBonus(save)) { writeSave(save); sound.play('coins'); re(); } });
+        body.querySelector('#pprem').addEventListener('click', () => { if (!P.isPremium(save)) redeemDialog('Premium gibt es aktuell per Code. Später direkt hier über Google Play und den App Store.'); });
+        body.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => {
+          body.querySelectorAll('[data-pt]').forEach((x) => x.classList.toggle('on', x === b));
+          body.querySelectorAll('[data-pl]').forEach((x) => { x.hidden = x.dataset.pl !== b.dataset.pt; });
+        }));
+        body.querySelectorAll('[data-swap]').forEach((b) => b.addEventListener('click', () => { if (P.swapDaily(save, +b.dataset.swap)) { writeSave(save); re(); } }));
+        body.querySelectorAll('[data-boost]').forEach((b) => b.addEventListener('click', () => { if (P.activateBoost(save, b.dataset.boost)) { writeSave(save); sound.play('tap', { gain: 0.7 }); re(); } }));
+        body.querySelectorAll('[data-title]').forEach((b) => b.addEventListener('click', () => { save.cosmetics.title = b.dataset.title || null; writeSave(save); pushProfile(save).catch(() => {}); renderChip(); re(); }));
+      },
+    },
     aufgaben: {
       title: 'Aufgaben',
       body() {
@@ -1159,6 +1227,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   function refresh() {
     refreshMissions(save);
     $('#taskdot').classList.toggle('on', claimable(save) > 0 || !dailyState(save).claimed);
+    refreshPass();
     $('#ibest').textContent = fmt(bestOf(save));
     showMode();
     $('#icoins').textContent = fmt(save.coins);
@@ -1178,5 +1247,5 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   renderChip();
   const showGarage = (key) => { focusKey = key || null; open('garage'); };
-  return { onboard, renderChip, showGarage, showIdle, refresh, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
+  return { onboard, renderChip, showGarage, showIdle, refresh, refreshPass, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
 }

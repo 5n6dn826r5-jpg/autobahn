@@ -3,11 +3,11 @@
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
 import * as THREE from 'three';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261217111201';
-import { buildCar } from './cars.js?v=20261217111201';
-import { avatarMarkup } from './profile.js?v=20261217111201';
-import { framed, safeCos } from './cosmetics.js?v=20261217111201';
-import { writeSave } from './save.js?v=20261217111201';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261217112045';
+import { buildCar } from './cars.js?v=20261217112045';
+import { avatarMarkup } from './profile.js?v=20261217112045';
+import { framed, safeCos } from './cosmetics.js?v=20261217112045';
+import { writeSave } from './save.js?v=20261217112045';
 
 const ROUNDS = 3, LOST_AFTER = 10000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -276,6 +276,7 @@ export function createDuel(h) {
     C.matches1v1 = (C.matches1v1 || 0) + 1;
     if (won) C.wins1v1 = (C.wins1v1 || 0) + 1;
     writeSave(save);
+    if (h.onMatch) h.onMatch(won);      // Battle Pass: XP und Missionen
     pushProfile(save).catch(() => {});
     const opp = M.opp, w = [...M.wins];
     leave(false);

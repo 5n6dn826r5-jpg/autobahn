@@ -102,8 +102,8 @@ def cmd_create(a):
             if not key:
                 sys.exit(f"Unbekannt: {kind} '{v}'. Möglich: {', '.join(GIFT_ITEMS[kind].values())}")
             items.append(f'{kind}:{key}')
-    if not coins and not cars and not items:
-        sys.exit('Keine Belohnung angegeben (--coins, --car, --banner oder --frame).')
+    if not coins and not cars and not items and not a.pass_premium:
+        sys.exit('Keine Belohnung angegeben (--coins, --car, --banner, --frame oder --pass-premium).')
     expires = None
     if a.expires_days:
         expires = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=a.expires_days)).isoformat()
@@ -112,6 +112,8 @@ def cmd_create(a):
     rewards = {'coins': coins, 'cars': [c['id'] for c in cars]}
     if items:
         rewards['items'] = items
+    if a.pass_premium:
+        rewards['pass'] = a.pass_premium      # Battle-Pass-Premium für diese Saison (z. B. S1)
     made = []
     for _ in range(a.count):
         for attempt in range(5):           # bei (sehr unwahrscheinlicher) Dopplung neuen Code ziehen
@@ -145,7 +147,7 @@ def code_row(code):
 def describe(r):
     names = {c['id']: f"{c['echt']} ({c['fiktiv']})" for c in CARS}
     rw = r['rewards']
-    return {'belohnung': ([f"{rw.get('coins', 0):,} CR".replace(',', '.')] if rw.get('coins') else []) + [names.get(k, k) for k in rw.get('cars', [])] + list(rw.get('items', [])),
+    return {'belohnung': ([f"{rw.get('coins', 0):,} CR".replace(',', '.')] if rw.get('coins') else []) + [names.get(k, k) for k in rw.get('cars', [])] + list(rw.get('items', [])) + ([f"Battle-Pass-Premium {rw['pass']}"] if rw.get('pass') else []),
             'aktiv': r['active'], 'eingelöst': f"{r['redemptions']} von {r['max_redemptions']}", 'je Spieler einmal': r['per_player'],
             'nur Fahrer-ID': r['driver_id'], 'Ablauf': r['expires_at'], 'erstellt': r['created_at'], 'Notiz': r['note'],
             'Einlösungen': [{'Zeit': x['created_at'], 'Transaktion': x['tx'], 'enthüllt': x['revealed']} for x in r.get('autobahn_redemptions', [])]}
@@ -181,7 +183,7 @@ def cmd_cars(_):
 def main():
     p = argparse.ArgumentParser(description='Geschenkcodes für HIGHWAY OVERDOSE')
     sub = p.add_subparsers(dest='cmd', required=True)
-    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--frame', action='append')
+    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--pass-premium', dest='pass_premium', default=None); c.add_argument('--frame', action='append')
     c.add_argument('--count', type=int, default=1); c.add_argument('--expires-days', type=float); c.add_argument('--expires')
     c.add_argument('--max', type=int, default=1, help='maximale Einlösungen insgesamt (Standard 1 = weltweit einmal)')
     c.add_argument('--repeat-per-player', action='store_true', help='ein Spieler darf mehrfach einlösen (nur ausdrücklich)')

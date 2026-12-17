@@ -66,7 +66,7 @@ export class Score {
     } else {
       this.count++;
       this.comboT = COMBO_TIME;
-      m = this.mult * this.chase * this.nitro;
+      m = this.mult * this.chase * this.nitro * (this.boost || 1);   // boost: Battle-Pass Start-Multiplikator
       pts = (this.factor === 1 ? a.pts : Math.round(a.pts * this.factor / 5) * 5) * m;
     }
     this.total += pts;

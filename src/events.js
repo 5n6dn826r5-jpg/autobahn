@@ -3,10 +3,10 @@
 // Höchstens ein Event gleichzeitig (Tunnel darf zusätzlich laufen), Pause dazwischen, erste Minute frei.
 // Kein echtes Licht in der Szene (würde alle Shader neu übersetzen): Leuchten sind selbstleuchtende Flächen.
 import * as THREE from 'three';
-import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate, TRAFFIC_COLORS } from './cars.js?v=20261217111201';
-import { laneX, RAIL_INNER } from './world.js?v=20261217111201';
-import { EVENTS, TRAFFIC } from './config.js?v=20261217111201';
-import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261217111201';
+import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate, TRAFFIC_COLORS } from './cars.js?v=20261217112045';
+import { laneX, RAIL_INNER } from './world.js?v=20261217112045';
+import { EVENTS, TRAFFIC } from './config.js?v=20261217112045';
+import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261217112045';
 
 const kmh = (v) => v / 3.6;
 export function mulberry32(seed) {
@@ -492,7 +492,7 @@ export class EventDirector {
     this.pools = new Map();
     this.cur = null; this.tun = null; this.enabled = false;
     this.rnd = Math.random; this.rnd2 = Math.random;
-    this.msgQ = []; this.msgT = 0;
+    this.msgQ = []; this.msgT = 0; this.runDone = {};
     // Anzeigen: Warnschild oben, Sekundenschlaf, Regen auf der Scheibe
     const sign = document.createElement('div'); sign.id = 'evsign'; sign.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40"></svg><div><b></b><span></span></div>';
     const sleep = document.createElement('div'); sleep.id = 'evsleep'; sleep.innerHTML = '<p>Augen auf!<small>Tippe, um wach zu bleiben</small></p>';
@@ -520,6 +520,7 @@ export class EventDirector {
   /** Lauf beginnt; seed (1v1) macht Zeiten und Events für beide gleich */
   startRun({ enabled = true, seed = null } = {}) {
     this.stop();
+    this.runDone = {};                 // in dieser Fahrt abgeschlossene Events (Battle-Pass-Missionen)
     this.enabled = enabled;
     this.rnd = seed == null ? Math.random : mulberry32(seed);
     this.rnd2 = seed == null ? Math.random : mulberry32(seed ^ 0x9e3779b9);
@@ -575,7 +576,7 @@ export class EventDirector {
     }
   }
   end(ev) {
-    if (ev.ok) { const E = this.save.career.events; E[ev.key] = (E[ev.key] || 0) + 1; }
+    if (ev.ok) { const E = this.save.career.events; E[ev.key] = (E[ev.key] || 0) + 1; this.runDone[ev.key] = (this.runDone[ev.key] || 0) + 1; }
     if (ev === this.cur) { this.cur = null; this.nextT = this.runT + EVENTS.gap[0] + this.rnd() * (EVENTS.gap[1] - EVENTS.gap[0]); }
     if (ev === this.tun) { this.tun = null; this.nextTun = this.runT + EVENTS.tunnelGap[0] + this.rnd() * (EVENTS.tunnelGap[1] - EVENTS.tunnelGap[0]); }
   }

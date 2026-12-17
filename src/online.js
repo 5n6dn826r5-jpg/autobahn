@@ -2,19 +2,19 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261217111201';
-import { publicAvatar } from './profile.js?v=20261217111201';
-import { CARS } from './garage.js?v=20261217111201';
-import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261217111201';
-import { weekKey } from './missions.js?v=20261217111201';
+import { writeSave } from './save.js?v=20261217112045';
+import { publicAvatar } from './profile.js?v=20261217112045';
+import { CARS } from './garage.js?v=20261217112045';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261217112045';
+import { weekKey } from './missions.js?v=20261217112045';
 
 export const SB_URL = 'https://wzxwssutpvlzlkohkypy.supabase.co';
 export const KEY = 'sb_publishable_5T8P3V4ggpwTPR30UnQQqQ_Cacz3imq';
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261217111201';
-import { plateKey } from './platecore.js?v=20261217111201';
+export { plateKey } from './platecore.js?v=20261217112045';
+import { plateKey } from './platecore.js?v=20261217112045';
 
 export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
@@ -36,7 +36,7 @@ function publicStats(save) {
     runs: s.runs, km: Math.round(s.meters / 100) / 10, bestKm: Math.round(s.bestMeters / 100) / 10,
     escapes: s.escapes, haarscharf: s.haarscharf, topSpeed: s.topSpeed, cars: save.cars.owned.length,
     fav: fav ? fav[0] : save.cars.selected, streak: save.daily.best || 0,
-    cos: cosCurrent(save), w1v1: (save.career && save.career.wins1v1) || 0,
+    cos: { ...cosCurrent(save), t: (save.cosmetics && save.cosmetics.title) || null }, w1v1: (save.career && save.career.wins1v1) || 0,
   };
 }
 
@@ -169,6 +169,11 @@ export function applyGift(save, tx, rewards) {
   save.cosmetics ||= { banner: 'asphalt', frame: 'schlicht', gifts: [] };
   for (const x of items) if (!save.cosmetics.gifts.includes(x)) save.cosmetics.gifts.push(x);
   g.applied.push(tx);
+  if (rewards && typeof rewards.pass === 'string' && /^[A-Za-z0-9-]{1,12}$/.test(rewards.pass)) {
+    save.pass = save.pass && typeof save.pass === 'object' ? save.pass : {};
+    save.pass.premium = rewards.pass;                       // Battle-Pass-Premium (gilt für diese Saison-ID)
+    items.push(`pass:${rewards.pass}`);
+  }
   const item = { tx, coins, cars, items, at: new Date().toISOString() };
   g.pending.push(item);                                      // noch zu enthüllen (Midnight Delivery)
   writeSave(save);

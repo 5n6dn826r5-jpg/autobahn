@@ -3,14 +3,14 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
-import { find as cosFind } from './cosmetics.js?v=20261217111201';
+import { find as cosFind } from './cosmetics.js?v=20261217112045';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261217111201';
-import { loadModel } from './glbcar.js?v=20261217111201';
-import { applyCustom } from './custom.js?v=20261217111201';
-import { customFor, selOf } from './save.js?v=20261217111201';
-import { CARS } from './garage.js?v=20261217111201';
-import { vehicleInfo } from './marken.js?v=20261217111201';
+import { buildCar, setPlate } from './cars.js?v=20261217112045';
+import { loadModel } from './glbcar.js?v=20261217112045';
+import { applyCustom } from './custom.js?v=20261217112045';
+import { customFor, selOf } from './save.js?v=20261217112045';
+import { CARS } from './garage.js?v=20261217112045';
+import { vehicleInfo } from './marken.js?v=20261217112045';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound
@@ -398,7 +398,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     label();
     later(1300, summary);
   }
-  const itemName = (id) => { const [k, key] = id.split(':'); const it = cosFind(k, key); return [k === 'banner' ? 'BANNER' : 'PROFILRAHMEN', it ? it.name : key]; };
+  const itemName = (id) => { const [k, key] = id.split(':'); if (k === 'pass') return ['BATTLE PASS', `Premium ${key}`]; const it = cosFind(k, key); return [k === 'banner' ? 'BANNER' : 'PROFILRAHMEN', it ? it.name : key]; };
   const frontHTML = (r) => (r.kind === 'item'
     ? (() => { const [cat, nm] = itemName(r.id); return `<span class="dl-cat">${cat}</span><span class="dl-val car">${esc(nm)}</span><span class="dl-tier">${TIERS[r.tier].name}</span>`; })()
     : r.kind === 'coins'

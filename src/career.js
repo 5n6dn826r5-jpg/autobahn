@@ -5,9 +5,9 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261217111201';
-import { CARS } from './garage.js?v=20261217111201';
-import { writeSave } from './save.js?v=20261217111201';
+import { vehicleInfo, fullName } from './marken.js?v=20261217112045';
+import { CARS } from './garage.js?v=20261217112045';
+import { writeSave } from './save.js?v=20261217112045';
 
 /** Belohnungen in Credits */
 export const CR = {
@@ -39,35 +39,25 @@ const REGULAR = [
   ['rs3', 10, 12000],
   ['m3e46csl', 20, 20000],
   ['c63w204', 35, 35000],
-  ['gryaris', 40, 40000],
   ['supra', 45, 45000],
-  ['s15', 50, 50000],
   ['r34', 60, 60000],
   ['cls63', 75, 75000],
-  ['m1e26', 90, 90000],
   ['e60', 100, 100000],
   ['hellcat', 125, 105000],
   ['m4f82', 150, 110000],
   ['rs6', 175, 125000],
   ['gtr', 200, 140000],
-  ['m2g87', 220, 145000],
   ['m3', 230, 150000],
   ['g63', 260, 155000],
-  ['rsq8', 280, 160000],
   ['panamera', 300, 165000],
   ['m5f90', 350, 185000],
   ['gt63', 400, 205000],
   ['c8', 450, 210000],
-  ['slsblack', 425, 215000],
   ['urus', 500, 225000],
   ['r8', 575, 245000],
-  ['f40', 600, 260000],
   ['gt3rs', 650, 280000],
-  ['mcl750', 700, 300000],
   ['f812', 750, 330000],
-  ['sf90', 800, 360000],
   ['aventador', 850, 400000],
-  ['revuelto', 900, 450000],
   ['chiron', 1000, 570000],
   ['jesko', 1250, 750000],
 ];
@@ -88,8 +78,12 @@ const MODEL = new Map(CARS.filter((c) => c.model).map((c) => [c.key, c]));
 /** komplette Garage: reguläre Autos, dann Sonderfahrzeuge; vorhandene Autos, die in keiner Liste stehen, hinten */
 // Jedes Fahrzeug: interne ID, Name, Hersteller, Modell, Logos und Performance-Abteilung (marken.js),
 // technische Daten (car aus garage.js, nur bei eingebauten Modellen), Preis, Kilometer-Freischaltung oder Sonderaufgabe
+// Battle-Pass-Autos (Saison 1): nicht im Shop, nur über den Pass (Stufe, Spur f = gratis, p = premium). Gekaufte bleiben im Besitz.
+export const PASS_CARS = { gryaris: [5, 'f'], s15: [5, 'p'], m1e26: [10, 'p'], m2g87: [18, 'f'], slsblack: [18, 'p'], rsq8: [25, 'f'], f40: [25, 'p'], mcl750: [30, 'p'], sf90: [40, 'p'], revuelto: [50, 'p'] };
+
 export const VEHICLES = [
   ...REGULAR.map(([key, km, price]) => ({ key, km, price, special: null })),
+  ...Object.entries(PASS_CARS).map(([key, [tier, track]]) => ({ key, km: 0, price: 0, special: null, pass: { tier, track } })),
   ...SPECIAL.map((s) => ({ key: s.key, km: 0, price: 0, special: s })),
 ];
 for (const c of CARS) if (!VEHICLES.some((v) => v.key === c.key)) VEHICLES.push({ key: c.key, km: 0, price: c.price, special: null });
@@ -172,6 +166,7 @@ export function carState(save, key) {
   else if (selected) status = 'selected';
   else if (owned) status = 'owned';
   else if (v.special) status = prog.done ? 'free' : 'task';
+  else if (v.pass) status = 'pass';
   else if (!kmOk) status = 'km';
   else if (missingCr > 0) status = 'cr';
   else status = 'buy';
@@ -181,7 +176,7 @@ export function carState(save, key) {
 /** Kauf (erst nach Bestätigung aufrufen). Platzhalter und nicht freigeschaltete Autos: nichts passiert. */
 export function buyCar(save, key) {
   const s = carState(save, key);
-  if (!s.v.playable || s.owned || s.v.special || !s.kmOk || save.coins < s.v.price) return false;
+  if (!s.v.playable || s.owned || s.v.special || s.v.pass || !s.kmOk || save.coins < s.v.price) return false;
   save.coins -= s.v.price; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + s.v.price;
   save.cars.owned.push(key);
   writeSave(save);
