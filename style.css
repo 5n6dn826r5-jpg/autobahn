@@ -2130,3 +2130,81 @@ body:has(#pchip:not([hidden])) #title { padding-top: 104px; }
 .hornbtn .smdot { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c), inset 0 0 0 1px rgba(255,255,255,.4); flex: none; }
 .burnrow { width: 100%; margin-top: 8px; padding: 8px 0 0; }
 .burnrow span { font-size: 17px !important; }
+
+/* ================================================================ Battle-Pass-Bilder (passicons.js) */
+.pass .pcard .pic, .pdart .pic { display: block; width: 56px; height: 50px; border-radius: 12px; color: inherit; box-shadow: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--rc) 42%, transparent), color-mix(in srgb, var(--rc) 10%, transparent) 70%, transparent); }
+.pass .pcol.hl .pcard .pic { width: 80px; height: 70px; }
+.pass .pcard.r-leg .pic { background: radial-gradient(closest-side, color-mix(in srgb, var(--rc) 60%, transparent), color-mix(in srgb, #ff2438 18%, transparent) 70%, transparent); }
+svg.pi { display: block; width: 100%; height: 100%; overflow: visible; }
+svg.pi .pit { font-family: var(--cond); font-style: italic; font-weight: 800; }
+svg.pi * { transform-box: fill-box; transform-origin: center; }
+.pass .pcard small { display: block; }
+/* Titel: Namensschild wie unter dem Fahrernamen */
+.ptplate { display: grid; place-items: center; min-height: 40px; max-width: 100%; padding: 4px 8px; border-radius: 4px; background: linear-gradient(180deg, #1d2026, #0d0e11); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rc, #ff2438) 55%, transparent), 0 2px 6px rgba(0,0,0,.5); clip-path: var(--ho-shape); }
+.ptplate b { font: italic 800 13px/1.05 var(--cond); color: #ff5a52; text-transform: uppercase; letter-spacing: .03em; text-align: center; }
+.pass .pcol.hl .ptplate b { font-size: 15px; }
+/* Banner und Rahmen: echte Vorschau */
+.pbanner { display: block; width: 86%; height: 38px; border-radius: 5px; background: var(--bn, #22252b); background-size: cover; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.5); }
+.pass .pcol.hl .pbanner { height: 50px; }
+.pframe { display: grid; place-items: center; transform: scale(1.25); margin: 6px 0; }
+.pass .pcol.hl .pframe { transform: scale(1.6); margin: 12px 0; }
+canvas.pplate { width: 92%; height: auto; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.pcorner { position: absolute; top: 6px; left: 6px; padding: 2px 5px; border-radius: 3px; font: 800 10.5px var(--cond); color: #0a0b0d; background: #F2B530; z-index: 1; }
+/* Detailansicht */
+.pdetail { text-align: center; }
+.pdetail .pdart { position: relative; display: grid; place-items: center; width: 190px; height: 150px; margin: 0 auto 6px; border-radius: 16px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--rc) 35%, transparent), transparent); }
+.pdetail .pdart .pic { width: 150px; height: 130px; background: none; }
+.pdetail .pdart .pimg { max-width: 190px; max-height: 120px; }
+.pdetail .pdart .ptplate b { font-size: 20px; }
+.pdetail .pdart .pbanner { width: 180px; height: 70px; }
+.pdetail .pdart .pframe { transform: scale(2.2); }
+.pdetail .pdart canvas.pplate { width: 180px; }
+.pdetail .pdrar { margin: 0; font: 800 12px var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--rc); }
+.pdetail h3 { margin: 2px 0 6px; font: italic 800 24px/1.05 var(--cond); text-transform: uppercase; }
+.pdetail .pdstate { font: 700 14px var(--cond); color: #c9ccd2; margin: 4px 0 10px; }
+.pdetail .carbtn { margin-top: 6px; }
+
+/* Bewegung: nur auf sichtbaren Karten und in der Detailansicht */
+@keyframes piUp { 50% { transform: translateY(-3px); } }
+@keyframes piBlink { 50% { opacity: .35; } }
+@keyframes piBeat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1.02); } 42% { transform: scale(1.09); } }
+@keyframes piWave { 0%, 100% { opacity: .15; } 40% { opacity: 1; } }
+@keyframes piNote { 50% { transform: translateY(-4px) rotate(-6deg); } }
+@keyframes piFlame { 0%, 100% { transform: scaleY(1) scaleX(1); } 30% { transform: scaleY(1.12) scaleX(.94); } 60% { transform: scaleY(.9) scaleX(1.05); } }
+@keyframes piBang { 0%, 55%, 100% { transform: scale(.2); opacity: 0; } 62% { transform: scale(1.1); opacity: 1; } 75% { transform: scale(.9); opacity: .6; } }
+@keyframes piPuff { 0% { transform: translate(0, 0) scale(.8); opacity: .8; } 100% { transform: translate(8px, -10px) scale(1.35); opacity: 0; } }
+@keyframes ugPulse { 0%, 100% { opacity: .3; } 8% { opacity: 1; } 20% { opacity: .45; } 28% { opacity: .95; } 50% { opacity: .35; } }
+@keyframes ugFade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes ugGlut { 0%, 100% { opacity: .9; } 17% { opacity: .55; } 33% { opacity: 1; } 51% { opacity: .62; } 70% { opacity: .95; } 86% { opacity: .5; } }
+@keyframes ugPolA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes ugPolB { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes ugCalm { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.ug .g2 { opacity: 0; }
+.ug.m-cycle .g2, .ug.m-glut .g2 { opacity: .5; }
+.ug.m-police .g2 { opacity: 0; }
+:is(.pcol.vis, .pdart.vis) .pi .up { animation: piUp 1.6s ease-in-out infinite; }
+:is(.pcol.vis, .pdart.vis) .pi .blink, :is(.pcol.vis, .pdart.vis) .pi .go { animation: piBlink 1.1s ease-in-out infinite; }
+:is(.pcol.vis, .pdart.vis) .pi .beat { animation: piBeat 1.4s ease-in-out infinite; }
+:is(.pcol.vis, .pdart.vis) .pi .wv { animation: piWave 1.2s ease-in-out infinite; }
+:is(.pcol.vis, .pdart.vis) .pi .w1 { animation-delay: .2s; } :is(.pcol.vis, .pdart.vis) .pi .w2 { animation-delay: .4s; }
+:is(.pcol.vis, .pdart.vis) .pi .note { animation: piNote 1.3s ease-in-out infinite; } :is(.pcol.vis, .pdart.vis) .pi .n2 { animation-delay: .35s; }
+:is(.pcol.vis, .pdart.vis) .pi .flm { animation: piFlame .45s ease-in-out infinite; transform-origin: 50% 100%; }
+:is(.pcol.vis, .pdart.vis) .pi .bang { animation: piBang 1.6s ease-out infinite; }
+:is(.pcol.vis, .pdart.vis) .pi .spk { animation: piBlink .8s steps(2) infinite; }
+:is(.pcol.vis, .pdart.vis) .pi .pf { animation: piPuff 1.8s ease-out infinite; }
+:is(.pcol.vis, .pdart.vis) .pi .p1 { animation-delay: .45s; } :is(.pcol.vis, .pdart.vis) .pi .p2 { animation-delay: .9s; } :is(.pcol.vis, .pdart.vis) .pi .p3 { animation-delay: 1.35s; }
+:is(.pcol.vis, .pdart.vis) .ug.m-pulse .g1 { animation: ugPulse .91s ease-out infinite; }
+:is(.pcol.vis, .pdart.vis) .ug.m-cycle .g2 { animation: ugFade 4.5s ease-in-out infinite; }
+:is(.pcol.vis, .pdart.vis) .ug.m-glut .g1 { animation: ugGlut 1.3s linear infinite; }
+:is(.pcol.vis, .pdart.vis) .ug.m-glut .g2 { animation: ugGlut 1.7s linear infinite reverse; }
+:is(.pcol.vis, .pdart.vis) .ug.m-police .g1 { animation: ugPolA .9s steps(1) infinite; }
+:is(.pcol.vis, .pdart.vis) .ug.m-police .g2 { animation: ugPolB .9s steps(1) infinite; }
+:is(.pcol.vis, .pdart.vis) .ug.m-nightblue .g1 { animation: ugCalm 4.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pi *, .pi .ug * { animation: none !important; } }
+/* Kiste */
+.pass .pchest .pci { width: 54px; height: 48px; background: none; }
+.ptplate { max-width: 94%; }
+.ptplate b { font-size: 12px; overflow-wrap: anywhere; hyphens: auto; }
+.pass .pcol.hl .ptplate b { font-size: 14px; }

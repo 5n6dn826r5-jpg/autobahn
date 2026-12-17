@@ -1,8 +1,8 @@
 // Battle Pass: Saison, XP, Stufen, Belohnungen, Missionen und Boosts. Zahlen in pass-config.js.
 // Spielstand: save.pass (neuer Schlüssel im Spielstand, alte Spielstände bekommen ihn beim Laden).
-import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261217125244';
-import { EVENTS } from './config.js?v=20261217125244';
-import { rpc } from './online.js?v=20261217125244';
+import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261217125822';
+import { EVENTS } from './config.js?v=20261217125822';
+import { rpc } from './online.js?v=20261217125822';
 
 const DAY = 86400000;
 let season = null;                // { id, start (ms), end (ms) } – vom Server oder Fallback

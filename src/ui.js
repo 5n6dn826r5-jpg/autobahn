@@ -1,30 +1,31 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217125244';
-import { CARS } from './garage.js?v=20261217125244';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217125244';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217125244';
-import { drawPlate } from './plates.js?v=20261217125244';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217125244';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217125244';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217125244';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217125244';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217125244';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217125244';
-import { PASS_PAINTS } from './optik.js?v=20261217125244';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217125244';
-import { PLATE_FRAMES } from './plateframe.js?v=20261217125244';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217125244';
-import * as P from './pass.js?v=20261217125244';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217125244';
-import { EVENTS } from './config.js?v=20261217125244';
-import { NITRO } from './config.js?v=20261217125244';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217125244';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217125244';
-import { vehicleInfo } from './marken.js?v=20261217125244';
-import { createOptikUI } from './optikui.js?v=20261217125244';
-import { createGlowUI } from './glowui.js?v=20261217125244';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217125244';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217125244';
+import { ACTIONS } from './scoring.js?v=20261217125822';
+import { CARS } from './garage.js?v=20261217125822';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217125822';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217125822';
+import { drawPlate } from './plates.js?v=20261217125822';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217125822';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217125822';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261217125822';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217125822';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217125822';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217125822';
+import { PASS_PAINTS } from './optik.js?v=20261217125822';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217125822';
+import { PLATE_FRAMES } from './plateframe.js?v=20261217125822';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261217125822';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217125822';
+import * as P from './pass.js?v=20261217125822';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217125822';
+import { EVENTS } from './config.js?v=20261217125822';
+import { NITRO } from './config.js?v=20261217125822';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217125822';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217125822';
+import { vehicleInfo } from './marken.js?v=20261217125822';
+import { createOptikUI } from './optikui.js?v=20261217125822';
+import { createGlowUI } from './glowui.js?v=20261217125822';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217125822';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217125822';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -510,6 +511,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     if (r.t === 'multi') return r.list.map(labelOfR).join(' + ');
     return P.rewardText(r);
   }
+  const artOpts = { avatar: (n, a, c) => avatar(n, a, c), framed: (h, f, c) => framed(h, f, c), carImg: (k) => carImg(k), esc: (x) => esc(x) };
   const shortOfR = (r) => (r.t === 'cr' ? `+${r.n.toLocaleString('de-DE')} CR` : r.t === 'multi' ? r.list.map(shortOfR).join(' · ') : labelOfR(r));
   const MICON = { km: 'car', exits: 'car', rechts: 'car', tunnel: 'car', baustelle: 'car', unwetter: 'smoke', schwer: 'car', knapp: 'flame', haarscharf: 'flame', draengler: 'flame', windschatten: 'flame', nitro: 'flame',
     abgehaengt: 'siren', blitzer: 'siren', rtw: 'siren', coins: 'gift', score: 'star', mult: 'star', events: 'star', duels: 'profile', runs: 'flag', days: 'clock', dailies: 'clock' };
@@ -987,14 +989,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         const card = (t, tr) => {
           const r = REWARDS[t - 1][tr === 'f' ? 0 : 1], got = st.claimed[tr].includes(t), reach = lv.lvl >= t, lockP = tr === 'p' && !prem;
           const cls = got ? 'got' : reach && !lockP ? 'can' : 'locked', rar = rarOf(r, t), carK = carOfR(r);
-          const vis = carK ? `<img class="pimg" src="${carImg(carK)}" alt="" loading="lazy" decoding="async">`
-            : r.t === 'cr' ? `<span class="pcr"><b>${r.n.toLocaleString('de-DE')}</b>CR</span>`
-            : r.t === 'soon' && PASS_PAINTS[r.k] ? `<span class="pic pswatch fin-${PASS_PAINTS[r.k].fx.finish}" style="--c:#${PASS_PAINTS[r.k].fx.hex.toString(16).padStart(6, '0')};--p:#${PASS_PAINTS[r.k].fx.pearl.toString(16).padStart(6, '0')}"></span>`
-            : `<span class="pic">${svg(iconOfR(r), HIGHLIGHTS.includes(t) ? 30 : 22)}</span>`;
+          const vis = rewardArt(r, artOpts);
+          const runs = r.t === 'boost' ? `<small>${BOOSTS[r.k].runs} ${BOOSTS[r.k].runs === 1 ? 'Fahrt' : 'Fahrten'}</small>` : '';
           const isSoon = (x) => x.t === 'soon' && !PASS_PAINTS[x.k] && !/^(horn|ug|smoke|exhaust|plate)_/.test(x.k) && x.k !== 'start_burnout';   // fertig: Lacke, Hupen, Unterboden, Qualm, Auspuff, Burnout
           const soon = isSoon(r) || (r.t === 'multi' && r.list.some(isSoon));
           return `<button class="pcard r-${rar} ${tr === 'p' ? 'prem' : 'free'} ${cls}" data-t="${t}" data-tr="${tr}" data-rar="${rar}" ${cls === 'can' ? '' : 'aria-disabled="true"'} aria-label="Stufe ${t} ${tr === 'p' ? 'Premium' : 'Gratis'}: ${esc(labelOfR(r))}">
-            ${vis}<span class="pl">${r.t === 'cr' ? '' : esc(labelOfR(r))}</span>${soon && cls !== 'can' ? '<small>kommt mit Update</small>' : ''}
+            ${vis}<span class="pl">${r.t === 'title' ? 'Titel' : r.t === 'cr' ? `${r.n.toLocaleString('de-DE')} CR` : esc(labelOfR(r))}</span>${runs}${soon && cls !== 'can' ? '<small>kommt mit Update</small>' : ''}
             ${cls === 'can' ? '<span class="pget">Abholen</span>' : ''}${got ? `<span class="pbadge ok">${svg('check', 14)}</span>` : ''}${cls === 'locked' && lockP ? `<span class="pbadge lk">${svg('lock', 14)}</span>` : ''}</button>`;
         };
         const cols = Array.from({ length: PASS.tiers }, (_, i) => i + 1).map((t) => `<div class="pcol${HIGHLIGHTS.includes(t) ? ' hl' : ''}${lv.lvl >= t ? ' reached' : ''}${lv.lvl + 1 === t ? ' cur' : ''}" data-col="${t}">
@@ -1031,7 +1031,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               <span class="plh">${lv.lvl >= PASS.tiers ? `Alle ${PASS.bonusEvery.toLocaleString('de-DE')} XP eine Bonus-Kiste mit ${PASS.bonusCr.toLocaleString('de-DE')} CR` : `Noch ${(lv.need - lv.into).toLocaleString('de-DE')} XP bis zur nächsten Belohnung`}</span></div>
           </div>
           <div class="ptrack" id="ptrack"><div class="prow-l"><span></span><span>Gratis</span><span>${svg('star', 12)}Premium</span></div>${cols}</div>
-          ${bonus ? `<button class="pchest" id="pbonus"><span class="pci">${svg('gift', 26)}</span><span><b>Bonus-Kiste${bonus > 1 ? `n ×${bonus}` : ''}</b><small>${(bonus * PASS.bonusCr).toLocaleString('de-DE')} CR warten auf dich</small></span><span class="pget">Öffnen</span></button>` : ''}
+          ${bonus ? `<button class="pchest" id="pbonus"><span class="pci">${chestIcon()}</span><span><b>Bonus-Kiste${bonus > 1 ? `n ×${bonus}` : ''}</b><small>${(bonus * PASS.bonusCr).toLocaleString('de-DE')} CR warten auf dich</small></span><span class="pget">Öffnen</span></button>` : ''}
           ${prem ? '' : `<div class="ppremium">
             <button class="pprembtn" id="pprem"><span><b>Premium freischalten</b><small>Per Geschenkcode</small></span>${svg('star', 22)}</button>
             <div class="pprev">${premCars.map((k) => `<img src="${carImg(k)}" alt="${esc(vehicleInfo(k).name)}" loading="lazy" decoding="async">`).join('')}</div>
@@ -1062,7 +1062,33 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('vis', e.isIntersecting)), { root: tr, rootMargin: '0px 40px' });
           tr.querySelectorAll('.pcol').forEach((c) => io.observe(c));
         }
+        ensureDefs();
+        // Kennzeichen-Rahmen: echte Mini-Vorschau mit dem Kennzeichen-Renderer
+        const demo = { iso: 'DE', f: { code: 'GE', letters: 'HO', number: '2026' }, rear: 'std', front: 'std' };
+        body.querySelectorAll('canvas[data-plate]').forEach((c) => drawPlate(c, { ...demo, frame: c.dataset.plate }));
         const re = () => { passScroll = tr.scrollLeft; open('pass'); refreshPass(); };
+        // Detailansicht (nicht abholbare Karten): großes Bild, Seltenheit, Wirkung; Hupen spielen ab
+        const hornOf = (r) => (r.t === 'soon' && /^horn_/.test(r.k) ? r.k : r.t === 'multi' ? (r.list.find((x) => x.t === 'soon' && /^horn_/.test(x.k)) || {}).k : null);
+        const detail = (t, track) => {
+          const st = P.passOf(save), lv = P.levelOf(st.xp);
+          const r = REWARDS[t - 1][track === 'f' ? 0 : 1], rar = rarOf(r, t), got = st.claimed[track].includes(t);
+          const hk = hornOf(r);
+          if (hk) sound.play(hornSound(hk), { gain: 0.9 });
+          const state = got ? 'Abgeholt' : track === 'p' && !P.isPremium(save) ? `Premium · ab Stufe ${t}` : lv.lvl >= t ? 'Bereit zum Abholen' : `Ab Stufe ${t}`;
+          modal(`<div class="pdetail r-${rar}" style="--rc:${RC[rar]}"><div class="pdart vis">${rewardArt(r, artOpts)}</div>
+            <p class="pdrar">${RN[rar]} · Stufe ${t} · ${track === 'p' ? 'Premium' : 'Gratis'}</p><h3>${esc(labelOfR(r))}</h3><p class="note">${esc(rewardInfo(r))}</p>
+            <p class="pdstate">${state}</p>${hk ? '<button class="carbtn wide" data-hplay>Nochmal anhören</button>' : ''}<button class="carbtn go wide" data-close>Schließen</button></div>`, (m) => {
+            m.querySelectorAll('canvas[data-plate]').forEach((c) => drawPlate(c, { ...demo, frame: c.dataset.plate }));
+            const hp = m.querySelector('[data-hplay]');
+            if (hp) hp.addEventListener('click', () => sound.play(hornSound(hk), { gain: 0.9 }));
+          });
+        };
+        tr.addEventListener('click', (e) => {
+          const c = e.target.closest('.pcard');
+          if (!c || c.classList.contains('can')) return;
+          sound.play('tap', { gain: 0.35 });
+          detail(+c.dataset.t, c.dataset.tr);
+        });
         let busy = false;
         tr.addEventListener('click', async (e) => {
           const c = e.target.closest('.pcard.can');
