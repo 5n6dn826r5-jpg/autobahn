@@ -1749,3 +1749,6 @@ li.lbbn.bn-asphalt { background: none !important; }
 .dtile .dbtns { display: flex; gap: 4px; margin-top: 4px; }
 .dtile .dbtns .dsmall { height: 28px; padding: 0 8px; font-size: 13px; }
 .thsub { font-size: 13px; color: #9ea4ab; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.fr { padding: 4px; }
+.cprev.fprev .fr { padding: 5px; }
+.cprev.fprev .av { box-shadow: none; }
