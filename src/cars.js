@@ -1,10 +1,10 @@
 // Autos aus Seitenprofilen: Karosserie mit runden Kanten und Radläufen, Glaskabine,
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
-import { drawPlateFrame } from './plateframe.js?v=20261218034019';
+import { drawPlateFrame } from './plateframe.js?v=20261218043924';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261218034019';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261218034019';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261218043924';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261218043924';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -28,10 +28,10 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261218034019';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261218034019';
-import { randomPlate } from './plates.js?v=20261218034019';
-import { drawPlateSide, whenReady, normalizePlate, profileSync } from './platecore.js?v=20261218034019';
+import { buildBody } from './carbody.js?v=20261218043924';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261218043924';
+import { randomPlate } from './plates.js?v=20261218043924';
+import { drawPlateSide, whenReady, normalizePlate, profileSync } from './platecore.js?v=20261218043924';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -89,75 +89,8 @@ export const CAR_TYPES = {
   e60:       { len: 4.84, wid: 1.85, h: 1.47, clear: 0.15, nose: 0.64, hood: 0.81, beltF: 0.9,  beltR: 0.97, cowl: -1.0, roofF: -0.22, roofR: 0.98, deck: 1.55, trunk: 1.03, wf: -1.45, wr: 1.44, wheel: 0.33, taper: 0.58, tail: 'l',    rs: 0.06, spokes: 5,  flares: false, extras: 'e60' , archGap: 0.045, inset: 0.095 },
 };
 
-// Profil in eine Geometrie mit Breite W extrudieren (x quer, zentriert)
-function extrudeProfile(shape, W, bevel) {
-  const t = bevel ? bevel.t : 0;
-  const g = new THREE.ExtrudeGeometry(shape, {
-    depth: Math.max(0.01, W - 2 * t),
-    bevelEnabled: !!bevel,
-    bevelThickness: t,
-    bevelSize: bevel ? bevel.s : 0,
-    bevelSegments: bevel ? 3 : 0,
-    curveSegments: 10,
-  });
-  // Shape-x -> Welt-z, Extrusionsrichtung -> Welt-x
-  g.rotateY(-Math.PI / 2);
-  g.computeBoundingBox();
-  const bb = g.boundingBox;
-  g.translate(-(bb.min.x + bb.max.x) / 2, 0, 0);
-  return g;
-}
 
-function lowerBodyShape(t) {
-  const L = t.len, s = new THREE.Shape();
-  const zf = -L / 2, zr = L / 2;
-  const arch = t.wheel + (t.archGap ?? 0.08), archY = t.wheel - 0.02;
-  s.moveTo(zf + 0.18, t.clear);
-  // vorderer Radlauf
-  s.lineTo(t.wf - arch, t.clear);
-  s.lineTo(t.wf - arch, archY);
-  s.absarc(t.wf, archY, arch, Math.PI, 0, true);
-  s.lineTo(t.wf + arch, t.clear);
-  // hinterer Radlauf
-  s.lineTo(t.wr - arch, t.clear);
-  s.lineTo(t.wr - arch, archY);
-  s.absarc(t.wr, archY, arch, Math.PI, 0, true);
-  s.lineTo(t.wr + arch, t.clear);
-  s.lineTo(zr - 0.16, t.clear);
-  // Heck: unten senkrecht, oben nach vorn geneigt
-  s.quadraticCurveTo(zr, t.clear, zr, t.clear + 0.16);
-  const top = t.trunk || t.beltR;
-  const kink = top - 0.34;
-  s.lineTo(zr, kink);
-  s.quadraticCurveTo(zr, kink + 0.12, zr - t.rs * 0.6, top - 0.1);
-  s.quadraticCurveTo(zr - t.rs, top, zr - t.rs - 0.12, top);
-  if (t.trunk) s.lineTo(t.deck, t.beltR);
-  // Gürtellinie nach vorn, Motorhaube abfallend
-  s.lineTo(t.cowl, t.beltF);
-  s.quadraticCurveTo(zf + 0.6, t.hood + 0.02, zf + 0.18, t.hood - 0.04);
-  s.quadraticCurveTo(zf, t.nose + 0.02, zf, t.nose - 0.12);
-  s.lineTo(zf, t.clear + 0.18);
-  s.quadraticCurveTo(zf, t.clear, zf + 0.18, t.clear);
-  return s;
-}
 
-// Kabine: Frontscheibe, Dach, Heckscheibe – mit runden Übergängen
-function cabinShape(t) {
-  const s = new THREE.Shape();
-  const yb0 = t.beltF - 0.03, yb1 = t.beltR - 0.03;
-  const H = t.h;
-  const r = 0.16;
-  const fz = t.roofF - (t.roofF - t.cowl) * (r / (H - yb0));
-  const rz = t.roofR + (t.deck - t.roofR) * (r / (H - yb1));
-  s.moveTo(t.cowl, yb0);
-  s.lineTo(fz, H - r);
-  s.quadraticCurveTo(t.roofF, H, t.roofF + 0.25, H);
-  s.lineTo(t.roofR - 0.2, H);
-  s.quadraticCurveTo(t.roofR, H, rz, H - r);
-  s.lineTo(t.deck, yb1);
-  s.lineTo(t.cowl, yb0);
-  return s;
-}
 
 function halfWidthAt(t, halfBelt, y) {
   const yb = (t.beltF + t.beltR) / 2;
@@ -165,37 +98,7 @@ function halfWidthAt(t, halfBelt, y) {
   return halfBelt * (1 - k * (1 - t.taper) * 0.5);
 }
 
-// x-Verjüngung der Kabine nach oben
-function taperCabin(g, t, halfBelt) {
-  const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const y = p.getY(i);
-    p.setX(i, (p.getX(i) / halfBelt) * halfWidthAt(t, halfBelt, y));
-  }
-  g.computeVertexNormals();
-}
 
-// flaches Teil auf der schrägen Kabinenseite (Säulen)
-function sidePanel(t, halfBelt, poly, side, out = 0.012) {
-  const shape = new THREE.Shape(poly.map(([z, y]) => new THREE.Vector2(z, y)));
-  const g = new THREE.ShapeGeometry(shape).toNonIndexed();
-  const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const z = p.getX(i), y = p.getY(i);
-    p.setXYZ(i, side * (halfWidthAt(t, halfBelt, y) + out), y, z);
-  }
-  // Dreiecke so drehen, dass die Vorderseite nach außen zeigt
-  g.computeVertexNormals();
-  if (g.attributes.normal.getX(0) * side < 0) {
-    for (let i = 0; i < p.count; i += 3) {
-      const ax = p.getX(i + 1), ay = p.getY(i + 1), az = p.getZ(i + 1);
-      p.setXYZ(i + 1, p.getX(i + 2), p.getY(i + 2), p.getZ(i + 2));
-      p.setXYZ(i + 2, ax, ay, az);
-    }
-    g.computeVertexNormals();
-  }
-  return g;
-}
 
 function wheelGeometries(t) {
   const r = t.wheel, w = 0.23;
@@ -231,7 +134,6 @@ const tube = (r, len, x, y, z, seg = 14) => new THREE.CylinderGeometry(r, r, len
 
 // Rückleuchten: Leiste, schmal, Y-Form, L-Form
 function tailVariant(t, W, sx, hw, tailY, tz0, tilt, add, tzAt) {
-  const tz = tz0;
   // waagrechte Leiste in Stücken, die der runden Heckfläche folgen
   const hbar = (mat, w, h, d, y, dz) => {
     const n = 9, sw = w / n;
@@ -486,7 +388,6 @@ function buildTemplate(typeName) {
   add('plate', plate);
 
   const tailY = top - (t.tail === 'wide' ? 0.09 : 0.12);
-  const tz = rearZ(tailY);
   const tilt = 0;
   for (const sx of [-1, 1]) {
     const hw = halfAt(tailY);

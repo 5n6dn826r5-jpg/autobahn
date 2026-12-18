@@ -154,10 +154,11 @@ export const RIVALS = [
     id: 'overdose', place: 1, name: 'OVERDOSE', car: 'jesko', loaner: 'chiron', raceNitro: 3, boss: true, phases: true,
     paint: { name: 'OVERDOSE Black', fx: { hex: 0x0b0b0d, finish: 'perl', pearl: 0xff2438, amt: 1 } },
     emblem: { c1: '#0b0b0d', c2: '#ff2438', glyph: 'OD' },
-    // Leihauto Royale ist auf 15 km rund 8,8 s langsamer als der Ragnar: OVERDOSE fährt deshalb gedrosselt (0,973) und
-    // macht seltene Fehler. Gemessen (fehlerfreie Fahrt, ohne Nitro): OVERDOSE verliert im Verkehr ~4 s gegenüber seiner Kurve.
-    // Mit 0,973 ist er ohne Nitro knapp vorn – mit gutem Nitro (3 Kanister gestellt, ~2,5 s) gewinnst du knapp.
-    diff: { pace: 0.973, react: 0.3, err: 0.03, crash: 0.01, accel: 1.0 },
+    // Leihauto Royale ist auf 15 km rund 8,8 s langsamer als der Ragnar: OVERDOSE fährt deshalb gedrosselt und macht
+    // seltene Fehler. Gemessen (fehlerfreie Fahrt, ohne Nitro, je ein Rennen): mit 0,973 hast du 1,8 s bzw. 2,1 s gewonnen,
+    // OVERDOSE verlor im Verkehr 6,6–6,9 s. Mit 0,99 (~3 s schneller) ist er ohne Nitro rund 1 s vorn –
+    // mit gutem Nitro-Timing (3 Kanister gestellt, ~2 s) gewinnst du knapp.
+    diff: { pace: 0.99, react: 0.3, err: 0.03, crash: 0.01, accel: 1.0 },
     ruf: 30000, task: { kind: 'meister', goal: 3, label: '× Combo-Meister' },
     special: 'Rennen in 3 Phasen: dichter Verkehr → Polizei → Unwetter. 3 Nitro für das Rennen gestellt.',
     reward: { coins: 50000, xp: 1500, ruf: 1500 }, title: 'OVERDOSE-Bezwinger',

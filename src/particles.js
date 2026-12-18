@@ -107,7 +107,7 @@ export class Particles {
     const nD = Math.floor(8 + strength * 22);
     for (let i = 0; i < nD; i++) {
       const kind = Math.random();
-      const mat = kind < 0.45 ? paintMat : kind < 0.7 ? this.darkMat : kind < 0.88 ? this.glassMat : this.redMat;
+      const mat = kind < 0.45 && paintMat ? paintMat : kind < 0.7 ? this.darkMat : kind < 0.88 ? this.glassMat : this.redMat;
       const m = new THREE.Mesh(this.debrisGeo[Math.floor(Math.random() * 3)], mat);
       m.castShadow = true;
       const s = 0.6 + Math.random() * 1.2;

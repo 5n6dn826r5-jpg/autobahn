@@ -2,7 +2,6 @@
 // Ein einziges SVG; pro Bild werden nur Nadel, Bogen und Zahl geändert.
 // HUD-Regeln nach dem Skill „game-ui-frontend“ (openai/plugins, MIT): kompakt am Rand, Mitte und Auto frei.
 
-const NS = 'http://www.w3.org/2000/svg';
 const C = 100;                    // Mittelpunkt im viewBox 0..200
 const A0 = 140, SWEEP = 260;      // Skala von 140° (unten links) im Uhrzeigersinn über 260°
 const rad = (d) => (d * Math.PI) / 180;

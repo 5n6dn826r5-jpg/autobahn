@@ -4,9 +4,9 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { RIVALS } from './rivals-config.js?v=20261218034019';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261218034019';
-import { TAGS } from './tags.js?v=20261218034019';
+import { RIVALS } from './rivals-config.js?v=20261218043924';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261218043924';
+import { TAGS } from './tags.js?v=20261218043924';
 
 // ------------------------------------------------------------------ Lack
 export const PAINT_PRICE = 1500;
@@ -82,7 +82,8 @@ export function applyPaintFx(car, fx) {
   if (pearl) m.specularColor.lerp(new THREE.Color(fx.pearl), 0.35 + 0.6 * fx.amt);
   m.iridescence = f === 'chamaeleon' ? 1 : pearl ? 0.25 * fx.amt : 0;
   m.iridescenceIOR = f === 'chamaeleon' ? 1.9 : 1.6;
-  m.iridescenceThicknessRange = f === 'chamaeleon' ? [280, 820] : [220, 480];
+  const [ia, ib] = f === 'chamaeleon' ? [280, 820] : [220, 480];
+  m.iridescenceThicknessMinimum = ia; m.iridescenceThicknessMaximum = ib;
   // Neon: Lack leuchtet leicht von selbst (auch nachts sichtbar)
   m.emissive.setHex(f === 'neon' ? fx.hex : 0x000000);
   m.emissiveIntensity = f === 'neon' ? 0.14 : 1;

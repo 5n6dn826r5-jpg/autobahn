@@ -5,7 +5,7 @@
 // Ein Kennzeichen: { iso: 'DE', f: { Feldwerte }, rear: 'Variante', front: 'Variante' | 'none' }
 // Deutsche Kennzeichen behalten zusätzlich die alten Felder { country: 'D', code, letters, number }
 // (gleicher Online-Schlüssel wie früher, reservierte Kennzeichen bleiben gültig).
-import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261218034019';
+import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261218043924';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '1';
 const BASE = new URL('../', import.meta.url).href;
@@ -90,7 +90,6 @@ export function formatSerial(fmt, raw) {
   return out;
 }
 export const formatsOf = (prof, p, f) => { const r = regionOf(prof, p); return (r && r.formats) || f.formats || []; };
-const compact = (s) => String(s || '').toUpperCase().replace(/[\s\-·.]/g, '');
 
 // ---------------------------------------------------------------- Prüfung (Eingabe und Zufall gleich)
 /** gibt '' (gültig) oder einen verständlichen Fehlertext zurück */

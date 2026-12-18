@@ -6,27 +6,29 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261218034019';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261218034019';
-import { loadModel } from './glbcar.js?v=20261218034019';
-import { CARS } from './garage.js?v=20261218034019';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261218034019';
-import { selOf } from './save.js?v=20261218034019';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261218034019';
-import { laneX, ROADX } from './world.js?v=20261218034019';
-import { passOf } from './pass.js?v=20261218034019';
-import { TITLES } from './pass-config.js?v=20261218034019';
-import { checkSpecials } from './career.js?v=20261218034019';
-import { burst, reduced } from './passfx.js?v=20261218034019';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261218043924';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261218043924';
+import { loadModel } from './glbcar.js?v=20261218043924';
+import { CARS } from './garage.js?v=20261218043924';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261218043924';
+import { selOf } from './save.js?v=20261218043924';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261218043924';
+import { laneX, ROADX } from './world.js?v=20261218043924';
+import { passOf } from './pass.js?v=20261218043924';
+import { TITLES } from './pass-config.js?v=20261218043924';
+import { checkSpecials } from './career.js?v=20261218043924';
+import { burst, reduced } from './passfx.js?v=20261218043924';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) TITLES[`rv_${r.id}`] = r.title;
 
+// Lackteile für Splitter (nie null – sonst bricht das Zeichnen ab)
+const FALLBACK_MAT = new THREE.MeshStandardMaterial({ color: 0x202226, roughness: 0.5 });
+const paintMatOf = (car) => (car && car.meshes && car.meshes.paint && car.meshes.paint.material) || FALLBACK_MAT;
 const carInfo = (k) => CARS.find((c) => c.key === k) || CARS[0];
 const SH_X = (ROADX.HALF + ROADX.EDGE_R) / 2;       // Mitte Standstreifen
 const LANES = [laneX(0), laneX(1), laneX(2)];
 const rnd = (a, b) => a + Math.random() * (b - a);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isoWeek = () => { const d = new Date(); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return `${t.getUTCFullYear()}-${Math.ceil(((t - y) / 86400000 + 1) / 7)}`; };
 
 // ---------------------------------------------------------------- Spielstand
@@ -330,11 +332,17 @@ export function createRivals(G) {
         if (laneOf(a.x) === pl) target = Math.min(target, st.speed + (z - len - 6) * 0.8);
       }
       if (r.diff.tailgate && Math.abs(z) < len * 0.8 && Math.abs(a.x - P.x) < 4.2 && (a.nudgeT -= dt) <= 0) { a.nudgeT = rnd(4, 7); a.x += Math.sign(P.x - a.x) * 0.9; }   // schiebt dich zur Seite
-      if (a.role === 'blocker' && z < -6 && z > -55 && a.decT <= 0) {    // Zwilling: blockt deine Spur
+      // Zwilling: blockt deine Spur – höchstens 6 s am Stück, dann 10 s Pause (kein Dauer-Gummiband)
+      a.blockCd = (a.blockCd || 0) - dt;
+      if (a.role === 'blocker' && a.blockCd <= 0 && z < -6 && z > -55) {
         const pl = P.lane;
-        if (a.tlane !== pl && laneFree(a, LANES[pl], z, 25)) { a.tlane = pl; a.decT = 0.9; }
-        if (laneOf(a.x) === pl) target = Math.min(target, st.speed + kmh(3));
-      }
+        if (a.decT <= 0 && a.tlane !== pl && laneFree(a, LANES[pl], z, 25)) { a.tlane = pl; a.decT = 0.9; }
+        if (laneOf(a.x) === pl) {
+          target = Math.min(target, st.speed + kmh(3));
+          a.blockT = (a.blockT || 0) + dt;
+          if (a.blockT > 6) { a.blockT = 0; a.blockCd = 10; }
+        }
+      } else if (a.role === 'blocker') a.blockT = Math.max(0, (a.blockT || 0) - dt * 0.5);
     } else {
       // außer Sicht: im Schnitt so oft Verkehr wie in Sicht, gleiche Fehlerquote
       a.obsIn -= a.v * dt;
@@ -368,7 +376,7 @@ export function createRivals(G) {
       if (oz > ox) { a.x += side * (ox * 0.6 + 0.2); P.x -= side * (ox * 0.4 + 0.15); }
       else if (nz < 0) a.d += 0.6; else a.d -= 0.6;
       a.v *= RACE.bumpLoss; G.state.speed *= RACE.bumpLoss;
-      G.fx.impact((a.x + P.x) / 2, 0.5, nz / 2, G.state.speed, 0.35, null);
+      G.fx.impact((a.x + P.x) / 2, 0.5, nz / 2, G.state.speed, 0.35, paintMatOf(a.car));
       G.sound.play('scrape', { gain: 0.8 });
       G.chase.shake(0.35);
       G.vib(40);
@@ -381,7 +389,7 @@ export function createRivals(G) {
   function crashAgent(a, e) {
     a.crashed = true;
     G.sound.play('crash', { gain: 0.7 });
-    G.fx.impact(a.x, 0.5, -(a.d - G.state.distance), a.v, 0.8, null);
+    G.fx.impact(a.x, 0.5, -(a.d - G.state.distance), a.v, 0.8, paintMatOf(a.car));
     if (e) e.hit = true;
     G.banner(`${nameOf(a.r)} ist gecrasht!`);
   }
@@ -570,9 +578,7 @@ function mountDom(stage) {
   stage.appendChild(root);
   const q = (s) => root.querySelector(s);
   const anim = (el, cls, ms) => { el.hidden = false; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; el.classList.remove(cls); }, ms); };
-  let arrowCam = null;
   return {
-    setCam(c) { arrowCam = c; },
     bubble(text, who) {
       const b = q('.rv-bub');
       if (!text) { b.hidden = true; b.classList.remove('show'); return; }

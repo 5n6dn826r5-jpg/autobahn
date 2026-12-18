@@ -2,10 +2,8 @@
 // Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261218034019';
+import { writeSave } from './save.js?v=20261218043924';
 
-const fmt = (n) => Math.round(n).toLocaleString('de-DE');
-const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
 
 // Feste Aufgaben (HIGHWAY OVERDOSE): drei Tagesaufgaben zu je 750 Münzen, eine Wochenaufgabe zu 7.500 Münzen.
 // Jede Aufgabe zahlt einmal pro Tag bzw. Woche (abholen). Verpasste Tage kosten nichts.
@@ -49,12 +47,6 @@ export function timeLeft(kind) {
   return h >= 48 ? `noch ${Math.floor(h / 24)} Tage` : h >= 1 ? `noch ${h} Std.` : 'endet bald';
 }
 
-// gewürfelt aus dem Datum: alle bekommen dieselben Aufgaben
-function rng(seedText) {
-  let h = 2166136261;
-  for (const c of seedText) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
-  return () => { h += 0x6d2b79f5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
 const fresh = (pool) => pool.map((p, tier) => ({ id: p.id, tier, goal: p.goal, prog: 0, done: false, claimed: false }));
 
 /** neue Aufgaben bei neuem Tag/neuer Woche */

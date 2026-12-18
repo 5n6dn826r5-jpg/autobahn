@@ -2,11 +2,11 @@
 // Beide blockieren den Standstreifen (Kollision wie bei Baustellen), die drei Fahrspuren bleiben frei.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (wie features.js).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261218034019';
-import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261218034019';
-import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261218034019';
-import { damageCar } from './damage.js?v=20261218034019';
-import { DECEL_START } from './features.js?v=20261218034019';
+import { ROADX } from './world.js?v=20261218043924';
+import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261218043924';
+import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261218043924';
+import { damageCar } from './damage.js?v=20261218043924';
+import { DECEL_START } from './features.js?v=20261218043924';
 
 const { HALF } = ROADX;
 const pick = (a) => a[Math.floor(Math.random() * a.length)];

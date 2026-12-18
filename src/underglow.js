@@ -100,7 +100,6 @@ void main() {
   gl_FragColor = vec4(max(c, 0.0), 1.0);
 }`;
 
-let sharedMul = null, sharedAdd = null;
 function material(add) {
   const m = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG,
