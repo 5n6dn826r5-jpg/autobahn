@@ -6,7 +6,7 @@
   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
   "Codice della strada, Regolamento art. 260"
  ],
- "notes": "Hinten 520 × 110, vorne 360 × 110. Rechtes Feld (Jahr/Provinz) ist freiwillig und bleibt leer. Buchstaben ohne I, O, Q, U.",
+ "notes": "Hinten 520 × 110, vorne 360 × 110. Rechtes Feld (Jahr/Provinz) ist freiwillig. Buchstaben ohne I, O, Q, U.",
  "fields": [
   {
    "k": "serial",

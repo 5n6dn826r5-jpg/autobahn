@@ -1,8 +1,8 @@
 // HIGHWAY OVERDOSE – Tutorial: Willkommen, spielbare Fahrstunde (Klassik) und Menü-Tour.
 // Alle Texte stehen in tutorial-texte.js. Das Tutorial ändert keine Spielregeln: es setzt nur gezielt Verkehr,
 // bremst kurz die Zeit und fängt Crashs ab (Station neu statt Rundenende). Nichts davon wird gewertet.
-import { TUT_TEXT as T } from './tutorial-texte.js?v=20261218120544';
-import { burst, countUp, reduced } from './passfx.js?v=20261218120544';
+import { TUT_TEXT as T } from './tutorial-texte.js?v=20261218120617';
+import { burst, countUp, reduced } from './passfx.js?v=20261218120617';
 
 export const TUT_REWARD = { cr: 2500, nitro: 5 };
 const CAP = 150;                       // Tempo im Tutorial (km/h)

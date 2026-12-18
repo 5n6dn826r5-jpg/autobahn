@@ -88,7 +88,7 @@ it = plate([row(["{serial}"], gap=14)], [band("I"), it_r])
 it_front = plate([row(["{serial}"], gap=10, h=62)], [band("I", w=36), {**it_r, "w": 36}], mm=(360, 110), pad=6)
 save('IT', {"iso": "IT", "vc": "I", "font": "din-b",
     "src": [WIKI + 'Italy', 'Codice della strada, Regolamento art. 260'],
-    "notes": "Hinten 520 × 110, vorne 360 × 110. Rechtes Feld (Jahr/Provinz) ist freiwillig und bleibt leer. Buchstaben ohne I, O, Q, U.",
+    "notes": "Hinten 520 × 110, vorne 360 × 110. Rechtes Feld (Jahr/Provinz) ist freiwillig. Buchstaben ohne I, O, Q, U.",
     "fields": [{"k": "serial", "type": "serial", "label": "Kennzeichen", "letters": it_letters, "formats": [{"p": "XX 999XX", "w": 1}],
                 "msg": "Zwei Buchstaben, drei Ziffern, zwei Buchstaben, z. B. GH 123AB (ohne I, O, Q, U)."}],
     "text": "{serial}", "example": {"serial": "GH123AB"}, **std(it, it_front)})
@@ -101,7 +101,7 @@ fr_r = band(None, side='r', items=[{"t": "{dep}", "y": 78, "h": 17, "font": "din
 fr = plate([row(["{serial}"], gap=10)], [band("F"), fr_r])
 save('FR', {"iso": "FR", "vc": "F", "font": "din-b", "regionField": "dep",
     "src": [WIKI + 'France', 'Arrêté du 9 février 2009 (SIV)'],
-    "notes": "520 × 110, Nummer landesweit (nicht an den Ort gebunden). Rechtes Feld: Departementsnummer frei wählbar, Regionslogo vereinfacht weggelassen. Buchstaben ohne I, O, U; SS und WW nicht vergeben.",
+    "notes": "520 × 110, Nummer landesweit (nicht an den Ort gebunden). Rechtes Feld: Departementsnummer frei wählbar. Buchstaben ohne I, O, U; SS und WW nicht vergeben.",
     "fields": [{"k": "dep", "type": "region", "label": "Département", "search": True, "opts": fr_opts},
                {"k": "serial", "type": "serial", "label": "Kennzeichen", "letters": minus('IOU'), "formats": [{"p": "XX-999-XX", "w": 1}],
                 "block": ["^SS", "SS$", "^WW"], "msg": "Format AA-123-AA (ohne I, O, U; nicht SS, nicht WW am Anfang)."}],
@@ -177,7 +177,7 @@ save('HR', {"iso": "HR", "vc": "HR", "font": "din-b", "regionField": "reg",
 gr = plate([row(["{serial}"], gap=10)], [band("GR")])
 save('GR', {"iso": "GR", "vc": "GR", "font": "din-b",
     "src": [WIKI + 'Greece'],
-    "notes": "520 × 110. Nur Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (gleich aussehend wie A B E Z H I K M N O P T Y X). Präfix je Bezirk hier nicht unterschieden.",
+    "notes": "520 × 110. Nur Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (gleich aussehend wie A B E Z H I K M N O P T Y X).",
     "fields": [{"k": "serial", "type": "serial", "label": "Kennzeichen", "letters": "ABEZHIKMNOPTYX", "formats": [{"p": "XXX-9999", "w": 1}],
                 "msg": "Drei Buchstaben (A B E Z H I K M N O P T Y X), Strich, vier Ziffern."}],
     "text": "{serial}", "example": {"serial": "IKA1234"}, **std(gr)})
