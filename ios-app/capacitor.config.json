@@ -1,0 +1,12 @@
+{
+  "appId": "de.highwayoverdose.game",
+  "appName": "Highway Overdose",
+  "webDir": "www",
+  "ios": {
+    "appendUserAgent": "HighwayOverdoseApp",
+    "backgroundColor": "#0a0b0d",
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

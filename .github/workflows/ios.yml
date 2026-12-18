@@ -1,0 +1,73 @@
+# Baut die iPhone-App für Highway Overdose. Das Spiel liegt fest in der App (tools/ios_www.sh).
+# Ohne Apple-Schlüssel: nur Testbau für den Simulator (prüft, dass alles kompiliert).
+# Mit Schlüssel und manuellem Start („Run workflow“): signierter Bau, Upload zu App Store Connect / TestFlight.
+# Secrets (in GitHub unter Settings → Secrets → Actions, nie ins Repo):
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (Inhalt der .p8-Datei)
+name: iPhone-App
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'App-Version im App Store (z. B. 1.0.0)'
+        default: '1.0.0'
+  push:
+    branches: [main]
+    paths: ['ios-app/**', 'tools/ios_www.sh', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - name: Neuestes Xcode wählen
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Spiel in die App kopieren
+        run: sh tools/ios_www.sh
+      - name: Capacitor
+        working-directory: ios-app
+        run: |
+          npm install --no-audit --no-fund
+          npx cap sync ios
+      - name: Bauen
+        working-directory: ios-app/ios/App
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          VERSION: ${{ github.event.inputs.version || '1.0.0' }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEY_ID" ] || [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
+            echo "Testbau für den Simulator (kein Upload)."
+            xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+              -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -25
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/keys"; KEY="$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
+          printf '%s\n' "$KEY_P8" > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" archive "${AUTH[@]}" \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" | tail -25
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}" | tail -25
+          rm -f "$KEY"
+          echo "Hochgeladen: Version $VERSION, Build $GITHUB_RUN_NUMBER. In App Store Connect unter TestFlight erscheint er nach der Verarbeitung."
