@@ -1,8 +1,8 @@
 // Diamanten-Shop im Spiel: Anzeige neben den Münzen, Reiter „Diamanten“ (kaufen, tauschen, Battle Pass)
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261218193823';
-import { REWARDS, PASS } from './pass-config.js?v=20261218193823';
-import * as acc from './account.js?v=20261218193823';
+import * as S from './shop.js?v=20261219000203';
+import { REWARDS, PASS } from './pass-config.js?v=20261219000203';
+import * as acc from './account.js?v=20261219000203';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {
