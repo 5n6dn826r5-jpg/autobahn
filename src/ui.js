@@ -1,31 +1,31 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261218175646';
-import { CARS } from './garage.js?v=20261218175646';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261218175646';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261218175646';
-import { drawPlate } from './plates.js?v=20261218175646';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261218175646';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261218175646';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261218175646';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261218175646';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261218175646';
-import { PASS_PAINTS } from './optik.js?v=20261218175646';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261218175646';
-import { PLATE_FRAMES } from './plateframe.js?v=20261218175646';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261218175646';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261218175646';
-import * as P from './pass.js?v=20261218175646';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261218175646';
-import { EVENTS } from './config.js?v=20261218175646';
-import { NITRO } from './config.js?v=20261218175646';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261218175646';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261218175646';
-import { vehicleInfo } from './marken.js?v=20261218175646';
-import { createOptikUI } from './optikui.js?v=20261218175646';
-import { createGlowUI } from './glowui.js?v=20261218175646';
-import * as acc from './account.js?v=20261218175646';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218175646';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218175646';
+import { ACTIONS } from './scoring.js?v=20261218193823';
+import { CARS } from './garage.js?v=20261218193823';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261218193823';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261218193823';
+import { drawPlate } from './plates.js?v=20261218193823';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261218193823';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261218193823';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261218193823';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261218193823';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261218193823';
+import { PASS_PAINTS } from './optik.js?v=20261218193823';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261218193823';
+import { PLATE_FRAMES } from './plateframe.js?v=20261218193823';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261218193823';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261218193823';
+import * as P from './pass.js?v=20261218193823';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261218193823';
+import { EVENTS } from './config.js?v=20261218193823';
+import { NITRO } from './config.js?v=20261218193823';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261218193823';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261218193823';
+import { vehicleInfo } from './marken.js?v=20261218193823';
+import { createOptikUI } from './optikui.js?v=20261218193823';
+import { createGlowUI } from './glowui.js?v=20261218193823';
+import * as acc from './account.js?v=20261218193823';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218193823';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218193823';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -433,6 +433,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   /** Spielstand übertragen: alter Gerät → Code, neues Gerät → Code eingeben (z. B. vom Browser in die Android-App) */
   // ---------- Spielerkonto (Anmeldung, Cloud-Spielstand) ----------
+  // iPhone-App (Capacitor-Hülle): Apple lehnt angekündigte, noch nicht nutzbare Funktionen ab
+  const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
   const PROV = [['google', 'Mit Google anmelden'], ['apple', 'Mit Apple anmelden'], ['facebook', 'Mit Facebook anmelden']];
   const PICO = {
     google: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>',
@@ -480,8 +482,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       ${fgt ? '<p class="gdesc">Gib deine E-Mail ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.</p>'
         : `<p class="gdesc">Mit Konto wird dein Spielstand gesichert. Du kannst ihn auf ein neues Handy mitnehmen und verlierst nichts, wenn du die App löschst.</p>
       <p class="acc-guest">${svg('lock', 16)} Als Gast wird nur auf diesem Gerät gespeichert. Wird die App gelöscht, ist der Fortschritt weg.</p>
-      <div class="acc-prov">${PROV.map(([k, n]) => `<button class="acc-pbtn ${k}" data-prov="${k}" ${acc.PROVIDERS[k] ? '' : 'disabled'}>${PICO[k]}<span>${n}</span>${acc.PROVIDERS[k] ? '' : '<small>bald</small>'}</button>`).join('')}</div>
-      <div class="acc-or"><span>oder mit Highway-Overdose-Konto</span></div>`}
+      ${PROV.some(([k]) => acc.PROVIDERS[k] || !IOS_APP) ? `<div class="acc-prov">${PROV.filter(([k]) => acc.PROVIDERS[k] || !IOS_APP).map(([k, n]) => `<button class="acc-pbtn ${k}" data-prov="${k}" ${acc.PROVIDERS[k] ? '' : 'disabled'}>${PICO[k]}<span>${n}</span>${acc.PROVIDERS[k] ? '' : '<small>bald</small>'}</button>`).join('')}</div>
+      <div class="acc-or"><span>oder mit Highway-Overdose-Konto</span></div>` : ''}`}
       ${note ? `<p class="acc-note">${note}</p>` : ''}
       <form class="acc-form" novalidate>
         <input class="pin" id="aemail" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="E-Mail" aria-label="E-Mail" maxlength="120">

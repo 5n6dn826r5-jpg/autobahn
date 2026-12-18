@@ -2,8 +2,8 @@
 // Gäste spielen wie bisher nur mit dem Speicher auf dem Gerät. Mit Konto wird der Spielstand automatisch gesichert
 // und lässt sich auf einem neuen Handy oder nach dem Löschen der App wiederholen.
 // Sitzung liegt unter einem eigenen Schlüssel (autobahn.auth); der Spielstand-Schlüssel autobahn.save bleibt wie er ist.
-import { SB_URL, KEY } from './online.js?v=20261218175646';
-import { setWriteHook, importData } from './save.js?v=20261218175646';
+import { SB_URL, KEY } from './online.js?v=20261218193823';
+import { setWriteHook, importData } from './save.js?v=20261218193823';
 
 const AUTH_KEY = 'autobahn.auth';
 export const WEB_URL = 'https://5n6dn826r5-jpg.github.io/autobahn/';
