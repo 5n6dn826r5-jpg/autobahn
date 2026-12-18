@@ -1,8 +1,8 @@
 // HIGHWAY OVERDOSE – Tutorial: Willkommen, spielbare Fahrstunde (Klassik) und Menü-Tour.
 // Alle Texte stehen in tutorial-texte.js. Das Tutorial ändert keine Spielregeln: es setzt nur gezielt Verkehr,
 // bremst kurz die Zeit und fängt Crashs ab (Station neu statt Rundenende). Nichts davon wird gewertet.
-import { TUT_TEXT as T } from './tutorial-texte.js?v=20261217235452';
-import { burst, countUp, reduced } from './passfx.js?v=20261217235452';
+import { TUT_TEXT as T } from './tutorial-texte.js?v=20261218024842';
+import { burst, countUp, reduced } from './passfx.js?v=20261218024842';
 
 export const TUT_REWARD = { cr: 2500, nitro: 5 };
 const CAP = 150;                       // Tempo im Tutorial (km/h)
@@ -507,7 +507,7 @@ export function createTutorial(G) {
   function demoResult() {
     const pts = G.score.format();
     modal(`<div class="tt-panel tt-result"><div class="tt-kick">${esc(T.stations.crash.title)}</div><h2>${esc(T.stations.crash.ok)}</h2>
-      <div class="tt-rows"><div><span>Punkte</span><b>${esc(pts)}</b></div><div><span>Credits</span><b>–</b></div><div><span>XP</span><b>–</b></div></div>
+      <div class="tt-rows"><div><span>Punkte</span><b>${esc(pts)}</b></div><div><span>Münzen</span><b>–</b></div><div><span>XP</span><b>–</b></div></div>
       <p>${esc(T.stations.crash.result)}</p>
       <div class="tt-btns"><button class="tt-b red" data-a="ok">${esc(T.bar.next)}</button></div></div>`, () => finishDrive());
   }
@@ -524,7 +524,7 @@ export function createTutorial(G) {
       G.ui.refresh && G.ui.refresh();
     }
     const el = modal(`<div class="tt-panel tt-done"><div class="tt-check">✓</div><h2>${esc(T.done.title)}</h2><p>${esc(T.done.text)}</p>
-      ${give ? `<div class="tt-rew"><div class="tt-kick">${esc(T.done.reward)}</div><div class="tt-rewrow"><b class="tt-crn" data-n="${TUT_REWARD.cr}">0</b><span>CR</span><b class="tt-nin" data-n="${TUT_REWARD.nitro}">0</b><span>Nitro</span></div></div>`
+      ${give ? `<div class="tt-rew"><div class="tt-kick">${esc(T.done.reward)}</div><div class="tt-rewrow"><b class="tt-crn" data-n="${TUT_REWARD.cr}">0</b><span>Münzen</span><b class="tt-nin" data-n="${TUT_REWARD.nitro}">0</b><span>Nitro</span></div></div>`
         : `<p class="tt-mute">${esc(T.done.already)}</p>`}
       <p class="tt-modes">${esc(T.done.modes)}</p>
       <div class="tt-btns"><button class="tt-b red" data-a="tour">${esc(T.done.tour)}</button><button class="tt-b" data-a="close">${esc(T.done.close)}</button></div></div>`, (a) => {

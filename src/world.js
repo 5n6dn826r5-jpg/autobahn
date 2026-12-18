@@ -2,9 +2,9 @@
 // Schutzplanken, Gegenfahrbahn, Wiese und Bäume.
 // Alles Wiederholte steckt in Gruppen, die beim Fahren um ihre Periode verschoben werden.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217235452';
-import { ROAD } from './config.js?v=20261217235452';
-import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261217235452';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261218024842';
+import { ROAD } from './config.js?v=20261218024842';
+import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261218024842';
 
 const LW = ROAD.laneWidth;
 const HALF = (ROAD.lanes * LW) / 2;            // 5,625 m: Fahrbahnrand links/rechts der Spuren
@@ -17,6 +17,10 @@ const OPP_R = RAIL_L - 0.35 - MEDIAN_W;        // rechter Rand der Gegenfahrbahn
 
 export const laneX = (lane) => (lane - (ROAD.lanes - 1) / 2) * LW;
 export const ROADX = { HALF, EDGE_R, EDGE_L, RAIL_R, RAIL_L, LW };
+// Gegenfahrbahn (gespiegelt am Mittelstreifen): Spur l dort, von uns aus gesehen
+const OUR_C = ((EDGE_L - 0.35) + (EDGE_R + 0.45)) / 2;
+const OPP_C = OPP_R - ((EDGE_R + 0.45) - (EDGE_L - 0.35)) / 2 + 0.35;
+export const oppLaneX = (lane) => (OUR_C + OPP_C) - laneX(lane);
 // Innenkante der Leitplanken (Welle ragt ~8,5 cm Richtung Fahrbahn)
 export const RAIL_INNER = { left: RAIL_L + 0.085, right: RAIL_R - 0.085 };
 

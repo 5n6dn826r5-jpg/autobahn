@@ -1,15 +1,15 @@
-// HIGHWAY OVERDOSE – Karriere: Credits (CR), Fahrzeugliste mit Kilometer-Freischaltung, Platzhalter und Sonderaufgaben.
+// HIGHWAY OVERDOSE – Karriere: Münzen (CR), Fahrzeugliste mit Kilometer-Freischaltung, Platzhalter und Sonderaufgaben.
 // Alle Preise und Belohnungen stehen hier an einer Stelle.
 //
 // Spielbar ist nur, was in garage.js als Spielerauto mit Modell eingebaut ist (CARS, model: true).
-// Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Credits
+// Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Münzen
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261217235452';
-import { CARS } from './garage.js?v=20261217235452';
-import { writeSave } from './save.js?v=20261217235452';
+import { vehicleInfo, fullName } from './marken.js?v=20261218024842';
+import { CARS } from './garage.js?v=20261218024842';
+import { writeSave } from './save.js?v=20261218024842';
 
-/** Belohnungen in Credits */
+/** Belohnungen in Münzen */
 export const CR = {
   per100m: 100,        // je volle 100 m einer Runde
   knapp: 100,          // knapp vorbei
@@ -65,7 +65,7 @@ const REGULAR = [
 // Sonderfahrzeuge: dauerhaft, ohne Zeitlimit. value(c) = Fortschritt aus save.career, goal = Ziel.
 const SPECIAL = [
   { key: 'multipla', name: fullName('multipla'), task: '100 Runden mit je mindestens 1 km beenden', goal: 100, value: (c) => c.runs1km, unit: 'Runden' },
-  { key: 'manta', name: fullName('manta'), task: 'Alle neun Ruhrgebiet-Ausfahrten in einer Runde passieren', goal: 9, value: (c) => c.bestExitsRun, unit: 'Ausfahrten' },
+  { key: 'manta', name: fullName('manta'), task: '9 Ausfahrten in einer Runde passieren', goal: 9, value: (c) => c.bestExitsRun, unit: 'Ausfahrten' },
   { key: 'm3e30', name: fullName('m3e30'), task: 'Mit ein und demselben Auto insgesamt 100 km fahren', goal: 100000, value: (c) => Math.max(0, ...Object.values(c.carMeters)), unit: 'km' },
   { key: 'evo2', name: fullName('evo2'), task: '500-mal knapp oder sehr knapp vorbeifahren', goal: 500, value: (c) => c.nearMisses, unit: 'Manöver' },
   { key: 'quattro', name: fullName('quattro'), task: 'In einer einzigen Runde 25 km schaffen', goal: 25000, value: (c) => c.bestRunMeters, unit: 'km' },
@@ -216,7 +216,7 @@ export function checkSpecials(save) {
 }
 
 /**
- * Credits einer Runde. Zählt nur, zahlt sofort aufs Guthaben (bleibt nach einem Crash erhalten).
+ * Münzen einer Runde. Zählt nur, zahlt sofort aufs Guthaben (bleibt nach einem Crash erhalten).
  * Jede Begegnung und jede Ausfahrt wird höchstens einmal gewertet.
  */
 export class RunCredits {
@@ -238,7 +238,7 @@ export class RunCredits {
   }
 
   pay(kind, cr) {
-    if (this.mute) return;          // Tutorial: keine Credits
+    if (this.mute) return;          // Tutorial: keine Münzen
     const r = this.rows[kind] || (this.rows[kind] = { n: 0, cr: 0 });
     r.n++; r.cr += cr;
     this.total += cr;

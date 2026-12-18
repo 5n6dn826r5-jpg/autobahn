@@ -2,12 +2,13 @@
 // Ausfahrten (Schilder, Baken, Ausfahrtsspur, Abfahrt) und Baustellen.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (rP = Position des Spielers).
 import * as THREE from 'three';
-import { ROADX, laneX, guardrailGeometry } from './world.js?v=20261217235452';
-import { asphaltTexture, grainNormalTexture } from './textures.js?v=20261217235452';
-import * as S from './signs.js?v=20261217235452';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217235452';
+import { ROADX, laneX, guardrailGeometry } from './world.js?v=20261218024842';
+import { asphaltTexture, grainNormalTexture } from './textures.js?v=20261218024842';
+import * as S from './signs.js?v=20261218024842';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261218024842';
 
-export const CITIES = ['Kamp-Lintfort', 'Duisburg', 'Oberhausen', 'Bottrop', 'Essen', 'Gelsenkirchen', 'Herne', 'Castrop-Rauxel', 'Dortmund'];
+// interne Kennungen der 9 Ausfahrten (werden nirgends angezeigt; zählen für „9 Ausfahrten in einer Runde“)
+export const CITIES = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9'];
 
 const { HALF, EDGE_R, RAIL_R, LW } = ROADX;
 const CHUNK = 60;
@@ -270,16 +271,15 @@ export class Features {
   buildExit(e) {
     const g = new THREE.Group();
     const L = (r) => -(r - e.rg);           // lokale z-Position zu Streckenmeter r
-    const nextCity = e.city === 'Dortmund' ? 'Kamp-Lintfort' : 'Dortmund';
 
     // 1000 m: Ankündigungstafel
-    const ann = S.postSign(S.announcementTexture(e.num, e.city), 3.6, 1.8, 2.2);
+    const ann = S.postSign(S.announcementTexture(e.num), 3.6, 1.8, 2.2);
     ann.position.set(RAIL_R + 2.6, 0, L(e.rg - 1000));
     g.add(ann);
     // 500 m: Schilderbrücke – geradeaus und Ausfahrt
     const gt = S.gantry(ROADX.RAIL_L - 0.7, RAIL_R + 1.2, [
-      { tex: S.straightTexture(nextCity), x: -laneX(1) * 0 - 1.9, w: 4.6 },
-      { tex: S.exitBoardTexture(e.num, e.city, '500 m'), x: laneX(2) + 0.9, w: 4.4 },
+      { tex: S.straightTexture(), x: -laneX(1) * 0 - 1.9, w: 4.6 },
+      { tex: S.exitBoardTexture(e.num, '500 m'), x: laneX(2) + 0.9, w: 4.4 },
     ]);
     gt.position.z = L(e.rg - 500);
     g.add(gt);

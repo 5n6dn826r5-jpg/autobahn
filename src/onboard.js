@@ -1,10 +1,10 @@
 // HIGHWAY OVERDOSE – Fahrerprofil: Pflicht-Einrichtung (3 Schritte), Avatar-Auswahl mit Bildausschnitt, Fahrerkarte,
 // Willkommensanimation (einmalig, überspringbar).
-import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261217235452';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217235452';
-import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261217235452';
-import { drawPlate } from './plates.js?v=20261217235452';
-import { writeSave } from './save.js?v=20261217235452';
+import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261218024842';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261218024842';
+import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261218024842';
+import { drawPlate } from './plates.js?v=20261218024842';
+import { writeSave } from './save.js?v=20261218024842';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,8 +12,8 @@ const flagSrc = (iso) => new URL(`../assets/plates/flags/${String(iso || 'de').t
 
 // ---------------------------------------------------------------- Fahrerkarte
 /** Karte als HTML; Kennzeichen wird danach mit fillCard gezeichnet */
-import { TITLES as TITLE_NAMES } from './pass-config.js?v=20261217235452';
-import { current as currentCos, framed } from './cosmetics.js?v=20261217235452';
+import { TITLES as TITLE_NAMES } from './pass-config.js?v=20261218024842';
+import { current as currentCos, framed } from './cosmetics.js?v=20261218024842';
 export function cardHTML(save, d = {}) {
   const p = save.profile, plate = normalizePlate(d.plate || save.plate);
   const c = countryOf(plate.iso);
@@ -152,7 +152,7 @@ export function startOnboarding(h) {
       <div class="chips ob-cands">${cands.map((c, i) => `<button data-i="${i}">${esc(c.labels.join(', '))}</button>`).join('')}</div></div>` : '';
     body.innerHTML = `<p class="ob-k">02 – DEIN KENNZEICHEN</p><h1 class="ob-h">DEIN KENNZEICHEN</h1>
       <p class="ob-sub">Wähle das Kennzeichen, das dich auf der Autobahn begleitet.</p>
-      <div class="ob-free"><b>ERSTES KENNZEICHEN KOSTENLOS</b><small>Spätere Kennzeichenänderungen kosten Credits.</small></div>
+      <div class="ob-free"><b>ERSTES KENNZEICHEN KOSTENLOS</b><small>Spätere Kennzeichenänderungen kosten Münzen.</small></div>
       ${pick}<div class="ob-plate"></div>`;
     const box = body.querySelector('.ob-plate');
     const mount = (cur) => {

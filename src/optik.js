@@ -4,8 +4,8 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261217235452';
-import { TAGS } from './tags.js?v=20261217235452';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261218024842';
+import { TAGS } from './tags.js?v=20261218024842';
 
 // ------------------------------------------------------------------ Lack
 export const PAINT_PRICE = 1500;
@@ -23,12 +23,12 @@ const FIN = new Set([...FINISHES.map((f) => f[0]), ...SPECIAL]);
 /** Battle-Pass-Lacke: feste Farbe + Oberfläche, gratis für jedes eigene Auto, sobald im Pass abgeholt */
 export const PASS_PAINTS = {
   paint_pearl: { name: 'Polarweiß Perleffekt', fx: { hex: 0xf1f2ef, finish: 'perl', pearl: 0x9fd0ff, amt: 0.85 } },
-  paint_kohle: { name: 'Kohle-Schwarz', fx: { hex: 0x1c1d21, finish: 'metallic', pearl: 0x6fa8ff, amt: 0.6 } },
-  paint_rost: { name: 'Zechen-Rost', fx: { hex: 0x8b3a1a, finish: 'satin', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_kohle: { name: 'Carbon-Schwarz', fx: { hex: 0x1c1d21, finish: 'metallic', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_rost: { name: 'Industrie-Rost', fx: { hex: 0x8b3a1a, finish: 'satin', pearl: 0x6fa8ff, amt: 0.6 } },
   paint_chamaeleon: { name: 'Chamäleon', fx: { hex: 0x3b1d72, finish: 'chamaeleon', pearl: 0x12d0a8, amt: 1 } },
   paint_chrome_red: { name: 'Chrom Racing Red', fx: { hex: 0xd0142e, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
   paint_neon: { name: 'Neon-Glow', fx: { hex: 0x12e05a, finish: 'neon', pearl: 0x6fa8ff, amt: 0.6 } },
-  paint_season: { name: 'Ruhrpott Nights', fx: { hex: 0x13203f, finish: 'perl', pearl: 0xff2438, amt: 0.95 } },
+  paint_season: { name: 'Midnight Run', fx: { hex: 0x13203f, finish: 'perl', pearl: 0xff2438, amt: 0.95 } },
   paint_chrome: { name: 'Chrom Silber', fx: { hex: 0xdfe3e8, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
 };
 
@@ -172,10 +172,10 @@ export const STICKERS = {
   flame: { cat: 'flamme', name: 'Hot-Rod-Flammen', aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#c8102e', '#ff7a1a', '#ffd23f']); } },
   flameB: { cat: 'flamme', name: 'Blaue Flammen', aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#0d2a8a', '#1e63ff', '#8fd6f6']); } },
   flameT: { cat: 'flamme', name: 'Tribal-Flammen', aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#111317']); } },
-  revier: { cat: 'sponsor', name: 'Revier Oil', ...sponsor('REVIER OIL', 'MOTORENÖL AUS DEM POTT', '#111317', '#f4f6f9', '#f2c230') },
-  poett: { cat: 'sponsor', name: 'Pött Tyres', ...sponsor('PÖTT TYRES', 'GRIP FÜR DIE A40', '#f2c230', '#111317', '#111317') },
-  kohle: { cat: 'sponsor', name: 'Kohle & Stahl', ...sponsor('KOHLE & STAHL', 'RACING TEAM', '#2a2d33', '#f4f6f9', '#ff2438') },
-  turbo: { cat: 'sponsor', name: 'Gelsen Turbo', ...sponsor('GELSEN TURBO', null, '#1e63ff', '#ffffff', '#ffffff') },
+  revier: { cat: 'sponsor', name: 'Redzone Oil', ...sponsor('REDZONE OIL', 'MOTORENÖL FÜR DIE BAHN', '#111317', '#f4f6f9', '#f2c230') },
+  poett: { cat: 'sponsor', name: 'Pitbox Tyres', ...sponsor('PITBOX TYRES', 'GRIP FÜR JEDE BAHN', '#f2c230', '#111317', '#111317') },
+  kohle: { cat: 'sponsor', name: 'Stahl & Feuer', ...sponsor('STAHL & FEUER', 'RACING TEAM', '#2a2d33', '#f4f6f9', '#ff2438') },
+  turbo: { cat: 'sponsor', name: 'Boostline Turbo', ...sponsor('BOOSTLINE TURBO', null, '#1e63ff', '#ffffff', '#ffffff') },
   energy: { cat: 'sponsor', name: 'Overdose Energy', ...sponsor('OVERDOSE', 'ENERGY DRINK', '#ff2438', '#ffffff', '#111317') },
   nitrox: { cat: 'sponsor', name: 'Nitrox Labs', ...sponsor('NITROX LABS', 'PERFORMANCE PARTS', '#0e1013', '#8fd6f6', '#8fd6f6') },
   ho: { cat: 'sponsor', name: 'Highway Overdose', aspect: 3, draw(g, w, h) {

@@ -2,12 +2,12 @@
 // Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261217235452';
+import { writeSave } from './save.js?v=20261218024842';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
 
-// Feste Aufgaben (HIGHWAY OVERDOSE): drei Tagesaufgaben zu je 750 CR, eine Wochenaufgabe zu 7.500 CR.
+// Feste Aufgaben (HIGHWAY OVERDOSE): drei Tagesaufgaben zu je 750 Münzen, eine Wochenaufgabe zu 7.500 Münzen.
 // Jede Aufgabe zahlt einmal pro Tag bzw. Woche (abholen). Verpasste Tage kosten nichts.
 // Fortschritt wird am Ende jeder Runde verbucht, beide Spielmodi zählen.
 const DAILY = [

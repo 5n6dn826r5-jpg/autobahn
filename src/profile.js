@@ -1,4 +1,4 @@
-// HIGHWAY OVERDOSE – Fahrerprofil: Identität, Namensregeln, Avatare, Fahrer-ID, Kennzeichen-Änderungen mit Credits.
+// HIGHWAY OVERDOSE – Fahrerprofil: Identität, Namensregeln, Avatare, Fahrer-ID, Kennzeichen-Änderungen mit Münzen.
 //
 // save.profile = {
 //   pid        interne Spieler-ID (UUID, bleibt immer gleich)
@@ -8,8 +8,8 @@
 //   avatar     '' = Initialen · 'av:<id>' = vorgefertigter Avatar · 'data:…' = eigenes Bild (bleibt privat auf dem Gerät)
 //   createdAt  Datum der Profilerstellung (ISO) · setup: Einrichtung abgeschlossen · plateChanges: bezahlte Kennzeichenänderungen
 // }
-import { writeSave } from './save.js?v=20261217235452';
-import { normalizePlate, plateKey } from './platecore.js?v=20261217235452';
+import { writeSave } from './save.js?v=20261218024842';
+import { normalizePlate, plateKey } from './platecore.js?v=20261218024842';
 
 const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const digits8 = () => { const a = crypto.getRandomValues(new Uint32Array(2)); return String(1 + (a[0] % 9)) + String(a[1] % 10000000).padStart(7, '0'); };
@@ -137,7 +137,7 @@ export function changePersonalPlate(save, next, { setup = false } = {}) {
     const np = normalizePlate(next);
     const free = setup || isFormatOnly(save.plate, np);
     const cost = free ? 0 : nextPlateCost(save.profile.plateChanges);
-    if (cost > save.coins) return { ok: false, cost, msg: `Für diese Kennzeichenänderung benötigst du ${cost.toLocaleString('de-DE')} Credits.` };
+    if (cost > save.coins) return { ok: false, cost, msg: `Für diese Kennzeichenänderung benötigst du ${cost.toLocaleString('de-DE')} Münzen.` };
     save.plate = np;
     if (cost) { save.coins -= cost; save.profile.plateChanges += 1; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + cost; }
     if (!writeSave(save)) throw new Error('Speichern fehlgeschlagen');
@@ -148,7 +148,7 @@ export function changePersonalPlate(save, next, { setup = false } = {}) {
   } finally { busy = false; }
 }
 
-/** Credits ausgeben und mitzählen (für „insgesamt ausgegeben“, ab Einführung des Profils) */
+/** Münzen ausgeben und mitzählen (für „insgesamt ausgegeben“, ab Einführung des Profils) */
 export function spend(save, amount) {
   save.coins -= amount;
   save.stats.coinsSpent = (save.stats.coinsSpent || 0) + amount;

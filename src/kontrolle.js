@@ -1,8 +1,8 @@
 // HIGHWAY OVERDOSE – Event „Kontrollverlust“: das Heck bricht aus, die Welt läuft in Zeitlupe,
 // der Spieler fängt das Auto durch schnelles Tippen ab. Der Verkehr macht vorher unauffällig Platz
 // (traffic.js reactKv/kvClear), damit nur die Reaktion zählt. Alle Werte: config.js KONTROLLVERLUST.
-import { smokeRgb } from './drivefx.js?v=20261217235452';
-import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261217235452';
+import { smokeRgb } from './drivefx.js?v=20261218024842';
+import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261218024842';
 
 const HALF = ROAD.lanes * ROAD.laneWidth / 2;
 const RING = 2 * Math.PI * 84;                 // Umfang des Fortschrittskreises (SVG r = 84)
@@ -172,7 +172,7 @@ export class Kontrollverlust {
     this.el.ring.classList.add('done');
     this.el.time.textContent = `${sec.toFixed(2).replace('.', ',')} Sekunden`;
     this.el.pts.textContent = `+${fmt(pts)} Punkte`;
-    this.el.cr.textContent = `+${fmt(KV.credits)} CR`;
+    this.el.cr.textContent = `+${fmt(KV.credits)} Münzen`;
     const ok = this.el.ok;
     ok.classList.remove('show'); void ok.offsetWidth; ok.classList.add('show');
     clearTimeout(this.okTimer);

@@ -22,9 +22,9 @@ export const BANNERS = [
   { key: 'champion', name: 'Champion', r: 'legendaer', c: ['wins', 50] },
   { key: 'midnight', name: 'Midnight', r: 'legendaer', c: ['gift'] },
   { key: 'silberpfeil', name: 'Silberpfeil', r: 'legendaer', c: ['gift'] },
-  { key: 'skyline', name: 'Skyline Ruhrpott', r: 'episch', c: ['pass'] },
-  { key: 'foerderturm', name: 'Förderturm bei Nacht', r: 'legendaer', c: ['pass'] },
-  { key: 'kokerei', name: 'Kokerei-Glut', r: 'episch', c: ['pass'] },
+  { key: 'skyline', name: 'Skyline bei Nacht', r: 'episch', c: ['pass'] },
+  { key: 'foerderturm', name: 'Vollmond über der Stadt', r: 'legendaer', c: ['pass'] },
+  { key: 'kokerei', name: 'Feuerschein', r: 'episch', c: ['pass'] },
 ];
 export const FRAMES = [
   { key: 'schlicht', name: 'Schlicht', r: 'standard', c: null },
@@ -38,10 +38,10 @@ export const FRAMES = [
   { key: 'platin', name: 'Platin', r: 'legendaer', c: ['km', 2500] },
   { key: 'krone', name: 'Krone', r: 'legendaer', c: ['wins', 25] },
   { key: 'codeblack', name: 'Code Black', r: 'legendaer', c: ['gift'] },
-  { key: 'grubenlampe', name: 'Grubenlampe', r: 'episch', c: ['pass'] },
-  { key: 'ruhrnights', name: 'Ruhrpott Nights', r: 'legendaer', c: ['pass'] },
-  { key: 'hochofen', name: 'Hochofen', r: 'episch', c: ['pass'] },
-  { key: 'goldzeche', name: 'Goldene Zeche', r: 'legendaer', c: ['pass'] },
+  { key: 'grubenlampe', name: 'Laternenlicht', r: 'episch', c: ['pass'] },
+  { key: 'ruhrnights', name: 'Midnight Run', r: 'legendaer', c: ['pass'] },
+  { key: 'hochofen', name: 'Glut', r: 'episch', c: ['pass'] },
+  { key: 'goldzeche', name: 'Goldrausch', r: 'legendaer', c: ['pass'] },
 ];
 const EV_NAMES = { rtw: 'Rettungsgasse gebildet', unwetter: 'Unwetter überstanden' };
 const de = (n) => Math.round(n).toLocaleString('de-DE');

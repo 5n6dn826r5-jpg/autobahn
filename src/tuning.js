@@ -1,11 +1,11 @@
 // HIGHWAY OVERDOSE – Tuning: Motor, Federung, Handling, Nitro (je 3 Stufen) und Optik, alles je Auto gespeichert.
 // Die Stufen wirken nur über Werte, die die Fahrphysik wirklich kennt: Beschleunigung und Vmax (main.js),
 // Lenkfeder, Grip und Quertempo (player.js), Wanken, Schräglage und Höhe der Karosserie, Nitro-Dauer und -Schub.
-import { NITRO, STEER } from './config.js?v=20261217235452';
-import { writeSave, validPlate } from './save.js?v=20261217235452';
-import { normalizePlate } from './platecore.js?v=20261217235452';
+import { NITRO, STEER } from './config.js?v=20261218024842';
+import { writeSave, validPlate } from './save.js?v=20261218024842';
+import { normalizePlate } from './platecore.js?v=20261218024842';
 
-// Leistungsstufen: Preis in CR und Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet)
+// Leistungsstufen: Preis in Münzen und Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet)
 export const AREAS = [
   {
     key: 'motor', name: 'Motor', icon: 'engine',
@@ -66,7 +66,7 @@ export function tuneOf(save, key) {
   return t;
 }
 
-/** Stufe kaufen: nur die nächste, nur mit genug Credits; zieht einmal ab und baut sie ein */
+/** Stufe kaufen: nur die nächste, nur mit genug Münzen; zieht einmal ab und baut sie ein */
 export function buyStage(save, key, area) {
   const a = areaOf(area);
   const s = tuneOf(save, key)[area];
@@ -88,7 +88,7 @@ export function installStage(save, key, area, n) {
   return true;
 }
 
-/** eigenes Kennzeichen für dieses Auto freischalten (500 CR, einmal je Auto) */
+/** eigenes Kennzeichen für dieses Auto freischalten (500 Münzen, einmal je Auto) */
 export function buyPlate(save, key) {
   const t = tuneOf(save, key);
   if (t.plateBought || save.coins < OPTIK_PRICE.plate) return false;

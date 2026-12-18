@@ -3,11 +3,11 @@
 // Stil-Leitfaden (für alle Icons gleich):
 //  • Raster 64×64, Licht von oben links, Strich 2,4 (Umrisse) bzw. 1,6 (Details), runde Enden.
 //  • Farben: Anthrazit #15171c (Flächen), Silber-Metall (Verlauf hell oben → dunkel unten), Racing Red #ff2438,
-//    Gold #f2b530 nur für Credits/Legendär, Weiß für Glanzlichter. Schrift Barlow Condensed kursiv.
+//    Gold #f2b530 nur für Münzen/Legendär, Weiß für Glanzlichter. Schrift Barlow Condensed kursiv.
 //  • Seltenheit steckt im Hintergrund-Schein der Bildfläche (CSS --rc), nicht im Icon selbst.
 //  • Bewegung nur über transform/opacity (CSS), läuft nur auf sichtbaren Karten (.vis) und nie bei „Animationen reduzieren“.
-import { BOOSTS, TITLES } from './pass-config.js?v=20261217235452';
-import { PASS_PAINTS } from './optik.js?v=20261217235452';
+import { BOOSTS, TITLES } from './pass-config.js?v=20261218024842';
+import { PASS_PAINTS } from './optik.js?v=20261218024842';
 
 const S = (inner, cls = '') => `<svg class="pi ${cls}" viewBox="0 0 64 64" aria-hidden="true">${inner}</svg>`;
 const MET = 'url(#hoMet)', RED = 'url(#hoRed)', GOLD = 'url(#hoGold)', DARK = '#15171c';
@@ -51,11 +51,11 @@ const BOOST = {
     <text x="32" y="38" text-anchor="middle" class="pit" font-size="15" fill="#fff">+1</text><path d="M44 16 Q48 16 49 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`, 'anim'),
 };
 
-// ---------------------------------------------------------------- Credits: Stapelgröße nach Betrag
+// ---------------------------------------------------------------- Münzen: Stapelgröße nach Betrag
 function crIcon(n) {
   if (n >= 10000) return S(`<rect x="8" y="22" width="48" height="32" rx="5" fill="${MET}" stroke="#5d636c" stroke-width="1.6"/><path d="M24 22 v-6 q0 -4 4 -4 h8 q4 0 4 4 v6" fill="none" stroke="${MET}" stroke-width="3.2"/>
     <rect x="8" y="33" width="48" height="8" fill="${GOLD}"/><rect x="28" y="30" width="8" height="14" rx="2" fill="${DARK}" stroke="#f2b530" stroke-width="1.4"/>${coin(50, 56, 6)}${coin(14, 57, 5)}`);
-  if (n >= 4000) return S(`<rect x="30" y="16" width="28" height="15" rx="2" fill="#1f6e3a" stroke="#5bd16b" stroke-width="1.4" transform="rotate(-12 44 24)"/><text x="44" y="27" text-anchor="middle" class="pit" font-size="9" fill="#c9f5d6" transform="rotate(-12 44 24)">CR</text>${stack(20, 54, 5, 15)}${stack(44, 57, 3, 13)}`);
+  if (n >= 4000) return S(`<rect x="30" y="16" width="28" height="15" rx="2" fill="#1f6e3a" stroke="#5bd16b" stroke-width="1.4" transform="rotate(-12 44 24)"/>${stack(20, 54, 5, 15)}${stack(44, 57, 3, 13)}`);
   return S(`${stack(32, 54, n >= 2000 ? 5 : 4, 17)}`);
 }
 
@@ -123,7 +123,7 @@ export const chestIcon = () => S(`<path d="M8 28 Q8 14 32 14 Q56 14 56 28 Z" fil
 export function rewardArt(r, o) {
   if (r.t === 'multi') {
     const main = r.list.find((x) => x.t !== 'cr') || r.list[0], extra = r.list.find((x) => x !== main);
-    const word = (x) => (x.t === 'cr' ? `${x.n.toLocaleString('de-DE')} CR` : x.t === 'title' ? 'Titel' : (x.k || '').startsWith('paint_') ? 'Lack' : x.k === 'start_burnout' ? 'Burnout' : 'Extra');
+    const word = (x) => (x.t === 'cr' ? `${x.n.toLocaleString('de-DE')} Münzen` : x.t === 'title' ? 'Titel' : (x.k || '').startsWith('paint_') ? 'Lack' : x.k === 'start_burnout' ? 'Burnout' : 'Extra');
     return `${rewardArt(main, o)}${extra ? `<span class="pcorner">+ ${word(extra)}</span>` : ''}`;
   }
   if (r.t === 'car') return `<img class="pimg" src="${o.carImg(r.k)}" alt="" loading="lazy" decoding="async">`;
@@ -149,7 +149,7 @@ export function rewardArt(r, o) {
 export function rewardInfo(r) {
   if (r.t === 'multi') return r.list.map(rewardInfo).join(' ');
   if (r.t === 'boost') { const b = BOOSTS[r.k]; return `${b.desc}.${b.unfair ? ' Geboostete Fahrten zählen nicht für die Bestenliste.' : ''} Aktivieren unten unter „Boosts“.`; }
-  if (r.t === 'cr') return `${r.n.toLocaleString('de-DE')} Credits sofort aufs Konto.`;
+  if (r.t === 'cr') return `${r.n.toLocaleString('de-DE')} Münzen sofort aufs Konto.`;
   if (r.t === 'car') return 'Das Auto kommt direkt in deine Garage, inklusive Tuning und Optik.';
   if (r.t === 'title') return 'Erscheint auf deiner Profilkarte unter deinem Namen. Auswahl unten unter „Titel“.';
   if (r.t === 'banner') return 'Hintergrund deiner Profilkarte und deines Eintrags in der Bestenliste.';

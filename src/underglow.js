@@ -18,7 +18,7 @@ export const UG = {
   ],
   modes: [['static', 'Static'], ['breath', 'Breathing'], ['rainbow', 'Rainbow'], ['wave', 'Wave'], ['dual', 'Dual Color'], ['speed', 'Speed']],
   // Battle-Pass-Modi: [Modus, Name, Pass-Belohnung, feste Farbe (true) oder eigene Farben]
-  passModes: [['pulse', 'Pulsieren', 'ug_pulse', false], ['cycle', 'Farbwechsel', 'ug_cycle', false], ['glut', 'Zechenglut', 'ug_glut', true], ['police', 'Polizei-Blitz', 'ug_police', true], ['nightblue', 'Nachtblau', 'ug_nightblue', true]],
+  passModes: [['pulse', 'Pulsieren', 'ug_pulse', false], ['cycle', 'Farbwechsel', 'ug_cycle', false], ['glut', 'Glut', 'ug_glut', true], ['police', 'Polizei-Blitz', 'ug_police', true], ['nightblue', 'Nachtblau', 'ug_nightblue', true]],
   defaultInt: 75,
   // Licht auf dem Belag (Faktor, Nacht/Tag) und Leuchten in der Luft
   mulNight: 1.0, mulDay: 0.45, addNight: 0.55, addDay: 0.09,

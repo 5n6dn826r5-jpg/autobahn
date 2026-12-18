@@ -43,7 +43,7 @@ export function drawPlateFrame(canvas, key, box) {
     g.fillStyle = '#ff2438';
     g.font = `italic 800 ${Math.round(bot * 0.72)}px "Barlow Condensed", "Arial Narrow", sans-serif`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('RUHRPOTT NIGHTS', b.x + b.w / 2, b.y + H - bot / 2 - t * 0.2);
+    g.fillText('MIDNIGHT RUN', b.x + b.w / 2, b.y + H - bot / 2 - t * 0.2);
   }
   g.restore();
 }

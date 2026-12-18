@@ -1,8 +1,8 @@
 // Battle Pass: Saison, XP, Stufen, Belohnungen, Missionen und Boosts. Zahlen in pass-config.js.
 // Spielstand: save.pass (neuer Schlüssel im Spielstand, alte Spielstände bekommen ihn beim Laden).
-import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261217235452';
-import { EVENTS } from './config.js?v=20261217235452';
-import { rpc } from './online.js?v=20261217235452';
+import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261218024842';
+import { EVENTS } from './config.js?v=20261218024842';
+import { rpc } from './online.js?v=20261218024842';
 
 const DAY = 86400000;
 let season = null;                // { id, start (ms), end (ms) } – vom Server oder Fallback
@@ -67,7 +67,7 @@ export function bonusOpen(save) { const p = passOf(save); return Math.max(0, Mat
 
 export function rewardText(r) {
   if (!r) return '';
-  if (r.t === 'cr') return `${r.n.toLocaleString('de-DE')} CR`;
+  if (r.t === 'cr') return `${r.n.toLocaleString('de-DE')} Münzen`;
   if (r.t === 'boost') return BOOSTS[r.k].name;
   if (r.t === 'title') return `Titel „${TITLES[r.k]}“`;
   if (r.t === 'soon') return r.name;

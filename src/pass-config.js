@@ -1,7 +1,7 @@
 // Battle Pass – alle Zahlen an einer Stelle (Konzept: docs/BATTLE-PASS.md). Saisonstart/-ende kommen vom Server (Supabase,
 // Tabelle autobahn_season; neu starten: python3 tools/pass.py reset). Ohne Server gilt FALLBACK.
 export const PASS = {
-  name: 'RUHRPOTT NIGHTS',
+  name: 'MIDNIGHT RUN',
   days: 56,
   fallback: { id: 'S1', start: '2026-12-17T12:00:00+01:00' },
   tiers: 50,
@@ -11,16 +11,16 @@ export const PASS = {
   dailyCount: 3, weeklyCount: 5, resetHour: 4,
 };
 
-// Belohnungen: cr (Credits), car, banner, frame, title, boost (xp|cr|puffer|start|chance), soon (kommt mit einem späteren Update)
+// Belohnungen: cr (Münzen), car, banner, frame, title, boost (xp|cr|puffer|start|chance), soon (kommt mit einem späteren Update)
 const cr = (n) => ({ t: 'cr', n });
 const car = (k) => ({ t: 'car', k });
 const b = (k) => ({ t: 'boost', k });
 const soon = (k, name) => ({ t: 'soon', k, name });
 const title = (k) => ({ t: 'title', k });
-export const TITLES = { raser: 'Ruhrpott-Raser', tunnelratte: 'Tunnelratte', polizeischreck: 'Polizeischreck', zechenkind: 'Zechenkind', standstreifen: 'Standstreifen-König', legend: 'Gelsenkirchen Legend', kumpel: 'Kumpel', nachtschicht: 'Nachtschicht', kokereikoenig: 'Kokerei-König' };
+export const TITLES = { raser: 'Autobahn-Raser', tunnelratte: 'Tunnelratte', polizeischreck: 'Polizeischreck', zechenkind: 'Nachtfalke', standstreifen: 'Standstreifen-König', legend: 'Highway Legend', kumpel: 'Schrauber', nachtschicht: 'Nachtschicht', kokereikoenig: 'Asphalt-König' };
 export const BOOSTS = {
   xp: { name: 'XP-Boost', desc: '2× XP für 3 Fahrten', runs: 3 },
-  cr: { name: 'Credit-Boost', desc: '2× Credits für 3 Fahrten', runs: 3 },
+  cr: { name: 'Münzen-Boost', desc: '2× Münzen für 3 Fahrten', runs: 3 },
   puffer: { name: 'Polizei-Puffer', desc: 'Polizei erst nach 5 statt 3 knappen Überholungen (1 Fahrt)', runs: 1, unfair: true },
   start: { name: 'Start-Multiplikator', desc: 'Alle Aktionen ×1,5 (1 Fahrt)', runs: 1, unfair: true },
   chance: { name: 'Zweite Chance', desc: '1× weiterfahren nach einem Crash (1 Fahrt)', runs: 1, unfair: true },
@@ -31,21 +31,21 @@ export const REWARDS = [
   [cr(1000), title('raser')], [b('xp'), cr(2000)], [cr(1000), soon('horn_retro', 'Hupe „Retro-Doppelhorn“')], [soon('smoke_white', 'Reifenqualm Weiß-Silber'), b('cr')],
   [car('gryaris'), car('s15')], [cr(1500), title('kumpel')], [b('cr'), soon('paint_pearl', 'Lack „Polarweiß Perleffekt“')],
   [cr(1500), soon('plate_retro', 'Kennzeichen „Schwarzes Retro“')], [{ t: 'banner', k: 'skyline' }, cr(3000)],
-  [soon('paint_kohle', 'Lack „Kohle-Schwarz“'), car('m1e26')],
-  [cr(2000), soon('ug_pulse', 'Unterboden „Pulsieren“')], [b('xp'), soon('horn_zeche', 'Hupe „Zechensirene“')], [cr(2000), { t: 'banner', k: 'kokerei' }],
-  [title('tunnelratte'), b('cr')], [b('chance'), soon('paint_rost', 'Lack „Zechen-Rost“')], [cr(2500), b('cr')],
+  [soon('paint_kohle', 'Lack „Carbon-Schwarz“'), car('m1e26')],
+  [cr(2000), soon('ug_pulse', 'Unterboden „Pulsieren“')], [b('xp'), soon('horn_zeche', 'Hupe „Werkssirene“')], [cr(2000), { t: 'banner', k: 'kokerei' }],
+  [title('tunnelratte'), b('cr')], [b('chance'), soon('paint_rost', 'Lack „Industrie-Rost“')], [cr(2500), b('cr')],
   [b('puffer'), cr(4000)], [car('m2g87'), car('slsblack')], [cr(2500), soon('smoke_lila', 'Reifenqualm Lila')],
   [{ t: 'frame', k: 'grubenlampe' }, soon('exhaust_flame', 'Auspuff-Flammen')],
   [cr(3000), title('polizeischreck')], [b('cr'), title('nachtschicht')], [cr(3000), soon('ug_cycle', 'Unterboden „Farbwechsel“')],
   [b('start'), cr(5000)], [car('rsq8'), car('f40')], [cr(3000), soon('horn_italo', 'Hupe „Italo-Fanfare“')], [b('xp'), soon('plate_chrome', 'Kennzeichen „Chrom-Rahmen“')],
   [cr(3500), { t: 'frame', k: 'hochofen' }], [soon('horn_schiff', 'Hupe „Schiffshorn“'), b('cr')], [title('zechenkind'), car('mcl750')],
-  [cr(3500), soon('ug_glut', 'Unterboden „Zechenglut“')], [b('chance'), soon('paint_chamaeleon', 'Lack „Chamäleon“')], [cr(4000), cr(6000)],
+  [cr(3500), soon('ug_glut', 'Unterboden „Glut“')], [b('chance'), soon('paint_chamaeleon', 'Lack „Chamäleon“')], [cr(4000), cr(6000)],
   [b('cr'), cr(7500)], [{ t: 'banner', k: 'foerderturm' }, soon('exhaust_backfire', 'Auspuff-Fehlzündungen')], [cr(4000), { t: 'frame', k: 'goldzeche' }],
   [b('puffer'), title('standstreifen')], [cr(4500), soon('ug_police', 'Unterboden „Polizei-Blitz“')], [b('xp'), soon('paint_chrome_red', 'Lack „Chrom Racing Red“')],
   [soon('paint_neon', 'Lack „Neon-Glow“'), car('sf90')],
   [cr(5000), title('kokereikoenig')], [b('start'), cr(10000)], [cr(5000), soon('plate_season', 'Kennzeichen „Saison-Rahmen“')],
   [soon('smoke_red', 'Reifenqualm Rot'), b('cr')], [cr(6000), soon('ug_nightblue', 'Unterboden „Nachtblau“')], [b('chance'), cr(15000)],
-  [cr(7500), { t: 'frame', k: 'ruhrnights' }], [b('cr'), soon('paint_season', 'Saison-Lack „Ruhrpott Nights“')], [cr(10000), cr(25000)],
+  [cr(7500), { t: 'frame', k: 'ruhrnights' }], [b('cr'), soon('paint_season', 'Saison-Lack „Midnight Run“')], [cr(10000), cr(25000)],
   [{ t: 'multi', list: [title('legend'), cr(20000)] }, { t: 'multi', list: [car('revuelto'), cr(50000)] }],
 ];
 // zusätzlich zur Stufe 10 (Premium): Startanimation „Burnout“, zur 25 (Premium): Lack „Chrom Silber“
@@ -78,7 +78,7 @@ export const DAILY = [
   { id: 'T21', txt: '3× „Rechts überholt“', m: 'rechts', goal: 3, xp: 120 },
   { id: 'T22', txt: 'Meistere eine Baustelle', m: 'baustelle', goal: 1, xp: 120 },
   { id: 'T23', txt: 'Lass dich 1× blitzen', m: 'blitzer', goal: 1, xp: 100 },
-  { id: 'T24', txt: 'Sammle 3.000 CR', m: 'coins', goal: 3000, xp: 140 },
+  { id: 'T24', txt: 'Sammle 3.000 Münzen', m: 'coins', goal: 3000, xp: 140 },
 ];
 export const WEEKLY = [
   { id: 'W1', txt: 'Fahre 200 km', m: 'km', goal: 200, xp: 600 },
@@ -94,7 +94,7 @@ export const WEEKLY = [
   { id: 'W11', txt: 'Sammle 150.000 Punkte', m: 'score', goal: 150000, xp: 500 },
   { id: 'W12', txt: 'Erledige 12 Tagesmissionen', m: 'dailies', goal: 12, xp: 550 },
   { id: 'W13', txt: '5 Runden über 300 km/h', m: 'topKmh', agg: 'count', min: 300, goal: 5, xp: 450 },
-  { id: 'W14', txt: 'Sammle 25.000 CR', m: 'coins', goal: 25000, xp: 400 },
+  { id: 'W14', txt: 'Sammle 25.000 Münzen', m: 'coins', goal: 25000, xp: 400 },
   { id: 'W15', txt: 'Überstehe 3× Unwetter', m: 'unwetter', goal: 3, xp: 450, ev: 'unwetter' },
   { id: 'W16', txt: 'Passiere 10 Schwertransporte', m: 'schwer', goal: 10, xp: 400, ev: 'schwer' },
   { id: 'W17', txt: 'Hänge die Polizei 2× in einer Runde ab', m: 'abgehaengt', agg: 'max', goal: 2, xp: 650 },

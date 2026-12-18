@@ -1036,7 +1036,7 @@ html, body {
 }
 
 /* ============ HIGHWAY OVERDOSE – Credits, Garage-Liste, Platzhalter ============ */
-.cr { display: inline-block; margin-right: 0.3em; padding: 0.08em 0.32em 0.04em; background: var(--ho-gold); color: var(--ho-black); font-family: var(--cond); font-weight: 800; font-style: italic; font-size: 0.72em; line-height: 1; letter-spacing: 0.02em; clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%); vertical-align: 0.12em; }
+.cr { display: inline-block; width: 0.95em; height: 0.95em; margin-right: 0.3em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1b8, var(--ho-gold) 55%, #a8730f); box-shadow: inset 0 0 0 0.12em rgba(120, 80, 0, 0.45); vertical-align: -0.1em; }   /* Münze */
 .cru { margin-left: 0.22em; font-size: 0.78em; font-weight: 700; color: var(--ho-gold); letter-spacing: 0.03em; }
 .carbtn .cru, .buyconf .cru { color: inherit; opacity: 0.85; }
 #screen .hc .cru, #idleinfo .cru { font-style: italic; }
@@ -1761,7 +1761,7 @@ li.lbbn.bn-asphalt { background: none !important; }
 #settransfer { margin-top: 8px; }
 /* Saison-1-Banner und -Rahmen (Battle Pass) */
 .bn-skyline { --bn: linear-gradient(180deg, transparent 58%, #0a0b0f 58.5%), repeating-linear-gradient(90deg, transparent 0 9%, #14161b 9% 13%, transparent 13% 15%, #101216 15% 21%, transparent 21% 24%) 0 100% / 100% 45% no-repeat, radial-gradient(1.5px 1.5px at 30% 70%, #ffb24a, transparent), radial-gradient(1.5px 1.5px at 62% 74%, #ffb24a, transparent), linear-gradient(180deg, #0d1a33, #1d2a45 55%, #3a1f1a); }
-.bn-foerderturm { --bn: linear-gradient(90deg, transparent 47%, #0a0b0d 47% 49%, transparent 49% 51%, #0a0b0d 51% 53%, transparent 53%) 0 100% / 100% 70% no-repeat, radial-gradient(circle at 50% 34%, transparent 0 9%, #0a0b0d 9% 11%, transparent 11.5%), linear-gradient(180deg, transparent 80%, rgba(225,6,0,.35)), linear-gradient(180deg, #081022, #1b2740); }
+.bn-foerderturm { --bn: radial-gradient(circle at 70% 32%, #f6f1dc 0 9%, rgba(246,241,220,.22) 10%, transparent 20%), linear-gradient(180deg, transparent 62%, #0a0b0f 62.5%), repeating-linear-gradient(90deg, transparent 0 7%, #111318 7% 12%, transparent 12% 14%, #0d0f13 14% 19%, transparent 19% 22%) 0 100% / 100% 50% no-repeat, linear-gradient(180deg, #081022, #1b2740); }   /* Vollmond über der Stadt */
 .fr-grubenlampe { --fr: radial-gradient(circle at 50% 0%, #ffd27a, #c9801c 45%, #3a2a12 80%); box-shadow: 0 0 12px rgba(255,190,90,.45); padding: 4px; }
 .fr-ruhrnights { --fr: conic-gradient(#0d1a33, #ffb24a, #1d2a45, #e10600, #0d1a33); padding: 4px; }
 .fr-ruhrnights::before { animation: frspin 5s linear infinite; }
@@ -1800,7 +1800,7 @@ li.lbbn.bn-asphalt { background: none !important; }
 .wishbtn.tunego { width: auto; padding: 0 14px; display: inline-flex; gap: 6px; font: italic 700 16px var(--cond); text-transform: uppercase; color: var(--ho-white); }
 .wishbtn.tunego[hidden] { display: none; }
 
-/* ================================================================ Battle Pass (Saison 1 · Ruhrpott Nights) */
+/* ================================================================ Battle Pass (Saison 1 · Midnight Run) */
 .pass { --gold: #F2B530; --rs: #C9CED6; --rr: #3D8BFF; --re: #A55CFF; --rl: #F2B530; padding-bottom: 28px; }
 /* Kopf */
 .pass .phero { position: relative; height: 214px; margin: 0 -2px 12px; border-radius: 6px; overflow: hidden; background: #0b0c10; isolation: isolate; }

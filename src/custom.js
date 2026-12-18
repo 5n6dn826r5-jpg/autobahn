@@ -1,8 +1,8 @@
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor, setNitroColor } from './cars.js?v=20261217235452';
-import { setUnderglow, sanitizeUg } from './underglow.js?v=20261217235452';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261217235452';
+import { recolor, setNitroColor } from './cars.js?v=20261218024842';
+import { setUnderglow, sanitizeUg } from './underglow.js?v=20261218024842';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261218024842';
 
 export const SHOP_CATS = [
   {
@@ -36,7 +36,7 @@ export const SHOP_CATS = [
 export const HORNS = {
   std: { name: 'Standard', snd: 'horn_std' },
   horn_retro: { name: 'Retro-Doppelhorn', snd: 'horn_retro' },
-  horn_zeche: { name: 'Zechensirene', snd: 'horn_zeche' },
+  horn_zeche: { name: 'Werkssirene', snd: 'horn_zeche' },
   horn_italo: { name: 'Italo-Fanfare', snd: 'horn_italo' },
   horn_schiff: { name: 'Schiffshorn', snd: 'horn_schiff' },
 };

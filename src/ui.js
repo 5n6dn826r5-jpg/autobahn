@@ -1,31 +1,31 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261217235452';
-import { CARS } from './garage.js?v=20261217235452';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261217235452';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261217235452';
-import { drawPlate } from './plates.js?v=20261217235452';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261217235452';
-import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261217235452';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261217235452';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261217235452';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261217235452';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261217235452';
-import { PASS_PAINTS } from './optik.js?v=20261217235452';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261217235452';
-import { PLATE_FRAMES } from './plateframe.js?v=20261217235452';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261217235452';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261217235452';
-import * as P from './pass.js?v=20261217235452';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261217235452';
-import { EVENTS } from './config.js?v=20261217235452';
-import { NITRO } from './config.js?v=20261217235452';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261217235452';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261217235452';
-import { vehicleInfo } from './marken.js?v=20261217235452';
-import { createOptikUI } from './optikui.js?v=20261217235452';
-import { createGlowUI } from './glowui.js?v=20261217235452';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261217235452';
-import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261217235452';
+import { ACTIONS } from './scoring.js?v=20261218024842';
+import { CARS } from './garage.js?v=20261218024842';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261218024842';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261218024842';
+import { drawPlate } from './plates.js?v=20261218024842';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261218024842';
+import { needsSetup, ensureIdentity, nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear, publicAvatar } from './profile.js?v=20261218024842';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261218024842';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261218024842';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261218024842';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261218024842';
+import { PASS_PAINTS } from './optik.js?v=20261218024842';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261218024842';
+import { PLATE_FRAMES } from './plateframe.js?v=20261218024842';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261218024842';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, configOf, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261218024842';
+import * as P from './pass.js?v=20261218024842';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261218024842';
+import { EVENTS } from './config.js?v=20261218024842';
+import { NITRO } from './config.js?v=20261218024842';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, buyPlate, plateOf, steerOf, effectRows } from './tuning.js?v=20261218024842';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261218024842';
+import { vehicleInfo } from './marken.js?v=20261218024842';
+import { createOptikUI } from './optikui.js?v=20261218024842';
+import { createGlowUI } from './glowui.js?v=20261218024842';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218024842';
+import { board, pushProfile, plateFree, claimPlate, shrinkImage, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218024842';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -67,9 +67,9 @@ const ICON = {
 };
 const svg = (name, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
-// Spielwährung: Credits (CR). Der alte Münz-Name bleibt intern, angezeigt wird überall „CR“.
-export const COIN = '<span class="cr" aria-hidden="true">CR</span>';
-export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="cru"> CR</span>`;
+// Spielwährung: Münzen (CR). Der alte Münz-Name bleibt intern, angezeigt wird überall „CR“.
+export const COIN = '<span class="cr" aria-hidden="true"></span>';
+export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="cru"> Münzen</span>`;
 
 export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, onDuel, onTutorial, onOnboarded, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
@@ -147,10 +147,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     render();
   }
 
-  // ---------- Leerlauf: Rekord und Credits unter dem Logo ----------
+  // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
   const info = el(`<div id="idleinfo">
       <div class="plate"><span class="pk">Rekord</span><span class="pv" id="ibest">0</span></div>
-      <div class="plate"><span class="pv"><span id="icoins">0</span><span class="cru">CR</span></span></div>
+      <div class="plate"><span class="pv"><span id="icoins">0</span><span class="cru">Münzen</span></span></div>
     </div>`);
   const wishEl = el('<div id="iwish" class="iwish" hidden></div>');
   $('#title').appendChild(info);
@@ -198,7 +198,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   const screen = el(`<div id="screen" data-ui>
       <header>
         <h2 id="screentitle"></h2>
-        <div class="plate hc"><span id="scoins">0</span><span class="cru">CR</span></div>
+        <div class="plate hc"><span id="scoins">0</span><span class="cru">Münzen</span></div>
         <button class="x" aria-label="Schließen">${svg('close', 24)}</button>
       </header>
       <div id="screenbody"></div>
@@ -329,13 +329,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   function confirmPlate(np, back) {
     return new Promise((resolve) => {
       const cost = nextPlateCost(save.profile.plateChanges), have = save.coins, ok = have >= cost;
-      modal(`<div class="pconf"><h3>${ok ? 'Kennzeichen ändern?' : 'Nicht genug Credits'}</h3>
+      modal(`<div class="pconf"><h3>${ok ? 'Kennzeichen ändern?' : 'Nicht genug Münzen'}</h3>
           <span class="fl">Bisheriges Kennzeichen</span><canvas width="1024" height="300" id="pcold"></canvas>
           <span class="fl">Neues Kennzeichen</span><canvas width="1024" height="300" id="pcnew"></canvas>
           ${ok ? `<dl><dt>Aktuelles Guthaben</dt><dd>${crTxt(have)}</dd><dt>Änderungskosten</dt><dd>${crTxt(cost)}</dd><dt>Verbleibendes Guthaben</dt><dd>${crTxt(have - cost)}</dd><dt>Nächste Änderung</dt><dd>${crTxt(nextPlateCost(save.profile.plateChanges + 1))}</dd></dl>`
             : `<p class="tuinfo">Für diese Kennzeichenänderung benötigst du ${crTxt(cost)}.<br>Dein Guthaben beträgt ${crTxt(have)}.<br>Dir fehlen noch ${crTxt(cost - have)}.</p>`}
           <p class="err" id="pcerr" role="alert"></p>
-          <div class="pbtns"><button class="carbtn" id="pcno">Abbrechen</button><button class="carbtn buy" id="pcyes" ${ok ? '' : 'disabled'}>Für ${cost.toLocaleString('de-DE')} CR ändern</button></div></div>`, (c) => {
+          <div class="pbtns"><button class="carbtn" id="pcno">Abbrechen</button><button class="carbtn buy" id="pcyes" ${ok ? '' : 'disabled'}>Für ${cost.toLocaleString('de-DE')} Münzen ändern</button></div></div>`, (c) => {
         drawPlate(c.querySelector('#pcold'), save.plate);
         drawPlate(c.querySelector('#pcnew'), np);
         c.querySelector('#pcno').addEventListener('click', () => { closeModal(); resolve(false); });
@@ -465,7 +465,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         get.textContent = 'Laden';
         if (!r.ok) { get.disabled = false; msg.textContent = r.msg; return; }
         const s2 = r.save;
-        c.querySelector('.gift').innerHTML = `<h3>Spielstand gefunden</h3><p class="gdesc"><b>${esc(s2.profile.name || 'Fahrer')}</b> · ${(s2.cars.owned || []).length} Autos · ${Math.round(s2.coins || 0).toLocaleString('de-DE')} CR<br>Der Spielstand auf <b>diesem</b> Gerät wird ersetzt (eine Sicherung bleibt auf dem Gerät).</p>
+        c.querySelector('.gift').innerHTML = `<h3>Spielstand gefunden</h3><p class="gdesc"><b>${esc(s2.profile.name || 'Fahrer')}</b> · ${(s2.cars.owned || []).length} Autos · ${Math.round(s2.coins || 0).toLocaleString('de-DE')} Münzen<br>Der Spielstand auf <b>diesem</b> Gerät wird ersetzt (eine Sicherung bleibt auf dem Gerät).</p>
           <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn go" id="tok">Übernehmen</button></div>`;
         c.querySelector('[data-close]').addEventListener('click', () => closeModal());
         c.querySelector('#tok').addEventListener('click', () => {
@@ -512,7 +512,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     return P.rewardText(r);
   }
   const artOpts = { avatar: (n, a, c) => avatar(n, a, c), framed: (h, f, c) => framed(h, f, c), carImg: (k) => carImg(k), esc: (x) => esc(x) };
-  const shortOfR = (r) => (r.t === 'cr' ? `+${r.n.toLocaleString('de-DE')} CR` : r.t === 'multi' ? r.list.map(shortOfR).join(' · ') : labelOfR(r));
+  const shortOfR = (r) => (r.t === 'cr' ? `+${r.n.toLocaleString('de-DE')} Münzen` : r.t === 'multi' ? r.list.map(shortOfR).join(' · ') : labelOfR(r));
   const MICON = { km: 'car', exits: 'car', rechts: 'car', tunnel: 'car', baustelle: 'car', unwetter: 'smoke', schwer: 'car', knapp: 'flame', haarscharf: 'flame', draengler: 'flame', windschatten: 'flame', nitro: 'flame',
     abgehaengt: 'siren', blitzer: 'siren', rtw: 'siren', coins: 'gift', score: 'star', mult: 'star', events: 'star', duels: 'profile', runs: 'flag', days: 'clock', dailies: 'clock' };
   const fmtLeft = (ms) => { const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000), mi = Math.floor((ms % 3600000) / 60000); return d ? `noch ${d} T ${h} Std` : h ? `noch ${h} Std ${mi} Min` : `noch ${mi} Min`; };
@@ -994,7 +994,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           const isSoon = (x) => x.t === 'soon' && !PASS_PAINTS[x.k] && !/^(horn|ug|smoke|exhaust|plate)_/.test(x.k) && x.k !== 'start_burnout';   // fertig: Lacke, Hupen, Unterboden, Qualm, Auspuff, Burnout
           const soon = isSoon(r) || (r.t === 'multi' && r.list.some(isSoon));
           return `<button class="pcard r-${rar} ${tr === 'p' ? 'prem' : 'free'} ${cls}" data-t="${t}" data-tr="${tr}" data-rar="${rar}" ${cls === 'can' ? '' : 'aria-disabled="true"'} aria-label="Stufe ${t} ${tr === 'p' ? 'Premium' : 'Gratis'}: ${esc(labelOfR(r))}">
-            ${vis}<span class="pl">${r.t === 'title' ? 'Titel' : r.t === 'cr' ? `${r.n.toLocaleString('de-DE')} CR` : esc(labelOfR(r))}</span>${runs}${soon && cls !== 'can' ? '<small>kommt mit Update</small>' : ''}
+            ${vis}<span class="pl">${r.t === 'title' ? 'Titel' : r.t === 'cr' ? `${r.n.toLocaleString('de-DE')} Münzen` : esc(labelOfR(r))}</span>${runs}${soon && cls !== 'can' ? '<small>kommt mit Update</small>' : ''}
             ${cls === 'can' ? '<span class="pget">Abholen</span>' : ''}${got ? `<span class="pbadge ok">${svg('check', 14)}</span>` : ''}${cls === 'locked' && lockP ? `<span class="pbadge lk">${svg('lock', 14)}</span>` : ''}</button>`;
         };
         const cols = Array.from({ length: PASS.tiers }, (_, i) => i + 1).map((t) => `<div class="pcol${HIGHLIGHTS.includes(t) ? ' hl' : ''}${lv.lvl >= t ? ' reached' : ''}${lv.lvl + 1 === t ? ' cur' : ''}" data-col="${t}">
@@ -1014,8 +1014,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         const pct = lv.into / lv.need, R = 40, C = 2 * Math.PI * R, ARC = C * 0.75;
         return `<div class="scroll pass${passIntro && !reduced() ? ' intro' : ''}">
           <div class="phero">
-            <img class="phbg" src="assets/pass/season1.webp" alt="" decoding="async">
-            <div class="phtxt"><p class="phk">Saison ${esc(si.id.replace(/\D/g, '') || '1')}</p><h2>Ruhrpott<br>Nights</h2>
+            <img class="phbg" src="assets/pass/season2.webp" alt="" decoding="async">
+            <div class="phtxt"><p class="phk">Saison ${esc(si.id.replace(/\D/g, '') || '1')}</p><h2>Midnight<br>Run</h2>
               <span class="ptime">${svg('clock', 14)}noch ${dd} T ${hh} Std</span></div>
             ${top ? `<img class="phcar" src="${carImg(top.k)}" alt="${esc(topInfo.name)}" decoding="async">
             <div class="phprize"><span>Hauptpreis · Stufe ${PASS.tiers}</span><b>${esc(topInfo.name)}</b></div>` : ''}
@@ -1028,10 +1028,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               <b>${lv.lvl}</b><span>Stufe</span></div>
             <div class="plx"><div class="plxt"><b>${lv.lvl >= PASS.tiers ? 'Bonus-Fortschritt' : `Stufe ${lv.lvl + 1}`}</b><span>${lv.into.toLocaleString('de-DE')} / ${lv.need.toLocaleString('de-DE')} XP</span></div>
               <div class="pxbar"><i style="--k:${pct}"></i></div>
-              <span class="plh">${lv.lvl >= PASS.tiers ? `Alle ${PASS.bonusEvery.toLocaleString('de-DE')} XP eine Bonus-Kiste mit ${PASS.bonusCr.toLocaleString('de-DE')} CR` : `Noch ${(lv.need - lv.into).toLocaleString('de-DE')} XP bis zur nächsten Belohnung`}</span></div>
+              <span class="plh">${lv.lvl >= PASS.tiers ? `Alle ${PASS.bonusEvery.toLocaleString('de-DE')} XP eine Bonus-Kiste mit ${PASS.bonusCr.toLocaleString('de-DE')} Münzen` : `Noch ${(lv.need - lv.into).toLocaleString('de-DE')} XP bis zur nächsten Belohnung`}</span></div>
           </div>
           <div class="ptrack" id="ptrack"><div class="prow-l"><span></span><span>Gratis</span><span>${svg('star', 12)}Premium</span></div>${cols}</div>
-          ${bonus ? `<button class="pchest" id="pbonus"><span class="pci">${chestIcon()}</span><span><b>Bonus-Kiste${bonus > 1 ? `n ×${bonus}` : ''}</b><small>${(bonus * PASS.bonusCr).toLocaleString('de-DE')} CR warten auf dich</small></span><span class="pget">Öffnen</span></button>` : ''}
+          ${bonus ? `<button class="pchest" id="pbonus"><span class="pci">${chestIcon()}</span><span><b>Bonus-Kiste${bonus > 1 ? `n ×${bonus}` : ''}</b><small>${(bonus * PASS.bonusCr).toLocaleString('de-DE')} Münzen warten auf dich</small></span><span class="pget">Öffnen</span></button>` : ''}
           ${prem ? '' : `<div class="ppremium">
             <button class="pprembtn" id="pprem"><span><b>Premium freischalten</b><small>Per Geschenkcode</small></span>${svg('star', 22)}</button>
             <div class="pprev">${premCars.map((k) => `<img src="${carImg(k)}" alt="${esc(vehicleInfo(k).name)}" loading="lazy" decoding="async">`).join('')}</div>
@@ -1064,7 +1064,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         }
         ensureDefs();
         // Kennzeichen-Rahmen: echte Mini-Vorschau mit dem Kennzeichen-Renderer
-        const demo = { iso: 'DE', f: { code: 'GE', letters: 'HO', number: '2026' }, rear: 'std', front: 'std' };
+        const demo = { iso: 'DE', f: { code: 'B', letters: 'HO', number: '2026' }, rear: 'std', front: 'std' };
         body.querySelectorAll('canvas[data-plate]').forEach((c) => drawPlate(c, { ...demo, frame: c.dataset.plate }));
         const re = () => { passScroll = tr.scrollLeft; open('pass'); refreshPass(); };
         // Detailansicht (nicht abholbare Karten): großes Bild, Seltenheit, Wirkung; Hupen spielen ab
@@ -1121,7 +1121,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           if (!got) return;
           writeSave(save); sound.play('coins');
           const b = e.currentTarget.getBoundingClientRect();
-          burst(b.left + b.width / 2, b.top + b.height / 2, RC.leg, 18); flyUp(b.left + b.width / 2, b.top, `+${got.toLocaleString('de-DE')} CR`, RC.leg);
+          burst(b.left + b.width / 2, b.top + b.height / 2, RC.leg, 18); flyUp(b.left + b.width / 2, b.top, `+${got.toLocaleString('de-DE')} Münzen`, RC.leg);
           countUp($('#scoins'), c0, save.coins);
           setTimeout(re, reduced() ? 150 : 650);
         });
@@ -1290,7 +1290,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             <ul class="tlist">${m.daily.map(row('daily')).join('')}</ul>
             <h3 class="th">Diese Woche <span>${timeLeft('week')}</span></h3>
             <ul class="tlist">${m.weekly.map(row('weekly')).join('')}</ul>
-            <p class="note">Jede Aufgabe zahlt einmal pro Tag bzw. Woche Credits. Fortschritt zählt am Ende jeder Runde, in beiden Spielmodi.</p>
+            <p class="note">Jede Aufgabe zahlt einmal pro Tag bzw. Woche Münzen. Fortschritt zählt am Ende jeder Runde, in beiden Spielmodi.</p>
           </div>`;
       },
       bind(body) {
@@ -1427,7 +1427,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             <div class="sbar"><i style="width:${Math.round(100 * save.cars.owned.length / Math.max(1, playable.length))}%"></i></div>
             ${row('Meistgefahren', cm ? esc(name(cm[0])) : '–', cm ? km(cm[1]) : '')}
             ${row('Ausgewählt', esc(name(save.cars.selected)))}
-            <h3 class="th">Credits</h3>
+            <h3 class="th">Münzen</h3>
             ${row('Insgesamt verdient', crTxt(st.coinsEarned || 0))}${row('Insgesamt ausgegeben', crTxt(st.coinsSpent || 0), since)}
             ${row('Aktuelles Guthaben', crTxt(save.coins))}
             <button class="carbtn wide alt" id="psettings">${svg('settings', 18)}Einstellungen</button>
@@ -1578,7 +1578,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         <ul class="rlist" id="rlist"></ul>
         <ul class="rmis" id="rmis"></ul>
         <div class="rfoot">
-          <div class="rcoins"><span id="rcoins">+0</span><span class="cru">CR</span></div>
+          <div class="rcoins"><span id="rcoins">+0</span><span class="cru">Münzen</span></div>
           <div class="rdist" id="rdist">0,0 km</div>
         </div>
       </div>
@@ -1603,11 +1603,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     let html = shown.map(([l, n, p], i) => `<li style="--i:${i}"><span class="ln">${l}${n > 1 ? ` <em>×${n}</em>` : ''}</span><span class="lp">${fmt(p)}</span></li>`).join('');
     if (rest > 0) html += `<li style="--i:${shown.length}"><span class="ln">Weitere Aktionen</span><span class="lp">${fmt(rest)}</span></li>`;
     html += `<li style="--i:${shown.length + (rest > 0 ? 1 : 0)}"><span class="ln">Strecke</span><span class="lp">${fmt(distPts)}</span></li>`;
-    // Credits getrennt von den Punkten: woraus sich die Auszahlung zusammensetzt
+    // Münzen getrennt von den Punkten: woraus sich die Auszahlung zusammensetzt
     if (credits.length) {
       const k0 = shown.length + 2;
       const crShown = credits.slice(0, 5), crRest = credits.slice(5).reduce((a, r) => a + r.cr, 0);
-      html += `<li class="crh" style="--i:${k0}"><span class="ln">Credits</span><span class="lp">${crTxt(coins)}</span></li>`;
+      html += `<li class="crh" style="--i:${k0}"><span class="ln">Münzen</span><span class="lp">${crTxt(coins)}</span></li>`;
       html += crShown.map((r, i) => `<li class="crr" style="--i:${k0 + 1 + i}"><span class="ln">${r.label}${r.n > 1 ? ` <em>×${r.n}</em>` : ''}</span><span class="lp">${crTxt(r.cr)}</span></li>`).join('');
       if (crRest > 0) html += `<li class="crr" style="--i:${k0 + 6}"><span class="ln">Weitere</span><span class="lp">${crTxt(crRest)}</span></li>`;
     }
@@ -1644,7 +1644,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     $('#ibest').textContent = fmt(bestOf(save));
     showMode();
     $('#icoins').textContent = fmt(save.coins);
-    // Wunschauto: verbleibende Strecke und fehlende Credits
+    // Wunschauto: verbleibende Strecke und fehlende Münzen
     const w = save.career && save.career.wish && vehicle(save.career.wish);
     const wst = w && carState(save, w.key);
     wishEl.hidden = !w || wst.owned;

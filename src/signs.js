@@ -1,6 +1,6 @@
 // Verkehrsschilder als Texturen (Canvas) und einfache 3D-Schilder mit Pfosten/Schilderbrücke.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261217235452';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261218024842';
 
 export const SIGN_BLUE = '#0B4E93';   // Autobahnblau (angelehnt an RAL 5017)
 const FONT = '"Barlow Condensed", "Arial Narrow", sans-serif';
@@ -107,8 +107,28 @@ function arrow(g, x, y, len, angle, width) {
   g.restore();
 }
 
-/** Ankündigungstafel (1000 m): Nummer, Symbol, Ortsname */
-export function announcementTexture(num, city) {
+// Autobahn-Sinnbild (Brücke über zwei Fahrbahnen) – ohne Ortsnamen, überall verständlich
+function autobahnSymbol(g, cx, top, h) {
+  const w = h * 0.95;
+  g.fillStyle = '#fff';
+  // zwei Fahrbahnen, zum Horizont hin schmaler
+  g.beginPath();
+  g.moveTo(cx - w * 0.5, top + h); g.lineTo(cx - w * 0.07, top + h * 0.42); g.lineTo(cx - w * 0.03, top + h * 0.42); g.lineTo(cx - w * 0.12, top + h);
+  g.closePath(); g.fill();
+  g.beginPath();
+  g.moveTo(cx + w * 0.5, top + h); g.lineTo(cx + w * 0.07, top + h * 0.42); g.lineTo(cx + w * 0.03, top + h * 0.42); g.lineTo(cx + w * 0.12, top + h);
+  g.closePath(); g.fill();
+  // Brücke
+  g.lineWidth = h * 0.11;
+  g.strokeStyle = '#fff';
+  g.beginPath();
+  g.moveTo(cx - w * 0.55, top + h * 0.3); g.quadraticCurveTo(cx, top - h * 0.02, cx + w * 0.55, top + h * 0.3);
+  g.stroke();
+}
+
+/** Ankündigungstafel (1000 m): Nummer, Symbol, „Ausfahrt“ (keine Ortsnamen) */
+export function announcementTexture(num) {
+  const city = 'Ausfahrt';
   const [c, g] = canvas(1024, 512);
   blueBoard(g, 1024, 512);
   const nw = exitNumber(g, 60, 60, 120, num);
@@ -121,21 +141,18 @@ export function announcementTexture(num, city) {
   return tex(c);
 }
 
-/** Vorwegweiser-Tafel über der Fahrbahn: Ziel geradeaus */
-export function straightTexture(city) {
+/** Vorwegweiser-Tafel über der Fahrbahn: geradeaus weiter auf der Autobahn (Pfeil + Sinnbild) */
+export function straightTexture() {
   const [c, g] = canvas(1024, 512);
   blueBoard(g, 1024, 512);
-  arrow(g, 140, 330, 260, 0, 46);
-  g.fillStyle = '#fff';
-  g.textAlign = 'left';
-  g.textBaseline = 'alphabetic';
-  fitText(g, city, 720, 170);
-  g.fillText(city, 260, 330);
+  arrow(g, 300, 335, 260, 0, 46);
+  autobahnSymbol(g, 650, 120, 280);
   return tex(c);
 }
 
-/** Vorwegweiser-Tafel über der Ausfahrtsspur: Ausfahrt nach rechts */
-export function exitBoardTexture(num, city, dist) {
+/** Vorwegweiser-Tafel über der Ausfahrtsspur: Ausfahrt nach rechts (keine Ortsnamen) */
+export function exitBoardTexture(num, dist) {
+  const city = 'Ausfahrt';
   const [c, g] = canvas(1024, 512);
   blueBoard(g, 1024, 512);
   const nw = exitNumber(g, 60, 50, 110, num);
