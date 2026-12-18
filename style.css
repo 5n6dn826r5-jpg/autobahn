@@ -2620,3 +2620,4 @@ body.tt-fxtop #passfx { z-index: 460; }
 .blist { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
 .blist li { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
 .blist small { display: block; color: var(--ho-silver); }
+#screen h2 { font-size: clamp(20px, 5.6vw, 36px); text-overflow: clip; } #screen .hc, #screen .hd { font-size: 15px; }
