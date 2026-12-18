@@ -1,6 +1,7 @@
 # Diamanten-Shop – Aufbau und Schritte bis zum Live-Verkauf
 
-Stand: 18.12.2026 · Live-Verkauf ist **aus**. Nichts davon ist veröffentlicht oder in Supabase eingespielt.
+Stand: 19.12.2026 · Shop in Spiel und Website veröffentlicht. Im Supabase eingespielt: `supabase-shop.sql`, `supabase-shop-katalog.sql`, `supabase-melden.sql`.
+Verkauf mit echtem Geld und Testkäufe sind **aus** (`sales` überall `false`). Server-Funktionen sind noch nicht deployt.
 
 ## Preise und Mengen ändern
 Nur eine Datei: `shop/katalog.json` (Pakete, Tauschkurse, Stufen-Pakete, Premium-Pass, Verkauf an/aus).
@@ -17,7 +18,7 @@ Die Kennungen (`id`, Store-Produkt-IDs) nie ändern – Apple und Google erlaube
 | Vorlage für Secrets (ohne Werte) | `supabase/functions/.env.example` |
 | Spiel: Ablauf | `src/shop.js` · Oberfläche `src/shopui.js` · Stil am Ende von `style.css` |
 | Website | `shop.html`, `shop-en.html`, `shop.js`, `shop-katalog.js`, Stil am Ende von `site.css` |
-| Native Käufe | Plugin `@capgo/native-purchases@7.16.0` in `ios-app/` und `android-app/` |
+| Native Käufe | Plugin `@capgo/native-purchases@7.16.0` in `ios-app/`; in `android-app/` erst mit der nächsten APK (siehe Google Play) |
 
 ## Sicherheit in Kürze
 * Guthaben nur auf dem Server, Spieler haben keine Schreibrechte. Jede Ausgabe hat eine Vorgangs-ID, Abzug und Gegenleistung laufen in einer Transaktion (Zeilensperre gegen gleichzeitige Ausgaben).
@@ -34,7 +35,8 @@ Die Kennungen (`id`, Store-Produkt-IDs) nie ändern – Apple und Google erlaube
 3. App-Store-Eintrag und Spielregeln anpassen (Käufe, Preise, Erstattung, Altersvorgaben).
 
 ### Supabase
-1. `supabase-shop.sql`, dann `supabase-shop-katalog.sql` im SQL-Editor ausführen.
+1. Erledigt am 19.12.2026: `supabase-shop.sql`, `supabase-shop-katalog.sql` und `supabase-melden.sql` laufen im echten Projekt.
+   Testkäufe schreiben dort echte Diamanten gut. Für eine Testphase `"test": true` im Katalog setzen, Katalog-SQL ausführen und danach wieder auf `false`.
 2. Funktionen deployen: `supabase functions deploy shop-checkout shop-apple shop-google` und `supabase functions deploy shop-stripe-webhook shop-apple-notify shop-google-notify --no-verify-jwt`.
 3. Secrets setzen (`supabase secrets set …`, Werte nur bei dir): siehe `.env.example`.
 
@@ -51,6 +53,9 @@ Die Kennungen (`id`, Store-Produkt-IDs) nie ändern – Apple und Google erlaube
 5. Testen per TestFlight (Sandbox) mit `?shoptest`-Schalter im Spiel; für Live `"apple": true` im Katalog.
 
 ### Google Play
+0. Vor der nächsten APK: festen Signierschlüssel als Secret `ANDROID_KEYSTORE_B64` (und `ANDROID_KEYSTORE_PASS`) hinterlegen. Ohne ihn erzeugt der Bau jedes Mal
+   einen neuen Schlüssel, und vorhandene Apps lassen sich nur nach Deinstallation aktualisieren (lokaler Spielstand weg). Dann das Plugin
+   `@capgo/native-purchases@7.16.0` wieder in `android-app/package.json` eintragen; es wurde am 19.12. zurückgenommen, damit kein APK-Bau startet.
 1. Händlerkonto, fünf In-App-Produkte mit den IDs aus `shop/katalog.json`.
 2. Dienstkonto mit Zugriff auf die Play Console → JSON als `GOOGLE_SERVICE_ACCOUNT`.
 3. Echtzeit-Benachrichtigungen (Pub/Sub, Push auf `…/functions/v1/shop-google-notify?token=<GOOGLE_PUSH_TOKEN>`).

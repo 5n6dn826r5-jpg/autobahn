@@ -9,9 +9,9 @@
 //   Reaktionszeit und Querbewegung noch durch alle Autos kommst, die dir bis dahin begegnen.
 //   Geht das nicht, kommt das Auto in eine andere Spur oder fällt weg.
 // - In derselben Spur holt ein schnelleres Auto nie ein langsameres ein, es gibt keine Spurwechsel.
-import { ROAD, GHOST, kmh } from './config.js?v=20261219000203';
-import { TRAFFIC_TYPES } from './cars.js?v=20261219000203';
-import { laneX } from './world.js?v=20261219000203';
+import { ROAD, GHOST, kmh } from './config.js?v=20261219000958';
+import { TRAFFIC_TYPES } from './cars.js?v=20261219000958';
+import { laneX } from './world.js?v=20261219000958';
 
 /** Geschwindigkeit in deiner Fahrtrichtung (Gegenverkehr negativ) */
 export const vfOf = (e) => (e.dir === -1 ? -e.speed : e.speed);

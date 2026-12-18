@@ -4,7 +4,7 @@
     "web": false,
     "apple": false,
     "google": false,
-    "test": true
+    "test": false
   },
   "waehrung": "EUR",
   "pakete": [

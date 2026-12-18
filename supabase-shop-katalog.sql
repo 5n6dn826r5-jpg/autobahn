@@ -17,5 +17,5 @@ insert into public.autobahn_shop_skip (id, tiers, diamonds, sort, active) values
 insert into public.autobahn_shop_skip (id, tiers, diamonds, sort, active) values ('skip_5', 5, 450, 1, true) on conflict (id) do update set tiers = excluded.tiers, diamonds = excluded.diamonds, sort = excluded.sort, active = true;
 insert into public.autobahn_shop_skip (id, tiers, diamonds, sort, active) values ('skip_10', 10, 850, 2, true) on conflict (id) do update set tiers = excluded.tiers, diamonds = excluded.diamonds, sort = excluded.sort, active = true;
 update public.autobahn_shop_skip set active = false where id not in ('skip_1', 'skip_5', 'skip_10');
-insert into public.autobahn_shop_settings (key, value) values ('sales', '{"web": false, "apple": false, "google": false, "test": true}') on conflict (key) do update set value = excluded.value;
+insert into public.autobahn_shop_settings (key, value) values ('sales', '{"web": false, "apple": false, "google": false, "test": false}') on conflict (key) do update set value = excluded.value;
 commit;
