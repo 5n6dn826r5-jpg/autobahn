@@ -45,6 +45,9 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       native: 'Käufe gehen nur in der App aus dem App Store oder von Google Play.',
       platform: 'Käufe sind hier nicht möglich.',
       store: 'Der Store hat den Kauf nicht abgeschlossen.',
+      owned: 'Du hast den Premium-Pass schon.',
+      player: 'Dein Online-Profil fehlt noch. Öffne einmal die Bestenliste, dann klappt es.',
+      off: 'Der Premium-Pass ist gerade nicht im Shop.',
       verify: 'Der Kauf konnte noch nicht bestätigt werden. Er wird beim nächsten Start erneut geprüft.',
     })[err] || 'Das hat nicht geklappt. Es wurde nichts gebucht.';
   }
@@ -105,7 +108,10 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
           <span class="dexl">${o.end ? 'Bis zum Ende' : `${o.tiers} ${o.tiers === 1 ? 'Stufe' : 'Stufen'}`}</span>
           <span class="dexr">Stufe ${lvl} ${svg('right', 14)} ${lvl + o.tiers}</span>
           <button class="carbtn" data-skip="${o.tiers}" data-cost="${o.cost}" ${acc.user() ? '' : 'disabled'}>${gem(14)} ${fmt(o.cost)}</button></div>`).join('')}</div>`;
-    return `<p class="dsub">${gem(16)} Ausgabe aus deinem Diamanten-Guthaben – kein Echtgeld. Du bist auf Stufe ${lvl} von ${PASS.tiers}.</p>${body}
+    const pi = S.premiumItem(), hasPrem = (save.pass && save.pass.premium) === (S.catalog().season && S.catalog().season.id);
+    const prem = pi && S.seasonActive() ? `<div class="dex dprem"><span class="dexl">${svg('star', 18)} Premium-Pass</span><span class="dexr">${hasPrem ? 'Schon freigeschaltet' : 'Diese Saison'}</span><span></span>
+      ${hasPrem ? '' : `<button class="carbtn" data-prem ${acc.user() ? '' : 'disabled'}>${gem(14)} ${fmt(pi.dia_price)}</button>`}</div>` : '';
+    return `<p class="dsub">${gem(16)} Ausgabe aus deinem Diamanten-Guthaben – kein Echtgeld. Du bist auf Stufe ${lvl} von ${PASS.tiers}.</p>${prem}${body}
       <p class="dfine">Stufen schalten die Belohnungen frei, die du dann wie gewohnt abholst. Premium-Belohnungen gibt es nur mit dem Premium-Pass – ein Stufenkauf schaltet ihn nicht frei.</p>`;
   }
   const screen = {
@@ -117,6 +123,8 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       if (lg) lg.addEventListener('click', () => accountDialog('login'));
       body.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => confirmBuy(S.catalog().items.find((i) => i.id === b.dataset.buy))));
       body.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => confirmExchange(S.catalog().exchange.find((e) => e.id === b.dataset.ex))));
+      const pb = body.querySelector('[data-prem]');
+      if (pb) pb.addEventListener('click', confirmPremium);
       body.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => confirmSkip(Number(b.dataset.skip), Number(b.dataset.cost))));
     },
   };
@@ -189,6 +197,16 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       run(m, () => S.skip(tiers, cost, lvl), () => `Stufe ${to} erreicht. Hol dir deine Belohnungen im Battle Pass.`);
     }));
   }
+  function confirmPremium() {
+    const pi = S.premiumItem(); if (!pi) return;
+    const have = S.diamonds(), cost = pi.dia_price;
+    if (have < cost) { modal(`<div class="gift dconf"><h3>Premium-Pass</h3>${shortHTML(cost)}</div>`, bindShort); return; }
+    modal(`<div class="gift dconf"><h3>Premium-Pass</h3>
+        <dl><dt>Saison</dt><dd>${esc((S.catalog().season && S.catalog().season.id) || '')}</dd><dt>Preis</dt><dd>${dia(cost)}</dd><dt>Diamanten danach</dt><dd>${dia(have - cost)}</dd></dl>
+        <p class="dfine">Schaltet die Premium-Reihe dieser Saison frei, auch für schon erreichte Stufen. Gilt nur für die laufende Saison.</p><p class="derr" role="status"></p>
+        <button class="carbtn buy wide" data-ok>${gem(16)} ${fmt(cost)} Diamanten ausgeben</button><button class="carbtn wide" data-close>Abbrechen</button></div>`,
+    (m) => m.querySelector('[data-ok]').addEventListener('click', () => run(m, () => S.buyPremium(), () => 'Premium-Pass freigeschaltet. Hol dir deine Premium-Belohnungen im Battle Pass.')));
+  }
   function rewardName(r) {
     if (!r) return '';
     if (r.t === 'multi') return r.list.map(rewardName).join(' + ');
@@ -212,6 +230,7 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
   }
 
   /** Knopf im Battle Pass */
+  const premiumOpen = () => { tab = 'pass'; note = ''; openScreen('diamanten'); };
   const passButton = () => `<button class="pskip" id="pskip">${gem(20)}<span><b>Stufen überspringen</b><small>Mit Diamanten · ab ${fmt(Math.min(...S.catalog().skip.map((s) => s.diamonds)))}</small></span></button>`;
   function bindPass(body) {
     const b = body.querySelector('#pskip');
@@ -232,5 +251,5 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
     }
     rerender();
   });
-  return { screen, chip, bindChips, passButton, bindPass, paintChips };
+  return { screen, chip, bindChips, passButton, bindPass, paintChips, premiumOpen, premiumPrice: () => (S.premiumItem() ? S.premiumItem().dia_price : null) };
 }

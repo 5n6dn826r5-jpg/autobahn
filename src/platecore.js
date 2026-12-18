@@ -1,3 +1,4 @@
+import { offensive } from './wortfilter.js?v=20261218193823';
 // HIGHWAY OVERDOSE – weltweites Kennzeichensystem: Länderprofile, Eingaberegeln, Zufall, Text, Migration.
 // Eingabe und Zufallsgenerator benutzen dieselben Regeln (validate). Länderprofile liegen in data/plates/<ISO>.json
 // und werden erst geladen, wenn ein Land gebraucht wird. Gezeichnet wird mit platedraw.js.
@@ -106,6 +107,9 @@ export function validate(prof, p) {
   }
   const hook = HOOKS[prof.iso];
   if (hook && hook.validate) { const m = hook.validate(prof, p); if (m) return m; }
+  // anstößige Buchstaben- oder Zahlenfolgen (einzeln und zusammen geprüft)
+  const parts = fs.map((f) => String(p.f?.[f.k] ?? ''));
+  if (parts.some((x) => offensive(x)) || offensive(parts.join(' '))) return 'Diese Zeichenfolge ist nicht erlaubt.';
   return '';
 }
 function checkField(prof, p, f, v) {

@@ -137,6 +137,16 @@ export function skip(tiers, cost, lvl) {
     { p_tiers: tiers, p_cost: cost, p_season: seasonInfo().id, p_level: lvl });
 }
 
+/** Premium-Pass der laufenden Saison mit Diamanten (Preis aus dem Katalog) */
+export const premiumItem = () => cat.items.find((i) => i.kind === 'premium' && i.dia_price != null) || null;
+export function buyPremium() {
+  const it = premiumItem(), p = save.profile || {};
+  if (!it) return Promise.resolve({ ok: false, err: 'off' });
+  if (!p.pid || !p.token) return Promise.resolve({ ok: false, err: 'player' });
+  return spend(`prem:${seasonInfo().id}:${it.dia_price}`, 'autobahn_shop_premium',
+    { p_player: p.pid, p_secret: p.token, p_season: seasonInfo().id, p_cost: it.dia_price });
+}
+
 // ---------------------------------------------------------------- Käufe mit Echtgeld
 function nativePlugin() {
   const C = window.Capacitor;

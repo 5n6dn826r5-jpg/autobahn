@@ -88,6 +88,8 @@ function migrate(d) {
       pending: Array.isArray(d.gifts?.pending) ? d.gifts.pending.filter((x) => x && typeof x.tx === 'string') : [],
     },
     // Diamanten-Shop: IDs der schon übernommenen Server-Gutschriften (Münzen, Pass-Stufen) – jede genau einmal
+    // blockierte Spieler (nur auf diesem Gerät): Fahrer-ID und Name zum Anzeigen
+    blocked: Array.isArray(d.blocked) ? d.blocked.filter((b) => b && /^[1-9][0-9]{7}$/.test(b.driver)).map((b) => ({ driver: b.driver, name: String(b.name || '').slice(0, 24) })).slice(0, 500) : [],
     shop: { applied: Array.isArray(d.shop?.applied) ? d.shop.applied.filter((x) => typeof x === 'string').slice(-5000) : [] },
     profile: {
       pid: typeof d.profile?.pid === 'string' && d.profile.pid.length >= 32 ? d.profile.pid : f.profile.pid,

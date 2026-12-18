@@ -25,6 +25,7 @@ import { createOptikUI } from './optikui.js?v=20261218193823';
 import { createGlowUI } from './glowui.js?v=20261218193823';
 import * as acc from './account.js?v=20261218193823';
 import { createShopUI, gem } from './shopui.js?v=20261218193823';
+import { rpc as rpcOnline } from './online.js?v=20261218193823';
 import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218193823';
 import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218193823';
 
@@ -630,6 +631,48 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   function refreshPass() { const d = $('#passdot'); if (d) d.classList.toggle('on', P.claimable(save) > 0); }
 
+  // ---------- Melden und Blockieren (Apple 1.2) ----------
+  const blockedSet = () => new Set((save.blocked || []).map((b) => b.driver));
+  const notBlocked = (r) => !blockedSet().has(String(r.driver || r.driver_id || ''));
+  function toggleBlock(driver, name) {
+    save.blocked ||= [];
+    const i = save.blocked.findIndex((b) => b.driver === driver);
+    if (i >= 0) save.blocked.splice(i, 1); else save.blocked.push({ driver, name: String(name || '').slice(0, 24) });
+    writeSave(save);
+    return i < 0;
+  }
+  function reportDialog(driver, name) {
+    const R = [['name', 'Anstößiger Name'], ['kennzeichen', 'Anstößiges Kennzeichen oder Fahrzeug'], ['betrug', 'Betrug oder Cheaten'], ['sonstiges', 'Etwas anderes']];
+    modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button><h3>${esc(name)} melden</h3>
+        <p class="gdesc">Warum meldest du diesen Spieler? Wir prüfen jede Meldung.</p>
+        <div class="rpreasons">${R.map(([k, t], i) => `<label class="rpr"><input type="radio" name="rpr" value="${k}" ${i === 0 ? 'checked' : ''}> ${t}</label>`).join('')}</div>
+        <textarea id="rpnote" maxlength="300" rows="3" placeholder="Optional: was genau? (max. 300 Zeichen)"></textarea>
+        <p class="err" id="rpmsg" role="status"></p>
+        <label class="rpr"><input type="checkbox" id="rpblock" checked> Spieler auch blockieren</label>
+        <button class="carbtn buy wide" id="rpsend">Meldung senden</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
+      m.querySelector('#rpsend').addEventListener('click', async (e) => {
+        const b = e.currentTarget; b.disabled = true;
+        const reason = m.querySelector('input[name=rpr]:checked').value, note = m.querySelector('#rpnote').value.trim();
+        let r = null;
+        try { r = await rpcOnline('autobahn_report', { p_player: save.profile.pid, p_secret: save.profile.token, p_driver: driver, p_reason: reason, p_note: note || null }); } catch { r = null; }
+        if (!r || !r.ok) { m.querySelector('#rpmsg').textContent = r && r.err === 'auth' ? 'Dein Online-Profil fehlt noch.' : 'Meldung gerade nicht möglich. Bitte später erneut versuchen.'; b.disabled = false; return; }
+        if (m.querySelector('#rpblock').checked && !blockedSet().has(driver)) toggleBlock(driver, name);
+        m.innerHTML = `<div class="gift"><h3>Danke für deine Meldung</h3><p class="gdesc">Wir sehen sie uns an.${blockedSet().has(driver) ? ' Der Spieler ist für dich blockiert.' : ''}</p><button class="carbtn wide" data-close>OK</button></div>`;
+        if (openName === 'showroom') open('showroom');
+      });
+    });
+  }
+  function blockedDialog() {
+    const list = save.blocked || [];
+    modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button><h3>Blockierte Spieler</h3>
+        ${list.length ? `<ul class="blist">${list.map((b) => `<li><span>${esc(b.name || 'Spieler')}<small>#${esc(b.driver)}</small></span><button class="carbtn" data-unb="${esc(b.driver)}">Aufheben</button></li>`).join('')}</ul>`
+          : '<p class="gdesc">Du hast niemanden blockiert.</p>'}
+        <p class="gdesc">Blockierte Spieler siehst du nicht in Bestenlisten und Showroom, und ihre 1v1-Einladungen werden nicht angezeigt.</p>
+        <button class="carbtn wide" data-close>Fertig</button></div>`, (m) => {
+      m.querySelectorAll('[data-unb]').forEach((b) => b.addEventListener('click', () => { toggleBlock(b.dataset.unb); blockedDialog(); }));
+    });
+  }
+
   // ---------- Diamanten-Shop ----------
   const shopUI = createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, accountDialog: (m, n) => accountDialog(m, n),
     openScreen: (n) => open(n), isOpen: (n) => openName === n,
@@ -1146,8 +1189,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           ${shopUI.passButton()}
           <div class="ptrack" id="ptrack"><div class="prow-l"><span></span><span>Gratis</span><span>${svg('star', 12)}Premium</span></div>${cols}</div>
           ${bonus ? `<button class="pchest" id="pbonus"><span class="pci">${chestIcon()}</span><span><b>Bonus-Kiste${bonus > 1 ? `n ×${bonus}` : ''}</b><small>${(bonus * PASS.bonusCr).toLocaleString('de-DE')} Münzen warten auf dich</small></span><span class="pget">Öffnen</span></button>` : ''}
-          ${prem || IOS_APP ? '' : `<div class="ppremium">
-            <button class="pprembtn" id="pprem"><span><b>Premium freischalten</b><small>Per Geschenkcode</small></span>${svg('star', 22)}</button>
+          ${prem || (IOS_APP && !shopUI.premiumPrice()) ? '' : `<div class="ppremium">
+            <button class="pprembtn" id="pprem"><span><b>Premium freischalten</b><small>${shopUI.premiumPrice() ? `Für ${fmt(shopUI.premiumPrice())} Diamanten${IOS_APP ? '' : ' oder per Geschenkcode'}` : 'Per Geschenkcode'}</small></span>${svg('star', 22)}</button>
             <div class="pprev">${premCars.map((k) => `<img src="${carImg(k)}" alt="${esc(vehicleInfo(k).name)}" loading="lazy" decoding="async">`).join('')}</div>
             <p class="ppnote">${premCars.length} Autos · ${cnt('paint')} Lacke · ${cnt('horn')} Hupen · Banner, Rahmen, Titel und mehr</p>
           </div>`}
@@ -1240,7 +1283,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           countUp($('#scoins'), c0, save.coins);
           setTimeout(re, reduced() ? 150 : 650);
         });
-        body.querySelector('#pprem')?.addEventListener('click', () => { if (!P.isPremium(save)) redeemDialog('Premium gibt es aktuell per Geschenkcode. Später direkt hier über Google Play und den App Store.'); });
+        body.querySelector('#pprem')?.addEventListener('click', () => { if (P.isPremium(save)) return; if (shopUI.premiumPrice()) shopUI.premiumOpen(); else if (!IOS_APP) redeemDialog('Premium gibt es aktuell per Geschenkcode.'); });
         body.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => {
           body.querySelectorAll('[data-pt]').forEach((x) => x.classList.toggle('on', x === b));
           body.querySelectorAll('[data-pl]').forEach((x) => { x.hidden = x.dataset.pl !== b.dataset.pt; });
@@ -1278,6 +1321,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         wake();
         fit3d(body);
         const fail = (msg) => { if (my !== showReq) return; panel.innerHTML = `<div class="shmsg">${svg('car', 40)}<p>${msg}</p></div>`; fit3d(body); };
+        const modClick = (e) => {   // Melden/Blockieren (Elemente werden bei jedem Öffnen neu angelegt)
+          const rp = e.target.closest('[data-report]'), bl = e.target.closest('[data-block]');
+          if (rp) reportDialog(rp.dataset.report, rp.dataset.nm);
+          if (bl) { const on = toggleBlock(bl.dataset.block, bl.dataset.nm); bl.textContent = on ? 'Blockierung aufheben' : 'Blockieren'; sound.play('tap', { gain: 0.4 }); }
+        };
+        top.addEventListener('click', modClick); panel.addEventListener('click', modClick);
         if (!navigator.onLine) { fail('Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.'); return; }
         publicProfile(save, driver).then((r) => {
           if (my !== showReq || openName !== 'showroom') return;
@@ -1288,7 +1337,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           const idHtml = `<div class="shid bn-${cos.b}">${framed(avatar(r.name, r.avatar, 'md'), cos.f, 'frmd')}
               <div class="shname"><b>${esc(r.name)}</b><small>#${esc(r.driver)}${plateShown && flagOf(plateShown.iso) ? ` · ${flagOf(plateShown.iso)}` : ''}</small>
               ${r.rank ? `<small>Platz ${fmt(r.rank)}</small>` : ''}</div>
-              <span class="shtotal" title="Likes für alle Fahrzeuge">${svg('heart', 15)}${fmt(r.likes_total || 0)}</span></div>`;
+              <span class="shtotal" title="Likes für alle Fahrzeuge">${svg('heart', 15)}${fmt(r.likes_total || 0)}</span>
+              ${r.me ? '' : `<span class="shmod"><button class="shmb" data-report="${esc(r.driver)}" data-nm="${esc(r.name)}">Melden</button><button class="shmb" data-block="${esc(r.driver)}" data-nm="${esc(r.name)}">${blockedSet().has(String(r.driver)) ? 'Blockierung aufheben' : 'Blockieren'}</button></span>`}</div>`;
           top.innerHTML = idHtml;   // nur solange kein Auto steht (Meldungen); mit Auto wandert der Fahrer unten ins Feld
           if (!sh) return fail(r.me ? 'Du hast noch kein Fahrzeug ausgestellt. Tippe in der Garage auf „Im Showroom ausstellen“.' : 'Dieser Spieler hat noch kein Fahrzeug ausgestellt.');
           if (sh.hidden) return fail('Dieser Showroom ist nicht öffentlich.');
@@ -1445,7 +1495,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           if (t === 'show') {
             lb.innerHTML = '<li class="empty">Lädt …</li>';
             try {
-              const list = await showroomBoard(lbShow);
+              const list = (await showroomBoard(lbShow)).filter(notBlocked);
               if (id !== req) return;
               lb.innerHTML = list.length ? list.map((r, i) => `<li class="lbbn shrow bn-${safeCos(r.cos).b} ${i < 3 ? `top${i + 1}` : ''} ${r.driver === save.profile.driverId ? 'me' : ''}" data-p="${esc(r.driver)}">
                   <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
@@ -1462,7 +1512,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           }
           lb.innerHTML = '<li class="empty">Lädt …</li>';
           try {
-            const list = await board(t);
+            const list = (await board(t)).filter(notBlocked);
             if (id !== req) return;
             lb.innerHTML = list.length ? list.map((r, i) => `<li class="lbbn bn-${safeCos(r.cos).b} ${(r.driver_id ? r.driver_id === save.profile.driverId : r.player === save.profile.pid) ? 'me' : ''}" data-p="${esc(r.driver_id || r.player)}">
                 <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
@@ -1485,7 +1535,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           const id = ++req;
           lb.innerHTML = '<li class="empty">Sucht …</li>';
           try {
-            const list = await findDrivers(q);
+            const list = (await findDrivers(q)).filter(notBlocked);
             if (id !== req) return;
             lb.innerHTML = list.length ? list.map((r) => `<li class="lbbn bn-${safeCos(r.cos).b}" data-p="${esc(r.driver)}">${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}
                 <span class="rname">${esc(r.name)}<small>#${esc(r.driver)}</small></span><span class="rv">${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}</span></li>`).join('')
@@ -1588,7 +1638,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       body() {
         const s = save.settings;
         const ac = accState();
-        return `<div class="scroll">${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">▸</i></button>` : ''}${IOS_APP ? '' : `<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>`}
+        return `<div class="scroll">${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">▸</i></button>` : ''}<button class="set row giftrow" id="setblocked">${svg('lock', 22)}<span>Blockierte Spieler<small>${(save.blocked || []).length} blockiert</small></span><i aria-hidden="true">▸</i></button>${IOS_APP ? '' : `<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>`}
           <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>Fahrt-Tutorial wiederholen</span><i aria-hidden="true">▸</i></button>
           <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>Menü-Tour wiederholen</span><i aria-hidden="true">▸</i></button></div>
           <div class="set">
@@ -1612,6 +1662,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       bind(body) {
         body.querySelector('#setacc')?.addEventListener('click', () => accountDialog());
         body.querySelector('#setgift')?.addEventListener('click', () => redeemDialog());
+        body.querySelector('#setblocked')?.addEventListener('click', () => blockedDialog());
         body.querySelector('#settutdrive').addEventListener('click', () => onTutorial && onTutorial('drive'));
         body.querySelector('#settuttour').addEventListener('click', () => onTutorial && onTutorial('tour'));
         body.querySelectorAll('[data-priv]').forEach((b) => b.addEventListener('click', () => {

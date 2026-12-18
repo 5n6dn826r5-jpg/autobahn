@@ -162,7 +162,8 @@ export function createDuel(h) {
           const nm = waitInv.opp.name; waitInv = null; openLobby(o && o.status === 'declined' ? `${nm} hat abgelehnt.` : 'Keine Antwort – Einladung abgelaufen.'); return;
         }
       }
-      const inv = (r.in || []).find((x) => !shownInv.has(x.id));
+      const blocked = new Set((save.blocked || []).map((b) => b.driver));
+      const inv = (r.in || []).find((x) => !shownInv.has(x.id) && !(x.from && blocked.has(String(x.from.id))));
       if (inv && run.mode === 'idle' && !waitInv) { shownInv.add(inv.id); askInvite(inv); }
     } catch { /* Server ohne Funktionen oder offline */ } finally { if (!M && (lobbyOpen || waitInv || friends.some((f) => f.status === 'accepted'))) startPolling(); }
   }

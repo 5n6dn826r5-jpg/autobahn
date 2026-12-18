@@ -2611,3 +2611,12 @@ body.tt-fxtop #passfx { z-index: 460; }
 #screen .hc .cru { display: none; }
 #screen .hc::after { content: ''; width: 14px; height: 14px; margin-left: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFE27A, var(--ho-gold) 60%, #B8860B); }
 #screen .hd { padding: 5px 6px 4px 9px; gap: 4px; }
+/* Melden und Blockieren */
+.shmod { display: flex; gap: 6px; margin-left: auto; }
+.shmb { padding: 5px 9px; border: 1px solid var(--ho-rule); background: rgba(9, 10, 13, 0.6); color: var(--ho-silver); font-family: var(--cond); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.rpreasons { display: grid; gap: 8px; margin: 10px 0; text-align: left; }
+.rpr { display: flex; gap: 8px; align-items: center; font-size: 15px; text-align: left; margin: 6px 0; }
+#rpnote { width: 100%; box-sizing: border-box; padding: 8px; background: #0d0f13; color: #fff; border: 1px solid var(--ho-rule); font: inherit; }
+.blist { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.blist li { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
+.blist small { display: block; color: var(--ho-silver); }

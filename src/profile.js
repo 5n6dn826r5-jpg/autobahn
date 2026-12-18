@@ -1,3 +1,4 @@
+import { offensive } from './wortfilter.js?v=20261218193823';
 // HIGHWAY OVERDOSE – Fahrerprofil: Identität, Namensregeln, Avatare, Fahrer-ID, Kennzeichen-Änderungen mit Münzen.
 //
 // save.profile = {
@@ -42,6 +43,7 @@ export function validName(raw) {
   if (len > 16) return 'Höchstens 16 Zeichen.';
   if (!/[\p{L}\p{N}]/u.test(t)) return 'Der Name braucht mindestens einen Buchstaben oder eine Zahl.';
   const flat = t.toLowerCase().replace(/[\s_.\-0-9]/g, '');
+  if (offensive(t)) return 'Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.';
   if (RESERVED.some((r) => flat === r || (r.length > 4 && flat.includes(r)))) return 'Dieser Name ist für das Spiel reserviert.';
   return '';
 }
