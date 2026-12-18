@@ -1,0 +1,619 @@
+{
+ "iso": "RS",
+ "vc": "SRB",
+ "font": "din-b",
+ "regionField": "reg",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Serbia",
+  "Pravilnik o registraciji motornih i priključnih vozila"
+ ],
+ "notes": "520 × 110 (Infobox; im Text 520,5 × 112,9). Zwischen Ortscode und Ziffern das Serbische Kreuz im Schild, darunter der Ortscode in Kyrillisch. Seit 2017 keine Ć Č Š Ž Đ W Y in der Serie.",
+ "fields": [
+  {
+   "k": "reg",
+   "type": "region",
+   "label": "Ort",
+   "search": true,
+   "opts": [
+    {
+     "id": "AL",
+     "cy": "АЛ",
+     "n": "AL Aleksinac",
+     "w": 1
+    },
+    {
+     "id": "AR",
+     "cy": "АР",
+     "n": "AR Aranđelovac",
+     "w": 1
+    },
+    {
+     "id": "AC",
+     "cy": "АЦ",
+     "n": "AC Aleksandrovac",
+     "w": 1
+    },
+    {
+     "id": "BB",
+     "cy": "ББ",
+     "n": "BB Bajina Bašta",
+     "w": 1
+    },
+    {
+     "id": "BG",
+     "cy": "БГ",
+     "n": "BG Beograd",
+     "w": 4
+    },
+    {
+     "id": "BO",
+     "cy": "БО",
+     "n": "BO Bor",
+     "w": 1
+    },
+    {
+     "id": "BP",
+     "cy": "БП",
+     "n": "BP Bačka Palanka",
+     "w": 1
+    },
+    {
+     "id": "BT",
+     "cy": "БТ",
+     "n": "BT Bačka Topola",
+     "w": 1
+    },
+    {
+     "id": "BĆ",
+     "cy": "БЋ",
+     "n": "BĆ Bogatić",
+     "w": 1
+    },
+    {
+     "id": "BU",
+     "cy": "БУ",
+     "n": "BU Bujanovac",
+     "w": 1
+    },
+    {
+     "id": "BČ",
+     "cy": "БЧ",
+     "n": "BČ Bečej",
+     "w": 1
+    },
+    {
+     "id": "VA",
+     "cy": "ВА",
+     "n": "VA Valjevo",
+     "w": 1
+    },
+    {
+     "id": "VB",
+     "cy": "ВБ",
+     "n": "VB Vrnjačka Banja",
+     "w": 1
+    },
+    {
+     "id": "VL",
+     "cy": "ВЛ",
+     "n": "VL Vlasotince",
+     "w": 1
+    },
+    {
+     "id": "VP",
+     "cy": "ВП",
+     "n": "VP Velika Plana",
+     "w": 1
+    },
+    {
+     "id": "VR",
+     "cy": "ВР",
+     "n": "VR Vranje",
+     "w": 1
+    },
+    {
+     "id": "VS",
+     "cy": "ВС",
+     "n": "VS Vrbas",
+     "w": 1
+    },
+    {
+     "id": "VŠ",
+     "cy": "ВШ",
+     "n": "VŠ Vršac",
+     "w": 1
+    },
+    {
+     "id": "GM",
+     "cy": "ГМ",
+     "n": "GM Gornji Milanovac",
+     "w": 1
+    },
+    {
+     "id": "DE",
+     "cy": "ДЕ",
+     "n": "DE Despotovac",
+     "w": 1
+    },
+    {
+     "id": "ZA",
+     "cy": "ЗА",
+     "n": "ZA Zaječar",
+     "w": 1
+    },
+    {
+     "id": "ZR",
+     "cy": "ЗР",
+     "n": "ZR Zrenjanin",
+     "w": 1
+    },
+    {
+     "id": "IN",
+     "cy": "ИН",
+     "n": "IN Inđija",
+     "w": 1
+    },
+    {
+     "id": "IC",
+     "cy": "ИЦ",
+     "n": "IC Ivanjica",
+     "w": 1
+    },
+    {
+     "id": "JA",
+     "cy": "ЈА",
+     "n": "JA Jagodina",
+     "w": 1
+    },
+    {
+     "id": "KA",
+     "cy": "КА",
+     "n": "KA Kanjiža",
+     "w": 1
+    },
+    {
+     "id": "KC",
+     "cy": "КЦ",
+     "n": "KC Koceljeva",
+     "w": 1
+    },
+    {
+     "id": "KV",
+     "cy": "КВ",
+     "n": "KV Kraljevo",
+     "w": 1
+    },
+    {
+     "id": "KG",
+     "cy": "КГ",
+     "n": "KG Kragujevac",
+     "w": 4
+    },
+    {
+     "id": "KŽ",
+     "cy": "КЖ",
+     "n": "KŽ Knjaževac",
+     "w": 1
+    },
+    {
+     "id": "KI",
+     "cy": "КИ",
+     "n": "KI Kikinda",
+     "w": 1
+    },
+    {
+     "id": "KL",
+     "cy": "КЛ",
+     "n": "KL Kladovo",
+     "w": 1
+    },
+    {
+     "id": "KO",
+     "cy": "КО",
+     "n": "KO Kovin",
+     "w": 1
+    },
+    {
+     "id": "KU",
+     "cy": "КУ",
+     "n": "KU Kula",
+     "w": 1
+    },
+    {
+     "id": "KŠ",
+     "cy": "КШ",
+     "n": "KŠ Kruševac",
+     "w": 1
+    },
+    {
+     "id": "LB",
+     "cy": "ЛБ",
+     "n": "LB Lebane",
+     "w": 1
+    },
+    {
+     "id": "LE",
+     "cy": "ЛЕ",
+     "n": "LE Leskovac",
+     "w": 1
+    },
+    {
+     "id": "LO",
+     "cy": "ЛО",
+     "n": "LO Loznica",
+     "w": 1
+    },
+    {
+     "id": "LU",
+     "cy": "ЛУ",
+     "n": "LU Lučani",
+     "w": 1
+    },
+    {
+     "id": "NV",
+     "cy": "НВ",
+     "n": "NV Nova Varoš",
+     "w": 1
+    },
+    {
+     "id": "NG",
+     "cy": "НГ",
+     "n": "NG Negotin",
+     "w": 1
+    },
+    {
+     "id": "NI",
+     "cy": "НИ",
+     "n": "NI Niš",
+     "w": 4
+    },
+    {
+     "id": "NP",
+     "cy": "НП",
+     "n": "NP Novi Pazar",
+     "w": 1
+    },
+    {
+     "id": "NS",
+     "cy": "НС",
+     "n": "NS Novi Sad",
+     "w": 4
+    },
+    {
+     "id": "PA",
+     "cy": "ПА",
+     "n": "PA Pančevo",
+     "w": 1
+    },
+    {
+     "id": "PB",
+     "cy": "ПБ",
+     "n": "PB Priboj",
+     "w": 1
+    },
+    {
+     "id": "PŽ",
+     "cy": "ПЖ",
+     "n": "PŽ Požega",
+     "w": 1
+    },
+    {
+     "id": "PI",
+     "cy": "ПИ",
+     "n": "PI Pirot",
+     "w": 1
+    },
+    {
+     "id": "PK",
+     "cy": "ПК",
+     "n": "PK Prokuplje",
+     "w": 1
+    },
+    {
+     "id": "PN",
+     "cy": "ПН",
+     "n": "PN Paraćin",
+     "w": 1
+    },
+    {
+     "id": "PO",
+     "cy": "ПО",
+     "n": "PO Požarevac",
+     "w": 1
+    },
+    {
+     "id": "PP",
+     "cy": "ПП",
+     "n": "PP Prijepolje",
+     "w": 1
+    },
+    {
+     "id": "PT",
+     "cy": "ПТ",
+     "n": "PT Petrovac",
+     "w": 1
+    },
+    {
+     "id": "RA",
+     "cy": "РА",
+     "n": "RA Raška",
+     "w": 1
+    },
+    {
+     "id": "RU",
+     "cy": "РУ",
+     "n": "RU Ruma",
+     "w": 1
+    },
+    {
+     "id": "SA",
+     "cy": "СА",
+     "n": "SA Senta",
+     "w": 1
+    },
+    {
+     "id": "SM",
+     "cy": "СМ",
+     "n": "SM Sremska Mitrovica",
+     "w": 1
+    },
+    {
+     "id": "SV",
+     "cy": "СВ",
+     "n": "SV Svilajnac",
+     "w": 1
+    },
+    {
+     "id": "SD",
+     "cy": "СД",
+     "n": "SD Smederevo",
+     "w": 1
+    },
+    {
+     "id": "SJ",
+     "cy": "СЈ",
+     "n": "SJ Sjenica",
+     "w": 1
+    },
+    {
+     "id": "SO",
+     "cy": "СО",
+     "n": "SO Sombor",
+     "w": 1
+    },
+    {
+     "id": "SP",
+     "cy": "СП",
+     "n": "SP Smederevska Palanka",
+     "w": 1
+    },
+    {
+     "id": "ST",
+     "cy": "СТ",
+     "n": "ST Stara Pazova",
+     "w": 1
+    },
+    {
+     "id": "SU",
+     "cy": "СУ",
+     "n": "SU Subotica",
+     "w": 1
+    },
+    {
+     "id": "SC",
+     "cy": "СЦ",
+     "n": "SC Surdulica",
+     "w": 1
+    },
+    {
+     "id": "TO",
+     "cy": "ТО",
+     "n": "TO Topola",
+     "w": 1
+    },
+    {
+     "id": "TS",
+     "cy": "ТС",
+     "n": "TS Trstenik",
+     "w": 1
+    },
+    {
+     "id": "TT",
+     "cy": "ТТ",
+     "n": "TT Tutin",
+     "w": 1
+    },
+    {
+     "id": "ĆU",
+     "cy": "ЋУ",
+     "n": "ĆU Ćuprija",
+     "w": 1
+    },
+    {
+     "id": "UB",
+     "cy": "УБ",
+     "n": "UB Ub",
+     "w": 1
+    },
+    {
+     "id": "UE",
+     "cy": "УЕ",
+     "n": "UE Užice",
+     "w": 1
+    },
+    {
+     "id": "ČA",
+     "cy": "ЧА",
+     "n": "ČA Čačak",
+     "w": 1
+    },
+    {
+     "id": "ŠA",
+     "cy": "ША",
+     "n": "ŠA Šabac",
+     "w": 1
+    },
+    {
+     "id": "ŠI",
+     "cy": "ШИ",
+     "n": "ŠI Šid",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Ziffern und Buchstaben",
+   "letters": "ABCDEFGHIJKLMNOPQRSTUVXZ",
+   "formats": [
+    {
+     "p": "999-XX",
+     "w": 2
+    },
+    {
+     "p": "9999-XX",
+     "w": 1
+    }
+   ],
+   "msg": "Drei oder vier Ziffern, Strich, zwei Buchstaben, z. B. 123-AB."
+  }
+ ],
+ "text": "{reg} {serial}",
+ "example": {
+  "reg": "BG",
+  "serial": "123AB"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 42,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "t": "SRB",
+       "y": 55,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 34
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{reg}",
+      {
+       "gap": 6
+      },
+      {
+       "e": "rsshield:{reg.cy}",
+       "w": 24,
+       "h": 52
+      },
+      {
+       "gap": 6
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 42,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "t": "SRB",
+       "y": 55,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 34
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{reg}",
+      {
+       "gap": 6
+      },
+      {
+       "e": "rsshield:{reg.cy}",
+       "w": 24,
+       "h": 52
+      },
+      {
+       "gap": 6
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

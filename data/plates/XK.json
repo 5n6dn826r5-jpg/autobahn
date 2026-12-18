@@ -1,0 +1,209 @@
+{
+ "iso": "XK",
+ "vc": "RKS",
+ "font": "din-b",
+ "regionField": "reg",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kosovo",
+  "Administrative Instruction (MI) No. 16/2016 on registration plates"
+ ],
+ "notes": "520 × 110, weiß reflektierend, schwarzer Rahmen 4 mm, schwarze Schrift. Regionalcode, Wappen, drei Ziffern (ab 101), Strich, zwei Buchstaben A–Q.",
+ "fields": [
+  {
+   "k": "reg",
+   "type": "region",
+   "label": "Region",
+   "opts": [
+    {
+     "id": "01",
+     "n": "01 Prishtina",
+     "w": 3
+    },
+    {
+     "id": "02",
+     "n": "02 Mitrovica",
+     "w": 1
+    },
+    {
+     "id": "03",
+     "n": "03 Peja",
+     "w": 1
+    },
+    {
+     "id": "04",
+     "n": "04 Prizren",
+     "w": 1
+    },
+    {
+     "id": "05",
+     "n": "05 Ferizaj",
+     "w": 1
+    },
+    {
+     "id": "06",
+     "n": "06 Gjilan",
+     "w": 1
+    },
+    {
+     "id": "07",
+     "n": "07 Gjakova",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Ziffern und Buchstaben",
+   "letters": "ABCDEFGHIJKLMNOPQ",
+   "formats": [
+    {
+     "p": "999-XX",
+     "w": 1
+    }
+   ],
+   "block": [
+    "^0",
+    "^100"
+   ],
+   "msg": "Drei Ziffern (101–999) und zwei Buchstaben A–Q, z. B. 234-AB."
+  }
+ ],
+ "text": "{reg} {serial}",
+ "example": {
+  "reg": "01",
+  "serial": "234AB"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 4,
+    "c": "#111",
+    "inset": 0,
+    "r": 5
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 40,
+     "x": 4,
+     "y": 4,
+     "h": 102,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "t": "RKS",
+       "y": 55,
+       "h": 16,
+       "font": "din-b",
+       "c": "#f2c200",
+       "maxW": 34
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{reg}",
+      {
+       "gap": 6
+      },
+      {
+       "e": "img:assets/plates/emblems/xk.svg",
+       "w": 26,
+       "h": 34
+      },
+      {
+       "gap": 6
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 4,
+    "c": "#111",
+    "inset": 0,
+    "r": 5
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 40,
+     "x": 4,
+     "y": 4,
+     "h": 102,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "t": "RKS",
+       "y": 55,
+       "h": 16,
+       "font": "din-b",
+       "c": "#f2c200",
+       "maxW": 34
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{reg}",
+      {
+       "gap": 6
+      },
+      {
+       "e": "img:assets/plates/emblems/xk.svg",
+       "w": 26,
+       "h": 34
+      },
+      {
+       "gap": 6
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

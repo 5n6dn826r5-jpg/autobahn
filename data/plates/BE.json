@@ -1,0 +1,145 @@
+{
+ "iso": "BE",
+ "vc": "B",
+ "font": "din-b",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belgium",
+  "Koninklijk besluit 20 juli 2001 (DIV)"
+ ],
+ "notes": "520 × 110, Schrift und Rand rubinrot (RAL 3003). Format Ziffer-drei Buchstaben-drei Ziffern.",
+ "fields": [
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Kennzeichen",
+   "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+   "formats": [
+    {
+     "p": "1-XXX-999",
+     "w": 1
+    }
+   ],
+   "msg": "Format 1-ABC-123: Ziffer 1–9, drei Buchstaben, drei Ziffern."
+  }
+ ],
+ "text": "{serial}",
+ "example": {
+  "serial": "2ABC123"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#9b111e",
+   "border": {
+    "w": 1.1,
+    "c": "#9b111e",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "B",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#9b111e",
+   "border": {
+    "w": 1.1,
+    "c": "#9b111e",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "B",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

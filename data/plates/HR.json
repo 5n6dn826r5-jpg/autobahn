@@ -1,0 +1,315 @@
+{
+ "iso": "HR",
+ "vc": "HR",
+ "font": "din-b",
+ "regionField": "reg",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Croatia",
+  "Pravilnik o registraciji i označavanju vozila"
+ ],
+ "notes": "520 × 110. Kroatisches Wappen zwischen Stadtcode und Ziffern. Q, W, X, Y werden nicht verwendet.",
+ "fields": [
+  {
+   "k": "reg",
+   "type": "region",
+   "label": "Stadt",
+   "search": true,
+   "opts": [
+    {
+     "id": "BJ",
+     "n": "BJ Bjelovar",
+     "w": 1
+    },
+    {
+     "id": "BM",
+     "n": "BM Beli Manastir",
+     "w": 1
+    },
+    {
+     "id": "ČK",
+     "n": "ČK Čakovec",
+     "w": 1
+    },
+    {
+     "id": "DA",
+     "n": "DA Daruvar",
+     "w": 1
+    },
+    {
+     "id": "DE",
+     "n": "DE Delnice",
+     "w": 1
+    },
+    {
+     "id": "DJ",
+     "n": "DJ Đakovo",
+     "w": 1
+    },
+    {
+     "id": "DU",
+     "n": "DU Dubrovnik",
+     "w": 1
+    },
+    {
+     "id": "GS",
+     "n": "GS Gospić",
+     "w": 1
+    },
+    {
+     "id": "IM",
+     "n": "IM Imotski",
+     "w": 1
+    },
+    {
+     "id": "KA",
+     "n": "KA Karlovac",
+     "w": 1
+    },
+    {
+     "id": "KC",
+     "n": "KC Koprivnica",
+     "w": 1
+    },
+    {
+     "id": "KR",
+     "n": "KR Krapina",
+     "w": 1
+    },
+    {
+     "id": "KT",
+     "n": "KT Kutina",
+     "w": 1
+    },
+    {
+     "id": "KŽ",
+     "n": "KŽ Križevci",
+     "w": 1
+    },
+    {
+     "id": "MA",
+     "n": "MA Makarska",
+     "w": 1
+    },
+    {
+     "id": "NA",
+     "n": "NA Našice",
+     "w": 1
+    },
+    {
+     "id": "NG",
+     "n": "NG Nova Gradiška",
+     "w": 1
+    },
+    {
+     "id": "OG",
+     "n": "OG Ogulin",
+     "w": 1
+    },
+    {
+     "id": "OS",
+     "n": "OS Osijek",
+     "w": 4
+    },
+    {
+     "id": "PU",
+     "n": "PU Pula",
+     "w": 1
+    },
+    {
+     "id": "PŽ",
+     "n": "PŽ Požega",
+     "w": 1
+    },
+    {
+     "id": "RI",
+     "n": "RI Rijeka",
+     "w": 4
+    },
+    {
+     "id": "SB",
+     "n": "SB Slavonski Brod",
+     "w": 1
+    },
+    {
+     "id": "SK",
+     "n": "SK Sisak",
+     "w": 1
+    },
+    {
+     "id": "SL",
+     "n": "SL Slatina",
+     "w": 1
+    },
+    {
+     "id": "ST",
+     "n": "ST Split",
+     "w": 4
+    },
+    {
+     "id": "ŠI",
+     "n": "ŠI Šibenik",
+     "w": 1
+    },
+    {
+     "id": "VK",
+     "n": "VK Vinkovci",
+     "w": 1
+    },
+    {
+     "id": "VT",
+     "n": "VT Virovitica",
+     "w": 1
+    },
+    {
+     "id": "VU",
+     "n": "VU Vukovar",
+     "w": 1
+    },
+    {
+     "id": "VŽ",
+     "n": "VŽ Varaždin",
+     "w": 1
+    },
+    {
+     "id": "ZD",
+     "n": "ZD Zadar",
+     "w": 1
+    },
+    {
+     "id": "ZG",
+     "n": "ZG Zagreb",
+     "w": 4
+    },
+    {
+     "id": "ŽU",
+     "n": "ŽU Županja",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Ziffern und Buchstaben",
+   "letters": "ABCDEFGHIJKLMNOPRSTUVZ",
+   "formats": [
+    {
+     "p": "999-X",
+     "w": 1
+    },
+    {
+     "p": "999-XX",
+     "w": 2
+    },
+    {
+     "p": "9999-X",
+     "w": 1
+    },
+    {
+     "p": "9999-XX",
+     "w": 2
+    }
+   ],
+   "msg": "Drei oder vier Ziffern, Strich, ein oder zwei Buchstaben, z. B. 123-AB."
+  }
+ ],
+ "text": "{reg} {serial}",
+ "example": {
+  "reg": "ZG",
+  "serial": "1234AB"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{reg}",
+      {
+       "gap": 6
+      },
+      {
+       "e": "img:assets/plates/emblems/hr.svg",
+       "w": 22,
+       "h": 38
+      },
+      {
+       "gap": 6
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{reg}",
+      {
+       "gap": 6
+      },
+      {
+       "e": "img:assets/plates/emblems/hr.svg",
+       "w": 22,
+       "h": 38
+      },
+      {
+       "gap": 6
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

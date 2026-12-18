@@ -1,0 +1,180 @@
+{
+ "iso": "AL",
+ "vc": "AL",
+ "font": "din-b",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Albania",
+  "Vendim i Këshillit të Ministrave / DPSHTRR (Maße 520 × 112)"
+ ],
+ "notes": "520 × 112 nach DPSHTRR. Kein Regionalcode. Buchstaben ohne O, Q, V, X, Y, W; Z am Anfang nur für Staatsfahrzeuge.",
+ "fields": [
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Kennzeichen",
+   "letters": "ABCDEFGHIJKLMNPRSTUZ",
+   "formats": [
+    {
+     "p": "XX 999 XX",
+     "w": 1
+    }
+   ],
+   "block": [
+    "^Z"
+   ],
+   "msg": "Zwei Buchstaben, drei Ziffern, zwei Buchstaben, z. B. AB 123 CD (ohne O, Q, V, W, X, Y; nicht mit Z)."
+  }
+ ],
+ "text": "{serial}",
+ "example": {
+  "serial": "AA123BC"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 112"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 112"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    112
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 106.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "e": "img:assets/plates/emblems/al-eagle.svg",
+       "y": 36,
+       "w": 30,
+       "h": 32
+      },
+      {
+       "t": "AL",
+       "y": 80,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    },
+    {
+     "side": "r",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 106.8,
+     "bg": "#0b3ea8",
+     "items": []
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 56.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 12,
+     "parts": [
+      "{serial.1}",
+      {
+       "e": "holo",
+       "w": 11,
+       "h": 11
+      },
+      "{serial.2-3}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    112
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 106.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "e": "img:assets/plates/emblems/al-eagle.svg",
+       "y": 36,
+       "w": 30,
+       "h": 32
+      },
+      {
+       "t": "AL",
+       "y": 80,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff"
+      }
+     ]
+    },
+    {
+     "side": "r",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 106.8,
+     "bg": "#0b3ea8",
+     "items": []
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 56.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 12,
+     "parts": [
+      "{serial.1}",
+      {
+       "e": "holo",
+       "w": 11,
+       "h": 11
+      },
+      "{serial.2-3}"
+     ]
+    }
+   ]
+  }
+ }
+}

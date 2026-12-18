@@ -1,0 +1,353 @@
+{
+ "iso": "MK",
+ "vc": "NMK",
+ "font": "din-b",
+ "regionField": "reg",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Macedonia",
+  "Правилник за регистарски таблички (Pravilnik)"
+ ],
+ "notes": "520 × 110, Rahmenlinie mit Eckradius 12. Rotes Feld: Regionalcode und die zwei Endbuchstaben in Kyrillisch. Buchstaben ohne Q, W, X, Y.",
+ "fields": [
+  {
+   "k": "reg",
+   "type": "region",
+   "label": "Region",
+   "search": true,
+   "opts": [
+    {
+     "id": "BE",
+     "n": "BE Berovo",
+     "w": 1
+    },
+    {
+     "id": "BT",
+     "n": "BT Bitola",
+     "w": 1
+    },
+    {
+     "id": "DB",
+     "n": "DB Debar",
+     "w": 1
+    },
+    {
+     "id": "DE",
+     "n": "DE Delčevo",
+     "w": 1
+    },
+    {
+     "id": "DH",
+     "n": "DH Demir Hisar",
+     "w": 1
+    },
+    {
+     "id": "DK",
+     "n": "DK Demir Kapija",
+     "w": 1
+    },
+    {
+     "id": "GE",
+     "n": "GE Gevgelija",
+     "w": 1
+    },
+    {
+     "id": "GV",
+     "n": "GV Gostivar",
+     "w": 1
+    },
+    {
+     "id": "KA",
+     "n": "KA Kavadarci",
+     "w": 1
+    },
+    {
+     "id": "KI",
+     "n": "KI Kičevo",
+     "w": 1
+    },
+    {
+     "id": "KO",
+     "n": "KO Kočani",
+     "w": 1
+    },
+    {
+     "id": "KR",
+     "n": "KR Kratovo",
+     "w": 1
+    },
+    {
+     "id": "KP",
+     "n": "KP Kriva Palanka",
+     "w": 1
+    },
+    {
+     "id": "KS",
+     "n": "KS Kruševo",
+     "w": 1
+    },
+    {
+     "id": "KU",
+     "n": "KU Kumanovo",
+     "w": 1
+    },
+    {
+     "id": "MB",
+     "n": "MB Makedonski Brod",
+     "w": 1
+    },
+    {
+     "id": "MK",
+     "n": "MK Makedonska Kamenica",
+     "w": 1
+    },
+    {
+     "id": "NE",
+     "n": "NE Negotino",
+     "w": 1
+    },
+    {
+     "id": "OH",
+     "n": "OH Ohrid",
+     "w": 1
+    },
+    {
+     "id": "PE",
+     "n": "PE Pehčevo",
+     "w": 1
+    },
+    {
+     "id": "PP",
+     "n": "PP Prilep",
+     "w": 1
+    },
+    {
+     "id": "PS",
+     "n": "PS Probištip",
+     "w": 1
+    },
+    {
+     "id": "RA",
+     "n": "RA Radoviš",
+     "w": 1
+    },
+    {
+     "id": "RE",
+     "n": "RE Resen",
+     "w": 1
+    },
+    {
+     "id": "SK",
+     "n": "SK Skopje",
+     "w": 4
+    },
+    {
+     "id": "SN",
+     "n": "SN Sveti Nikole",
+     "w": 1
+    },
+    {
+     "id": "SU",
+     "n": "SU Struga",
+     "w": 1
+    },
+    {
+     "id": "SR",
+     "n": "SR Strumica",
+     "w": 1
+    },
+    {
+     "id": "ST",
+     "n": "ST Štip",
+     "w": 1
+    },
+    {
+     "id": "TE",
+     "n": "TE Tetovo",
+     "w": 1
+    },
+    {
+     "id": "VA",
+     "n": "VA Valandovo",
+     "w": 1
+    },
+    {
+     "id": "VE",
+     "n": "VE Veles",
+     "w": 1
+    },
+    {
+     "id": "VI",
+     "n": "VI Vinica",
+     "w": 1
+    },
+    {
+     "id": "VV",
+     "n": "VV Vevčani",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Ziffern und Buchstaben",
+   "letters": "ABCDEFGHIJKLMNOPRSTUVZ",
+   "formats": [
+    {
+     "p": "9999 XX",
+     "w": 1
+    }
+   ],
+   "msg": "Vier Ziffern und zwei Buchstaben, z. B. 1234 AB (ohne Q, W, X, Y)."
+  }
+ ],
+ "text": "{reg} {serial}",
+ "example": {
+  "reg": "SK",
+  "serial": "1234AB"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 12,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 11
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 42,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "t": "NMK",
+       "y": 55,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 34
+      }
+     ],
+     "r": [
+      10,
+      0,
+      0,
+      10
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{reg}",
+      {
+       "gap": 6
+      },
+      {
+       "e": "mkbox:{cyr}",
+       "w": 26,
+       "h": 44
+      },
+      {
+       "gap": 6
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 12,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 11
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 42,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "t": "NMK",
+       "y": 55,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 34
+      }
+     ],
+     "r": [
+      10,
+      0,
+      0,
+      10
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{reg}",
+      {
+       "gap": 6
+      },
+      {
+       "e": "mkbox:{cyr}",
+       "w": 26,
+       "h": 44
+      },
+      {
+       "gap": 6
+      },
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

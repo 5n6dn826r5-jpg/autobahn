@@ -87,6 +87,7 @@ function emblemSrc(e) {
   if (e.startsWith('flag:')) return `assets/plates/flags/${e.slice(5).toLowerCase()}.svg`;
   if (e.startsWith('img:')) return e.slice(4);
   if (e.startsWith('shield:')) return e.slice(7);
+  if (e.startsWith('rsshield:')) return 'assets/plates/emblems/rs-cross.svg';
   return null;
 }
 export const ready = (L, res) => { const a = assetsOf(L, res); return Promise.all([...a.fonts.map(loadFont), ...a.pics.map(loadImg)]); };
@@ -304,7 +305,24 @@ function drawEmblem(g, e, x, y, w, h, o = {}) {
   } else if (e.startsWith('at:')) atArms(g, e.slice(3), x, y, w, h);
   else if (e === 'seal-hu') sealHU(g, x, y, w / 2, o);
   else if (e === 'seal-de') sealDE(g, x, y, w / 2, o);
-  else if (e === 'dot') { g.fillStyle = o.c || '#111'; g.beginPath(); g.arc(x, y, w / 2, 0, Math.PI * 2); g.fill(); }
+  else if (e.startsWith('mkbox:')) {        // Nordmazedonien: rotes Feld, gelbe kyrillische Buchstaben (2 × 2)
+    const t = e.slice(6), rows = [t.slice(0, 2), t.slice(2, 4)].filter(Boolean);
+    g.fillStyle = '#d20000'; g.fillRect(x - w / 2, y - h / 2, w, h);
+    g.fillStyle = '#ffe600'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    const ch = h * 0.34, px = ch / capRatio(g, 'din');
+    g.font = css('din', px);
+    rows.forEach((r, i) => { const yy = y - h / 2 + h * (i ? 0.86 : 0.43); const mw2 = g.measureText(r).width; g.save(); g.translate(x, yy); if (mw2 > w * 0.86) g.scale(w * 0.86 / mw2, 1); g.fillText(r, 0, 0); g.restore(); });
+  } else if (e.startsWith('rsshield:')) {   // Serbien: Kreuzschild, darunter der Ortscode in Kyrillisch
+    const im = img('assets/plates/emblems/rs-cross.svg'), sh = h * 0.7;
+    if (im) g.drawImage(im, x - (sh * 100 / 120) / 2, y - h / 2, sh * 100 / 120, sh);
+    const ch = h * 0.24, px = ch / capRatio(g, 'din');
+    g.font = css('din', px); g.fillStyle = o.c || '#111'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillText(e.slice(9), x, y + h / 2);
+  } else if (e === 'holo') {                // Albanien: Sicherheitshologramm (silbern)
+    const gr = g.createRadialGradient(x - w * 0.15, y - h * 0.15, 0, x, y, w / 2);
+    gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.5, '#c9ced6'); gr.addColorStop(1, '#8e959f');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, Math.min(w, h) / 2, 0, Math.PI * 2); g.fill();
+  } else if (e === 'dot') { g.fillStyle = o.c || '#111'; g.beginPath(); g.arc(x, y, w / 2, 0, Math.PI * 2); g.fill(); }
   g.restore();
 }
 

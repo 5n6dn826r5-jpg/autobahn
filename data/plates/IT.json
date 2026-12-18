@@ -1,0 +1,163 @@
+{
+ "iso": "IT",
+ "vc": "I",
+ "font": "din-b",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
+  "Codice della strada, Regolamento art. 260"
+ ],
+ "notes": "Hinten 520 × 110, vorne 360 × 110. Rechtes Feld (Jahr/Provinz) ist freiwillig und bleibt leer. Buchstaben ohne I, O, Q, U.",
+ "fields": [
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Kennzeichen",
+   "letters": "ABCDEFGHJKLMNPRSTVWXYZ",
+   "formats": [
+    {
+     "p": "XX 999XX",
+     "w": 1
+    }
+   ],
+   "msg": "Zwei Buchstaben, drei Ziffern, zwei Buchstaben, z. B. GH 123AB (ohne I, O, Q, U)."
+  }
+ ],
+ "text": "{serial}",
+ "example": {
+  "serial": "GH123AB"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "360 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "I",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    },
+    {
+     "side": "r",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": []
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 14,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    360,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 36,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "I",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 28
+      }
+     ]
+    },
+    {
+     "side": "r",
+     "w": 36,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": []
+    }
+   ],
+   "pad": 6,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 62,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

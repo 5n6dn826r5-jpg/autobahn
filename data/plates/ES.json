@@ -1,0 +1,145 @@
+{
+ "iso": "ES",
+ "vc": "E",
+ "font": "din-b",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+  "Real Decreto 2822/1998 (Reglamento General de Vehículos), Anexo XVIII"
+ ],
+ "notes": "500 × 110, landesweite Nummer: vier Ziffern und drei Konsonanten (B C D F G H J K L M N P R S T V W X Y Z).",
+ "fields": [
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Matrícula",
+   "letters": "BCDFGHJKLMNPRSTVWXYZ",
+   "formats": [
+    {
+     "p": "9999 XXX",
+     "w": 1
+    }
+   ],
+   "msg": "Vier Ziffern und drei Konsonanten, z. B. 1234 BCD (keine Vokale, kein Q, kein Ñ)."
+  }
+ ],
+ "text": "{serial}",
+ "example": {
+  "serial": "1234BCD"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "500 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "500 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    500,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "E",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 16,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    500,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "E",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 16,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -5,7 +5,7 @@
 // Ein Kennzeichen: { iso: 'DE', f: { Feldwerte }, rear: 'Variante', front: 'Variante' | 'none' }
 // Deutsche Kennzeichen behalten zusätzlich die alten Felder { country: 'D', code, letters, number }
 // (gleicher Online-Schlüssel wie früher, reservierte Kennzeichen bleiben gültig).
-import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261218043924';
+import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261218120544';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '1';
 const BASE = new URL('../', import.meta.url).href;
@@ -341,7 +341,14 @@ export const normalizePlate = (p) => deSync(migratePlate(p) || p);
 
 // ---------------------------------------------------------------- Besonderheiten einzelner Länder
 // validate: zusätzliche Regeln · random: Zufall nachbessern · show: Anzeige eines Feldes · layout: Schild anpassen · vars: weitere Platzhalter
+// Lateinisch → Kyrillisch (Nordmazedonien/Serbien, nur Buchstaben auf Kennzeichen)
+const CYR = { A: 'А', B: 'Б', C: 'Ц', D: 'Д', E: 'Е', F: 'Ф', G: 'Г', H: 'Х', I: 'И', J: 'Ј', K: 'К', L: 'Л', M: 'М', N: 'Н', O: 'О', P: 'П', R: 'Р', S: 'С', T: 'Т', U: 'У', V: 'В', Z: 'З', 'Ć': 'Ћ', 'Č': 'Ч', 'Š': 'Ш', 'Ž': 'Ж', 'Đ': 'Ђ' };
+const toCyr = (s) => [...String(s || '')].map((c) => CYR[c] || c).join('');
 export const HOOKS = {
+  MK: {
+    // rotes Feld: Regionalcode und die zwei Buchstaben am Ende, in Kyrillisch
+    vars(prof, p, key) { if (key !== 'cyr') return ''; const s = p.f.serial || ''; return toCyr((p.f.reg || '') + s.replace(/[^A-Z]/g, '').slice(-2)); },
+  },
   AT: {
     // Normalkennzeichen: beginnt mit Ziffer, endet mit Buchstabe; Wunschkennzeichen: Buchstaben vor Ziffern.
     validate(prof, p) {

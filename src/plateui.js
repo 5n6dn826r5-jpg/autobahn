@@ -2,7 +2,7 @@
 // Live-Vorschau vorn/hinten und am Auto, Zufall, Zurücksetzen, Abbrechen, Übernehmen.
 // Es erscheinen nur die Felder, die das gewählte Land wirklich braucht.
 import { loadIndex, indexSync, countryOf, loadProfile, fieldsOf, optionsOf, validate, randomOf, whenReady,
-  drawPlateSide, normalizePlate, plateKey, fixLegacy, charset } from './platecore.js?v=20261218043924';
+  drawPlateSide, normalizePlate, plateKey, fixLegacy, charset } from './platecore.js?v=20261218120544';
 
 const CT = [['', 'Alle'], ['EU', 'Europa'], ['AS', 'Asien'], ['AF', 'Afrika'], ['NA', 'Nordamerika'], ['SA', 'Südamerika'], ['OC', 'Ozeanien']];
 const UIKEY = 'highway.plates.ui';      // zuletzt verwendet und Favoriten (eigener Schlüssel, alte Spielstände bleiben unberührt)
@@ -238,7 +238,7 @@ export function bindPlateEditor(h) {
     };
     h.modal(`<div class="cpick"><h3>Land wählen</h3>
       <input class="pin csearch" id="csearch" placeholder="Name, ISO oder Kennung (z. B. FL)" autocomplete="off" spellcheck="false">
-      <div class="chips cct">${CT.map(([k, n]) => `<button data-ct="${k}" class="${k === ct ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div class="chips cct">${CT.filter(([k]) => !k || idx.countries.some((c) => c.ct.includes(k))).map(([k, n]) => `<button data-ct="${k}" class="${k === ct ? 'on' : ''}">${n}</button>`).join('')}</div>
       <ul class="clist" id="clist">${list()}</ul><button class="carbtn wide" data-close>Schließen</button></div>`, (c) => {
       const ul = c.querySelector('#clist');
       c.querySelector('#csearch').addEventListener('input', (e) => { q = e.target.value; ul.innerHTML = list(); });

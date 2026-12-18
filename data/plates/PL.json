@@ -1,0 +1,6701 @@
+{
+ "iso": "PL",
+ "vc": "PL",
+ "font": "din-b",
+ "regionField": "reg",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",
+  "Rozporządzenie w sprawie rejestracji i oznakowania pojazdów"
+ ],
+ "notes": "520 × 110. Zweibuchstabige Kreiscodes: 5 Ziffern, 4 Ziffern + Buchstabe oder 3 Ziffern + 2 Buchstaben; dreibuchstabige: Buchstabe + 3 Ziffern oder 2 Ziffern + 2 Buchstaben. Kein Q; B, D, I, O, Z nicht in der Serie.",
+ "fields": [
+  {
+   "k": "reg",
+   "type": "region",
+   "label": "Kreis",
+   "search": true,
+   "opts": [
+    {
+     "id": "DB",
+     "n": "DB Wałbrzych (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DBA",
+     "n": "DBA Kreis Wałbrzych",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DBL",
+     "n": "DBL Kreis Bolesławiec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DDZ",
+     "n": "DDZ Kreis Dzierżoniów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DGL",
+     "n": "DGL Kreis Głogów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DGR",
+     "n": "DGR Kreis Góra",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DJ",
+     "n": "DJ Jelenia Góra (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DJA",
+     "n": "DJA Kreis Jawor",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DJE",
+     "n": "DJE Kreis Karkonosze",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DKA",
+     "n": "DKA Kreis Kamienna Góra",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DKL",
+     "n": "DKL Kreis Kłodzko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DL",
+     "n": "DL Legnica (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DLB",
+     "n": "DLB Kreis Lubań",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DLE",
+     "n": "DLE Kreis Legnica",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DLU",
+     "n": "DLU Kreis Lubin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DLW",
+     "n": "DLW Kreis Lwówek",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DMI",
+     "n": "DMI Kreis Milicz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DOA",
+     "n": "DOA Kreis Oława",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DOL",
+     "n": "DOL Kreis Oleśnica",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DPL",
+     "n": "DPL Kreis Polkowice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DSR",
+     "n": "DSR Kreis Środa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DST",
+     "n": "DST Kreis Strzelin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DSW",
+     "n": "DSW Kreis Świdnica",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DTR",
+     "n": "DTR Kreis Trzebnica",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DW",
+     "n": "DW Wrocław (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 3
+    },
+    {
+     "id": "DX",
+     "n": "DX Wrocław (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "VW",
+     "n": "VW Wrocław (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DWL",
+     "n": "DWL Kreis Wołów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DWR",
+     "n": "DWR Kreis Wrocław",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DZA",
+     "n": "DZA Kreis Ząbkowice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DZG",
+     "n": "DZG Kreis Zgorzelec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "DZL",
+     "n": "DZL Kreis Złotoryja",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CAL",
+     "n": "CAL Kreis Aleksandrów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CB",
+     "n": "CB Bydgoszcz (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CBR",
+     "n": "CBR Kreis Brodnica",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CBY",
+     "n": "CBY Kreis Bydgoszcz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CCH",
+     "n": "CCH Kreis Chełmno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CG",
+     "n": "CG Grudziądz (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CGD",
+     "n": "CGD Kreis Golub-Dobrzyń",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CGR",
+     "n": "CGR Kreis Grudziądz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CIN",
+     "n": "CIN Kreis Inowrocław",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CLI",
+     "n": "CLI Kreis Lipno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CMG",
+     "n": "CMG Kreis Mogilno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CNA",
+     "n": "CNA Kreis Nakło",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CRA",
+     "n": "CRA Kreis Radziejów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CRY",
+     "n": "CRY Kreis Rypin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CSE",
+     "n": "CSE Kreis Sępólno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CSW",
+     "n": "CSW Kreis Świecie",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CT",
+     "n": "CT Toruń (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CTR",
+     "n": "CTR Kreis Toruń",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CTU",
+     "n": "CTU Kreis Tuchola",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CW",
+     "n": "CW Włocławek (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CWA",
+     "n": "CWA Kreis Wąbrzeźno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CWL",
+     "n": "CWL Kreis Włocławek",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "CZN",
+     "n": "CZN Kreis Żnin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EBE",
+     "n": "EBE Kreis Bełchatów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EBR",
+     "n": "EBR Kreis Brzeziny",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EKU",
+     "n": "EKU Kreis Kutno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EL",
+     "n": "EL Łódź (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 3
+    },
+    {
+     "id": "ED",
+     "n": "ED Łódź (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ELA",
+     "n": "ELA Kreis Łask",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ELC",
+     "n": "ELC Kreis Łowicz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ELE",
+     "n": "ELE Kreis Łęczyca",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ELW",
+     "n": "ELW Kreis Łódź-Ost",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EOP",
+     "n": "EOP Kreis Opoczno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EP",
+     "n": "EP Piotrków Trybunalski (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EPA",
+     "n": "EPA Kreis Pabianice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EPD",
+     "n": "EPD Kreis Poddębice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EPI",
+     "n": "EPI Kreis Piotrków",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EPJ",
+     "n": "EPJ Kreis Pajęczno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ERA",
+     "n": "ERA Kreis Radomsko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ERW",
+     "n": "ERW Kreis Rawa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ES",
+     "n": "ES Skierniewice (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ESI",
+     "n": "ESI Kreis Sieradz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ESK",
+     "n": "ESK Kreis Skierniewice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ETM",
+     "n": "ETM Kreis Tomaszów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EWE",
+     "n": "EWE Kreis Wieruszów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EWI",
+     "n": "EWI Kreis Wieluń",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EZD",
+     "n": "EZD Kreis Zduńska Wola",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "EZG",
+     "n": "EZG Kreis Zgierz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LB",
+     "n": "LB Biała Podlaska (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LBI",
+     "n": "LBI Kreis Biała",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LBL",
+     "n": "LBL Kreis Biłgoraj",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LC",
+     "n": "LC Chełm (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LCH",
+     "n": "LCH Kreis Chełm",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LHR",
+     "n": "LHR Kreis Hrubieszów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LJA",
+     "n": "LJA Kreis Janów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LKR",
+     "n": "LKR Kreis Kraśnik",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LKS",
+     "n": "LKS Kreis Krasnystaw",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LLB",
+     "n": "LLB Kreis Lubartów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LLE",
+     "n": "LLE Kreis Łęczna",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LLU",
+     "n": "LLU Kreis Łuków",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LOP",
+     "n": "LOP Kreis Opole",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LPA",
+     "n": "LPA Kreis Parczew",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LPU",
+     "n": "LPU Kreis Puławy",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LRA",
+     "n": "LRA Kreis Radzyń",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LRY",
+     "n": "LRY Kreis Ryki",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LSW",
+     "n": "LSW Kreis Świdnik",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LTM",
+     "n": "LTM Kreis Tomaszów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LU",
+     "n": "LU Lublin (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LUB",
+     "n": "LUB Kreis Lublin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LWL",
+     "n": "LWL Kreis Włodawa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LZ",
+     "n": "LZ Zamość (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "LZA",
+     "n": "LZA Kreis Zamość",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FG",
+     "n": "FG Gorzów Wielkopolski (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FGW",
+     "n": "FGW Kreis Gorzów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FKR",
+     "n": "FKR Kreis Krosno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FMI",
+     "n": "FMI Kreis Międzyrzecz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FNW",
+     "n": "FNW Kreis Nowa Sól",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FSD",
+     "n": "FSD Kreis Strzelce-Drezdenko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FSL",
+     "n": "FSL Kreis Słubice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FSU",
+     "n": "FSU Kreis Sulęcin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FSW",
+     "n": "FSW Kreis Świebodzin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FWS",
+     "n": "FWS Kreis Wschowa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FZ",
+     "n": "FZ Zielona Góra (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FZA",
+     "n": "FZA Kreis Żary",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FZG",
+     "n": "FZG Kreis Żagań",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "FZI",
+     "n": "FZI Kreis Zielona Góra",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KBC",
+     "n": "KBC Kreis Bochnia",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KBR",
+     "n": "KBR Kreis Brzesko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KCH",
+     "n": "KCH Kreis Chrzanów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KDA",
+     "n": "KDA Kreis Dąbrowa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KGR",
+     "n": "KGR Kreis Gorlice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KLI",
+     "n": "KLI Kreis Limanowa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KMI",
+     "n": "KMI Kreis Miechów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KMY",
+     "n": "KMY Kreis Myślenice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KN",
+     "n": "KN Nowy Sącz (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KNS",
+     "n": "KNS Kreis Nowy Sącz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KNT",
+     "n": "KNT Kreis Nowy Targ",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KOL",
+     "n": "KOL Kreis Olkusz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KOS",
+     "n": "KOS Kreis Oświęcim",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KPR",
+     "n": "KPR Kreis Proszowice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KR",
+     "n": "KR Kraków (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 3
+    },
+    {
+     "id": "KK",
+     "n": "KK Kraków (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "JR",
+     "n": "JR Kraków (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KRA",
+     "n": "KRA Kreis Kraków",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KSU",
+     "n": "KSU Kreis Sucha",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KT",
+     "n": "KT Tarnów (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KTA",
+     "n": "KTA Kreis Tarnów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KTT",
+     "n": "KTT Kreis Tatra",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KWA",
+     "n": "KWA Kreis Wadowice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "KWI",
+     "n": "KWI Kreis Wieliczka",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WA",
+     "n": "WA Warschau (Białołęka)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 3
+    },
+    {
+     "id": "WB",
+     "n": "WB Warschau (Bemowo)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WBR",
+     "n": "WBR Kreis Białobrzegi",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WCI",
+     "n": "WCI Kreis Ciechanów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WD",
+     "n": "WD Warschau (Bielany)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WE",
+     "n": "WE Warschau (Mokotów)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "AE",
+     "n": "AE Warschau (Mokotów)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WF",
+     "n": "WF Warschau (Praga-Południe)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WG",
+     "n": "WG Kreis Garwolin",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WGM",
+     "n": "WGM Kreis Grodzisk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WGR",
+     "n": "WGR Kreis Grójec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WGS",
+     "n": "WGS Kreis Gostynin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WH",
+     "n": "WH Warschau (Praga-Północ)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WI",
+     "n": "WI Warschau (Śródmieście)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 3
+    },
+    {
+     "id": "WJ",
+     "n": "WJ Warschau (Targówek)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WK",
+     "n": "WK Warschau (Ursus)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WKZ",
+     "n": "WKZ Kreis Kozienice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WL",
+     "n": "WL Kreis Legionowo",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WLI",
+     "n": "WLI Kreis Lipsko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WLS",
+     "n": "WLS Kreis Łosice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WM",
+     "n": "WM Kreis Mińsk",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WMA",
+     "n": "WMA Kreis Maków",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WML",
+     "n": "WML Kreis Mława",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WN",
+     "n": "WN Warschau (Ursynów)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WND",
+     "n": "WND Kreis Nowy Dwór",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WO",
+     "n": "WO Ostrołęka (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WOR",
+     "n": "WOR Kreis Ostrów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WOS",
+     "n": "WOS Kreis Ostrołęka",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WOT",
+     "n": "WOT Kreis Otwock",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WP",
+     "n": "WP Płock (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WPI",
+     "n": "WPI Kreis Piaseczno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WPL",
+     "n": "WPL Kreis Płock",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WPN",
+     "n": "WPN Kreis Płońsk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WPR",
+     "n": "WPR Kreis Pruszków",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WPU",
+     "n": "WPU Kreis Pułtusk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WPY",
+     "n": "WPY Kreis Przysucha",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WPZ",
+     "n": "WPZ Kreis Przasnysz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WR",
+     "n": "WR Radom (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WRA",
+     "n": "WRA Kreis Radom",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WS",
+     "n": "WS Siedlce (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WSC",
+     "n": "WSC Kreis Sochaczew",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WSE",
+     "n": "WSE Kreis Sierpc",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WSI",
+     "n": "WSI Kreis Siedlce",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WSK",
+     "n": "WSK Kreis Sokołów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WSZ",
+     "n": "WSZ Kreis Szydłowiec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WT",
+     "n": "WT Warschau (Wawer)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WU",
+     "n": "WU Warschau (Ochota)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WW",
+     "n": "WW Warschau (Włochy, Wilanów, Rembertów)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WWE",
+     "n": "WWE Kreis Węgrów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WWL",
+     "n": "WWL Kreis Wołomin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WV",
+     "n": "WV Kreis Wołomin",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WWY",
+     "n": "WWY Kreis Wyszków",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WX",
+     "n": "WX Warschau (Żoliborz)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WY",
+     "n": "WY Warschau (Wola)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WZ",
+     "n": "WZ Kreis Warschau-West",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WZU",
+     "n": "WZU Kreis Żuromin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WZW",
+     "n": "WZW Kreis Zwoleń",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "WZY",
+     "n": "WZY Kreis Żyrardów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OB",
+     "n": "OB Kreis Brzeg",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OGL",
+     "n": "OGL Kreis Głubczyce",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OK",
+     "n": "OK Kreis Kędzierzyn-Koźle",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OKL",
+     "n": "OKL Kreis Kluczbork",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OKR",
+     "n": "OKR Kreis Krapkowice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ONA",
+     "n": "ONA Kreis Namysłów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ONY",
+     "n": "ONY Kreis Nysa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OOL",
+     "n": "OOL Kreis Olesno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OP",
+     "n": "OP Opole (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OPO",
+     "n": "OPO Kreis Opole",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OPR",
+     "n": "OPR Kreis Prudnik",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "OST",
+     "n": "OST Kreis Strzelce",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RBI",
+     "n": "RBI Kreis Bieszczady",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RBR",
+     "n": "RBR Kreis Brzozów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RDE",
+     "n": "RDE Kreis Dębica",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RJA",
+     "n": "RJA Kreis Jarosław",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RJS",
+     "n": "RJS Kreis Jasło",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RK",
+     "n": "RK Krosno (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RKL",
+     "n": "RKL Kreis Kolbuszowa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RKR",
+     "n": "RKR Kreis Krosno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RLA",
+     "n": "RLA Kreis Łańcut",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RLE",
+     "n": "RLE Kreis Leżajsk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RLS",
+     "n": "RLS Kreis Lesko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RLU",
+     "n": "RLU Kreis Lubaczów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RMI",
+     "n": "RMI Kreis Mielec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RNI",
+     "n": "RNI Kreis Nisko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RP",
+     "n": "RP Przemyśl (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RPR",
+     "n": "RPR Kreis Przemyśl",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RPZ",
+     "n": "RPZ Kreis Przeworsk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RRS",
+     "n": "RRS Kreis Ropczyce-Sędziszów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RSA",
+     "n": "RSA Kreis Sanok",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RSR",
+     "n": "RSR Kreis Strzyżów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RST",
+     "n": "RST Kreis Stalowa Wola",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RT",
+     "n": "RT Tarnobrzeg (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RTA",
+     "n": "RTA Kreis Tarnobrzeg",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RZ",
+     "n": "RZ Rzeszów (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "YZ",
+     "n": "YZ Rzeszów (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "RZE",
+     "n": "RZE Kreis Rzeszów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BAU",
+     "n": "BAU Kreis Augustów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BBI",
+     "n": "BBI Kreis Bielsk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BGR",
+     "n": "BGR Kreis Grajewo",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BHA",
+     "n": "BHA Kreis Hajnówka",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BI",
+     "n": "BI Białystok (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BIA",
+     "n": "BIA Kreis Białystok",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BKL",
+     "n": "BKL Kreis Kolno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BL",
+     "n": "BL Łomża (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BLM",
+     "n": "BLM Kreis Łomża",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BMN",
+     "n": "BMN Kreis Monki",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BS",
+     "n": "BS Suwałki (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BSE",
+     "n": "BSE Kreis Sejny",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BSI",
+     "n": "BSI Kreis Siemiatycze",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BSK",
+     "n": "BSK Kreis Sokółka",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BSU",
+     "n": "BSU Kreis Suwałki",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BWM",
+     "n": "BWM Kreis Wysokie Mazowieckie",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "BZA",
+     "n": "BZA Kreis Zambrów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GA",
+     "n": "GA Gdynia (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GBY",
+     "n": "GBY Kreis Bytów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GCH",
+     "n": "GCH Kreis Chojnice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GCZ",
+     "n": "GCZ Kreis Człuchów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GD",
+     "n": "GD Gdańsk (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 3
+    },
+    {
+     "id": "XD",
+     "n": "XD Gdańsk (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GDA",
+     "n": "GDA Kreis Gdańsk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GKA",
+     "n": "GKA Kreis Kartuzy",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GKS",
+     "n": "GKS Kreis Kościerzyna",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GKW",
+     "n": "GKW Kreis Kwidzyn",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GLE",
+     "n": "GLE Kreis Lębork",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GMB",
+     "n": "GMB Kreis Malbork",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GND",
+     "n": "GND Kreis Nowy Dwór",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GPU",
+     "n": "GPU Kreis Puck",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GS",
+     "n": "GS Słupsk (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GSL",
+     "n": "GSL Kreis Słupsk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GSP",
+     "n": "GSP Sopot (Stadt)",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GST",
+     "n": "GST Kreis Starogard",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GSZ",
+     "n": "GSZ Kreis Sztum",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GTC",
+     "n": "GTC Kreis Tczew",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "GWE",
+     "n": "GWE Kreis Wejherowo",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SB",
+     "n": "SB Bielsko-Biała (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SBE",
+     "n": "SBE Kreis Będzin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SBI",
+     "n": "SBI Kreis Bielsko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SBL",
+     "n": "SBL Kreis Bieruń-Lędziny",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SC",
+     "n": "SC Częstochowa (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SCI",
+     "n": "SCI Kreis Cieszyn",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SCZ",
+     "n": "SCZ Kreis Częstochowa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SD",
+     "n": "SD Dąbrowa Górnicza (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SG",
+     "n": "SG Gliwice (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SGL",
+     "n": "SGL Kreis Gliwice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SH",
+     "n": "SH Chorzów (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SI",
+     "n": "SI Siemianowice Śląskie (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SJ",
+     "n": "SJ Jaworzno (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SJZ",
+     "n": "SJZ Jastrzębie-Zdrój (Stadt)",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SK",
+     "n": "SK Katowice (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "IK",
+     "n": "IK Katowice (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SKL",
+     "n": "SKL Kreis Kłobuck",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SL",
+     "n": "SL Ruda Śląska (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SLU",
+     "n": "SLU Kreis Lubliniec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SM",
+     "n": "SM Mysłowice (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SMI",
+     "n": "SMI Kreis Mikołów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SMY",
+     "n": "SMY Kreis Myszków",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SO",
+     "n": "SO Sosnowiec (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SPI",
+     "n": "SPI Piekary Śląskie (Stadt)",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SPS",
+     "n": "SPS Kreis Pszczyna",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SR",
+     "n": "SR Rybnik (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SRB",
+     "n": "SRB Kreis Rybnik",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SRC",
+     "n": "SRC Kreis Racibórz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SRS",
+     "n": "SRS Ruda Śląska (Stadt)",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ST",
+     "n": "ST Tychy (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "STA",
+     "n": "STA Kreis Tarnowskie Góry",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "STY",
+     "n": "STY Kreis Tychy",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SW",
+     "n": "SW Świętochłowice (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SWD",
+     "n": "SWD Kreis Wodzisław",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SY",
+     "n": "SY Bytom (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SZ",
+     "n": "SZ Zabrze (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SZA",
+     "n": "SZA Kreis Zawiercie",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SZO",
+     "n": "SZO Żory (Stadt)",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "SZY",
+     "n": "SZY Kreis Żywiec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TBU",
+     "n": "TBU Kreis Busko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TJE",
+     "n": "TJE Kreis Jędrzejów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TK",
+     "n": "TK Kielce (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TKA",
+     "n": "TKA Kreis Kazimierza Wielka",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TKI",
+     "n": "TKI Kreis Kielce",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TKN",
+     "n": "TKN Kreis Końskie",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TLW",
+     "n": "TLW Kreis Włoszczowa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TOP",
+     "n": "TOP Kreis Opatów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TOS",
+     "n": "TOS Kreis Ostrowiec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TPI",
+     "n": "TPI Kreis Pińczów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TSA",
+     "n": "TSA Kreis Sandomierz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TSK",
+     "n": "TSK Kreis Skarżysko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TST",
+     "n": "TST Kreis Starachowice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "TSZ",
+     "n": "TSZ Kreis Staszów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NBA",
+     "n": "NBA Kreis Bartoszyce",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NBR",
+     "n": "NBR Kreis Braniewo",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NDZ",
+     "n": "NDZ Kreis Działdowo",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NE",
+     "n": "NE Elbląg (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NEB",
+     "n": "NEB Kreis Elbląg",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NEL",
+     "n": "NEL Kreis Ełk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NGI",
+     "n": "NGI Kreis Giżycko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NGO",
+     "n": "NGO Kreis Gołdap",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NIL",
+     "n": "NIL Kreis Iława",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NKE",
+     "n": "NKE Kreis Kętrzyn",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NLI",
+     "n": "NLI Kreis Lidzbark",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NMR",
+     "n": "NMR Kreis Mrągowo",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NNI",
+     "n": "NNI Kreis Nidzica",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NNM",
+     "n": "NNM Kreis Nowe Miasto",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NO",
+     "n": "NO Olsztyn (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NOE",
+     "n": "NOE Kreis Olecko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NOL",
+     "n": "NOL Kreis Olsztyn",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NOS",
+     "n": "NOS Kreis Ostróda",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NPI",
+     "n": "NPI Kreis Pisz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NSZ",
+     "n": "NSZ Kreis Szczytno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "NWE",
+     "n": "NWE Kreis Węgorzewo",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PCH",
+     "n": "PCH Kreis Chodzież",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PCT",
+     "n": "PCT Kreis Czarnków-Trzcianka",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PGN",
+     "n": "PGN Kreis Gniezno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PGO",
+     "n": "PGO Kreis Grodzisk",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PGS",
+     "n": "PGS Kreis Gostyń",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PJA",
+     "n": "PJA Kreis Jarocin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PK",
+     "n": "PK Kalisz (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PKA",
+     "n": "PKA Kreis Kalisz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PKE",
+     "n": "PKE Kreis Kępno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PKL",
+     "n": "PKL Kreis Koło",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PKN",
+     "n": "PKN Kreis Konin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PKO",
+     "n": "PKO Konin (Stadt)",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PN",
+     "n": "PN Konin (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PKR",
+     "n": "PKR Kreis Krotoszyn",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PKS",
+     "n": "PKS Kreis Kościan",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PL",
+     "n": "PL Leszno (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PLE",
+     "n": "PLE Kreis Leszno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PMI",
+     "n": "PMI Kreis Międzychód",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PNT",
+     "n": "PNT Kreis Nowy Tomyśl",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PO",
+     "n": "PO Poznań (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 3
+    },
+    {
+     "id": "PY",
+     "n": "PY Poznań (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "MO",
+     "n": "MO Poznań (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "POB",
+     "n": "POB Kreis Oborniki",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "POS",
+     "n": "POS Kreis Ostrów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "POT",
+     "n": "POT Kreis Ostrzeszów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "POZ",
+     "n": "POZ Kreis Poznań",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PZ",
+     "n": "PZ Kreis Poznań",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PP",
+     "n": "PP Kreis Piła",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PPL",
+     "n": "PPL Kreis Pleszew",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PRA",
+     "n": "PRA Kreis Rawicz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PSE",
+     "n": "PSE Kreis Śrem",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PSL",
+     "n": "PSL Kreis Słupca",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PSR",
+     "n": "PSR Kreis Środa",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PSZ",
+     "n": "PSZ Kreis Szamotuły",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PTU",
+     "n": "PTU Kreis Turek",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PWA",
+     "n": "PWA Kreis Wągrowiec",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PWL",
+     "n": "PWL Kreis Wolsztyn",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PWR",
+     "n": "PWR Kreis Września",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "PZL",
+     "n": "PZL Kreis Złotów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZBI",
+     "n": "ZBI Kreis Białogard",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZCH",
+     "n": "ZCH Kreis Choszczno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZDR",
+     "n": "ZDR Kreis Drawsko",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZGL",
+     "n": "ZGL Kreis Goleniów",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZGR",
+     "n": "ZGR Kreis Gryfino",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZGY",
+     "n": "ZGY Kreis Gryfice",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZK",
+     "n": "ZK Koszalin (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZKA",
+     "n": "ZKA Kreis Kamień",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZKL",
+     "n": "ZKL Kreis Kołobrzeg",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZKO",
+     "n": "ZKO Kreis Koszalin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZLO",
+     "n": "ZLO Kreis Łobez",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZMY",
+     "n": "ZMY Kreis Myślibórz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZPL",
+     "n": "ZPL Kreis Police",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZPY",
+     "n": "ZPY Kreis Pyrzyce",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZS",
+     "n": "ZS Szczecin (Stadt)",
+     "formats": [
+      {
+       "p": "99999",
+       "w": 1
+      },
+      {
+       "p": "9999X",
+       "w": 2
+      },
+      {
+       "p": "999XX",
+       "w": 2
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZSD",
+     "n": "ZSD Kreis Świdwin",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZSL",
+     "n": "ZSL Kreis Sławno",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZST",
+     "n": "ZST Kreis Stargard",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZSW",
+     "n": "ZSW Świnoujście (Stadt)",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZSZ",
+     "n": "ZSZ Kreis Szczecinek",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    },
+    {
+     "id": "ZWA",
+     "n": "ZWA Kreis Wałcz",
+     "formats": [
+      {
+       "p": "X999",
+       "w": 1
+      },
+      {
+       "p": "99XX",
+       "w": 1
+      }
+     ],
+     "w": 1
+    }
+   ]
+  },
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Serie",
+   "letters": "ACEFGHJKLMNPRSTUVWXY",
+   "formats": [
+    {
+     "p": "99999",
+     "w": 1
+    },
+    {
+     "p": "9999X",
+     "w": 2
+    },
+    {
+     "p": "999XX",
+     "w": 2
+    },
+    {
+     "p": "X999",
+     "w": 1
+    },
+    {
+     "p": "99XX",
+     "w": 1
+    }
+   ],
+   "msg": "Serie passt nicht zum Kreiscode (2 Buchstaben: 12345, 1234A, 123AC; 3 Buchstaben: A123, 12AC)."
+  }
+ ],
+ "text": "{reg} {serial}",
+ "example": {
+  "reg": "WI",
+  "serial": "12345"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "PL",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 16,
+     "parts": [
+      "{reg} {serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "PL",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 16,
+     "parts": [
+      "{reg} {serial}"
+     ]
+    }
+   ]
+  }
+ }
+}

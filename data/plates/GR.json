@@ -1,0 +1,144 @@
+{
+ "iso": "GR",
+ "vc": "GR",
+ "font": "din-b",
+ "src": [
+  "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Greece"
+ ],
+ "notes": "520 × 110. Nur Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (gleich aussehend wie A B E Z H I K M N O P T Y X). Präfix je Bezirk hier nicht unterschieden.",
+ "fields": [
+  {
+   "k": "serial",
+   "type": "serial",
+   "label": "Kennzeichen",
+   "letters": "ABEZHIKMNOPTYX",
+   "formats": [
+    {
+     "p": "XXX-9999",
+     "w": 1
+    }
+   ],
+   "msg": "Drei Buchstaben (A B E Z H I K M N O P T Y X), Strich, vier Ziffern."
+  }
+ ],
+ "text": "{serial}",
+ "example": {
+  "serial": "IKA1234"
+ },
+ "rear": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "front": [
+  {
+   "id": "std",
+   "n": "520 × 110"
+  }
+ ],
+ "layouts": {
+  "rear-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "GR",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  },
+  "front-std": {
+   "mm": [
+    520,
+    110
+   ],
+   "r": 5,
+   "bg": "#f7f7f3",
+   "fg": "#111",
+   "border": {
+    "w": 1.1,
+    "c": "#111",
+    "inset": 1.3,
+    "r": 4
+   },
+   "bands": [
+    {
+     "side": "l",
+     "w": 44,
+     "x": 2.6,
+     "y": 2.6,
+     "h": 104.8,
+     "bg": "#0b3ea8",
+     "items": [
+      {
+       "stars": 30,
+       "y": 30
+      },
+      {
+       "t": "GR",
+       "y": 78,
+       "h": 19,
+       "font": "din-b",
+       "c": "#fff",
+       "maxW": 36
+      }
+     ]
+    }
+   ],
+   "pad": 10,
+   "rows": [
+    {
+     "y": 55.0,
+     "h": 70,
+     "font": "din-b",
+     "gap": 10,
+     "parts": [
+      "{serial}"
+     ]
+    }
+   ]
+  }
+ }
+}
