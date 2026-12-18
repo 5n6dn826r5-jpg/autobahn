@@ -8,7 +8,7 @@ v = time.strftime('%Y%m%d%H%M%S')
 
 idx = root / 'index.html'
 s = idx.read_text()
-s = re.sub(r'(src/main\.js|src/gate\.js|style\.css|manifest\.webmanifest)(\?v=[0-9]+)?"', lambda m: f'{m.group(1)}?v={v}"', s)
+s = re.sub(r'(src/main\.js|src/gate\.js|assets/menus/(?:paddock|pakete|diamanten)\.css|style\.css|manifest\.webmanifest)(\?v=[0-9]+)?"', lambda m: f'{m.group(1)}?v={v}"', s)
 # Anzahl der Spieldateien fürs Ladebild (Fortschritt beim Herunterladen)
 s = re.sub(r'data-mods="[0-9]+"', f'data-mods="{len(list((root / "src").glob("*.js"))) + 1}"', s)
 idx.write_text(s)

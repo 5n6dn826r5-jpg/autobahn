@@ -7,7 +7,10 @@ const CACHE = 'highway-overdose-v1';
 const PRE = ['./', 'manifest.webmanifest', 'brand/logo.svg', 'icons/ho-icon-192.png', 'icons/ho-icon-512.png', 'icons/ho-apple-touch-icon.png',
   'icons/ho-favicon.svg', 'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-700-normal.woff2',
   'fonts/barlow-condensed-latin-600-italic.woff2', 'fonts/barlow-condensed-latin-700-italic.woff2', 'fonts/barlow-latin-500-normal.woff2',
-  'fonts/barlow-latin-600-normal.woff2'];
+  'fonts/barlow-latin-600-normal.woff2',
+  // Menübilder und Paketmotive (Menüdesign „Paddock“): offline auch ohne vorherigen Aufruf
+  'assets/menus/tunnel.webp', 'assets/menus/box.webp', 'assets/menus/gegenverkehr.webp', 'assets/menus/duell.webp', 'assets/menus/podium.webp', 'assets/menus/ziel.webp', 'assets/menus/gold.webp', 'assets/menus/cockpit.webp', 'assets/menus/helm.webp', 'assets/menus/geschenk.webp', 'assets/menus/nacht.webp', 'assets/menus/motor.webp',
+  'assets/menus/diamant.svg', 'assets/menus/pakete/starter.webp', 'assets/menus/pakete/turbo.webp', 'assets/menus/pakete/nitro.webp', 'assets/menus/pakete/overdrive.webp', 'assets/menus/pakete/overdose.webp'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

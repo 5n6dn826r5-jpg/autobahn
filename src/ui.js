@@ -154,10 +154,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   }
 
   // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
-  const info = el(`<div id="idleinfo">
+  const info = el(`<div id="idleinfo" class="pd-wallet">
       <div class="plate"><span class="pk">Rekord</span><span class="pv" id="ibest">0</span></div>
       <div class="plate"><span class="pv"><span id="icoins">0</span><span class="cru">Münzen</span></span></div>
-      <button class="plate dchip" data-ui aria-label="Diamanten: Shop öffnen">${gem(18)}<span class="dval">–</span><span class="dplus" aria-hidden="true">+</span></button>
+      <button class="plate dchip pd-gems" data-ui aria-label="Diamanten: Shop öffnen">${gem(18, 'pd-gem')}<span class="dval">–</span><span class="dplus pd-add" aria-hidden="true">+</span></button>
     </div>`);
   const wishEl = el('<div id="iwish" class="iwish" hidden></div>');
   $('#title').appendChild(info);
@@ -204,10 +204,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   // ---------- Vollbild-Seiten ----------
   const screen = el(`<div id="screen" data-ui>
-      <header>
+      <header class="pd-wallet">
         <h2 id="screentitle"></h2>
-        <div class="plate hc"><span id="scoins">0</span><span class="cru">Münzen</span></div>
-        <button class="plate dchip hd" aria-label="Diamanten: Shop öffnen">${gem(16)}<span class="dval">–</span><span class="dplus" aria-hidden="true">+</span></button>
+        <div class="pd-values">
+          <div class="plate hc"><span id="scoins">0</span><span class="cru">Münzen</span></div>
+          <button class="plate dchip hd pd-gems" aria-label="Diamanten: Shop öffnen">${gem(16, 'pd-gem')}<span class="dval">–</span><span class="dplus pd-add" aria-hidden="true">+</span></button>
+        </div>
         <button class="x" aria-label="Schließen">${svg('close', 24)}</button>
       </header>
       <div id="screenbody"></div>
@@ -1703,8 +1705,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     garage.nitroPreview(false);
     if (name !== 'plate') plateCar = null;
     screen.className = `open s-${name}${name === 'garage' || name === 'tuning' || name === 'showroom' ? ' view3d' : ''}`;
-    screen.querySelector('.hc').hidden = !(name === 'garage' || name === 'tuning' || name === 'pass' || name === 'diamanten');
-    screen.querySelector('.hd').hidden = !(name === 'garage' || name === 'tuning' || name === 'pass' || name === 'diamanten');
+    // Kontostände im Kopf: eigene Zeile unter dem Titel; im Diamanten-Shop zeigt die Guthabenleiste sie (keine doppelte Anzeige)
+    const wallet = name === 'garage' || name === 'tuning' || name === 'pass';
+    screen.querySelector('.hc').hidden = !wallet;
+    screen.querySelector('.hd').hidden = !wallet;
+    screen.querySelector('.pd-values').hidden = !wallet;
     shopUI.paintChips();
     stage.classList.add('menu');
     $('#screentitle').textContent = s.title;

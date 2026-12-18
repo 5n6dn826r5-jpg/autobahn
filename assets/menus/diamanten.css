@@ -1,0 +1,116 @@
+/* HIGHWAY OVERDOSE – Diamanten im Spiel (Shop-Seite, Pass-Kaufkarte, Bestätigungen).
+   Nach paddock.css laden. Gestaltung aus Shop-Referenz/shop.css, auf #screen .dshop und #modal .dconf begrenzt.
+   Rein visuell: Texte, Preise, Sperren und Kaufwege kommen aus src/shopui.js und src/shop.js. */
+@font-face{font-family:HoBody;src:url(../../fonts/barlow-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:HoNarrow;src:url(../../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:HoRace;src:url(../../fonts/barlow-condensed-latin-700-italic.woff2) format('woff2');font-weight:700;font-style:italic;font-display:swap}
+#screen .dshop{--rd:#ff2438;--cond:italic 700 20px/1 HoRace,sans-serif;--cut:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 100%);padding:0 12px calc(env(safe-area-inset-bottom) + 96px);color:#fff}
+#screen .dshop .gem{display:inline-block;vertical-align:-.15em;filter:drop-shadow(0 0 6px #27bfff5e)}
+/* Guthabenleiste */
+#screen .dshop .dwallet{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 -12px;padding:9px 14px;background:#111822;border-bottom:1px solid #364253}
+#screen .dshop .dbal{display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:#fff;font:var(--cond);font-size:15px;cursor:pointer;min-height:44px}
+#screen .dshop .dbal b{font-size:25px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#screen .dshop .dbal .pd-add{display:inline-grid;place-items:center;font:700 23px/1 HoNarrow,sans-serif;background:var(--rd);min-width:30px;height:30px;padding:0 0 2px;transform:skewX(-11deg);margin-left:6px}
+#screen .dshop .dcoins{display:flex;align-items:baseline;gap:5px;font:var(--cond);color:#ffd05c;font-size:15px}
+#screen .dshop .dcoins b{font-size:25px;font-variant-numeric:tabular-nums}
+#screen .dshop .dlogin{margin-top:10px}
+#screen .dshop .dnote{margin:10px 0 0}
+/* Reiter */
+#screen .dshop .dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 10px;background:none;padding:0;border:0}
+#screen .dshop .dtabs button{font:var(--cond);font-size:16px;text-transform:uppercase;background:#1d2330;color:#fff;border:0;border-bottom:3px solid transparent;letter-spacing:.01em;padding:8px 3px;min-height:48px;line-height:1.04;overflow-wrap:anywhere;border-radius:0;box-shadow:none}
+#screen .dshop .dtabs button.on{background:linear-gradient(100deg,#ff3148,#e71227);border-color:#ff6d79}
+#screen .dshop .dtabs button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#screen .dshop .dsub{color:#b7c3d6;font:500 14px/1.43 HoBody,sans-serif;margin:0 0 12px}
+#screen .dshop .dsub .gem,#screen .dshop .dsub svg{display:none}
+#screen .dshop .dfine{color:#b7c3d6;font:500 14px/1.43 HoBody,sans-serif;margin:14px 0 0}
+#screen .dshop .dtest{color:#ffd05c}
+/* Pakete */
+#screen .dshop .dpacks{display:block;margin:0}
+#screen .dshop .ho-card{scroll-margin-bottom:calc(86px + env(safe-area-inset-bottom))}
+/* Zeilen: Münzen tauschen, Premium-Pass, Stufen */
+#screen .dshop .drows{display:grid;gap:8px}
+#screen .dshop .dsrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;color:#fff;background:linear-gradient(100deg,#232a36 0%,#12161e 98%);box-shadow:inset 0 0 0 1px #ffffff18;min-height:73px;padding:8px 4%;clip-path:var(--cut);font:var(--cond);font-size:clamp(17px,4.9vw,22px);text-align:left;border:0;border-radius:0;position:relative;isolation:isolate;transition:filter .25s,transform .25s;cursor:pointer}
+#screen .dshop .dsrow:disabled{cursor:default;filter:saturate(.6) brightness(.8)}
+#screen .dshop .dsrow:enabled:active{filter:brightness(.82)}
+#screen .dshop .dsrow:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#screen .dshop .dsl{flex:1;min-width:0}
+#screen .dshop .dsl small{display:block;font:600 16px HoNarrow,sans-serif;color:#c1cedf;margin-top:3px}
+#screen .dshop .dcost{display:flex;align-items:center;gap:7px;min-width:98px;justify-content:center;background:#314059;color:#eaf7ff;padding:11px 10px;box-shadow:inset 0 -2px #4fc4ff;clip-path:var(--cut);flex:none}
+#screen .dshop .dcost:after{content:'›';font:600 20px/1 HoBody,sans-serif;color:#b1d6fe;margin-left:4px}
+#screen .dshop .dcost .gem{width:22px;height:22px}
+#screen .dshop .dsrow.coins{background:linear-gradient(100deg,#31271d 0%,#16161a 42%,#0b0f18de 92%),url(gold.webp) right 35% / cover}
+#screen .dshop .dsrow.coins .dsl{color:#ffe29e}
+#screen .dshop .dsrow.steps{background:linear-gradient(100deg,#181e30 0%,#101424e3 54%,#19152c9e),url(nacht.webp) center 70% / cover}
+#screen .dshop .dsrow.premium{background:linear-gradient(110deg,#ffdf94,#f19b1e 67%,#ffb326);color:#281905}
+#screen .dshop .dsrow.premium small{color:#3f280e}
+#screen .dshop .dsrow.premium .dcost{background:#28202a;box-shadow:none}
+#screen .dshop .dsrow.premium.done{cursor:default}
+#screen .dshop .dico{width:46px;height:46px;flex:none;display:grid;place-items:center;font-style:normal;font-size:24px;position:relative}
+#screen .dshop .steps .dico{border:1px solid #bba8ff6e;background:linear-gradient(145deg,#9c64ff52,#6a4bff21);color:#d9ccff;clip-path:var(--cut)}
+#screen .dshop .premium .dico svg{width:28px;height:28px}
+#screen .dshop .coinStack{display:block;width:46px;height:46px;flex:none;position:relative;filter:drop-shadow(0 3px 4px #0006)}
+#screen .dshop .coinStack b{position:absolute;bottom:5px;left:8px;width:28px;height:calc(7px * var(--height,1));border-radius:0 0 45% 45% / 0 0 6px 6px;background:repeating-linear-gradient(#7e401791 0 1px,transparent 1px 5px),linear-gradient(90deg,#ca6a11,#fff084 22%,#e09a25 52%,#af5204 76%,#ffc755)}
+#screen .dshop .coinStack b:before{content:'';position:absolute;top:-6px;left:0;right:0;height:10px;border-radius:100%;border:1px solid #fff1a7;box-shadow:inset 0 0 0 2px #e0992f;background:linear-gradient(150deg,#bc6100,#fff689)}
+#screen .dshop .coinStack b:nth-child(2){bottom:0;left:20px;scale:.76;transform-origin:bottom;height:calc(4px * var(--height,1))}
+#screen .dshop .coinStack b:last-child{bottom:0;left:-3px;scale:.77;transform-origin:bottom;height:7px}
+#screen .dshop .dsrow:first-child .coinStack b:not(:first-child),#screen .dshop .dsrow:nth-child(2) .coinStack b:last-child{display:none}
+@media(hover:hover){#screen .dshop .dsrow:enabled:hover{filter:brightness(1.18);transform:translateX(2px)}}
+@media(max-width:365px){
+ #screen .dshop{padding-inline:9px}
+ #screen .dshop .dwallet{margin-inline:-9px;padding-inline:9px}
+ #screen .dshop .dbal b,#screen .dshop .dcoins b{font-size:22px}
+ #screen .dshop .dtabs button{font-size:15px}
+ #screen .dshop .dsrow{gap:7px;padding-inline:9px}
+ #screen .dshop .dcost{min-width:80px;padding-inline:7px}
+ #screen .dshop .dsl small{font-size:14px}
+ #screen .dshop .dico{width:38px;font-size:20px}
+ #screen .dshop .coinStack{transform:scale(.8)}
+}
+/* Bestätigungen (Tausch, Stufen, Premium, zu wenig Diamanten) */
+#modal .mcard:has(>.dconf){padding:0;background:#151923;border-top:3px solid #8a9fff;box-shadow:0 14px 40px #0008;clip-path:none}
+#modal .mcard:has(>.dconf.coins),#modal .mcard:has(>.dconf.premium){border-top-color:#ffbf3f}
+#modal .dconf{padding:0 18px 16px;text-align:left;font:500 15px/1.4 HoBody,sans-serif;color:#ccd5e5}
+#modal .dconf>h3{margin:0 -18px 10px;padding:24px 18px;min-height:112px;display:flex;align-items:center;font:italic 700 clamp(24px,7vw,32px)/1.04 HoRace,sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 6px #000;background:linear-gradient(90deg,#0a0b14ed,#0b0c1566),url(nacht.webp) center / cover}
+#modal .dconf.coins>h3{background-image:linear-gradient(90deg,#0a0b14ed,#0b0c1530),url(gold.webp)}
+#modal .dconf.premium>h3{color:#ffe5a0;background-image:linear-gradient(90deg,#100c0cef,#2116065a),url(gold.webp)}
+#modal .dconf dl{display:grid;grid-template-columns:1fr auto;gap:9px 5px;align-items:baseline;margin:8px 0 14px}
+#modal .dconf dt{font-size:15px;color:#cdd7e8}
+#modal .dconf dd{margin:0;font:italic 700 20px/1 HoRace,sans-serif;text-align:right;color:#fff}
+#modal .dconf dd .dun{font-size:inherit}
+#modal .dconf p{font-size:14px;color:#ccd5e5}
+#modal .dconf .tuinfo b{color:#fff}
+#modal .dconf .carbtn.wide{width:100%;margin-top:8px;font:italic 700 18px/1 HoRace,sans-serif;text-transform:uppercase;clip-path:var(--pd-cut);border-radius:0;min-height:48px}
+#modal .dconf .carbtn.buy{background:#ff2438;color:#fff}
+#modal .dconf .carbtn:not(.buy){background:#252b37;color:#fff}
+#modal .dconf .drw{list-style:none;padding:0;margin:6px 0 10px;font:600 14px HoBody,sans-serif}
+#modal .dconf .drw li{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;border-block:1px solid #ffffff23;padding:6px 3px;margin-top:-1px}
+#modal .dconf .drw li.h{font:600 14px HoNarrow,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+#modal .dconf .drw span:last-child{color:#bec6d9}
+#modal .dconf .derr:empty{display:none}
+#modal .dconf .derr{color:#ffb4bc}
+/* Paketdetails (Kauf mit echtem Geld): Kopf, Motiv, Menge, Fahrer, Gesamtpreis */
+#modal .mcard:has(>.dpkg){background:#101217;border:1px solid #48505c;border-top:0;padding:0;max-height:calc(100dvh - 26px)}
+#modal .dpkg{padding:0;text-align:center}
+#modal .dpkg .ho-top{padding-top:4px}
+#modal .dpkg .ho-scene{display:block}
+#modal .dpkg .ho-fine svg{display:inline-block;vertical-align:-2px;margin-right:2px}
+#modal .dpkg .derr{margin:0 6cqw 4cqw;text-align:left}
+@media(prefers-reduced-motion:reduce){#screen .dshop .dsrow{transition:none}#screen .dshop .dsrow:hover{transform:none}}
+/* paddock.css setzt display für Kopf-Währungen: ausgeblendete Werte (Seiten ohne Kontostand, Diamanten-Shop) bleiben unsichtbar */
+#screen header.pd-wallet [hidden]{display:none!important}
+#modal .dconf .carbtn.go{background:#ff2438;color:#fff}
+#modal .dconf .tuinfo{text-align:left;margin:0 0 10px}
+#modal .dconf>p:not([class]){margin:0 0 6px}
+#screen .dshop .coinStack.h1{--height:1}#screen .dshop .coinStack.h2{--height:2}#screen .dshop .coinStack.h3{--height:3}#screen .dshop .coinStack.h4{--height:4}
+/* Querformat: das Spiel ist eine Hochkant-Spalte (#stage). Größen am Spaltenmaß statt an der Fensterbreite ausrichten. */
+#stage{container-type:inline-size}
+#idleinfo.pd-wallet{width:min(97cqw,440px)}
+#idleinfo.pd-wallet .plate{padding-inline:clamp(7px,2.7cqw,12px)}
+#idleinfo.pd-wallet .pk,#idleinfo.pd-wallet .cru{font-size:clamp(11px,3cqw,13px)}
+#idleinfo.pd-wallet .pv{font-size:clamp(16px,4.7cqw,21px)}
+#screen header.pd-wallet #screentitle{font-size:clamp(23px,7cqw,30px)}
+#menubar button{font-size:clamp(10px,3.3cqw,14px)}
+#screen .dshop .dsrow{font-size:clamp(16px,4.9cqw,22px)}
+#screen .dshop .dtabs button{overflow-wrap:normal;word-break:normal;hyphens:auto;font-size:clamp(12px,4.1cqw,16px)}
+/* kurze Dialoganimation wie bei den übrigen Bestätigungen (paddock.css: pd-zoom); nur ohne „Bewegung reduzieren“ */
+@media(prefers-reduced-motion:no-preference){#modal.show .mcard>.dconf:not(.dpkg){animation:pd-zoom .3s var(--ho-ease)}#modal.show .mcard>.dpkg .ho-modal{animation:ho-open .24s cubic-bezier(.15,.83,.3,1)}}
