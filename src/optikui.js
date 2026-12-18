@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261218024842';
-import { selOf } from './save.js?v=20261218024842';
-import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261218024842';
+import { optionOf } from './custom.js?v=20261218034019';
+import { selOf } from './save.js?v=20261218034019';
+import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261218034019';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -56,7 +56,8 @@ export function createOptikUI(h) {
   const factoryHex = () => optionOf('paint', car.paint)[2];
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(saved);
   // Pass-Lacke: im Battle Pass abgeholt -> für jedes eigene Auto gratis
-  const passPaints = () => Object.keys(PASS_PAINTS).filter((k) => save.pass && Array.isArray(save.pass.soon) && save.pass.soon.includes(k));
+  const rvWon = (id) => !!(save.rivals && save.rivals.won && save.rivals.won[id]);
+  const passPaints = () => Object.keys(PASS_PAINTS).filter((k) => { const P = PASS_PAINTS[k]; return P.rival ? P.car === car.key && rvWon(P.rival) : save.pass && Array.isArray(save.pass.soon) && save.pass.soon.includes(k); });
   const samefx = (a, b) => JSON.stringify(sanitizeFx(a)) === JSON.stringify(sanitizeFx(b));
   const isPassFx = (fx) => !!fx && passPaints().some((k) => samefx(PASS_PAINTS[k].fx, fx));
   const needsPay = () => !!draft.fx && !cust.paintUnlock && JSON.stringify(draft.fx) !== JSON.stringify(saved.fx) && !isPassFx(draft.fx);
@@ -248,7 +249,7 @@ export function createOptikUI(h) {
         </div>
       </div>
       <div class="fins" role="radiogroup" aria-label="Oberfläche">${FINISHES.map(([k, n]) => `<button role="radio" data-fin="${k}" aria-checked="${k === fin}" title="${n}">${n}</button>`).join('')}</div>
-      ${passPaints().length ? `<div class="ppaints" role="radiogroup" aria-label="Pass-Lacke"><span class="ppk">${svg('star', 13)}Pass-Lacke<b id="ppname"></b></span>${passPaints().map((k) => { const P = PASS_PAINTS[k];
+      ${passPaints().length ? `<div class="ppaints" role="radiogroup" aria-label="Pass-Lacke"><span class="ppk">${svg('star', 13)}Sonder-Lacke<b id="ppname"></b></span>${passPaints().map((k) => { const P = PASS_PAINTS[k];
         return `<button role="radio" data-ppaint="${k}" aria-checked="${isPassFx(draft.fx) && samefx(P.fx, draft.fx)}" class="fin-${P.fx.finish}" style="--c:${hex6(P.fx.hex)};--p:${hex6(P.fx.pearl)}" title="${P.name}" aria-label="${P.name}"><i></i></button>`; }).join('')}</div>` : ''}
       <div class="pearl" id="pearl"${fin === 'perl' && !isPassFx(draft.fx) ? '' : ' hidden'}>
         <label class="osl hue"><span>Perlfarbe</span><input type="range" id="phue" min="0" max="360" step="1"></label>
@@ -354,8 +355,8 @@ export function createOptikUI(h) {
         <button class="ib" data-undo aria-label="Rückgängig"${hist.length ? '' : ' disabled'}>${ic('undo')}</button>
         <button class="ib" data-redo aria-label="Wiederholen"${fut.length ? '' : ' disabled'}>${ic('redo')}</button>
       </div>
-      ${s ? '' : `<div class="chips stcats">${STICKER_CATS.map(([k, nm]) => `<button data-stcat="${k}" class="${k === stCat ? 'on' : ''}">${nm}</button>`).join('')}</div>
-      <div class="stlist">${Object.entries(STICKERS).filter(([, d]) => d.cat === stCat).map(([k, d]) => `<button class="stk${armed === k ? ' armed' : ''}" data-st="${k}"${d.thumbBg ? ` style="background:${d.thumbBg}"` : ''} aria-label="${esc(d.name)}"><img src="${stickerThumb(k)}" alt=""></button>`).join('')}</div>`}
+      ${s ? '' : `<div class="chips stcats">${STICKER_CATS.filter(([k]) => k !== 'rival' || Object.values(STICKERS).some((d) => d.rival && rvWon(d.rival))).map(([k, nm]) => `<button data-stcat="${k}" class="${k === stCat ? 'on' : ''}">${nm}</button>`).join('')}</div>
+      <div class="stlist">${Object.entries(STICKERS).filter(([, d]) => d.cat === stCat && (!d.rival || rvWon(d.rival))).map(([k, d]) => `<button class="stk${armed === k ? ' armed' : ''}" data-st="${k}"${d.thumbBg ? ` style="background:${d.thumbBg}"` : ''} aria-label="${esc(d.name)}"><img src="${stickerThumb(k)}" alt=""></button>`).join('')}</div>`}
       <p class="sthint" id="sthint">${hint()}</p>
       ${s ? `<div class="sttools">
         <div class="stsel"><b>${esc(STICKERS[s.t].name)}</b><small>${sel + 1} von ${n}</small><button class="stnew" data-act="new">+ Neuer Sticker</button></div>

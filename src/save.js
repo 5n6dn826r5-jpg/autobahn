@@ -1,9 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261218024842';
-import { normalizePlate } from './platecore.js?v=20261218024842';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261218024842';
+import { randomPlate } from './plates.js?v=20261218034019';
+import { normalizePlate } from './platecore.js?v=20261218034019';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261218034019';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -108,6 +108,7 @@ function migrate(d) {
     pass: d.pass && typeof d.pass === 'object' && !Array.isArray(d.pass) ? d.pass : undefined,
     plateFrame: typeof d.plateFrame === 'string' ? d.plateFrame : undefined,
     showroom: d.showroom && typeof d.showroom === 'object' && !Array.isArray(d.showroom) ? d.showroom : undefined,
+    rivals: d.rivals && typeof d.rivals === 'object' && !Array.isArray(d.rivals) ? d.rivals : undefined,
     tutorial: d.tutorial && typeof d.tutorial === 'object' && !Array.isArray(d.tutorial) ? d.tutorial : undefined,
     cosmetics: {
       banner: typeof d.cosmetics?.banner === 'string' ? d.cosmetics.banner : 'asphalt',

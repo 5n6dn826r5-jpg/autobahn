@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261218024842';
-import { lowerCar } from './tuning.js?v=20261218024842';
+import { fullName } from './marken.js?v=20261218034019';
+import { lowerCar } from './tuning.js?v=20261218034019';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261218024842';
-import { loadModel } from './glbcar.js?v=20261218024842';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261218024842';
-import { applyCustom } from './custom.js?v=20261218024842';
-import { stickerEuler } from './optik.js?v=20261218024842';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261218034019';
+import { loadModel } from './glbcar.js?v=20261218034019';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261218034019';
+import { applyCustom } from './custom.js?v=20261218034019';
+import { stickerEuler } from './optik.js?v=20261218034019';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -43,6 +43,7 @@ export const CARS = [
   { key: 'panamera', name: fullName('panamera'), ps: 630, t100: 3.1, vmax: 315, tacho: 340, price: 165000, shape: 'panamera', model: true, paint: 'silber' },
   { key: 'c8', name: fullName('c8'), ps: 502, t100: 3.5, vmax: 312, tacho: 340, price: 210000, shape: 'c8', model: true, paint: 'rot' },
   { key: 'chiron', name: fullName('chiron'), ps: 1500, t100: 2.4, vmax: 420, tacho: 500, price: 570000, shape: 'chiron', model: true, paint: 'blau' },
+  { key: 'jesko_od', name: fullName('jesko_od'), ps: 1622, t100: 2.5, vmax: 480, tacho: 500, price: 0, shape: 'jesko', model: true, paint: 'schwarz' },
   { key: 'jesko', name: fullName('jesko'), ps: 1622, t100: 2.5, vmax: 480, tacho: 500, price: 750000, shape: 'jesko', model: true, paint: 'weiss' },
   { key: 'manta', name: fullName('manta'), ps: 110, t100: 10.5, vmax: 188, tacho: 220, price: 0, shape: 'manta', model: true, paint: 'gelb' },
   { key: 'evo2', name: fullName('evo2'), ps: 235, t100: 7.1, vmax: 250, tacho: 280, price: 0, shape: 'evo2', model: true, paint: 'schwarz' },

@@ -5,9 +5,9 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Münzen
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261218024842';
-import { CARS } from './garage.js?v=20261218024842';
-import { writeSave } from './save.js?v=20261218024842';
+import { vehicleInfo, fullName } from './marken.js?v=20261218034019';
+import { CARS } from './garage.js?v=20261218034019';
+import { writeSave } from './save.js?v=20261218034019';
 
 /** Belohnungen in Münzen */
 export const CR = {
@@ -70,6 +70,7 @@ const SPECIAL = [
   { key: 'evo2', name: fullName('evo2'), task: '500-mal knapp oder sehr knapp vorbeifahren', goal: 500, value: (c) => c.nearMisses, unit: 'Manöver' },
   { key: 'quattro', name: fullName('quattro'), task: 'In einer einzigen Runde 25 km schaffen', goal: 25000, value: (c) => c.bestRunMeters, unit: 'km' },
   { key: 'm3gtr', name: fullName('m3gtr'), task: 'Insgesamt 1.000.000 Punkte über alle Runden sammeln', goal: 1000000, value: (c) => c.totalScore, unit: 'Punkte' },
+  { key: 'jesko_od', name: fullName('jesko_od'), task: 'OVERDOSE im Rivalen-Modus besiegen (nicht kaufbar)', goal: 1, value: (c) => c.rivalOD || 0, unit: 'Sieg' },
   { key: 'carreragt', name: fullName('carreragt'), task: 'Im Geisterfahrer-Modus fünf Minuten in einer Runde durchhalten', goal: 300, value: (c) => c.bestGhostTime, unit: 'Sekunden' },
 ];
 
@@ -129,6 +130,7 @@ export function migrateCareer(c, save) {
     totalScore: num(c.totalScore, f.totalScore),
     bestExitsRun: num(c.bestExitsRun, 0),
     bestGhostTime: num(c.bestGhostTime, 0),
+    rivalOD: num(c.rivalOD, 0),
     specialDone: c.specialDone && typeof c.specialDone === 'object' ? c.specialDone : {},
     wish: typeof c.wish === 'string' && vehicle(c.wish) ? c.wish : null,
     events: c.events && typeof c.events === 'object' ? Object.fromEntries(Object.entries(c.events).filter(([, v]) => Number.isFinite(v) && v >= 0)) : {},

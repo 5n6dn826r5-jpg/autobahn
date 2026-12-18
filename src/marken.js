@@ -69,6 +69,7 @@ export const MODELS = {
   c8: ['redford', 'Venom', null],
   chiron: ['beaumont', 'Royale', null],
   jesko: ['nordheim', 'Ragnar', null],
+  jesko_od: ['nordheim', 'Ragnar OVERDOSE Edition', null],
   manta: ['rheinwerk', 'Cobra', null],
   evo2: ['falkenstein', '190 Legend', null],
   quattro: ['vortex', 'Rally 84', null],

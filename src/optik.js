@@ -4,8 +4,9 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261218024842';
-import { TAGS } from './tags.js?v=20261218024842';
+import { RIVALS } from './rivals-config.js?v=20261218034019';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261218034019';
+import { TAGS } from './tags.js?v=20261218034019';
 
 // ------------------------------------------------------------------ Lack
 export const PAINT_PRICE = 1500;
@@ -31,6 +32,9 @@ export const PASS_PAINTS = {
   paint_season: { name: 'Midnight Run', fx: { hex: 0x13203f, finish: 'perl', pearl: 0xff2438, amt: 0.95 } },
   paint_chrome: { name: 'Chrom Silber', fx: { hex: 0xdfe3e8, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
 };
+// Rivalen-Lacke: nur für dasselbe Auto, nach dem Sieg (rival: id, car: Fahrzeug)
+for (const r of RIVALS) for (const [car, p] of [[r.car, r.paint], [r.car2, r.paint2]]) if (car && p) PASS_PAINTS[`paint_rv_${r.id}_${car}`] = { name: p.name, fx: p.fx, rival: r.id, car };
+
 
 /** alte Lack-Logik (vor der freien Lackwahl): helle/dunkle Töne glänzend, mittlere metallic */
 export function oldFinish(hex) {
@@ -113,7 +117,7 @@ function flames(g, w, h, cols) {
     g.quadraticCurveTo(w * 0.2 * s, h * 0.78, 0, h * 0.5 + h * 0.34 * s); g.closePath(); g.fill();
   }
 }
-export const STICKER_CATS = [['nummer', 'Nummern'], ['streifen', 'Streifen'], ['form', 'Formen'], ['flamme', 'Flammen'], ['sponsor', 'Sponsoren'], ['tag', 'Tags']];
+export const STICKER_CATS = [['nummer', 'Nummern'], ['streifen', 'Streifen'], ['form', 'Formen'], ['flamme', 'Flammen'], ['sponsor', 'Sponsoren'], ['tag', 'Tags'], ['rival', 'Rivalen']];
 
 // HAYAT-Tags (Merts Graffiti, Vektor): Pfade per Path2D, scharf in jeder Größe
 const tagPaths = new Map();
@@ -152,6 +156,24 @@ function tagStickers() {
   }
   return o;
 }
+// Rivalen-Embleme: nur nach dem Sieg über den jeweiligen Rivalen (rival: id)
+function rivalStickers() {
+  const o = {};
+  for (const r of RIVALS) {
+    const e = r.emblem;
+    o[`rv_${r.id}`] = { cat: 'rival', rival: r.id, name: r.name, aspect: 1, draw(g, w, h) {
+      const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.46;
+      g.beginPath(); g.moveTo(cx, cy - R); g.lineTo(cx + R * 0.88, cy - R * 0.55); g.lineTo(cx + R * 0.75, cy + R * 0.45); g.lineTo(cx, cy + R); g.lineTo(cx - R * 0.75, cy + R * 0.45); g.lineTo(cx - R * 0.88, cy - R * 0.55); g.closePath();
+      g.fillStyle = e.c1; g.fill(); g.lineWidth = R * 0.12; g.strokeStyle = e.c2; g.stroke();
+      g.fillStyle = e.c2; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `italic 800 ${R * (e.glyph.length > 1 ? 0.78 : 1.05)}px "Barlow Condensed", sans-serif`;
+      g.fillText(e.glyph, cx, cy + R * 0.04);
+      g.font = `700 ${R * 0.2}px "Barlow Condensed", sans-serif`;
+      g.fillText(`PLATZ ${r.place}`, cx, cy + R * 0.66);
+    } };
+  }
+  return o;
+}
 export const STICKERS = {
   n7: { cat: 'nummer', name: 'Nr. 7', ...num(7, '#ffffff', '#111317') },
   n13: { cat: 'nummer', name: 'Nr. 13', ...num(13, '#111317', '#ffffff') },
@@ -183,6 +205,7 @@ export const STICKERS = {
     g.fillStyle = '#ffffff'; g.font = `italic 800 ${h * 0.36}px ${FONT}`; g.textBaseline = 'middle'; g.fillText('HIGHWAY', w * 0.19, h * 0.33, w * 0.78); g.fillText('OVERDOSE', w * 0.19, h * 0.7, w * 0.78);
   } },
   ...tagStickers(),
+  ...rivalStickers(),
 };
 export const MAX_STICKERS = 24;
 
