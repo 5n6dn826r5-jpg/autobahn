@@ -1,9 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261218120617';
-import { normalizePlate } from './platecore.js?v=20261218120617';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261218120617';
+import { randomPlate } from './plates.js?v=20261218153307';
+import { normalizePlate } from './platecore.js?v=20261218153307';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261218153307';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -137,8 +137,13 @@ export function loadSave() {
   return s;
 }
 
+let writeHook = null;
+/** wird nach jedem erfolgreichen Speichern aufgerufen (Konto: Cloud-Sicherung vormerken) */
+export const setWriteHook = (f) => { writeHook = f; };
 export function writeSave(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* voll oder privater Modus */ }
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { return false; /* voll oder privater Modus */ }
+  if (writeHook) { try { writeHook(s); } catch { /* egal */ } }
+  return true;
 }
 
 /** Runde eintragen: Rekord und Top-10-Liste. Credits sind schon während der Runde gutgeschrieben (career.js),

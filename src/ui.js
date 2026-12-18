@@ -1,31 +1,32 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261218120617';
-import { CARS } from './garage.js?v=20261218120617';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261218120617';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261218120617';
-import { drawPlate } from './plates.js?v=20261218120617';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261218120617';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261218120617';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261218120617';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261218120617';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261218120617';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261218120617';
-import { PASS_PAINTS } from './optik.js?v=20261218120617';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261218120617';
-import { PLATE_FRAMES } from './plateframe.js?v=20261218120617';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261218120617';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261218120617';
-import * as P from './pass.js?v=20261218120617';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261218120617';
-import { EVENTS } from './config.js?v=20261218120617';
-import { NITRO } from './config.js?v=20261218120617';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261218120617';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261218120617';
-import { vehicleInfo } from './marken.js?v=20261218120617';
-import { createOptikUI } from './optikui.js?v=20261218120617';
-import { createGlowUI } from './glowui.js?v=20261218120617';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218120617';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218120617';
+import { ACTIONS } from './scoring.js?v=20261218153307';
+import { CARS } from './garage.js?v=20261218153307';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261218153307';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261218153307';
+import { drawPlate } from './plates.js?v=20261218153307';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261218153307';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261218153307';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261218153307';
+import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261218153307';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261218153307';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261218153307';
+import { PASS_PAINTS } from './optik.js?v=20261218153307';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261218153307';
+import { PLATE_FRAMES } from './plateframe.js?v=20261218153307';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261218153307';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261218153307';
+import * as P from './pass.js?v=20261218153307';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261218153307';
+import { EVENTS } from './config.js?v=20261218153307';
+import { NITRO } from './config.js?v=20261218153307';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261218153307';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261218153307';
+import { vehicleInfo } from './marken.js?v=20261218153307';
+import { createOptikUI } from './optikui.js?v=20261218153307';
+import { createGlowUI } from './glowui.js?v=20261218153307';
+import * as acc from './account.js?v=20261218153307';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218153307';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218153307';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -432,6 +433,151 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   }
 
   /** Spielstand übertragen: alter Gerät → Code, neues Gerät → Code eingeben (z. B. vom Browser in die Android-App) */
+  // ---------- Spielerkonto (Anmeldung, Cloud-Spielstand) ----------
+  const PROV = [['google', 'Mit Google anmelden'], ['apple', 'Mit Apple anmelden'], ['facebook', 'Mit Facebook anmelden']];
+  const PICO = {
+    google: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.4-4.2zM13.9 5a4.3 4.3 0 0 0 1-3.2 4.5 4.5 0 0 0-2.9 1.5 4.2 4.2 0 0 0-1 3.1A3.7 3.7 0 0 0 13.9 5z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>',
+  };
+  const accState = () => {
+    const u = acc.user();
+    if (!u) return { label: 'Konto', sub: 'Gast – nicht gesichert' };
+    const i = acc.syncInfo();
+    return { label: 'Konto', sub: i.err === 'offline' ? 'Offline – wird später gesichert' : i.dirty ? 'Angemeldet · Sicherung ausstehend' : 'Angemeldet · gesichert' };
+  };
+  const fmtAt = (t) => { if (!t) return 'noch nie'; const d = new Date(t); return `${d.toLocaleDateString('de-DE')} ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`; };
+  function accountDialog(mode = 'login', note = '') {
+    const u = acc.user();
+    if (u) {
+      const i = acc.syncInfo();
+      const prov = { email: 'Highway-Overdose-Konto', google: 'Google', apple: 'Apple', facebook: 'Facebook' }[u.provider] || u.provider;
+      modal(`<div class="gift acc"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
+        <div class="gic">${svg('profile', 34)}</div><h3>Dein Konto</h3>
+        <p class="gdesc"><b>${esc(u.email || 'ohne E-Mail')}</b><br>Angemeldet mit ${esc(prov)}</p>
+        <p class="acc-sync">${svg('check', 16)} Letzte Sicherung: <b>${fmtAt(i.at)}</b>${i.dirty ? ' · neue Fortschritte warten' : ''}</p>
+        ${note ? `<p class="acc-note">${note}</p>` : ''}
+        <div class="pbtns"><button class="carbtn" id="aout">Abmelden</button><button class="carbtn go" id="anow">Jetzt sichern</button></div>
+        <button class="acc-del" id="adel">Konto löschen</button>
+        <p class="err" id="amsg" role="alert"></p></div>`, (c) => {
+        const msg = c.querySelector('#amsg');
+        c.querySelector('#anow').addEventListener('click', async (e) => {
+          e.target.disabled = true; e.target.textContent = 'Sichere …';
+          const ok = await acc.saveNow();
+          if (ok) { accountDialog('login', 'Gesichert.'); return; }
+          e.target.disabled = false; e.target.textContent = 'Jetzt sichern';
+          const er = acc.syncInfo() ? acc.syncInfo().err : '';
+          if (er === 'conflict') { closeModal(); acc.sync(askSave); return; }
+          msg.textContent = er === 'offline' ? 'Keine Verbindung. Es wird automatisch gesichert, sobald du online bist.' : 'Sichern hat nicht geklappt.';
+        });
+        c.querySelector('#aout').addEventListener('click', async () => { await acc.signOut(); accountDialog('login', 'Abgemeldet. Dein Spielstand bleibt auf diesem Gerät.'); refreshAcc(); });
+        c.querySelector('#adel').addEventListener('click', () => deleteDialog());
+      });
+      return;
+    }
+    const reg = mode === 'register', fgt = mode === 'forgot';
+    modal(`<div class="gift acc"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
+      <div class="gic">${svg('profile', 34)}</div><h3>${fgt ? 'Passwort vergessen' : reg ? 'Konto erstellen' : 'Anmelden'}</h3>
+      ${fgt ? '<p class="gdesc">Gib deine E-Mail ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.</p>'
+        : `<p class="gdesc">Mit Konto wird dein Spielstand gesichert. Du kannst ihn auf ein neues Handy mitnehmen und verlierst nichts, wenn du die App löschst.</p>
+      <p class="acc-guest">${svg('lock', 16)} Als Gast wird nur auf diesem Gerät gespeichert. Wird die App gelöscht, ist der Fortschritt weg.</p>
+      <div class="acc-prov">${PROV.map(([k, n]) => `<button class="acc-pbtn ${k}" data-prov="${k}" ${acc.PROVIDERS[k] ? '' : 'disabled'}>${PICO[k]}<span>${n}</span>${acc.PROVIDERS[k] ? '' : '<small>bald</small>'}</button>`).join('')}</div>
+      <div class="acc-or"><span>oder mit Highway-Overdose-Konto</span></div>`}
+      ${note ? `<p class="acc-note">${note}</p>` : ''}
+      <form class="acc-form" novalidate>
+        <input class="pin" id="aemail" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="E-Mail" aria-label="E-Mail" maxlength="120">
+        ${fgt ? '' : `<input class="pin" id="apw" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="Passwort${reg ? ' (mind. 8 Zeichen)' : ''}" aria-label="Passwort" maxlength="72">`}
+        ${reg ? '<input class="pin" id="apw2" type="password" autocomplete="new-password" placeholder="Passwort wiederholen" aria-label="Passwort wiederholen" maxlength="72">' : ''}
+        <button class="carbtn go" id="ago" type="submit">${fgt ? 'Link schicken' : reg ? 'Konto erstellen' : 'Anmelden'}</button>
+      </form>
+      <p class="err" id="amsg" role="alert"></p>
+      <div class="acc-links">${fgt ? '<button data-m="login">Zurück zur Anmeldung</button>'
+        : reg ? '<button data-m="login">Schon ein Konto? Anmelden</button>' : '<button data-m="register">Neues Konto erstellen</button><button data-m="forgot">Passwort vergessen?</button>'}</div></div>`, (c) => {
+      const msg = c.querySelector('#amsg'), go = c.querySelector('#ago');
+      c.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => accountDialog(b.dataset.m)));
+      c.querySelectorAll('[data-prov]').forEach((b) => b.addEventListener('click', () => acc.oauth(b.dataset.prov)));
+      c.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = c.querySelector('#aemail').value.trim(), pw = c.querySelector('#apw') ? c.querySelector('#apw').value : '';
+        msg.textContent = '';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Bitte eine gültige E-Mail eingeben.'; return; }
+        if (!fgt && reg && pw.length < 8) { msg.textContent = 'Das Passwort braucht mindestens 8 Zeichen.'; return; }
+        if (!fgt && !pw) { msg.textContent = 'Bitte das Passwort eingeben.'; return; }
+        if (reg && pw !== c.querySelector('#apw2').value) { msg.textContent = 'Die Passwörter sind nicht gleich.'; return; }
+        go.disabled = true; const t0 = go.textContent; go.textContent = '…';
+        const r = fgt ? await acc.recover(email) : reg ? await acc.signUp(email, pw) : await acc.signIn(email, pw);
+        go.disabled = false; go.textContent = t0;
+        if (!r.ok) { msg.textContent = r.msg; return; }
+        if (fgt) { accountDialog('login', `Wenn es ein Konto mit <b>${esc(email)}</b> gibt, ist ein Link unterwegs. Schau auch im Spam-Ordner nach.`); return; }
+        if (r.confirm) { accountDialog('login', `Fast geschafft: Wir haben dir eine Mail an <b>${esc(email)}</b> geschickt. Tippe auf den Link darin und melde dich dann hier an.`); return; }
+        closeModal(); refreshAcc();
+        await acc.sync(askSave);
+        refreshAcc();
+        accountDialog('login', 'Angemeldet. Dein Spielstand wird ab jetzt automatisch gesichert.');
+      });
+    });
+  }
+  function deleteDialog() {
+    modal(`<div class="gift acc"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
+      <h3>Konto löschen?</h3>
+      <p class="gdesc">Gelöscht werden deine Anmeldung, der Spielstand in der Cloud und dein Online-Profil (Bestenliste, Freunde, Showroom). Das lässt sich <b>nicht rückgängig</b> machen.<br><br>Der Spielstand auf diesem Gerät bleibt als Gast erhalten.</p>
+      <input class="pin" id="dconf" placeholder="Zum Bestätigen LÖSCHEN eingeben" autocapitalize="characters" spellcheck="false" aria-label="Bestätigung">
+      <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn danger" id="dgo" disabled>Endgültig löschen</button></div>
+      <p class="err" id="dmsg" role="alert"></p></div>`, (c) => {
+      const inp = c.querySelector('#dconf'), go = c.querySelector('#dgo');
+      inp.addEventListener('input', () => { go.disabled = inp.value.trim().toUpperCase() !== 'LÖSCHEN'; });
+      go.addEventListener('click', async () => {
+        go.disabled = true; go.textContent = 'Lösche …';
+        const r = await acc.deleteAccount();
+        if (!r.ok) { go.disabled = false; go.textContent = 'Endgültig löschen'; c.querySelector('#dmsg').textContent = r.msg || 'Löschen hat nicht geklappt.'; return; }
+        refreshAcc();
+        accountDialog('login', 'Dein Konto wurde gelöscht.');
+      });
+    });
+  }
+  /** Auswahl, wenn Gerät und Konto unterschiedliche Spielstände haben */
+  function askSave(local, cloud) {
+    return new Promise((res) => {
+      const card = (t, s, k) => `<button class="acc-pick" data-pick="${k}"><b>${t}</b><span>${esc(s.name)}</span>
+        <span>${s.km.toLocaleString('de-DE')} km · ${s.runs.toLocaleString('de-DE')} Fahrten</span><span>${s.cars} Autos · ${crTxt(s.coins)}</span></button>`;
+      modal(`<div class="gift acc"><h3>Welchen Spielstand behalten?</h3>
+        <p class="gdesc">Auf diesem Gerät und in deinem Konto liegen unterschiedliche Spielstände. Der andere wird ersetzt – vorher legen wir eine Sicherung auf dem Gerät ab.</p>
+        <div class="acc-picks">${card('Dieses Gerät', local, 'local')}${card('Konto (Cloud)', cloud, 'cloud')}</div></div>`, (c) => {
+        c.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { closeModal(); res(b.dataset.pick); }));
+      });
+    });
+  }
+  function refreshAcc() {
+    const row = stage.querySelector('#setacc small');
+    if (row) row.textContent = accState().sub;
+  }
+  acc.onChange(refreshAcc);
+  /** beim Start: Rückkehr aus E-Mail-Link, sonst stiller Abgleich */
+  async function accountBoot() {
+    const r = acc.handleRedirect();
+    if (r && r.type === 'recovery') { passwordDialog(); return; }
+    if (r && r.type === 'error') { accountDialog('login', r.msg); return; }
+    if (r && acc.user()) { await acc.sync(askSave); accountDialog('login', r.type === 'signup' ? 'E-Mail bestätigt – du bist angemeldet.' : ''); return; }
+    if (acc.user()) acc.sync(askSave);
+  }
+  function passwordDialog() {
+    modal(`<div class="gift acc"><h3>Neues Passwort</h3>
+      <form class="acc-form" novalidate><input class="pin" id="npw" type="password" autocomplete="new-password" placeholder="Neues Passwort (mind. 8 Zeichen)" maxlength="72" aria-label="Neues Passwort">
+      <input class="pin" id="npw2" type="password" autocomplete="new-password" placeholder="Wiederholen" maxlength="72" aria-label="Passwort wiederholen">
+      <button class="carbtn go" type="submit">Speichern</button></form><p class="err" id="nmsg" role="alert"></p></div>`, (c) => {
+      c.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const a = c.querySelector('#npw').value, b = c.querySelector('#npw2').value, m = c.querySelector('#nmsg');
+        if (a.length < 8) { m.textContent = 'Mindestens 8 Zeichen.'; return; }
+        if (a !== b) { m.textContent = 'Die Passwörter sind nicht gleich.'; return; }
+        const r = await acc.newPassword(a);
+        if (!r.ok) { m.textContent = r.msg; return; }
+        await acc.sync(askSave);
+        accountDialog('login', 'Passwort geändert. Du bist angemeldet.');
+      });
+    });
+  }
+
   function transferDialog() {
     modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
         <div class="gic">${svg('swap', 34)}</div><h3>Spielstand übertragen</h3>
@@ -1464,7 +1610,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       title: 'Einstellungen',
       body() {
         const s = save.settings;
-        return `<div class="scroll"><button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>
+        const ac = accState();
+        return `<div class="scroll">${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">▸</i></button>` : ''}<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>
           <button class="set row giftrow" id="settransfer">${svg('swap', 22)}<span>Spielstand übertragen</span><i aria-hidden="true">▸</i></button>
           <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>Fahrt-Tutorial wiederholen</span><i aria-hidden="true">▸</i></button>
           <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>Menü-Tour wiederholen</span><i aria-hidden="true">▸</i></button></div>
@@ -1487,6 +1634,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           </div>`;
       },
       bind(body) {
+        body.querySelector('#setacc')?.addEventListener('click', () => accountDialog());
         body.querySelector('#setgift').addEventListener('click', () => redeemDialog());
         body.querySelector('#settransfer').addEventListener('click', () => transferDialog());
         body.querySelector('#settutdrive').addEventListener('click', () => onTutorial && onTutorial('drive'));
@@ -1653,5 +1801,5 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   renderChip();
   const showGarage = (key) => { focusKey = key || null; open('garage'); };
-  return { onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
+  return { accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
 }
