@@ -27,6 +27,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Bestätigungsseite nach der Registrierung: nie aus dem Speicher und nie speichern (Rückgaben von Supabase Auth)
+  if (/\/bestaetigung(\.html$|\/)/.test(url.pathname)) return;
 
   // Startseite und Manifest: Netz zuerst, sonst gespeicherte Fassung
   if (req.mode === 'navigate' || !url.search.includes('v=')) {

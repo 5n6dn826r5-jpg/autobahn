@@ -1,0 +1,10 @@
+HIGHWAY OVERDOSE
+
+FAST AM ZIEL.
+
+Bestätige deine E-Mail-Adresse, um deine Registrierung bei HIGHWAY OVERDOSE abzuschließen.
+
+E-Mail bestätigen
+{{ .ConfirmationURL }}
+
+Du hast dich nicht registriert? Dann kannst du diese E-Mail einfach ignorieren.

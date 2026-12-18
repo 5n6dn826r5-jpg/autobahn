@@ -2,11 +2,10 @@
 // Gäste spielen wie bisher nur mit dem Speicher auf dem Gerät. Mit Konto wird der Spielstand automatisch gesichert
 // und lässt sich auf einem neuen Handy oder nach dem Löschen der App wiederholen.
 // Sitzung liegt unter einem eigenen Schlüssel (autobahn.auth); der Spielstand-Schlüssel autobahn.save bleibt wie er ist.
-import { SB_URL, KEY } from './online.js?v=20261218193823';
+import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord } from './authcore.js?v=20261218193823';
 import { setWriteHook, importData } from './save.js?v=20261218193823';
 
-const AUTH_KEY = 'autobahn.auth';
-export const WEB_URL = 'https://5n6dn826r5-jpg.github.io/autobahn/';
+export { WEB_URL };
 // Anbieter, die im Supabase-Dashboard schon eingerichtet sind (die anderen Knöpfe zeigen „bald“)
 export const PROVIDERS = { google: false, apple: false, facebook: false };
 // Konto für alle sichtbar (E-Mail-Versand über Brevo, Absender noreply@highwayoverdose.com)
@@ -55,15 +54,11 @@ async function auth(path, body, { method = 'POST', token } = {}) {
   if (!r.ok) return { ok: false, status: r.status, msg: nice((j && (j.msg || j.error_description || j.message || j.error_code)) || '', r.status) };
   return { ok: true, data: j };
 }
+// Passwort vergessen und Anbieter-Anmeldung kehren wie bisher zum Spieleinstieg zurück
 const redirect = () => `redirect_to=${encodeURIComponent(WEB_URL)}`;
 
 function setSession(d) {
-  const u = d.user || (st && st.user) || {};
-  st = {
-    ...(st && st.user && st.user.id === u.id ? st : {}),
-    access: d.access_token, refresh: d.refresh_token, exp: Date.now() + (Number(d.expires_in) || 3600) * 1000,
-    user: { id: u.id, email: u.email || '', provider: (u.app_metadata && u.app_metadata.provider) || 'email' },
-  };
+  st = sessionRecord(d, st);
   store();
 }
 /** gültiges Zugriffs-Token des Kontos (für Shop-Funktionen) oder null */
@@ -86,7 +81,8 @@ export async function rpcU(fn, body) {
 }
 
 export async function signUp(email, password) {
-  const r = await auth(`signup?${redirect()}`, { email, password });
+  // eigener Rückweg nur für die Registrierung: Bestätigungsseite prüft den Link und übergibt die Sitzung ans Spiel
+  const r = await auth(`signup?redirect_to=${encodeURIComponent(SIGNUP_URL)}`, { email, password });
   if (!r.ok) return r;
   if (r.data && r.data.access_token) { setSession(r.data); return { ok: true, session: true }; }
   // Supabase meldet bei schon vorhandener E-Mail (aus Datenschutzgründen) ebenfalls Erfolg, aber ohne Identitäten

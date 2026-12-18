@@ -1,0 +1,10 @@
+HIGHWAY OVERDOSE
+
+ALMOST THERE.
+
+Confirm your email address to finish creating your HIGHWAY OVERDOSE account.
+
+Confirm email
+{{ .ConfirmationURL }}
+
+If you didn’t sign up, you can safely ignore this email.

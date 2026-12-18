@@ -8,8 +8,8 @@ import { CARS } from './garage.js?v=20261218193823';
 import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261218193823';
 import { weekKey } from './missions.js?v=20261218193823';
 
-export const SB_URL = 'https://wzxwssutpvlzlkohkypy.supabase.co';
-export const KEY = 'sb_publishable_5T8P3V4ggpwTPR30UnQQqQ_Cacz3imq';
+import { SB_URL, KEY } from './authcore.js?v=20261218193823';
+export { SB_URL, KEY };
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text

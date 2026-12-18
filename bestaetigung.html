@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://wzxwssutpvlzlkohkypy.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#090b10">
+<title>E-Mail-Bestätigung · HIGHWAY OVERDOSE</title>
+<link rel="icon" href="icons/ho-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="bestaetigung/bestaetigung.css?v=20261218193823">
+<!-- Rückgabe von Supabase Auth sofort aus der Adressleiste nehmen, dann echte Prüfung (kein Erfolg ohne Nachweis) -->
+<script src="bestaetigung/rueckweg.js?v=20261218193823"></script>
+<script type="module" async src="src/bestaetigung.js?v=20261218193823"></script>
+</head>
+<body>
+<header class="ho-top">
+ <div class="ho-wrap">
+  <a class="ho-logo" href="https://highwayoverdose.com/index.html" data-nav="home"><img src="brand/logo.svg" alt="HIGHWAY OVERDOSE" width="216" height="32"></a>
+  <div class="ho-options">
+   <button id="locale" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5q8 9.5 0 19m0-19q-8 9.5 0 19"/></svg><span>EN</span></button>
+   <a data-nav="support" href="https://highwayoverdose.com/support.html" id="help">Support</a>
+  </div>
+ </div>
+</header>
+<main id="hero" data-state="checking">
+ <div class="ho-scene" aria-hidden="true"></div>
+ <div class="ho-beam" aria-hidden="true"></div>
+ <div class="ho-wrap">
+  <section class="ho-message" aria-live="polite" aria-atomic="true">
+   <div class="ho-status">
+    <svg viewBox="0 0 92 92" class="ho-dial" aria-hidden="true" fill="none" stroke="currentColor">
+     <circle cx="46" cy="46" r="44" stroke-width="3" stroke-dasharray="1 5.28318" opacity=".65"/>
+     <circle cx="46" cy="46" r="37" fill="currentColor" fill-opacity=".08" stroke-opacity=".22" stroke-width="3"/>
+     <circle class="orbit" cx="46" cy="46" r="37" stroke-width="3" stroke-linecap="round" stroke-dasharray="232.48" transform="rotate(-90 46 46)"/>
+     <path class="tick" d="M29 46l11 11 23-25" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="55" />
+     <path class="warn" d="M46 29v20m0 12v1" stroke-width="5.5" stroke-linecap="round"/>
+    </svg>
+    <div class="ho-kicker"><span class="stripes" aria-hidden="true"></span><span id="category">Spielkonto</span></div>
+   </div>
+   <h1 id="page-title"><span id="first">E-Mail</span> <span id="second">prüfen</span><em>.</em></h1>
+   <p id="copy">Wir prüfen deinen Bestätigungslink.</p>
+   <a class="ho-action" id="go" hidden href="./"><span></span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path d="m3 4 8 8-8 8m10-16 8 8-8 8"/></svg></a>
+  </section>
+ </div>
+ <noscript>Bitte aktiviere JavaScript, um den Link zu prüfen. Please enable JavaScript to check the link.</noscript>
+</main>
+<footer class="ho-base"><div class="ho-wrap">
+ <div class="ho-word"><img src="bestaetigung/media/mark.svg" width="30" height="23" alt="">HIGHWAY OVERDOSE</div>
+ <nav><a data-nav="privacy" id="privacy" href="https://highwayoverdose.com/datenschutz.html">Datenschutz</a><a data-nav="legal" id="legal" href="https://highwayoverdose.com/impressum.html">Impressum</a></nav>
+</div></footer>
+<script src="bestaetigung/ansicht.js?v=20261218193823"></script>
+</body></html>
