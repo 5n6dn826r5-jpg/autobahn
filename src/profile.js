@@ -1,4 +1,4 @@
-import { offensive } from './wortfilter.js?v=20261219000958';
+import { offensive } from './wortfilter.js?v=20261219003722';
 // HIGHWAY OVERDOSE – Fahrerprofil: Identität, Namensregeln, Avatare, Fahrer-ID, Kennzeichen-Änderungen mit Münzen.
 //
 // save.profile = {
@@ -9,8 +9,8 @@ import { offensive } from './wortfilter.js?v=20261219000958';
 //   avatar     '' = Initialen · 'av:<id>' = vorgefertigter Avatar · 'data:…' = eigenes Bild (bleibt privat auf dem Gerät)
 //   createdAt  Datum der Profilerstellung (ISO) · setup: Einrichtung abgeschlossen · plateChanges: bezahlte Kennzeichenänderungen
 // }
-import { writeSave } from './save.js?v=20261219000958';
-import { normalizePlate, plateKey } from './platecore.js?v=20261219000958';
+import { writeSave } from './save.js?v=20261219003722';
+import { normalizePlate, plateKey } from './platecore.js?v=20261219003722';
 
 const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const digits8 = () => { const a = crypto.getRandomValues(new Uint32Array(2)); return String(1 + (a[0] % 9)) + String(a[1] % 10000000).padStart(7, '0'); };

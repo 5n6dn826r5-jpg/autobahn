@@ -3,14 +3,14 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
-import { find as cosFind } from './cosmetics.js?v=20261219000958';
+import { find as cosFind } from './cosmetics.js?v=20261219003722';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261219000958';
-import { loadModel } from './glbcar.js?v=20261219000958';
-import { applyCustom } from './custom.js?v=20261219000958';
-import { customFor, selOf } from './save.js?v=20261219000958';
-import { CARS } from './garage.js?v=20261219000958';
-import { vehicleInfo } from './marken.js?v=20261219000958';
+import { buildCar, setPlate } from './cars.js?v=20261219003722';
+import { loadModel } from './glbcar.js?v=20261219003722';
+import { applyCustom } from './custom.js?v=20261219003722';
+import { customFor, selOf } from './save.js?v=20261219003722';
+import { CARS } from './garage.js?v=20261219003722';
+import { vehicleInfo } from './marken.js?v=20261219003722';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound

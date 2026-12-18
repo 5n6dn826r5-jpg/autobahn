@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261219000958';
-import { lowerCar } from './tuning.js?v=20261219000958';
+import { fullName } from './marken.js?v=20261219003722';
+import { lowerCar } from './tuning.js?v=20261219003722';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261219000958';
-import { loadModel } from './glbcar.js?v=20261219000958';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261219000958';
-import { applyCustom } from './custom.js?v=20261219000958';
-import { stickerEuler } from './optik.js?v=20261219000958';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261219003722';
+import { loadModel } from './glbcar.js?v=20261219003722';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261219003722';
+import { applyCustom } from './custom.js?v=20261219003722';
+import { stickerEuler } from './optik.js?v=20261219003722';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -204,14 +204,18 @@ export class Garage {
     const a = this.cam.aspect || 0.5;
     const vh = THREE.MathUtils.degToRad(this.cam.fov);
     const hh = 2 * Math.atan(Math.tan(vh / 2) * a);
-    const d = Math.min(this.radius / Math.tan(hh / 2), 22) * this.zoom;
     const el = THREE.MathUtils.degToRad(this.elev);
+    const h = this.h || 800, w = this.w || 400;
+    const free = this.fBot - this.fTop;
+    let d = Math.min(this.radius / Math.tan(hh / 2), 22);
+    // Auch in der Höhe einpassen: Das Auto (mit Blickwinkel) darf nie höher sein als die freie Fläche über dem Menü,
+    // sonst liegt es auf kurzen Bildschirmen oder bei hohen Menüs (Unterboden) dahinter.
+    if (free > 40) d = Math.max(d, Math.min(this.radius * (0.585 + 1.17 * Math.sin(el)) * h / (2 * Math.tan(vh / 2) * free * 0.92), 40));
+    d *= this.zoom;
     this.cam.position.set(0, Math.sin(el) * d + 0.7, Math.cos(el) * d);
     this.cam.lookAt(0, 0.7, 0);
     // Auto in die freie Fläche zwischen Kopfzeile und Leiste unten schieben (misst die UI, sonst 40 % Bildhöhe)
-    const h = this.h || 800, w = this.w || 400;
-    const free = this.fBot - this.fTop;
-    const y = free > 80 ? this.fTop + free * 0.46 : h * 0.4;
+    const y = free > 40 ? this.fTop + free * 0.46 : h * 0.4;
     this.cam.setViewOffset(w, h, 0, h / 2 - y, w, h);
   }
 
