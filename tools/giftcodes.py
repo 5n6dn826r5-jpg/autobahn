@@ -11,6 +11,7 @@ der Klartext erscheint ausschließlich bei der Erstellung (Bildschirm + private 
 
 Beispiele
   python3 tools/giftcodes.py create --coins 1000
+  python3 tools/giftcodes.py create --diamonds 10000                       (Diamanten: nur mit angemeldetem Spielkonto)
   python3 tools/giftcodes.py create --car "Lamborghini Aventador"
   python3 tools/giftcodes.py create --car e60 --coins 50000
   python3 tools/giftcodes.py create --coins 100000 --count 10
@@ -95,6 +96,9 @@ def cmd_create(a):
     coins = int(a.coins or 0)
     if coins < 0 or coins > 10_000_000:
         sys.exit('Credits: 0 bis 10.000.000.')
+    dia = int(a.diamonds or 0)               # Diamanten gehen beim Einlösen aufs Spielkonto (supabase-codes-diamanten.sql)
+    if dia < 0 or dia > 1_000_000:
+        sys.exit('Diamanten: 0 bis 1.000.000.')
     # Banner/Profilrahmen, die es nur per Code gibt (Liste in src/cosmetics.js, c: ['gift'])
     GIFT_ITEMS = {'banner': {'midnight': 'Midnight', 'silberpfeil': 'Silberpfeil'}, 'frame': {'codeblack': 'Code Black'}}
     items = []
@@ -111,8 +115,8 @@ def cmd_create(a):
             if not key:
                 sys.exit(f"Unbekannt: {kind} '{v}'. Möglich: {', '.join(GIFT_ITEMS[kind].values())}")
             items.append(f'{kind}:{key}')
-    if not coins and not cars and not items and not a.pass_premium:
-        sys.exit('Keine Belohnung angegeben (--coins, --car, --banner, --frame oder --pass-premium).')
+    if not coins and not dia and not cars and not items and not a.pass_premium:
+        sys.exit('Keine Belohnung angegeben (--coins, --diamonds, --car, --banner, --frame oder --pass-premium).')
     expires = None
     if a.expires_days:
         expires = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=a.expires_days)).isoformat()
@@ -121,6 +125,8 @@ def cmd_create(a):
     rewards = {'coins': coins, 'cars': [c['id'] for c in cars]}
     if items:
         rewards['items'] = items
+    if dia:
+        rewards['diamonds'] = dia
     if a.all_cars:
         rewards['skip_owned'] = True          # Server überspringt schon vorhandene Fahrzeuge (supabase-unlockall.sql)
     if a.pass_premium:
@@ -148,8 +154,9 @@ def cmd_create(a):
     # sicher exportieren: private Datei nur für den Entwickler
     PRIVATE.mkdir(mode=0o700, exist_ok=True)
     out = PRIVATE / f"codes-{dt.datetime.now().strftime('%Y%m%d-%H%M%S')}.txt"
-    desc = ' + '.join(([f'{coins:,} CR'.replace(',', '.')] if coins else []) + [f"{c['echt']} ({c['fiktiv']})" for c in cars])
-    extra = [f'max. {a.max} Einlösungen' if a.max > 1 else 'weltweit einmal', f'Ablauf {expires[:10]}' if expires else 'kein Ablauf', f'nur Fahrer-ID {a.driver}' if a.driver else '']
+    desc = ' + '.join(([f'{coins:,} CR'.replace(',', '.')] if coins else []) + ([f'{dia:,} Diamanten'.replace(',', '.')] if dia else []) + [f"{c['echt']} ({c['fiktiv']})" for c in cars])
+    extra = [f'max. {a.max} Einlösungen' if a.max > 1 else 'weltweit einmal', f'Ablauf {expires[:10]}' if expires else 'kein Ablauf', f'nur Fahrer-ID {a.driver}' if a.driver else '',
+             'Diamanten nur mit angemeldetem Spielkonto einlösbar' if dia else '']
     out.write_text(f'# {desc} · ' + ' · '.join(x for x in extra if x) + (f' · {a.note}' if a.note else '') + '\n' + '\n'.join(made) + '\n')
     os.chmod(out, 0o600)
     print(json.dumps({'gespeichert': True, 'belohnung': desc, 'codes': made, 'regeln': [x for x in extra if x], 'export': str(out)}, ensure_ascii=False, indent=1))
@@ -165,7 +172,7 @@ def code_row(code):
 def describe(r):
     names = {c['id']: f"{c['echt']} ({c['fiktiv']})" for c in CARS}
     rw = r['rewards']
-    return {'belohnung': ([f"{rw.get('coins', 0):,} CR".replace(',', '.')] if rw.get('coins') else []) + [names.get(k, k) for k in rw.get('cars', [])] + list(rw.get('items', [])) + ([f"Battle-Pass-Premium {rw['pass']}"] if rw.get('pass') else []),
+    return {'belohnung': ([f"{rw.get('coins', 0):,} CR".replace(',', '.')] if rw.get('coins') else []) + ([f"{rw['diamonds']:,} Diamanten".replace(',', '.')] if rw.get('diamonds') else []) + [names.get(k, k) for k in rw.get('cars', [])] + list(rw.get('items', [])) + ([f"Battle-Pass-Premium {rw['pass']}"] if rw.get('pass') else []),
             'aktiv': r['active'], 'eingelöst': f"{r['redemptions']} von {r['max_redemptions']}", 'je Spieler einmal': r['per_player'],
             'nur Fahrer-ID': r['driver_id'], 'Ablauf': r['expires_at'], 'erstellt': r['created_at'], 'Notiz': r['note'],
             'Einlösungen': [{'Zeit': x['created_at'], 'Transaktion': x['tx'], 'enthüllt': x['revealed']} for x in r.get('autobahn_redemptions', [])]}
@@ -201,7 +208,7 @@ def cmd_cars(_):
 def main():
     p = argparse.ArgumentParser(description='Geschenkcodes für HIGHWAY OVERDOSE')
     sub = p.add_subparsers(dest='cmd', required=True)
-    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--all-cars', action='store_true'); c.add_argument('--code'); c.add_argument('--all-cosmetics', action='store_true'); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--pass-premium', dest='pass_premium', default=None); c.add_argument('--frame', action='append')
+    c = sub.add_parser('create'); c.add_argument('--coins', type=int, default=0); c.add_argument('--diamonds', type=int, default=0, help='Diamanten aufs Spielkonto (nur angemeldet einlösbar)'); c.add_argument('--all-cars', action='store_true'); c.add_argument('--code'); c.add_argument('--all-cosmetics', action='store_true'); c.add_argument('--car', action='append'); c.add_argument('--banner', action='append'); c.add_argument('--pass-premium', dest='pass_premium', default=None); c.add_argument('--frame', action='append')
     c.add_argument('--count', type=int, default=1); c.add_argument('--expires-days', type=float); c.add_argument('--expires')
     c.add_argument('--max', type=int, default=1, help='maximale Einlösungen insgesamt (Standard 1 = weltweit einmal)')
     c.add_argument('--repeat-per-player', action='store_true', help='ein Spieler darf mehrfach einlösen (nur ausdrücklich)')

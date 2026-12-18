@@ -50,7 +50,7 @@ create table if not exists public.autobahn_ledger (
   user_id    uuid not null references auth.users (id) on delete cascade,
   delta      int  not null,                           -- + Kauf, - Ausgabe oder Rückbuchung
   balance    int  not null,                           -- Stand danach
-  kind       text not null check (kind in ('purchase', 'exchange', 'skip', 'premium', 'reversal', 'admin')),
+  kind       text not null check (kind in ('purchase', 'exchange', 'skip', 'premium', 'reversal', 'admin', 'code')),   -- code: supabase-codes-diamanten.sql
   ref        text,                                    -- Bestellung, Tausch-ID oder Stufen-Paket
   op_id      uuid not null,                           -- Vorgangs-ID (verhindert doppelte Buchungen)
   detail     jsonb not null default '{}',

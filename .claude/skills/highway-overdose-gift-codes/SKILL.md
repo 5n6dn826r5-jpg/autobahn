@@ -28,6 +28,7 @@ Der Server speichert nur den SHA-256-Hash, das Spiel prüft beim Einlösen onlin
 | „1.000 Credits“, „100k“, „eine Million“ | `--coins 1000` / `--coins 100000` / `--coins 1000000` |
 | Fahrzeugname, echt oder fiktiv („Aventador“, „GT3 RS“, „Kronwerk K5 V10“, „BMW M5 E60“) | `--car "<Name>"` (mehrfach möglich); das Werkzeug löst Namen über `tools/gift_cars.json` auf |
 | „Auto und Credits“ | `--car … --coins …` |
+| „10k Diamanten“, „500 Diamanten“ | `--diamonds 10000` / `--diamonds 500` (geht aufs Spielkonto; nur angemeldet einlösbar) |
 | „10 Codes“ | `--count 10` (jeder Code einzeln, jeweils weltweit einmal) |
 | „7 Tage gültig“, „bis 31.12.“ | `--expires-days 7` / `--expires 2026-12-31` |
 | „Aktionscode für 500 Leute“ | `--max 500` (jeder Spieler einmal) |
@@ -48,6 +49,8 @@ Weitere Befehle: `status <CODE>`, `deactivate <CODE>` (bei schon eingelöstem Co
 - Keine Testcodes in der Produktion liegen lassen: Codes, die nur zum Ausprobieren erstellt wurden, danach mit
   `deactivate` abschalten.
 - Im Spiel heißen die Autos fiktiv (z. B. „Beaumont Royale“); die Liste ordnet echte Vorbilder zu.
+- Diamanten gehören zum Spielkonto: Der Server bucht sie beim Einlösen aufs angemeldete Konto. Ohne Anmeldung kommt eine
+  Meldung, und der Code bleibt unverbraucht. Ein Konto kann denselben Diamanten-Code nur einmal einlösen.
 - Besitzt ein Spieler ein enthaltenes Auto schon, lehnt der Server ab („Du besitzt dieses Fahrzeug bereits.“)
   und der Code bleibt unverbraucht. Autos werden nie in Credits umgewandelt.
 

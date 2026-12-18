@@ -16,6 +16,7 @@ Die Kennungen (`id`, Store-Produkt-IDs) nie ändern – Apple und Google erlaube
 | Katalog-Inhalt | `supabase-shop-katalog.sql` (aus `shop/katalog.json`) |
 | Server-Funktionen | `supabase/functions/` – `shop-checkout`, `shop-stripe-webhook`, `shop-apple`, `shop-apple-notify`, `shop-google`, `shop-google-notify` |
 | Vorlage für Secrets (ohne Werte) | `supabase/functions/.env.example` |
+| Diamanten per Geschenkcode | `supabase-codes-diamanten.sql` (Buchung aufs angemeldete Konto), Codes: `tools/giftcodes.py create --diamonds N` |
 | Spiel: Ablauf | `src/shop.js` · Oberfläche `src/shopui.js` · Stil am Ende von `style.css` |
 | Website | `shop.html`, `shop-en.html`, `shop.js`, `shop-katalog.js`, Stil am Ende von `site.css` |
 | Native Käufe | Plugin `@capgo/native-purchases@7.16.0` in `ios-app/`; in `android-app/` erst mit der nächsten APK (siehe Google Play) |
