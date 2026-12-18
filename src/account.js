@@ -2,15 +2,15 @@
 // Gäste spielen wie bisher nur mit dem Speicher auf dem Gerät. Mit Konto wird der Spielstand automatisch gesichert
 // und lässt sich auf einem neuen Handy oder nach dem Löschen der App wiederholen.
 // Sitzung liegt unter einem eigenen Schlüssel (autobahn.auth); der Spielstand-Schlüssel autobahn.save bleibt wie er ist.
-import { SB_URL, KEY } from './online.js?v=20261218153307';
-import { setWriteHook, importData } from './save.js?v=20261218153307';
+import { SB_URL, KEY } from './online.js?v=20261218175646';
+import { setWriteHook, importData } from './save.js?v=20261218175646';
 
 const AUTH_KEY = 'autobahn.auth';
 export const WEB_URL = 'https://5n6dn826r5-jpg.github.io/autobahn/';
 // Anbieter, die im Supabase-Dashboard schon eingerichtet sind (die anderen Knöpfe zeigen „bald“)
 export const PROVIDERS = { google: false, apple: false, facebook: false };
-// solange E-Mail-Versand und Domain fehlen, nur zum Testen sichtbar (?konto in der Adresse schaltet es frei)
-export const PUBLIC = false;
+// Konto für alle sichtbar (E-Mail-Versand über Brevo, Absender noreply@highwayoverdose.com)
+export const PUBLIC = true;
 
 let st = load();
 let save = null, timer = 0, busy = false;

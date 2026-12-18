@@ -1,32 +1,31 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261218153307';
-import { CARS } from './garage.js?v=20261218153307';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261218153307';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261218153307';
-import { drawPlate } from './plates.js?v=20261218153307';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261218153307';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261218153307';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261218153307';
-import { createTransfer, fetchTransfer, fmtCode } from './transfer.js?v=20261218153307';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261218153307';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261218153307';
-import { PASS_PAINTS } from './optik.js?v=20261218153307';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261218153307';
-import { PLATE_FRAMES } from './plateframe.js?v=20261218153307';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261218153307';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261218153307';
-import * as P from './pass.js?v=20261218153307';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261218153307';
-import { EVENTS } from './config.js?v=20261218153307';
-import { NITRO } from './config.js?v=20261218153307';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261218153307';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261218153307';
-import { vehicleInfo } from './marken.js?v=20261218153307';
-import { createOptikUI } from './optikui.js?v=20261218153307';
-import { createGlowUI } from './glowui.js?v=20261218153307';
-import * as acc from './account.js?v=20261218153307';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218153307';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218153307';
+import { ACTIONS } from './scoring.js?v=20261218175646';
+import { CARS } from './garage.js?v=20261218175646';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261218175646';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261218175646';
+import { drawPlate } from './plates.js?v=20261218175646';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261218175646';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261218175646';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261218175646';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261218175646';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261218175646';
+import { PASS_PAINTS } from './optik.js?v=20261218175646';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261218175646';
+import { PLATE_FRAMES } from './plateframe.js?v=20261218175646';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261218175646';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261218175646';
+import * as P from './pass.js?v=20261218175646';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261218175646';
+import { EVENTS } from './config.js?v=20261218175646';
+import { NITRO } from './config.js?v=20261218175646';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261218175646';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261218175646';
+import { vehicleInfo } from './marken.js?v=20261218175646';
+import { createOptikUI } from './optikui.js?v=20261218175646';
+import { createGlowUI } from './glowui.js?v=20261218175646';
+import * as acc from './account.js?v=20261218175646';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218175646';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218175646';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -574,43 +573,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         if (!r.ok) { m.textContent = r.msg; return; }
         await acc.sync(askSave);
         accountDialog('login', 'Passwort geändert. Du bist angemeldet.');
-      });
-    });
-  }
-
-  function transferDialog() {
-    modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
-        <div class="gic">${svg('swap', 34)}</div><h3>Spielstand übertragen</h3>
-        <p class="gdesc">Auf dem <b>alten Gerät</b> einen Code erstellen und auf dem <b>neuen</b> eingeben, z. B. vom Browser in die Android-App. Danach ist es dasselbe Online-Profil. Der Code gilt 30 Minuten und nur einmal.</p>
-        <div class="pbtns"><button class="carbtn go" id="tmake">Code erstellen</button></div>
-        <p class="tcode" id="tcode" hidden></p>
-        <div class="gfield"><input id="tin" class="pin" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="XXXXX-XXXXX" aria-label="Übertragungscode">
-          <button class="gpaste" id="tget" disabled>Laden</button></div>
-        <p class="err" id="tmsg" role="alert"></p></div>`, (c) => {
-      const msg = c.querySelector('#tmsg'), inp = c.querySelector('#tin'), get = c.querySelector('#tget'), make = c.querySelector('#tmake'), out = c.querySelector('#tcode');
-      make.addEventListener('click', async () => {
-        make.disabled = true; make.textContent = 'Erstelle …'; msg.textContent = '';
-        const r = await createTransfer(save);
-        make.disabled = false; make.textContent = 'Neuen Code erstellen';
-        if (!r.ok) { msg.textContent = r.msg; return; }
-        out.hidden = false; out.innerHTML = `<b>${r.code}</b><small>Auf dem neuen Gerät unter Einstellungen → Spielstand übertragen eingeben.</small>`;
-        try { await navigator.clipboard.writeText(r.code); } catch { /* egal */ }
-      });
-      inp.addEventListener('input', () => { const v = fmtCode(inp.value); if (inp.value !== v) inp.value = v; get.disabled = v.replace('-', '').length < 10; msg.textContent = ''; });
-      get.addEventListener('click', async () => {
-        get.disabled = true; get.textContent = '…';
-        const r = await fetchTransfer(inp.value);
-        get.textContent = 'Laden';
-        if (!r.ok) { get.disabled = false; msg.textContent = r.msg; return; }
-        const s2 = r.save;
-        c.querySelector('.gift').innerHTML = `<h3>Spielstand gefunden</h3><p class="gdesc"><b>${esc(s2.profile.name || 'Fahrer')}</b> · ${(s2.cars.owned || []).length} Autos · ${Math.round(s2.coins || 0).toLocaleString('de-DE')} Münzen<br>Der Spielstand auf <b>diesem</b> Gerät wird ersetzt (eine Sicherung bleibt auf dem Gerät).</p>
-          <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn go" id="tok">Übernehmen</button></div>`;
-        c.querySelector('[data-close]').addEventListener('click', () => closeModal());
-        c.querySelector('#tok').addEventListener('click', () => {
-          try { localStorage.setItem('autobahn.save.vorUebertragung', JSON.stringify(save)); } catch { /* voll */ }
-          if (!writeSave(s2)) { c.querySelector('.gdesc').textContent = 'Speichern ging nicht (Speicher voll?).'; return; }
-          location.reload();
-        });
       });
     });
   }
@@ -1612,7 +1574,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         const s = save.settings;
         const ac = accState();
         return `<div class="scroll">${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">▸</i></button>` : ''}<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>
-          <button class="set row giftrow" id="settransfer">${svg('swap', 22)}<span>Spielstand übertragen</span><i aria-hidden="true">▸</i></button>
           <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>Fahrt-Tutorial wiederholen</span><i aria-hidden="true">▸</i></button>
           <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>Menü-Tour wiederholen</span><i aria-hidden="true">▸</i></button></div>
           <div class="set">
@@ -1636,7 +1597,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       bind(body) {
         body.querySelector('#setacc')?.addEventListener('click', () => accountDialog());
         body.querySelector('#setgift').addEventListener('click', () => redeemDialog());
-        body.querySelector('#settransfer').addEventListener('click', () => transferDialog());
         body.querySelector('#settutdrive').addEventListener('click', () => onTutorial && onTutorial('drive'));
         body.querySelector('#settuttour').addEventListener('click', () => onTutorial && onTutorial('tour'));
         body.querySelectorAll('[data-priv]').forEach((b) => b.addEventListener('click', () => {
