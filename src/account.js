@@ -66,7 +66,8 @@ function setSession(d) {
   };
   store();
 }
-async function token() {
+/** gültiges Zugriffs-Token des Kontos (für Shop-Funktionen) oder null */
+export async function token() {
   if (!st || !st.refresh) return null;
   if (st.access && st.exp - Date.now() > 60000) return st.access;
   const r = await auth('token?grant_type=refresh_token', { refresh_token: st.refresh });
@@ -74,7 +75,8 @@ async function token() {
   setSession(r.data);
   return st.access;
 }
-async function rpcU(fn, body) {
+/** RPC mit dem angemeldeten Konto (Shop: Guthaben, Ausgaben) */
+export async function rpcU(fn, body) {
   const t = await token();
   if (!t) { const e = new Error('auth'); e.status = 401; throw e; }
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });

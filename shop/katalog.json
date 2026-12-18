@@ -1,0 +1,24 @@
+{
+  "_hinweis": "Einzige Stelle für Shop-Preise und -Mengen. Nach jeder Änderung: python3 tools/shop_katalog.py (schreibt supabase-shop-katalog.sql und die Kopie für die Website). Die SQL-Datei dann im Supabase SQL-Editor ausführen. Kennungen (id) nie ändern, nur Namen, Mengen und Preise.",
+  "verkauf": { "web": false, "apple": false, "google": false, "test": true },
+  "waehrung": "EUR",
+  "pakete": [
+    { "id": "dia_starter",   "name": "Starter",   "diamanten": 100,  "app_cent": 99,   "web_cent": 99,   "apple": "de.highwayoverdose.game.dia_starter",   "google": "dia_starter" },
+    { "id": "dia_turbo",     "name": "Turbo",     "diamanten": 550,  "app_cent": 499,  "web_cent": 469,  "apple": "de.highwayoverdose.game.dia_turbo",     "google": "dia_turbo" },
+    { "id": "dia_nitro",     "name": "Nitro",     "diamanten": 1200, "app_cent": 999,  "web_cent": 899,  "apple": "de.highwayoverdose.game.dia_nitro",     "google": "dia_nitro" },
+    { "id": "dia_overdrive", "name": "Overdrive", "diamanten": 2600, "app_cent": 1999, "web_cent": 1799, "apple": "de.highwayoverdose.game.dia_overdrive", "google": "dia_overdrive" },
+    { "id": "dia_overdose",  "name": "Overdose",  "diamanten": 7000, "app_cent": 4999, "web_cent": 4499, "apple": "de.highwayoverdose.game.dia_overdose",  "google": "dia_overdose" }
+  ],
+  "premium": { "id": "pass_premium", "name": "Premium-Pass", "diamanten_preis": null, "app_cent": null, "apple": "de.highwayoverdose.game.pass_premium", "google": "pass_premium", "aktiv": false },
+  "tausch": [
+    { "id": "ex_50",   "diamanten": 50,   "muenzen": 5000 },
+    { "id": "ex_100",  "diamanten": 100,  "muenzen": 10000 },
+    { "id": "ex_550",  "diamanten": 550,  "muenzen": 60000 },
+    { "id": "ex_1200", "diamanten": 1200, "muenzen": 150000 }
+  ],
+  "stufen": [
+    { "id": "skip_1",  "stufen": 1,  "diamanten": 100 },
+    { "id": "skip_5",  "stufen": 5,  "diamanten": 450 },
+    { "id": "skip_10", "stufen": 10, "diamanten": 850 }
+  ]
+}

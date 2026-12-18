@@ -3,7 +3,16 @@
   "private": true,
   "version": "1.0.0",
   "description": "iPhone-App für HIGHWAY OVERDOSE (das Spiel liegt fest in der App, Aufbau: tools/ios_www.sh)",
-  "scripts": { "www": "sh ../tools/ios_www.sh", "sync": "npm run www && cap sync ios" },
-  "dependencies": { "@capacitor/core": "^7.0.0", "@capacitor/ios": "^7.0.0" },
-  "devDependencies": { "@capacitor/cli": "^7.0.0" }
+  "scripts": {
+    "www": "sh ../tools/ios_www.sh",
+    "sync": "npm run www && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capgo/native-purchases": "7.16.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
 }

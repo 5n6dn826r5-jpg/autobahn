@@ -87,6 +87,8 @@ function migrate(d) {
       applied: Array.isArray(d.gifts?.applied) ? d.gifts.applied.filter((x) => typeof x === 'string').slice(-500) : [],
       pending: Array.isArray(d.gifts?.pending) ? d.gifts.pending.filter((x) => x && typeof x.tx === 'string') : [],
     },
+    // Diamanten-Shop: IDs der schon übernommenen Server-Gutschriften (Münzen, Pass-Stufen) – jede genau einmal
+    shop: { applied: Array.isArray(d.shop?.applied) ? d.shop.applied.filter((x) => typeof x === 'string').slice(-5000) : [] },
     profile: {
       pid: typeof d.profile?.pid === 'string' && d.profile.pid.length >= 32 ? d.profile.pid : f.profile.pid,
       name: typeof d.profile?.name === 'string' ? d.profile.name.slice(0, 16) : '',

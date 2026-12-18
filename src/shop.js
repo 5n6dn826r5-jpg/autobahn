@@ -1,0 +1,245 @@
+// Diamanten-Shop: Guthaben (nur auf dem Server), Käufe, Tausch gegen Münzen, Battle-Pass-Stufen.
+// Preise und Mengen: shop/katalog.json (zentral) → Server-Katalog. Hier nur Anzeige und Ablauf.
+// Sicherheit: Der Server prüft jeden Kauf beim Zahlungsanbieter und bucht Ausgaben in einer Transaktion.
+// Münzen und Pass-XP kommen als Gutschriften mit fester ID; jede wird genau einmal in den Spielstand übernommen.
+import { SHOP_FALLBACK } from './shop-katalog.js?v=20261218193823';
+import { rpc, SB_URL, KEY } from './online.js?v=20261218193823';
+import * as acc from './account.js?v=20261218193823';
+import { passOf, seasonInfo, levelOf } from './pass.js?v=20261218193823';
+import { PASS } from './pass-config.js?v=20261218193823';
+import { writeSave } from './save.js?v=20261218193823';
+
+const ua = navigator.userAgent;
+/** In einer Store-App (Capacitor-Hülle)? Dann nie auf die Website oder Webpreise verweisen. */
+export const IN_APP = /HighwayOverdoseApp/.test(ua);
+export const PLATFORM = IN_APP ? (/iPhone|iPad|iPod/.test(ua) ? 'apple' : /Android/i.test(ua) ? 'google' : 'none') : 'web';
+export const WEBSHOP = 'https://highwayoverdose.com/shop.html';
+
+let save = null;
+let cat = SHOP_FALLBACK, catFromServer = false;
+let wallet = null;                 // { diamonds, grants, orders, ledger } vom Server
+let status = 'idle';               // idle | loading | ok | offline | server | guest
+let storePrices = {};              // Produkt-ID → lokalisierter Preis aus dem Store
+const listeners = new Set();
+const pendingOps = new Map();      // gleiche Aktion nach Verbindungsfehler → gleiche Vorgangs-ID (kein Doppelbuchen)
+
+export const onShop = (f) => { listeners.add(f); return () => listeners.delete(f); };
+const emit = () => listeners.forEach((f) => { try { f(); } catch { /* egal */ } });
+export const catalog = () => cat;
+export const state = () => ({ status, diamonds: wallet ? wallet.diamonds : null, orders: wallet ? wallet.orders : [], fromServer: catFromServer });
+export const diamonds = () => (wallet ? wallet.diamonds : 0);
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => ((Math.random() * 16) | 0).toString(16)));
+
+/** Testmodus für Entwickler (TestFlight/Lizenztester): einmal mit ?shoptest öffnen */
+export function testMode() {
+  try {
+    if (new URLSearchParams(location.search).has('shoptest')) localStorage.setItem('autobahn.shopTest', '1');
+    return localStorage.getItem('autobahn.shopTest') === '1';
+  } catch { return false; }
+}
+
+// ---------------------------------------------------------------- Laden und Gutschriften
+export async function loadCatalog() {
+  try {
+    const c = await rpc('autobahn_shop_catalog', {});
+    if (c && Array.isArray(c.items)) { cat = c; catFromServer = true; }
+  } catch { /* Server noch ohne Shop: Anzeige aus der Kopie, Käufe gesperrt */ }
+  emit();
+  return cat;
+}
+
+/** Guthaben und Gutschriften holen (beim Start, nach Anmeldung, beim Zurückkehren in die App) */
+export async function refresh() {
+  if (!acc.user()) { wallet = null; status = 'guest'; emit(); return null; }
+  status = 'loading'; emit();
+  try {
+    wallet = await acc.rpcU('autobahn_shop_state', {});
+    status = 'ok';
+    applyGrants();
+  } catch (e) { status = e.status === 404 ? 'server' : 'offline'; }
+  emit();
+  return wallet;
+}
+
+let lastApplied = [];
+export const takeApplied = () => { const a = lastApplied; lastApplied = []; return a; };
+
+/** fehlende Gutschriften genau einmal in den Spielstand übernehmen */
+export function applyGrants() {
+  if (!save || !wallet) return [];
+  const sh = (save.shop ||= { applied: [] });
+  if (!Array.isArray(sh.applied)) sh.applied = [];
+  const done = new Set(sh.applied), s = seasonInfo(), news = [];
+  for (const g of wallet.grants || []) {
+    if (done.has(g.id)) continue;
+    if (g.kind === 'pass_xp' || g.kind === 'premium') {
+      if (g.season !== s.id) {
+        if (Date.parse(g.at) < s.start) sh.applied.push(g.id);    // alte Saison: verfällt (wurde in der alten Saison gekauft)
+        continue;                                                   // sonst später, wenn die Saison vom Server bestätigt ist
+      }
+      const p = passOf(save);
+      if (g.kind === 'pass_xp') p.xp += g.amount; else p.premium = s.id;
+    } else if (g.kind === 'coins') {
+      save.coins += g.amount;
+    }
+    sh.applied.push(g.id);
+    news.push(g);
+  }
+  if (news.length) { writeSave(save); acc.saveNow(); lastApplied = lastApplied.concat(news); }
+  return news;
+}
+
+// ---------------------------------------------------------------- Battle-Pass-Stufen
+export const passLevel = () => levelOf(passOf(save).xp).lvl;
+export const seasonActive = () => {
+  const sv = cat.season;
+  if (catFromServer && sv) return !!sv.active && sv.id === seasonInfo().id;
+  const s = seasonInfo(); return Date.now() >= s.start && Date.now() < s.end;
+};
+/** günstigste Kombination der Stufen-Pakete für genau n Stufen */
+export function skipCost(n) {
+  if (n <= 0) return null;
+  const best = [0];
+  for (let i = 1; i <= n; i++) {
+    best[i] = null;
+    for (const p of cat.skip) if (p.tiers <= i && best[i - p.tiers] != null && (best[i] == null || best[i - p.tiers] + p.diamonds < best[i])) best[i] = best[i - p.tiers] + p.diamonds;
+  }
+  return best[n];
+}
+/** Angebote für die aktuelle Stufe: nur Pakete, die bis zur letzten Stufe passen, dazu „Bis zum Ende“ */
+export function skipOffers() {
+  const lvl = passLevel(), left = PASS.tiers - lvl;
+  if (left <= 0 || !seasonActive()) return { lvl, left, offers: [] };
+  const offers = cat.skip.filter((p) => p.tiers <= left).map((p) => ({ tiers: p.tiers, cost: p.diamonds, id: p.id }));
+  if (!offers.some((o) => o.tiers === left)) { const c = skipCost(left); if (c != null) offers.push({ tiers: left, cost: c, id: 'end', end: true }); }
+  return { lvl, left, offers };
+}
+/** XP, die für die Stufen lvl+1 … lvl+n gutgeschrieben werden (wie auf dem Server) */
+export function skipXp(lvl, n) { let x = 0; for (let i = lvl + 1; i <= lvl + n; i++) x += PASS.xpFor(i); return x; }
+
+// ---------------------------------------------------------------- Ausgaben (Diamanten)
+async function spend(key, fn, args) {
+  const op = pendingOps.get(key) || uuid();
+  pendingOps.set(key, op);
+  let r;
+  try { r = await acc.rpcU(fn, { p_op: op, ...args }); } catch (e) {
+    return { ok: false, err: e.status === 401 ? 'auth' : e.status === 404 ? 'server' : 'offline' };   // gleiche ID beim nächsten Versuch
+  }
+  pendingOps.delete(key);
+  if (r && r.ok) await refresh();
+  else if (r && typeof r.diamonds === 'number' && wallet) { wallet.diamonds = r.diamonds; emit(); }
+  return r || { ok: false, err: 'server' };
+}
+export function exchange(item) { return spend(`ex:${item.id}:${item.diamonds}`, 'autobahn_shop_exchange', { p_id: item.id, p_cost: item.diamonds }); }
+/** Stufen kaufen. Saison, Stufe und Preis werden auf dem Server erneut geprüft. */
+export function skip(tiers, cost, lvl) {
+  return spend(`skip:${seasonInfo().id}:${lvl}:${tiers}:${cost}`, 'autobahn_shop_skip',
+    { p_tiers: tiers, p_cost: cost, p_season: seasonInfo().id, p_level: lvl });
+}
+
+// ---------------------------------------------------------------- Käufe mit Echtgeld
+function nativePlugin() {
+  const C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform() || !C.registerPlugin) return null;
+  return C.registerPlugin('NativePurchases');
+}
+const productId = (item) => (PLATFORM === 'apple' ? item.apple : PLATFORM === 'google' ? item.google : item.id);
+
+/** Darf hier gekauft werden? { ok, why } – Live-Verkauf bleibt aus, bis er auf dem Server freigegeben ist. */
+export function buyState() {
+  const sales = cat.sales || {};
+  if (PLATFORM === 'none') return { ok: false, why: 'platform' };
+  if (PLATFORM === 'web') return sales.web || (sales.test && testMode()) ? { ok: true, via: 'web' } : { ok: false, why: 'closed' };
+  if (!nativePlugin()) return { ok: false, why: 'native' };
+  if (!catFromServer) return { ok: false, why: 'server' };
+  if (sales[PLATFORM]) return { ok: true, via: PLATFORM };
+  if (sales.test && testMode()) return { ok: true, via: PLATFORM, test: true };
+  return { ok: false, why: 'closed' };
+}
+
+/** lokalisierte Preise aus dem Store (nur in der App). Ohne Store-Preis wird kein Preis erfunden. */
+export async function loadStorePrices() {
+  const np = nativePlugin();
+  if (!np) return storePrices;
+  try {
+    const ids = cat.items.filter((i) => i.kind === 'diamonds').map(productId);
+    const { products } = await np.getProducts({ productIdentifiers: ids });
+    storePrices = Object.fromEntries((products || []).map((p) => [p.identifier, { text: p.priceString, value: Number(p.price) }]));
+  } catch { /* Store nicht erreichbar */ }
+  emit();
+  return storePrices;
+}
+/** angezeigter Preis eines Pakets: Store-Preis in der App, Webpreis im Browser */
+export function priceOf(item) {
+  if (PLATFORM === 'web') return { text: euro(item.web_price_cents), value: item.web_price_cents / 100 };
+  return storePrices[productId(item)] || null;
+}
+export const euro = (c) => `${(c / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+/** Paket mit dem niedrigsten tatsächlichen Preis pro Diamant (nur wenn alle Preise bekannt sind) */
+export function bestValue() {
+  const packs = cat.items.filter((i) => i.kind === 'diamonds');
+  const ps = packs.map((p) => ({ p, pr: priceOf(p) }));
+  if (ps.some((x) => !x.pr || !Number.isFinite(x.pr.value) || x.pr.value <= 0)) return null;
+  return ps.reduce((a, b) => (b.pr.value / b.p.diamonds < a.pr.value / a.p.diamonds ? b : a)).p.id;
+}
+
+async function verify(tx, item) {
+  const t = await acc.token();
+  if (!t) return { ok: false, err: 'auth' };
+  const body = PLATFORM === 'apple' ? { transactionId: String(tx.transactionId) } : { productId: productId(item), purchaseToken: tx.purchaseToken };
+  try {
+    const r = await fetch(`${SB_URL}/functions/v1/shop-${PLATFORM}`, {
+      method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    return await r.json();
+  } catch { return { ok: false, err: 'offline' }; }
+}
+
+/** Paket kaufen. Nur auf ausdrücklichen Tipp des Spielers, nie automatisch. */
+export async function buy(item) {
+  const bs = buyState();
+  if (!bs.ok) return { ok: false, err: bs.why };
+  if (bs.via === 'web') { window.open(`${WEBSHOP}?paket=${encodeURIComponent(item.id)}`, '_blank', 'noopener'); return { ok: true, web: true }; }
+  const u = acc.user();
+  if (!u) return { ok: false, err: 'auth' };
+  const np = nativePlugin();
+  let tx;
+  try {
+    tx = await np.purchaseProduct({ productIdentifier: productId(item), appAccountToken: u.id, autoAcknowledgePurchases: false, isConsumable: false });
+  } catch (e) {
+    const m = String((e && (e.code || e.message)) || '');
+    return { ok: false, err: /cancel/i.test(m) ? 'cancel' : /pending|deferred/i.test(m) ? 'pending' : 'store' };
+  }
+  const r = await verify(tx, item);
+  if (r.ok) {
+    if (PLATFORM === 'apple') { try { await np.acknowledgePurchase({ purchaseToken: String(tx.transactionId) }); } catch { /* beim nächsten Start */ } }
+    await refresh();
+  }
+  return r.ok ? { ok: true, added: item.diamonds } : { ok: false, err: r.pending ? 'pending' : r.err || 'verify', keep: true };
+}
+
+/** Nicht abgeschlossene Käufe (App-Absturz, keine Verbindung) erneut prüfen – beim Start und beim Zurückkehren */
+export async function recoverPurchases() {
+  const np = nativePlugin(), u = acc.user();
+  if (!np || !u || !catFromServer) return;
+  try {
+    const { purchases } = await np.getPurchases({ appAccountToken: u.id });
+    for (const tx of purchases || []) {
+      const item = cat.items.find((i) => productId(i) === (tx.productIdentifier || tx.productId));
+      if (!item || item.kind !== 'diamonds') continue;
+      if (PLATFORM === 'google' && tx.purchaseState && String(tx.purchaseState) !== '1' && String(tx.purchaseState) !== 'PURCHASED') continue;
+      const r = await verify(tx, item);
+      if (r.ok && PLATFORM === 'apple') { try { await np.acknowledgePurchase({ purchaseToken: String(tx.transactionId) }); } catch { /* später */ } }
+    }
+    await refresh();
+  } catch { /* später */ }
+}
+
+/** beim Spielstart */
+export function initShop(s) {
+  save = s;
+  let uid = acc.user() && acc.user().id;
+  acc.onChange(() => { const u = acc.user() && acc.user().id; if (u !== uid) { uid = u; refresh(); } });   // nur bei Konto-Wechsel
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+  loadCatalog().then(() => { refresh(); loadStorePrices(); recoverPurchases(); });
+}

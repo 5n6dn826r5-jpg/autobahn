@@ -46,6 +46,7 @@ import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, level
 import { Weather } from './weather.js?v=20261218193823';
 import { createUI } from './ui.js?v=20261218193823';
 import { initAccount } from './account.js?v=20261218193823';
+import { initShop } from './shop.js?v=20261218193823';
 import { Overlay } from './overlay.js?v=20261218193823';
 import { Skidmarks } from './skidmarks.js?v=20261218193823';
 import { Garage, carByKey } from './garage.js?v=20261218193823';
@@ -260,6 +261,7 @@ const ui = createUI(stage, save, {
   onOnboarded() { if (tut) setTimeout(() => tut.checkStart(), 400); },
 });
 initAccount(save);
+initShop(save);
 setTimeout(() => ui.accountBoot(), 1500);   // Konto: Rückkehr aus E-Mail-Link, sonst Cloud-Abgleich
 
 // ---------- Midnight Delivery: Enthüllung von Belohnungen (sind beim Start schon gutgeschrieben und gespeichert) ----------

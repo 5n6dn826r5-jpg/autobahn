@@ -1,2 +1,5 @@
 dev/
 __pycache__/
+
+# Geheimnisse der Shop-Funktionen
+supabase/functions/.env

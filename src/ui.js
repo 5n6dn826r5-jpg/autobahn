@@ -24,6 +24,7 @@ import { vehicleInfo } from './marken.js?v=20261218193823';
 import { createOptikUI } from './optikui.js?v=20261218193823';
 import { createGlowUI } from './glowui.js?v=20261218193823';
 import * as acc from './account.js?v=20261218193823';
+import { createShopUI, gem } from './shopui.js?v=20261218193823';
 import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261218193823';
 import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261218193823';
 
@@ -71,6 +72,9 @@ const svg = (name, size = 24) =>
 // Spielwährung: Münzen (CR). Der alte Münz-Name bleibt intern, angezeigt wird überall „CR“.
 export const COIN = '<span class="cr" aria-hidden="true"></span>';
 export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="cru"> Münzen</span>`;
+
+// iPhone-App (Capacitor-Hülle): keine angekündigten, noch nicht nutzbaren Funktionen (Apple 2.1), kein Freischalten per Code (3.1.1)
+const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
 export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage }) {
   const $ = (s) => stage.querySelector(s);
@@ -152,6 +156,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   const info = el(`<div id="idleinfo">
       <div class="plate"><span class="pk">Rekord</span><span class="pv" id="ibest">0</span></div>
       <div class="plate"><span class="pv"><span id="icoins">0</span><span class="cru">Münzen</span></span></div>
+      <button class="plate dchip" data-ui aria-label="Diamanten: Shop öffnen">${gem(18)}<span class="dval">–</span><span class="dplus" aria-hidden="true">+</span></button>
     </div>`);
   const wishEl = el('<div id="iwish" class="iwish" hidden></div>');
   $('#title').appendChild(info);
@@ -201,6 +206,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       <header>
         <h2 id="screentitle"></h2>
         <div class="plate hc"><span id="scoins">0</span><span class="cru">Münzen</span></div>
+        <button class="plate dchip hd" aria-label="Diamanten: Shop öffnen">${gem(16)}<span class="dval">–</span><span class="dplus" aria-hidden="true">+</span></button>
         <button class="x" aria-label="Schließen">${svg('close', 24)}</button>
       </header>
       <div id="screenbody"></div>
@@ -433,8 +439,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   /** Spielstand übertragen: alter Gerät → Code, neues Gerät → Code eingeben (z. B. vom Browser in die Android-App) */
   // ---------- Spielerkonto (Anmeldung, Cloud-Spielstand) ----------
-  // iPhone-App (Capacitor-Hülle): Apple lehnt angekündigte, noch nicht nutzbare Funktionen ab
-  const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
   const PROV = [['google', 'Mit Google anmelden'], ['apple', 'Mit Apple anmelden'], ['facebook', 'Mit Facebook anmelden']];
   const PICO = {
     google: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>',
@@ -626,7 +630,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
 
   function refreshPass() { const d = $('#passdot'); if (d) d.classList.toggle('on', P.claimable(save) > 0); }
 
+  // ---------- Diamanten-Shop ----------
+  const shopUI = createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, accountDialog: (m, n) => accountDialog(m, n),
+    openScreen: (n) => open(n), isOpen: (n) => openName === n,
+    refreshAll: () => { refresh(); const sc = $('#scoins'); if (sc) sc.textContent = fmt(save.coins); } });
+  shopUI.bindChips(document);
+
   const screens = {
+    diamanten: shopUI.screen,
     garage: {
       title: 'Garage',
       body() {
@@ -1132,9 +1143,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               <div class="pxbar"><i style="--k:${pct}"></i></div>
               <span class="plh">${lv.lvl >= PASS.tiers ? `Alle ${PASS.bonusEvery.toLocaleString('de-DE')} XP eine Bonus-Kiste mit ${PASS.bonusCr.toLocaleString('de-DE')} Münzen` : `Noch ${(lv.need - lv.into).toLocaleString('de-DE')} XP bis zur nächsten Belohnung`}</span></div>
           </div>
+          ${shopUI.passButton()}
           <div class="ptrack" id="ptrack"><div class="prow-l"><span></span><span>Gratis</span><span>${svg('star', 12)}Premium</span></div>${cols}</div>
           ${bonus ? `<button class="pchest" id="pbonus"><span class="pci">${chestIcon()}</span><span><b>Bonus-Kiste${bonus > 1 ? `n ×${bonus}` : ''}</b><small>${(bonus * PASS.bonusCr).toLocaleString('de-DE')} Münzen warten auf dich</small></span><span class="pget">Öffnen</span></button>` : ''}
-          ${prem ? '' : `<div class="ppremium">
+          ${prem || IOS_APP ? '' : `<div class="ppremium">
             <button class="pprembtn" id="pprem"><span><b>Premium freischalten</b><small>Per Geschenkcode</small></span>${svg('star', 22)}</button>
             <div class="pprev">${premCars.map((k) => `<img src="${carImg(k)}" alt="${esc(vehicleInfo(k).name)}" loading="lazy" decoding="async">`).join('')}</div>
             <p class="ppnote">${premCars.length} Autos · ${cnt('paint')} Lacke · ${cnt('horn')} Hupen · Banner, Rahmen, Titel und mehr</p>
@@ -1150,6 +1162,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
         </div>`;
       },
       bind(body) {
+        shopUI.bindPass(body);
         const tr = body.querySelector('#ptrack');
         const intro = passIntro; passIntro = false;
         const cur = tr.querySelector('.pcol.cur') || tr.querySelector(`.pcol[data-col="${PASS.tiers}"]`);
@@ -1575,7 +1588,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       body() {
         const s = save.settings;
         const ac = accState();
-        return `<div class="scroll">${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">▸</i></button>` : ''}<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>
+        return `<div class="scroll">${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">▸</i></button>` : ''}${IOS_APP ? '' : `<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>`}
           <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>Fahrt-Tutorial wiederholen</span><i aria-hidden="true">▸</i></button>
           <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>Menü-Tour wiederholen</span><i aria-hidden="true">▸</i></button></div>
           <div class="set">
@@ -1598,7 +1611,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
       },
       bind(body) {
         body.querySelector('#setacc')?.addEventListener('click', () => accountDialog());
-        body.querySelector('#setgift').addEventListener('click', () => redeemDialog());
+        body.querySelector('#setgift')?.addEventListener('click', () => redeemDialog());
         body.querySelector('#settutdrive').addEventListener('click', () => onTutorial && onTutorial('drive'));
         body.querySelector('#settuttour').addEventListener('click', () => onTutorial && onTutorial('tour'));
         body.querySelectorAll('[data-priv]').forEach((b) => b.addEventListener('click', () => {
@@ -1639,7 +1652,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
     garage.nitroPreview(false);
     if (name !== 'plate') plateCar = null;
     screen.className = `open s-${name}${name === 'garage' || name === 'tuning' || name === 'showroom' ? ' view3d' : ''}`;
-    screen.querySelector('.hc').hidden = !(name === 'garage' || name === 'tuning' || name === 'pass');
+    screen.querySelector('.hc').hidden = !(name === 'garage' || name === 'tuning' || name === 'pass' || name === 'diamanten');
+    screen.querySelector('.hd').hidden = !(name === 'garage' || name === 'tuning' || name === 'pass' || name === 'diamanten');
+    shopUI.paintChips();
     stage.classList.add('menu');
     $('#screentitle').textContent = s.title;
     $('#scoins').textContent = fmt(save.coins);
