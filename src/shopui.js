@@ -51,6 +51,7 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       store: 'Der Store hat den Kauf nicht abgeschlossen.',
       owned: 'Du hast den Premium-Pass schon.',
       player: 'Dein Online-Profil fehlt noch. Öffne einmal die Bestenliste, dann klappt es.',
+      profil: 'Leg zuerst ein Fahrerprofil mit Namen an. Der Premium-Pass gehört zu deinem Profil. Es wurde nichts gebucht.',
       off: 'Der Premium-Pass ist gerade nicht im Shop.',
       verify: 'Der Kauf konnte noch nicht bestätigt werden. Er wird beim nächsten Start erneut geprüft.',
     })[err] || 'Das hat nicht geklappt. Es wurde nichts gebucht.';

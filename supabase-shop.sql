@@ -273,6 +273,8 @@ begin
   end if;
   if it.dia_price is distinct from p_cost then return jsonb_build_object('ok', false, 'err', 'changed', 'cost', it.dia_price); end if;
   if not autobahn_auth(p_player, p_secret) then return jsonb_build_object('ok', false, 'err', 'player'); end if;
+  -- Premium hängt am Online-Fahrerprofil. Ohne Profil vor der Buchung abbrechen, statt erst beim Eintrag zu scheitern.
+  if not exists (select 1 from autobahn_players where player = p_player) then return jsonb_build_object('ok', false, 'err', 'profil'); end if;
   if exists (select 1 from autobahn_pass_premium where player = p_player and season = s ->> 'id') then
     return jsonb_build_object('ok', false, 'err', 'owned');
   end if;

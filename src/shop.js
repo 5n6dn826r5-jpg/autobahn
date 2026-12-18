@@ -3,7 +3,7 @@
 // Sicherheit: Der Server prüft jeden Kauf beim Zahlungsanbieter und bucht Ausgaben in einer Transaktion.
 // Münzen und Pass-XP kommen als Gutschriften mit fester ID; jede wird genau einmal in den Spielstand übernommen.
 import { SHOP_FALLBACK } from './shop-katalog.js?v=20261218193823';
-import { rpc, SB_URL, KEY } from './online.js?v=20261218193823';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261218193823';
 import * as acc from './account.js?v=20261218193823';
 import { passOf, seasonInfo, levelOf } from './pass.js?v=20261218193823';
 import { PASS } from './pass-config.js?v=20261218193823';
@@ -139,12 +139,17 @@ export function skip(tiers, cost, lvl) {
 
 /** Premium-Pass der laufenden Saison mit Diamanten (Preis aus dem Katalog) */
 export const premiumItem = () => cat.items.find((i) => i.kind === 'premium' && i.dia_price != null) || null;
-export function buyPremium() {
+export async function buyPremium() {
   const it = premiumItem(), p = save.profile || {};
-  if (!it) return Promise.resolve({ ok: false, err: 'off' });
-  if (!p.pid || !p.token) return Promise.resolve({ ok: false, err: 'player' });
-  return spend(`prem:${seasonInfo().id}:${it.dia_price}`, 'autobahn_shop_premium',
+  if (!it) return { ok: false, err: 'off' };
+  if (!p.pid || !p.token) return { ok: false, err: 'player' };
+  const buy = () => spend(`prem:${seasonInfo().id}:${it.dia_price}`, 'autobahn_shop_premium',
     { p_player: p.pid, p_secret: p.token, p_season: seasonInfo().id, p_cost: it.dia_price });
+  const r = await buy();
+  if (!r || r.err !== 'profil') return r;
+  // Fahrerprofil ist noch nicht online: hochladen (nur mit Namen) und einmal neu versuchen. Gebucht wurde noch nichts.
+  try { if (!(await pushProfile(save))) return r; } catch { return { ok: false, err: 'offline' }; }
+  return buy();
 }
 
 // ---------------------------------------------------------------- Käufe mit Echtgeld
