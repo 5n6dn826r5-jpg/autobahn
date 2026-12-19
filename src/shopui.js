@@ -1,13 +1,13 @@
-// Diamanten-Shop im Spiel: Anzeige neben den Münzen, Reiter „Diamanten“ (kaufen, tauschen, Battle Pass)
+// Shop im Spiel: Reiter „Münzen“ (Diamanten tauschen), „Diamanten“ (Pakete), „Nitro“ (Kanister für Münzen), „Battle Pass“
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261220000911';
-import { passOf } from './pass.js?v=20261220000911';
-import { REWARDS, PASS } from './pass-config.js?v=20261220000911';
-import * as acc from './account.js?v=20261220000911';
-import { ADS } from './config.js?v=20261220000911';
-import { freeToday, countAd } from './ads.js?v=20261220000911';
-import { writeSave } from './save.js?v=20261220000911';
-import { earn } from './coins.js?v=20261220000911';
+import * as S from './shop.js?v=20261220003015';
+import { passOf } from './pass.js?v=20261220003015';
+import { REWARDS, PASS } from './pass-config.js?v=20261220003015';
+import * as acc from './account.js?v=20261220003015';
+import { ADS, NITRO } from './config.js?v=20261220003015';
+import { freeToday, countAd } from './ads.js?v=20261220003015';
+import { writeSave } from './save.js?v=20261220003015';
+import { earn, spend } from './coins.js?v=20261220003015';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {
@@ -150,85 +150,180 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       verify: 'Der Kauf konnte noch nicht bestätigt werden. Er wird beim nächsten Start erneut geprüft.',
     })[err] || 'Das hat nicht geklappt. Es wurde nichts gebucht.';
   }
+  // keep: Reiterwechsel/Kauf ohne Sprung nach oben (Scrollstand je Reiter)
   const rerender = () => { if (isOpen('diamanten')) openScreen('diamanten'); };
 
-  // ---------------------------------------------------------------- Reiter
-  function headHTML() {
+  // ---------------------------------------------------------------- Reiter (Vorlage HO-Nitro-Shop: Münzen, Diamanten, Nitro, Battle Pass)
+  const TABS = [['tauschen', 'Münzen'], ['kaufen', 'Diamanten'], ['nitro', 'Nitro'], ['pass', 'Battle Pass']];
+  const shopScroll = {};
+  // Atlas-Felder wie im Battle Pass: 0 Münzstapel (rewards.webp), 7 Nitro, 10 Diamant (streckenboni.png), 4 Titelmedaille
+  const art = (k, cls = '') => `<i aria-hidden="true" class="sha${k >= 6 ? ' it' : ''} ${cls}" style="--x:${(k % 3) * 50}%;--y:${k % 6 >= 3 ? 100 : 0}%"></i>`;
+  const amt = (k, n) => `<span class="shamt">${art(k)}${fmt(n)}</span>`;
+  function noticesHTML() {
     const st = S.state();
     const guest = !acc.user();
     const pend = (st.orders || []).filter((o) => o.status === 'pending' && Date.now() - Date.parse(o.at) < 86400000);
-    // Kontostand steht in der gemeinsamen Guthabenleiste im Kopf (keine eigene Kopie im Shop)
-    return `${guest ? `<button class="carbtn wide dlogin" data-login>Anmelden</button>` : ''}
-      ${guest ? '<p class="dnote">Diamanten gehören zu deinem Spielkonto. Melde dich an, um sie zu kaufen oder auszugeben.</p>' : ''}
-      ${st.status === 'offline' || st.status === 'server' ? `<p class="dnote warn">${msgOf(st.status)}</p>` : ''}
+    const needAcc = tab !== 'nitro';
+    return `${guest && needAcc ? `<button class="carbtn wide dlogin" data-login>Anmelden</button><p class="dnote">Diamanten gehören zu deinem Spielkonto. Melde dich an, um sie zu kaufen oder auszugeben.</p>` : ''}
+      ${needAcc && (st.status === 'offline' || st.status === 'server') ? `<p class="dnote warn">${msgOf(st.status)}</p>` : ''}
       ${pend.length ? `<p class="dnote">${svg('clock', 16)} Zahlung wird geprüft (${pend.length}). Die Diamanten erscheinen nach der Bestätigung.</p>` : ''}
-      ${note ? `<p class="dnote ok">${note}</p>` : ''}
-      ${freeHTML()}
-      <div class="dtabs" role="tablist">
-        ${[['kaufen', 'Diamanten kaufen'], ['tauschen', 'Münzen tauschen'], ['pass', 'Battle Pass']].map(([k, n]) =>
-          `<button role="tab" data-dt="${k}" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}">${n}</button>`).join('')}
-      </div>`;
+      ${note ? `<p class="dnote ok">${note}</p>` : ''}`;
+  }
+  function heroHTML() {
+    if (tab === 'tauschen') return `<div class="shhero gold"><small>Diamanten tauschen</small><h2>Münzen<span>.</span></h2>${art(0, 'big')}</div>`;
+    if (tab === 'kaufen') return `<div class="shhero cyan"><small>${S.PLATFORM === 'web' ? 'Webshop' : 'Store'}</small><h2>Diamanten<span>.</span></h2>${art(10, 'big')}</div>`;
+    if (tab === 'nitro') return '<div class="shhero blue"><small>Boost</small><h2>Nitro<span>.</span></h2><p>Ein Vorrat für alle Autos</p></div>';
+    const si = S.catalog().season, no = String((si && si.id) || 'S1').replace(/\D/g, '').padStart(2, '0');
+    return `<div class="shhero purple"><small>Saison ${no}</small><h2>Midnight<br>Run<span>.</span></h2></div>`;
+  }
+  function exchangeHTML() {
+    const have = S.diamonds(), on = !!acc.user();
+    return `<h3 class="shh">Tausch wählen</h3><div class="shrows">${S.catalog().exchange.map((e) => `<button type="button" class="shrow" data-ex="${e.id}" ${on ? '' : 'disabled'}
+        aria-label="${fmt(e.coins)} Münzen für ${fmt(e.diamonds)} Diamanten${have >= e.diamonds ? '' : ' – zu wenig Diamanten'}">${art(0)}<span class="shgrow">${fmt(e.coins)} Münzen</span><span class="shtag">${amt(10, e.diamonds)}</span></button>`).join('')}</div>
+      <p class="shnote">${svg('info', 16)}Du bezahlst mit Diamanten aus deinem Guthaben – kein Echtgeld, kein Rücktausch.</p>`;
   }
   function buyHTML() {
     const bs = S.buyState(), packs = S.catalog().items.filter((i) => i.kind === 'diamonds'), best = S.bestValue();
-    const rows = packs.map((p, i) => {
-      const pr = S.priceOf(p), m = motifOf(p) || { key: 'starter', tone: MOTIF.starter };
+    const rows = packs.map((p) => {
+      const pr = S.priceOf(p);
       const on = bs.ok && (pr || bs.via === 'web');
       const label = !bs.ok ? (bs.why === 'closed' ? 'Noch nicht freigeschaltet' : 'Nicht verfügbar')
         : bs.via === 'web' ? 'Im Webshop kaufen' : pr ? 'Kaufen' : 'Preis lädt …';
-      return `<button type="button" class="ho-card ho-${m.key}" data-buy="${p.id}" ${on ? '' : 'disabled'}
-          aria-label="${esc(p.name)}, ${fmt(p.diamonds)} Diamanten, ${pr ? esc(pr.text) : 'Preis nicht verfügbar'} – ${label}">
-          <span class="ho-inner"><span class="ho-cardhead"><span class="ho-title">${esc(p.name)}</span>${meter(Math.min(5, i + 1))}</span>
-          ${scene(m)}${quantity(p.diamonds)}
-          <span class="ho-price"><span>${pr ? esc(pr.text) : '–'}</span><small>${label}</small></span>
-          ${best === p.id && bs.ok ? '<span class="ho-best">Bester Stückpreis</span>' : ''}</span></button>`;
+      return `<button type="button" class="shrow" data-buy="${p.id}" ${on ? '' : 'disabled'} aria-label="Diamantpaket ${esc(p.name)}, ${fmt(p.diamonds)} Diamanten, ${pr ? esc(pr.text) : 'Preis nicht verfügbar'} – ${label}">
+          ${art(10)}<span class="shgrow">${esc(p.name)}<small>${fmt(p.diamonds)} Diamanten${on ? '' : ` · ${label}`}${best === p.id && bs.ok ? ' · Bester Stückpreis' : ''}</small></span>
+          <span class="shtag">${pr ? esc(pr.text) : '–'}${on ? svg('right', 14) : ''}</span></button>`;
     }).join('');
     const info = S.PLATFORM === 'web'
       ? 'Kauf mit echtem Geld im Webshop auf highwayoverdose.com. Die Diamanten erscheinen danach automatisch im Spiel.'
       : 'Kauf mit echtem Geld über deinen Store. Es gilt der dort angezeigte Preis.';
-    return `<p class="dsub">${svg('cart', 16)} ${info}${bs.test ? ' <b class="dtest">Testmodus · keine echte Zahlung</b>' : ''}</p><div class="ho-skin ho-app dpacks"><div class="ho-grid">${rows}</div></div>
+    return `<h3 class="shh">Pakete</h3><div class="shrows">${rows}</div>
+      <p class="shnote">${svg('cart', 16)}${info}${bs.test ? ' <b class="dtest">Testmodus · keine echte Zahlung</b>' : ''}</p>
       <p class="dfine">Diamanten verfallen nicht, auch nicht beim Saisonwechsel. Keine Auszahlung, kein Rücktausch, kein Handel zwischen Spielern.</p>`;
-  }
-  function exchangeHTML() {
-    const have = S.diamonds();
-    return `<p class="dsub">${gem(16)} Ausgabe aus deinem Diamanten-Guthaben – kein Echtgeld.</p>
-      <div class="drows">${S.catalog().exchange.map((e, i) => `<button type="button" class="dsrow coins" data-ex="${e.id}" ${acc.user() ? '' : 'disabled'}>
-          ${coinStack(i + 1)}<span class="dsl">${fmt(e.coins)} Münzen<small>${have >= e.diamonds ? 'Tauschen' : 'Ansehen'}</small></span>
-          <span class="dcost">${gem(18)}${fmt(e.diamonds)}</span></button>`).join('')}</div>`;
   }
   function passHTML() {
     const { lvl, left, offers } = S.skipOffers();
+    const on = !!acc.user();
     let body;
     if (!S.seasonActive()) body = '<p class="dnote">Gerade läuft keine Saison. Stufen können nicht gekauft werden.</p>';
     else if (left <= 0) body = '<p class="dnote">Du hast die letzte Stufe erreicht.</p>';
-    else body = offers.map((o) => `<button type="button" class="dsrow steps" data-skip="${o.tiers}" data-cost="${o.cost}" ${acc.user() ? '' : 'disabled'}>
-          <i class="dico" aria-hidden="true">${o.end ? '»' : `+${o.tiers}`}</i><span class="dsl">${o.end ? 'Bis zum Ende' : `${o.tiers} ${o.tiers === 1 ? 'Stufe' : 'Stufen'}`}<small>Stufe ${lvl} → ${lvl + o.tiers}</small></span>
-          <span class="dcost">${gem(18)}${fmt(o.cost)}</span></button>`).join('');
+    else body = `<div class="shrows">${offers.map((o) => `<button type="button" class="shrow" data-skip="${o.tiers}" data-cost="${o.cost}" ${on ? '' : 'disabled'}>
+          <span class="shgrow">${o.end ? 'Bis zum Ende' : `${o.tiers} ${o.tiers === 1 ? 'Stufe' : 'Stufen'}`}<small>Stufe ${lvl} → ${lvl + o.tiers}</small></span>
+          <span class="shtag">${amt(10, o.cost)}</span></button>`).join('')}</div>`;
     const pi = S.premiumItem(), hasPrem = (save.pass && save.pass.premium) === (S.catalog().season && S.catalog().season.id);
     const prem = pi && S.seasonActive() ? (hasPrem
-      ? `<div class="dsrow premium done"><i class="dico" aria-hidden="true">${svg('star', 22)}</i><span class="dsl">Premium-Pass<small>Schon freigeschaltet</small></span></div>`
-      : `<button type="button" class="dsrow premium" data-prem ${acc.user() ? '' : 'disabled'}><i class="dico" aria-hidden="true">${svg('star', 22)}</i>
-          <span class="dsl">Premium-Pass<small>Diese Saison</small></span><span class="dcost">${gem(18)}${fmt(pi.dia_price)}</span></button>`) : '';
-    return `<p class="dsub">${gem(16)} Ausgabe aus deinem Diamanten-Guthaben – kein Echtgeld. Du bist auf Stufe ${lvl} von ${PASS.tiers}.</p><div class="drows">${prem}${body}</div>
-      <p class="dfine">Stufen schalten die Belohnungen frei, die du dann wie gewohnt abholst. Premium-Belohnungen gibt es nur mit dem Premium-Pass – ein Stufenkauf schaltet ihn nicht frei.</p>`;
+      ? `<div class="shunlock done">${art(4)}<span class="shgrow">Premium-Pass<small>Schon freigeschaltet</small></span>${svg('check', 20)}</div>`
+      : `<button type="button" class="shunlock" data-prem ${on ? '' : 'disabled'}>${art(4)}<span class="shgrow">Premium-Pass<small>Diese Saison</small></span>${amt(10, pi.dia_price)}</button>`) : '';
+    return `${prem}<h3 class="shh">Stufen überspringen</h3>${body}
+      <p class="dfine">Du bist auf Stufe ${lvl} von ${PASS.tiers}. Stufen schalten die Belohnungen frei, die du dann wie gewohnt abholst. Premium-Belohnungen gibt es nur mit dem Premium-Pass – ein Stufenkauf schaltet ihn nicht frei.</p>`;
+  }
+  // ---------------------------------------------------------------- Nitro (Münzen, gemeinsamer Vorrat save.nitro)
+  const NITRO_MAX = 999;                         // Obergrenze des Spielstands (save.js)
+  const nitroOffers = () => [{ n: 1, price: NITRO.price }, { n: NITRO.pack, price: NITRO.packPrice }];
+  const nitroSaving = () => Math.round((1 - NITRO.packPrice / (NITRO.pack * NITRO.price)) * 100);
+  const bottles = (n) => (n === 1 ? art(7) : `<span class="shbundle">${art(7).repeat(5)}</span>`);
+  function nitroHTML() {
+    const sm = NITRO.scoreMult, smTxt = sm === 2 ? 'Doppelte Punkte' : `${String(sm).replace('.', ',')}-fache Punkte`;
+    const sv = nitroSaving();
+    return `<h3 class="shh">Kanister wählen</h3><div class="shoffers">${nitroOffers().map((o, i) => `<button type="button" class="shpack${i ? ' large' : ''}" data-nitro="${i}"
+        aria-label="${o.n} ${o.n === 1 ? 'Kanister' : 'Kanister'} Nitro für ${fmt(o.price)} Münzen, ${fmt(Math.round(o.price / o.n))} Münzen pro Stück">
+        ${i && sv > 0 ? `<span class="shribbon">${sv} % günstiger</span>` : ''}<span class="shviz">${bottles(o.n)}</span>
+        <strong>${o.n} Kanister</strong><small>${fmt(Math.round(o.price / o.n))} Münzen pro Stück</small><span class="shprice">${amt(6, o.price)}</span></button>`).join('')}</div>
+      <div class="shinfo">${svg('bolt', 26)}<div><b>${smTxt}</b><p>Solange Nitro aktiv ist, zählen deine Punkte ${sm === 2 ? 'doppelt' : `×${String(sm).replace('.', ',')}`}. Die Kanister gelten für alle deine Autos.</p></div></div>`;
+  }
+  function body() {
+    const content = tab === 'tauschen' ? exchangeHTML() : tab === 'kaufen' ? buyHTML() : tab === 'nitro' ? nitroHTML() : passHTML();
+    const free = freeHTML();
+    return `<div class="shp t-${tab}">
+      <nav class="shtabs" role="tablist">${TABS.map(([k, n]) => `<button type="button" role="tab" data-dt="${k}" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}">${n}</button>`).join('')}</nav>
+      <div class="shpane dshop">${heroHTML()}<div class="shsec">${noticesHTML()}${content}${free ? `<h3 class="shh">Gratis</h3>${free}` : ''}</div></div>
+      <div class="shov" hidden><section class="shsheet" role="dialog" aria-modal="true" aria-labelledby="shsh"></section></div>
+      <div class="shtoast" role="status" hidden></div></div>`;
+  }
+  let root = null, toastT = null, lastFocus = null;
+  const $r = (q) => root && root.querySelector(q);
+  function toast(t) { const n = $r('.shtoast'); if (!n) return; clearTimeout(toastT); n.innerHTML = t; n.hidden = false; toastT = setTimeout(() => { n.hidden = true; }, 2200); }
+  function sheet(title, html, bindFn) {
+    const ov = $r('.shov'), sh = $r('.shsheet');
+    if (!ov) return;
+    if (ov.hidden) lastFocus = document.activeElement;
+    ov.hidden = false; $r('.shpane').inert = true; $r('.shtabs').inert = true;
+    sh.innerHTML = `<div class="shsh"><h3 id="shsh">${title}</h3><button type="button" class="shclose" data-sx aria-label="Schließen">${ico.close}</button></div>${html}`;
+    sh.querySelectorAll('[data-sx]').forEach((b) => b.addEventListener('click', closeSheet));
+    if (bindFn) bindFn(sh);
+    sh.scrollTop = 0; sh.querySelector('.shclose').focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    const ov = $r('.shov'); if (!ov || ov.hidden) return;
+    ov.hidden = true; $r('.shsheet').innerHTML = ''; $r('.shpane').inert = false; $r('.shtabs').inert = false;
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+    lastFocus = null;
+  }
+  const line = (label, k, from, to) => `<div class="shline"><span>${label}</span><b>${art(k)}${fmt(from)}${svg('right', 13)}<em>${fmt(to)}</em></b></div>`;
+  /** Bestätigung von unten: Anzahl, Nitro und Münzen vorher/nachher; nichts wird gebucht, bevor „Kaufen“ gedrückt ist */
+  function nitroSheet(i) {
+    const o = nitroOffers()[i]; if (!o) return;
+    const have = Math.max(0, save.nitro || 0), coins = Math.max(0, Math.round(save.coins || 0));
+    if (have + o.n > NITRO_MAX) {
+      const free = Math.max(0, NITRO_MAX - have);
+      sheet('Nicht genug Platz', `<div class="shpile">${bottles(o.n)}</div><h2 class="shbig">+${o.n} Kanister</h2>
+        <p class="shp2">Dein Vorrat fasst höchstens ${fmt(NITRO_MAX)} Kanister. Du hast schon ${fmt(have)}${free ? `, es passen nur noch ${free} dazu` : ''}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.</p>
+        <button type="button" class="shcta gray" data-sx>Zurück</button>`);
+      return;
+    }
+    if (coins < o.price) {
+      sheet('Zu wenig Münzen', `<div class="shpile">${bottles(o.n)}</div><h2 class="shbig">+${o.n} Kanister</h2>
+        ${line('Münzen', 6, coins, coins)}<p class="shp2">Kosten: ${fmt(o.price)} Münzen. Dir fehlen <b>${fmt(o.price - coins)} Münzen</b>. Du kannst Diamanten gegen Münzen tauschen – nichts passiert automatisch.</p>
+        <button type="button" class="shcta" data-toswap>Münzen tauschen</button><button type="button" class="shcta gray" data-sx>Abbrechen</button>`,
+      (sh) => sh.querySelector('[data-toswap]').addEventListener('click', () => { closeSheet(); tab = 'tauschen'; note = ''; rerender(true); }));
+      return;
+    }
+    sheet('Nitro kaufen', `<div class="shpile">${bottles(o.n)}</div><h2 class="shbig">+${o.n} Kanister</h2>
+      ${line('Nitro', 7, have, have + o.n)}${line('Münzen', 6, coins, coins - o.price)}<p class="derr" role="status"></p>
+      <button type="button" class="shcta" data-buynitro>Kaufen für ${amt(6, o.price)}</button><button type="button" class="shcta gray" data-sx>Abbrechen</button>`,
+    (sh) => sh.querySelector('[data-buynitro]').addEventListener('click', (e) => buyNitro(i, e.currentTarget)));
+  }
+  function buyNitro(i, btn) {
+    if (busy) return;
+    busy = true;
+    if (btn) btn.disabled = true;
+    const o = nitroOffers()[i], have = Math.max(0, save.nitro || 0);
+    // direkt vor dem Abbuchen erneut prüfen: Platz und Münzen – sonst nichts buchen
+    if (!o || have + o.n > NITRO_MAX || (save.coins || 0) < o.price) { busy = false; nitroSheet(i); return; }
+    spend(save, o.price, `nitro:${o.n}`);
+    save.stats.coinsSpent = (save.stats.coinsSpent || 0) + o.price;
+    save.nitro = have + o.n;
+    writeSave(save);
+    sound.play('coins');
+    busy = false;
+    closeSheet();
+    refreshAll();
+    rerender(true);
+    toast(`${svg('check', 18)} +${o.n} Nitro-${o.n === 1 ? 'Kanister' : 'Kanister'}`);
   }
   const screen = {
-    title: 'Diamanten',
-    body() { return `<div class="scroll dshop">${headHTML()}<div class="dbody">${tab === 'kaufen' ? buyHTML() : tab === 'tauschen' ? exchangeHTML() : passHTML()}</div></div>`; },
-    bind(body) {
-      body.querySelectorAll('[data-dt]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.dt; note = ''; sound.play('tap', { gain: 0.35 }); rerender(); }));
-      const lg = body.querySelector('[data-login]');
+    title: 'Shop',
+    body,
+    bind(el) {
+      root = el.querySelector('.shp');
+      const pane = root.querySelector('.shpane');
+      pane.scrollTop = shopScroll[tab] || 0;
+      pane.addEventListener('scroll', () => { shopScroll[tab] = pane.scrollTop; }, { passive: true });
+      root.querySelector('.shov').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeSheet(); });
+      root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.querySelector('.shov').hidden) { e.preventDefault(); e.stopPropagation(); closeSheet(); } });
+      root.querySelectorAll('[data-dt]').forEach((b) => b.addEventListener('click', () => { if (tab === b.dataset.dt) return; tab = b.dataset.dt; note = ''; sound.play('tap', { gain: 0.35 }); rerender(true); }));
+      const lg = root.querySelector('[data-login]');
       if (lg) lg.addEventListener('click', () => accountDialog('login'));
-      body.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => confirmBuy(S.catalog().items.find((i) => i.id === b.dataset.buy))));
-      body.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => confirmExchange(S.catalog().exchange.find((e) => e.id === b.dataset.ex))));
-      const pb = body.querySelector('[data-prem]');
+      root.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => confirmBuy(S.catalog().items.find((i) => i.id === b.dataset.buy))));
+      root.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => confirmExchange(S.catalog().exchange.find((e) => e.id === b.dataset.ex))));
+      root.querySelectorAll('[data-nitro]').forEach((b) => b.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); nitroSheet(Number(b.dataset.nitro)); }));
+      const pb = root.querySelector('[data-prem]');
       if (pb) pb.addEventListener('click', confirmPremium);
-      body.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => confirmSkip(Number(b.dataset.skip), Number(b.dataset.cost))));
-      const fr = body.querySelector('[data-adfree]');
+      root.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => confirmSkip(Number(b.dataset.skip), Number(b.dataset.cost))));
+      const fr = root.querySelector('[data-adfree]');
       if (fr) fr.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); watchFree(); });
-      const fx = body.querySelector('[data-adxp]');
+      const fx = root.querySelector('[data-adxp]');
       if (fx) fx.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); watchXp(); });
-      const fw = body.querySelector('[data-adwheel]');
+      const fw = root.querySelector('[data-adwheel]');
       if (fw) fw.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); openWheel(); });
     },
   };
@@ -362,6 +457,6 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
     rerender();
   });
   /** Shop direkt in einem Reiter öffnen (kaufen | tauschen | pass) – derselbe Shop, keine Zwischenseite */
-  const openTab = (t) => { tab = ['kaufen', 'tauschen', 'pass'].includes(t) ? t : 'kaufen'; note = ''; openScreen('diamanten'); };
+  const openTab = (t) => { tab = TABS.some(([k]) => k === t) ? t : 'kaufen'; note = ''; openScreen('diamanten'); };
   return { screen, chip, bindChips, passButton, bindPass, paintChips, premiumOpen, openTab, diamonds: () => S.state().diamonds, premiumPrice: () => (S.premiumItem() ? S.premiumItem().dia_price : null) };
 }

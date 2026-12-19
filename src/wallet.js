@@ -1,27 +1,24 @@
-// HIGHWAY OVERDOSE – gemeinsame Guthabenleiste (Münzen, Diamanten; im Hauptmenü zusätzlich Rekord).
+// HIGHWAY OVERDOSE – gemeinsame Guthabenleiste: Münzen, Diamanten, Nitro (Vorlage HO-Nitro-Shop).
 // Eine Komponente für alle Menüs: gleiches Markup, gleicher Datenzugriff, eine Aktualisierung für alle sichtbaren Leisten.
 // Datenquelle wird einmal mit setup() verbunden (Spielstand für Münzen, Shop-Konto für Diamanten).
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
-let src = { coins: () => 0, diamonds: () => null, best: () => 0 };
+let src = { coins: () => 0, diamonds: () => null, nitro: () => 0 };
 let navFn = null;
 let last = '';
 
-const TROPHY = '<svg class="ho-icon" viewBox="0 0 24 24" fill="none" stroke="#e1e7f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v1c0 3 2 5 5 5M18 5h4v1c0 3-2 5-5 5M12 14v4m-5 3h10m-8 0 1-3h4l1 3"/></svg>';
-
 /**
- * Markup einer Leiste.
- * record: Rekordfeld davor (nur Hauptmenü). locked: nur Anzeige ohne Aktion (Pause, Ergebnis, laufendes Match). id: optionale Element-ID.
+ * Markup einer Leiste: Münzen (→ Shop „Münzen“), Diamanten (→ „Diamanten“), Nitro (→ „Nitro“).
+ * locked: nur Anzeige ohne Aktion (Pause, Ergebnis, laufendes Match). id: optionale Element-ID.
  */
-export function walletHTML({ record = false, locked = false, id = '' } = {}) {
+export function walletHTML({ locked = false, id = '' } = {}) {
   const cur = (k, cls, label, tab) => `<button type="button" class="ho-stat ${cls}" data-ui data-shop="${tab}" data-w="${k}"${locked ? ' disabled aria-disabled="true"' : ''}>
       <i class="ho-icon" aria-hidden="true"></i>
       <span class="ho-text" aria-hidden="true"><span>${label}</span><b data-wv="${k}">–</b></span>
       ${locked ? '' : '<span class="ho-plus" aria-hidden="true"></span>'}
     </button>`;
-  return `<div${id ? ` id="${id}"` : ''} class="ho-wallet${record ? '' : ' two'}${locked ? ' locked' : ''}" data-wallet>
-    ${record ? `<div class="ho-stat ho-record" role="group" aria-label="Rekord">${TROPHY}<span class="ho-text"><span>Rekord</span><b data-wv="best">0</b></span></div>` : ''}
-    ${cur('coins', 'ho-coins', 'Münzen', 'tauschen')}${cur('gems', 'ho-gems', 'Diamanten', 'kaufen')}
+  return `<div${id ? ` id="${id}"` : ''} class="ho-wallet${locked ? ' locked' : ''}" data-wallet>
+    ${cur('coins', 'ho-coins', 'Münzen', 'tauschen')}${cur('gems', 'ho-gems', 'Diamanten', 'kaufen')}${cur('nitro', 'ho-nitro', 'Nitro', 'nitro')}
   </div>`;
 }
 
@@ -36,7 +33,7 @@ function paintOne(w, v) {
   if (!els.length) return;
   const text = (short) => els.forEach((e) => {
     const k = e.dataset.wv, n = v[k];
-    e.textContent = n == null ? '–' : k === 'best' || !short ? fmt(n) : compact(n);
+    e.textContent = n == null ? '–' : k === 'nitro' || !short ? fmt(n) : compact(n);
   });
   const fits = () => !els.some((x) => x.scrollWidth > x.clientWidth + 1);
   const scale = (k) => w.style.setProperty('--ho-fs', String(k));
@@ -47,29 +44,29 @@ function paintOne(w, v) {
     if (!ok) { scale(1); text(true); if (!fits()) scale(0.86); }
   }
   const lock = w.classList.contains('locked');
-  const c = w.querySelector('[data-w="coins"]'), g = w.querySelector('[data-w="gems"]');
-  if (c) c.setAttribute('aria-label', `Münzen: ${fmt(v.coins)}${lock ? '' : '. Münzen tauschen'}`);
-  if (g) g.setAttribute('aria-label', v.gems == null ? `Diamanten: nicht verfügbar${lock ? '' : '. Diamanten kaufen'}` : `Diamanten: ${fmt(v.gems)}${lock ? '' : '. Diamanten kaufen'}`);
-  const r = w.querySelector('.ho-record');
-  if (r) r.setAttribute('aria-label', `Rekord: ${fmt(v.best)}`);
+  const name = { coins: ['Münzen', 'Münzen tauschen'], gems: ['Diamanten', 'Diamanten kaufen'], nitro: ['Nitro-Kanister', 'Nitro kaufen'] };
+  for (const [k, [label, act]] of Object.entries(name)) {
+    const b = w.querySelector(`[data-w="${k}"]`);
+    if (b) b.setAttribute('aria-label', `${label}: ${v[k] == null ? 'nicht verfügbar' : fmt(v[k])}${lock ? '' : `. ${act}`}`);
+  }
 }
 
 const values = () => {
   let gems = null;
   try { gems = src.diamonds(); } catch { gems = null; }
-  return { coins: Math.max(0, Math.round(src.coins() || 0)), gems: gems == null ? null : Math.round(gems), best: Math.round(src.best() || 0) };
+  return { coins: Math.max(0, Math.round(src.coins() || 0)), gems: gems == null ? null : Math.round(gems), nitro: Math.max(0, Math.round(src.nitro() || 0)) };
 };
 
 /** alle Leisten im Dokument (oder in root) neu füllen */
 export function paintWallets(root = document) {
   const v = values();
-  last = `${v.coins}|${v.gems}|${v.best}`;
+  last = `${v.coins}|${v.gems}|${v.nitro}`;
   root.querySelectorAll('[data-wallet]').forEach((w) => paintOne(w, v));
 }
 
 /** Datenquelle und Navigation verbinden; nav(tab, button, event) entscheidet, wohin der Tipp führt */
-export function setupWallets({ coins, diamonds, best, nav }) {
-  src = { coins, diamonds, best: best || (() => 0) };
+export function setupWallets({ coins, diamonds, nitro, nav }) {
+  src = { coins, diamonds, nitro: nitro || (() => 0) };
   navFn = nav;
   let t = 0;
   document.addEventListener('click', (e) => {
@@ -86,6 +83,6 @@ export function setupWallets({ coins, diamonds, best, nav }) {
   // Sicherheitsnetz: jede Änderung an Münzen oder Diamanten (Belohnung, Tausch, Sync …) erscheint sofort, ohne Buchung durch die Leiste
   setInterval(() => {
     const v = values();
-    if (`${v.coins}|${v.gems}|${v.best}` !== last) paintWallets();
+    if (`${v.coins}|${v.gems}|${v.nitro}` !== last) paintWallets();
   }, 300);
 }

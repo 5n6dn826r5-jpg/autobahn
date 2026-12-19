@@ -145,7 +145,7 @@ export const TUT_TEXT = {
     nitro: {
       title: 'Nitro',
       goal: 'Nitro unten rechts antippen',
-      text: 'Tipp unten rechts auf Nitro: 3,5 Sekunden mehr Tempo und doppelte Punkte. Hier bekommst du 2 Kanister gratis – Nachschub gibt’s im Tuning und bei der Tagesbelohnung.',
+      text: 'Tipp unten rechts auf Nitro: 3,5 Sekunden mehr Tempo und doppelte Punkte. Hier bekommst du 2 Kanister gratis – Nachschub gibt’s im Shop und bei der Tagesbelohnung.',
       tip: 'Der runde Knopf mit der Flasche, ganz unten rechts. Daneben ist die Hupe – die ist nur zum Spaß.',
       ok: 'Nitro gezündet!',
     },

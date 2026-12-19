@@ -1,44 +1,45 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261220000911';
-import { freeToday, countAd } from './ads.js?v=20261220000911';
-import { ACTIONS } from './scoring.js?v=20261220000911';
-import { CARS } from './garage.js?v=20261220000911';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261220000911';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261220000911';
-import { drawPlate } from './plates.js?v=20261220000911';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261220000911';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261220000911';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261220000911';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261220000911';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261220000911';
-import { PASS_PAINTS } from './optik.js?v=20261220000911';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261220000911';
-import { PLATE_FRAMES } from './plateframe.js?v=20261220000911';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261220000911';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261220000911';
-import * as P from './pass.js?v=20261220000911';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261220000911';
-import { createPassUI } from './passui.js?v=20261220000911';
-import { EVENTS } from './config.js?v=20261220000911';
-import { NITRO } from './config.js?v=20261220000911';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261220000911';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261220000911';
-import { vehicleInfo } from './marken.js?v=20261220000911';
-import { createOptikUI } from './optikui.js?v=20261220000911';
-import { createGlowUI } from './glowui.js?v=20261220000911';
-import * as acc from './account.js?v=20261220000911';
-import { createShopUI, gem } from './shopui.js?v=20261220000911';
-import { refresh as shopRefresh } from './shop.js?v=20261220000911';
-import { rpc as rpcOnline } from './online.js?v=20261220000911';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261220000911';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261220000911';
-import { spend } from './coins.js?v=20261220000911';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261220000911';
+import { createCrashView } from './crashview.js?v=20261220003015';
+import { freeToday, countAd } from './ads.js?v=20261220003015';
+import { ACTIONS } from './scoring.js?v=20261220003015';
+import { CARS } from './garage.js?v=20261220003015';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261220003015';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261220003015';
+import { drawPlate } from './plates.js?v=20261220003015';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261220003015';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261220003015';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261220003015';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261220003015';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261220003015';
+import { PASS_PAINTS } from './optik.js?v=20261220003015';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261220003015';
+import { PLATE_FRAMES } from './plateframe.js?v=20261220003015';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261220003015';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261220003015';
+import * as P from './pass.js?v=20261220003015';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261220003015';
+import { createPassUI } from './passui.js?v=20261220003015';
+import { EVENTS } from './config.js?v=20261220003015';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261220003015';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261220003015';
+import { vehicleInfo } from './marken.js?v=20261220003015';
+import { createOptikUI } from './optikui.js?v=20261220003015';
+import { createGlowUI } from './glowui.js?v=20261220003015';
+import * as acc from './account.js?v=20261220003015';
+import { createShopUI, gem } from './shopui.js?v=20261220003015';
+import { refresh as shopRefresh } from './shop.js?v=20261220003015';
+import { rpc as rpcOnline } from './online.js?v=20261220003015';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261220003015';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261220003015';
+import { spend } from './coins.js?v=20261220003015';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261220003015';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
 
 const ICON = {
+  info: '<path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5m0-9v.4"/>',
+  bolt: '<path d="m14 2-11 12h8l-1 8 11-13h-8z"/>',
   search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
   paint: '<path d="M12 3.5c3.2 4.2 5.5 7.4 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.8 2.3-6 5.5-10.2z"/>',
   rim: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.5v6.3M12 14.2v6.3M3.5 12h6.3M14.2 12h6.3"/>',
@@ -162,7 +163,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
   // Guthabenleiste (gemeinsame Komponente, Vorlage HO-Guthaben): Rekord · Münzen (→ Münzen tauschen) · Diamanten (→ Diamanten kaufen)
-  const info = el(walletHTML({ record: true, id: 'idleinfo' }));
+  const info = el(walletHTML({ id: 'idleinfo' }));
   const wishEl = el('<div id="iwish" class="iwish" hidden></div>');
   $('#title').appendChild(info);
   $('#title').appendChild(wishEl);
@@ -177,7 +178,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       <button class="mtab" aria-haspopup="menu" aria-expanded="false"><span class="mk">Modus</span><b id="mtabname"></b><i class="mchev"></i></button>
       <div class="mmenu" role="menu" hidden>${MODES.map((m) => `<button role="menuitemradio" data-mode="${m.k}">${svg(m.ic, 20)}<span><b>${m.n}</b><small>${m.d}</small></span><i class="mck">${svg('check', 18)}</i></button>`).join('')}</div>
     </div>`);
-  $('#logo').after(modesel);   // Modus-Auswahl direkt unter dem Logo
+  // Unter dem Logo: Modusauswahl (ca. 58 %) und Rekord des aktiven Modus nebeneinander (Vorlage HO-Nitro-Design)
+  const homerow = el(`<div id="homerow">
+      <div class="hrec" role="group" aria-label="Rekord">
+        <svg class="hrico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v1c0 3 2 5 5 5M18 5h4v1c0 3-2 5-5 5M12 14v4m-5 3h10m-8 0 1-3h4l1 3"/></svg>
+        <span><small>Rekord</small><b id="ibest">0</b></span></div></div>`);
+  $('#logo').after(homerow);
+  homerow.prepend(modesel);
+  // Shop-Zugang oben rechts (unter der Versionsnummer)
+  const shopBtn = el(`<button id="shopbtn" data-ui aria-label="Shop öffnen">${svg('cart', 18)}<span>Shop</span></button>`);
+  $('#title').appendChild(shopBtn);
+  shopBtn.addEventListener('click', (e) => { e.stopPropagation(); if (!$('#title').classList.contains('show')) return; sound.play('tap', { gain: 0.35 }); shopUI.openTab('nitro'); });
   const mtab = modesel.querySelector('.mtab'), mmenu = modesel.querySelector('.mmenu');
   const setMenu = (on) => { mmenu.hidden = !on; mtab.setAttribute('aria-expanded', String(on)); modesel.classList.toggle('open', on); };
   mtab.addEventListener('click', (e) => { e.stopPropagation(); setMenu(mmenu.hidden); sound.play('tap', { gain: 0.35 }); });
@@ -194,6 +205,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const m = save.mode === 'geister' ? 'geister' : 'klassisch';
     modesel.querySelector('#mtabname').textContent = MODES.find((x) => x.k === m).n;
     mmenu.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
+    const best = bestOf(save) || 0, bv = homerow.querySelector('#ibest');
+    if (bv) bv.textContent = fmt(best);
+    homerow.querySelector('.hrec').setAttribute('aria-label', `Rekord ${m === 'geister' ? 'Geisterfahrer' : 'Klassisch'}: ${fmt(best)}`);
   }
 
   // ---------- Leiste unten ----------
@@ -722,7 +736,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   shopUI.bindChips(document);
   // Guthabenleiste in allen Menüs: ein Button je Währung öffnet den vorhandenen Shop direkt im passenden Reiter (keine Transaktion).
   setupWallets({
-    coins: () => save.coins, diamonds: () => shopUI.diamonds(), best: () => bestOf(save),
+    coins: () => save.coins, diamonds: () => shopUI.diamonds(), nitro: () => save.nitro || 0,
     nav: (tab, btn) => walletNav(tab, btn),
   });
 
@@ -985,10 +999,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             if (view === null) view = s.lvl < 3 ? s.lvl + 1 : s.on;
             garage.lower(steerOf(t, area === 'federung' ? view : t.federung.on).lower);
             let h = `<div class="stages">${[0, 1, 2, 3].map((n) => stageBtn(a, n)).join('')}</div>${effTable(a, view)}`;
-            if (area === 'nitro') {
-              h += `<div class="tucan"><span>Kanister: <b>${save.nitro || 0}</b> im Vorrat</span>`
-                + `<button class="pk" data-pack="1">1× ${crTxt(NITRO.price)}</button><button class="pk" data-pack="${NITRO.pack}">${NITRO.pack}× ${crTxt(NITRO.packPrice)}</button></div>`;
-            }
             tb.innerHTML = h;
             const st = a.stages[view - 1];
             if (view === s.on) { btn.innerHTML = `${svg('check', 18)}${view ? `Stufe ${ROMAN[view]} eingebaut` : 'Serie eingebaut'}`; btn.classList.add('own'); btn.disabled = true; }
@@ -1098,18 +1108,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (area === 'optik' && osub !== 'extras' && optik.click(e)) return;
           const sb = e.target.closest('button[data-n]');
           if (sb) { view = Number(sb.dataset.n); render(); sound.play('tap', { gain: 0.4 }); return; }
-          const pk = e.target.closest('button[data-pack]');
-          if (pk) {
-            // Nitro-Kanister (gelten für alle Autos), sofort gekauft wie bisher
-            const n = Number(pk.dataset.pack), price = n > 1 ? NITRO.packPrice : NITRO.price;
-            if (save.coins < price) { sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
-            spend(save, price, `nitro:${n}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + price;
-            save.nitro = (save.nitro || 0) + n;
-            writeSave(save);
-            sound.play('coins');
-            refresh(); render();
-            return;
-          }
           const px = e.target.closest('button[data-px]');
           if (px && !px.disabled) { const [f, k] = px.dataset.px.split(':'); custom[f] = k; writeSave(save); sound.play(f === 'exhaust' && k === 'exhaust_backfire' ? 'backfire' : 'tap', { gain: 0.6 }); render(); return; }
           const bt = e.target.closest('[data-burn]');
