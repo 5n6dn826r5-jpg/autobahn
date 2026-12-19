@@ -2,8 +2,8 @@
 // Gäste spielen wie bisher nur mit dem Speicher auf dem Gerät. Mit Konto wird der Spielstand automatisch gesichert
 // und lässt sich auf einem neuen Handy oder nach dem Löschen der App wiederholen.
 // Sitzung liegt unter einem eigenen Schlüssel (autobahn.auth); der Spielstand-Schlüssel autobahn.save bleibt wie er ist.
-import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord } from './authcore.js?v=20261219024544';
-import { setWriteHook, importData } from './save.js?v=20261219024544';
+import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord } from './authcore.js?v=20261219182118';
+import { setWriteHook, importData } from './save.js?v=20261219182118';
 
 export { WEB_URL };
 // Anbieter, die im Supabase-Dashboard schon eingerichtet sind (die anderen Knöpfe zeigen „bald“)
@@ -109,23 +109,54 @@ export async function signOut() {
   st = null; store();
   if (t) auth('logout', null, { token: t });
 }
-/** Anmeldung über Google, Apple oder Facebook (Browser-Version; in der App folgt das mit den Anbieter-Schlüsseln) */
+/** Rückweg der Anbieter-Anmeldung in die Handy-App (in Supabase unter Redirect URLs eingetragen) */
+export const APP_RETURN = 'de.highwayoverdose.game://login';
+/** Läuft das Spiel in der Android- oder iPhone-App mit Browser- und App-Plugin? */
+function nativeApp() {
+  const C = window.Capacitor;
+  try { return !!(C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Browser && C.Plugins.App); } catch { return false; }
+}
+/** Anmeldung über Google, Apple oder Facebook. In der App öffnet sich der System-Browser
+ *  (Google erlaubt keine Anmeldung in eingebetteten Ansichten), danach führt der Link zurück in die App. */
 export function oauth(provider) {
+  if (nativeApp()) {
+    const url = `${SB_URL}/auth/v1/authorize?provider=${provider}&redirect_to=${encodeURIComponent(APP_RETURN)}`;
+    window.Capacitor.Plugins.Browser.open({ url, presentationStyle: 'popover' }).catch(() => { location.href = url; });
+    return;
+  }
   location.href = `${SB_URL}/auth/v1/authorize?provider=${provider}&${redirect()}`;
 }
 
-/** Rückkehr aus E-Mail-Link oder Anbieter-Anmeldung: Sitzung aus dem #-Teil der Adresse übernehmen */
-export function handleRedirect() {
-  const h = location.hash || '';
-  if (!/access_token=|error_description=/.test(h)) return null;
-  const p = new URLSearchParams(h.slice(1));
-  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* egal */ }
+/** Sitzung aus dem #-Teil einer Rückkehr-Adresse übernehmen */
+function parseAuth(h) {
+  if (!/access_token=|error_description=/.test(h || '')) return null;
+  const p = new URLSearchParams(h.replace(/^[#?]/, ''));
   if (p.get('error_description')) return { type: 'error', msg: /expired|invalid/i.test(p.get('error_description')) ? 'Der Link ist abgelaufen oder wurde schon benutzt.' : 'Die Anmeldung hat nicht geklappt.' };
   const access = p.get('access_token');
   let u = {};
   try { const b = access.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); const j = JSON.parse(atob(b)); u = { id: j.sub, email: j.email, app_metadata: j.app_metadata }; } catch { /* egal */ }
   setSession({ access_token: access, refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in'), user: u });
   return { type: p.get('type') || 'login' };
+}
+/** Rückkehr aus E-Mail-Link oder Anbieter-Anmeldung (Browser-Version) */
+export function handleRedirect() {
+  const h = location.hash || '';
+  if (!/access_token=|error_description=/.test(h)) return null;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* egal */ }
+  return parseAuth(h);
+}
+/** In der App: Rückkehr aus dem System-Browser abfangen und an cb melden */
+export function onAppLogin(cb) {
+  if (!nativeApp()) return;
+  const C = window.Capacitor;
+  C.Plugins.App.addListener('appUrlOpen', (ev) => {
+    const url = (ev && ev.url) || '';
+    if (!url.startsWith(APP_RETURN)) return;
+    try { C.Plugins.Browser.close().catch(() => {}); } catch { /* Android schließt selbst */ }
+    const i = url.indexOf('#'), q = url.indexOf('?');
+    const r = parseAuth(i >= 0 ? url.slice(i) : q >= 0 ? url.slice(q) : '');
+    if (r) cb(r);
+  });
 }
 
 // ---------------------------------------------------------------- Cloud-Spielstand
