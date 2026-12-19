@@ -2,7 +2,8 @@
 // Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261219023056';
+import { writeSave } from './save.js?v=20261219024405';
+import { earn } from './coins.js?v=20261219024405';
 
 
 // Feste Aufgaben (HIGHWAY OVERDOSE): drei Tagesaufgaben zu je 750 Münzen, eine Wochenaufgabe zu 7.500 Münzen.
@@ -116,7 +117,7 @@ export function claimMission(save, kind, idx) {
   if (!t || !t.done || t.claimed) return null;
   const r = rewardOf(kind, t);
   t.claimed = true;
-  save.coins += r.coins;
+  earn(save, 'mission', r.coins, `${kind}:${t.id}`);
   save.nitro = (save.nitro || 0) + (r.nitro || 0);
   if (kind === 'daily') save.stats.missions = (save.stats.missions || 0) + 1;
   writeSave(save);
@@ -146,7 +147,7 @@ export function claimDaily(save) {
   D.last = dayKey();
   D.best = Math.max(D.best || 0, D.streak);
   const r = dailyReward(D.streak);
-  save.coins += r.coins;
+  earn(save, 'daily', r.coins, D.last);
   save.nitro = (save.nitro || 0) + r.nitro;
   writeSave(save);
   return { ...r, day: D.streak };

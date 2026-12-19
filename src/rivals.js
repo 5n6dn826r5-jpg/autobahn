@@ -6,18 +6,19 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261219023056';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261219023056';
-import { loadModel } from './glbcar.js?v=20261219023056';
-import { CARS } from './garage.js?v=20261219023056';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219023056';
-import { selOf } from './save.js?v=20261219023056';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261219023056';
-import { laneX, ROADX } from './world.js?v=20261219023056';
-import { passOf } from './pass.js?v=20261219023056';
-import { TITLES } from './pass-config.js?v=20261219023056';
-import { checkSpecials } from './career.js?v=20261219023056';
-import { burst, reduced } from './passfx.js?v=20261219023056';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261219024405';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261219024405';
+import { loadModel } from './glbcar.js?v=20261219024405';
+import { CARS } from './garage.js?v=20261219024405';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219024405';
+import { selOf } from './save.js?v=20261219024405';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261219024405';
+import { laneX, ROADX } from './world.js?v=20261219024405';
+import { passOf } from './pass.js?v=20261219024405';
+import { TITLES } from './pass-config.js?v=20261219024405';
+import { checkSpecials } from './career.js?v=20261219024405';
+import { burst, reduced } from './passfx.js?v=20261219024405';
+import { earn } from './coins.js?v=20261219024405';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) TITLES[`rv_${r.id}`] = r.title;
@@ -577,7 +578,7 @@ export function createRivals(G) {
       if (s.rev[r.id] === wk) out = { coins: 0, xp: 0, ruf: 0, already: true };
       else { s.rev[r.id] = wk; out = { coins: Math.round(r.reward.coins * RACE.revanche.coins), xp: RACE.revanche.xp, ruf: Math.round(r.reward.ruf * RACE.revanche.rufShare) }; }
     }
-    save.coins += out.coins;
+    earn(save, 'rival', out.coins, r.id);
     p.xp += out.xp;
     s.ruf += out.ruf;
     G.writeSave(save);

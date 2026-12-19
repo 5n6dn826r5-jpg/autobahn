@@ -1,8 +1,9 @@
 // Battle Pass: Saison, XP, Stufen, Belohnungen, Missionen und Boosts. Zahlen in pass-config.js.
 // Spielstand: save.pass (neuer Schlüssel im Spielstand, alte Spielstände bekommen ihn beim Laden).
-import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261219023056';
-import { EVENTS } from './config.js?v=20261219023056';
-import { rpc } from './online.js?v=20261219023056';
+import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261219024405';
+import { EVENTS } from './config.js?v=20261219024405';
+import { rpc } from './online.js?v=20261219024405';
+import { earn } from './coins.js?v=20261219024405';
 
 const DAY = 86400000;
 let season = null;                // { id, start (ms), end (ms) } – vom Server oder Fallback
@@ -89,13 +90,13 @@ export function claimBonus(save) {
   const n = bonusOpen(save);
   if (!n) return 0;
   passOf(save).bonus += n;
-  save.coins += n * PASS.bonusCr;
+  earn(save, 'pass', n * PASS.bonusCr, 'bonus');
   return n * PASS.bonusCr;
 }
 function give(save, r, apply) {
   const p = passOf(save);
   if (r.t === 'multi') { for (const x of r.list) give(save, x, apply); return; }
-  if (r.t === 'cr') save.coins += r.n;
+  if (r.t === 'cr') earn(save, 'pass', r.n, 'stufe');
   else if (r.t === 'car') { if (!save.cars.owned.includes(r.k)) save.cars.owned.push(r.k); }
   else if (r.t === 'banner' || r.t === 'frame') { save.cosmetics ||= { banner: 'asphalt', frame: 'schlicht', gifts: [] }; const id = `${r.t}:${r.k}`; if (!save.cosmetics.gifts.includes(id)) save.cosmetics.gifts.push(id); }
   else if (r.t === 'title') { if (!p.titles.includes(r.k)) p.titles.push(r.k); }

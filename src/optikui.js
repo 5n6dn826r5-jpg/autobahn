@@ -1,9 +1,10 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261219023056';
-import { selOf } from './save.js?v=20261219023056';
-import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261219023056';
+import { optionOf } from './custom.js?v=20261219024405';
+import { selOf } from './save.js?v=20261219024405';
+import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261219024405';
+import { spend } from './coins.js?v=20261219024405';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -485,21 +486,21 @@ export function createOptikUI(h) {
     if (needsBoostPay()) {
       confirmBuy('Boost-Farbe', BOOST_PRICE, () => {
         if (cust.boostUnlock || save.coins < BOOST_PRICE) return false;      // keine doppelte Abbuchung, nie ins Minus
-        save.coins -= BOOST_PRICE; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + BOOST_PRICE; cust.boostUnlock = true; return true;
+        spend(save, BOOST_PRICE, 'optik:boost'); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + BOOST_PRICE; cust.boostUnlock = true; return true;
       }, () => { commit(); if (tab === 'boost') syncBoost(); setButton(); });
       return;
     }
     if (needsRimPay()) {
       confirmBuy('Felgenfarbe', RIM_PRICE, () => {
         if (cust.rimUnlock || save.coins < RIM_PRICE) return false;
-        save.coins -= RIM_PRICE; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + RIM_PRICE; cust.rimUnlock = true; return true;
+        spend(save, RIM_PRICE, 'optik:rim'); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + RIM_PRICE; cust.rimUnlock = true; return true;
       }, () => { commit(); if (tab === 'felgen') syncRim(); setButton(); });
       return;
     }
     if (needsPay()) {
       confirmBuy('Freie Lackwahl', PAINT_PRICE, () => {
         if (cust.paintUnlock || save.coins < PAINT_PRICE) return false;
-        save.coins -= PAINT_PRICE; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + PAINT_PRICE; cust.paintUnlock = true; return true;
+        spend(save, PAINT_PRICE, 'optik:paint'); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + PAINT_PRICE; cust.paintUnlock = true; return true;
       }, () => { commit(); if (tab === 'lack') syncPaint(); setButton(); });
       return;
     }

@@ -1,34 +1,35 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261219023056';
-import { CARS } from './garage.js?v=20261219023056';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261219023056';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261219023056';
-import { drawPlate } from './plates.js?v=20261219023056';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261219023056';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219023056';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261219023056';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219023056';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219023056';
-import { PASS_PAINTS } from './optik.js?v=20261219023056';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219023056';
-import { PLATE_FRAMES } from './plateframe.js?v=20261219023056';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219023056';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219023056';
-import * as P from './pass.js?v=20261219023056';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219023056';
-import { EVENTS } from './config.js?v=20261219023056';
-import { NITRO } from './config.js?v=20261219023056';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219023056';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261219023056';
-import { vehicleInfo } from './marken.js?v=20261219023056';
-import { createOptikUI } from './optikui.js?v=20261219023056';
-import { createGlowUI } from './glowui.js?v=20261219023056';
-import * as acc from './account.js?v=20261219023056';
-import { createShopUI, gem } from './shopui.js?v=20261219023056';
-import { refresh as shopRefresh } from './shop.js?v=20261219023056';
-import { rpc as rpcOnline } from './online.js?v=20261219023056';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219023056';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219023056';
+import { ACTIONS } from './scoring.js?v=20261219024405';
+import { CARS } from './garage.js?v=20261219024405';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261219024405';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261219024405';
+import { drawPlate } from './plates.js?v=20261219024405';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261219024405';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219024405';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261219024405';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219024405';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219024405';
+import { PASS_PAINTS } from './optik.js?v=20261219024405';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219024405';
+import { PLATE_FRAMES } from './plateframe.js?v=20261219024405';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219024405';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219024405';
+import * as P from './pass.js?v=20261219024405';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219024405';
+import { EVENTS } from './config.js?v=20261219024405';
+import { NITRO } from './config.js?v=20261219024405';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219024405';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261219024405';
+import { vehicleInfo } from './marken.js?v=20261219024405';
+import { createOptikUI } from './optikui.js?v=20261219024405';
+import { createGlowUI } from './glowui.js?v=20261219024405';
+import * as acc from './account.js?v=20261219024405';
+import { createShopUI, gem } from './shopui.js?v=20261219024405';
+import { refresh as shopRefresh } from './shop.js?v=20261219024405';
+import { rpc as rpcOnline } from './online.js?v=20261219024405';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219024405';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219024405';
+import { spend } from './coins.js?v=20261219024405';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -1038,7 +1039,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             // Nitro-Kanister (gelten für alle Autos), sofort gekauft wie bisher
             const n = Number(pk.dataset.pack), price = n > 1 ? NITRO.packPrice : NITRO.price;
             if (save.coins < price) { sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
-            save.coins -= price; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + price;
+            spend(save, price, `nitro:${n}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + price;
             save.nitro = (save.nitro || 0) + n;
             writeSave(save);
             sound.play('coins');
@@ -1102,7 +1103,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
               m.querySelector('[data-buy]').addEventListener('click', () => {
                 closeModal();
                 if (save.coins < price || slot.owned.includes(item)) return;
-                save.coins -= price; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + price; slot.owned.push(item); slot.sel = item;
+                spend(save, price, `slot:${item}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + price; slot.owned.push(item); slot.sel = item;
                 writeSave(save); sound.play('coins');
                 refresh(); apply(); render();
               });

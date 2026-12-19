@@ -1,11 +1,12 @@
 // Diamanten-Shop im Spiel: Anzeige neben den Münzen, Reiter „Diamanten“ (kaufen, tauschen, Battle Pass)
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261219023056';
-import { REWARDS, PASS } from './pass-config.js?v=20261219023056';
-import * as acc from './account.js?v=20261219023056';
-import { ADS } from './config.js?v=20261219023056';
-import { freeToday } from './ads.js?v=20261219023056';
-import { writeSave } from './save.js?v=20261219023056';
+import * as S from './shop.js?v=20261219024405';
+import { REWARDS, PASS } from './pass-config.js?v=20261219024405';
+import * as acc from './account.js?v=20261219024405';
+import { ADS } from './config.js?v=20261219024405';
+import { freeToday } from './ads.js?v=20261219024405';
+import { writeSave } from './save.js?v=20261219024405';
+import { earn } from './coins.js?v=20261219024405';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {
@@ -46,7 +47,7 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
     if (ok) {
       const f = freeToday(save);
       save.ads = { day: f.day, free: f.used + 1 };
-      save.coins += ADS.freeCoins;
+      earn(save, 'ad_free', ADS.freeCoins);
       save.nitro = Math.min(999, (save.nitro || 0) + ADS.freeNitro);
       writeSave(save);
       note = `+${fmt(ADS.freeCoins)} Münzen und ${ADS.freeNitro} Nitro erhalten.`;

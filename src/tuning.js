@@ -1,9 +1,10 @@
 // HIGHWAY OVERDOSE – Tuning: Motor, Federung, Handling, Nitro (je 3 Stufen) und Optik, alles je Auto gespeichert.
 // Die Stufen wirken nur über Werte, die die Fahrphysik wirklich kennt: Beschleunigung und Vmax (main.js),
 // Lenkfeder, Grip und Quertempo (player.js), Wanken, Schräglage und Höhe der Karosserie, Nitro-Dauer und -Schub.
-import { NITRO, STEER } from './config.js?v=20261219023056';
-import { writeSave, validPlate } from './save.js?v=20261219023056';
-import { normalizePlate } from './platecore.js?v=20261219023056';
+import { NITRO, STEER } from './config.js?v=20261219024405';
+import { writeSave, validPlate } from './save.js?v=20261219024405';
+import { normalizePlate } from './platecore.js?v=20261219024405';
+import { spend } from './coins.js?v=20261219024405';
 
 // Leistungsstufen: Preis in Münzen und Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet)
 export const AREAS = [
@@ -72,7 +73,7 @@ export function buyStage(save, key, area) {
   const s = tuneOf(save, key)[area];
   const st = a && a.stages[s.lvl];
   if (!st || save.coins < st.price) return false;
-  save.coins -= st.price; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + st.price;
+  spend(save, st.price, `tune:${key}:${area}:${s.lvl + 1}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + st.price;
   s.lvl += 1;
   s.on = s.lvl;
   writeSave(save);
@@ -92,7 +93,7 @@ export function installStage(save, key, area, n) {
 export function buyPlate(save, key) {
   const t = tuneOf(save, key);
   if (t.plateBought || save.coins < OPTIK_PRICE.plate) return false;
-  save.coins -= OPTIK_PRICE.plate; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + OPTIK_PRICE.plate;
+  spend(save, OPTIK_PRICE.plate, `plate:${key}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + OPTIK_PRICE.plate;
   t.plateBought = true;
   writeSave(save);
   return true;

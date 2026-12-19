@@ -2,11 +2,12 @@
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
 // Nur für eingetragene Spielkonten: Der Server muss autobahn_is_admin() bestätigen (supabase-admin.sql),
 // sonst öffnet sich nichts. Gäste und alle anderen Konten kommen nicht hinein.
-import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261219023056';
-import { writeSave } from './save.js?v=20261219023056';
-import * as konto from './account.js?v=20261219023056';
-import { CARS } from './garage.js?v=20261219023056';
-import { SHOP_CATS } from './custom.js?v=20261219023056';
+import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261219024405';
+import { writeSave } from './save.js?v=20261219024405';
+import * as konto from './account.js?v=20261219024405';
+import { CARS } from './garage.js?v=20261219024405';
+import { SHOP_CATS } from './custom.js?v=20261219024405';
+import { earn, adminZero } from './coins.js?v=20261219024405';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);
@@ -211,9 +212,9 @@ export function createAdmin(stage, g) {
     else if (a === 'photo') startPhoto();
     else if (a === 'tod') { g.weather.force = b.dataset.v === 'auto' ? null : b.dataset.v; mark('#atod', b); }
     else if (a === 'rain') { g.weather.forceRain = b.dataset.v === 'auto' ? null : b.dataset.v === 'an'; mark('#arain', b); }
-    else if (a === 'c1') { save.coins += 1000; writeSave(save); refresh(); }
-    else if (a === 'c10') { save.coins += 10000; writeSave(save); refresh(); }
-    else if (a === 'c0') { save.coins = 0; writeSave(save); refresh(); }
+    else if (a === 'c1') { earn(save, 'admin', 1000); writeSave(save); refresh(); }
+    else if (a === 'c10') { earn(save, 'admin', 10000); writeSave(save); refresh(); }
+    else if (a === 'c0') { adminZero(save); writeSave(save); refresh(); }
     else if (a === 'n10') { save.nitro = (save.nitro || 0) + 10; writeSave(save); refresh(); }
     else if (a === 'n0') { save.nitro = 0; writeSave(save); refresh(); }
     else if (a === 'unlock') {

@@ -2,20 +2,21 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261219023056';
-import { publicAvatar } from './profile.js?v=20261219023056';
-import { CARS } from './garage.js?v=20261219023056';
-import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261219023056';
-import { weekKey } from './missions.js?v=20261219023056';
+import { writeSave } from './save.js?v=20261219024405';
+import { publicAvatar } from './profile.js?v=20261219024405';
+import { CARS } from './garage.js?v=20261219024405';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261219024405';
+import { weekKey } from './missions.js?v=20261219024405';
 
-import { SB_URL, KEY } from './authcore.js?v=20261219023056';
-import * as acc from './account.js?v=20261219023056';
+import { SB_URL, KEY } from './authcore.js?v=20261219024405';
+import * as acc from './account.js?v=20261219024405';
 export { SB_URL, KEY };
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261219023056';
-import { plateKey } from './platecore.js?v=20261219023056';
+export { plateKey } from './platecore.js?v=20261219024405';
+import { plateKey } from './platecore.js?v=20261219024405';
+import { earn } from './coins.js?v=20261219024405';
 
 export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
@@ -170,7 +171,7 @@ export function applyGift(save, tx, rewards, diaBalance = null) {
   const cars = (Array.isArray(rewards && rewards.cars) ? rewards.cars : []).filter((k) => CARS.some((x) => x.key === k && x.model));
   // Banner/Rahmen nur per Code: "banner:midnight", "frame:codeblack"
   const items = (Array.isArray(rewards && rewards.items) ? rewards.items : []).filter((x) => typeof x === 'string' && /^(banner|frame):[a-z]+$/.test(x) && cosFind(x.split(':')[0], x.split(':')[1]));
-  save.coins += coins;
+  earn(save, 'code', coins, tx);
   for (const k of cars) if (!save.cars.owned.includes(k)) save.cars.owned.push(k);
   save.cosmetics ||= { banner: 'asphalt', frame: 'schlicht', gifts: [] };
   for (const x of items) if (!save.cosmetics.gifts.includes(x)) save.cosmetics.gifts.push(x);

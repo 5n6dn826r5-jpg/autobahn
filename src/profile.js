@@ -1,4 +1,4 @@
-import { offensive } from './wortfilter.js?v=20261219023056';
+import { offensive } from './wortfilter.js?v=20261219024405';
 // HIGHWAY OVERDOSE – Fahrerprofil: Identität, Namensregeln, Avatare, Fahrer-ID, Kennzeichen-Änderungen mit Münzen.
 //
 // save.profile = {
@@ -9,8 +9,9 @@ import { offensive } from './wortfilter.js?v=20261219023056';
 //   avatar     '' = Initialen · 'av:<id>' = vorgefertigter Avatar · 'data:…' = eigenes Bild (bleibt privat auf dem Gerät)
 //   createdAt  Datum der Profilerstellung (ISO) · setup: Einrichtung abgeschlossen · plateChanges: bezahlte Kennzeichenänderungen
 // }
-import { writeSave } from './save.js?v=20261219023056';
-import { normalizePlate, plateKey } from './platecore.js?v=20261219023056';
+import { writeSave } from './save.js?v=20261219024405';
+import { normalizePlate, plateKey } from './platecore.js?v=20261219024405';
+import { spend as spendCoins, undoSpend } from './coins.js?v=20261219024405';
 
 const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const digits8 = () => { const a = crypto.getRandomValues(new Uint32Array(2)); return String(1 + (a[0] % 9)) + String(a[1] % 10000000).padStart(7, '0'); };
@@ -141,18 +142,19 @@ export function changePersonalPlate(save, next, { setup = false } = {}) {
     const cost = free ? 0 : nextPlateCost(save.profile.plateChanges);
     if (cost > save.coins) return { ok: false, cost, msg: `Für diese Kennzeichenänderung benötigst du ${cost.toLocaleString('de-DE')} Münzen.` };
     save.plate = np;
-    if (cost) { save.coins -= cost; save.profile.plateChanges += 1; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + cost; }
+    if (cost) { snap.op = spendCoins(save, cost, 'kennzeichen'); snap.cost = cost; save.profile.plateChanges += 1; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + cost; }
     if (!writeSave(save)) throw new Error('Speichern fehlgeschlagen');
     return { ok: true, cost, msg: '' };
   } catch (e) {
-    save.coins = snap.coins; save.plate = snap.plate; save.profile.plateChanges = snap.n; save.stats.coinsSpent = snap.spent;
+    if (snap.op) undoSpend(save, snap.op, snap.cost); else save.coins = snap.coins;
+    save.plate = snap.plate; save.profile.plateChanges = snap.n; save.stats.coinsSpent = snap.spent;
     return { ok: false, cost: 0, msg: 'Speichern fehlgeschlagen – nichts wurde abgebucht.' };
   } finally { busy = false; }
 }
 
 /** Münzen ausgeben und mitzählen (für „insgesamt ausgegeben“, ab Einführung des Profils) */
 export function spend(save, amount) {
-  save.coins -= amount;
+  spendCoins(save, amount, 'profil');
   save.stats.coinsSpent = (save.stats.coinsSpent || 0) + amount;
 }
 
