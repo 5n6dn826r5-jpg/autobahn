@@ -120,17 +120,17 @@ export const CRASH = {
   haarscharfTime: 0.3,      // ... für so viele Sekunden
 };
 
-// Ereignisse auf dem Standstreifen: mobiler Blitzer und Pannenautos. Alles hier zentral einstellbar.
+// Ereignisse auf dem Standstreifen: mobiler Blitzer, Pannenautos und Polizeikontrollen. Alles hier zentral einstellbar.
 export const SHOULDER_EVENTS = {
-  firstAfter: [1300, 2200],  // erstes Ereignis nach so vielen Metern Runde (zufällig dazwischen)
-  minGap: 1100,             // gemeinsame Mindestpause zwischen zwei Ereignissen (m) ...
-  extraGap: 1700,           // ... plus zufällig bis zu so viel mehr
+  firstAfter: [700, 1300],   // erstes Ereignis nach so vielen Metern Runde (zufällig dazwischen)
+  minGap: 550,              // gemeinsame Mindestpause zwischen zwei Ereignissen (m) ...
+  extraGap: 700,            // ... plus zufällig bis zu so viel mehr (im Schnitt alle 900 m, vorher 1.950 m)
   planAhead: 1000,          // so weit voraus wird ein Ereignis eingeplant (Ausfahrten und Baustellen sind dann bekannt)
   buildAhead: 470,          // ab hier wird es gebaut und ist im Dunst zu sehen (bei 360 km/h > 4 s Reaktionszeit)
   minAhead: 520,            // nie näher als so viel vor dem Spieler einplanen
   exitClear: [330, 140],    // Abstand vor/nach einer Ausfahrt (dort ist der Standstreifen Ausfahrtsspur)
   zoneClear: [460, 120],    // Abstand vor/nach einer Baustelle (Warnschild 400 m vorher)
-  share: { blitzer: 0.42, panne: 0.58 },
+  share: { blitzer: 0.38, panne: 0.40, kontrolle: 0.22 },
   // Blitzer: Punkte nach gemessenem Tempo (höchste erreichte Stufe zählt, darunter nichts)
   radar: [[240, 800], [200, 500], [160, 250], [120, 100]],
   radarLine: 18,            // m: Messlinie quer über alle Spuren, so weit vor dem Gerät (dort wird gemessen und geblitzt)
@@ -141,6 +141,8 @@ export const SHOULDER_EVENTS = {
   triangle: 25,             // m vor dem Pannenauto ...
   triangleSec: 0.5,         // ... bei hohem Tempo mehr: mindestens so viele Sekunden Fahrt dazwischen ...
   triangleMax: 60,          // ... höchstens so viele Meter
+  // Polizeikontrolle: Streifenwagen steht mit Blaulicht hinter einem angehaltenen Auto
+  controlGap: 2.4,          // m Luft zwischen Streifenwagen und angehaltenem Auto
 };
 
 // Event „Kontrollverlust“: Schleudern, Spieler stabilisiert durch schnelles Tippen. Alles hier zentral einstellbar.
@@ -154,14 +156,14 @@ export const KONTROLLVERLUST = {
   nitroBoost: 1.3,          // während Nitro etwas wahrscheinlicher
   retry: 6,                 // Gelegenheit blockiert (Baustelle, Zeitlupe …): so viele Sekunden später neu prüfen
   zoneClear: 700,           // so viele Meter voraus keine Baustelle
-  shoulderClear: 1400,      // Blitzer und Pannenautos bis so weit voraus werden beim Ausbrechen entfernt
+  shoulderClear: 1400,      // Blitzer, Pannenautos und Kontrollen bis so weit voraus werden beim Ausbrechen entfernt
   policeGap: 24,            // Polizei während des Ereignisses: hält etwa so viel Abstand (m), fängt dich nicht
   // freier Raum um dich (m): vorn wächst er mit dem Tempo
   clearAhead: 28, clearAheadPerMs: 0.35, clearBehind: 14,
   prepMax: 12,              // so lange (Spielzeit) darf die Vorbereitung dauern, sonst verschieben
   ghostWindow: 7,           // Geisterfahrer: so viele Sekunden Fahrt voraus kein Gegenverkehr
   // Tippen (Echtzeit, unabhängig von Zeitlupe und Bildrate)
-  fillStart: 40, drain: 20, tap: 12, maxTime: 6, warnBelow: 20,
+  fillStart: 40, drain: 28, tap: 12, maxTime: 4, warnBelow: 20,   // drain: % pro Sekunde, maxTime: Zeitlimit (s)
   // Zeitlupe und Schleudern
   slowmo: 0.4, slowIn: 0.35, slowOut: 0.3,   // Weltgeschwindigkeit; Übergänge in Sekunden
   yawMax: 0.6, yawMin: 0.16, swayHz: 1.15,   // Ausschlag um die Hochachse (rad) bei 0 % / kurz vor 100 %, Pendeltakt (Spielzeit)

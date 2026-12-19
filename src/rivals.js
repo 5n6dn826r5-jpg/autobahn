@@ -6,18 +6,18 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261219011620';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261219011620';
-import { loadModel } from './glbcar.js?v=20261219011620';
-import { CARS } from './garage.js?v=20261219011620';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219011620';
-import { selOf } from './save.js?v=20261219011620';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261219011620';
-import { laneX, ROADX } from './world.js?v=20261219011620';
-import { passOf } from './pass.js?v=20261219011620';
-import { TITLES } from './pass-config.js?v=20261219011620';
-import { checkSpecials } from './career.js?v=20261219011620';
-import { burst, reduced } from './passfx.js?v=20261219011620';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261219014634';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261219014634';
+import { loadModel } from './glbcar.js?v=20261219014634';
+import { CARS } from './garage.js?v=20261219014634';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219014634';
+import { selOf } from './save.js?v=20261219014634';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261219014634';
+import { laneX, ROADX } from './world.js?v=20261219014634';
+import { passOf } from './pass.js?v=20261219014634';
+import { TITLES } from './pass-config.js?v=20261219014634';
+import { checkSpecials } from './career.js?v=20261219014634';
+import { burst, reduced } from './passfx.js?v=20261219014634';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) TITLES[`rv_${r.id}`] = r.title;
@@ -165,16 +165,44 @@ export function createRivals(G) {
     const lane = opts.find((l) => !G.traffic.cars.some((e) => Math.abs(e.x - LANES[l]) < 2 && e.z > -90 && e.z < 40));
     if (lane == null) return;
     const car = rivalCar(G.scene, r.car, r.paint, r.boss);
-    run.disc = { r, car, x: LANES[lane], z: 34, v: G.state.speed + kmh(75), t: 0, said: false };
+    const v = G.state.speed + kmh(75);
+    run.disc = { r, car, x: LANES[lane], lane, z: 34, v, vNow: v, t: 0, decT: 0, said: false };
+    G.traffic.blockers = blockerList;                      // Verkehr zieht nicht in ihn hinein
     car.group.position.set(run.disc.x, 0, 34);
     car.group.visible = true;
     G.sound.play('nitro', { gain: 0.4, rate: 0.8 });
   }
   function discoveryTick(dt) {
-    const d = run.disc;
-    d.t += dt;
-    d.z -= (d.v - G.state.speed) * dt;
+    const d = run.disc, len = d.car.len || 4.6, wid = d.car.wid || 1.9, P = G.player;
+    d.t += dt; d.decT -= dt;
+    // Wunschtempo: an dir vorbei. Verkehr vor ihm: in eine freie Nachbarspur ausweichen, sonst dahinter bleiben – nie hindurch
+    let target = Math.max(d.v, G.state.speed + kmh(60));
+    const cur = aheadIn(d.x, d.z, len, wid);
+    const look = Math.max(18, (d.vNow - (cur.e ? cur.e.speed : d.vNow)) * 1.3 + 12);
+    if (cur.e && cur.gap < look) {
+      if (d.decT <= 0) {
+        d.decT = 0.3;
+        let best = null, bs = -1;
+        for (const l of [d.lane - 1, d.lane + 1]) {
+          if (l < 0 || l > 2 || !trafficFree(LANES[l], d.z, Math.min(look, 34) + 6)) continue;
+          const sc = freeAhead(LANES[l], d.z) + Math.random() * 8;
+          if (sc > bs) { bs = sc; best = l; }
+        }
+        if (best != null) d.lane = best;
+      }
+      if (laneOf(d.x) === d.lane && cur.gap < look * 0.6) target = Math.min(target, cur.e.speed + Math.max(0, cur.gap - 6) * 0.9);
+    }
+    d.vNow = d.vNow < target ? Math.min(target, d.vNow + 14 * dt) : Math.max(target, d.vNow - 12 * dt);
+    const dx = Math.max(-6.5 * dt, Math.min(6.5 * dt, LANES[d.lane] - d.x));
+    d.x += dx;
+    d.z -= (d.vNow - G.state.speed) * dt;
+    const hit = unOverlap(d, len, wid);
+    if (hit) { if (hit.side) d.lane = Math.max(0, Math.min(2, laneOf(d.x))); else if (d.z > hit.e.z) d.vNow = Math.min(d.vNow, hit.e.speed); }
+    // auch nicht durch dich: ziehst du in seine Spur, weicht er zur Seite aus
+    const pox = (wid + P.wid) / 2 - Math.abs(d.x - P.x), poz = (len + (P.len || 4.5)) / 2 - Math.abs(d.z);
+    if (pox > 0 && poz > 0) { d.x += (Math.sign(d.x - P.x) || 1) * (pox + 0.05); d.lane = Math.max(0, Math.min(2, laneOf(d.x))); }
     d.car.group.position.set(d.x, 0, d.z);
+    d.car.group.rotation.y = -dx / Math.max(dt, 1e-3) * 0.018;
     if (!d.said && d.z < -6) {
       d.said = true;
       const s = S();
@@ -186,13 +214,25 @@ export function createRivals(G) {
       G.sound.play('record', { gain: 0.8 });
       G.vib([30, 40, 30]);
     }
-    if (d.z < -280 || d.t > 14) endDiscovery(false);
+    // weit vorn im Dunst weg; nach 14 s nur, wenn er nicht mehr im Bild ist (sonst spätestens nach 30 s)
+    if (d.z < -280 || (d.t > 14 && (d.z > 30 || d.z < -170)) || d.t > 30) endDiscovery(false);
   }
   function endDiscovery() {
     const d = run && run.disc;
     if (!d) return;
     G.scene.remove(d.car.group);
     run.disc = null;
+    if (!R) G.traffic.blockers = null;
+  }
+  /** Rivalen (Rennen) und Begegnung als Hindernisse für den Verkehr: { x, z, len, wid, v } */
+  const blk = [];
+  function blockerList() {
+    blk.length = 0;
+    // dieselben Objekte je Auto (die Polizei merkt sich ihr Hindernis über die Objekt-Identität)
+    if (R) for (const a of R.agents) blk.push(Object.assign(a.blk || (a.blk = {}), { x: a.x, z: -(a.d - G.state.distance), len: a.car.len || 4.6, wid: a.car.wid || 1.9, v: a.v, speed: a.v, dir: 1 }));
+    const d = run && run.disc;
+    if (d) blk.push(Object.assign(d.blk || (d.blk = {}), { x: d.x, z: d.z, len: d.car.len || 4.6, wid: d.car.wid || 1.9, v: d.vNow, speed: d.vNow, dir: 1 }));
+    return blk;
   }
 
   // ---------------------------------------------------------------- Sprechblase
@@ -235,6 +275,7 @@ export function createRivals(G) {
     R.agents.push(agentFor(r, r.car, r.paint, pl === 2 ? 1 : lanes[0], r.diff.twins ? 'runner' : 'solo'));
     if (r.car2) R.agents.push(agentFor(r, r.car2, r.paint2, pl === 2 ? 0 : lanes[1], 'blocker'));
     for (const a of R.agents) { a.d = 0; a.v = G.state.speed; a.car.group.visible = true; a.car.group.position.set(a.x, 0, 0); }
+    G.traffic.blockers = blockerList;                      // Verkehr zieht nicht in Rivalen hinein und bremst hinter verunglückten
     // vor dem Start: Verkehr direkt neben/vor euch weg
     for (const e of G.traffic.cars.slice()) if (e.z > -45) { G.traffic.release(e); G.traffic.cars.splice(G.traffic.cars.indexOf(e), 1); }
     G.kv.nextT = Infinity;                                  // Ausbrechen nur in normalen Fahrten
@@ -255,21 +296,45 @@ export function createRivals(G) {
   const errOf = (a) => a.r.diff.err * (R.rev ? RACE.revanche.err : 1);
   const accelOf = (a) => (kmh(100) / a.info.t100) * SPEED.accelFactor * (a.r.diff.accel || 1);
 
-  /** Verkehr in Spur l: nächstes Auto vor z (Abstand > 0) */
-  function aheadIn(x, z, len, skip) {
+  // Hindernisse für Rivalen: Verkehr plus die Streifenwagen einer laufenden Verfolgung (je Bild neu, siehe tick)
+  let OBS = G.traffic.cars;
+  const obsNow = () => (G.police && G.police.active && G.police.units.length ? G.traffic.cars.concat(G.police.units) : G.traffic.cars);
+
+  /** Verkehr vor einem Auto bei x: nächstes Auto vor z (Abstand > 0). Zählt auch Autos, die halb in der Spur sind
+   *  (Spurwechsel) und verunglückte Autos (stehen bald), nicht die Gegenfahrbahn. Streifenwagen zählen mit. */
+  function aheadIn(x, z, len, wid = 1.9) {
     let best = null, gap = Infinity;
-    for (const e of G.traffic.cars) {
-      if (e === skip || e.hit || Math.abs(e.x - x) > 1.7) continue;
+    for (const e of OBS) {
+      if (e.dir === -1 || Math.abs(e.x - x) > (e.wid + wid) / 2 + 0.15) continue;
       const g = z - e.z - (e.len + len) / 2;
       if (g > -1.5 && g < gap) { gap = g; best = e; }
     }
     return { e: best, gap };
   }
-  function laneFree(a, x, z, look) {
-    for (const e of G.traffic.cars) if (Math.abs(e.x - x) < 1.9 && e.z > z - look && e.z < z + 7) return false;
+  /** Spur bei x frei von Verkehr und Spieler (vor dir bis look, neben/hinter dir 7 m) */
+  function trafficFree(x, z, look) {
+    for (const e of OBS) if (e.dir !== -1 && Math.abs(e.x - x) < 1.9 && e.z > z - look && e.z < z + 7) return false;
     if (Math.abs(G.player.x - x) < 1.9 && z > -9 && z < look) return false;          // Spieler (z = 0)
+    return true;
+  }
+  function laneFree(a, x, z, look) {
+    if (!trafficFree(x, z, look)) return false;
     for (const b of R.agents) if (b !== a && !b.crashed && Math.abs(b.x - x) < 1.9 && Math.abs(-(b.d - G.state.distance) - z) < 10) return false;
     return true;
+  }
+  /** Sicherheitsnetz: ein Rivale fährt nie sichtbar durch ein NPC-Auto. Deutliche Überlappung sofort auflösen –
+   *  seitlich zurück in die eigene Spur oder hinter (vor) das Auto, je nachdem, was weniger verschiebt.
+   *  o = { x, z }; gibt das Auto zurück (oder null) und meldet, ob längs aufgelöst wurde. */
+  function unOverlap(o, len, wid) {
+    for (const e of OBS) {
+      if (e.dir === -1) continue;
+      const ox = (wid + e.wid) / 2 - Math.abs(o.x - e.x), oz = (len + e.len) / 2 - Math.abs(o.z - e.z);
+      if (ox <= 0.05 || oz <= 0.05) continue;
+      if (ox < oz && !e.hit) { o.x += (Math.sign(o.x - e.x) || 1) * (ox + 0.05); return { e, side: true }; }
+      o.z = o.z >= e.z ? e.z + (e.len + len) / 2 + 0.05 : e.z - (e.len + len) / 2 - 0.05;
+      return { e, side: false };
+    }
+    return null;
   }
   function freeAhead(x, z) { const r = aheadIn(x, z, 4.6); return Math.min(220, r.gap); }
 
@@ -280,6 +345,8 @@ export function createRivals(G) {
       a.v = Math.max(0, a.v - 22 * dt);
       a.spin += dt * 4 * Math.max(0.2, a.v / 40);
       a.d += a.v * dt;
+      const oc = { x: a.x, z: -(a.d - st.distance) };       // rutscht nicht durch andere Autos
+      if (oc.z > -320 && oc.z < 40) { const hit = unOverlap(oc, a.car.len || 4.6, a.car.wid || 1.9); if (hit) { a.x = oc.x; a.d = st.distance - oc.z; if (!hit.side) a.v = Math.min(a.v, hit.e.speed); } }
       a.car.group.position.set(a.x, 0, -(a.d - st.distance));
       a.car.group.rotation.y = a.spin;
       a.car.group.visible = a.car.group.position.z < 40;
@@ -292,7 +359,7 @@ export function createRivals(G) {
     if (z > 0 && Math.abs(a.x - P.x) < 1.4 && z - len > RACE.draftGap[0] && z < RACE.draftGap[1]) target += kmh(RACE.draftKmh);
     const inView = z > -300 && z < 26;
     if (inView) {
-      const cur = aheadIn(a.x, z, len);
+      const cur = aheadIn(a.x, z, len, a.car.wid || 1.9);
       const closing = a.v - (cur.e ? cur.e.speed : a.v);
       const look = Math.max(16, closing * (r.diff.react + 1.1) + 10);
       if (cur.e && cur.gap < look) {
@@ -364,6 +431,15 @@ export function createRivals(G) {
     const lat = (r.diff.react < 0.4 ? 7.5 : 6) * dt;
     const dx = Math.max(-lat, Math.min(lat, tx - a.x));
     a.x += dx;
+    // nie durch ein NPC-Auto (zieht es in seine Spur oder wechselt er in eine besetzte): auflösen, Spurwechsel abbrechen
+    if (z > -320 && z < 40) {
+      const o = { x: a.x, z: -(a.d - st.distance) };
+      const hit = unOverlap(o, len, a.car.wid || 1.9);
+      if (hit) {
+        if (hit.side) { a.x = o.x; a.tlane = laneOf(a.x); }
+        else { a.d = st.distance - o.z; if (o.z > hit.e.z) a.v = Math.min(a.v, hit.e.speed); }
+      }
+    }
     const nz = -(a.d - st.distance);
     a.car.group.position.set(a.x, 0, nz);
     a.car.group.rotation.y = -dx / Math.max(dt, 1e-3) * 0.018;
@@ -457,21 +533,22 @@ export function createRivals(G) {
       setTimeout(() => endRace(), 1700);
     }
   }
-  /** Crash des Spielers im Rennen = Niederlage (kein Rundenende mit Wertung) */
-  function onPlayerEnd() {
+  /** Crash des Spielers im Rennen = Niederlage (kein Rundenende mit Wertung); why: 'crash' | 'polizei' (angehalten) */
+  function onPlayerEnd(why = 'crash') {
     if (!R || R.over) return !!R;
-    R.over = 'loss'; R.margin = null; R.crash = true;
+    R.over = 'loss'; R.margin = null; R.crash = true; R.caught = why === 'polizei';
     dom.raceHide();
     setTimeout(() => endRace(), 1700);
     return true;
   }
   function endRace() {
     if (!R) return;
-    const res = { r: R.r, rev: R.rev, win: R.over === 'win', margin: R.margin, crash: !!R.crash };
+    const res = { r: R.r, rev: R.rev, win: R.over === 'win', margin: R.margin, crash: !!R.crash, caught: !!R.caught };
     window.__rvLast = { margin: R.margin, t: R.t, lost: R.agents.map((a) => +(a.lost || 0).toFixed(2)), d: R.agents.map((a) => Math.round(a.d)), D: R.D };
     if (res.win) res.reward = grant(R.r, R.rev);
     for (const a of R.agents) G.scene.remove(a.car.group);
     G.scene.remove(R.finishGrp);
+    G.traffic.blockers = null;
     if (R.r.night) G.weather.force = null;
     R = null;
     dom.bubble(null); bub = null;
@@ -554,11 +631,12 @@ export function createRivals(G) {
 
   return {
     get race() { return R; },
+    get discovery() { return run ? run.disc : null; },      // nur lesen (Tests: Begegnung in normalen Fahrten)
     get raceActive() { return !!R; },
     get allowPolice() { return !!(R && R.allowPolice); },
     get raceNitro() { return R ? R.nitro : 0; },
     progressOverride,
-    tick(dt) { if (R) raceTick(dt); else normalTick(dt); bubbleTick(dt); },
+    tick(dt) { OBS = obsNow(); if (R) raceTick(dt); else normalTick(dt); bubbleTick(dt); },
     onAction, normalStart, normalEnd, raceBegin, onPlayerEnd, camera, playerDraft, useNitro,
     stopNormal() { if (run && run.disc) endDiscovery(); run = null; },
     dom,

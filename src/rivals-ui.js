@@ -1,8 +1,8 @@
 // HIGHWAY OVERDOSE – Rivalen-Seite (Steckbriefe), Vorstellung des Leihwagens, Sieg-/Niederlage-Karte.
-import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261219011620';
-import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261219011620';
-import { CARS } from './garage.js?v=20261219011620';
-import { countUp, burst, reduced } from './passfx.js?v=20261219011620';
+import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261219014634';
+import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261219014634';
+import { CARS } from './garage.js?v=20261219014634';
+import { countUp, burst, reduced } from './passfx.js?v=20261219014634';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
@@ -139,7 +139,7 @@ export function createRivalsUI(h) {
       });
     } else {
       const close1 = res.margin != null && res.margin < RACE.closeLoss;
-      modal(`<div class="rv-res loss"><p class="rv-k">${res.crash ? 'Crash – Rennen verloren' : 'Rennen verloren'} · Platz ${r.place}</p>
+      modal(`<div class="rv-res loss"><p class="rv-k">${res.caught ? 'Angehalten – Rennen verloren' : res.crash ? 'Crash – Rennen verloren' : 'Rennen verloren'} · Platz ${r.place}</p>
           ${close1 ? `<p class="rv-close">Nur ${res.margin.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s!</p>` : ''}
           <div class="rv-cardbig">${img(r.car, r.boss && !isWon(save, r.id) ? 'sil' : '')}<h2>${esc(r.boss && !isWon(save, r.id) ? '???' : r.name)}</h2></div>
           <p class="rv-quote">„${esc(r.say.lose)}“</p>

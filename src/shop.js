@@ -2,12 +2,12 @@
 // Preise und Mengen: shop/katalog.json (zentral) → Server-Katalog. Hier nur Anzeige und Ablauf.
 // Sicherheit: Der Server prüft jeden Kauf beim Zahlungsanbieter und bucht Ausgaben in einer Transaktion.
 // Münzen und Pass-XP kommen als Gutschriften mit fester ID; jede wird genau einmal in den Spielstand übernommen.
-import { SHOP_FALLBACK } from './shop-katalog.js?v=20261219011620';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261219011620';
-import * as acc from './account.js?v=20261219011620';
-import { passOf, seasonInfo, levelOf } from './pass.js?v=20261219011620';
-import { PASS } from './pass-config.js?v=20261219011620';
-import { writeSave } from './save.js?v=20261219011620';
+import { SHOP_FALLBACK } from './shop-katalog.js?v=20261219014634';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261219014634';
+import * as acc from './account.js?v=20261219014634';
+import { passOf, seasonInfo, levelOf } from './pass.js?v=20261219014634';
+import { PASS } from './pass-config.js?v=20261219014634';
+import { writeSave } from './save.js?v=20261219014634';
 
 const ua = navigator.userAgent;
 /** In einer Store-App (Capacitor-Hülle)? Dann nie auf die Website oder Webpreise verweisen. */

@@ -1,11 +1,11 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar } from './cars.js?v=20261219011620';
-import { damageCar, repairCar } from './damage.js?v=20261219011620';
-import { RAIL_INNER, laneX } from './world.js?v=20261219011620';
-import { vfOf } from './ghost.js?v=20261219011620';
-import { KONTROLLVERLUST } from './config.js?v=20261219011620';
+import { buildCar } from './cars.js?v=20261219014634';
+import { damageCar, repairCar } from './damage.js?v=20261219014634';
+import { RAIL_INNER, laneX } from './world.js?v=20261219014634';
+import { vfOf } from './ghost.js?v=20261219014634';
+import { KONTROLLVERLUST } from './config.js?v=20261219014634';
 
 const KV_GAP = KONTROLLVERLUST.policeGap;
 
@@ -14,7 +14,7 @@ const BLUE_OFF = new THREE.MeshStandardMaterial({ color: 0x0d2a66, roughness: 0.
 const STRIPE = new THREE.MeshStandardMaterial({ color: 0x1546a8, roughness: 0.35, metalness: 0.3 });
 const BAR = new THREE.MeshStandardMaterial({ color: 0x1b1d22, roughness: 0.4 });
 
-function buildPoliceCar() {
+export function buildPoliceCar() {
   const car = buildCar('kombi', 0xe9ebee);
   const W = car.wid, L = car.len;
   // blaue Streifen an den Seiten
@@ -57,6 +57,16 @@ function buildPoliceCar() {
   halo.position.set(0, 1.66, -0.1);
   car.body.add(halo);
   return { car, lights, light, halo };
+}
+
+/** Blaulicht eines Streifenwagens setzen (flash 0/1: welche Seite leuchtet; on = false: aus) */
+export function policeLights(p, flash, on = true) {
+  p.lights[0].material = on && flash ? BLUE_ON : BLUE_OFF;
+  p.lights[1].material = on && !flash ? BLUE_ON : BLUE_OFF;
+  p.light.material.opacity = on ? (flash ? 0.34 : 0.16) : 0;
+  p.light.position.x = flash ? -0.6 : 0.6;
+  p.halo.material.opacity = on ? (flash ? 0.9 : 0.35) : 0;
+  p.halo.position.x = flash ? -0.32 : 0.32;
 }
 
 const GLOW_GEO = new THREE.PlaneGeometry(9, 12);
@@ -129,7 +139,8 @@ export class Police {
   /** nächstes Fahrzeug im Weg (vor dem Streifenwagen, in seiner Spur) */
   obstacle(u, traffic, x, look) {
     let best = null, bestGap = look;
-    for (const e of traffic.cars) {
+    // auch Rivalen und Stehendes auf dem Standstreifen: die Polizei fährt herum statt hindurch
+    for (const e of this.obs || traffic.cars) {
       if (e.z > u.z) continue;
       const gap = (u.z - u.len / 2) - (e.z + e.len / 2);
       if (gap < -0.5 || gap > bestGap) continue;
@@ -139,7 +150,7 @@ export class Police {
   }
 
   laneClear(u, traffic, x, look) {
-    for (const e of traffic.cars) {
+    for (const e of this.obs || traffic.cars) {
       if (e.z > u.z + u.len) continue;
       const gap = (u.z - u.len / 2) - (e.z + e.len / 2);
       if (gap > look) continue;
@@ -154,7 +165,12 @@ export class Police {
   update(dt, ctx) {
     if (!this.active) return [];
     const ev = [];
-    const { player, traffic, playerSpeed, time, hold } = ctx;
+    const { player, traffic, playerSpeed, time, hold, statics } = ctx;
+    // Hindernisse: Verkehr, Rivalen (Rennen, Begegnung) und Stehendes auf dem Standstreifen (Pannenautos,
+    // Blitzer, Kontrollen). Rivalen weicht die Polizei nur aus, in Stehendes und Verkehr kann sie krachen.
+    const still = statics && statics.length ? statics : null;
+    this.hitList = still ? traffic.cars.concat(still) : traffic.cars;
+    this.obs = traffic.blk && traffic.blk.length ? this.hitList.concat(traffic.blk) : this.hitList;
     // Kontrollverlust: Verfolgung läuft weiter (Blaulicht, Sirene, folgt dir), aber mit Abstand und ohne Zugriff;
     // die 30 s laufen so lange nicht weiter
     if (!hold) this.t += dt;
@@ -238,8 +254,8 @@ export class Police {
         // erwischt
         if (hold && gapToPlayer < 10) u.speed = Math.min(u.speed, playerSpeed - 3);
         else if (!hold && gapToPlayer < 0.2 && Math.abs(u.x - player.x) < (u.wid + player.wid) / 2 * 0.9) ev.push({ type: 'caught' });
-        // in ein anderes Auto gekracht
-        for (const e of traffic.cars) {
+        // in ein anderes Auto (oder etwas Stehendes auf dem Standstreifen) gekracht
+        for (const e of this.hitList || traffic.cars) {
           if (Math.abs(e.z - u.z) < (e.len + u.len) / 2 * 0.92 && Math.abs(e.x - u.x) < (e.wid + u.wid) / 2 * 0.86) {
             u.crashed = true;
             const vr = u.speed - vfOf(e);

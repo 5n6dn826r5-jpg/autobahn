@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Spontane Spurwechsel und Drängler werden vorher mit einer kleinen Wegsuche geprüft (passable):
 // sie dürfen nur ziehen, wenn du danach noch einen Weg hast.
-import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261219011620';
-import { randomPlate } from './plates.js?v=20261219011620';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261219011620';
-import { repairCar } from './damage.js?v=20261219011620';
-import { laneX } from './world.js?v=20261219011620';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261219011620';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261219011620';
+import { ROAD, TRAFFIC, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261219014634';
+import { randomPlate } from './plates.js?v=20261219014634';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261219014634';
+import { repairCar } from './damage.js?v=20261219014634';
+import { laneX } from './world.js?v=20261219014634';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261219014634';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261219014634';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -37,6 +37,8 @@ export class Traffic {
     this.ghost = new GhostSpawner(this);
     this.rnd = Math.random;     // Spawnen: im 1v1 gemeinsamer Zufall (gleicher Verkehr für beide)
     this.rnd2 = Math.random;    // Spurwechsel/Drängler: eigener Strom, damit das Spawnen gleich bleibt
+    this.blockers = null;       // Rivalen (Rennen, Begegnung): () => [{ x, z, len, wid, v }] – Verkehr zieht nicht in sie hinein
+    this.blk = null;
     for (const t of new Set(TRAFFIC_TYPES)) {
       const list = [];
       for (let i = 0; i < 6; i++) {
@@ -275,7 +277,27 @@ export class Traffic {
     }
   }
 
+  /** Rivale in dieser Spur nahe z? (nur wenn Rivalen fahren) */
+  blockedAt(lane, z, len, margin) {
+    if (!this.blk) return false;
+    const lx = laneX(lane);
+    for (const b of this.blk) if (Math.abs(b.x - lx) < (b.wid + 1.9) / 2 + 0.2 && Math.abs(b.z - z) < (b.len + len) / 2 + margin) return true;
+    return false;
+  }
+
+  /** schneller Rivale von hinten in dieser Spur, der in ~1,2 s neben e wäre */
+  rivalComing(lane, e) {
+    if (!this.blk) return false;
+    const lx = laneX(lane);
+    for (const b of this.blk) {
+      if (Math.abs(b.x - lx) >= (b.wid + 1.9) / 2 + 0.2 || b.z <= e.z) continue;
+      if (b.z - e.z < (b.len + e.len) / 2 + Math.max(3, (b.v - e.speed) * 1.2)) return true;
+    }
+    return false;
+  }
+
   laneFree(lane, z, len, self, margin = 8) {
+    if (this.blockedAt(lane, z, len, margin)) return false;
     for (const o of this.cars) {
       if (o === self) continue;
       const moving = o.changer && (o.changer.state === 'blink' || o.changer.state === 'move');
@@ -288,6 +310,7 @@ export class Traffic {
 
   /** keine Fahrzeuge in dieser Spur zwischen zMin und zMax (z negativ = vor dir) */
   laneClear(lane, zMin, zMax, self) {
+    if (this.blk) for (const b of this.blk) if (Math.abs(b.x - laneX(lane)) < (b.wid + 1.9) / 2 + 0.2 && b.z + b.len / 2 > zMin && b.z - b.len / 2 < zMax) return false;
     for (const o of this.cars) {
       if (o === self) continue;
       const moving = o.changer && (o.changer.state === 'blink' || o.changer.state === 'move');
@@ -431,6 +454,7 @@ export class Traffic {
   update(dt, ctx) {
     const ev = [];
     const ps = ctx.playerSpeed;
+    this.blk = this.blockers ? this.blockers() : null;
     const rel = ps - this.speed;
     ctx.rel = rel;
     this.lastRowZ += rel * dt;
@@ -529,7 +553,10 @@ export class Traffic {
               vx = (nx - e.x) / Math.max(dt, 1e-4);
               e.x = nx;
             }
-            if (c.t > bt) {
+            if (c.t > bt && (this.blockedAt(c.to, e.z, e.len, 3) || this.rivalComing(c.to, e))) {
+              // Rivale neben ihm in der Zielspur: weiterblinken und warten, nach 1,5 s aufgeben – nie in ihn hinein
+              if (c.t > bt + 1.5) { c.state = 'done'; setBlinker(e.car, null, false); }
+            } else if (c.t > bt) {
               // bist du schon in seine Spur ausgewichen, bleibt er manchmal einfach drin (antäuschen)
               if (c.sab && pLane === c.from && e.z < -(Math.max(rel, 6) * 1.1 + 12) && this.rnd2() < 0.6) { c.state = 'back'; c.t = 0; c.x0 = e.x; }
               else { c.state = 'move'; c.t = 0; c.x0 = e.x; }
@@ -599,7 +626,22 @@ export class Traffic {
           const g = e.z - o.z - (e.len + o.len) / 2;
           if (g < gap) { gap = g; lead = o; }
         }
+        // Rivale vor ihm (z. B. nach einem Crash): wie ein Vordermann behandeln und wenn möglich vorbeiziehen
+        let blkLead = false;
+        if (this.blk) for (const b of this.blk) {
+          if (b.z >= e.z || Math.abs(b.x - e.x) > (b.wid + e.wid) / 2 + 0.1) continue;
+          const g = e.z - b.z - (e.len + b.len) / 2;
+          if (g < gap) { gap = g; lead = { speed: b.v }; blkLead = true; }
+        }
         if (lead && e.speed > lead.speed && gap < 40) e.speed = Math.max(lead.speed, Math.min(e.speed, lead.speed + (e.speed - lead.speed) * Math.max(0, (gap - 6) / 34)));
+        if (blkLead && gap < 30 && lead.speed < e.speed * 0.6 + 2 && (!e.changer || e.changer.state === 'done') && !e.exiting && !e.dodge) {
+          for (const d of [-1, 1]) {
+            const to = e.lane + d;
+            if (to < 0 || to >= ROAD.lanes || !this.laneFree(to, e.z, e.len, e, 10)) continue;
+            e.changer = { to, from: e.lane, state: 'blink', t: 0, blinkT: 0.6, moveT: 1.4 };
+            break;
+          }
+        }
       }
       e.z += (ps - vfOf(e)) * dt;
       e.car.group.position.set(e.x, 0, e.z);

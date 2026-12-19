@@ -1,20 +1,28 @@
-// HIGHWAY OVERDOSE – Ereignisse auf dem Standstreifen: mobiler Blitzer und Pannenautos.
-// Beide blockieren den Standstreifen (Kollision wie bei Baustellen), die drei Fahrspuren bleiben frei.
+// HIGHWAY OVERDOSE – Ereignisse auf dem Standstreifen: mobiler Blitzer, Pannenautos und Polizeikontrollen.
+// Alle blockieren den Standstreifen (Kollision wie bei Baustellen), die drei Fahrspuren bleiben frei.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (wie features.js).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261219011620';
-import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261219011620';
-import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261219011620';
-import { damageCar } from './damage.js?v=20261219011620';
-import { DECEL_START } from './features.js?v=20261219011620';
+import { ROADX } from './world.js?v=20261219014634';
+import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261219014634';
+import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261219014634';
+import { damageCar, repairCar } from './damage.js?v=20261219014634';
+import { DECEL_START } from './features.js?v=20261219014634';
+import { buildPoliceCar, policeLights } from './police.js?v=20261219014634';
 
 const { HALF } = ROADX;
+const CONTROL_BACK = 12;     // m: so weit reicht eine Kontrolle hinter das angehaltene Auto (Streifenwagen), Schätzwert vor dem Aufbau
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const weighted = (obj) => {
   let x = Math.random() * Object.values(obj).reduce((a, b) => a + b, 0);
   for (const [k, w] of Object.entries(obj)) { x -= w; if (x <= 0) return k; }
   return Object.keys(obj)[0];
 };
+/** eigene Teile eines Standstreifen-Autos freigeben (Kennzeichen-Texturen, Kopien der Form); gemeinsame Formen bleiben */
+function freeCar(car) {
+  repairCar(car);
+  const pl = car.plate;
+  for (const s of pl ? [pl.rear, pl.front] : []) if (s) { s.tex.dispose(); s.mesh.material.dispose(); }
+}
 
 // weicher runder Lichtfleck für Blitz und Lichtschein
 function glowTexture() {
@@ -38,6 +46,8 @@ export class ShoulderEvents {
     this.list = [];
     this.nextR = Infinity;
     this.running = false;
+    this.polPool = [];          // Streifenwagen der Kontrollen: werden wiederverwendet
+    this.obs = [];              // Stehendes für die Polizei-Verfolgung (obstacles)
     const glow = glowTexture();
     this.mats = {
       trailer: new THREE.MeshStandardMaterial({ color: 0x2b2e34, roughness: 0.55, metalness: 0.25 }),
@@ -91,7 +101,17 @@ export class ShoulderEvents {
   drop(e) {
     if (e.group) this.scene.remove(e.group);
     if (e.tri) this.scene.remove(e.tri);
-    e.group = null; e.tri = null;
+    if (e.pol) {
+      // Streifenwagen zurück in den Vorrat (heil, Blaulicht aus)
+      e.pol.car.group.parent?.remove(e.pol.car.group);
+      repairCar(e.pol.car);
+      policeLights(e.pol, 0, false);
+      this.polPool.push(e.pol);
+      e.pol = null;
+    }
+    if (e.car) { freeCar(e.car); e.car = null; }
+    if (e.fx) { e.fx.flare.material.dispose(); e.fx.pool.material.dispose(); e.fx = null; }
+    e.group = null; e.tri = null; e.parts = null;
   }
 
   /** Kontrollverlust: Blitzer und Pannenautos im Bereich [from, to] (Streckenmeter) entfernen; unbuiltOnly: nur noch nicht sichtbare */
@@ -121,13 +141,13 @@ export class ShoulderEvents {
     return 0;
   }
 
-  /** neues Ereignis an Streckenmeter r (kind: 'blitzer' | 'panne'; variant für Pannenautos) */
+  /** neues Ereignis an Streckenmeter r (kind: 'blitzer' | 'panne' | 'kontrolle'; variant für Pannenautos) */
   spawn(kind, r, variant, speed = 40) {
     const e = { kind, r, group: null, tri: null, done: false, t: 0 };
     if (kind === 'panne') {
       e.variant = variant || weighted(SE.variants);
       e.triD = Math.min(SE.triangleMax, Math.max(SE.triangle, speed * SE.triangleSec));
-    }
+    } else if (kind === 'kontrolle') e.triD = CONTROL_BACK;   // Streifenwagen steht hinter dem angehaltenen Auto
     this.list.push(e);
     this.features.reserved = this.list.map((x) => this.span(x));
     return e;
@@ -137,7 +157,7 @@ export class ShoulderEvents {
     while (this.running && rP + SE.planAhead > this.nextR) {
       let r = Math.max(this.nextR, rP + SE.minAhead);
       const kind = weighted(SE.share);
-      const back = kind === 'panne' ? SE.triangleMax + 15 : 15;
+      const back = (kind === 'panne' ? SE.triangleMax : kind === 'kontrolle' ? CONTROL_BACK : 0) + 15;
       for (let i = 0; i < 8; i++) {
         const until = this.blockedUntil(r - back, r + 15);
         if (!until) break;
@@ -183,7 +203,7 @@ export class ShoulderEvents {
     g.add(flare, pool);
     e.fx = { lens, flashWin, flare, pool };
     e.x = HALF + 0.45 + 0.8;
-    e.box = { hw: 0.85, hl: 1.25 };
+    e.parts = [{ dr: 0, x: e.x, hw: 0.85, hl: 1.25 }];
     g.position.x = e.x;
     return g;
   }
@@ -194,7 +214,7 @@ export class ShoulderEvents {
     car.group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     e.car = car;
     e.x = HALF + 0.45 + car.wid / 2 + Math.random() * 0.25;
-    e.box = { hw: car.wid / 2, hl: car.len / 2 };
+    e.parts = [{ dr: 0, x: e.x, hw: car.wid / 2, hl: car.len / 2, car }];
     const L = car.len, W = car.wid;
     if (e.variant === 'reifen') this.flatTire(car, Math.random() < 0.6);
     else if (e.variant === 'unfall') {
@@ -246,8 +266,35 @@ export class ShoulderEvents {
     return g;
   }
 
+  /** Polizeikontrolle: angehaltenes Auto (Warnblinker) vorn, Streifenwagen mit Blaulicht dahinter (zum Spieler hin) */
+  buildKontrolle(e) {
+    const g = new THREE.Group();
+    const car = buildCar(pick(TRAFFIC_TYPES), pick(TRAFFIC_COLORS), { code: true });
+    const pol = this.polPool.pop() || buildPoliceCar();
+    pol.car.group.visible = true;
+    e.car = car;
+    e.pol = pol;
+    const xCar = HALF + 0.45 + car.wid / 2 + Math.random() * 0.2;
+    const xPol = HALF + 0.35 + pol.car.wid / 2 + Math.random() * 0.15;    // Streifenwagen etwas weiter links: schirmt ab
+    const dz = car.len / 2 + SE.controlGap + pol.car.len / 2;
+    car.group.position.set(xCar, 0, 0);
+    car.group.rotation.set(0, (Math.random() - 0.5) * 0.04, 0);
+    pol.car.group.position.set(xPol, 0, dz);
+    pol.car.group.rotation.set(0, (Math.random() - 0.5) * 0.04, 0);
+    g.add(car.group, pol.car.group);
+    e.x = xCar;
+    e.triD = dz + pol.car.len / 2 + 1;
+    e.parts = [
+      { dr: 0, x: xCar, hw: car.wid / 2, hl: car.len / 2, car },
+      { dr: -dz, x: xPol, hw: pol.car.wid / 2, hl: pol.car.len / 2, car: pol.car },
+    ];
+    setHazard(car, true);
+    policeLights(pol, 0);
+    return g;
+  }
+
   build(e) {
-    e.group = e.kind === 'blitzer' ? this.buildBlitzer(e) : this.buildPanne(e);
+    e.group = e.kind === 'blitzer' ? this.buildBlitzer(e) : e.kind === 'kontrolle' ? this.buildKontrolle(e) : this.buildPanne(e);
     this.scene.add(e.group);
     if (e.kind === 'panne') {
       e.tri = this.buildTriangle();
@@ -327,6 +374,12 @@ export class ShoulderEvents {
           if (on !== e.blink) { e.blink = on; setHazard(e.car, on); }
         }
         if (z > -420 && z < 30) this.effects(e, dt, z);
+      } else if (e.kind === 'kontrolle') {
+        // angehaltenes Auto mit Warnblinker, Streifenwagen mit Blaulicht im Wechsel (wie bei der Verfolgung)
+        const per = 1 / KONTROLLVERLUST.hazardHz, on = ((t + e.r * 0.013) % per) < per * 0.55;
+        if (on !== e.blink) { e.blink = on; setHazard(e.car, on); }
+        const flash = Math.floor(t * 7 + e.r * 0.37) % 2;
+        if (flash !== e.flash) { e.flash = flash; policeLights(e.pol, flash); }
       } else {
         // Messlinie quer über alle Spuren kurz vor dem Gerät: einmal messen, einmal blitzen (Kamera schaut den Autos entgegen)
         if (!e.done && rP >= e.r - SE.radarLine) {
@@ -355,18 +408,37 @@ export class ShoulderEvents {
     return out;
   }
 
-  /** Berührt dein Auto den Blitzer oder ein Pannenauto? (Kasten wie bei Baustellen) */
+  /** Berührt dein Auto den Blitzer, ein Pannenauto oder eine Kontrolle? (Kasten wie bei Baustellen) → { kind, x } */
   hits(rP, px, hw, hl) {
     for (const e of this.list) {
-      if (!e.group || !e.box) continue;
-      if (Math.abs(e.r - rP) < hl + e.box.hl && Math.abs(e.x - px) < hw + e.box.hw) return e;
+      if (!e.group || !e.parts) continue;
+      for (const b of e.parts) {
+        if (Math.abs(e.r + b.dr - rP) < hl + b.hl && Math.abs(b.x - px) < hw + b.hw) return { kind: e.kind, x: b.x };
+      }
     }
     return null;
   }
 
+  /** Stehendes in Sichtweite für die Polizei-Verfolgung: { x, z, len, wid, speed: 0, still: true, car } (Liste wird wiederverwendet) */
+  obstacles(rP) {
+    const out = this.obs;
+    out.length = 0;
+    for (const e of this.list) {
+      if (!e.group || !e.parts) continue;
+      for (const b of e.parts) {
+        const z = rP - (e.r + b.dr);
+        if (z < -320 || z > 200) continue;
+        const o = b.o || (b.o = { x: 0, z: 0, len: 0, wid: 0, speed: 0, still: true, car: b.car || null });
+        o.x = b.x; o.z = z; o.len = b.hl * 2; o.wid = b.hw * 2;
+        out.push(o);
+      }
+    }
+    return out;
+  }
+
   /** einmal alles sichtbar aufbauen (Shader vorab übersetzen); gibt die Aufräum-Funktion zurück */
   warm(z = -30) {
-    const tmp = [this.spawnTemp('blitzer'), this.spawnTemp('panne', 'brand')];
+    const tmp = [this.spawnTemp('blitzer'), this.spawnTemp('panne', 'brand'), this.spawnTemp('kontrolle')];
     for (const e of tmp) {
       this.build(e);
       e.group.position.z = z;
