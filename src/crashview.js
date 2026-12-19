@@ -1,3 +1,4 @@
+import { walletHTML, paintWallets } from './wallet.js?v=20261219223534';
 /* Highway Overdose – Crash- und Ergebnisansicht (Vorlage HO-Crash-Redesign, vorlage/crash.mjs).
    Rein darstellend: Anzeigen, Details öffnen/schließen und Neuzeichnen buchen nichts.
    Eine Instanz pro Bühne. Aktionen kommen als Handler von außen (next | resume | finish | double). */
@@ -41,7 +42,7 @@ function frame(d){
  const rank=d.ranked?'<section class="ranking">'+pic('flag')+'<div class="ranktitle"><b>Bestenliste</b><small>Bis zur Rettung</small></div><div class="rankno"><span data-fit>'+num(d.ranked.score)+' Pkt.</span><small>'+km(d.ranked.meters)+'</small></div></section>'
   :d.excluded?'<section class="ranking off">'+pic('flag')+'<div class="ranktitle"><b>Bestenliste</b><small>'+esc(d.excluded)+'</small></div></section>':''
  const rewards=(d.coins!=null?prize('hcoin','+'+num(d.coins),'Münzen'):'')+(d.xp!=null?prize('xp','+'+num(d.xp)+' XP','Battle Pass'):'')+(d.diamonds>0?prize('diamond','+'+num(d.diamonds),d.diamonds===1?'Diamant':'Diamanten'):'')
- const out=rank+(rewards?'<section><h2 class="heading">Belohnungen</h2><div class="awards">'+rewards+'</div>'+(d.double?'<button class="adbl" data-act="double">'+pic('play')+'<span>Münzen verdoppeln</span><small>Video</small></button>':'')+'</section>':'')+
+ const out='<div class="cwal">'+walletHTML({locked:true})+'</div>'+rank+(rewards?'<section><h2 class="heading">Belohnungen</h2><div class="awards">'+rewards+'</div>'+(d.double?'<button class="adbl" data-act="double">'+pic('play')+'<span>Münzen verdoppeln</span><small>Video</small></button>':'')+'</section>':'')+
   '<button class="details" data-act="details" aria-haspopup="dialog">'+pic('bars')+'Rundendetails'+pic('arr')+'</button>'
  const revive='<section class="life"><div class="lifeart">'+gem('heart')+'</div><h2>Zurück ins Rennen?</h2><p>Fahre mit '+num(d.score)+' Punkten weiter. Für die Bestenliste zählt nur die Fahrt bis hierher.</p></section>'
  const video='<section class="life ad-copy"><div class="ad-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M47 13A25 25 0 1 1 15 14L21 10M9 8l13 1-1 13"/><path fill="currentColor" stroke="none" d="M26 20L46 32 26 44Z"/></svg></div><h2>Weiterfahren?</h2><p>Sieh dir ein Werbevideo vollständig an und fahre mit <strong>'+num(d.score)+' Punkten</strong> weiter.</p></section>'
@@ -111,7 +112,7 @@ export function createCrashView(host){
   total=num(data.score)
   const id=++token
   handlers=callbacks;offer=data.offerHeart?'heart':data.offerVideo?'video':false;busy=false
-  el.innerHTML=frame(data)
+  el.innerHTML=frame(data);requestAnimationFrame(()=>paintWallets(el))
   el.hidden=false
   opened=performance.now()
   el.focus({preventScroll:true})

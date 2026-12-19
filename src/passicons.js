@@ -148,10 +148,10 @@ export function rewardArt(r, o) {
 /** kurze Beschreibung für die Detailansicht */
 export function rewardInfo(r) {
   if (r.t === 'multi') return r.list.map(rewardInfo).join(' ');
-  if (r.t === 'boost') { const b = BOOSTS[r.k]; return `${b.desc}.${b.unfair ? ' Geboostete Fahrten zählen nicht für die Bestenliste.' : ''} Aktivieren unten unter „Boosts“.`; }
+  if (r.t === 'boost') { const b = BOOSTS[r.k]; return `${b.desc}.${b.unfair ? ' Geboostete Fahrten zählen nicht für die Bestenliste.' : ''} Aktivieren im Pass-Reiter „Boosts“.`; }
   if (r.t === 'cr') return `${r.n.toLocaleString('de-DE')} Münzen sofort aufs Konto.`;
   if (r.t === 'car') return 'Das Auto kommt direkt in deine Garage, inklusive Tuning und Optik.';
-  if (r.t === 'title') return 'Erscheint auf deiner Profilkarte unter deinem Namen. Auswahl unten unter „Titel“.';
+  if (r.t === 'title') return 'Erscheint auf deiner Profilkarte unter deinem Namen. Auswahl im Pass-Reiter „Titel“.';
   if (r.t === 'banner') return 'Hintergrund deiner Profilkarte und deines Eintrags in der Bestenliste.';
   if (r.t === 'frame') return 'Rahmen um dein Profilbild – im Profil und in der Bestenliste.';
   const k = r.k || '';

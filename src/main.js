@@ -1,4 +1,5 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
+import { walletHTML, paintWallets } from './wallet.js?v=20261219223534';
 import { needsSetup, ensureIdentity } from './profile.js?v=20261219223534';
 import * as THREE from 'three';
 import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, kmh, paceKmh } from './config.js?v=20261219223534';
@@ -734,7 +735,9 @@ function pauseRun() {
   silenceLoops();
   syncPauseSettings();
   $('#pausestat').textContent = `${score.format()} Punkte · ${fmtKm(state.distance)} km`;
+  if (!pauseEl.querySelector('[data-wallet]')) $('#pausestat').insertAdjacentHTML('afterend', walletHTML({ locked: true }));   // Guthaben nur anzeigen: keine Shop-Aktion während der Fahrt
   pauseEl.classList.add('show');
+  paintWallets(pauseEl);
   hud.pauseBtn.classList.remove('show');
   sound.play('tap', { gain: 0.5 });
 }
@@ -1445,6 +1448,7 @@ rv = createRivals({
   },
 });
 rvUI = createRivalsUI({ save, sound, startRace, onOpen: () => {}, onClose: () => rvDot() });
+ui.registerExtMenu('rivals', { close: () => rvUI.close() });
 setInterval(rvDot, 3000);
 tut = createTutorial({
   state, save, writeSave, player, traffic, score, police, kv, features, shoulderEv, evDir, sound, admin, credits, ui,
@@ -1464,6 +1468,7 @@ const duelUI = createDuel({
   onMatch(won) { const l0 = passLevelOf(passOf(save).xp).lvl; passAddRun(save, { km: 0, duels: 1, duelWins: won ? 1 : 0, duelLosses: won ? 0 : 1 }); writeSave(save); const l1 = passLevelOf(passOf(save).xp).lvl; if (l1 > l0) setTimeout(() => ui.passLevelUp(l1), 900); },
 });
 
+ui.registerExtMenu('duel', { close: () => duelUI.closeUi() });
 const frameCost = { step: 0, render: 0 };
 const timer = new THREE.Timer();
 timer.connect(document);

@@ -10,14 +10,15 @@ import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?
 import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219223534';
 import { plateBody, bindPlateEditor } from './plateui.js?v=20261219223534';
 import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219223534';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219223534';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261219223534';
 import { PASS_PAINTS } from './optik.js?v=20261219223534';
 import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219223534';
 import { PLATE_FRAMES } from './plateframe.js?v=20261219223534';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219223534';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261219223534';
 import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219223534';
 import * as P from './pass.js?v=20261219223534';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219223534';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261219223534';
+import { createPassUI } from './passui.js?v=20261219223534';
 import { EVENTS } from './config.js?v=20261219223534';
 import { NITRO } from './config.js?v=20261219223534';
 import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219223534';
@@ -32,6 +33,7 @@ import { rpc as rpcOnline } from './online.js?v=20261219223534';
 import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219223534';
 import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219223534';
 import { spend } from './coins.js?v=20261219223534';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261219223534';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -159,24 +161,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
 
   // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
-  // Guthabenleiste (Vorlage HO-Guthaben): Rekord · Münzen (→ Münzen tauschen) · Diamanten (→ Diamanten kaufen)
-  const info = el(`<div id="idleinfo" class="ho-wallet">
-      <div class="ho-stat ho-record" role="group" aria-label="Rekord">
-        <svg class="ho-icon" viewBox="0 0 24 24" fill="none" stroke="#e1e7f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v1c0 3 2 5 5 5M18 5h4v1c0 3-2 5-5 5M12 14v4m-5 3h10m-8 0 1-3h4l1 3"/></svg>
-        <span class="ho-text"><span>Rekord</span><b id="ibest">0</b></span>
-      </div>
-      <button type="button" class="ho-stat ho-coins" data-ui data-shop="tauschen">
-        <i class="ho-icon" aria-hidden="true"></i>
-        <span class="ho-text" aria-hidden="true"><span>Münzen</span><b id="icoins">0</b></span>
-        <span class="ho-plus" aria-hidden="true"></span>
-      </button>
-      <button type="button" class="ho-stat ho-gems" data-ui data-shop="kaufen">
-        <i class="ho-icon" aria-hidden="true"></i>
-        <span class="ho-text" aria-hidden="true"><span>Diamanten</span><b id="idiamonds">–</b></span>
-        <span class="ho-plus" aria-hidden="true"></span>
-      </button>
-    </div>`);
-  let shopRef = null;          // Shop-UI (für Diamanten); wird unten gesetzt
+  // Guthabenleiste (gemeinsame Komponente, Vorlage HO-Guthaben): Rekord · Münzen (→ Münzen tauschen) · Diamanten (→ Diamanten kaufen)
+  const info = el(walletHTML({ record: true, id: 'idleinfo' }));
   const wishEl = el('<div id="iwish" class="iwish" hidden></div>');
   $('#title').appendChild(info);
   $('#title').appendChild(wishEl);
@@ -222,13 +208,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   // ---------- Vollbild-Seiten ----------
   const screen = el(`<div id="screen" data-ui>
-      <header class="pd-wallet">
+      <header class="pd-wallet hw">
         <h2 id="screentitle"></h2>
-        <div class="pd-values">
-          <div class="plate hc"><span id="scoins">0</span><span class="cru">Münzen</span></div>
-          <button class="plate dchip hd pd-gems" aria-label="Diamanten: Shop öffnen">${gem(16, 'pd-gem')}<span class="dval">–</span><span class="dplus pd-add" aria-hidden="true">+</span></button>
-        </div>
+        <div class="hslot"></div>
         <button class="x" aria-label="Schließen">${svg('close', 24)}</button>
+        <div class="hwal">${walletHTML()}</div>
       </header>
       <div id="screenbody"></div>
     </div>`);
@@ -664,8 +648,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const fmtLeft = (ms) => { const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000), mi = Math.floor((ms % 3600000) / 60000); return d ? `noch ${d} T ${h} Std` : h ? `noch ${h} Std ${mi} Min` : `noch ${mi} Min`; };
   function nextWeek() { const n = new Date(), t = new Date(n); t.setHours(PASS_RESET_H, 0, 0, 0); t.setDate(t.getDate() + ((8 - t.getDay()) % 7)); if (t <= n) t.setDate(t.getDate() + 7); return t - n; }
   const PASS_RESET_H = 4;
-  const doneSeen = new Set();
-  let passIntro = true, passScroll = null;
   function passLevelUp(n) { levelToast(n); sound.play('record', { gain: 0.6 }); }
 
   function refreshPass() { const d = $('#passdot'); if (d) d.classList.toggle('on', P.claimable(save) > 0); }
@@ -713,24 +695,34 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
 
   // ---------- Diamanten-Shop ----------
-  const shopUI = createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, ads, onWallet: () => paintWallet(), accountDialog: (m, n) => accountDialog(m, n),
+  const shopUI = createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, ads, onWallet: () => paintWallets(), accountDialog: (m, n) => accountDialog(m, n),
     openScreen: (n) => open(n), isOpen: (n) => openName === n,
-    refreshAll: () => { refresh(); const sc = $('#scoins'); if (sc) sc.textContent = fmt(save.coins); } });
-  shopRef = shopUI;
+    refreshAll: () => { refresh(); paintWallets(); } });
   shopUI.bindChips(document);
-  window.addEventListener('resize', () => paintWallet());   // Kompaktformat hängt von der Breite ab
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => paintWallet()).catch(() => {});
-  // Guthabenleiste: ein Button je Währung, öffnet den Shop direkt im passenden Reiter (keine Transaktion)
-  let walletNavT = 0;
-  info.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-shop]');
-    if (!b || !$('#title').classList.contains('show')) return;          // während der Fahrt keine Shop-Aktion
-    e.stopPropagation();
-    if (performance.now() - walletNavT < 500) return;                    // keine doppelte Navigation
-    walletNavT = performance.now();
-    sound.play('tap', { gain: 0.35 });
-    shopUI.openTab(b.dataset.shop);
+  // Guthabenleiste in allen Menüs: ein Button je Währung öffnet den vorhandenen Shop direkt im passenden Reiter (keine Transaktion).
+  setupWallets({
+    coins: () => save.coins, diamonds: () => shopUI.diamonds(), best: () => bestOf(save),
+    nav: (tab, btn) => walletNav(tab, btn),
   });
+
+  // ---------- Battle Pass (passui.js) ----------
+  const plateDemo = { iso: 'DE', f: { code: 'B', letters: 'HO', number: '2026' }, rear: 'std', front: 'std' };
+  const passUI = createPassUI({
+    save, P, PASS, REWARDS, TITLES, BOOSTS, SEASON_ART, esc, svg, sound, IOS_APP, PASS_PAINTS, plateDemo,
+    vehicleInfo, carImg, labelOfR, rarOf, rewardArt, artOpts, RC, RN, rewardInfo, drawPlate, hornSound, reveal, burst, flyUp, reduced,
+    carOfR, iconOfR, shortOfR, nextWeek, ensureDefs,
+    showGarage: (k) => showGarage(k),
+    headerSlot: () => screen.querySelector('.hslot'), menubar: bar, setLeave: (f) => { leaveHook = f; },
+    rerender: () => { if (openName === 'pass') open('pass', { back: true, quiet: true }); },
+    openShopTab: (t) => shopUI.openTab(t), premiumOpen: () => shopUI.premiumOpen(), premiumPrice: () => shopUI.premiumPrice(),
+    redeemDialog: () => redeemDialog(shopUI.premiumPrice() ? '' : 'Premium gibt es aktuell per Geschenkcode.'),
+    claim: (t, track) => { const r = P.claim(save, t, track); if (r) { writeSave(save); pushProfile(save).catch(() => {}); refreshPass(); refresh(); } return r; },
+    claimBonus: () => { const got = P.claimBonus(save); if (got) { writeSave(save); refreshPass(); refresh(); } return got; },
+    swapDaily: (i) => { const ok = P.swapDaily(save, i); if (ok) writeSave(save); return ok; },
+    activateBoost: (k) => { const ok = P.activateBoost(save, k); if (ok) writeSave(save); return ok; },
+    setTitle: (k) => { save.cosmetics.title = k || null; writeSave(save); pushProfile(save).catch(() => {}); renderChip(); },
+  });
+  addEventListener('resize', () => passUI.resize());
 
   const screens = {
     diamanten: shopUI.screen,
@@ -918,9 +910,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         let osub = ocatStart ? 'extras' : (tuneOsub || 'lack');
         let ocat = ocatStart || 'tint';
         ocatStart = null;
-        const optik = createOptikUI({ save, garage, crTxt, esc, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); $('#scoins').textContent = fmt(save.coins); }, fit3d: () => fit3d(body), onApply: () => apply() });
+        const optik = createOptikUI({ save, garage, crTxt, esc, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); paintWallets(); }, fit3d: () => fit3d(body), onApply: () => apply() });
         // Unterboden (Extras): eigener Bereich mit Farbkreis, Modi, Intensität; Kauf wie bisher einmal je Auto
-        const glowUI = createGlowUI({ save, garage, crTxt, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); $('#scoins').textContent = fmt(save.coins); },
+        const glowUI = createGlowUI({ save, garage, crTxt, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); paintWallets(); },
           onApply: () => apply(), price: OPTIK_PRICE.glow, carName: () => esc(car.name) });
         let glowCust = null;
         leaveHook = () => { optik.leave(); glowUI.leave(); garage.hold = false; };
@@ -1205,164 +1197,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         });
       },
     },
-    pass: {
-      title: 'Battle Pass',
-      body() {
-        const si = P.seasonInfo(), st = P.passOf(save), lv = P.levelOf(st.xp), prem = P.isPremium(save), m = P.missionsOf(save);
-        const left = Math.max(0, si.end - Date.now()), dd = Math.floor(left / 86400000), hh = Math.floor((left % 86400000) / 3600000);
-        const top = REWARDS[PASS.tiers - 1].flatMap((r) => (r.t === 'multi' ? r.list : [r])).find((r) => r.t === 'car');
-        const topInfo = top && vehicleInfo(top.k);
-        const card = (t, tr) => {
-          const r = REWARDS[t - 1][tr === 'f' ? 0 : 1], got = st.claimed[tr].includes(t), reach = lv.lvl >= t, lockP = tr === 'p' && !prem;
-          const cls = got ? 'got' : reach && !lockP ? 'can' : 'locked', rar = rarOf(r, t);
-          const vis = rewardArt(r, artOpts);
-          const runs = r.t === 'boost' ? `<small>${BOOSTS[r.k].runs} ${BOOSTS[r.k].runs === 1 ? 'Fahrt' : 'Fahrten'}</small>` : '';
-          const isSoon = (x) => x.t === 'soon' && !PASS_PAINTS[x.k] && !/^(horn|ug|smoke|exhaust|plate)_/.test(x.k) && x.k !== 'start_burnout';   // fertig: Lacke, Hupen, Unterboden, Qualm, Auspuff, Burnout
-          const soon = isSoon(r) || (r.t === 'multi' && r.list.some(isSoon));
-          return `<button class="pcard r-${rar} ${tr === 'p' ? 'prem' : 'free'} ${cls}" data-t="${t}" data-tr="${tr}" data-rar="${rar}" ${cls === 'can' ? '' : 'aria-disabled="true"'} aria-label="Stufe ${t} ${tr === 'p' ? 'Premium' : 'Gratis'}: ${esc(labelOfR(r))}">
-            ${vis}<span class="pl">${r.t === 'title' ? 'Titel' : r.t === 'cr' ? `${r.n.toLocaleString('de-DE')} Münzen` : esc(labelOfR(r))}</span>${runs}${soon && cls !== 'can' ? '<small>kommt mit Update</small>' : ''}
-            ${cls === 'can' ? '<span class="pget">Abholen</span>' : ''}${got ? `<span class="pbadge ok">${svg('check', 14)}</span>` : ''}${cls === 'locked' && lockP ? `<span class="pbadge lk">${svg('lock', 14)}</span>` : ''}</button>`;
-        };
-        const cols = Array.from({ length: PASS.tiers }, (_, i) => i + 1).map((t) => `<div class="pcol${HIGHLIGHTS.includes(t) ? ' hl' : ''}${lv.lvl >= t ? ' reached' : ''}${lv.lvl + 1 === t ? ' cur' : ''}" data-col="${t}">
-            <span class="pnode"><b>${t}</b></span>${card(t, 'f')}${card(t, 'p')}</div>`).join('');
-        const nd = P.nextDaily(), nw = nextWeek();
-        const mrow = (it, i, daily) => { const d = P.defOf(it.id), pct = Math.round(100 * Math.min(1, it.prog / d.goal)), big = d.agg === 'max' || d.goal >= 1000;
-          const val = (v) => (big ? Math.floor(v).toLocaleString('de-DE') : String(Math.floor(v * 10) / 10).replace('.', ','));
-          const anim = it.done && !doneSeen.has(it.id); if (it.done) doneSeen.add(it.id);
-          return `<div class="pm${it.done ? ' done' : ''}${anim ? ' justdone' : ''}"><span class="pmi">${svg(it.done ? 'check' : MICON[d.m] || 'star', 20)}</span>
-            <div class="pmb"><div class="pmt"><span>${esc(d.txt)}</span></div><div class="pbar"><i style="--k:${pct / 100}"></i></div>
-            <div class="pms"><span>${it.done ? 'Erledigt' : `${val(Math.min(it.prog, d.goal))} / ${d.goal.toLocaleString('de-DE')}`}</span>${daily && !it.done && !m.swapped ? `<button class="dsmall" data-swap="${i}">Tauschen</button>` : ''}</div></div>
-            <b class="pmx">+${d.xp}<small>XP</small></b></div>`; };
-        const bonus = P.bonusOpen(save);
-        const premCars = REWARDS.flatMap((x) => (x[1].t === 'multi' ? x[1].list : [x[1]])).filter((r) => r.t === 'car').map((r) => r.k);
-        const premSoon = REWARDS.map((x) => x[1]).filter((r) => r.t === 'soon').map((r) => r.k.split('_')[0]);
-        const cnt = (k) => premSoon.filter((x) => x === k).length;
-        const pct = lv.into / lv.need, R = 40, C = 2 * Math.PI * R, ARC = C * 0.75;
-        return `<div class="scroll pass${passIntro && !reduced() ? ' intro' : ''}">
-          <div class="phero">
-            <img class="phbg" src="assets/pass/season2.webp" alt="" decoding="async">
-            <div class="phtxt"><p class="phk">Saison ${esc(si.id.replace(/\D/g, '') || '1')}</p><h2>Midnight<br>Run</h2>
-              <span class="ptime">${svg('clock', 14)}noch ${dd} T ${hh} Std</span></div>
-            ${top ? `<img class="phcar" src="${carImg(top.k)}" alt="${esc(topInfo.name)}" decoding="async">
-            <div class="phprize"><span>Hauptpreis · Stufe ${PASS.tiers}</span><b>${esc(topInfo.name)}</b></div>` : ''}
-            ${prem ? `<span class="phprem">${svg('star', 13)}Premium</span>` : ''}
-          </div>
-          <div class="plv">
-            <div class="pemb"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="et" cx="50" cy="50" r="${R}" stroke-dasharray="${ARC} ${C}" transform="rotate(135 50 50)"/>
-              <circle class="ep" cx="50" cy="50" r="${R}" stroke-dasharray="${ARC * pct} ${C}" style="--d:${ARC * pct}" transform="rotate(135 50 50)"/>
-              ${Array.from({ length: 9 }, (_, i) => { const a = (135 + i * 33.75) * Math.PI / 180; return `<line x1="${50 + Math.cos(a) * 46}" y1="${50 + Math.sin(a) * 46}" x2="${50 + Math.cos(a) * 49}" y2="${50 + Math.sin(a) * 49}"/>`; }).join('')}</svg>
-              <b>${lv.lvl}</b><span>Stufe</span></div>
-            <div class="plx"><div class="plxt"><b>${lv.lvl >= PASS.tiers ? 'Bonus-Fortschritt' : `Stufe ${lv.lvl + 1}`}</b><span>${lv.into.toLocaleString('de-DE')} / ${lv.need.toLocaleString('de-DE')} XP</span></div>
-              <div class="pxbar"><i style="--k:${pct}"></i></div>
-              <span class="plh">${lv.lvl >= PASS.tiers ? `Alle ${PASS.bonusEvery.toLocaleString('de-DE')} XP eine Bonus-Kiste mit ${PASS.bonusCr.toLocaleString('de-DE')} Münzen` : `Noch ${(lv.need - lv.into).toLocaleString('de-DE')} XP bis zur nächsten Belohnung`}</span></div>
-          </div>
-          ${shopUI.passButton()}
-          <div class="ptrack" id="ptrack"><div class="prow-l"><span></span><span>Gratis</span><span>${svg('star', 12)}Premium</span></div>${cols}</div>
-          ${bonus ? `<button class="pchest" id="pbonus"><span class="pci">${chestIcon()}</span><span><b>Bonus-Kiste${bonus > 1 ? `n ×${bonus}` : ''}</b><small>${(bonus * PASS.bonusCr).toLocaleString('de-DE')} Münzen warten auf dich</small></span><span class="pget">Öffnen</span></button>` : ''}
-          ${prem || (IOS_APP && !shopUI.premiumPrice()) ? '' : `<div class="ppremium">
-            <button class="pprembtn" id="pprem"><span><b>Premium freischalten</b><small>${shopUI.premiumPrice() ? `Für ${fmt(shopUI.premiumPrice())} Diamanten${IOS_APP ? '' : ' oder per Geschenkcode'}` : 'Per Geschenkcode'}</small></span>${svg('star', 22)}</button>
-            <div class="pprev">${premCars.map((k) => `<img src="${carImg(k)}" alt="${esc(vehicleInfo(k).name)}" loading="lazy" decoding="async">`).join('')}</div>
-            <p class="ppnote">${premCars.length} Autos · ${cnt('paint')} Lacke · ${cnt('horn')} Hupen · Banner, Rahmen, Titel und mehr</p>
-          </div>`}
-          <h3 class="th">Missionen</h3>
-          <div class="ptabs" role="tablist"><button class="on" data-pt="d">Täglich<small>${fmtLeft(nd)}</small></button><button data-pt="w">Wöchentlich<small>${fmtLeft(nw)}</small></button></div>
-          <div class="pml" data-pl="d">${m.daily.map((it, i) => mrow(it, i, true)).join('')}</div>
-          <div class="pml" data-pl="w" hidden>${m.weekly.map((it, i) => mrow(it, i, false)).join('')}</div>
-          <h3 class="th">Boosts</h3>
-          <div class="pboosts">${Object.entries(BOOSTS).map(([k, b]) => `<div class="pb${st.active[k] > 0 ? ' act' : ''}"><span class="pbi">${svg('flame', 20)}<i>×${st.boosts[k] || 0}</i></span><div><b>${b.name}</b><p>${b.desc}${b.unfair ? ' · zählt nicht für die Bestenliste' : ''}</p>${st.active[k] > 0 ? `<span class="pact">Aktiv · noch ${st.active[k]} ${st.active[k] === 1 ? 'Fahrt' : 'Fahrten'}</span>` : ''}</div><button class="dsmall go" data-boost="${k}" ${st.boosts[k] > 0 ? '' : 'disabled'}>Aktivieren</button></div>`).join('')}</div>
-          <h3 class="th">Titel</h3>
-          <div class="ptitles">${st.titles.length ? st.titles.map((k) => `<button class="ptitle${save.cosmetics?.title === k ? ' on' : ''}" data-title="${k}">${svg('badge', 16)}${esc(TITLES[k])}</button>`).join('') + (save.cosmetics?.title ? '<button class="ptitle off" data-title="">Kein Titel</button>' : '') : `<p class="pnote">Titel gibt es im Pass auf den Stufen ${REWARDS.map((x, i) => (x.some((r) => r.t === 'title' || (r.t === 'multi' && r.list.some((y) => y.t === 'title'))) ? i + 1 : 0)).filter(Boolean).join(', ')}.</p>`}</div>
-        </div>`;
-      },
-      bind(body) {
-        shopUI.bindPass(body);
-        const tr = body.querySelector('#ptrack');
-        const intro = passIntro; passIntro = false;
-        const cur = tr.querySelector('.pcol.cur') || tr.querySelector(`.pcol[data-col="${PASS.tiers}"]`);
-        const target = () => Math.max(0, cur.offsetLeft - tr.clientWidth / 2 + cur.clientWidth / 2);
-        if (cur) {
-          if (intro && !reduced()) setTimeout(() => tr.isConnected && tr.scrollTo({ left: target(), behavior: 'smooth' }), 380);
-          else if (passScroll == null) tr.scrollLeft = target();
-        }
-        if (passScroll != null) { tr.scrollLeft = passScroll; passScroll = null; }
-        // Schimmer und Pulsieren nur für sichtbare Spalten
-        if ('IntersectionObserver' in window) {
-          const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('vis', e.isIntersecting)), { root: tr, rootMargin: '0px 40px' });
-          tr.querySelectorAll('.pcol').forEach((c) => io.observe(c));
-        }
-        ensureDefs();
-        // Kennzeichen-Rahmen: echte Mini-Vorschau mit dem Kennzeichen-Renderer
-        const demo = { iso: 'DE', f: { code: 'B', letters: 'HO', number: '2026' }, rear: 'std', front: 'std' };
-        body.querySelectorAll('canvas[data-plate]').forEach((c) => drawPlate(c, { ...demo, frame: c.dataset.plate }));
-        const re = () => { passScroll = tr.scrollLeft; open('pass'); refreshPass(); };
-        // Detailansicht (nicht abholbare Karten): großes Bild, Seltenheit, Wirkung; Hupen spielen ab
-        const hornOf = (r) => (r.t === 'soon' && /^horn_/.test(r.k) ? r.k : r.t === 'multi' ? (r.list.find((x) => x.t === 'soon' && /^horn_/.test(x.k)) || {}).k : null);
-        const detail = (t, track) => {
-          const st = P.passOf(save), lv = P.levelOf(st.xp);
-          const r = REWARDS[t - 1][track === 'f' ? 0 : 1], rar = rarOf(r, t), got = st.claimed[track].includes(t);
-          const hk = hornOf(r);
-          if (hk) sound.play(hornSound(hk), { gain: 0.9 });
-          const state = got ? 'Abgeholt' : track === 'p' && !P.isPremium(save) ? `Premium · ab Stufe ${t}` : lv.lvl >= t ? 'Bereit zum Abholen' : `Ab Stufe ${t}`;
-          modal(`<div class="pdetail r-${rar}" style="--rc:${RC[rar]}"><div class="pdart vis">${rewardArt(r, artOpts)}</div>
-            <p class="pdrar">${RN[rar]} · Stufe ${t} · ${track === 'p' ? 'Premium' : 'Gratis'}</p><h3>${esc(labelOfR(r))}</h3><p class="note">${esc(rewardInfo(r))}</p>
-            <p class="pdstate">${state}</p>${hk ? '<button class="carbtn wide" data-hplay>Nochmal anhören</button>' : ''}<button class="carbtn go wide" data-close>Schließen</button></div>`, (m) => {
-            m.querySelectorAll('canvas[data-plate]').forEach((c) => drawPlate(c, { ...demo, frame: c.dataset.plate }));
-            const hp = m.querySelector('[data-hplay]');
-            if (hp) hp.addEventListener('click', () => sound.play(hornSound(hk), { gain: 0.9 }));
-          });
-        };
-        tr.addEventListener('click', (e) => {
-          const c = e.target.closest('.pcard');
-          if (!c || c.classList.contains('can')) return;
-          sound.play('tap', { gain: 0.35 });
-          detail(+c.dataset.t, c.dataset.tr);
-        });
-        let busy = false;
-        tr.addEventListener('click', async (e) => {
-          const c = e.target.closest('.pcard.can');
-          if (!c || busy) return;
-          busy = true;
-          const c0 = save.coins, t = +c.dataset.t, track = c.dataset.tr, rar = c.dataset.rar;
-          const r = P.claim(save, t, track);
-          if (!r) { busy = false; return; }
-          writeSave(save); pushProfile(save).catch(() => {});
-          const b = c.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
-          c.classList.add('claiming');
-          sound.play('coins', { gain: 0.6 });
-          burst(x, y, RC[rar], rar === 'leg' ? 20 : 14);
-          flyUp(x, b.top + 10, shortOfR(r), RC[rar]);
-          countUp($('#scoins'), c0, save.coins);
-          await new Promise((ok) => setTimeout(ok, reduced() ? 200 : 620));
-          const carK = carOfR(r);
-          if (carK || rar === 'leg') {
-            sound.play('win', { gain: 0.7 });
-            const vi = carK && vehicleInfo(carK);
-            const res = await reveal({ img: carK && carImg(carK), brand: vi ? esc(vi.brandName) : '', name: esc(vi ? vi.model : labelOfR(r)), sub: carK ? `Stufe ${t} · jetzt in deiner Garage` : `Stufe ${t}`,
-              rarity: RN[rar], color: RC[rar], icon: svg(iconOfR(r), 64), garage: !!carK });
-            if (res === 'garage') { busy = false; showGarage(carK); return; }
-          }
-          busy = false;
-          re();
-        });
-        body.querySelector('#pbonus')?.addEventListener('click', (e) => {
-          const c0 = save.coins, got = P.claimBonus(save);
-          if (!got) return;
-          writeSave(save); sound.play('coins');
-          const b = e.currentTarget.getBoundingClientRect();
-          burst(b.left + b.width / 2, b.top + b.height / 2, RC.leg, 18); flyUp(b.left + b.width / 2, b.top, `+${got.toLocaleString('de-DE')} Münzen`, RC.leg);
-          countUp($('#scoins'), c0, save.coins);
-          setTimeout(re, reduced() ? 150 : 650);
-        });
-        body.querySelector('#pprem')?.addEventListener('click', () => { if (P.isPremium(save)) return; if (shopUI.premiumPrice()) shopUI.premiumOpen(); else if (!IOS_APP) redeemDialog('Premium gibt es aktuell per Geschenkcode.'); });
-        body.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => {
-          body.querySelectorAll('[data-pt]').forEach((x) => x.classList.toggle('on', x === b));
-          body.querySelectorAll('[data-pl]').forEach((x) => { x.hidden = x.dataset.pl !== b.dataset.pt; });
-        }));
-        body.querySelectorAll('[data-swap]').forEach((b) => b.addEventListener('click', () => { if (P.swapDaily(save, +b.dataset.swap)) { writeSave(save); re(); } }));
-        body.querySelectorAll('[data-boost]').forEach((b) => b.addEventListener('click', () => { if (P.activateBoost(save, b.dataset.boost)) { writeSave(save); sound.play('nitro', { gain: 0.35 }); re(); } }));
-        body.querySelectorAll('[data-title]').forEach((b) => b.addEventListener('click', () => { save.cosmetics.title = b.dataset.title || null; writeSave(save); pushProfile(save).catch(() => {}); renderChip(); re(); }));
-      },
-    },
+    pass: passUI,
     showroom: {
       title: 'Showroom',
       body() {
@@ -1764,7 +1599,52 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     },
   };
 
-  function open(name) {
+  // ---------- Guthaben → Shop und exakt zurück ----------
+  // Genau ein Rückweg (kein Verlauf): Herkunftsmenü mit Scrollstand; Reiterwechsel im Shop ändern ihn nicht.
+  let shopBack = null;
+  function grabScroll() {
+    const body = $('#screenbody'), all = [body, ...body.querySelectorAll('*')], out = [];
+    all.forEach((e, i) => { if (e.scrollTop > 0 || e.scrollLeft > 0) out.push([i, e.scrollTop, e.scrollLeft]); });
+    return out;
+  }
+  function putScroll(list) {
+    const body = $('#screenbody'), all = [body, ...body.querySelectorAll('*')];
+    list.forEach(([i, t, l]) => { const e = all[i]; if (e) { e.scrollTop = t; e.scrollLeft = l; } });
+  }
+  function dropShopBack() { const b = shopBack; shopBack = null; if (b && b.kind === 'ext' && b.drop) b.drop(); }
+  /** Rückkehr aus dem Shop ins Ausgangsmenü (Schließen oder Zurück) */
+  function shopGoBack() {
+    const b = shopBack; shopBack = null;
+    if (!b) return false;
+    if (b.kind === 'screen') {
+      open(b.name, { back: true });
+      const sc = b.scroll;
+      putScroll(sc); requestAnimationFrame(() => { putScroll(sc); setTimeout(() => putScroll(sc), 60); });
+    } else { close(); b.restore(); paintWallets(); }
+    return true;
+  }
+  /** Tipp auf Münzen oder Diamanten in einer Guthabenleiste */
+  function walletNav(tab, btn) {
+    if (btn.closest('#idleinfo') && !$('#title').classList.contains('show')) return;   // während der Fahrt keine Shop-Aktion
+    sound.play('tap', { gain: 0.35 });
+    if (openName === 'diamanten') { shopUI.openTab(tab); return; }                    // im Shop nur den Reiter wechseln
+    const ext = btn.closest('#rivals, #duel');
+    if (ext && extBack[ext.id]) {
+      const h = extBack[ext.id];
+      ext.hidden = true;
+      shopBack = { kind: 'ext', restore: () => { ext.hidden = false; }, drop: () => { ext.hidden = false; h.close(); } };
+      shopUI.openTab(tab);
+      return;
+    }
+    shopUI.openTab(tab);     // aus einem Vollbild-Menü: open('diamanten') merkt sich die Herkunft
+  }
+  const extBack = {};        // Menüs außerhalb von #screen (Rivalen, 1v1): { close() }
+  function registerExtMenu(id, h) { extBack[id] = h; }
+
+  function open(name, opt = {}) {
+    if (name === 'diamanten' && openName && openName !== 'diamanten' && !shopBack) {
+      shopBack = { kind: 'screen', name: openName, scroll: grabScroll() };
+    } else if (name !== 'diamanten' && !opt.back) dropShopBack();
     runLeave();
     if (openName === 'showroom' && name !== 'showroom') leaveShowroom();
     if (openName === 'tuning' || openName === 'garage') syncShowroom(save);
@@ -1773,18 +1653,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     garage.nitroPreview(false);
     if (name !== 'plate') plateCar = null;
     screen.className = `open s-${name}${name === 'garage' || name === 'tuning' || name === 'showroom' ? ' view3d' : ''}`;
-    // Kontostände im Kopf: eigene Zeile unter dem Titel; im Diamanten-Shop zeigt die Guthabenleiste sie (keine doppelte Anzeige)
-    const wallet = name === 'garage' || name === 'tuning' || name === 'pass';
-    screen.querySelector('.hc').hidden = !wallet;
-    screen.querySelector('.hd').hidden = !wallet;
-    screen.querySelector('.pd-values').hidden = !wallet;
-    shopUI.paintChips();
+    // Guthaben: gemeinsame Leiste im Kopf unter dem Titel, in jedem Menü (keine eigenen Kopien in den Seiten)
+    screen.querySelector('.hslot').innerHTML = '';
     stage.classList.add('menu');
     $('#screentitle').textContent = s.title;
-    $('#scoins').textContent = fmt(save.coins);
+    paintWallets(screen);
     const body = $('#screenbody');
     body.innerHTML = s.body();
-    onOpen(name);
+    if (!opt.quiet) onOpen(name);
     if (s.bind) s.bind(body);
     const tab = name === 'plate' ? (plateCar ? 'garage' : 'profil') : name === 'settings' ? 'profil' : name === 'tuning' ? 'garage' : name === 'showroom' ? 'liste' : name;
     bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === tab));
@@ -1792,6 +1668,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function close() {
     runLeave();
     if (!openName) return;
+    if (openName === 'diamanten') dropShopBack();
     if (openName === 'showroom') leaveShowroom();
     if (openName === 'tuning' || openName === 'garage') syncShowroom(save);
     openName = null;
@@ -1805,11 +1682,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     if (e.target.closest('button[data-rv]')) { sound.play('tap', { gain: 0.35 }); if (onRivals) onRivals(); return; }
     const b = e.target.closest('button[data-sheet]');
     if (!b) return;
-    if (b.dataset.sheet === 'pass') passIntro = true;
+    if (b.dataset.sheet === 'pass') passUI.openFresh();
     if (openName === b.dataset.sheet) close(); else open(b.dataset.sheet);
     sound.play('tap', { gain: 0.35 });
   });
-  screen.querySelector('.x').addEventListener('click', close);
+  screen.querySelector('.x').addEventListener('click', () => { if (openName === 'diamanten' && shopGoBack()) return; close(); });
 
   // ---------- Crash- und Ergebnisansicht (crashview.js, eine Instanz pro Bühne) ----------
   const crashView = createCrashView(stage);
@@ -1848,32 +1725,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     bar.classList.toggle('show', on);
     if (!on) close();
   }
-  /** Rekord, Münzen, Diamanten in der Leiste; bei zu langen Werten beide Währungen gemeinsam kompakt */
-  function compact(n) {
-    const f = (v, u) => `${v.toLocaleString('de-DE', { maximumFractionDigits: v >= 100 ? 0 : 1 })} ${u}`;
-    return n >= 1e9 ? f(n / 1e9, 'Mrd.') : n >= 1e6 ? f(n / 1e6, 'Mio.') : fmt(n);
-  }
-  function paintWallet() {
-    const best = bestOf(save), coins = Math.round(save.coins || 0), dia = shopRef ? shopRef.diamonds() : null;
-    const bEl = info.querySelector('#ibest'), cEl = info.querySelector('#icoins'), dEl = info.querySelector('#idiamonds');
-    const set = (short) => { bEl.textContent = fmt(best); cEl.textContent = short ? compact(coins) : fmt(coins); dEl.textContent = dia == null ? '–' : short ? compact(dia) : fmt(dia); };
-    const fits = () => ![bEl, cEl, dEl].some((x) => x.scrollWidth > x.clientWidth + 1);
-    const scale = (k) => info.style.setProperty('--ho-fs', String(k));
-    // erst alle Zahlen gemeinsam etwas kleiner, erst dann einheitlich kompakt (voller Wert bleibt im zugänglichen Namen)
-    set(false);
-    let done = false;
-    for (const k of [1, 0.93, 0.86]) { scale(k); if (fits()) { done = true; break; } }
-    if (!done) { scale(1); set(true); if (!fits()) scale(0.86); }
-    info.querySelector('.ho-coins').setAttribute('aria-label', `Münzen: ${fmt(coins)}. Münzen tauschen`);
-    info.querySelector('.ho-gems').setAttribute('aria-label', dia == null ? 'Diamanten: nicht verfügbar. Diamanten kaufen' : `Diamanten: ${fmt(dia)}. Diamanten kaufen`);
-    info.querySelector('.ho-record').setAttribute('aria-label', `Rekord: ${fmt(best)}`);
-  }
   function refresh() {
     refreshMissions(save);
     $('#taskdot').classList.toggle('on', claimable(save) > 0 || !dailyState(save).claimed);
     refreshPass();
     showMode();
-    paintWallet();
+    paintWallets();
     // Wunschauto: verbleibende Strecke und fehlende Münzen
     const w = save.career && save.career.wish && vehicle(save.career.wish);
     const wst = w && carState(save, w.key);
@@ -1884,11 +1741,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         + (!w.special && wst.kmLeft > 0 ? ` · noch ${kmL} km` : '') + (!w.special && wst.missingCr > 0 ? ` · noch ${crTxt(wst.missingCr)}` : '')
         + (w.special ? ' · Sonderaufgabe' : '');
     }
-    $('#scoins').textContent = fmt(save.coins);
+    paintWallets();
   }
   refresh();
 
   renderChip();
   const showGarage = (key) => { focusKey = key || null; open('garage'); };
-  return { accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return crashView.open; }, crashView };
+  return { registerExtMenu, accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return crashView.open; }, crashView };
 }

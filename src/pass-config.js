@@ -52,6 +52,8 @@ export const REWARDS = [
 REWARDS[9][1] = { t: 'multi', list: [car('m1e26'), soon('start_burnout', 'Startanimation „Burnout“')] };
 REWARDS[24][1] = { t: 'multi', list: [car('f40'), soon('paint_chrome', 'Lack „Chrom Silber“')] };
 export const HIGHLIGHTS = [10, 25, 40, 50];
+// Saisonmotiv im Battle Pass (Banner, kompakte Kopfbilder, Premium-Blatt) je Saison-ID; Folgesaisons hier eintragen
+export const SEASON_ART = { S1: 'assets/pass/midnight.webp', default: 'assets/pass/midnight.webp' };
 
 // Missionen: m = Messgröße aus der Fahrt, agg = 'sum' (aufaddieren) oder 'max' (eine Runde reicht) oder 'count' (Runden mit Bedingung), ev = nötiges Event
 export const DAILY = [

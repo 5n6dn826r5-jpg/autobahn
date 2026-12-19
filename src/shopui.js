@@ -155,14 +155,10 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
   // ---------------------------------------------------------------- Reiter
   function headHTML() {
     const st = S.state();
-    const bal = st.diamonds == null ? '–' : fmt(st.diamonds);
     const guest = !acc.user();
     const pend = (st.orders || []).filter((o) => o.status === 'pending' && Date.now() - Date.parse(o.at) < 86400000);
-    return `<div class="dhead dwallet">
-        <button class="dbal" data-dt="kaufen" aria-label="Diamanten kaufen">${gem(24)}<b>${bal}</b><span>Diamanten</span><span class="dplus pd-add" aria-hidden="true">+</span></button>
-        <span class="dcoins"><b>${fmt(save.coins)}</b><span class="cru">Münzen</span></span>
-      </div>
-      ${guest ? `<button class="carbtn wide dlogin" data-login>Anmelden</button>` : ''}
+    // Kontostand steht in der gemeinsamen Guthabenleiste im Kopf (keine eigene Kopie im Shop)
+    return `${guest ? `<button class="carbtn wide dlogin" data-login>Anmelden</button>` : ''}
       ${guest ? '<p class="dnote">Diamanten gehören zu deinem Spielkonto. Melde dich an, um sie zu kaufen oder auszugeben.</p>' : ''}
       ${st.status === 'offline' || st.status === 'server' ? `<p class="dnote warn">${msgOf(st.status)}</p>` : ''}
       ${pend.length ? `<p class="dnote">${svg('clock', 16)} Zahlung wird geprüft (${pend.length}). Die Diamanten erscheinen nach der Bestätigung.</p>` : ''}

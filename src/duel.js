@@ -2,6 +2,7 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
+import { walletHTML, paintWallets } from './wallet.js?v=20261219223534';
 import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261219223534';
 import { buildCar, usesModel, hasModel } from './cars.js?v=20261219223534';
 import { loadModel } from './glbcar.js?v=20261219223534';
@@ -66,7 +67,7 @@ export function createDuel(h) {
   const root = document.createElement('div'); root.id = 'duel'; root.hidden = true; root.dataset.ui = '';
   const hud = document.createElement('div'); hud.id = 'duelhud'; hud.hidden = true;
   stage.append(root, hud);
-  const show = (html, bind) => { root.innerHTML = html; root.hidden = false; root.querySelectorAll('[data-x]').forEach((b) => b.addEventListener('click', () => { closeUi(); })); if (bind) bind(root); };
+  const show = (html, bind) => { root.innerHTML = html; root.hidden = false; requestAnimationFrame(() => paintWallets(root)); root.querySelectorAll('[data-x]').forEach((b) => b.addEventListener('click', () => { closeUi(); })); if (bind) bind(root); };
   const closeUi = () => { root.hidden = true; root.innerHTML = ''; lobbyOpen = false; };
   const av = (p, cls = 'sm') => framed(`<span class="av ${cls}">${avatarMarkup(p.name, p.avatar)}</span>`, safeCos(p.cos).f, cls === 'sm' ? 'frsm' : '');
 
@@ -79,7 +80,7 @@ export function createDuel(h) {
   function lobbyHTML(msg = '') {
     const acc = friends.filter((f) => f.status === 'accepted'), inc = friends.filter((f) => f.status === 'pending' && f.dir === 'in'), out = friends.filter((f) => f.status === 'pending' && f.dir === 'out');
     const tile = (f, inner, attrs = '') => `<li class="dtile lbbn bn-${safeCos(f.cos).b}" ${attrs}>${av(f, 'md')}<b>${esc(f.name)}</b><small>${f.w1v1 || 0} 1v1-Siege</small>${inner}</li>`;
-    return `<div class="dpanel"><div class="dhead"><h2>1v1 gegen Freunde</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>
+    return `<div class="dpanel"><div class="dhead"><h2>1v1 gegen Freunde</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>${walletHTML()}
       <div class="dscroll">
         <p class="dcode">Dein Freundescode <b>#${esc(save.profile.driverId)}</b> <button class="dsmall" id="dcopy">Kopieren</button></p>
         <div class="dadd"><input id="dq" placeholder="Spielername oder Freundescode" maxlength="16" autocomplete="off"><button class="carbtn go" id="dadd">Hinzufügen</button></div>
@@ -94,11 +95,11 @@ export function createDuel(h) {
       </div></div>`;
   }
   async function openLobby(msg = '') {
-    if (!save.profile.name || !save.profile.token) { show(`<div class="dpanel"><div class="dhead"><h2>1v1</h2><button class="dclose" data-x>✕</button></div><p class="dmsg">${ERR.profil}</p></div>`); return; }
+    if (!save.profile.name || !save.profile.token) { show(`<div class="dpanel"><div class="dhead"><h2>1v1</h2><button class="dclose" data-x>✕</button></div>${walletHTML()}<p class="dmsg">${ERR.profil}</p></div>`); return; }
     lobbyOpen = true;
     show('<div class="dpanel"><p class="dmsg">Lädt …</p></div>');
     try { await loadFriends(); } catch (e) {
-      show(`<div class="dpanel"><div class="dhead"><h2>1v1</h2><button class="dclose" data-x>✕</button></div><p class="dmsg">${e.status === 404 ? 'Der Server ist für Freunde/1v1 noch nicht eingerichtet (supabase-1v1.sql ausführen).' : 'Gerade keine Verbindung.'}</p></div>`);
+      show(`<div class="dpanel"><div class="dhead"><h2>1v1</h2><button class="dclose" data-x>✕</button></div>${walletHTML()}<p class="dmsg">${e.status === 404 ? 'Der Server ist für Freunde/1v1 noch nicht eingerichtet (supabase-1v1.sql ausführen).' : 'Gerade keine Verbindung.'}</p></div>`);
       return;
     }
     if (!lobbyOpen) return;
@@ -137,7 +138,7 @@ export function createDuel(h) {
       const r = await rpc('autobahn_invite', { ...auth(), p_friend: f.id });
       if (!r || !r.ok) { openLobby(ERR[r && r.err] || 'Einladung ging nicht.'); return; }
       waitInv = { id: r.id, seed: r.seed, opp: f, t0: Date.now() };
-      show(`<div class="dpanel dwaitp">${av(f, 'big')}<h2>Warte auf ${esc(f.name)} …</h2><p class="dmsg" id="dwm">${rematch ? 'Revanche angefragt' : 'Einladung gesendet'}. ${esc(f.name)} muss annehmen – die Anfrage gilt 2 Minuten.</p><button class="carbtn wide" id="dcancel">Abbrechen</button></div>`, (el) => {
+      show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(f, 'big')}<h2>Warte auf ${esc(f.name)} …</h2><p class="dmsg" id="dwm">${rematch ? 'Revanche angefragt' : 'Einladung gesendet'}. ${esc(f.name)} muss annehmen – die Anfrage gilt 2 Minuten.</p><button class="carbtn wide" id="dcancel">Abbrechen</button></div>`, (el) => {
         el.querySelector('#dcancel').addEventListener('click', () => { rpc('autobahn_invite_set', { ...auth(), p_invite: waitInv.id, p_action: 'cancel' }).catch(() => {}); waitInv = null; openLobby(); });
       });
       startPolling(2000);
@@ -171,7 +172,7 @@ export function createDuel(h) {
     const f = inv.from;
     h.sound.play('coins', { gain: 0.5 });
     const rev = lastOpp && lastOpp.id && lastOpp.id === f.id && Date.now() - lastOpp.t < 300000;
-    show(`<div class="dpanel dwaitp">${av(f, 'big')}<h2>${esc(f.name)} ${rev ? 'will eine Revanche!' : 'fordert dich heraus!'}</h2><p class="dmsg">1v1 · 3 Runden</p>
+    show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(f, 'big')}<h2>${esc(f.name)} ${rev ? 'will eine Revanche!' : 'fordert dich heraus!'}</h2><p class="dmsg">1v1 · 3 Runden</p>
       <button class="carbtn go wide" id="dacc">Annehmen</button><button class="carbtn wide" id="ddec">Ablehnen</button></div>`, (el) => {
       el.querySelector('#dacc').addEventListener('click', async () => {
         try {
@@ -188,7 +189,7 @@ export function createDuel(h) {
   function startMatch(id, seed, host, opp) {
     clearTimeout(pollT);
     M = { id, seed: seed | 0, host, opp: { ...opp }, round: 0, wins: [0, 0], phase: 'connect', lastRx: Date.now(), heard: false, my: null, their: null, pos: null, ghost: null, sendT: 0 };
-    show(`<div class="dpanel dwaitp">${av(opp, 'big')}<h2>Verbinde mit ${esc(opp.name)} …</h2><p class="dmsg">Gleich geht's los.</p><button class="carbtn wide" id="dleave">Abbrechen</button></div>`, (el) => {
+    show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(opp, 'big')}<h2>Verbinde mit ${esc(opp.name)} …</h2><p class="dmsg">Gleich geht's los.</p><button class="carbtn wide" id="dleave">Abbrechen</button></div>`, (el) => {
       el.querySelector('#dleave').addEventListener('click', () => abort('Match abgebrochen.', true));
     });
     M.ch = new Channel(`ho-duel-${id}`, onMsg, (s) => { if (s === 'error' || s === 'closed') { if (M && M.phase !== 'done') abort('Verbindung verloren – Match abgebrochen, keine Wertung.'); } });
@@ -276,7 +277,7 @@ export function createDuel(h) {
     setTimeout(() => {
       if (!M) return;
       if (last) return matchEnd();
-      show(`<div class="dpanel dres"><p class="dk">Runde ${M.round} von ${ROUNDS}</p><h2 class="${iWin ? 'win' : 'loss'}">${iWin ? 'Runde gewonnen!' : 'Runde verloren'}</h2>
+      show(`<div class="dpanel dres">${walletHTML({ locked: true })}<p class="dk">Runde ${M.round} von ${ROUNDS}</p><h2 class="${iWin ? 'win' : 'loss'}">${iWin ? 'Runde gewonnen!' : 'Runde verloren'}</h2>
         <div class="dvs"><span>${av(me())}<b>${esc(save.profile.name)}</b><i>${Math.round(a.d)} m</i></span><strong>${M.wins[0]} : ${M.wins[1]}</strong><span>${av(M.opp)}<b>${esc(M.opp.name)}</b><i>${Math.round(b.d)} m</i></span></div>
         <p class="dmsg">Nächste Runde gleich …</p></div>`);
       if (M.host) setTimeout(() => nextRound(), 4200);
@@ -294,7 +295,7 @@ export function createDuel(h) {
     const opp = M.opp, w = [...M.wins];
     leave(false);
     h.toIdle();
-    show(`<div class="dpanel dres"><p class="dk">Match beendet</p><h2 class="${won ? 'win' : 'loss'}">${won ? 'Du gewinnst das Match!' : `${esc(opp.name)} gewinnt`}</h2>
+    show(`<div class="dpanel dres">${walletHTML({ locked: true })}<p class="dk">Match beendet</p><h2 class="${won ? 'win' : 'loss'}">${won ? 'Du gewinnst das Match!' : `${esc(opp.name)} gewinnt`}</h2>
       <div class="dvs"><span>${av(me())}<b>${esc(save.profile.name)}</b></span><strong>${w[0]} : ${w[1]}</strong><span>${av(opp)}<b>${esc(opp.name)}</b></span></div>
       <p class="dmsg">1v1-Siege gesamt: ${C.wins1v1}</p>
       ${won ? '<button class="carbtn go wide" data-x>Fertig</button>' : '<p class="dmsg">Revanche?</p><button class="carbtn go wide" id="drev">Revanche fordern</button><button class="carbtn wide" data-x>Nein, fertig</button>'}</div>`, (el) => {
@@ -315,7 +316,7 @@ export function createDuel(h) {
     const wasRun = M.phase === 'run';
     leave(false);
     if (wasRun || h.getRun().mode !== 'idle') h.toIdle();
-    show(`<div class="dpanel dres"><h2 class="loss">Match abgebrochen</h2><p class="dmsg">${esc(text)}</p><button class="carbtn wide" data-x>OK</button></div>`);
+    show(`<div class="dpanel dres">${walletHTML({ locked: true })}<h2 class="loss">Match abgebrochen</h2><p class="dmsg">${esc(text)}</p><button class="carbtn wide" data-x>OK</button></div>`);
   }
   function leave(sendBye) {
     if (!M) return;
@@ -379,5 +380,5 @@ export function createDuel(h) {
   setTimeout(async () => { if (save.profile.token && navigator.onLine) { try { await loadFriends(); } catch { /* egal */ } startPolling(); } }, 4000);
   window.addEventListener('pagehide', () => { if (M) M.ch.send('bye', {}); });
 
-  return { openLobby, frame, onRunEnd, active: () => !!M && (M.phase === 'run' || M.phase === 'count' || M.phase === 'end'), get match() { return M; } };
+  return { openLobby, closeUi, frame, onRunEnd, active: () => !!M && (M.phase === 'run' || M.phase === 'count' || M.phase === 'end'), get match() { return M; } };
 }

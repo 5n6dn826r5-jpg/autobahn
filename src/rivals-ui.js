@@ -3,6 +3,7 @@ import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=202612
 import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261219223534';
 import { CARS } from './garage.js?v=20261219223534';
 import { countUp, burst, reduced } from './passfx.js?v=20261219223534';
+import { walletHTML, paintWallets } from './wallet.js?v=20261219223534';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
@@ -65,11 +66,13 @@ export function createRivalsUI(h) {
     return `<article class="rv-card hidden${r.boss ? ' boss' : ''}">${plc}<div class="rv-pics">${r.boss ? img(r.car, 'sil') : '<span class="rv-q">?</span>'}</div><h3>???</h3></article>`;
   }
   function render() {
-    root.innerHTML = `<div class="rv-page"><header class="rv-head"><h2>Rivalen</h2><button class="rv-x" aria-label="Schließen">✕</button></header>
+    root.innerHTML = `<div class="rv-page"><div class="rv-top"><header class="rv-head"><h2>Rivalen</h2><button class="rv-x" aria-label="Schließen">✕</button></header>
+      <div class="rv-wal">${walletHTML()}</div></div>
       ${rufBar()}
       <p class="rv-intro">Sammle Ruf in normalen Fahrten, erfülle die Aufgabe des nächsten Rivalen – dann fordert er dich heraus. Im Rennen fährst du ein Leihauto in Serie.</p>
       <div class="rv-list">${RIVALS.map(card).join('')}</div></div>`;
     root.querySelector('.rv-x').addEventListener('click', close);
+    requestAnimationFrame(() => paintWallets(root));
     root.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => intro(rivalById(b.dataset.go), false)));
     root.querySelectorAll('[data-rev]').forEach((b) => b.addEventListener('click', () => intro(rivalById(b.dataset.rev), true)));
   }
