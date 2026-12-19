@@ -24,7 +24,9 @@ const MOODS = {
 // Regen legt sich über jede Tageszeit
 const RAIN = { zenith: C(0x5b636c), mid: C(0x7a838c), horizon: C(0x9aa2a9), cloudCol: C(0x8c939a), cloud: 1.6, fog: C(0x8f979e) };
 
-const TUNNEL_FOG = new THREE.Color(0x1a1712);
+const TUNNEL_FOG = new THREE.Color(0x2b261e);
+// Tunnel: eigenes Kunstlicht, unabhängig von der Tageszeit draußen (nachts sonst stockdunkel)
+const TUNNEL_LIGHT = { hemiSky: new THREE.Color(0xffe4c0), hemiGround: new THREE.Color(0x70634f), hemiI: 1.15, envI: 0.5, exposure: 1.1, fogNear: 120, fogFar: 330 };
 const KEYS = ['zenith', 'mid', 'horizon', 'ground', 'cloudCol', 'sunCol', 'sunLight', 'hemiSky', 'hemiGround', 'fog'];
 const NUMS = ['cloud', 'stars', 'sunGlow', 'sunI', 'hemiI', 'envI', 'fogNear', 'fogFar', 'exposure', 'night'];
 
@@ -185,7 +187,7 @@ export class Weather {
     this.apply(this.mood, this.rain);
 
     // Scheinwerfer
-    const n = this.mood.night;
+    const n = Math.max(this.mood.night, this.tunnel * 0.75);   // im Tunnel immer Licht an
     const px = player.x, yaw = player.yaw;
     this.spot.intensity = n * 30;   // Grundlicht; die Form zeigen die zwei Lichtkegel auf der Straße
     this.spot.position.set(px + Math.sin(yaw) * -2.2, 0.75, -2.2 * Math.cos(yaw));
@@ -197,10 +199,11 @@ export class Weather {
     if (this.tailMat) this.tailMat.emissiveIntensity = 1.6 + n * 2.2;
 
     // Regenstriche um die Kamera
-    this.rainLines.visible = this.rain > 0.02;
+    const rv = this.rain * (1 - this.tunnel);        // im Tunnel regnet es nicht
+    this.rainLines.visible = rv > 0.02;
     this.rainMat.uniforms.time.value = this.t;
     this.rainMat.uniforms.speed.value = Math.max(5, speed);
-    this.rainMat.uniforms.opacity.value = this.rain * (0.32 + n * 0.1);
+    this.rainMat.uniforms.opacity.value = rv * (0.32 + n * 0.1);
   }
 
   apply(m, rain) {
@@ -227,11 +230,14 @@ export class Weather {
       a.fogNear *= 1 - 0.6 * k; a.fogFar *= 1 - 0.45 * k; a.sunI *= 1 - 0.5 * k; a.exposure *= 1 - 0.12 * k;
     }
     if (this.tunnel > 0.01) {
-      // Tunnel: kein Himmelslicht, Lampenlicht, Fahrbahn glänzt stärker (Neon spiegelt sich)
-      const k = this.tunnel;
-      a.sunI *= 1 - 0.9 * k; a.hemiI *= 1 - 0.55 * k; a.envI *= 1 - 0.4 * k; a.sunGlow *= 1 - k;
-      a.fog.lerp(TUNNEL_FOG, 0.8 * k); a.fogFar *= 1 - 0.35 * k;
-      a.wet = Math.max(a.wet, 0.55 * k);
+      // Tunnel: kein Himmelslicht, gleichmäßiges Lampenlicht (auch nachts und bei Regen), Fahrbahn glänzt etwas
+      const k = this.tunnel, T = TUNNEL_LIGHT;
+      a.sunI *= 1 - 0.9 * k; a.sunGlow *= 1 - k; a.stars *= 1 - k;
+      a.hemiSky.lerp(T.hemiSky, k); a.hemiGround.lerp(T.hemiGround, k);
+      a.hemiI += (T.hemiI - a.hemiI) * k; a.envI += (T.envI - a.envI) * k; a.exposure += (T.exposure - a.exposure) * k;
+      a.fog.lerp(TUNNEL_FOG, 0.85 * k);
+      a.fogNear += (T.fogNear - a.fogNear) * k; a.fogFar += (T.fogFar - a.fogFar) * k;
+      a.wet = Math.max(a.wet * (1 - 0.5 * k), 0.4 * k);
     }
     this.world.setAtmosphere(a);
     this.renderer.toneMappingExposure = a.exposure;

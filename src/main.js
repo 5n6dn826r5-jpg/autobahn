@@ -1,59 +1,59 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { needsSetup, ensureIdentity } from './profile.js?v=20261219182118';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261219185739';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, kmh, paceKmh } from './config.js?v=20261219182118';
-import { createAds } from './ads.js?v=20261219182118';
-import { startCoins, book, earn as earnCoins } from './coins.js?v=20261219182118';
-import { vfOf } from './ghost.js?v=20261219182118';
-import { createWorld, laneX } from './world.js?v=20261219182118';
-import { OppTraffic } from './decor.js?v=20261219182118';
-import { Player } from './player.js?v=20261219182118';
-import { Traffic } from './traffic.js?v=20261219182118';
-import { ChaseCamera } from './camera.js?v=20261219182118';
-import { createInput } from './input.js?v=20261219182118';
-import { Features } from './features.js?v=20261219182118';
-import { Score } from './scoring.js?v=20261219182118';
-import { Police } from './police.js?v=20261219182118';
-import { Particles } from './particles.js?v=20261219182118';
-import { damageCar, repairCar } from './damage.js?v=20261219182118';
-import { RAIL_INNER } from './world.js?v=20261219182118';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261219182118';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261219182118';
-import { createAdmin } from './admin.js?v=20261219182118';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219182118';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261219182118';
-import { ShoulderEvents } from './shoulder.js?v=20261219182118';
-import { Kontrollverlust } from './kontrolle.js?v=20261219182118';
-import { loadModel } from './glbcar.js?v=20261219182118';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261219182118';
-import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261219182118';
-import { finishRun, refreshMissions } from './missions.js?v=20261219182118';
-import { createTutorial } from './tutorial.js?v=20261219182118';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, kmh, paceKmh } from './config.js?v=20261219185739';
+import { createAds } from './ads.js?v=20261219185739';
+import { startCoins, book, earn as earnCoins } from './coins.js?v=20261219185739';
+import { vfOf } from './ghost.js?v=20261219185739';
+import { createWorld, laneX } from './world.js?v=20261219185739';
+import { OppTraffic } from './decor.js?v=20261219185739';
+import { Player } from './player.js?v=20261219185739';
+import { Traffic } from './traffic.js?v=20261219185739';
+import { ChaseCamera } from './camera.js?v=20261219185739';
+import { createInput } from './input.js?v=20261219185739';
+import { Features } from './features.js?v=20261219185739';
+import { Score } from './scoring.js?v=20261219185739';
+import { Police } from './police.js?v=20261219185739';
+import { Particles } from './particles.js?v=20261219185739';
+import { damageCar, repairCar } from './damage.js?v=20261219185739';
+import { RAIL_INNER } from './world.js?v=20261219185739';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261219185739';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261219185739';
+import { createAdmin } from './admin.js?v=20261219185739';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219185739';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261219185739';
+import { ShoulderEvents } from './shoulder.js?v=20261219185739';
+import { Kontrollverlust } from './kontrolle.js?v=20261219185739';
+import { loadModel } from './glbcar.js?v=20261219185739';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261219185739';
+import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261219185739';
+import { finishRun, refreshMissions } from './missions.js?v=20261219185739';
+import { createTutorial } from './tutorial.js?v=20261219185739';
 let tut = null;                     // Tutorial (tutorial.js), wird unten angelegt
-import { createRivals, hasReady } from './rivals.js?v=20261219182118';
-import { createRivalsUI } from './rivals-ui.js?v=20261219182118';
+import { createRivals, hasReady } from './rivals.js?v=20261219185739';
+import { createRivalsUI } from './rivals-ui.js?v=20261219185739';
 let rv = null, rvUI = null;         // Rivalen (rivals.js), werden unten angelegt
 let race = null;                    // laufendes Rivalen-Rennen { r, rev, prevMode }
 let rvSlow = { s: 1, t: 0 };        // Zeitlupe beim Zieleinlauf
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261219182118';
-import { syncShowroom } from './showroom.js?v=20261219182118';
-import { hornSound } from './custom.js?v=20261219182118';
-import { createDriveFx } from './drivefx.js?v=20261219182118';
-import { createDelivery } from './delivery.js?v=20261219182118';
-import { tickUnderglow } from './underglow.js?v=20261219182118';
-import { Tacho } from './tacho.js?v=20261219182118';
-import { EventDirector, mulberry32 } from './events.js?v=20261219182118';
-import { createDuel } from './duel.js?v=20261219182118';
-import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261219182118';
-import { Weather } from './weather.js?v=20261219182118';
-import { createUI } from './ui.js?v=20261219182118';
-import { initAccount } from './account.js?v=20261219182118';
-import { initShop } from './shop.js?v=20261219182118';
-import { Overlay } from './overlay.js?v=20261219182118';
-import { Skidmarks } from './skidmarks.js?v=20261219182118';
-import { Garage, carByKey } from './garage.js?v=20261219182118';
-import { Sound } from './audio.js?v=20261219182118';
-import { Music } from './music.js?v=20261219182118';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261219185739';
+import { syncShowroom } from './showroom.js?v=20261219185739';
+import { hornSound } from './custom.js?v=20261219185739';
+import { createDriveFx } from './drivefx.js?v=20261219185739';
+import { createDelivery } from './delivery.js?v=20261219185739';
+import { tickUnderglow } from './underglow.js?v=20261219185739';
+import { Tacho } from './tacho.js?v=20261219185739';
+import { EventDirector, mulberry32 } from './events.js?v=20261219185739';
+import { createDuel } from './duel.js?v=20261219185739';
+import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261219185739';
+import { Weather } from './weather.js?v=20261219185739';
+import { createUI } from './ui.js?v=20261219185739';
+import { initAccount } from './account.js?v=20261219185739';
+import { initShop } from './shop.js?v=20261219185739';
+import { Overlay } from './overlay.js?v=20261219185739';
+import { Skidmarks } from './skidmarks.js?v=20261219185739';
+import { Garage, carByKey } from './garage.js?v=20261219185739';
+import { Sound } from './audio.js?v=20261219185739';
+import { Music } from './music.js?v=20261219185739';
 
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
@@ -1505,7 +1505,7 @@ function updateSound(real, frac) {
   const fade = crashMode ? Math.max(0, 1 - state.crashT * 1.5) : 1;
   const ks = kv.scale;                         // Zeitlupe beim Kontrollverlust: Motor tiefer, Umgebung leiser
   sound.loop('engine').set((0.7 + sp * 0.85) * (0.8 + 0.2 * ks), (run ? 0.13 : 0.07) * fade * (0.75 + 0.25 * ks));
-  sound.loop('rain').set(1, weather.rain * 0.55 * (0.5 + 0.5 * ks));
+  sound.loop('rain').set(1, weather.rain * (1 - weather.tunnel * 0.85) * 0.55 * (0.5 + 0.5 * ks));
   const ws = Math.min(1.3, state.speed / kmh(300));
   sound.loop('nitro_loop').set(0.9 + state.nitroK * 0.2, state.nitroK * 0.5 * fade);
   sound.loop('wind').set((0.85 + ws * 0.4) * (0.85 + 0.15 * ks), (0.05 + ws * 0.32) * (crashMode ? Math.max(0, 1 - state.crashT) : 1) * (0.45 + 0.55 * ks));
