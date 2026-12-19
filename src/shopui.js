@@ -1,12 +1,13 @@
 // Diamanten-Shop im Spiel: Anzeige neben den Münzen, Reiter „Diamanten“ (kaufen, tauschen, Battle Pass)
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261219190133';
-import { REWARDS, PASS } from './pass-config.js?v=20261219190133';
-import * as acc from './account.js?v=20261219190133';
-import { ADS } from './config.js?v=20261219190133';
-import { freeToday } from './ads.js?v=20261219190133';
-import { writeSave } from './save.js?v=20261219190133';
-import { earn } from './coins.js?v=20261219190133';
+import * as S from './shop.js?v=20261219204317';
+import { passOf } from './pass.js?v=20261219204317';
+import { REWARDS, PASS } from './pass-config.js?v=20261219204317';
+import * as acc from './account.js?v=20261219204317';
+import { ADS } from './config.js?v=20261219204317';
+import { freeToday, countAd } from './ads.js?v=20261219204317';
+import { writeSave } from './save.js?v=20261219204317';
+import { earn } from './coins.js?v=20261219204317';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {
@@ -34,27 +35,89 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
   // Werbung: Gratis-Belohnung per Video (nur wenn die App Werbung kann), höchstens ADS.freePerDay am Tag
   function freeHTML() {
     if (!ads || !ads.available()) return '';
-    const f = freeToday(save), gift = `${fmt(ADS.freeCoins)} Münzen + ${ADS.freeNitro} Nitro`;
-    return `<div class="drows dfree"><button type="button" class="dsrow free" data-adfree ${f.left && !adBusy ? '' : 'disabled'}>
-        <i class="dico" aria-hidden="true">${svg('gift', 22)}</i><span class="dsl">Gratis: ${gift}<small>${adBusy ? 'Video läuft …' : f.left ? `Video ansehen · noch ${f.left}× heute` : 'Für heute aufgebraucht – morgen wieder'}</small></span>
-        <span class="dcost">${svg('play', 20)}</span></button></div>`;
+    const f = freeToday(save), x = freeToday(save, 'xp'), w = freeToday(save, 'wheel'), gift = `${fmt(ADS.freeCoins)} Münzen + ${ADS.freeNitro} Nitro`;
+    const xpOn = (passOf(save).active.xp || 0) > 0;
+    const row = (attr, ok, ico, title, sub) => `<button type="button" class="dsrow free" ${attr} ${ok && !adBusy ? '' : 'disabled'}>
+        <i class="dico" aria-hidden="true">${svg(ico, 22)}</i><span class="dsl">${title}<small>${adBusy ? 'Video läuft …' : sub}</small></span>
+        <span class="dcost">${svg('play', 20)}</span></button>`;
+    return `<div class="drows dfree">
+      ${row('data-adfree', f.left, 'gift', `Gratis: ${gift}`, f.left ? `Video ansehen · noch ${f.left}× heute` : 'Für heute aufgebraucht – morgen wieder')}
+      ${row('data-adxp', x.left && !xpOn, 'flame', 'Doppelte Battle-Pass-XP', xpOn ? 'Aktiv für deine nächste Fahrt' : x.left ? `Für die nächste Fahrt · noch ${x.left}× heute` : 'Für heute aufgebraucht – morgen wieder')}
+      ${row('data-adwheel', w.left, 'star', 'Tägliches Glücksrad', w.left ? 'Münzen, Nitro oder XP-Boost gewinnen' : 'Heute schon gedreht – morgen wieder')}
+    </div>`;
   }
-  async function watchFree() {
-    if (adBusy || !freeToday(save).left) return;
+  /** Video zeigen; true nur, wenn die Belohnung verdient wurde */
+  async function watch() {
     adBusy = true; note = ''; rerender();
     const ok = await ads.show().catch(() => false);
     adBusy = false;
-    if (ok) {
-      const f = freeToday(save);
-      save.ads = { day: f.day, free: f.used + 1 };
-      earn(save, 'ad_free', ADS.freeCoins);
-      save.nitro = Math.min(999, (save.nitro || 0) + ADS.freeNitro);
-      writeSave(save);
-      note = `+${fmt(ADS.freeCoins)} Münzen und ${ADS.freeNitro} Nitro erhalten.`;
-      sound.play('coins');
-      refreshAll();
-    } else note = 'Kein Video verfügbar oder abgebrochen – es gab nichts. Versuch es gleich noch einmal.';
-    rerender();
+    if (!ok) { note = 'Kein Video verfügbar oder abgebrochen – es gab nichts. Versuch es gleich noch einmal.'; rerender(); }
+    return ok;
+  }
+  async function watchFree() {
+    if (adBusy || !freeToday(save).left) return;
+    if (!(await watch())) return;
+    countAd(save, 'free');
+    earn(save, 'ad_free', ADS.freeCoins);
+    save.nitro = Math.min(999, (save.nitro || 0) + ADS.freeNitro);
+    writeSave(save);
+    note = `+${fmt(ADS.freeCoins)} Münzen und ${ADS.freeNitro} Nitro erhalten.`;
+    sound.play('coins'); refreshAll(); rerender();
+  }
+  async function watchXp() {
+    if (adBusy || !freeToday(save, 'xp').left) return;
+    if (!(await watch())) return;
+    countAd(save, 'xp');
+    const p = passOf(save); p.active.xp = Math.max(1, p.active.xp || 0);   // eine Fahrt mit doppelten XP
+    writeSave(save);
+    note = 'Doppelte Battle-Pass-XP für deine nächste Fahrt aktiv.';
+    sound.play('coins'); refreshAll(); rerender();
+  }
+  // Glücksrad: Preis wird sofort gutgeschrieben, danach dreht das Rad zum gewonnenen Feld
+  const WCOL = ['#e5383b', '#22252b', '#c9a227', '#22252b', '#e5383b', '#22252b', '#c9a227', '#2b2f36'];
+  const prizeTxt = (z) => z.t === 'coins' ? `${fmt(z.n)} Münzen` : z.t === 'nitro' ? `${z.n} Nitro` : 'XP-Boost (3 Fahrten)';
+  function wheelSVG() {
+    const W = ADS.wheel, n = W.length, seg = 360 / n;
+    const pt = (a, r) => [100 + r * Math.sin(a * Math.PI / 180), 100 - r * Math.cos(a * Math.PI / 180)];
+    return W.map((z, i) => {
+      const [x1, y1] = pt(i * seg, 96), [x2, y2] = pt((i + 1) * seg, 96), [tx, ty] = pt((i + 0.5) * seg, 62);
+      const lab = z.t === 'coins' ? fmt(z.n) : z.t === 'nitro' ? `${z.n}× N₂O` : 'XP ×2';
+      return `<path d="M100 100 L${x1.toFixed(2)} ${y1.toFixed(2)} A96 96 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${WCOL[i % WCOL.length]}" stroke="#0a0b0d" stroke-width="1.5"/>
+        <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" transform="rotate(${((i + 0.5) * seg).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})" text-anchor="middle" dominant-baseline="middle" class="wtx">${lab}</text>`;
+    }).join('');
+  }
+  function openWheel() {
+    if (adBusy) return;
+    modal(`<div class="gift wheelbox"><h3>Glücksrad</h3>
+      <div class="wheel"><svg viewBox="0 0 200 200" class="wdisc" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#0a0b0d"/>${wheelSVG()}<circle cx="100" cy="100" r="14" fill="#0a0b0d" stroke="#fff" stroke-width="2"/></svg><i class="wptr" aria-hidden="true"></i></div>
+      <p class="gdesc" id="wmsg" role="status">${freeToday(save, 'wheel').left ? '1× am Tag drehen – nach einem kurzen Video.' : 'Heute schon gedreht – morgen wieder.'}</p>
+      <button class="carbtn go wide" id="wspin" ${freeToday(save, 'wheel').left ? '' : 'disabled'}>${svg('play', 18)}Drehen · Video</button>
+      <button class="carbtn wide" data-close>Schließen</button></div>`, (m) => {
+      const btn = m.querySelector('#wspin'), msg = m.querySelector('#wmsg'), disc = m.querySelector('.wdisc');
+      btn.addEventListener('click', async () => {
+        if (adBusy || !freeToday(save, 'wheel').left) return;
+        btn.disabled = true; msg.textContent = 'Video läuft …';
+        adBusy = true;
+        const ok = await ads.show().catch(() => false);
+        adBusy = false;
+        if (!ok) { msg.textContent = 'Kein Video verfügbar oder abgebrochen. Versuch es gleich noch einmal.'; btn.disabled = false; return; }
+        const W = ADS.wheel, tot = W.reduce((a, z) => a + z.w, 0);
+        let r = Math.random() * tot, i = 0;
+        while (r >= W[i].w && i < W.length - 1) { r -= W[i].w; i++; }
+        const z = W[i];
+        countAd(save, 'wheel');
+        if (z.t === 'coins') earn(save, 'ad_wheel', z.n);
+        else if (z.t === 'nitro') save.nitro = Math.min(999, (save.nitro || 0) + z.n);
+        else { const p = passOf(save); p.boosts.xp = (p.boosts.xp || 0) + z.n; }
+        writeSave(save); refreshAll();
+        const seg = 360 / W.length, jitter = (Math.random() - 0.5) * seg * 0.6;
+        disc.style.transition = 'transform 4.2s cubic-bezier(.12,.7,.08,1)';
+        disc.style.transform = `rotate(${5 * 360 - (i + 0.5) * seg + jitter}deg)`;
+        msg.textContent = 'Das Rad dreht …';
+        sound.play('tap', { gain: 0.4 });
+        setTimeout(() => { msg.innerHTML = `Gewonnen: <b>${prizeTxt(z)}</b>${z.t === 'xpboost' ? ' – im Battle Pass unter Boosts aktivieren.' : ''}`; sound.play('coins'); btn.hidden = true; rerender(); }, 4300);
+      });
+    });
   }
 
   const chip = (id) => `<button class="plate dchip pd-gems" id="${id}" aria-label="Diamanten: Shop öffnen">${gem(18, 'pd-gem')}<span class="dval">0</span><span class="dplus pd-add" aria-hidden="true">+</span></button>`;
@@ -166,6 +229,10 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       body.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => confirmSkip(Number(b.dataset.skip), Number(b.dataset.cost))));
       const fr = body.querySelector('[data-adfree]');
       if (fr) fr.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); watchFree(); });
+      const fx = body.querySelector('[data-adxp]');
+      if (fx) fx.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); watchXp(); });
+      const fw = body.querySelector('[data-adwheel]');
+      if (fw) fw.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); openWheel(); });
     },
   };
 

@@ -133,6 +133,9 @@ begin
       when 'ad_free' then
         if (select count(*) from public.autobahn_coin_ledger where player = p_player and kind = 'ad_free' and delta > 0 and created_at >= day0) >= 3 then err := 'day';
         else ok := least(amt, 1000); end if;
+      when 'ad_wheel' then
+        if (select count(*) from public.autobahn_coin_ledger where player = p_player and kind = 'ad_wheel' and delta > 0 and created_at >= day0) >= 1 then err := 'day';
+        else ok := least(amt, 5000); end if;
       when 'pass' then
         ok := least(amt, 50000, greatest(0, 400000 - (select coalesce(sum(delta), 0) from public.autobahn_coin_ledger where player = p_player and kind = 'pass' and created_at >= day0)));
       when 'mission' then

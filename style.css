@@ -2662,3 +2662,22 @@ body.tt-fxtop #passfx { z-index: 460; }
 .radbtn.done { background: var(--ho-anth-2); color: var(--ho-white); opacity: 1; }
 .dsrow.free .dcost { color: var(--ho-red); }
 @media (prefers-reduced-motion: reduce) { #contoffer.show .co-bar { animation: none; } }
+
+/* Probefahrt per Video (Garage) */
+.trialbtn { pointer-events: auto; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 340px); margin: 8px auto 0; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff; font: 600 14px/1.15 'Barlow Condensed', sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+.trialbtn[hidden] { display: none; }
+.trialbtn svg { color: var(--ho-red); flex: none; }
+.trialbtn span { display: flex; flex-direction: column; align-items: flex-start; }
+.trialbtn small { font-weight: 500; font-size: 11px; opacity: .7; text-transform: none; letter-spacing: 0; }
+.trialbtn:disabled { opacity: .45; }
+.dfree { gap: 6px; }
+
+/* Glücksrad */
+.wheelbox { text-align: center; }
+.wheel { position: relative; width: min(72vw, 260px); aspect-ratio: 1; margin: 18px auto 10px; }
+#wspin[hidden] { display: none; }
+.wdisc { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(0,0,0,.5); }
+.wtx { fill: #fff; font: 700 11px 'Barlow Condensed', sans-serif; letter-spacing: .02em; }
+.wptr { position: absolute; left: 50%; top: -10px; width: 0; height: 0; transform: translateX(-50%); border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid #fff; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+@media (prefers-reduced-motion: reduce) { .wdisc { transition-duration: .6s !important; } }

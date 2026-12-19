@@ -204,8 +204,16 @@ export const EVENTS = {
 export const ADS = {
   test: true,                                              // Testanzeigen (keine echte Werbung, kein Geld)
   rewardedId: 'ca-app-pub-3940256099942544/5224354917',    // Google-Testanzeige „belohntes Video“
-  freeCoins: 1000, freeNitro: 1, freePerDay: 3,           // Gratis-Belohnung im Shop: je Video, höchstens so oft am Tag
+  freeCoins: 1000, freeNitro: 1, freePerDay: 3,
+  xpPerDay: 3,                                             // „Doppelte XP für die nächste Fahrt“ per Video
+  wheelPerDay: 1,                                          // Glücksrad per Video
+  trialPerDay: 3,                                          // Probefahrt mit einem gesperrten Auto per Video
+  // Glücksrad: Felder mit Gewicht (w). t: coins | nitro | xpboost (XP-Boost für 3 Fahrten ins Inventar)
+  wheel: [
+    { t: 'coins', n: 500, w: 26 }, { t: 'nitro', n: 1, w: 16 }, { t: 'coins', n: 1000, w: 20 }, { t: 'xpboost', n: 1, w: 9 },
+    { t: 'coins', n: 2500, w: 12 }, { t: 'nitro', n: 2, w: 9 }, { t: 'coins', n: 1500, w: 14 }, { t: 'coins', n: 5000, w: 4 },
+  ],           // Gratis-Belohnung im Shop: je Video, höchstens so oft am Tag
   continueSec: 6,                                          // so lange steht „Weiterfahren?“ nach einem Crash
   continueShield: 3,                                       // s Schutz nach dem Weiterfahren
-  continueMinMeters: 300,                                  // erst ab dieser Strecke anbieten
+  continueMinMeters: 0,                                  // erst ab dieser Strecke anbieten
 };

@@ -2,7 +2,7 @@
 // einmal weiterfahren, Gratis-Belohnung). Läuft über das Capacitor-Plugin @capacitor-community/admob und ist
 // nur aktiv, wenn die App dieses Plugin mitbringt (Android-Test-App). Im Browser, in der normalen App und
 // auf dem iPhone ist alles aus: available() = false, es wird nichts geladen und nichts angezeigt.
-import { ADS } from './config.js?v=20261219190133';
+import { ADS } from './config.js?v=20261219204317';
 
 const plugin = () => {
   const C = window.Capacitor;
@@ -98,9 +98,17 @@ export function createAds({ sound, music }) {
   return { available, init, show, get busy() { return S.busy; }, get ready() { return S.loaded && !S.busy; } };
 }
 
-/** Gratis-Belohnungen heute: { used, left } (Zähler je Kalendertag im Spielstand) */
-export function freeToday(save) {
+/** Video-Belohnungen heute: { used, left } je Art (free | xp | wheel | trial), Zähler je Kalendertag im Spielstand */
+const PER = { free: 'freePerDay', xp: 'xpPerDay', wheel: 'wheelPerDay', trial: 'trialPerDay' };
+export function freeToday(save, kind = 'free') {
   const day = new Date().toLocaleDateString('sv');
-  const a = save.ads && save.ads.day === day ? save.ads : { day, free: 0 };
-  return { day, used: a.free || 0, left: Math.max(0, ADS.freePerDay - (a.free || 0)) };
+  const a = save.ads && save.ads.day === day ? save.ads : { day };
+  const used = a[kind] || 0;
+  return { day, used, left: Math.max(0, ADS[PER[kind]] - used) };
+}
+/** eine Video-Belohnung der Art kind verbuchen */
+export function countAd(save, kind) {
+  const day = new Date().toLocaleDateString('sv');
+  if (!save.ads || save.ads.day !== day) save.ads = { day, free: 0, xp: 0, wheel: 0, trial: 0 };
+  save.ads[kind] = (save.ads[kind] || 0) + 1;
 }

@@ -21,6 +21,7 @@ Schritt 2 (später): **Besitz** (Autos, Tuning, Optik) ebenfalls auf dem Server,
 | Fahrt `run` | 10.000 je Minute Fahrzeit, mit Münzboost doppelt; Fahrzeit-Vorrat wächst mit der echten Zeit, höchstens 240 Minuten |
 | Video verdoppeln `ad_double` | höchstens die Münzen der zugehörigen Fahrt, einmal je Fahrt, 50 am Tag |
 | Gratis-Video `ad_free` | 1.000, 3 am Tag |
+| Glücksrad `ad_wheel` | 5.000, 1 am Tag |
 | Battle Pass `pass` | 50.000 je Buchung, 400.000 am Tag |
 | Aufgaben `mission` | 7.500 je Buchung, 15.000 am Tag |
 | Tagesbonus `daily` | 1.000, einmal am Tag |

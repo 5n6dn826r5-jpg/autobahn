@@ -2,12 +2,12 @@
 // Alle blockieren den Standstreifen (Kollision wie bei Baustellen), die drei Fahrspuren bleiben frei.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (wie features.js).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261219190133';
-import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261219190133';
-import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261219190133';
-import { damageCar, repairCar } from './damage.js?v=20261219190133';
-import { DECEL_START } from './features.js?v=20261219190133';
-import { buildPoliceCar, policeLights } from './police.js?v=20261219190133';
+import { ROADX } from './world.js?v=20261219204317';
+import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261219204317';
+import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261219204317';
+import { damageCar, repairCar } from './damage.js?v=20261219204317';
+import { DECEL_START } from './features.js?v=20261219204317';
+import { buildPoliceCar, policeLights } from './police.js?v=20261219204317';
 
 const { HALF } = ROADX;
 const CONTROL_BACK = 12;     // m: so weit reicht eine Kontrolle hinter das angehaltene Auto (Streifenwagen), Schätzwert vor dem Aufbau

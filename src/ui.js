@@ -1,35 +1,36 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261219190133';
-import { CARS } from './garage.js?v=20261219190133';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261219190133';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261219190133';
-import { drawPlate } from './plates.js?v=20261219190133';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261219190133';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219190133';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261219190133';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219190133';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219190133';
-import { PASS_PAINTS } from './optik.js?v=20261219190133';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219190133';
-import { PLATE_FRAMES } from './plateframe.js?v=20261219190133';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219190133';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219190133';
-import * as P from './pass.js?v=20261219190133';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219190133';
-import { EVENTS } from './config.js?v=20261219190133';
-import { NITRO } from './config.js?v=20261219190133';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219190133';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261219190133';
-import { vehicleInfo } from './marken.js?v=20261219190133';
-import { createOptikUI } from './optikui.js?v=20261219190133';
-import { createGlowUI } from './glowui.js?v=20261219190133';
-import * as acc from './account.js?v=20261219190133';
-import { createShopUI, gem } from './shopui.js?v=20261219190133';
-import { refresh as shopRefresh } from './shop.js?v=20261219190133';
-import { rpc as rpcOnline } from './online.js?v=20261219190133';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219190133';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219190133';
-import { spend } from './coins.js?v=20261219190133';
+import { freeToday, countAd } from './ads.js?v=20261219204317';
+import { ACTIONS } from './scoring.js?v=20261219204317';
+import { CARS } from './garage.js?v=20261219204317';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261219204317';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261219204317';
+import { drawPlate } from './plates.js?v=20261219204317';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261219204317';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219204317';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261219204317';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219204317';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219204317';
+import { PASS_PAINTS } from './optik.js?v=20261219204317';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219204317';
+import { PLATE_FRAMES } from './plateframe.js?v=20261219204317';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219204317';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219204317';
+import * as P from './pass.js?v=20261219204317';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219204317';
+import { EVENTS } from './config.js?v=20261219204317';
+import { NITRO } from './config.js?v=20261219204317';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219204317';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261219204317';
+import { vehicleInfo } from './marken.js?v=20261219204317';
+import { createOptikUI } from './optikui.js?v=20261219204317';
+import { createGlowUI } from './glowui.js?v=20261219204317';
+import * as acc from './account.js?v=20261219204317';
+import { createShopUI, gem } from './shopui.js?v=20261219204317';
+import { refresh as shopRefresh } from './shop.js?v=20261219204317';
+import { rpc as rpcOnline } from './online.js?v=20261219204317';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219204317';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219204317';
+import { spend } from './coins.js?v=20261219204317';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -80,7 +81,7 @@ export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class
 // iPhone-App (Capacitor-Hülle): keine angekündigten, noch nicht nutzbaren Funktionen (Apple 2.1), kein Freischalten per Code (3.1.1)
 const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -720,10 +721,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
             <div class="unlock" id="unlock"></div>
             <div class="showrow" id="showrow"></div>
             <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="Als Wunschauto markieren">${svg('star', 22)}</button><button class="wishbtn fav" id="favbtn" aria-pressed="false" aria-label="Als Favorit markieren" hidden>${svg('heart', 22)}</button><button class="wishbtn tunego" id="tunego" aria-label="Dieses Auto tunen" hidden>${svg('tuning', 22)}<span>Tuning</span></button></div>
+            <button class="trialbtn" id="trialbtn" hidden></button>
           </div>`;
       },
       bind(body) {
         const btn = body.querySelector('#carbtn');
+        const trialBtn = body.querySelector('#trialbtn');
         const wishBtn = body.querySelector('#wishbtn');
         const favBtn = body.querySelector('#favbtn');
         const dec = (n) => String(n).replace('.', ',');
@@ -783,6 +786,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           else if (st.status === 'km') { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${kmTxt(st.kmLeft)} km`; btn.disabled = true; }
           else if (st.status === 'cr') { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(st.missingCr)}`; btn.disabled = true; }
           else { btn.innerHTML = `${svg('star', 18)}Sonderaufgabe`; btn.disabled = true; }
+          // Probefahrt per Video: gesperrte, spielbare Autos (nur wenn die App Werbung kann)
+          const tr = ads && ads.available() && v.playable && !st.owned && st.status !== 'soon' ? freeToday(save, 'trial') : null;
+          trialBtn.hidden = !tr;
+          if (tr) { trialBtn.disabled = !tr.left; trialBtn.innerHTML = `${svg('play', 16)}<span>Probefahrt · Video<small>${tr.left ? `eine Fahrt · noch ${tr.left}× heute` : 'Für heute aufgebraucht'}</small></span>`; }
           wishBtn.hidden = st.owned;
           wishBtn.setAttribute('aria-pressed', String(save.career.wish === v.key));
           // Favorit nur bei gekauften Autos
@@ -805,6 +812,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           await exhibit(save, b.dataset.exh);
           sound.play('coins', { gain: 0.5 });
           show(carIndex, 0);
+        });
+        trialBtn.addEventListener('click', async () => {
+          const v = VEHICLES[carIndex];
+          if (!ads || ads.busy || !freeToday(save, 'trial').left || !v.playable) return;
+          sound.play('tap', { gain: 0.5 });
+          trialBtn.disabled = true; trialBtn.querySelector('small').textContent = 'Video läuft …';
+          const ok = await ads.show().catch(() => false);
+          if (!ok) { show(carIndex, 0); return; }
+          countAd(save, 'trial'); writeSave(save);
+          if (onTrial) onTrial(v.key, v.name);
+          close();
         });
         body.querySelector('#tunego').addEventListener('click', () => { tuneStart = VEHICLES[carIndex].key; sound.play('tap', { gain: 0.5 }); open('tuning'); });
         btn.addEventListener('click', () => {
