@@ -2,16 +2,16 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261219024405';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261219024405';
-import { loadModel } from './glbcar.js?v=20261219024405';
-import { CARS } from './garage.js?v=20261219024405';
-import { applyCustom } from './custom.js?v=20261219024405';
-import { customFor, selOf, writeSave } from './save.js?v=20261219024405';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261219024405';
-import { cleanSel } from './showroom.js?v=20261219024405';
-import { avatarMarkup } from './profile.js?v=20261219024405';
-import { framed, safeCos } from './cosmetics.js?v=20261219024405';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261219024544';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261219024544';
+import { loadModel } from './glbcar.js?v=20261219024544';
+import { CARS } from './garage.js?v=20261219024544';
+import { applyCustom } from './custom.js?v=20261219024544';
+import { customFor, selOf, writeSave } from './save.js?v=20261219024544';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261219024544';
+import { cleanSel } from './showroom.js?v=20261219024544';
+import { avatarMarkup } from './profile.js?v=20261219024544';
+import { framed, safeCos } from './cosmetics.js?v=20261219024544';
 
 const ROUNDS = 3, LOST_AFTER = 10000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

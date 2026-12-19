@@ -4,8 +4,8 @@
 // Münzen = Server-Stand + noch offene Buchungen. Ohne Verbindung oder solange der Server nicht eingerichtet ist,
 // läuft alles wie bisher weiter und die Buchungen warten. Beim ersten Abgleich übernimmt der Server den bisherigen
 // Stand (höchstens 500.000). Gegen Schummeln prüft der Server Obergrenzen je Art (siehe SQL-Datei).
-import { rpc } from './online.js?v=20261219024405';
-import * as acc from './account.js?v=20261219024405';
+import { rpc } from './online.js?v=20261219024544';
+import * as acc from './account.js?v=20261219024544';
 
 const MAX_Q = 500;                 // so viele offene Buchungen höchstens (ältere gehen im Grundstand auf)
 const PER_CALL = 150;
@@ -16,7 +16,7 @@ const uuid = () => (crypto.randomUUID ? crypto.randomUUID()
 /** Summe der noch nicht bestätigten Buchungen (+ Einnahmen, − Ausgaben) */
 export const pendingCoins = (save) => (save.coinQ || []).reduce((a, o) => a + sign(o) * (o.n || 0), 0);
 
-const E = { save: null, write: null, onChange: null, blocked: null, busy: false, timer: 0, state: 'neu' };
+const E = { save: null, write: null, onChange: null, blocked: null, busy: false, timer: 0, state: 'neu', wait: 0 };
 
 function push(save, o) {
   const q = (save.coinQ ||= []);
@@ -71,7 +71,10 @@ function kick(ms = 1500) {
 export function startCoins({ save, writeSave, onChange, blocked }) {
   Object.assign(E, { save, write: writeSave, onChange, blocked });
   kick(2500);
-  setInterval(() => { if ((save.coinQ || []).length || Date.now() - ((save.coinSv && save.coinSv.at) || 0) > 300000) sync(); }, 60000);
+  setInterval(() => {
+    if (Date.now() < E.wait) return;                       // Server fehlt oder offline: nicht jede Minute fragen
+    if ((save.coinQ || []).length || Date.now() - ((save.coinSv && save.coinSv.at) || 0) > 300000) sync();
+  }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') kick(800); });
 }
 export const coinState = () => E.state;
@@ -94,12 +97,14 @@ export async function sync() {
   } catch (e) {
     E.busy = false;
     E.state = e && e.status === 404 ? 'fehlt' : 'offline';       // „fehlt“: Server noch nicht eingerichtet – alles wie bisher
-    kick(e && e.status === 404 ? 600000 : 30000);
+    const ms = e && e.status === 404 ? 600000 : 30000;
+    E.wait = Date.now() + ms;
+    kick(ms);
     return;
   }
   E.busy = false;
-  if (!r || !r.ok) { E.state = (r && r.err) || 'fehler'; return; }
-  E.state = 'ok';
+  if (!r || !r.ok) { E.state = (r && r.err) || 'fehler'; E.wait = Date.now() + 120000; return; }
+  E.state = 'ok'; E.wait = 0;
   // bestätigt (auch abgelehnt) ist erledigt; nur „konto“ (Diamanten-Tausch ohne Anmeldung) bleibt für später
   const done = new Set((r.res || []).filter((x) => x && x.op && (x.ok || x.err !== 'konto')).map((x) => x.op));
   save.coinQ = (save.coinQ || []).filter((o) => !done.has(o.op));
