@@ -2,20 +2,20 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261219004217';
-import { publicAvatar } from './profile.js?v=20261219004217';
-import { CARS } from './garage.js?v=20261219004217';
-import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261219004217';
-import { weekKey } from './missions.js?v=20261219004217';
+import { writeSave } from './save.js?v=20261219011620';
+import { publicAvatar } from './profile.js?v=20261219011620';
+import { CARS } from './garage.js?v=20261219011620';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261219011620';
+import { weekKey } from './missions.js?v=20261219011620';
 
-import { SB_URL, KEY } from './authcore.js?v=20261219004217';
-import * as acc from './account.js?v=20261219004217';
+import { SB_URL, KEY } from './authcore.js?v=20261219011620';
+import * as acc from './account.js?v=20261219011620';
 export { SB_URL, KEY };
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261219004217';
-import { plateKey } from './platecore.js?v=20261219004217';
+export { plateKey } from './platecore.js?v=20261219011620';
+import { plateKey } from './platecore.js?v=20261219011620';
 
 export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });

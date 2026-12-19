@@ -1,10 +1,10 @@
 // Öffentliches Fahrerprofil: eigenes Ausstellungsfahrzeug, Privatsphäre, Hochladen der gespeicherten Konfiguration.
 // Hochgeladen wird nur, was im Spielstand gespeichert ist (keine Optik-Vorschau), und nur bei Änderungen.
-import { CARS } from './garage.js?v=20261219004217';
-import { customFor, selOf, writeSave } from './save.js?v=20261219004217';
-import { tuneOf, AREAS } from './tuning.js?v=20261219004217';
-import { pushShowroom, pushPrivacy } from './online.js?v=20261219004217';
-import { sanitizeStickers } from './optik.js?v=20261219004217';
+import { CARS } from './garage.js?v=20261219011620';
+import { customFor, selOf, writeSave } from './save.js?v=20261219011620';
+import { tuneOf, AREAS } from './tuning.js?v=20261219011620';
+import { pushShowroom, pushPrivacy } from './online.js?v=20261219011620';
+import { sanitizeStickers } from './optik.js?v=20261219011620';
 
 export const PRIV_DEFAULT = { profile: true, showroom: true, plate: false, stats: true };
 /** neutrales Kennzeichen, wenn der Besitzer seins nicht freigibt (die echte Kombination wird dann nicht übertragen) */

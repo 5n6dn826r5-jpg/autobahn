@@ -21,7 +21,7 @@
 #loader,#gate{background:linear-gradient(#070a11a6,#08090dbf 50%,#08090d 91%),url('tunnel.webp') center top / auto 70% no-repeat,#08090d}
 #loader .ldbar{height:5px;background:#ffffff20}
 #loader .ldbar i{background:linear-gradient(90deg,#8e0016,#ff253b 85%,white);box-shadow:0 0 14px #ff263c}
-#title:before{height:calc(env(safe-area-inset-top) + clamp(290px,44vh,440px));background:linear-gradient(#05070af2 0%,#07090fc9 35%,#101521b5 58%,transparent),linear-gradient(90deg,#090a0d 0%,transparent 40%),url('box.webp') center 18% / cover;mask-image:linear-gradient(black 42%,transparent 97%)}
+#title:before{height:calc(env(safe-area-inset-top) + clamp(290px,44vh,440px));background:linear-gradient(#05070af2 0%,#07090fc9 35%,#101521b5 58%,transparent),linear-gradient(90deg,#090a0d 0%,transparent 40%);mask-image:linear-gradient(black 42%,transparent 97%)}
 #title #logo{filter:drop-shadow(0 4px 9px #000b);width:min(82%,345px);margin-bottom:5px}
 #pchip{left:max(12px,calc(50vw - 27.1dvh));max-width:min(55vw,225px);border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);background:linear-gradient(120deg,#2c303cde,#11141bee);padding:4px 22px 4px 5px;box-shadow:var(--pd-rim),inset 3px 0 var(--pd-red)}
 #pchip>b,#pchip span:has(>b){flex:1 1 auto;min-width:0}
