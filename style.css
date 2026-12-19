@@ -515,6 +515,8 @@ html, body {
 #holdring { position: absolute; left: 50%; top: 32px; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; pointer-events: none; opacity: 0; box-shadow: 0 0 0 3px rgba(255, 178, 30, 0.9); transform: scale(0.4); }
 #holdring.on { animation: hold 2s linear forwards; }
 @keyframes hold { 0% { opacity: 0; transform: scale(0.4); } 15% { opacity: 1; } 100% { opacity: 1; transform: scale(1.6); } }
+#holdring.no { animation: holdNo 0.7s ease-out forwards; box-shadow: 0 0 0 3px rgba(255, 36, 56, 0.95); }   /* kein Admin-Konto: kurz rot, nichts öffnet sich */
+@keyframes holdNo { 0% { opacity: 1; transform: scale(1.6); } 100% { opacity: 0; transform: scale(1.1); } }
 
 #adminpin { position: absolute; inset: 0; z-index: 8; display: none; place-items: center; background: rgba(0, 0, 0, 0.55); }
 #adminpin.show { display: grid; }

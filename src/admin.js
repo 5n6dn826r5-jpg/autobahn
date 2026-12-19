@@ -1,9 +1,12 @@
 // Admin-Modus „Leitstelle“: im Stil der LED-Anzeigen über der Autobahn.
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
-import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261219021634';
-import { writeSave } from './save.js?v=20261219021634';
-import { CARS } from './garage.js?v=20261219021634';
-import { SHOP_CATS } from './custom.js?v=20261219021634';
+// Nur für eingetragene Spielkonten: Der Server muss autobahn_is_admin() bestätigen (supabase-admin.sql),
+// sonst öffnet sich nichts. Gäste und alle anderen Konten kommen nicht hinein.
+import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261219023056';
+import { writeSave } from './save.js?v=20261219023056';
+import * as konto from './account.js?v=20261219023056';
+import { CARS } from './garage.js?v=20261219023056';
+import { SHOP_CATS } from './custom.js?v=20261219023056';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);
@@ -29,10 +32,25 @@ export function createAdmin(stage, g) {
   let holdT = null;
   const ring = el('<div id="holdring" aria-hidden="true"></div>');
   title.appendChild(ring);
+  // Server fragen, ob das angemeldete Konto Admin ist (Ergebnis gilt für dieses Konto, bis es wechselt)
+  let okFor = null;
+  async function isAdmin() {
+    const u = konto.user();
+    if (!u || !u.id) return false;
+    if (okFor === u.id) return true;
+    try {
+      if ((await konto.rpcU('autobahn_is_admin', {})) === true) { okFor = u.id; return true; }
+    } catch { /* offline, abgemeldet oder noch nicht eingerichtet: kein Zugang */ }
+    return false;
+  }
   logo.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     ring.classList.add('on');
-    holdT = setTimeout(() => { ring.classList.remove('on'); askPin(); }, 2000);
+    holdT = setTimeout(async () => {
+      ring.classList.remove('on');
+      if (await isAdmin()) askPin();
+      else { ring.classList.add('no'); setTimeout(() => ring.classList.remove('no'), 700); }
+    }, 2000);
   });
   const cancel = () => { clearTimeout(holdT); ring.classList.remove('on'); };
   logo.addEventListener('pointerup', cancel);
