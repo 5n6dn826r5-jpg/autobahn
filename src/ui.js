@@ -1617,6 +1617,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const b = shopBack; shopBack = null;
     if (!b) return false;
     if (b.kind === 'screen') {
+      if (b.car) focusKey = b.car;                 // Garage: dasselbe Fahrzeug wie vor dem Shop
       open(b.name, { back: true });
       const sc = b.scroll;
       putScroll(sc); requestAnimationFrame(() => { putScroll(sc); setTimeout(() => putScroll(sc), 60); });
@@ -1643,7 +1644,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   function open(name, opt = {}) {
     if (name === 'diamanten' && openName && openName !== 'diamanten' && !shopBack) {
-      shopBack = { kind: 'screen', name: openName, scroll: grabScroll() };
+      shopBack = { kind: 'screen', name: openName, scroll: grabScroll(), car: openName === 'garage' && VEHICLES[carIndex] ? VEHICLES[carIndex].key : null };
     } else if (name !== 'diamanten' && !opt.back) dropShopBack();
     runLeave();
     if (openName === 'showroom' && name !== 'showroom') leaveShowroom();
