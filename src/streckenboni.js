@@ -3,11 +3,11 @@
 // die Wirkung (Tempo, Rettung, XP, Wertung) setzt main.js mit den Werten aus diesem Modul um.
 // Nichts davon wird gespeichert: jede neue Fahrt beginnt leer, alte Rückmeldungen werden über die Runden-ID verworfen.
 import * as THREE from 'three';
-import { STRECKENBONI as SB } from './config.js?v=20261219220848';
-import { Rundenherz } from './rundenherz.js?v=20261219220848';
-import * as acc from './account.js?v=20261219220848';
-import { laneX } from './world.js?v=20261219220848';
-import { mulberry32 } from './events.js?v=20261219220848';
+import { STRECKENBONI as SB } from './config.js?v=20261219222651';
+import { Rundenherz } from './rundenherz.js?v=20261219222651';
+import * as acc from './account.js?v=20261219222651';
+import { laneX } from './world.js?v=20261219222651';
+import { mulberry32 } from './events.js?v=20261219222651';
 
 const KINDS = ['herz', 'superboost', 'xp', 'diamant'];
 const ICON = {
