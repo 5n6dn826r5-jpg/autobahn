@@ -243,3 +243,21 @@
 .hoc .adbl.done{border-color:#6be1b155}.hoc .adbl.done .pic{color:#6be1b1}
 .hoc .adbl:disabled{opacity:.75}
 .hoc .ranking.off .pic{color:var(--dim)}
+
+/* Freiwilliges Werbevideo nach dem Crash (Vorlage HO-Werbebutton) */
+.hoc .ad-symbol{display:grid;place-items:center;position:relative;width:100%;height:clamp(55px,10cqh,94px);color:#ffc552}
+.hoc .ad-symbol:before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:linear-gradient(90deg,transparent,#ffb52e80,transparent 42% 58%,#ffb52e80,transparent)}
+.hoc .ad-symbol svg{height:88%;filter:drop-shadow(0 0 12px #ff960960)}
+.hoc .ad-copy:before{background:radial-gradient(ellipse at 50% 32%,#ffb0211a,transparent 66%)}
+.hoc .ad-copy p{max-width:31ch}
+.hoc .ad-copy strong{color:#fff;font-weight:600}
+.hoc .video-cta{isolation:isolate;width:100%;min-height:clamp(58px,8.75cqh,78px);clip-path:polygon(3.5% 0,100% 0,96.5% 100%,0 100%);background:linear-gradient(108deg,#ffdd75,#ffb526 77%,#ff9912);color:#17120c;text-align:left;gap:2.7cqw;padding:8px 4.7cqw;box-shadow:inset 0 2px #fff5,inset 0 -3px #8f450026}
+.hoc .video-cta:before{content:"";position:absolute;inset:0 auto 0 0;width:19%;background:#56280018;transform:skewX(-11deg);z-index:-1}
+.hoc .video-mark,.hoc .video-arrows{display:flex;flex:none;align-items:center}
+.hoc .video-mark svg{width:clamp(23px,7cqw,33px)}
+.hoc .video-label{display:grid;flex:1;gap:4px;padding-left:1.6cqw;font:italic 700 clamp(16px,5.05cqw,24px)/1.08 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.hoc .video-label small{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#58330b}
+.hoc .video-cta:disabled{cursor:default;filter:saturate(.25)}
+.hoc .bottom button:disabled{pointer-events:none}
+@container screen (max-height:600px){.hoc .ad-symbol{height:42px}.hoc .ad-copy p{font-size:13px}}
+@container screen (max-width:350px){.hoc .video-arrows{display:none}.hoc .video-label{padding-left:2.5cqw}}

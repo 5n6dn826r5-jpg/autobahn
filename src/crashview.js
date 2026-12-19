@@ -34,7 +34,7 @@ const body=(d)=>{
   (d.xp!=null||tasks?'<section class="block xp">'+sub(d.xp!=null?'Battle Pass':'Aufgaben',d.xp!=null?'+'+num(d.xp)+' XP':'',d.xp!=null?'xp':'')+tasks+'</section>':'')+ranked
 }
 function frame(d){
- const life=!!d.offerHeart
+ const life=!!d.offerHeart,vid=!life&&!!d.offerVideo
  const title=d.title||'Crash'
  const resultTitle=esc(title)+(title==='Crash'?'<span aria-hidden="true">.</span>':'')
  const stat=metric('Distanz',km(d.meters),'route')+(d.best!=null?metric(d.record?'Neuer Rekord':'Rekord',d.bestText||num(d.best),'cup',!!d.record):'')
@@ -44,11 +44,13 @@ function frame(d){
  const out=rank+(rewards?'<section><h2 class="heading">Belohnungen</h2><div class="awards">'+rewards+'</div>'+(d.double?'<button class="adbl" data-act="double">'+pic('play')+'<span>Münzen verdoppeln</span><small>Video</small></button>':'')+'</section>':'')+
   '<button class="details" data-act="details" aria-haspopup="dialog">'+pic('bars')+'Rundendetails'+pic('arr')+'</button>'
  const revive='<section class="life"><div class="lifeart">'+gem('heart')+'</div><h2>Zurück ins Rennen?</h2><p>Fahre mit '+num(d.score)+' Punkten weiter. Für die Bestenliste zählt nur die Fahrt bis hierher.</p></section>'
- const actions=life?'<button class="go" data-act="resume">Extraleben einsetzen</button><button class="cancel" data-act="finish">Runde beenden</button><p class="note">Beim Beenden verfällt dein Herz.</p>':'<button class="go" data-act="next">Weiter '+pic('double')+'</button>'
+ const video='<section class="life ad-copy"><div class="ad-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M47 13A25 25 0 1 1 15 14L21 10M9 8l13 1-1 13"/><path fill="currentColor" stroke="none" d="M26 20L46 32 26 44Z"/></svg></div><h2>Weiterfahren?</h2><p>Sieh dir ein Werbevideo vollständig an und fahre mit <strong>'+num(d.score)+' Punkten</strong> weiter.</p></section>'
+ const videoActs='<button type="button" class="video-cta" data-act="video" aria-label="Werbung ansehen und weiterfahren"><span class="video-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11l8 5-8 5z" fill="currentColor" stroke-linejoin="round"/></svg></span><span class="video-label"><small>WERBUNG</small>Video ansehen &amp; weiterfahren</span><svg class="video-arrows" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m3 5 6 7-6 7M12 5l6 7-6 7"/></svg></button><button type="button" class="cancel" data-act="finish">Runde beenden</button>'
+ const actions=vid?videoActs:life?'<button class="go" data-act="resume">Extraleben einsetzen</button><button class="cancel" data-act="finish">Runde beenden</button><p class="note">Beim Beenden verfällt dein Herz.</p>':'<button class="go" data-act="next">Weiter '+pic('double')+'</button>'
  return '<div class="layer"><div class="scroll"><header class="hero"><div class="brand"><div class="mark" role="img" aria-label="Highway Overdose"></div><div class="mode">'+pic('road')+esc(d.mode)+'</div></div><h1 class="'+(title.length>7?'long':'')+'" data-fit>'+resultTitle+'</h1></header>'+
- '<div class="main"><section class="summary"><div class="fig"><b class="big" data-fit>'+num(d.score)+'</b><span class="caption">'+(life?'Punkte':'Punkte gesamt')+'</span></div><div class="facts">'+stat+'</div></section>'+
- (life?revive:out)+'</div></div><footer class="bottom">'+actions+'</footer>'+
- '<div class="backdrop" hidden><section role="dialog" aria-modal="true" aria-label="Rundendetails" class="sheet"><header class="sheethead"><h2>Rundendetails</h2><button class="close" aria-label="Rundendetails schliessen" data-act="close">'+pic('close')+'</button></header><div class="lines" tabindex="0">'+(life?'':body(d))+'</div></section></div></div>'
+ '<div class="main"><section class="summary"><div class="fig"><b class="big" data-fit>'+num(d.score)+'</b><span class="caption">'+(life||vid?'Punkte':'Punkte gesamt')+'</span></div><div class="facts">'+stat+'</div></section>'+
+ (life?revive:vid?video:out)+'</div></div><footer class="bottom">'+actions+'</footer>'+
+ '<div class="backdrop" hidden><section role="dialog" aria-modal="true" aria-label="Rundendetails" class="sheet"><header class="sheethead"><h2>Rundendetails</h2><button class="close" aria-label="Rundendetails schliessen" data-act="close">'+pic('close')+'</button></header><div class="lines" tabindex="0">'+(life||vid?'':body(d))+'</div></section></div></div>'
 }
 export function createCrashView(host){
  const el=document.createElement('section')
@@ -59,7 +61,7 @@ export function createCrashView(host){
  el.setAttribute('aria-modal','true')
  el.tabIndex=-1
  host.append(el)
- let handlers=null,opened=0,token=0,offer=false,source,countFrame=0,total=''
+ let handlers=null,opened=0,token=0,offer=false,busy=false,source,countFrame=0,total=''
  const find=s=>el.querySelector(s)
  function stopCount(){
   cancelAnimationFrame(countFrame)
@@ -99,7 +101,7 @@ export function createCrashView(host){
  observer.observe(el)
  function hide(){
   stopCount()
-  token++;handlers=null;offer=false;el.hidden=true;el.replaceChildren()
+  token++;handlers=null;offer=false;busy=false;el.hidden=true;el.replaceChildren()
   if(source?.isConnected)source.focus({preventScroll:true})
   source=null
  }
@@ -108,13 +110,28 @@ export function createCrashView(host){
   stopCount()
   total=num(data.score)
   const id=++token
-  handlers=callbacks;offer=!!data.offerHeart
+  handlers=callbacks;offer=data.offerHeart?'heart':data.offerVideo?'video':false;busy=false
   el.innerHTML=frame(data)
   el.hidden=false
   opened=performance.now()
   el.focus({preventScroll:true})
   fit()
   document.fonts.ready.then(()=>{if(id===token){fit();count(data.score)}})
+ }
+ /** Werbevideo: Ansicht bleibt gesperrt sichtbar, bis das Ergebnis feststeht. Nur bestätigte Belohnung rettet. */
+ async function video(){
+  if(!handlers?.video||busy)return
+  busy=true
+  const id=token
+  el.querySelectorAll('.bottom button').forEach(b=>{b.disabled=true})
+  const lab=find('.video-label');if(lab)lab.lastChild.textContent='Video läuft …'
+  const h=handlers
+  let ok=false
+  try{ok=await h.video()}catch{ok=false}
+  if(id!==token)return                                       // verspätet: Ansicht wurde inzwischen ersetzt
+  const cb=ok===true?h.rewarded:h.finish
+  hide()
+  if(typeof cb==='function')cb()
  }
  async function double(btn){
   if(!handlers?.double||btn.disabled||performance.now()-opened<600)return
@@ -159,11 +176,13 @@ export function createCrashView(host){
   if(act==='details'){details(true);return}
   if(act==='double'){double(e.target.closest('[data-act]'));return}
   if(performance.now()-opened<600)return
-  if(offer?!['resume','finish'].includes(act):act!=='next')return
+  if(busy)return                                            // Videoprüfung läuft: alles gesperrt
+  if(offer==='video'&&act==='video'){video();return}
+  if(offer==='heart'?!['resume','finish'].includes(act):offer==='video'?act!=='finish':act!=='next')return
   const callback=handlers[act]
   if(typeof callback!=='function')return
   hide()
   callback()
  })
- return {show,hide,details,get open(){return !el.hidden},get offer(){return !el.hidden&&offer},destroy(){hide();observer.disconnect();el.remove()}}
+ return {show,hide,details,get open(){return !el.hidden},get offer(){return !el.hidden&&!!offer},get offerKind(){return el.hidden?false:offer},destroy(){hide();observer.disconnect();el.remove()}}
 }
