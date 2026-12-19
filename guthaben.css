@@ -47,3 +47,5 @@
 .cwal{margin:0 0 12px}
 .cwal .ho-wallet{max-width:none;padding-inline:0}
 #screen header.hw{display:flex;flex-wrap:wrap;align-items:center}
+#screen header.hw .hback{flex:none;display:grid;place-items:center;width:40px;height:42px;margin:0 4px 0 -6px;padding:0;border:0;color:#fff;background:#0a0d17d9;clip-path:var(--pd-cut);box-shadow:var(--pd-rim);cursor:pointer}
+#screen header.hw .hback[hidden]{display:none}

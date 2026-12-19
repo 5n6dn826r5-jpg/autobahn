@@ -59,6 +59,24 @@ import { Garage, carByKey } from './garage.js?v=20261219223534';
 import { Sound } from './audio.js?v=20261219223534';
 import { Music } from './music.js?v=20261219223534';
 
+// iPhone als App (Home-Bildschirm oder iOS-App): 100dvh endet dort über den Sicherheitsrändern, unten bleibt ein schwarzer Streifen.
+// Dann die volle Bildschirmhöhe nehmen. Android und Browser bleiben bei 100dvh.
+{
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const full = ios && (navigator.standalone === true || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()));
+  if (full) {
+    const setH = () => {
+      const portrait = innerHeight >= innerWidth;
+      const sh = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      const h = Math.max(innerHeight, document.documentElement.clientHeight, sh);
+      document.documentElement.style.setProperty('--app-h', `${h}px`);
+    };
+    setH();
+    addEventListener('resize', setH);
+    addEventListener('orientationchange', () => setTimeout(setH, 250));
+  }
+}
+
 if (window.__load) window.__load(45);   // Spielcode und three.js sind geladen
 
 const canvas = document.querySelector('#c');
@@ -581,6 +599,7 @@ const kv = new Kontrollverlust({
 });
 
 function toIdle() {
+  if (inputCtl) inputCtl.reset();               // Steuerung frei: ein nie angekommenes Loslassen blockiert die nächste Fahrt nicht
   if (heartPending) heartDecline();             // Herz verfällt: bisheriger Abschluss genau einmal
   bonus.stopRun();
   flushRunCoins();
@@ -699,7 +718,7 @@ let dragSum = 0;
 // Ton freischalten: Browser erlauben Ton erst nach einer Berührung
 for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(ev, () => sound.unlock(), { passive: true });
 
-createInput(stage, {
+var inputCtl = createInput(stage, {      // var: toIdle() läuft schon vor dieser Zeile
   onDown() { sound.unlock(); },
   accept: (e) => !e.target.closest('[data-ui]') && !ui.sheetOpen && !ui.resultOpen && !admin.photo && !state.paused,
   onDrag(dxPx, widthPx) {

@@ -24,7 +24,8 @@ html, body {
 #stage {
   position: relative;
   height: 100dvh;
-  width: min(100vw, calc(100dvh * 0.5625));
+  height: var(--app-h, 100dvh);              /* iPhone-App/Home-Bildschirm: volle Höhe (siehe main.js) */
+  width: min(100vw, calc(var(--app-h, 100dvh) * 0.5625));
   margin: 0 auto;
   overflow: hidden;
   touch-action: none;
@@ -2481,14 +2482,17 @@ body.tt-fxtop #passfx { z-index: 460; }
 .rv-arrow::before { content: '▲ '; }
 .rv-arrow.down { top: auto; bottom: calc(env(safe-area-inset-bottom) + 150px); }
 .rv-arrow.down::before { content: '▼ '; }
-.rv-bub { position: absolute; left: 0; top: 0; max-width: 220px; padding: 7px 12px 8px; background: #fff; color: #111317; border-radius: 12px; font-size: 17px; font-weight: 600; line-height: 1.15; opacity: 0; will-change: transform; }
-.rv-bub b { display: block; font-size: 13px; font-weight: 800; font-style: italic; color: var(--ho-red); }
-.rv-bub::after { content: ''; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #fff; }
+/* kleine, leicht durchsichtige Sprechblase: der Verkehr dahinter bleibt sichtbar */
+.rv-bub { position: absolute; left: 0; top: 0; max-width: 150px; padding: 4px 8px 5px; background: rgba(255, 255, 255, 0.82); color: #111317; border-radius: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.12; opacity: 0; will-change: transform; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.rv-bub span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rv-bub b { display: block; font-size: 10px; font-weight: 800; font-style: italic; color: var(--ho-red); letter-spacing: .02em; }
+.rv-bub::after { content: ''; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: rgba(255, 255, 255, 0.82); }
 .rv-bub.show { animation: rvBub 0.3s var(--ho-ease) forwards; }
 @keyframes rvBub { from { opacity: 0; } to { opacity: 1; } }
-.rv-found { position: absolute; left: 0; right: 0; top: 30%; text-align: center; opacity: 0; }
-.rv-found small { display: block; font-size: 18px; font-weight: 800; letter-spacing: 0.14em; color: var(--ho-silver); }
-.rv-found b { display: inline-block; margin-top: 4px; background: var(--ho-red); clip-path: var(--ho-shape); padding: 4px 26px; font-size: 40px; font-weight: 800; font-style: italic; }
+/* „Rivale entdeckt“ oben unter dem Punktestand statt mitten über der Fahrbahn */
+.rv-found { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 128px); text-align: center; opacity: 0; }
+.rv-found small { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--ho-silver); text-shadow: 0 1px 4px #000; }
+.rv-found b { display: inline-block; margin-top: 3px; background: var(--ho-red); clip-path: var(--ho-shape); padding: 2px 16px; font-size: 22px; font-weight: 800; font-style: italic; }
 .rv-found.go { animation: rvFound 3.2s var(--ho-ease) both; }
 @keyframes rvFound { 0% { opacity: 0; transform: scale(1.4); } 10% { opacity: 1; transform: scale(1); } 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
 .rv-phase { position: absolute; left: 0; right: 0; top: 45%; text-align: center; font-size: 34px; font-weight: 800; font-style: italic; text-shadow: var(--ho-tshadow); opacity: 0; }
@@ -2697,3 +2701,5 @@ body.tt-fxtop #passfx { z-index: 460; }
 @media (prefers-reduced-motion: reduce) { #sbtoast { transition: none; } }
 
 #rrec .rated { display: block; margin-top: 4px; color: #ffb3bc; font-size: .82em; letter-spacing: .02em; }
+/* Tuning auf niedrigen Bildschirmen: Menüinhalt scrollt, unten ein sanfter Rand als Hinweis auf mehr Inhalt */
+.tubody.tbfit { -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); scrollbar-width: thin; scrollbar-color: #ff975578 transparent; padding-bottom: 12px; }

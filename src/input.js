@@ -5,9 +5,13 @@ export function createInput(target, { onDrag, onKeys, onDown, accept = () => tru
   let active = false;
   let lastX = 0;
   let pid = null;
+  const release = () => { active = false; pid = null; };
 
   target.addEventListener('pointerdown', (e) => {
     if (onDown) onDown(e);
+    // Ein neuer erster Finger heißt: kein anderer Finger liegt mehr auf. Ein „hängender“ alter Finger (Loslassen kam nie an,
+    // z. B. weil auf dem iPhone ein Dialog darüber aufging) darf die Steuerung nicht blockieren.
+    if (active && e.isPrimary && e.pointerId !== pid) release();
     if (active || !accept(e)) return; // nur ein Finger steuert; Menü-Knöpfe nicht
 
     active = true;
@@ -25,11 +29,16 @@ export function createInput(target, { onDrag, onKeys, onDown, accept = () => tru
 
   const end = (e) => {
     if (e.pointerId !== pid) return;
-    active = false;
-    pid = null;
+    release();
   };
   target.addEventListener('pointerup', end);
   target.addEventListener('pointercancel', end);
+  target.addEventListener('lostpointercapture', end);
+  // Loslassen außerhalb der Bühne (Dialog, Rivalen-Ergebnis über dem Spiel) zählt auch
+  window.addEventListener('pointerup', end, true);
+  window.addEventListener('pointercancel', end, true);
+  window.addEventListener('blur', release);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
 
   const keys = { left: false, right: false };
   const set = (e, v) => {
@@ -40,4 +49,5 @@ export function createInput(target, { onDrag, onKeys, onDown, accept = () => tru
   window.addEventListener('keydown', (e) => set(e, true));
   window.addEventListener('keyup', (e) => set(e, false));
   onKeys(keys);
+  return { reset: release };
 }

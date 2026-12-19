@@ -209,6 +209,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   // ---------- Vollbild-Seiten ----------
   const screen = el(`<div id="screen" data-ui>
       <header class="pd-wallet hw">
+        <button class="hback" hidden aria-label="Zurück">${svg('left', 22)}</button>
         <h2 id="screentitle"></h2>
         <div class="hslot"></div>
         <button class="x" aria-label="Schließen">${svg('close', 24)}</button>
@@ -228,7 +229,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   let lbTab = 'week', lbShow = 'week';
   let showTarget = null, showReq = 0, showLeave = null;
   /** öffentliches Fahrerprofil mit 3D-Showroom öffnen (driver = öffentliche Fahrer-ID) */
-  function openShowroom(driver) { if (!driver) return; showTarget = String(driver); closeModal(); open('showroom'); }
+  let showFrom = null;      // von wo der Showroom geöffnet wurde (Zurück-Knopf)
+  function openShowroom(driver) {
+    if (!driver) return;
+    showFrom = openName && openName !== 'showroom' ? { name: openName, scroll: grabScroll() } : showFrom;
+    showTarget = String(driver); closeModal(); open('showroom');
+  }
   /** Showroom verlassen: Vorschau verwerfen, Garage wieder normal, nächstes Garagen-Bild mit eigenem Auto neu aufbauen */
   function leaveShowroom() { showReq++; if (showLeave) { showLeave(); showLeave = null; } garage.setShowroom(false); garage.empty(); }
 
@@ -264,7 +270,22 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       const hd = screen.querySelector('header');
       const pn = body.querySelector('.carpanel');
       if (!pn || !body.isConnected) return;
-      const top = hd ? hd.getBoundingClientRect().bottom : 0, bot = pn.getBoundingClientRect().top;
+      let top = hd ? hd.getBoundingClientRect().bottom : 0, bot = pn.getBoundingClientRect().top;
+      // Niedrige Bildschirme (iPhone mit Kamera-Aussparung und Home-Leiste): das Menü darf das Auto nicht verdecken.
+      // Reicht der Platz nicht, wird nur der Inhalt im Menü scrollbar, damit über dem Menü genug Fläche für das Auto bleibt.
+      const tb = body.querySelector('.tubody');
+      if (tb && !pn.classList.contains('shpanel')) {
+        const bar = document.getElementById('menubar'), floor = bar ? bar.getBoundingClientRect().top : innerHeight;
+        const minFree = Math.min(230, Math.max(150, (floor - top) * 0.3));
+        const extra = tb.scrollHeight - tb.clientHeight;             // vom Begrenzen verdeckter Inhalt
+        const freeNat = bot - extra - top;                            // freie Fläche, wenn das Menü voll aufgeklappt wäre
+        const want = freeNat >= minFree ? '' : `${Math.max(120, Math.round(tb.scrollHeight - (minFree - freeNat)))}px`;
+        if (tb.style.maxHeight !== want) {
+          tb.style.maxHeight = want; tb.style.overflowY = want ? 'auto' : ''; tb.style.overscrollBehavior = want ? 'contain' : '';
+          tb.classList.toggle('tbfit', !!want);
+          bot = pn.getBoundingClientRect().top;
+        }
+      }
       garage.focus(top, bot);
       // Platzhalter-Symbol an dieselbe Stelle wie ein Auto
       const ph = body.querySelector('#phsym');
@@ -1207,6 +1228,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           <div class="carpanel shpanel" id="shpanel"><div class="shload"><i></i><span>Showroom lädt …</span></div></div>`;
       },
       bind(body) {
+        // Zurück: in die Bestenliste (bzw. das Menü, aus dem der Showroom kam), gleicher Reiter und Scrollstand
+        { const hb = screen.querySelector('.hback'), f = showFrom || { name: 'liste', scroll: [] };
+          hb.hidden = false; hb.setAttribute('aria-label', f.name === 'liste' ? 'Zurück zur Bestenliste' : 'Zurück');
+          hb.onclick = () => { sound.play('tap', { gain: 0.35 }); showFrom = null; open(f.name, { back: true }); const sc = f.scroll; [0, 60, 400, 900, 1500].forEach((ms) => setTimeout(() => { if (openName === f.name) putScroll(sc); }, ms)); }; }
         const driver = showTarget, my = ++showReq;
         const top = body.querySelector('#shtop'), tools = body.querySelector('#shtools'), panel = body.querySelector('#shpanel');
         const st = body.querySelector('#carstage');
@@ -1364,7 +1389,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           </div>`;
       },
       bind(body) {
-        const again = () => open('aufgaben', true);
+        // nach dem Abholen an derselben Stelle bleiben (kein Sprung nach oben)
+        const again = () => { const sc = grabScroll(); open('aufgaben', { back: true, quiet: true }); putScroll(sc); requestAnimationFrame(() => putScroll(sc)); };
         bindDaily(body, again);
         body.querySelectorAll('.tclaim').forEach((b) => b.addEventListener('click', () => {
           const r = claimMission(save, b.dataset.k, Number(b.dataset.i));
@@ -1656,6 +1682,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     screen.className = `open s-${name}${name === 'garage' || name === 'tuning' || name === 'showroom' ? ' view3d' : ''}`;
     // Guthaben: gemeinsame Leiste im Kopf unter dem Titel, in jedem Menü (keine eigenen Kopien in den Seiten)
     screen.querySelector('.hslot').innerHTML = '';
+    { const hb = screen.querySelector('.hback'); hb.hidden = true; hb.onclick = null; }
     stage.classList.add('menu');
     $('#screentitle').textContent = s.title;
     paintWallets(screen);

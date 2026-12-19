@@ -667,7 +667,7 @@ function mountDom(stage) {
     },
     place(p) {
       const b = q('.rv-bub');
-      const x = Math.max(110, Math.min(innerWidth - 110, p.on ? p.x : p.behind ? innerWidth - 120 : (p.x < innerWidth / 2 ? 110 : innerWidth - 110)));
+      const x = Math.max(80, Math.min(innerWidth - 80, p.on ? p.x : p.behind ? innerWidth - 90 : (p.x < innerWidth / 2 ? 80 : innerWidth - 80)));
       const y = p.on ? Math.max(170, Math.min(innerHeight - 260, p.y - 18)) : (p.behind ? innerHeight - 200 : 190);
       b.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
     },
