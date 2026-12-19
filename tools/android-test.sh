@@ -33,7 +33,7 @@ sed -i "s/applicationId \"de.highwayoverdose.game\"/applicationId \"$APP_ID\"/" 
 sed -i 's#<string name="app_name">Highway Overdose</string>#<string name="app_name">HO Test</string>#' android/app/src/main/res/values/strings.xml
 sed -i 's#<string name="title_activity_main">Highway Overdose</string>#<string name="title_activity_main">HO Test</string>#' android/app/src/main/res/values/strings.xml
 # AdMob braucht die App-ID im Manifest, sonst beendet sich die App beim Start
-sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP\"/>\n    </application>#" android/app/src/main/AndroidManifest.xml
+grep -q "gms.ads.APPLICATION_ID" android/app/src/main/AndroidManifest.xml || sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP\"/>\n    </application>#" android/app/src/main/AndroidManifest.xml
 
 # Prüfen, dass alles drin ist
 grep -q "applicationId \"$APP_ID\"" android/app/build.gradle
