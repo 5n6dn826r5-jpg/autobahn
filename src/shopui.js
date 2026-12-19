@@ -29,7 +29,7 @@ const ico = {
 const coinStack = (h) => `<i class="coinStack h${h}" aria-hidden="true"><b></b><b></b><b></b></i>`;
 const dia = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="dun"> Diamanten</span>`;
 
-export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, ads, accountDialog, openScreen, isOpen, refreshAll }) {
+export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, ads, onWallet, accountDialog, openScreen, isOpen, refreshAll }) {
   let tab = 'kaufen', busy = false, note = '', adBusy = false;
 
   // Werbung: Gratis-Belohnung per Video (nur wenn die App Werbung kann), höchstens ADS.freePerDay am Tag
@@ -124,6 +124,7 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
   function paintChips() {
     const st = S.state();
     document.querySelectorAll('.dchip .dval').forEach((e) => { e.textContent = st.diamonds == null ? '–' : fmt(st.diamonds); });
+    if (onWallet) onWallet();
   }
 
   function msgOf(err, r = {}) {
@@ -364,5 +365,7 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
     }
     rerender();
   });
-  return { screen, chip, bindChips, passButton, bindPass, paintChips, premiumOpen, premiumPrice: () => (S.premiumItem() ? S.premiumItem().dia_price : null) };
+  /** Shop direkt in einem Reiter öffnen (kaufen | tauschen | pass) – derselbe Shop, keine Zwischenseite */
+  const openTab = (t) => { tab = ['kaufen', 'tauschen', 'pass'].includes(t) ? t : 'kaufen'; note = ''; openScreen('diamanten'); };
+  return { screen, chip, bindChips, passButton, bindPass, paintChips, premiumOpen, openTab, diamonds: () => S.state().diamonds, premiumPrice: () => (S.premiumItem() ? S.premiumItem().dia_price : null) };
 }

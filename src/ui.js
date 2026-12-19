@@ -159,11 +159,24 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
 
   // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
-  const info = el(`<div id="idleinfo" class="pd-wallet">
-      <div class="plate"><span class="pk">Rekord</span><span class="pv" id="ibest">0</span></div>
-      <div class="plate"><span class="pv"><span id="icoins">0</span><span class="cru">Münzen</span></span></div>
-      <button class="plate dchip pd-gems" data-ui aria-label="Diamanten: Shop öffnen">${gem(18, 'pd-gem')}<span class="dval">–</span><span class="dplus pd-add" aria-hidden="true">+</span></button>
+  // Guthabenleiste (Vorlage HO-Guthaben): Rekord · Münzen (→ Münzen tauschen) · Diamanten (→ Diamanten kaufen)
+  const info = el(`<div id="idleinfo" class="ho-wallet">
+      <div class="ho-stat ho-record" role="group" aria-label="Rekord">
+        <svg class="ho-icon" viewBox="0 0 24 24" fill="none" stroke="#e1e7f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v1c0 3 2 5 5 5M18 5h4v1c0 3-2 5-5 5M12 14v4m-5 3h10m-8 0 1-3h4l1 3"/></svg>
+        <span class="ho-text"><span>Rekord</span><b id="ibest">0</b></span>
+      </div>
+      <button type="button" class="ho-stat ho-coins" data-ui data-shop="tauschen">
+        <i class="ho-icon" aria-hidden="true"></i>
+        <span class="ho-text" aria-hidden="true"><span>Münzen</span><b id="icoins">0</b></span>
+        <span class="ho-plus" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ho-stat ho-gems" data-ui data-shop="kaufen">
+        <i class="ho-icon" aria-hidden="true"></i>
+        <span class="ho-text" aria-hidden="true"><span>Diamanten</span><b id="idiamonds">–</b></span>
+        <span class="ho-plus" aria-hidden="true"></span>
+      </button>
     </div>`);
+  let shopRef = null;          // Shop-UI (für Diamanten); wird unten gesetzt
   const wishEl = el('<div id="iwish" class="iwish" hidden></div>');
   $('#title').appendChild(info);
   $('#title').appendChild(wishEl);
@@ -700,10 +713,24 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
 
   // ---------- Diamanten-Shop ----------
-  const shopUI = createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, ads, accountDialog: (m, n) => accountDialog(m, n),
+  const shopUI = createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, ads, onWallet: () => paintWallet(), accountDialog: (m, n) => accountDialog(m, n),
     openScreen: (n) => open(n), isOpen: (n) => openName === n,
     refreshAll: () => { refresh(); const sc = $('#scoins'); if (sc) sc.textContent = fmt(save.coins); } });
+  shopRef = shopUI;
   shopUI.bindChips(document);
+  window.addEventListener('resize', () => paintWallet());   // Kompaktformat hängt von der Breite ab
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => paintWallet()).catch(() => {});
+  // Guthabenleiste: ein Button je Währung, öffnet den Shop direkt im passenden Reiter (keine Transaktion)
+  let walletNavT = 0;
+  info.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-shop]');
+    if (!b || !$('#title').classList.contains('show')) return;          // während der Fahrt keine Shop-Aktion
+    e.stopPropagation();
+    if (performance.now() - walletNavT < 500) return;                    // keine doppelte Navigation
+    walletNavT = performance.now();
+    sound.play('tap', { gain: 0.35 });
+    shopUI.openTab(b.dataset.shop);
+  });
 
   const screens = {
     diamanten: shopUI.screen,
@@ -1821,13 +1848,32 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     bar.classList.toggle('show', on);
     if (!on) close();
   }
+  /** Rekord, Münzen, Diamanten in der Leiste; bei zu langen Werten beide Währungen gemeinsam kompakt */
+  function compact(n) {
+    const f = (v, u) => `${v.toLocaleString('de-DE', { maximumFractionDigits: v >= 100 ? 0 : 1 })} ${u}`;
+    return n >= 1e9 ? f(n / 1e9, 'Mrd.') : n >= 1e6 ? f(n / 1e6, 'Mio.') : fmt(n);
+  }
+  function paintWallet() {
+    const best = bestOf(save), coins = Math.round(save.coins || 0), dia = shopRef ? shopRef.diamonds() : null;
+    const bEl = info.querySelector('#ibest'), cEl = info.querySelector('#icoins'), dEl = info.querySelector('#idiamonds');
+    const set = (short) => { bEl.textContent = fmt(best); cEl.textContent = short ? compact(coins) : fmt(coins); dEl.textContent = dia == null ? '–' : short ? compact(dia) : fmt(dia); };
+    const fits = () => ![bEl, cEl, dEl].some((x) => x.scrollWidth > x.clientWidth + 1);
+    const scale = (k) => info.style.setProperty('--ho-fs', String(k));
+    // erst alle Zahlen gemeinsam etwas kleiner, erst dann einheitlich kompakt (voller Wert bleibt im zugänglichen Namen)
+    set(false);
+    let done = false;
+    for (const k of [1, 0.93, 0.86]) { scale(k); if (fits()) { done = true; break; } }
+    if (!done) { scale(1); set(true); if (!fits()) scale(0.86); }
+    info.querySelector('.ho-coins').setAttribute('aria-label', `Münzen: ${fmt(coins)}. Münzen tauschen`);
+    info.querySelector('.ho-gems').setAttribute('aria-label', dia == null ? 'Diamanten: nicht verfügbar. Diamanten kaufen' : `Diamanten: ${fmt(dia)}. Diamanten kaufen`);
+    info.querySelector('.ho-record').setAttribute('aria-label', `Rekord: ${fmt(best)}`);
+  }
   function refresh() {
     refreshMissions(save);
     $('#taskdot').classList.toggle('on', claimable(save) > 0 || !dailyState(save).claimed);
     refreshPass();
-    $('#ibest').textContent = fmt(bestOf(save));
     showMode();
-    $('#icoins').textContent = fmt(save.coins);
+    paintWallet();
     // Wunschauto: verbleibende Strecke und fehlende Münzen
     const w = save.career && save.career.wish && vehicle(save.career.wish);
     const wst = w && carState(save, w.key);
