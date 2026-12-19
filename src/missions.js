@@ -2,8 +2,8 @@
 // Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261219223534';
-import { earn } from './coins.js?v=20261219223534';
+import { writeSave } from './save.js?v=20261220000911';
+import { earn } from './coins.js?v=20261220000911';
 
 
 // Feste Aufgaben (HIGHWAY OVERDOSE): drei Tagesaufgaben zu je 750 Münzen, eine Wochenaufgabe zu 7.500 Münzen.

@@ -8,7 +8,7 @@ v = time.strftime('%Y%m%d%H%M%S')
 
 idx = root / 'index.html'
 s = idx.read_text()
-s = re.sub(r'(src/main\.js|src/gate\.js|assets/menus/(?:paddock|pakete|diamanten)\.css|style\.css|manifest\.webmanifest)(\?v=[0-9]+)?"', lambda m: f'{m.group(1)}?v={v}"', s)
+s = re.sub(r'(src/main\.js|src/gate\.js|assets/menus/(?:paddock|pakete|diamanten|pass)\.css|style\.css|crash\.css|guthaben\.css|manifest\.webmanifest)(\?v=[0-9]+)?"', lambda m: f'{m.group(1)}?v={v}"', s)
 # Anzahl der Spieldateien fürs Ladebild (Fortschritt beim Herunterladen)
 # (src/bestaetigung.js gehört nur zur Bestätigungsseite und wird vom Spiel nie geladen)
 s = re.sub(r'data-mods="[0-9]+"', f'data-mods="{len([f for f in (root / "src").glob("*.js") if f.name != "bestaetigung.js"]) + 1}"', s)
