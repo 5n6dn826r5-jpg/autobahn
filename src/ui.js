@@ -1,36 +1,37 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { freeToday, countAd } from './ads.js?v=20261219211502';
-import { ACTIONS } from './scoring.js?v=20261219211502';
-import { CARS } from './garage.js?v=20261219211502';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261219211502';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261219211502';
-import { drawPlate } from './plates.js?v=20261219211502';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261219211502';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219211502';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261219211502';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219211502';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219211502';
-import { PASS_PAINTS } from './optik.js?v=20261219211502';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219211502';
-import { PLATE_FRAMES } from './plateframe.js?v=20261219211502';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219211502';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219211502';
-import * as P from './pass.js?v=20261219211502';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219211502';
-import { EVENTS } from './config.js?v=20261219211502';
-import { NITRO } from './config.js?v=20261219211502';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219211502';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261219211502';
-import { vehicleInfo } from './marken.js?v=20261219211502';
-import { createOptikUI } from './optikui.js?v=20261219211502';
-import { createGlowUI } from './glowui.js?v=20261219211502';
-import * as acc from './account.js?v=20261219211502';
-import { createShopUI, gem } from './shopui.js?v=20261219211502';
-import { refresh as shopRefresh } from './shop.js?v=20261219211502';
-import { rpc as rpcOnline } from './online.js?v=20261219211502';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219211502';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219211502';
-import { spend } from './coins.js?v=20261219211502';
+import { createCrashView } from './crashview.js?v=20261219220848';
+import { freeToday, countAd } from './ads.js?v=20261219220848';
+import { ACTIONS } from './scoring.js?v=20261219220848';
+import { CARS } from './garage.js?v=20261219220848';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261219220848';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261219220848';
+import { drawPlate } from './plates.js?v=20261219220848';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261219220848';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219220848';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261219220848';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219220848';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219220848';
+import { PASS_PAINTS } from './optik.js?v=20261219220848';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219220848';
+import { PLATE_FRAMES } from './plateframe.js?v=20261219220848';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219220848';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219220848';
+import * as P from './pass.js?v=20261219220848';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219220848';
+import { EVENTS } from './config.js?v=20261219220848';
+import { NITRO } from './config.js?v=20261219220848';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219220848';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261219220848';
+import { vehicleInfo } from './marken.js?v=20261219220848';
+import { createOptikUI } from './optikui.js?v=20261219220848';
+import { createGlowUI } from './glowui.js?v=20261219220848';
+import * as acc from './account.js?v=20261219220848';
+import { createShopUI, gem } from './shopui.js?v=20261219220848';
+import { refresh as shopRefresh } from './shop.js?v=20261219220848';
+import { rpc as rpcOnline } from './online.js?v=20261219220848';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219220848';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219220848';
+import { spend } from './coins.js?v=20261219220848';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -1783,100 +1784,38 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   });
   screen.querySelector('.x').addEventListener('click', close);
 
-  // ---------- Ergebnis-Karte ----------
-  const card = el(`<div id="result" data-ui>
-      <div class="card">
-        <div class="rt" id="rtitle">Crash</div>
-        <div class="rscore"><span id="rscore">0</span><span class="ru">Punkte</span></div>
-        <div class="rrec" id="rrec"></div>
-        <ul class="rlist" id="rlist"></ul>
-        <ul class="rmis" id="rmis"></ul>
-        <div class="rfoot">
-          <div class="rcoins"><span id="rcoins">+0</span><span class="cru">Münzen</span></div>
-          <div class="rdist" id="rdist">0,0 km</div>
-        </div>
-        <button type="button" class="radbtn" id="radbtn" hidden>${svg('play', 20)}<span>Münzen verdoppeln</span><small>Video</small></button>
-      </div>
-      <div class="rhint">Tippen zum Weiterfahren</div>
-    </div>`);
-  stage.appendChild(card);
-  let cardShownAt = 0, countAnim = 0, onContinue = null;
-
-  // Werbung: „Münzen verdoppeln“ (belohntes Video); adDouble() → Promise<true|false>
-  const adBtn = card.querySelector('#radbtn');
-  let adDoubleFn = null, adCoins = 0;
-  adBtn.addEventListener('click', async (e) => {
-    e.stopPropagation();                         // nicht die Karte schließen
-    if (!adDoubleFn || adBtn.disabled) return;
-    const f = adDoubleFn;
-    adBtn.disabled = true;
-    adBtn.querySelector('span').textContent = 'Video läuft …';
-    const ok = await f().catch(() => false);
-    if (ok) {
-      adDoubleFn = null;
-      $('#rcoins').textContent = `+${fmt(adCoins * 2)}`;
-      adBtn.classList.add('done');
-      adBtn.innerHTML = `${svg('check', 20)}<span>Münzen verdoppelt</span><small>+${fmt(adCoins)}</small>`;
-      sound.play('coins');
-    } else {
-      adBtn.disabled = false;
-      adBtn.querySelector('span').textContent = 'Kein Video – nochmal versuchen';
-    }
-  });
-
-  function showResult({ title, score, meters, stats, earned, distPts, coins, credits = [], record, best, chase, missionsDone = [], bestKm = null, labels = null, adDouble = null, rated = null }, cont) {
-    adDoubleFn = adDouble && coins > 0 ? adDouble : null;
-    adCoins = coins;
-    adBtn.hidden = !adDoubleFn;
-    adBtn.disabled = false;
-    adBtn.classList.remove('done');
-    adBtn.innerHTML = `${svg('play', 20)}<span>Münzen verdoppeln</span><small>Video</small>`;
-    $('#rmis').innerHTML = missionsDone.map((t) => `<li>${svg('tasks', 16)}<span>Aufgabe erfüllt: ${esc(t)}</span></li>`).join('');
-    onContinue = cont;
-    $('#rtitle').textContent = title;
-    $('#rtitle').classList.toggle('police', chase);
-    $('#rrec').innerHTML = (record ? '<span class="new">Neuer Rekord</span>' : `Rekord ${fmt(best)}`)
-      + (bestKm !== null ? ` · ${bestKm.toFixed(1).replace('.', ',')} km` : '');
-    // Streckenherz genutzt: Wertung (Bestwerte, Bestenliste) nur bis zur Rettung
-    if (rated) $('#rrec').innerHTML += `<span class="rated">Gewertet bis zur Rettung: ${fmt(Math.round(rated.score))} Punkte · ${(rated.meters / 1000).toFixed(1).replace('.', ',')} km</span>`;
-    const rows = Object.keys(earned)
+  // ---------- Crash- und Ergebnisansicht (crashview.js, eine Instanz pro Bühne) ----------
+  const crashView = createCrashView(stage);
+  /** r: state.result aus main.js (endRun). cont = bisherige Weiter-Aktion (genau einmal). */
+  function showResult(r, cont) {
+    const { title, score, meters, stats, earned, distPts, coins, credits = [], record, best, missionsDone = [], bestKm = null, labels = null, adDouble = null, rated = null } = r;
+    const points = Object.keys(earned)
       .filter((k) => k !== 'meister' || earned[k] > 0)
       .sort((a, b) => earned[b] - earned[a])
-      .map((k) => [(labels && labels[k]) || ACTIONS[k].label, stats[k], earned[k]]);
-    const shown = rows.slice(0, 4);
-    const rest = rows.slice(4).reduce((a, r) => a + r[2], 0);
-    let html = shown.map(([l, n, p], i) => `<li style="--i:${i}"><span class="ln">${l}${n > 1 ? ` <em>×${n}</em>` : ''}</span><span class="lp">${fmt(p)}</span></li>`).join('');
-    if (rest > 0) html += `<li style="--i:${shown.length}"><span class="ln">Weitere Aktionen</span><span class="lp">${fmt(rest)}</span></li>`;
-    html += `<li style="--i:${shown.length + (rest > 0 ? 1 : 0)}"><span class="ln">Strecke</span><span class="lp">${fmt(distPts)}</span></li>`;
-    // Münzen getrennt von den Punkten: woraus sich die Auszahlung zusammensetzt
-    if (credits.length) {
-      const k0 = shown.length + 2;
-      const crShown = credits.slice(0, 5), crRest = credits.slice(5).reduce((a, r) => a + r.cr, 0);
-      html += `<li class="crh" style="--i:${k0}"><span class="ln">Münzen</span><span class="lp">${crTxt(coins)}</span></li>`;
-      html += crShown.map((r, i) => `<li class="crr" style="--i:${k0 + 1 + i}"><span class="ln">${r.label}${r.n > 1 ? ` <em>×${r.n}</em>` : ''}</span><span class="lp">${crTxt(r.cr)}</span></li>`).join('');
-      if (crRest > 0) html += `<li class="crr" style="--i:${k0 + 6}"><span class="ln">Weitere</span><span class="lp">${crTxt(crRest)}</span></li>`;
-    }
-    $('#rlist').innerHTML = html;
-    $('#rcoins').textContent = `+${fmt(coins)}`;
-    $('#rdist').textContent = `${km(meters)} km`;
-    card.classList.add('show');
-    cardShownAt = performance.now();
-    // Punktzahl schnell hochzählen
-    const t0 = performance.now();
-    cancelAnimationFrame(countAnim);
-    const tick = () => {
-      const k = Math.min(1, (performance.now() - t0) / 700);
-      $('#rscore').textContent = fmt(score * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) countAnim = requestAnimationFrame(tick);
-    };
-    tick();
+      .map((k) => ({ label: (labels && labels[k]) || ACTIONS[k].label, n: stats[k] || 0, value: earned[k] }));
+    points.push({ label: 'Strecke', n: 0, value: distPts });
+    let shownCoins = coins;
+    crashView.show({
+      title, mode: r.modeLabel || 'Klassisch', score, meters, record: !!record, best: best ?? null,
+      bestText: bestKm !== null ? `${fmt(best)} · ${bestKm.toFixed(1).replace('.', ',')} km` : null,
+      ranked: rated ? { score: rated.score, meters: rated.meters } : null,
+      excluded: r.excluded || null,
+      points, credits: credits.map((c) => ({ label: c.label, n: c.n, cr: c.cr })),
+      coins, xp: r.xp != null && r.xp > 0 ? r.xp : null, diamonds: r.diamonds || 0,
+      tasks: missionsDone,
+      double: !!(adDouble && coins > 0),
+    }, {
+      next: () => { sound.play('tap', { gain: 0.6 }); if (cont) cont(); },
+      double: adDouble && coins > 0 ? async () => {
+        const ok = await adDouble().catch(() => false);
+        if (!ok) return false;
+        sound.play('coins');
+        shownCoins = coins * 2;
+        return { coins: shownCoins, added: coins };
+      } : null,
+    });
   }
-  function hideResult() { card.classList.remove('show'); }
-  card.addEventListener('click', () => {
-    if (performance.now() - cardShownAt < 600 || !onContinue) return;   // nicht versehentlich wegtippen
-    const f = onContinue; onContinue = null;
-    f();
-  });
+  function hideResult() { if (crashView.open && !crashView.offer) crashView.hide(); }
 
   function showIdle(on) {
     bar.classList.toggle('show', on);
@@ -1905,5 +1844,5 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   renderChip();
   const showGarage = (key) => { focusKey = key || null; open('garage'); };
-  return { accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return card.classList.contains('show'); } };
+  return { accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return crashView.open; }, crashView };
 }

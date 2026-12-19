@@ -3,11 +3,11 @@
 // die Wirkung (Tempo, Rettung, XP, Wertung) setzt main.js mit den Werten aus diesem Modul um.
 // Nichts davon wird gespeichert: jede neue Fahrt beginnt leer, alte Rückmeldungen werden über die Runden-ID verworfen.
 import * as THREE from 'three';
-import { STRECKENBONI as SB } from './config.js?v=20261219211502';
-import { Rundenherz } from './rundenherz.js?v=20261219211502';
-import * as acc from './account.js?v=20261219211502';
-import { laneX } from './world.js?v=20261219211502';
-import { mulberry32 } from './events.js?v=20261219211502';
+import { STRECKENBONI as SB } from './config.js?v=20261219220848';
+import { Rundenherz } from './rundenherz.js?v=20261219220848';
+import * as acc from './account.js?v=20261219220848';
+import { laneX } from './world.js?v=20261219220848';
+import { mulberry32 } from './events.js?v=20261219220848';
 
 const KINDS = ['herz', 'superboost', 'xp', 'diamant'];
 const ICON = {
@@ -118,6 +118,7 @@ export class TrackBonus {
     this.nextAt = SB.firstAtM;
     this.tries = 0;
     this.findNo = 0;
+    this.runDia = 0;                                          // in dieser Fahrt bestätigte Diamanten (Ergebnisansicht)
     if (this.active && !this.dia.off) this.diaStart(this.runId);
     this.renderHud();
   }
@@ -360,7 +361,7 @@ export class TrackBonus {
     const u = acc.user();
     if (!r || !u || u.id !== user) return;                                // anderes Konto: keine Anzeige
     if (r.ok && r.granted) {
-      if (run === this.runId) { this.toast(SB.items.diamant.label, SB.items.diamant.color); d.left = r.left | 0; this.diaOffer(run); }
+      if (run === this.runId) { this.runDia = (this.runDia || 0) + 1; this.toast(SB.items.diamant.label, SB.items.diamant.color); d.left = r.left | 0; this.diaOffer(run); }
       this.onDiamond && this.onDiamond(r.diamonds);
     } else if (run === this.runId) d.left = r.left | 0;
   }
