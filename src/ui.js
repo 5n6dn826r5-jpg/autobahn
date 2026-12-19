@@ -1,34 +1,34 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { ACTIONS } from './scoring.js?v=20261219015632';
-import { CARS } from './garage.js?v=20261219015632';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261219015632';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261219015632';
-import { drawPlate } from './plates.js?v=20261219015632';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261219015632';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219015632';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261219015632';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219015632';
-import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219015632';
-import { PASS_PAINTS } from './optik.js?v=20261219015632';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219015632';
-import { PLATE_FRAMES } from './plateframe.js?v=20261219015632';
-import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219015632';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219015632';
-import * as P from './pass.js?v=20261219015632';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219015632';
-import { EVENTS } from './config.js?v=20261219015632';
-import { NITRO } from './config.js?v=20261219015632';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219015632';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261219015632';
-import { vehicleInfo } from './marken.js?v=20261219015632';
-import { createOptikUI } from './optikui.js?v=20261219015632';
-import { createGlowUI } from './glowui.js?v=20261219015632';
-import * as acc from './account.js?v=20261219015632';
-import { createShopUI, gem } from './shopui.js?v=20261219015632';
-import { refresh as shopRefresh } from './shop.js?v=20261219015632';
-import { rpc as rpcOnline } from './online.js?v=20261219015632';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219015632';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219015632';
+import { ACTIONS } from './scoring.js?v=20261219021634';
+import { CARS } from './garage.js?v=20261219021634';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261219021634';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261219021634';
+import { drawPlate } from './plates.js?v=20261219021634';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261219021634';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261219021634';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261219021634';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261219021634';
+import { burst, flyUp, countUp, reveal, levelToast, reduced } from './passfx.js?v=20261219021634';
+import { PASS_PAINTS } from './optik.js?v=20261219021634';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261219021634';
+import { PLATE_FRAMES } from './plateframe.js?v=20261219021634';
+import { rewardArt, rewardInfo, chestIcon, ensureDefs } from './passicons.js?v=20261219021634';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261219021634';
+import * as P from './pass.js?v=20261219021634';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES } from './pass-config.js?v=20261219021634';
+import { EVENTS } from './config.js?v=20261219021634';
+import { NITRO } from './config.js?v=20261219021634';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261219021634';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261219021634';
+import { vehicleInfo } from './marken.js?v=20261219021634';
+import { createOptikUI } from './optikui.js?v=20261219021634';
+import { createGlowUI } from './glowui.js?v=20261219021634';
+import * as acc from './account.js?v=20261219021634';
+import { createShopUI, gem } from './shopui.js?v=20261219021634';
+import { refresh as shopRefresh } from './shop.js?v=20261219021634';
+import { rpc as rpcOnline } from './online.js?v=20261219021634';
+import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261219021634';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261219021634';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -68,6 +68,7 @@ const ICON = {
   flame: '<path d="M12 21c-3.9 0-6.5-2.7-6.5-6.2 0-3.8 3.1-5.4 3.6-9.3 2.4 1.5 3.6 3.7 3.4 6.3 1.2-.8 1.9-2 2-3.5 2.2 1.8 4 4.1 4 6.6 0 3.5-2.6 6.1-6.5 6.1z"/>',
   swap: '<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 12 4 4-4 4"/><path d="M21 16H7"/>',
   gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M3.5 13h17M12 9v11.5"/><path d="M12 9C9.5 9 7 8 7 6s2.5-2.2 5 3c2.5-5.2 5-5 5-3s-2.5 3-5 3z"/>',
+  play: '<circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.6v6.8l5.6-3.4z"/>',
 };
 const svg = (name, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
@@ -78,7 +79,7 @@ export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class
 // iPhone-App (Capacitor-Hülle): keine angekündigten, noch nicht nutzbaren Funktionen (Apple 2.1), kein Freischalten per Code (3.1.1)
 const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMode, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -691,7 +692,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
   }
 
   // ---------- Diamanten-Shop ----------
-  const shopUI = createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, accountDialog: (m, n) => accountDialog(m, n),
+  const shopUI = createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, ads, accountDialog: (m, n) => accountDialog(m, n),
     openScreen: (n) => open(n), isOpen: (n) => openName === n,
     refreshAll: () => { refresh(); const sc = $('#scoins'); if (sc) sc.textContent = fmt(save.coins); } });
   shopUI.bindChips(document);
@@ -1770,13 +1771,42 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onMo
           <div class="rcoins"><span id="rcoins">+0</span><span class="cru">Münzen</span></div>
           <div class="rdist" id="rdist">0,0 km</div>
         </div>
+        <button type="button" class="radbtn" id="radbtn" hidden>${svg('play', 20)}<span>Münzen verdoppeln</span><small>Video</small></button>
       </div>
       <div class="rhint">Tippen zum Weiterfahren</div>
     </div>`);
   stage.appendChild(card);
   let cardShownAt = 0, countAnim = 0, onContinue = null;
 
-  function showResult({ title, score, meters, stats, earned, distPts, coins, credits = [], record, best, chase, missionsDone = [], bestKm = null, labels = null }, cont) {
+  // Werbung: „Münzen verdoppeln“ (belohntes Video); adDouble() → Promise<true|false>
+  const adBtn = card.querySelector('#radbtn');
+  let adDoubleFn = null, adCoins = 0;
+  adBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();                         // nicht die Karte schließen
+    if (!adDoubleFn || adBtn.disabled) return;
+    const f = adDoubleFn;
+    adBtn.disabled = true;
+    adBtn.querySelector('span').textContent = 'Video läuft …';
+    const ok = await f().catch(() => false);
+    if (ok) {
+      adDoubleFn = null;
+      $('#rcoins').textContent = `+${fmt(adCoins * 2)}`;
+      adBtn.classList.add('done');
+      adBtn.innerHTML = `${svg('check', 20)}<span>Münzen verdoppelt</span><small>+${fmt(adCoins)}</small>`;
+      sound.play('coins');
+    } else {
+      adBtn.disabled = false;
+      adBtn.querySelector('span').textContent = 'Kein Video – nochmal versuchen';
+    }
+  });
+
+  function showResult({ title, score, meters, stats, earned, distPts, coins, credits = [], record, best, chase, missionsDone = [], bestKm = null, labels = null, adDouble = null }, cont) {
+    adDoubleFn = adDouble && coins > 0 ? adDouble : null;
+    adCoins = coins;
+    adBtn.hidden = !adDoubleFn;
+    adBtn.disabled = false;
+    adBtn.classList.remove('done');
+    adBtn.innerHTML = `${svg('play', 20)}<span>Münzen verdoppeln</span><small>Video</small>`;
     $('#rmis').innerHTML = missionsDone.map((t) => `<li>${svg('tasks', 16)}<span>Aufgabe erfüllt: ${esc(t)}</span></li>`).join('');
     onContinue = cont;
     $('#rtitle').textContent = title;

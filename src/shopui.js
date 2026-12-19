@@ -1,8 +1,11 @@
 // Diamanten-Shop im Spiel: Anzeige neben den Münzen, Reiter „Diamanten“ (kaufen, tauschen, Battle Pass)
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261219015632';
-import { REWARDS, PASS } from './pass-config.js?v=20261219015632';
-import * as acc from './account.js?v=20261219015632';
+import * as S from './shop.js?v=20261219021634';
+import { REWARDS, PASS } from './pass-config.js?v=20261219021634';
+import * as acc from './account.js?v=20261219021634';
+import { ADS } from './config.js?v=20261219021634';
+import { freeToday } from './ads.js?v=20261219021634';
+import { writeSave } from './save.js?v=20261219021634';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {
@@ -24,8 +27,34 @@ const ico = {
 const coinStack = (h) => `<i class="coinStack h${h}" aria-hidden="true"><b></b><b></b><b></b></i>`;
 const dia = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="dun"> Diamanten</span>`;
 
-export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, accountDialog, openScreen, isOpen, refreshAll }) {
-  let tab = 'kaufen', busy = false, note = '';
+export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, sound, ads, accountDialog, openScreen, isOpen, refreshAll }) {
+  let tab = 'kaufen', busy = false, note = '', adBusy = false;
+
+  // Werbung: Gratis-Belohnung per Video (nur wenn die App Werbung kann), höchstens ADS.freePerDay am Tag
+  function freeHTML() {
+    if (!ads || !ads.available()) return '';
+    const f = freeToday(save), gift = `${fmt(ADS.freeCoins)} Münzen + ${ADS.freeNitro} Nitro`;
+    return `<div class="drows dfree"><button type="button" class="dsrow free" data-adfree ${f.left && !adBusy ? '' : 'disabled'}>
+        <i class="dico" aria-hidden="true">${svg('gift', 22)}</i><span class="dsl">Gratis: ${gift}<small>${adBusy ? 'Video läuft …' : f.left ? `Video ansehen · noch ${f.left}× heute` : 'Für heute aufgebraucht – morgen wieder'}</small></span>
+        <span class="dcost">${svg('play', 20)}</span></button></div>`;
+  }
+  async function watchFree() {
+    if (adBusy || !freeToday(save).left) return;
+    adBusy = true; note = ''; rerender();
+    const ok = await ads.show().catch(() => false);
+    adBusy = false;
+    if (ok) {
+      const f = freeToday(save);
+      save.ads = { day: f.day, free: f.used + 1 };
+      save.coins += ADS.freeCoins;
+      save.nitro = Math.min(999, (save.nitro || 0) + ADS.freeNitro);
+      writeSave(save);
+      note = `+${fmt(ADS.freeCoins)} Münzen und ${ADS.freeNitro} Nitro erhalten.`;
+      sound.play('coins');
+      refreshAll();
+    } else note = 'Kein Video verfügbar oder abgebrochen – es gab nichts. Versuch es gleich noch einmal.';
+    rerender();
+  }
 
   const chip = (id) => `<button class="plate dchip pd-gems" id="${id}" aria-label="Diamanten: Shop öffnen">${gem(18, 'pd-gem')}<span class="dval">0</span><span class="dplus pd-add" aria-hidden="true">+</span></button>`;
   function paintChips() {
@@ -73,6 +102,7 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       ${st.status === 'offline' || st.status === 'server' ? `<p class="dnote warn">${msgOf(st.status)}</p>` : ''}
       ${pend.length ? `<p class="dnote">${svg('clock', 16)} Zahlung wird geprüft (${pend.length}). Die Diamanten erscheinen nach der Bestätigung.</p>` : ''}
       ${note ? `<p class="dnote ok">${note}</p>` : ''}
+      ${freeHTML()}
       <div class="dtabs" role="tablist">
         ${[['kaufen', 'Diamanten kaufen'], ['tauschen', 'Münzen tauschen'], ['pass', 'Battle Pass']].map(([k, n]) =>
           `<button role="tab" data-dt="${k}" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}">${n}</button>`).join('')}
@@ -133,6 +163,8 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       const pb = body.querySelector('[data-prem]');
       if (pb) pb.addEventListener('click', confirmPremium);
       body.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => confirmSkip(Number(b.dataset.skip), Number(b.dataset.cost))));
+      const fr = body.querySelector('[data-adfree]');
+      if (fr) fr.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); watchFree(); });
     },
   };
 

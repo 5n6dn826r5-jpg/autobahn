@@ -6,18 +6,18 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261219015632';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261219015632';
-import { loadModel } from './glbcar.js?v=20261219015632';
-import { CARS } from './garage.js?v=20261219015632';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219015632';
-import { selOf } from './save.js?v=20261219015632';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261219015632';
-import { laneX, ROADX } from './world.js?v=20261219015632';
-import { passOf } from './pass.js?v=20261219015632';
-import { TITLES } from './pass-config.js?v=20261219015632';
-import { checkSpecials } from './career.js?v=20261219015632';
-import { burst, reduced } from './passfx.js?v=20261219015632';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261219021634';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261219021634';
+import { loadModel } from './glbcar.js?v=20261219021634';
+import { CARS } from './garage.js?v=20261219021634';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219021634';
+import { selOf } from './save.js?v=20261219021634';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261219021634';
+import { laneX, ROADX } from './world.js?v=20261219021634';
+import { passOf } from './pass.js?v=20261219021634';
+import { TITLES } from './pass-config.js?v=20261219021634';
+import { checkSpecials } from './career.js?v=20261219021634';
+import { burst, reduced } from './passfx.js?v=20261219021634';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) TITLES[`rv_${r.id}`] = r.title;

@@ -1,0 +1,53 @@
+# Baut die Android-TEST-App mit Werbung (nur Google-Testanzeigen, keine echte Werbung) und legt sie
+# in die Vorab-Release „apk-test“. Eigene App-ID (de.highwayoverdose.game.test): läuft neben der normalen App.
+# Die normale App (android-app/, Release „apk“) wird hier nicht angefasst.
+# Wie die normale App lädt auch die Test-App das Spiel live von GitHub Pages; die Werbung ist im Spiel
+# nur aktiv, wenn die App das AdMob-Plugin mitbringt (src/ads.js).
+name: Android-Test-App (Werbung)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/android-test.sh', '.github/workflows/android-test.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - name: Test-App vorbereiten (Kopie von android-app mit AdMob-Plugin)
+        run: bash tools/android-test.sh
+      - name: Capacitor
+        working-directory: build-test/android-app
+        run: |
+          npm install --no-audit --no-fund
+          npx cap sync android
+      - name: Signierschlüssel (wird bei jedem Bau neu erzeugt – nur für die Test-App)
+        run: |
+          keytool -genkeypair -v -keystore build-test/android-app/android/app/test.jks -alias hotest -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass hotest -keypass hotest -dname "CN=Highway Overdose Test, O=Mert, C=DE"
+      - name: APK bauen
+        working-directory: build-test/android-app/android
+        run: |
+          echo "sdk.dir=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" > local.properties
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file=$PWD/app/test.jks \
+            -Pandroid.injected.signing.store.password=hotest \
+            -Pandroid.injected.signing.key.alias=hotest \
+            -Pandroid.injected.signing.key.password=hotest
+          cp app/build/outputs/apk/release/app-release.apk ../../../HighwayOverdose-Test.apk
+      - uses: actions/upload-artifact@v5
+        with: { name: HighwayOverdose-Test-apk, path: HighwayOverdose-Test.apk }
+      - name: Download-Link aktualisieren (Vorab-Release „apk-test“)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-test --yes --cleanup-tag || true
+          gh release create apk-test HighwayOverdose-Test.apk --prerelease --title "Highway Overdose – Test-App mit Werbung" \
+            --notes "Nur zum Testen: belohnte Videos mit Google-Testanzeigen (keine echte Werbung, kein Geld). Eigene App „HO Test“ neben der normalen App. Vor einem Update die alte Test-App deinstallieren (jeder Bau hat einen neuen Schlüssel). Gebaut aus ${GITHUB_SHA::7}."

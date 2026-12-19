@@ -198,3 +198,14 @@ export const EVENTS = {
     schlaf:    { name: 'Sekundenschlaf',    unlockKm: 800 },
   },
 };
+
+// Werbung: nur belohnte Videos, die man selbst antippt. Aktiv nur mit AdMob-Plugin (Android-Test-App),
+// vorerst ausschließlich Google-Testanzeigen. Alles hier zentral einstellbar.
+export const ADS = {
+  test: true,                                              // Testanzeigen (keine echte Werbung, kein Geld)
+  rewardedId: 'ca-app-pub-3940256099942544/5224354917',    // Google-Testanzeige „belohntes Video“
+  freeCoins: 1000, freeNitro: 1, freePerDay: 3,           // Gratis-Belohnung im Shop: je Video, höchstens so oft am Tag
+  continueSec: 6,                                          // so lange steht „Weiterfahren?“ nach einem Crash
+  continueShield: 3,                                       // s Schutz nach dem Weiterfahren
+  continueMinMeters: 300,                                  // erst ab dieser Strecke anbieten
+};

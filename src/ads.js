@@ -1,0 +1,106 @@
+// HIGHWAY OVERDOSE – Werbung: nur belohnte Videos, die der Spieler selbst antippt (Münzen verdoppeln,
+// einmal weiterfahren, Gratis-Belohnung). Läuft über das Capacitor-Plugin @capacitor-community/admob und ist
+// nur aktiv, wenn die App dieses Plugin mitbringt (Android-Test-App). Im Browser, in der normalen App und
+// auf dem iPhone ist alles aus: available() = false, es wird nichts geladen und nichts angezeigt.
+import { ADS } from './config.js?v=20261219021634';
+
+const plugin = () => {
+  const C = window.Capacitor;
+  if (!C || !C.isPluginAvailable || !C.isPluginAvailable('AdMob')) return null;
+  return (C.Plugins && C.Plugins.AdMob) || null;
+};
+
+export function createAds({ sound, music }) {
+  const S = { init: null, loaded: false, loading: null, busy: false, vol: null };
+
+  const available = () => !!plugin();
+
+  /** Einwilligung (Google UMP): nur fragen, wenn nötig; Fehler blockieren die Testanzeigen nicht */
+  async function consent(A) {
+    try {
+      const info = await A.requestConsentInfo();
+      if (info && !info.canRequestAds && info.isConsentFormAvailable && info.status === 'REQUIRED') await A.showConsentForm();
+    } catch (e) { console.warn('Werbung: Einwilligung', e); }
+  }
+
+  function init() {
+    if (!available()) return Promise.resolve(false);
+    if (!S.init) {
+      S.init = (async () => {
+        const A = plugin();
+        try { await A.initialize({ initializeForTesting: !!ADS.test }); } catch (e) { console.warn('Werbung: Start', e); S.init = null; return false; }
+        await consent(A);
+        load();
+        return true;
+      })();
+    }
+    return S.init;
+  }
+
+  /** nächstes Video vorladen (eins auf Vorrat) */
+  function load() {
+    if (S.loaded || !available()) return Promise.resolve(S.loaded);
+    if (!S.loading) {
+      S.loading = plugin().prepareRewardVideoAd({ adId: ADS.rewardedId, isTesting: !!ADS.test })
+        .then(() => { S.loaded = true; return true; })
+        .catch((e) => { console.warn('Werbung: laden', e); return false; })
+        .finally(() => { S.loading = null; });
+    }
+    return S.loading;
+  }
+
+  // Spielton während des Videos aus, danach wie vorher
+  function quiet(on) {
+    if (on && !S.vol) {
+      S.vol = { s: sound.volume, m: music.volume };
+      sound.setVolume(0); music.setVolume(0);
+    } else if (!on && S.vol) {
+      sound.setVolume(S.vol.s); music.setVolume(S.vol.m);
+      S.vol = null;
+    }
+  }
+
+  /** belohntes Video zeigen; true = bis zur Belohnung angesehen, false = abgebrochen, keins da oder Fehler */
+  async function show() {
+    if (!available() || S.busy) return false;
+    S.busy = true;
+    let hs = [];
+    try {
+      if (!(await init())) return false;
+      if (!S.loaded) await load();
+      if (!S.loaded) return false;
+      S.loaded = false;
+      const A = plugin();
+      let earned = false, fin;
+      const done = new Promise((res) => { fin = res; });
+      hs = await Promise.all([
+        A.addListener('onRewardedVideoAdReward', () => { earned = true; }),
+        A.addListener('onRewardedVideoAdDismissed', () => fin()),
+        A.addListener('onRewardedVideoAdFailedToShow', () => fin()),
+      ]);
+      const guard = setTimeout(() => fin(), 180000);        // falls das Plugin nie meldet, dass das Video zu ist
+      quiet(true);
+      A.showRewardVideoAd().then(() => { earned = true; }).catch(() => fin());
+      await done;
+      clearTimeout(guard);
+      return earned;
+    } catch (e) {
+      console.warn('Werbung: anzeigen', e);
+      return false;
+    } finally {
+      for (const h of hs) { try { h.remove(); } catch { /* egal */ } }
+      quiet(false);
+      S.busy = false;
+      load();
+    }
+  }
+
+  return { available, init, show, get busy() { return S.busy; }, get ready() { return S.loaded && !S.busy; } };
+}
+
+/** Gratis-Belohnungen heute: { used, left } (Zähler je Kalendertag im Spielstand) */
+export function freeToday(save) {
+  const day = new Date().toLocaleDateString('sv');
+  const a = save.ads && save.ads.day === day ? save.ads : { day, free: 0 };
+  return { day, used: a.free || 0, left: Math.max(0, ADS.freePerDay - (a.free || 0)) };
+}

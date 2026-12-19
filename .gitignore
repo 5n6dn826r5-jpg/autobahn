@@ -3,3 +3,4 @@ __pycache__/
 
 # Geheimnisse der Shop-Funktionen
 supabase/functions/.env
+build-test/

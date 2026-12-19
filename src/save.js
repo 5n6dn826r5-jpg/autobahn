@@ -1,9 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261219015632';
-import { normalizePlate } from './platecore.js?v=20261219015632';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261219015632';
+import { randomPlate } from './plates.js?v=20261219021634';
+import { normalizePlate } from './platecore.js?v=20261219021634';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261219021634';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -91,6 +91,8 @@ function migrate(d) {
     // blockierte Spieler (nur auf diesem Gerät): Fahrer-ID und Name zum Anzeigen
     blocked: Array.isArray(d.blocked) ? d.blocked.filter((b) => b && /^[1-9][0-9]{7}$/.test(b.driver)).map((b) => ({ driver: b.driver, name: String(b.name || '').slice(0, 24) })).slice(0, 500) : [],
     shop: { applied: Array.isArray(d.shop?.applied) ? d.shop.applied.filter((x) => typeof x === 'string').slice(-5000) : [] },
+    // Werbung: Gratis-Belohnungen (Video) je Kalendertag – nur der Zähler
+    ads: d.ads && typeof d.ads.day === 'string' ? { day: d.ads.day.slice(0, 10), free: Math.max(0, Math.min(99, d.ads.free | 0)) } : { day: '', free: 0 },
     profile: {
       pid: typeof d.profile?.pid === 'string' && d.profile.pid.length >= 32 ? d.profile.pid : f.profile.pid,
       name: typeof d.profile?.name === 'string' ? d.profile.name.slice(0, 16) : '',
