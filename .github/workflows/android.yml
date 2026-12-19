@@ -1,4 +1,4 @@
-# Baut die Android-App (APK) für Highway Overdose und legt sie als Download in die Release „apk“.
+# Baut die Android-App (APK + AAB für Google Play) für Highway Overdose und legt sie als Download in die Release „apk“.
 # Die App lädt das Spiel live von GitHub Pages: Spiel-Updates brauchen keine neue APK.
 name: Android-APK
 on:
@@ -38,17 +38,21 @@ jobs:
           # Das Android-SDK ist auf den GitHub-Rechnern schon installiert.
           echo "sdk.dir=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" > local.properties
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon \
+          # Versionsnummer für Google Play: steigt mit jedem Lauf (muss bei jedem Upload größer sein).
+          VC=$((100 + GITHUB_RUN_NUMBER)); VN="1.0.$GITHUB_RUN_NUMBER"
+          ./gradlew assembleRelease bundleRelease --no-daemon -Pvc=$VC -Pvn=$VN \
             -Pandroid.injected.signing.store.file=$PWD/app/release.jks \
             -Pandroid.injected.signing.store.password=$KS_PASS \
             -Pandroid.injected.signing.key.alias=ho \
             -Pandroid.injected.signing.key.password=$KS_PASS
           cp app/build/outputs/apk/release/app-release.apk ../../HighwayOverdose.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../../HighwayOverdose.aab
+          echo "VN=$VN" >> $GITHUB_ENV; echo "VC=$VC" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v5
-        with: { name: HighwayOverdose-apk, path: HighwayOverdose.apk }
+        with: { name: HighwayOverdose-apk, path: "HighwayOverdose.apk\nHighwayOverdose.aab" }
       - name: Download-Link aktualisieren (Release „apk“)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete apk --yes --cleanup-tag || true
-          gh release create apk HighwayOverdose.apk --title "Highway Overdose – Android-App" --notes "Zum Installieren die Datei HighwayOverdose.apk auf dem Handy öffnen. Gebaut aus ${GITHUB_SHA::7}."
+          gh release create apk HighwayOverdose.apk HighwayOverdose.aab --title "Highway Overdose – Android-App $VN" --notes "Zum Installieren die Datei HighwayOverdose.apk auf dem Handy öffnen. HighwayOverdose.aab ist für die Google Play Console. Version $VN (Code $VC), gebaut aus ${GITHUB_SHA::7}."
