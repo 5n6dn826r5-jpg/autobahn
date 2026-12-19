@@ -2,7 +2,7 @@
 // Live-Vorschau vorn/hinten und am Auto, Zufall, Zurücksetzen, Abbrechen, Übernehmen.
 // Es erscheinen nur die Felder, die das gewählte Land wirklich braucht.
 import { loadIndex, indexSync, countryOf, loadProfile, fieldsOf, optionsOf, validate, randomOf, whenReady,
-  drawPlateSide, normalizePlate, plateKey, fixLegacy, charset } from './platecore.js?v=20261220003015';
+  drawPlateSide, normalizePlate, plateKey, fixLegacy, charset } from './platecore.js?v=20261220004749';
 
 const CT = [['', 'Alle'], ['EU', 'Europa'], ['AS', 'Asien'], ['AF', 'Afrika'], ['NA', 'Nordamerika'], ['SA', 'Südamerika'], ['OC', 'Ozeanien']];
 const UIKEY = 'highway.plates.ui';      // zuletzt verwendet und Favoriten (eigener Schlüssel, alte Spielstände bleiben unberührt)

@@ -1,63 +1,63 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { walletHTML, paintWallets } from './wallet.js?v=20261220003015';
-import { needsSetup, ensureIdentity } from './profile.js?v=20261220003015';
+import { walletHTML, paintWallets } from './wallet.js?v=20261220004749';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261220004749';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, kmh, paceKmh } from './config.js?v=20261220003015';
-import { createAds } from './ads.js?v=20261220003015';
-import { startCoins, book, earn as earnCoins } from './coins.js?v=20261220003015';
-import { vfOf } from './ghost.js?v=20261220003015';
-import { createWorld, laneX } from './world.js?v=20261220003015';
-import { OppTraffic } from './decor.js?v=20261220003015';
-import { Player } from './player.js?v=20261220003015';
-import { Traffic } from './traffic.js?v=20261220003015';
-import { ChaseCamera } from './camera.js?v=20261220003015';
-import { createInput } from './input.js?v=20261220003015';
-import { Features } from './features.js?v=20261220003015';
-import { Score } from './scoring.js?v=20261220003015';
-import { Police } from './police.js?v=20261220003015';
-import { Particles } from './particles.js?v=20261220003015';
-import { damageCar, repairCar } from './damage.js?v=20261220003015';
-import { RAIL_INNER } from './world.js?v=20261220003015';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261220003015';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261220003015';
-import { createAdmin } from './admin.js?v=20261220003015';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261220003015';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261220003015';
-import { ShoulderEvents } from './shoulder.js?v=20261220003015';
-import { Kontrollverlust } from './kontrolle.js?v=20261220003015';
-import { loadModel } from './glbcar.js?v=20261220003015';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261220003015';
-import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261220003015';
-import { finishRun, refreshMissions } from './missions.js?v=20261220003015';
-import { createTutorial } from './tutorial.js?v=20261220003015';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, kmh, paceKmh } from './config.js?v=20261220004749';
+import { createAds } from './ads.js?v=20261220004749';
+import { startCoins, book, earn as earnCoins } from './coins.js?v=20261220004749';
+import { vfOf } from './ghost.js?v=20261220004749';
+import { createWorld, laneX } from './world.js?v=20261220004749';
+import { OppTraffic } from './decor.js?v=20261220004749';
+import { Player } from './player.js?v=20261220004749';
+import { Traffic } from './traffic.js?v=20261220004749';
+import { ChaseCamera } from './camera.js?v=20261220004749';
+import { createInput } from './input.js?v=20261220004749';
+import { Features } from './features.js?v=20261220004749';
+import { Score } from './scoring.js?v=20261220004749';
+import { Police } from './police.js?v=20261220004749';
+import { Particles } from './particles.js?v=20261220004749';
+import { damageCar, repairCar } from './damage.js?v=20261220004749';
+import { RAIL_INNER } from './world.js?v=20261220004749';
+import { loadSignFont, setSignAniso } from './signs.js?v=20261220004749';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261220004749';
+import { createAdmin } from './admin.js?v=20261220004749';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261220004749';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261220004749';
+import { ShoulderEvents } from './shoulder.js?v=20261220004749';
+import { Kontrollverlust } from './kontrolle.js?v=20261220004749';
+import { loadModel } from './glbcar.js?v=20261220004749';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261220004749';
+import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261220004749';
+import { finishRun, refreshMissions } from './missions.js?v=20261220004749';
+import { createTutorial } from './tutorial.js?v=20261220004749';
 let tut = null;                     // Tutorial (tutorial.js), wird unten angelegt
-import { createRivals, hasReady } from './rivals.js?v=20261220003015';
-import { createRivalsUI } from './rivals-ui.js?v=20261220003015';
+import { createRivals, hasReady } from './rivals.js?v=20261220004749';
+import { createRivalsUI } from './rivals-ui.js?v=20261220004749';
 let rv = null, rvUI = null;         // Rivalen (rivals.js), werden unten angelegt
 let race = null;                    // laufendes Rivalen-Rennen { r, rev, prevMode }
 let rvSlow = { s: 1, t: 0 };        // Zeitlupe beim Zieleinlauf
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261220003015';
-import { syncShowroom } from './showroom.js?v=20261220003015';
-import { hornSound } from './custom.js?v=20261220003015';
-import { createDriveFx } from './drivefx.js?v=20261220003015';
-import { createDelivery } from './delivery.js?v=20261220003015';
-import { tickUnderglow } from './underglow.js?v=20261220003015';
-import { Tacho } from './tacho.js?v=20261220003015';
-import { EventDirector, mulberry32 } from './events.js?v=20261220003015';
-import { createDuel } from './duel.js?v=20261220003015';
-import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261220003015';
-import { Weather } from './weather.js?v=20261220003015';
-import { createUI } from './ui.js?v=20261220003015';
-import { initAccount } from './account.js?v=20261220003015';
-import { initShop, refresh as shopRefresh } from './shop.js?v=20261220003015';
-import { TrackBonus } from './streckenboni.js?v=20261220003015';
-import { seasonInfo } from './pass.js?v=20261220003015';
-import { PASS } from './pass-config.js?v=20261220003015';
-import { Overlay } from './overlay.js?v=20261220003015';
-import { Skidmarks } from './skidmarks.js?v=20261220003015';
-import { Garage, carByKey } from './garage.js?v=20261220003015';
-import { Sound } from './audio.js?v=20261220003015';
-import { Music } from './music.js?v=20261220003015';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261220004749';
+import { syncShowroom } from './showroom.js?v=20261220004749';
+import { hornSound } from './custom.js?v=20261220004749';
+import { createDriveFx } from './drivefx.js?v=20261220004749';
+import { createDelivery } from './delivery.js?v=20261220004749';
+import { tickUnderglow } from './underglow.js?v=20261220004749';
+import { Tacho } from './tacho.js?v=20261220004749';
+import { EventDirector, mulberry32 } from './events.js?v=20261220004749';
+import { createDuel } from './duel.js?v=20261220004749';
+import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261220004749';
+import { Weather } from './weather.js?v=20261220004749';
+import { createUI } from './ui.js?v=20261220004749';
+import { initAccount } from './account.js?v=20261220004749';
+import { initShop, refresh as shopRefresh } from './shop.js?v=20261220004749';
+import { TrackBonus } from './streckenboni.js?v=20261220004749';
+import { seasonInfo } from './pass.js?v=20261220004749';
+import { PASS } from './pass-config.js?v=20261220004749';
+import { Overlay } from './overlay.js?v=20261220004749';
+import { Skidmarks } from './skidmarks.js?v=20261220004749';
+import { Garage, carByKey } from './garage.js?v=20261220004749';
+import { Sound } from './audio.js?v=20261220004749';
+import { Music } from './music.js?v=20261220004749';
 
 // iPhone als App (Home-Bildschirm oder iOS-App): 100dvh endet dort über den Sicherheitsrändern, unten bleibt ein schwarzer Streifen.
 // Dann die volle Bildschirmhöhe nehmen. Android und Browser bleiben bei 100dvh.
@@ -65,15 +65,37 @@ import { Music } from './music.js?v=20261220003015';
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const full = ios && (navigator.standalone === true || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()));
   if (full) {
+    // iOS-Fehler im Home-Bildschirm-Modus: Nach der Tastatur (oder anderen Systemeinblendungen) bleibt die Ansicht
+    // um die Statusleistenhöhe (~59 px) kleiner, unten erscheint ein schwarzer Streifen und alles darunter ist
+    // abgeschnitten – bis die App beendet wird. Abhilfe: #stage kurz ausblenden und neu messen lassen (WebKit rechnet
+    // die Ansicht dann neu). Klappt das nicht, passt sich #stage der kleineren Ansicht an, damit nichts abgeschnitten ist.
+    const best = { p: innerHeight >= innerWidth ? innerHeight : 0, l: innerHeight < innerWidth ? innerHeight : 0 };
+    let fitted = false, tries = 0, lastTry = 0, healT = 0;
+    const portrait = () => innerHeight >= innerWidth;
+    const typing = () => { const a = document.activeElement; return !!a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable); };
+    const stuck = () => !typing() && innerHeight < (portrait() ? best.p : best.l) - 4;
     const setH = () => {
-      const portrait = innerHeight >= innerWidth;
-      const sh = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-      const h = Math.max(innerHeight, document.documentElement.clientHeight, sh);
+      const p = portrait();
+      if (p) best.p = Math.max(best.p, innerHeight); else best.l = Math.max(best.l, innerHeight);
+      if (!stuck()) { fitted = false; tries = 0; }
+      const sh = p ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      const h = fitted ? innerHeight : Math.max(innerHeight, document.documentElement.clientHeight, sh);
       document.documentElement.style.setProperty('--app-h', `${h}px`);
     };
+    const heal = () => {
+      if (!stuck() || tries >= 3) return;
+      tries++; lastTry = performance.now();
+      const st = document.getElementById('stage');
+      if (st) { st.style.display = 'none'; void st.offsetHeight; st.style.display = ''; }
+      setTimeout(() => { if (stuck() && !fitted) { fitted = true; setH(); } }, 300);
+    };
+    const healSoon = (ms = 140) => { clearTimeout(healT); healT = setTimeout(heal, ms); };
     setH();
-    addEventListener('resize', setH);
+    addEventListener('resize', () => { setH(); if (stuck()) healSoon(); });
     addEventListener('orientationchange', () => setTimeout(setH, 250));
+    document.addEventListener('focusout', () => { healSoon(140); setTimeout(heal, 700); }, true);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) healSoon(300); });
+    document.addEventListener('pointerdown', () => { if (stuck() && performance.now() - lastTry > 2000) healSoon(0); }, true);
   }
 }
 
