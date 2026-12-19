@@ -1,4 +1,4 @@
-import { offensive } from './wortfilter.js?v=20261219014634';
+import { offensive } from './wortfilter.js?v=20261219015632';
 // HIGHWAY OVERDOSE – weltweites Kennzeichensystem: Länderprofile, Eingaberegeln, Zufall, Text, Migration.
 // Eingabe und Zufallsgenerator benutzen dieselben Regeln (validate). Länderprofile liegen in data/plates/<ISO>.json
 // und werden erst geladen, wenn ein Land gebraucht wird. Gezeichnet wird mit platedraw.js.
@@ -6,7 +6,7 @@ import { offensive } from './wortfilter.js?v=20261219014634';
 // Ein Kennzeichen: { iso: 'DE', f: { Feldwerte }, rear: 'Variante', front: 'Variante' | 'none' }
 // Deutsche Kennzeichen behalten zusätzlich die alten Felder { country: 'D', code, letters, number }
 // (gleicher Online-Schlüssel wie früher, reservierte Kennzeichen bleiben gültig).
-import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261219014634';
+import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261219015632';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '1';
 const BASE = new URL('../', import.meta.url).href;
