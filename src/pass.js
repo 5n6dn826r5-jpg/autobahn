@@ -1,9 +1,9 @@
 // Battle Pass: Saison, XP, Stufen, Belohnungen, Missionen und Boosts. Zahlen in pass-config.js.
 // Spielstand: save.pass (neuer Schlüssel im Spielstand, alte Spielstände bekommen ihn beim Laden).
-import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261219204317';
-import { EVENTS } from './config.js?v=20261219204317';
-import { rpc } from './online.js?v=20261219204317';
-import { earn } from './coins.js?v=20261219204317';
+import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261219210536';
+import { EVENTS } from './config.js?v=20261219210536';
+import { rpc } from './online.js?v=20261219210536';
+import { earn } from './coins.js?v=20261219210536';
 
 const DAY = 86400000;
 let season = null;                // { id, start (ms), end (ms) } – vom Server oder Fallback
@@ -141,13 +141,15 @@ export function swapDaily(save, i) {
 
 // ---------------------------------------------------------------- Fahrt verbuchen
 /** r: Zusammenfassung der Fahrt (main.js). Gibt Textzeilen für die Ergebnis-Karte zurück. */
-export function addRun(save, r, boostXp) {
+export function addRun(save, r, boostXp, trackXp = 0) {
   const p = passOf(save), X = PASS.xp, lines = [];
   const lvl0 = levelOf(p.xp).lvl;
   let xp = r.km * X.km * (r.ghost ? X.ghostKm : 1) + (r.knapp || 0) * X.knapp + (r.haarscharf || 0) * X.haarscharf
     + (r.abgehaengt || 0) * X.abgehaengt + (r.events || 0) * X.event + (r.rtw || 0) * X.rettungsgasse
     + (r.duelWins || 0) * X.duelWin + (r.duelLosses || 0) * X.duelLoss;
   xp = Math.round(xp * (boostXp ? 2 : 1));
+  const sbXp = boostXp ? 0 : Math.max(0, Math.round(trackXp || 0));   // Streckenbonus „Doppelte XP“: nur das Zeitfenster, höchstens Faktor 2 insgesamt
+  xp += sbXp;
   // Missionen
   const m = missionsOf(save);
   if (!m.days.includes(m.day)) { m.days.push(m.day); r.days = 1; }
@@ -169,7 +171,7 @@ export function addRun(save, r, boostXp) {
   step(m.weekly, false);
   if (r.dailies) step(m.weekly.filter((it) => defOf(it.id).m === 'dailies'), false);   // Tagesmissionen zählen für die Woche
   p.xp += xp + mxp;
-  if (xp > 0) lines.unshift(`Battle Pass: +${(xp + mxp).toLocaleString('de-DE')} XP${boostXp ? ' (XP-Boost ×2)' : ''}`);
+  if (xp > 0) lines.unshift(`Battle Pass: +${(xp + mxp).toLocaleString('de-DE')} XP${boostXp ? ' (XP-Boost ×2)' : sbXp ? ` (davon ${sbXp.toLocaleString('de-DE')} durch Doppelte XP)` : ''}`);
   const lvl1 = levelOf(p.xp).lvl;
   if (lvl1 > lvl0) lines.push(`Pass-Stufe ${lvl1} erreicht!`);
   return lines;

@@ -217,3 +217,19 @@ export const ADS = {
   continueShield: 3,                                       // s Schutz nach dem Weiterfahren
   continueMinMeters: 0,                                  // erst ab dieser Strecke anbieten
 };
+
+// Streckenboni (V2): vier Funde auf der Fahrbahn. Werte = Startwerte, Herzgrenze (1 je Fahrt) ist fest.
+export const STRECKENBONI = {
+  atlas: 'assets/streckenboni.png', columns: 3, rows: 2,           // 5 Herz, 1 Superboost, 2 XP, 4 Diamant
+  firstAtM: 350, gapM: [500, 750],                                // erste Gelegenheit, danach alle 500–750 m
+  sizeM: 1.05, hoverM: 1.05,                                      // Größe in der Welt, Schwebehöhe
+  pickupTol: 0.35,                                                // Toleranz zur Fahrzeugbreite (m)
+  sightS: 2.0, planMinM: 90,                                      // mindestens 2 s freie Sicht (inkl. Nitro)
+  items: {
+    herz: { tile: 5, weight: 10, minAtM: 1500, shieldS: 2.5, color: '#ff4356', label: 'Extraleben gesammelt' },
+    superboost: { tile: 1, weight: 50, durationS: 4, factor: 1.5, color: '#509fff', label: 'Superboost' },
+    xp: { tile: 2, weight: 30, durationS: 15, multiplier: 2, color: '#bc8aff', label: 'Doppelte XP' },
+    diamant: { tile: 4, weight: 10, perUtcDay: 3, color: '#53e1ff', label: '+1 Diamant' },
+  },
+  diamonds: true,                                                 // Schalter: Streckendiamanten (Server: supabase-streckenboni.sql)
+};

@@ -1,0 +1,5 @@
+{"atlas":{"file":"streckenboni.png","columns":3,"rows":2,"cellPx":512,"origin":"top-left","indexBase":0},"items":[
+{"tile":5,"name":"Extraleben","weight":10,"maxCollectedPerRun":1,"minTargetM":1500,"shieldS":2.5,"color":"#ff4356"},
+{"tile":1,"name":"Superboost","weight":50,"durationS":4,"nitroDeltaFactor":1.5,"color":"#509fff"},
+{"tile":2,"name":"XP-Boost","weight":30,"durationS":15,"multiplier":2,"color":"#bc8aff"},
+{"tile":4,"name":"Diamant","weight":10,"amount":1,"maxPerAccountPerUtcDay":3,"color":"#53e1ff"}]}

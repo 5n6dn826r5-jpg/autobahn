@@ -6,19 +6,19 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261219204317';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261219204317';
-import { loadModel } from './glbcar.js?v=20261219204317';
-import { CARS } from './garage.js?v=20261219204317';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219204317';
-import { selOf } from './save.js?v=20261219204317';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261219204317';
-import { laneX, ROADX } from './world.js?v=20261219204317';
-import { passOf } from './pass.js?v=20261219204317';
-import { TITLES } from './pass-config.js?v=20261219204317';
-import { checkSpecials } from './career.js?v=20261219204317';
-import { burst, reduced } from './passfx.js?v=20261219204317';
-import { earn } from './coins.js?v=20261219204317';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261219210536';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261219210536';
+import { loadModel } from './glbcar.js?v=20261219210536';
+import { CARS } from './garage.js?v=20261219210536';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261219210536';
+import { selOf } from './save.js?v=20261219210536';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261219210536';
+import { laneX, ROADX } from './world.js?v=20261219210536';
+import { passOf } from './pass.js?v=20261219210536';
+import { TITLES } from './pass-config.js?v=20261219210536';
+import { checkSpecials } from './career.js?v=20261219210536';
+import { burst, reduced } from './passfx.js?v=20261219210536';
+import { earn } from './coins.js?v=20261219210536';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) TITLES[`rv_${r.id}`] = r.title;
