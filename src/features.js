@@ -152,7 +152,7 @@ export class Features {
   /** Baustelle anlegen (rechtzeitig, 1100 m vorher, angekündigt, nie an einer Ausfahrt) */
   addZone(rP, at = rP + 1100, rnd = Math.random) {
     let r0 = at;
-    const len = 280 + rnd() * 120;
+    const len = 260 + rnd() * 260;      // Länge variiert (Sperrseite unten); immer nur eine von drei Spuren gesperrt
     const exitsNear = [...this.exits.map((e) => e.rg), this.nextExitR];
     for (let i = 0; i < 6; i++) {
       const hit = exitsNear.find((rg) => r0 - 250 < rg + 120 && r0 + len + 300 > rg - DECEL_START - 60);
@@ -406,7 +406,7 @@ export class Features {
 
   // ---------------------------------------------------------------- Baustellen
   updateZone(z, rP, t) {
-    if (!z.group && rP > z.r0 - 400 - AHEAD) this.buildZone(z);
+    if (!z.group && rP > z.r0 - 800 - AHEAD) this.buildZone(z);   // Vorwarnung steht 800 m vorher
     if (z.group) {
       z.group.position.z = rP - z.r0;
       // gelbe Warnleuchten blinken im Lauflicht
@@ -434,10 +434,19 @@ export class Features {
     const inner = z.lane === 2 ? closedX - LW / 2 : closedX + LW / 2;  // Grenze zur offenen Spur
     const into = z.lane === 2 ? 0.35 : -0.35;                          // Baken leicht in der gesperrten Spur
 
-    // Warnschild 400 m vorher
-    const warn = S.postSign(S.baustelleTexture(), 1.5, 1.35, 1.8);
-    warn.position.set(z.lane === 2 ? RAIL_R + 1.5 : ROADX.RAIL_L - 1.5, 0, L(z.r0 - 400));
-    g.add(warn);
+    // Vorwarnung mit Entfernung: 800 m und 400 m vorher, rechts am Rand und auf der Seite der Sperrung
+    const k = this.zoneKit();
+    for (const [d, tx] of [[800, k.w800], [400, k.w400]]) {
+      for (const x of z.lane === 2 ? [RAIL_R + 1.5] : [RAIL_R + 1.5, ROADX.RAIL_L - 1.5]) {
+        const w = S.postSign(tx, 1.5, 1.93, 1.6);
+        w.position.set(x, 0, L(z.r0 - d));
+        g.add(w);
+      }
+    }
+    // Ende der Baustelle: klare Freigabe
+    const ende = S.postSign(k.ende, 1.0, 1.0, 1.9);
+    ende.position.set(RAIL_R + 1.4, 0, L(z.r1 + 60));
+    g.add(ende);
 
     // Leitbaken
     const pos = [];
@@ -478,10 +487,17 @@ export class Features {
     pi.castShadow = true;
     g.add(pi, fi);
 
-    // gelbe Markierung entlang der Baustelle
+    // gelbe Markierung entlang der Baustelle: durchgehend an der Sperrung, gestrichelt zwischen den offenen Spuren
     const yl = new THREE.Mesh(new THREE.PlaneGeometry(0.15, z.r1 - z.r0 - taperLen).rotateX(-Math.PI / 2), this.yellowMat);
-    yl.position.set(inner - into * 0.6, 0.01, L((z.r0 + taperLen + z.r1) / 2));
+    yl.position.set(inner - into * 0.6, 0.012, L((z.r0 + taperLen + z.r1) / 2));
     g.add(yl);
+    {
+      const xs = laneX(1) + (z.lane === 2 ? -LW / 2 : LW / 2);           // Grenze zwischen den beiden offenen Spuren
+      const n = Math.max(1, Math.floor((z.r1 - z.r0 - 20) / 12));
+      const dash = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.15, 6).rotateX(-Math.PI / 2), this.yellowMat, n);
+      for (let i = 0; i < n; i++) { T.position.set(xs, 0.013, L(z.r0 + 10 + i * 12 + 3)); T.rotation.set(0, 0, 0); T.scale.set(1, 1, 1); T.updateMatrix(); dash.setMatrixAt(i, T.matrix); }
+      g.add(dash);
+    }
 
     // fahrbare Absperrtafel am Anfang der Sperrung
     const trailer = new THREE.Group();
@@ -512,6 +528,20 @@ export class Features {
     g.add(trailer);
     z.props.push({ r: z.r0 - 6 + 1.4, x: closedX, hw: 1.2, hl: 1.9 });
 
+    // Bagger und Baumaterial im abgesperrten Bereich (innerhalb der Spur, hinter den Baken)
+    if (z.r1 - z.r0 > taperLen + 120) {
+      const exc = k.excavator.clone();
+      const rE = z.r0 + taperLen + (z.r1 - z.r0 - taperLen) * 0.55;
+      exc.position.set(closedX + (z.lane === 2 ? 0.25 : -0.25), 0, L(rE));
+      exc.rotation.y = z.lane === 2 ? 0.25 : -0.25;
+      g.add(exc);
+      z.props.push({ r: rE, x: closedX, hw: 1.3, hl: 2.4 });
+      const pile = k.material.clone();
+      const rM = z.r0 + taperLen + 40;
+      pile.position.set(closedX, 0, L(rM));
+      g.add(pile);
+      z.props.push({ r: rM, x: closedX, hw: 1.2, hl: 1.6 });
+    }
     // Leitkegel in der gesperrten Spur
     const conePos = [];
     for (let r = z.r0 + taperLen + 20; r < z.r1 - 10; r += 35) conePos.push([closedX + (Math.random() - 0.5) * 1.2, L(r)]);
@@ -522,6 +552,28 @@ export class Features {
 
     this.scene.add(g);
     z.group = g;
+  }
+
+  /** einmalig: Schildtexturen und Baustellenmodelle (Bagger, Rohre und Sand) */
+  zoneKit() {
+    if (this._zk) return this._zk;
+    const orange = new THREE.MeshStandardMaterial({ color: 0xf08a12, roughness: 0.55 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x24262a, roughness: 0.8 });
+    const glass = new THREE.MeshStandardMaterial({ color: 0x1b2630, roughness: 0.2, metalness: 0.3 });
+    const steel = new THREE.MeshStandardMaterial({ color: 0x6b6f74, roughness: 0.5, metalness: 0.5 });
+    const box = (w, h, d, m, x, y, zz, rx = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, zz); o.rotation.x = rx; o.castShadow = true; return o; };
+    const exc = new THREE.Group();
+    exc.add(box(0.55, 0.7, 3.6, dark, -0.95, 0.35, 0), box(0.55, 0.7, 3.6, dark, 0.95, 0.35, 0));
+    exc.add(box(2.3, 0.9, 2.6, orange, 0, 1.2, 0.3), box(1.0, 1.3, 1.2, orange, -0.6, 2.25, -0.1), box(0.96, 0.8, 1.16, glass, -0.6, 2.4, -0.12));
+    exc.add(box(0.35, 0.4, 3.0, orange, 0.35, 2.3, -1.6, -0.55), box(0.3, 0.35, 2.2, orange, 0.35, 2.1, -3.45, 0.75), box(0.8, 0.6, 0.6, steel, 0.35, 1.05, -4.0));
+    const mat = new THREE.Group();
+    const sand = new THREE.Mesh(new THREE.ConeGeometry(1.3, 1.1, 14), new THREE.MeshStandardMaterial({ color: 0xa88a5e, roughness: 1 }));
+    sand.position.set(0, 0.55, 0.8); sand.castShadow = true; mat.add(sand);
+    const pipeG = new THREE.CylinderGeometry(0.32, 0.32, 2.6, 14).rotateX(Math.PI / 2);
+    const pipeM = new THREE.MeshStandardMaterial({ color: 0x8a8f94, roughness: 0.7 });
+    for (const [x, y] of [[-0.35, 0.32], [0.35, 0.32], [0, 0.88]]) { const p = new THREE.Mesh(pipeG, pipeM); p.position.set(x, y, -1.2); p.castShadow = true; mat.add(p); }
+    this._zk = { w800: S.baustelleDistTexture('800 m'), w400: S.baustelleDistTexture('400 m'), ende: S.endeTexture(), excavator: exc, material: mat };
+    return this._zk;
   }
 
   /** Berührt dein Auto eine Bake oder die Absperrtafel? */

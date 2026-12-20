@@ -230,6 +230,30 @@ export function baustelleTexture() {
   return tex(c);
 }
 
+/** Zeichen 123 mit Zusatzzeichen „Entfernung“ darunter (Vorwarnung, z. B. 800 m) */
+export function baustelleDistTexture(text) {
+  const [c, g] = canvas(512, 660);
+  g.drawImage(baustelleTexture().image, 0, 0);
+  g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 10;
+  g.fillRect(56, 488, 400, 150); g.strokeRect(61, 493, 390, 140);
+  g.fillStyle = '#111';
+  g.font = `700 104px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 256, 566);
+  return tex(c);
+}
+
+/** Zeichen 282: Ende aller Streckenverbote (weiße Scheibe, schwarze Schrägstreifen) */
+export function endeTexture() {
+  const [c, g] = canvas(256, 256);
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 120, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#222'; g.lineWidth = 6; g.stroke();
+  g.save(); g.beginPath(); g.arc(128, 128, 112, 0, Math.PI * 2); g.clip();
+  g.strokeStyle = '#333'; g.lineWidth = 7;
+  for (let k = -5; k <= 5; k++) { g.beginPath(); g.moveTo(40 + k * 16, 250); g.lineTo(250 + k * 16, 40); g.stroke(); }
+  g.restore();
+  return tex(c);
+}
+
 /** fahrbare Absperrtafel: rot-weiß, Pfeil aus gelben Leuchten */
 export function absperrTexture(dir) {
   const [c, g] = canvas(512, 512);
