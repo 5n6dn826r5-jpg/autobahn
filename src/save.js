@@ -59,7 +59,7 @@ export const validPlate = (p) => !!p && typeof p === 'object' && ((typeof p.iso 
 function migrate(d) {
   const f = fresh();
   if (!d || typeof d !== 'object') return f;
-  return {
+  const s = {
     v: VERSION,
     best: Number(d.best) || 0,
     coins: Math.max(0, Math.floor(Number(d.coins) || 0)),
@@ -119,12 +119,16 @@ function migrate(d) {
     showroom: d.showroom && typeof d.showroom === 'object' && !Array.isArray(d.showroom) ? d.showroom : undefined,
     rivals: d.rivals && typeof d.rivals === 'object' && !Array.isArray(d.rivals) ? d.rivals : undefined,
     tutorial: d.tutorial && typeof d.tutorial === 'object' && !Array.isArray(d.tutorial) ? d.tutorial : undefined,
+    world: typeof d.world === 'string' ? d.world : undefined,     // zuletzt gewählte Streckenwelt (worlds.js prüft die ID)
     cosmetics: {
       banner: typeof d.cosmetics?.banner === 'string' ? d.cosmetics.banner : 'asphalt',
       frame: typeof d.cosmetics?.frame === 'string' ? d.cosmetics.frame : 'schlicht',
       gifts: Array.isArray(d.cosmetics?.gifts) ? d.cosmetics.gifts.filter((k) => typeof k === 'string').slice(0, 50) : [],
     },
   };
+  // unbekannte (z. B. von einer neueren Version geschriebene) Felder unverändert behalten
+  for (const k of Object.keys(d)) if (!(k in s) && d[k] !== undefined) s[k] = d[k];
+  return s;
 }
 
 export function loadSave() {

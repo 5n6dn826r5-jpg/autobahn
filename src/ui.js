@@ -34,6 +34,7 @@ import { createAufgaben } from './aufgaben.js?v=20261220045847';
 import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261220045847';
 import { spend } from './coins.js?v=20261220045847';
 import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261220045847';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261220045847';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -86,7 +87,7 @@ export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class
 // iPhone-App (Capacitor-Hülle): keine angekündigten, noch nicht nutzbaren Funktionen (Apple 2.1), kein Freischalten per Code (3.1.1)
 const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -177,7 +178,18 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     if (b.dataset.mode !== save.mode && onMode) onMode(b.dataset.mode);
   });
   document.addEventListener('pointerdown', (e) => { if (!mmenu.hidden && !modesel.contains(e.target)) setMenu(false); }, true);
+  // Streckenwahl unter dem Auto (öffnet „Strecke wählen“)
+  const PIN = '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>';
+  const worldPill = el(`<button id="worldpill" data-ui aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIN}</svg><b></b>${svg('right', 16)}</button>`);
+  $('#title').appendChild(worldPill);
+  worldPill.addEventListener('click', (e) => { e.stopPropagation(); if (!$('#title').classList.contains('show')) return; sound.play('tap', { gain: 0.35 }); open('welten'); });
+  function showWorld() {
+    const W = worldById(save.world);
+    worldPill.querySelector('b').textContent = W.title;
+    worldPill.setAttribute('aria-label', `Strecke: ${W.title}, ${W.region}. Strecke wählen`);
+  }
   function showMode() {
+    showWorld();
     const m = save.mode === 'geister' ? 'geister' : 'klassisch';
     modesel.querySelector('#mtabname').textContent = MODES.find((x) => x.k === m).n;
     mmenu.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
@@ -1334,6 +1346,28 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           });
           fit3d(body);
         }).catch(() => fail(navigator.onLine ? 'Das Fahrzeug konnte nicht geladen werden.' : 'Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.'));
+      },
+    },
+    welten: {
+      title: 'Strecke wählen',
+      body() {
+        const cur = worldById(save.world).id;
+        return `<div class="scroll wlist" role="radiogroup" aria-label="Strecke">${WORLD_IDS.map((id) => {
+          const W = WORLDS[id], on = id === cur;
+          return `<button class="wcard${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-world="${id}" style="background-image:url('assets/menus/welten/${id}.webp')">
+              <span class="wtx"><small>${W.region}</small><b>${W.title}</b><em>${W.landmarks}</em></span>
+              <i class="wck" aria-hidden="true">${on ? svg('check', 16) : svg('right', 22)}</i></button>`;
+        }).join('')}</div>`;
+      },
+      bind(body) {
+        body.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-world]');
+          if (!b) return;
+          sound.play('tap', { gain: 0.5 });
+          if (onWorld) onWorld(b.dataset.world);
+          showWorld();
+          close();
+        });
       },
     },
     aufgaben: aufg.tasks,

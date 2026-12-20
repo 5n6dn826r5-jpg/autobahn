@@ -1,0 +1,31 @@
+/* Streckenwahl: Knopf unter dem Auto und Seite „Strecke wählen“ (fünf Welten, Vorschaubild je Karte) */
+#worldpill {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 150px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px;
+  background: rgba(14, 16, 21, 0.86); color: var(--ho-white, #fff); border: 0;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase;
+  pointer-events: none; cursor: pointer;
+}
+#worldpill > svg:first-child { color: var(--ho-red, #ff2438); }
+#worldpill > svg:last-child { opacity: 0.8; }
+#title.show #worldpill { pointer-events: auto; }
+#worldpill:active { transform: translateX(-50%) scale(0.97); }
+#worldpill:focus-visible { outline: 2px solid var(--ho-red, #ff2438); outline-offset: 3px; }
+
+.wlist { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px calc(env(safe-area-inset-bottom) + 84px); }
+.wcard {
+  position: relative; display: flex; align-items: flex-end; min-height: 112px; padding: 14px 16px; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1); background-color: #14171d; background-position: center; background-size: cover; background-repeat: no-repeat;
+  color: #fff; text-align: left; overflow: hidden; cursor: pointer; font: inherit;
+}
+.wcard::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 12, 16, 0.92) 0%, rgba(10, 12, 16, 0.72) 45%, rgba(10, 12, 16, 0.15) 100%); }
+.wcard.on { border-color: var(--ho-red, #ff2438); box-shadow: inset 0 0 0 1px var(--ho-red, #ff2438); }
+.wtx { position: relative; display: flex; flex-direction: column; gap: 1px; }
+.wtx small { font-family: var(--cond); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #f5c451; }
+.wtx b { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 26px; line-height: 1.05; text-transform: uppercase; }
+.wtx em { font-style: normal; font-size: 13px; color: rgba(255, 255, 255, 0.82); }
+.wck { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; color: rgba(255, 255, 255, 0.85); }
+.wcard.on .wck { width: 26px; height: 26px; border-radius: 50%; background: var(--ho-red, #ff2438); color: #fff; }
+.wcard:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .wcard { transition: transform 0.12s; } .wcard:active { transform: scale(0.985); } }

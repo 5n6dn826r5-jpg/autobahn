@@ -12,6 +12,7 @@ const PRE = ['./', 'manifest.webmanifest', 'brand/logo.svg', 'icons/ho-icon-192.
   'assets/pass/midnight.webp', 'assets/pass/rewards.webp', 'assets/menus/nitro-shop.webp', 'assets/menus/tasks.webp', 'assets/menus/case.webp',
   // Menübilder und Paketmotive (Menüdesign „Paddock“): offline auch ohne vorherigen Aufruf
   'assets/menus/tunnel.webp', 'assets/menus/box.webp', 'assets/menus/gegenverkehr.webp', 'assets/menus/duell.webp', 'assets/menus/podium.webp', 'assets/menus/ziel.webp', 'assets/menus/gold.webp', 'assets/menus/cockpit.webp', 'assets/menus/helm.webp', 'assets/menus/geschenk.webp', 'assets/menus/nacht.webp', 'assets/menus/motor.webp',
+  'assets/menus/welten/autobahn.webp', 'assets/menus/welten/alpenpass.webp', 'assets/menus/welten/tokyo_bay.webp', 'assets/menus/welten/duenenring.webp', 'assets/menus/welten/red_canyon.webp',
   'assets/menus/diamant.svg', 'assets/menus/pakete/starter.webp', 'assets/menus/pakete/turbo.webp', 'assets/menus/pakete/nitro.webp', 'assets/menus/pakete/overdrive.webp', 'assets/menus/pakete/overdose.webp'];
 
 self.addEventListener('install', (e) => {

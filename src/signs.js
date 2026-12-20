@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261220045847';
 
-export const SIGN_BLUE = '#0B4E93';   // Autobahnblau (angelehnt an RAL 5017)
+export let SIGN_BLUE = '#0B4E93';     // Autobahnblau (angelehnt an RAL 5017); je Welt umstellbar (Schweiz/Japan/USA grün)
+export function setSignColor(c) { SIGN_BLUE = c || '#0B4E93'; }
 const FONT = '"Barlow Condensed", "Arial Narrow", sans-serif';
 
 let fontReady = null;

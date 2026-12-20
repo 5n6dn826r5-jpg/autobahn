@@ -49,6 +49,24 @@ const CYCLE = [
   [0, 'tag'], [2800, 'tag'], [3600, 'daemmerung'], [4400, 'nacht'], [7600, 'nacht'], [8400, 'daemmerung'], [9200, 'tag'], [12000, 'tag'],
 ];
 
+/** Grundstimmungen mit den Abweichungen einer Welt (Hex-Farben, Arrays für Richtungen, Zahlen) */
+function worldMoods(over = {}) {
+  const out = {};
+  for (const [name, base] of Object.entries(MOODS)) {
+    const m = blank();
+    for (const k of KEYS) m[k].copy(base[k]);
+    for (const k of NUMS) m[k] = base[k];
+    m.sunDir.copy(base.sunDir);
+    for (const [k, v] of Object.entries(over[name] || {})) {
+      if (k === 'sunDir') m.sunDir.set(v[0], v[1], v[2]).normalize();
+      else if (KEYS.includes(k)) m[k].set(v);
+      else m[k] = v;
+    }
+    out[name] = m;
+  }
+  return out;
+}
+
 export class Weather {
   constructor(scene, world, renderer, tailMat) {
     this.world = world;
@@ -65,6 +83,8 @@ export class Weather {
     this.tunnel = 0;                   // Tunnel-Event: 0 draußen … 1 drinnen
     this.rnd = Math.random;            // 1v1: gemeinsamer Zufall      // Leitstelle: true | false
     this.offset = 0;
+    this.shade = 0;                    // Schatten von Felswänden/Galerien (landscape.js)
+    this.setWorld({});
 
     // Scheinwerfer deines Autos: Spotlicht plus heller Fleck auf der Straße
     this.spot = new THREE.SpotLight(0xfff0d8, 0, 85, 0.75, 1.0, 1.1);   // breites, ganz weiches Grundlicht (Form zeigen die zwei Kegel)
@@ -150,39 +170,51 @@ export class Weather {
     this.apply(MOODS.tag, 0);
   }
 
+  /** Welt: eigene Stimmungen, Tageszeitverlauf und Regenwahrscheinlichkeit */
+  setWorld(W) {
+    this.moods = worldMoods(W.moods);
+    this.cycle = W.cycle || CYCLE;
+    this.idleMood = W.idleMood || 'tag';
+    this.rainChance = W.rainChance ?? 0.35;
+    this.idleRain = W.idleRain || 0;
+    this.startRain = W.startRain || 0;
+    this.rainSky = W.rainSky ?? (W.id === 'tokyo_bay' ? 0.3 : 1);
+  }
+
   /** neue Runde: Tag, kein Regen, etwas zufälliger Start im Tag */
-  startRun(rnd = Math.random) { this.rnd = rnd; this.offset = rnd() * 1200; this.rainTarget = 0; this.nextRainCheck = 1500 + rnd() * 1500; this.stormT = 0; this.storm = 0; this.tunnel = 0; }
+  startRun(rnd = Math.random) { this.rnd = rnd; this.offset = rnd() * 1200; this.rainTarget = this.startRain; this.nextRainCheck = 1500 + rnd() * 1500; this.stormT = 0; this.storm = 0; this.tunnel = 0; }
   toIdle() { this.rainTarget = 0; this.rain = 0; this.offset = 0; this.stormT = 0; this.storm = 0; this.tunnel = 0; this.rnd = Math.random; }
 
   moodAt(d) {
-    const x = (d + this.offset) % CYCLE.at(-1)[0];
+    const C = this.cycle;
+    const x = (d + this.offset) % C.at(-1)[0];
     let i = 1;
-    while (CYCLE[i][0] < x) i++;
-    const [z0, a] = CYCLE[i - 1], [z1, b] = CYCLE[i];
+    while (C[i][0] < x) i++;
+    const [z0, a] = C[i - 1], [z1, b] = C[i];
     const k = (x - z0) / (z1 - z0);
     const s = k * k * (3 - 2 * k);
-    return lerpMood(MOODS[a], MOODS[b], s, this.tmp);
+    return lerpMood(this.moods[a], this.moods[b], s, this.tmp);
   }
 
   update(dt, distance, running, player, speed) {
     this.t += dt;
     // Tageszeit
     let m;
-    if (this.force) m = MOODS[this.force];
+    if (this.force) m = this.moods[this.force];
     else if (running) m = this.moodAt(distance);
-    else m = MOODS.tag;
+    else m = this.moods[this.idleMood];
     // weich überblenden (auch beim Erzwingen)
     lerpMood(this.mood, m, Math.min(1, dt * 1.5), this.mood);
     // Regen: alle 1,5 bis 3 km eine Chance, dann 1 bis 2 km lang
     if (running && this.forceRain === null && distance > this.nextRainCheck) {
       const R = this.rnd;
       if (this.rainTarget > 0) { this.rainTarget = 0; this.nextRainCheck = distance + 1500 + R() * 1500; }
-      else if (R() < 0.35) { this.rainTarget = 0.7 + R() * 0.3; this.nextRainCheck = distance + 1000 + R() * 1000; }
+      else if (R() < this.rainChance) { this.rainTarget = 0.7 + R() * 0.3; this.nextRainCheck = distance + 1000 + R() * 1000; }
       else this.nextRainCheck = distance + 1500 + R() * 1500;
     }
     if (this.stormT > 0) this.stormT = Math.max(0, this.stormT - dt);
     this.storm += ((this.stormT > 0 && running ? 1 : 0) - this.storm) * Math.min(1, dt * 0.6);
-    let target = this.forceRain === null ? (running ? this.rainTarget : 0) : (this.forceRain ? 1 : 0);
+    let target = this.forceRain === null ? (running ? this.rainTarget : this.idleRain) : (this.forceRain ? 1 : 0);
     if (this.stormT > 0 && running) target = 1;
     this.rain += Math.sign(target - this.rain) * Math.min(Math.abs(target - this.rain), dt * 0.25);
     this.apply(this.mood, this.rain);
@@ -204,7 +236,7 @@ export class Weather {
     this.rainLines.visible = rv > 0.02;
     this.rainMat.uniforms.time.value = this.t;
     this.rainMat.uniforms.speed.value = Math.max(5, speed);
-    this.rainMat.uniforms.opacity.value = rv * (0.32 + n * 0.1);
+    this.rainMat.uniforms.opacity.value = rv * (0.32 + n * 0.1) * (this.rainSky < 1 ? 0.6 : 1);
   }
 
   apply(m, rain) {
@@ -215,16 +247,18 @@ export class Weather {
     if (rain > 0) {
       // Regen: grauer Himmel, weniger Sonne, dichter Nebel
       const keep = 1 - rain * 0.85;
+      const rs = rain * this.rainSky;          // Tokyo: nasse Fahrbahn, Himmel bleibt weitgehend nächtlich
       for (const k of ['zenith', 'mid', 'horizon', 'cloudCol', 'fog']) {
         const rc = RAIN[k].clone().multiplyScalar(1 - m.night * 0.85);
-        a[k].lerp(rc, rain * 0.85);
+        a[k].lerp(rc, rs * 0.85);
       }
-      a.cloud = m.cloud + (RAIN.cloud - m.cloud) * rain;
+      a.cloud = m.cloud + (RAIN.cloud - m.cloud) * rs;
       a.sunI *= keep; a.sunGlow *= keep; a.stars *= 1 - rain;
-      a.fogNear = m.fogNear * (1 - rain * 0.65);
-      a.fogFar = m.fogFar * (1 - rain * 0.35);
+      a.fogNear = m.fogNear * (1 - rs * 0.65);
+      a.fogFar = m.fogFar * (1 - rs * 0.35);
     }
-    a.wet = rain;
+    a.wet = rain; a.rain = rain;
+    if (this.shade > 0.01) { a.sunI *= 1 - 0.7 * this.shade; a.sunGlow *= 1 - 0.5 * this.shade; }
     if (this.storm > 0.01) {
       // Unwetter: deutlich schlechtere Sicht, dunkler Himmel
       const k = this.storm;

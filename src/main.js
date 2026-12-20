@@ -18,7 +18,7 @@ import { Police } from './police.js?v=20261220045847';
 import { Particles } from './particles.js?v=20261220045847';
 import { damageCar, repairCar } from './damage.js?v=20261220045847';
 import { RAIL_INNER } from './world.js?v=20261220045847';
-import { loadSignFont, setSignAniso } from './signs.js?v=20261220045847';
+import { loadSignFont, setSignAniso, setSignColor } from './signs.js?v=20261220045847';
 import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261220045847';
 import { createAdmin } from './admin.js?v=20261220045847';
 import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261220045847';
@@ -59,6 +59,7 @@ import { Garage, carByKey } from './garage.js?v=20261220045847';
 import { Sound } from './audio.js?v=20261220045847';
 import { Music } from './music.js?v=20261220045847';
 import { Landscape } from './landscape.js?v=20261220045847';
+import { worldById } from './worlds.js?v=20261220045847';
 
 // iPhone als App (Home-Bildschirm oder iOS-App): 100dvh passt dort nicht. Die Höhe kommt aus der echten Ansicht (innerHeight).
 // iOS-Fehler: Oft endet die Ansicht ~59 px über dem Bildschirmrand, darunter liegt ein Streifen, den keine Seite nutzen kann.
@@ -169,6 +170,15 @@ initCareer(save);
 checkSpecials(save);    // schon erfüllte Sonderaufgaben: jetzt eingebaute Autos freischalten
 writeSave(save);
 const credits = new RunCredits(save);
+// Streckenwelt: zuletzt gewählte (unbekannt -> Autobahn); Wechsel nur außerhalb einer Fahrt
+function applyWorld(id) {
+  const W = worldById(id);
+  if (save.world !== W.id) { save.world = W.id; writeSave(save); }
+  land.setWorld(W); weather.setWorld(W); setSignColor(W.signColor);
+  stage.dataset.world = W.id;
+  return W.id;
+}
+applyWorld(save.world);
 let creditSaveT = 0;
 // verdiente Münzen und Kilometer sofort sichern, wenn die App in den Hintergrund geht
 for (const ev of ['pagehide', 'visibilitychange']) window.addEventListener(ev, () => { if (credits.dirty) { writeSave(save); credits.dirty = false; } });
@@ -326,6 +336,7 @@ const ui = createUI(stage, save, {
   onOpen() { menuOpen = true; silenceLoops(); sound.play('tap', { gain: 0.7 }); },
   onClose() { menuOpen = false; sound.play('tap', { gain: 0.5, rate: 0.85 }); },
   onMode(m) { setMode(m); sound.play('tap', { gain: 0.6 }); },
+  onWorld(id) { if (state.mode === 'idle') applyWorld(id); },
   onDuel() { sound.play('tap', { gain: 0.6 }); duelUI.openLobby(); },
   onGift(items) { ui.close(); deliver(items); },
   onTutorial(k) { if (state.mode !== 'idle' || !tut) return; if (k === 'drive') tut.startDrive(0); else tut.startTour(); },
@@ -1610,9 +1621,10 @@ const mainLoop = (now) => {
   else { chase.update(real, player.x, frac); if (rv) rv.camera(real); }
   if (state.mode === 'run') placePopups();
   world.update(state.scroll, chase.cam, chase.x);
+  weather.shade = land.shade;
   weather.update(real * admin.timeScale, state.distance, state.mode !== 'idle', player, state.speed);
   weather.follow(chase.cam);
-  features.updateRoadside(state.scroll); land.update(state.scroll, chase.cam);
+  features.updateRoadside(state.scroll); land.update(state.scroll, chase.cam, real);
   adaptQuality(real);
 
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
@@ -1736,4 +1748,4 @@ function renderNow() {
   features.updateRoadside(state.scroll); land.update(state.scroll, chase.cam);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { land, tut, get rv() { return rv; }, get rvUI() { return rvUI; }, startRace: (r, rev) => startRace(r, rev), get race() { return race; }, events: evDir, setDuel: (d) => { duel = d; }, setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, bonus, crashSide: (sd) => crashSide(sd), get heartPending() { return heartPending; }, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor } });
+Object.assign(window, { renderer, scene, game: { land, tut, setWorld: (id) => (state.mode === 'idle' ? applyWorld(id) : null), get world() { return save.world || 'autobahn'; }, get rv() { return rv; }, get rvUI() { return rvUI; }, startRace: (r, rev) => startRace(r, rev), get race() { return race; }, events: evDir, setDuel: (d) => { duel = d; }, setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, bonus, crashSide: (sd) => crashSide(sd), get heartPending() { return heartPending; }, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor } });
