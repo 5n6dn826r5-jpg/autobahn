@@ -29,3 +29,28 @@
 .wcard.on .wck { width: 26px; height: 26px; border-radius: 50%; background: var(--ho-red, #ff2438); color: #fff; }
 .wcard:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { .wcard { transition: transform 0.12s; } .wcard:active { transform: scale(0.985); } }
+
+
+/* Zeitrennen: Startseite (Welt, Regeln, Streckenverlauf, Leihwagen, Bestzeit) */
+.ttprep { display: flex; flex-direction: column; gap: 10px; padding: 0 16px calc(env(safe-area-inset-bottom) + 84px); }
+.tthero { margin: 0 -16px; min-height: 132px; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background-size: cover; background-position: center; position: relative; }
+.tthero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 12, 16, 0.9), rgba(10, 12, 16, 0.2)); }
+.tthero small, .tthero b { position: relative; }
+.tthero small { font-family: var(--cond); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
+.tthero b { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 38px; text-transform: uppercase; line-height: 1; }
+.tthero b i { color: var(--ho-red, #ff2438); font-style: normal; }
+.ttrow { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; min-height: 60px; padding: 10px 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 6px; color: #fff; text-align: left; font: inherit; }
+.ttrow b { display: block; font-weight: 600; font-size: 15px; }
+.ttrow small { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.65); }
+.ttrow strong { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+.ttico { display: grid; place-items: center; color: var(--ho-red, #ff2438); }
+.ttico.gold { color: #ffcc4a; }
+.ttlink { cursor: pointer; }
+.ttlink:focus-visible, .ttstart:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ttroute { list-style: none; margin: 4px 0; padding: 0; display: flex; justify-content: space-between; position: relative; }
+.ttroute::before { content: ''; position: absolute; left: 18px; right: 18px; top: 17px; height: 2px; background: var(--ho-red, #ff2438); }
+.ttroute li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 14px; color: #fff; }
+.ttroute li svg { width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: #16181e; border: 2px solid var(--ho-red, #ff2438); box-sizing: border-box; }
+.ttroute li.fin svg { background: var(--ho-red, #ff2438); }
+.ttsub { margin: 6px 0 0; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 20px; text-transform: uppercase; border-left: 3px solid var(--ho-red, #ff2438); padding-left: 8px; }
+.ttstart { min-height: 52px; margin-top: 6px; border: 0; background: var(--ho-red, #ff2438); color: #fff; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }

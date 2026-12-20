@@ -60,6 +60,8 @@ import { Sound } from './audio.js?v=20261220045847';
 import { Music } from './music.js?v=20261220045847';
 import { Landscape } from './landscape.js?v=20261220045847';
 import { worldById } from './worlds.js?v=20261220045847';
+import { Draft } from './draft.js?v=20261220045847';
+import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult } from './timetrial.js?v=20261220045847';
 
 // iPhone als App (Home-Bildschirm oder iOS-App): 100dvh passt dort nicht. Die Höhe kommt aus der echten Ansicht (innerHeight).
 // iOS-Fehler: Oft endet die Ansicht ~59 px über dem Bildschirmrand, darunter liegt ein Streifen, den keine Seite nutzen kann.
@@ -153,6 +155,21 @@ for (const m of [...features.crownInst, features.trunkInst]) m.visible = false;
 world.onAtmo = (a) => land.setAtmosphere(a);
 const player = new Player(scene);
 const traffic = new Traffic(scene);
+const draft = new Draft();
+const ttGates = new TrialGates(scene);
+let ttHud = null;              // Anzeige des Zeitrennens (wird bei der ersten Zeitfahrt angelegt)
+// schmale hellblaue Ladeanzeige für den Windschattenschub
+const draftBar = document.createElement('div');
+draftBar.id = 'draftbar'; draftBar.setAttribute('aria-hidden', 'true');
+draftBar.innerHTML = '<span>Windschatten</span><i><b></b></i>';
+document.getElementById('dash').appendChild(draftBar);
+let draftShown = '';
+function paintDraft() {
+  if (state.mode !== 'run' && draft.phase !== 'idle') draft.cancel();
+  const m = draft.meter, ph = m > 0 ? draft.phase : '';
+  if (ph !== draftShown) { draftShown = ph; draftBar.className = ph; }
+  if (ph) draftBar.lastChild.firstChild.style.transform = `scaleX(${m.toFixed(3)})`;
+}
 const chase = new ChaseCamera();
 const fx = new Particles(scene);
 const shoulderEv = new ShoulderEvents(scene, features, fx);   // Blitzer und Pannenautos auf dem Standstreifen
@@ -337,6 +354,7 @@ const ui = createUI(stage, save, {
   onClose() { menuOpen = false; sound.play('tap', { gain: 0.5, rate: 0.85 }); },
   onMode(m) { setMode(m); sound.play('tap', { gain: 0.6 }); },
   onWorld(id) { if (state.mode === 'idle') applyWorld(id); },
+  onTimeTrial() { startTimeTrial(); },
   onDuel() { sound.play('tap', { gain: 0.6 }); duelUI.openLobby(); },
   onGift(items) { ui.close(); deliver(items); },
   onTutorial(k) { if (state.mode !== 'idle' || !tut) return; if (k === 'drive') tut.startDrive(0); else tut.startTour(); },
@@ -377,7 +395,7 @@ function resumeGifts() {
 const GHOST_LABELS = { knapp: 'Knapp vorbei' };
 
 function setMode(m) {
-  const mode = m === 'geister' ? 'geister' : 'klassisch';
+  const mode = m === 'geister' || m === 'zeit' ? m : 'klassisch';
   if (state.mode !== 'idle') return false;
   save.mode = mode;
   writeSave(save);
@@ -436,6 +454,7 @@ function refreshNitro() {
   hud.nitroBtn.classList.toggle('empty', n <= 0 && state.nitroT <= 0);
 }
 function fireNitro() {
+  if (state.timeTrial) return;                          // Zeitrennen: kein Nitro
   if (state.mode !== 'run' || state.paused || state.nitroT > 0 || bonus.superActive || ui.sheetOpen || ui.resultOpen || kv.driving) return;
   if (tut?.active) {
     if (!tut.useNitro()) { banner('Kein Nitro'); sound.play('tap', { gain: 0.5, rate: 0.7 }); return; }
@@ -517,7 +536,7 @@ function addDot() {
 
 function startChase() {
   if (tut?.blockPolice) return;
-  if (admin.noPolice || ghostMode()) return;
+  if (admin.noPolice || ghostMode() || state.timeTrial) return;
   police.start(state.distance > 12000 ? 2 : 1, player, state.speed, traffic);
   score.chase = 2;
   pol.dots = 3;
@@ -645,6 +664,10 @@ const kv = new Kontrollverlust({
 });
 
 function toIdle() {
+  if (state.timeTrial && !state.timeTrial.shown) {   // Zeitrennen anders verlassen: ohne Wertung aufräumen
+    state.timeTrial = null; ttGates.hide(); if (ttHud) ttHud.show(false); stage.classList.remove('tt'); features.autoZones = true; credits.mute = false;
+    setTimeout(() => { if (state.mode === 'idle') { applyPlayerCar(); refreshNitro(); } }, 0);
+  }
   if (inputCtl) inputCtl.reset();               // Steuerung frei: ein nie angekommenes Loslassen blockiert die nächste Fahrt nicht
   if (heartPending) heartDecline();             // Herz verfällt: bisheriger Abschluss genau einmal
   bonus.stopRun();
@@ -703,6 +726,58 @@ function toIdle() {
 function dailyTick() { if (state.mode === 'idle' && !ui.screen && !ui.resultOpen && !needsSetup(save) && !tut.active) ui.maybeDaily(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(dailyTick, 600); });
 
+// ---------- Zeitrennen (timetrial.js)
+async function startTimeTrial() {
+  if (state.mode !== 'idle' || needsSetup(save) || tut?.active) return;
+  if (ui.screen) ui.close();
+  if (ui.resultOpen) ui.hideResult?.();
+  await prepareLoaner({ loaner: TT.loaner });            // Leihwagen-Modell laden (höchstens 6 s)
+  if (state.mode !== 'idle') return;
+  if (!ttHud) ttHud = new TrialHUD(stage);
+  state.timeTrial = new TimeTrialRun(worldById(save.world).id);
+  applyPlayerCar(TT.loaner);                             // Serie, Standardlack, kein Tuning; Besitz und aktives Auto bleiben
+  features.autoZones = false;                            // keine Baustellen in der gewerteten Zeitfahrt
+  credits.mute = true;                                   // keine Münzen im Zeitrennen (Ergebnis zählt nur als Zeit)
+  stage.classList.add('tt');
+  ttHud.reset();
+  startRun();
+}
+function beginTrialCount() {
+  // Countdown: Welt steht, danach startet die Simulationsuhr bei 40 s am Startpunkt
+  state.distance = 0;
+  ttGates.show(state.scroll);
+  ttHud.show(true);
+  state.paused = 'count';
+  state.countEnd = performance.now() + COUNT_FROM * COUNT_STEP * 1000;
+  state.countShown = 0;
+  countEl.classList.add('show');
+}
+/** Ziel erreicht oder Zeit abgelaufen: Fahrt endet ohne Crash */
+function trialStop() {
+  const R = state.timeTrial;
+  if (R.state === 'finish') { banner('Ziel!', true); sound.play('record', { gain: 0.6 }); vib(60); }
+  else { banner('Zeit abgelaufen', false); vib([40, 40, 80]); }
+  state.mode = 'crash'; state.crashT = 0; state.result = null;   // ausrollen (keine Wertung)
+  setTimeout(trialFinish, 1200);
+}
+function trialFinish() {
+  const R = state.timeTrial;
+  if (!R || R.shown) return;
+  R.shown = true;
+  const res = recordTrial(save, R);
+  writeSave(save);
+  state.timeTrial = null;
+  ttGates.hide(); ttHud.show(false);
+  stage.classList.remove('tt');
+  features.autoZones = true;
+  credits.mute = false;
+  toIdle();
+  applyPlayerCar();
+  refreshNitro();
+  showTrialResult(stage, { run: R, prev: res.prev, record: res.record, worldName: worldById(R.world).title, sound,
+    onRetry: () => startTimeTrial(), onDone: () => {} });
+}
+
 function startRun() {
   if (needsSetup(save)) return;          // erst das Fahrerprofil einrichten
   state.mode = 'run';
@@ -716,13 +791,15 @@ function startRun() {
   score.factor = ghostMode() ? GHOST.scoreFactor : 1;
   if (ghostMode()) traffic.ghost.startRun();
   // 1v1: gemeinsamer Zufall für Verkehr, Wetter und Events (beide bekommen dasselbe)
-  const seed = duel ? duel.seed : null;
+  const TTR = state.timeTrial;
+  const seed = duel ? duel.seed : TTR ? TTR.seed : null;
   traffic.rnd = seed == null ? Math.random : mulberry32(seed);
   traffic.rnd2 = seed == null ? Math.random : mulberry32(seed + 7);
   if (seed != null) traffic.reset(player.lane);
   features.startRun(state.scroll);
-  evDir.startRun({ enabled: !ghostMode(), seed });
+  evDir.startRun({ enabled: !ghostMode() && !TTR, seed });
   shoulderEv.startRun(state.scroll);
+  if (TTR) shoulderEv.running = false;
   crossings = []; passTimes = []; elephantsDone.clear();
   prevX = player.x;
   hud.hint.classList.remove('show');
@@ -734,15 +811,15 @@ function startRun() {
   weather.startRun(seed == null ? Math.random : mulberry32(seed + 3));
   sound.play('start', { gain: 0.8 });
   drive.clear();
-  if (!duel) drive.burnout();               // Startanimation „Burnout“ (Battle Pass)
-  if (!duel) kv.startRun();
+  if (!duel && !TTR) drive.burnout();               // Startanimation „Burnout“ (Battle Pass)
+  if (!duel && !TTR) kv.startRun();
   // Battle-Pass-Boosts für diese Fahrt (im 1v1 nur XP/Münzen)
-  state.boost = race ? {} : passBeginRun(save, !duel);   // Rivalen-Rennen: Boosts nicht verbrauchen (wirken dort nicht)
+  state.boost = race || TTR ? {} : passBeginRun(save, !duel);   // Rivalen-Rennen: Boosts nicht verbrauchen (wirken dort nicht)
   state.boosted = !!(state.boost.puffer || state.boost.start || state.boost.chance);
   state.shieldT = 0;
   state.rescue = null;                      // Wertungsstand vor einer Herz-Rettung
   {
-    const solo = !tut?.active && !race && !duel && !admin.photo;
+    const solo = !tut?.active && !race && !duel && !admin.photo && !TTR;
     const si = seasonInfo(), now = Date.now();
     bonus.startRun({ allowed: solo, chance: !!state.boost.chance, ghost: ghostMode(), xpAllowed: si.start <= now && now < si.end });
   }
@@ -750,6 +827,7 @@ function startRun() {
   if (state.boosted) banner('Geboostete Runde – zählt nicht für die Bestenliste', false);
   if (tut?.active) tut.onRunStart();
   else if (race) { rv.raceBegin(race.r, race.rev); refreshNitro(); }
+  else if (TTR) beginTrialCount();
   else if (!duel && !state.boosted) rv.normalStart();
 }
 
@@ -776,6 +854,7 @@ var inputCtl = createInput(stage, {      // var: toIdle() läuft schon vor diese
     if (state.mode === 'idle') {
       dragSum += Math.abs(dxPx);
       if (dragSum < 10) return;          // kleine Zuckungen starten noch nicht
+      if (save.mode === 'zeit') { dragSum = 0; ui.open('zeitrennen'); return; }   // Zeitrennen: erst Startseite mit Regeln und Bestzeit
       startRun();
     }
     player.drag((dxPx / widthPx) * STEER.metersPerScreen);
@@ -803,7 +882,9 @@ function pauseRun() {
   keys = { left: false, right: false };
   silenceLoops();
   syncPauseSettings();
-  $('#pausestat').textContent = `${score.format()} Punkte · ${fmtKm(state.distance)} km`;
+  $('#pausestat').textContent = state.timeTrial
+    ? `${(state.distance / 1000).toFixed(3).replace('.', ',')} km · ${Math.round(state.speed * 3.6)} km/h · ${state.timeTrial.t.toFixed(2).replace('.', ',')} s`
+    : `${score.format()} Punkte · ${fmtKm(state.distance)} km`;
   if (!pauseEl.querySelector('[data-wallet]')) $('#pausestat').insertAdjacentHTML('afterend', walletHTML({ locked: true }));   // Guthaben nur anzeigen: keine Shop-Aktion während der Fahrt
   pauseEl.classList.add('show');
   paintWallets(pauseEl);
@@ -837,7 +918,7 @@ function updateCountdown() {
 hud.pauseBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); sound.unlock(); pauseRun(); });
 $('#presume').addEventListener('click', () => { sound.play('tap', { gain: 0.6 }); resumeRun(); });
 $('#pquit').addEventListener('click', () => {
-  if (race) { pauseEl.classList.remove('show'); state.paused = false; endRun('Aufgegeben'); return; }   // Rivalen-Rennen: Aufgeben = Niederlage
+  if (race || state.timeTrial) { pauseEl.classList.remove('show'); state.paused = false; endRun('Aufgegeben'); return; }   // Rivalen-Rennen/Zeitrennen: Aufgeben = nicht beendet
   if (tut?.active) { pauseEl.classList.remove('show'); state.paused = false; tut.abort(); return; }   // Tutorial: Stand bleibt, später fortsetzen
   // Runde regulär beenden: Punkte, Kilometer und Münzen zählen, Ergebnis-Karte sofort
   pauseEl.classList.remove('show');
@@ -870,6 +951,17 @@ function flushRunCoins(bonus = 0) {
 }
 
 function endRun(title = 'Crash') {
+  // Zeitrennen: Crash oder Aufgeben = nicht beendet, keine normale Wertung
+  if (state.timeTrial) {
+    state.timeTrial.dnf(title === 'Aufgegeben' || title === 'Runde beendet' ? 'quit' : 'crash');
+    if (state.nitroT > 0) nitroEnd();
+    if (kv.phase !== 'fail') kv.reset();
+    state.mode = 'crash'; state.crashT = 0; state.result = null;
+    hud.shoulder.classList.remove('show');
+    const quit = title !== 'Crash';
+    setTimeout(trialFinish, quit ? 0 : 1500);
+    return;
+  }
   // Rivalen-Rennen: Crash oder von der Polizei angehalten = Niederlage, keine normale Wertung
   if (race && rv.onPlayerEnd(state.crashCause === 'polizei' ? 'polizei' : 'crash')) {
     flushRunCoins();
@@ -1183,6 +1275,7 @@ function contRevive() {
 }
 
 function crash(hit) {
+  if (state.timeTrial) { crashNow(hit); return; }      // Zeitrennen: keine Rettung
   bonus.fatal(runStats);
   if (secondChance(hit)) return;
   if (heartOffer(() => crashNow(hit), hit)) return;
@@ -1203,6 +1296,7 @@ function crashNow(hit) {
 
 // Leitplanke oder Baustelle
 function crashSide(side) {
+  if (state.timeTrial) { crashSideNow(side); return; }
   bonus.fatal(runStats);
   if (secondChance(null)) return;
   if (heartOffer(() => crashSideNow(side), null)) return;
@@ -1315,6 +1409,10 @@ function step(dt) {
     let aMul = 1;
     if (tut?.cap) target = Math.min(target, kmh(tut.cap));
     if (race) target += kmh(rv.playerDraft());          // Windschatten hinter dem Rivalen
+    // Windschattenschub (eigener Zustand; nicht im Rivalenrennen, Zeitrennen, Tutorial oder Geisterfahrer-Modus, nie mit Nitro/Superboost)
+    const dX = draft.update(dt, { cars: traffic.cars, player, speed: state.speed,
+      enabled: !race && !state.timeTrial && !tut?.cap && !ghostMode() && !duel, blocked: state.nitroT > 0 || bonus.superActive || kv.driving });
+    if (dX > 0) target = Math.min(lim, target + dX);
     if (state.nitroT > 0) {
       state.nitroT = Math.max(0, state.nitroT - dt);
       const N = state.nitroCfg;
@@ -1342,7 +1440,12 @@ function step(dt) {
     } else {
       state.speed = Math.max(target, state.speed - SPEED.decel * dt);
     }
+    const dPrev = state.distance;
     state.distance += state.speed * dt;
+    if (state.timeTrial && state.timeTrial.state === 'run') {
+      state.timeTrial.step(dt, dPrev, state.distance);
+      if (state.timeTrial.state !== 'run') trialStop();
+    }
     // Münzen je 100 m (und je 5 km im Geisterfahrer-Modus); Kilometer zählen dauerhaft, auch je Auto
     credits.distance(state.distance);
     if (!tut?.active) {                       // Tutorial-Kilometer zählen nicht (Events, Statistik)
@@ -1628,6 +1731,9 @@ const mainLoop = (now) => {
   adaptQuality(real);
 
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
+  paintDraft();
+  if (state.timeTrial && ttHud) ttHud.update(state.timeTrial, state.distance);
+  ttGates.update(state.scroll, state.timeTrial);
   if (state.mode !== 'idle') tacho.update(state.speed * 3.6, state.nitroT > 0, real);
   if (state.nitroT > 0) hud.nitroRing.setAttribute('stroke-dashoffset', (1000 * (1 - state.nitroT / state.nitroCfg.time)).toFixed(0));
   if (pol.bannerT > 0) { pol.bannerT -= real; if (pol.bannerT <= 0) hud.banner.classList.remove('show'); }
@@ -1748,4 +1854,4 @@ function renderNow() {
   features.updateRoadside(state.scroll); land.update(state.scroll, chase.cam);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { land, tut, setWorld: (id) => (state.mode === 'idle' ? applyWorld(id) : null), get world() { return save.world || 'autobahn'; }, get rv() { return rv; }, get rvUI() { return rvUI; }, startRace: (r, rev) => startRace(r, rev), get race() { return race; }, events: evDir, setDuel: (d) => { duel = d; }, setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, bonus, crashSide: (sd) => crashSide(sd), get heartPending() { return heartPending; }, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor } });
+Object.assign(window, { renderer, scene, game: { land, draft, tut, setWorld: (id) => (state.mode === 'idle' ? applyWorld(id) : null), get world() { return save.world || 'autobahn'; }, get rv() { return rv; }, get rvUI() { return rvUI; }, startRace: (r, rev) => startRace(r, rev), get race() { return race; }, events: evDir, setDuel: (d) => { duel = d; }, setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, bonus, crashSide: (sd) => crashSide(sd), get heartPending() { return heartPending; }, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor } });

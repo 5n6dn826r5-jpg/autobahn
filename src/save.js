@@ -110,7 +110,8 @@ function migrate(d) {
     },
     online: d.online && typeof d.online === 'object' ? { best: d.online.best || 0, week: d.online.week || '', weekBest: d.online.weekBest || 0, plate: d.online.plate || '' } : f.online,
     admin: d.admin && typeof d.admin.pin === 'string' ? { pin: d.admin.pin } : {},
-    mode: d.mode === 'geister' ? 'geister' : 'klassisch',
+    mode: d.mode === 'geister' || d.mode === 'zeit' ? d.mode : 'klassisch',
+    timeTrial: d.timeTrial && typeof d.timeTrial === 'object' && !Array.isArray(d.timeTrial) ? d.timeTrial : undefined,   // Bestzeiten je Strecken-/Regelversion
     modes: { geister: migrateMode(d.modes?.geister) },
     career: d.career && typeof d.career === 'object' ? d.career : null,
     // neuere Felder: unverändert übernehmen (sonst gehen Pass-Fortschritt, Kennzeichen-Rahmen und Showroom bei jedem Neustart verloren)

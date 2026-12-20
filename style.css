@@ -2703,3 +2703,75 @@ body.tt-fxtop #passfx { z-index: 460; }
 #rrec .rated { display: block; margin-top: 4px; color: #ffb3bc; font-size: .82em; letter-spacing: .02em; }
 /* Tuning auf niedrigen Bildschirmen: Menüinhalt scrollt, unten ein sanfter Rand als Hinweis auf mehr Inhalt */
 .tubody.tbfit { -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); scrollbar-width: thin; scrollbar-color: #ff975578 transparent; padding-bottom: 12px; }
+
+/* Windschattenschub: schmale hellblaue Ladeanzeige über dem Armaturenbereich */
+#draftbar {
+  position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 3px; width: 128px;
+  opacity: 0; transition: opacity 0.18s; pointer-events: none;
+}
+#draftbar span { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #9fe6ff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+#draftbar i { display: block; width: 100%; height: 4px; border-radius: 2px; background: rgba(159, 230, 255, 0.18); overflow: hidden; }
+#draftbar b { display: block; height: 100%; background: #9fe6ff; transform-origin: left; transform: scaleX(0); box-shadow: 0 0 6px rgba(159, 230, 255, 0.7); }
+#draftbar.charging, #draftbar.charged, #draftbar.boost { opacity: 1; }
+#draftbar.charged b { background: #e6f9ff; }
+#draftbar.charged span::after { content: ' · ausscheren'; color: #e6f9ff; }
+@media (prefers-reduced-motion: no-preference) { #draftbar.charged i { animation: draftpulse 0.7s ease-in-out infinite alternate; } }
+@keyframes draftpulse { from { box-shadow: 0 0 0 rgba(159, 230, 255, 0); } to { box-shadow: 0 0 10px rgba(159, 230, 255, 0.8); } }
+
+/* ---------- Zeitrennen: Anzeige während der Fahrt und Ergebniskarte ---------- */
+#stage.tt #score, #stage.tt #multwrap, #stage.tt #dist, #stage.tt #dots, #stage.tt #nitrobtn, #stage.tt #combo { display: none !important; }
+#tthud {
+  position: absolute; z-index: 3; left: calc(env(safe-area-inset-left) + 16px); right: calc(env(safe-area-inset-right) + 72px);
+  top: calc(env(safe-area-inset-top) + 12px); display: grid; grid-template-columns: auto 1fr; column-gap: 18px; row-gap: 6px;
+  color: #fff; font-family: var(--cond); font-style: italic; font-weight: 700; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+#tthud.show { opacity: 1; }
+#tthud small { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-style: normal; }
+#tthud b { display: block; font-variant-numeric: tabular-nums; line-height: 1; }
+#tthud .ttl b { font-size: 32px; }
+#tthud .ttl b.low { color: #ff5a6a; }
+#tthud .ttr { justify-self: end; text-align: right; }
+#tthud .ttr b { font-size: 26px; color: #ffcc4a; }
+#tthud .ttbar { grid-column: 1 / -1; height: 4px; background: rgba(255, 255, 255, 0.18); }
+#tthud .ttbar i { display: block; height: 100%; background: #ff2b43; transform-origin: left; transform: scaleX(0); }
+#tthud .ttkm { grid-column: 1 / -1; font-size: 14px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+#ttchip {
+  position: absolute; z-index: 3; right: calc(env(safe-area-inset-right) + 16px); bottom: calc(env(safe-area-inset-bottom) + 24px);
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 76px; padding: 10px 10px 8px;
+  background: rgba(9, 10, 13, 0.72); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 6px; color: #fff;
+  font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+#ttchip.show { opacity: 1; }
+#ttflash {
+  position: absolute; z-index: 3; left: 50%; top: 30%; transform: translate(-50%, 0); padding: 6px 16px;
+  background: rgba(8, 14, 20, 0.85); border: 2px solid #5ddfff; color: #fff; font-family: var(--cond); font-style: italic; font-weight: 700;
+  font-size: 22px; letter-spacing: 0.06em; text-transform: uppercase; white-space: pre; opacity: 0; pointer-events: none;
+}
+#ttflash.show { animation: ttflash 1.4s ease-out forwards; }
+@keyframes ttflash { 0% { opacity: 0; transform: translate(-50%, 8px); box-shadow: 0 0 0 rgba(93, 223, 255, 0); } 12% { opacity: 1; transform: translate(-50%, 0); box-shadow: 0 0 24px rgba(93, 223, 255, 0.7); } 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #ttflash.show { animation: ttflashr 1.4s step-end forwards; } @keyframes ttflashr { 0% { opacity: 1; } 100% { opacity: 0; } } }
+#stage.tt #pausebtn { z-index: 4; }
+
+#ttres { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: rgba(6, 7, 10, 0.55); opacity: 0; transition: opacity 0.2s; }
+#ttres.show { opacity: 1; }
+#ttres .ttcard { width: min(100%, 360px); padding: 18px 16px 16px; background: rgba(18, 20, 26, 0.96); border-top: 3px solid #ff2b43; border-radius: 6px; color: #fff; }
+#ttres .ttk { font-family: var(--cond); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+#ttres h2 { margin: 2px 0 8px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 38px; text-transform: uppercase; }
+#ttres h2 i { color: #ff2b43; font-style: normal; }
+#ttres .tttime { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 44px; color: #5ddfff; font-variant-numeric: tabular-nums; line-height: 1; }
+#ttres .tttime.dnf { font-size: 28px; color: rgba(255, 255, 255, 0.85); }
+#ttres .ttd { margin: 8px 0 0; font-size: 14px; color: rgba(255, 255, 255, 0.8); }
+#ttres .ttd.up { color: #ffcc4a; }
+#ttres .ttsec { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+#ttres .ttsec li { display: grid; grid-template-columns: 1fr auto 72px; gap: 8px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; font-variant-numeric: tabular-nums; }
+#ttres .ttsec b { font-family: var(--cond); font-weight: 700; font-size: 16px; }
+#ttres .ttsec em { font-style: normal; text-align: right; color: rgba(255, 255, 255, 0.6); }
+#ttres .ttsec em.up { color: #6ee7a0; } #ttres .ttsec em.down { color: #ff8a95; }
+#ttres .ttnote { margin: 10px 0 12px; font-size: 12px; color: rgba(255, 255, 255, 0.55); }
+#ttres button { display: block; width: 100%; min-height: 48px; margin-top: 8px; border: 0; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; cursor: pointer; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+#ttres .ttgo { background: #ff2b43; }
+#ttres .ttback { background: #2a2e37; }
+#ttres button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

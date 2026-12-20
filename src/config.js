@@ -33,6 +33,17 @@ export const paceKmh = (m, car) => {
   return car ? Math.min(car.vmax, v) : v;
 };
 
+// Windschattenschub (Punkt 9): eigener Zustand neben der LKW-Windschattenwertung (150 Punkte, traffic.js)
+export const DRAFT = {
+  gapMin: 12, gapMax: 36,        // Abstand Stoßstange zu Stoßstange (m)
+  maxClosingKmh: 20,             // höchstens so schnell auf den Vordermann zu
+  chargeMs: 1200,                // so lange stabil dahinter -> aufgeladen
+  releaseMs: 650,                // Schub weich einblenden
+  durationMs: 1500,              // Schubdauer
+  plusKmh: 12,                   // zusätzliches Tempo (begrenzt durch die Höchstgeschwindigkeit)
+  cooldownMs: 5000,              // danach Pause; pro Überholvorgang nur einmal
+};
+
 export const NITRO = {
   time: 3.5,                // Sekunden pro Kanister
   plusKmh: 70,              // so viel schneller als das normale Tempo ...

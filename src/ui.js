@@ -35,6 +35,7 @@ import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift,
 import { spend } from './coins.js?v=20261220045847';
 import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261220045847';
 import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261220045847';
+import { TT, ttBest, fmtTime } from './timetrial.js?v=20261220045847';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -87,7 +88,7 @@ export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class
 // iPhone-App (Capacitor-Hülle): keine angekündigten, noch nicht nutzbaren Funktionen (Apple 2.1), kein Freischalten per Code (3.1.1)
 const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onTimeTrial, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -149,6 +150,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const MODES = [
     { k: 'klassisch', n: 'Klassisch', d: 'Normaler Verkehr, Polizei und Events', ic: 'car' },
     { k: 'geister', n: 'Geisterfahrer', d: 'Alle kommen dir entgegen. Wie lange hältst du durch?', ic: 'flame' },
+    { k: 'zeit', n: 'Zeitrennen', d: '5 km, 5 Tore: erreiche das Ziel vor Ablauf der Zeit', ic: 'flag' },
     { k: 'duel', n: '1v1 gegen Freunde', d: 'Live gegen einen Freund, 3 Runden', ic: 'profile' },
   ];
   const modesel = el(`<div id="modetab" data-ui>
@@ -176,13 +178,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     setMenu(false);
     if (b.dataset.mode === 'duel') { if (onDuel) onDuel(); return; }
     if (b.dataset.mode !== save.mode && onMode) onMode(b.dataset.mode);
+    if (b.dataset.mode === 'zeit') open('zeitrennen');
   });
   document.addEventListener('pointerdown', (e) => { if (!mmenu.hidden && !modesel.contains(e.target)) setMenu(false); }, true);
   // Streckenwahl unter dem Auto (öffnet „Strecke wählen“)
   const PIN = '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>';
+  const ico = (p, n = 20) => `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const PIN_ICON = ico(PIN), PINS = ico(PIN, 16), CLOCK = ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>');
   const worldPill = el(`<button id="worldpill" data-ui aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIN}</svg><b></b>${svg('right', 16)}</button>`);
   $('#title').appendChild(worldPill);
   worldPill.addEventListener('click', (e) => { e.stopPropagation(); if (!$('#title').classList.contains('show')) return; sound.play('tap', { gain: 0.35 }); open('welten'); });
+  let worldBack = false;      // Streckenwahl aus der Zeitrennen-Seite geöffnet
   function showWorld() {
     const W = worldById(save.world);
     worldPill.querySelector('b').textContent = W.title;
@@ -190,12 +196,21 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
   function showMode() {
     showWorld();
-    const m = save.mode === 'geister' ? 'geister' : 'klassisch';
+    const m = save.mode === 'geister' || save.mode === 'zeit' ? save.mode : 'klassisch';
     modesel.querySelector('#mtabname').textContent = MODES.find((x) => x.k === m).n;
     mmenu.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
-    const best = bestOf(save) || 0, bv = homerow.querySelector('#ibest');
-    if (bv) bv.textContent = fmt(best);
-    homerow.querySelector('.hrec').setAttribute('aria-label', `Rekord ${m === 'geister' ? 'Geisterfahrer' : 'Klassisch'}: ${fmt(best)}`);
+    const bv = homerow.querySelector('#ibest'), lab = homerow.querySelector('.hrec small');
+    if (m === 'zeit') {
+      const bt = ttBest(save, worldById(save.world).id), txt = bt ? fmtTime(bt.time) : '–';
+      if (bv) bv.textContent = txt;
+      if (lab) lab.textContent = 'Bestzeit';
+      homerow.querySelector('.hrec').setAttribute('aria-label', `Bestzeit Zeitrennen ${worldById(save.world).title}: ${bt ? txt : 'noch keine'}`);
+    } else {
+      const best = bestOf(save) || 0;
+      if (bv) bv.textContent = fmt(best);
+      if (lab) lab.textContent = 'Rekord';
+      homerow.querySelector('.hrec').setAttribute('aria-label', `Rekord ${m === 'geister' ? 'Geisterfahrer' : 'Klassisch'}: ${fmt(best)}`);
+    }
   }
 
   // ---------- Leiste unten ----------
@@ -1366,7 +1381,34 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           sound.play('tap', { gain: 0.5 });
           if (onWorld) onWorld(b.dataset.world);
           showWorld();
-          close();
+          if (worldBack) { worldBack = false; open('zeitrennen'); } else close();
+        });
+      },
+    },
+    zeitrennen: {
+      title: 'Zeitrennen',
+      body() {
+        const W = worldById(save.world), bt = ttBest(save, W.id), car = CARS.find((c) => c.key === TT.loaner);
+        const steps = Array.from({ length: TT.gates + 1 }, (_, i) => `<li class="${i === TT.gates ? 'fin' : ''}">${i === TT.gates ? svg('flag', 16) : PINS}<span>${i + 1} km</span></li>`).join('');
+        return `<div class="scroll ttprep">
+            <div class="tthero" style="background-image:url('assets/menus/welten/${W.id}.webp')"><small>${W.region} / ${TT.lengthM / 1000} km</small><b>${W.title}<i>.</i></b></div>
+            <div class="ttrow"><span class="ttico">${CLOCK}</span><span><b>Startzeit</b><small>Vier Zwischentore geben je ${TT.bonusS} s</small></span><strong>${TT.startS} s</strong></div>
+            <ol class="ttroute" aria-label="Streckenverlauf: Tore bei 1 bis 4 km, Ziel bei 5 km">${steps}</ol>
+            <h3 class="ttsub">Startaufstellung</h3>
+            <div class="ttrow"><span class="ttico">${svg('garage', 20)}</span><span><b>${car ? car.name : 'Leihwagen'}</b><small>Einheitswagen · Serie</small></span><strong>${car ? car.vmax : ''} km/h</strong></div>
+            <div class="ttrow"><span class="ttico gold">${svg('liste', 20)}</span><span><b>Deine Bestzeit</b><small>Ohne Rettung oder Verbrauchsitems</small></span><strong>${bt ? fmtTime(bt.time) : '–'}</strong></div>
+            <button class="ttrow ttlink" data-tw><span class="ttico">${PIN_ICON}</span><span><b>Strecke wechseln</b><small>${W.title}</small></span>${svg('right', 20)}</button>
+            <button class="ttstart" data-tt>Zeitrennen starten</button>
+          </div>`;
+      },
+      bind(body) {
+        body.querySelector('[data-tw]').addEventListener('click', () => { sound.play('tap', { gain: 0.4 }); worldBack = true; open('welten'); });
+        body.querySelector('[data-tt]').addEventListener('click', (e) => {
+          const b = e.currentTarget;
+          if (b.disabled) return;
+          sound.play('tap', { gain: 0.7 });
+          b.disabled = true; b.textContent = 'Leihwagen lädt …';      // Modell wird vor dem Start geladen (höchstens 6 s)
+          if (onTimeTrial) onTimeTrial();
         });
       },
     },
