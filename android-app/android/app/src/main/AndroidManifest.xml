@@ -48,4 +48,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Werbe-ID für AdMob (Google Play verlangt sie, weil die App laut Erklärung die Werbe-ID nutzt) -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 </manifest>
