@@ -106,3 +106,27 @@
 .esplay { background: #2a2e37; }
 .esapply { background: var(--ho-red, #ff2438); }
 .esound button:focus-visible, .esrow button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Bodykit (Tuning → Optik → Bodykit) */
+.kitwrap { display: flex; flex-direction: column; gap: 10px; }
+.kitsets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kitsets button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 58px; padding: 8px 10px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); border-radius: 6px; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.kitsets b { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 18px; text-transform: uppercase; }
+.kitsets small { font-size: 10.5px; line-height: 1.25; color: rgba(255, 255, 255, .65); }
+.kitsets button[aria-checked="true"] { border-color: var(--ho-red, #ff2438); box-shadow: inset 0 0 0 1px var(--ho-red, #ff2438); }
+.kitparts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kitp { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 8px 10px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); border-radius: 6px; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.kitp b { display: block; font-size: 14px; font-weight: 600; }
+.kitp small { display: block; font-size: 11px; color: rgba(255, 255, 255, .65); }
+.kitp.na { opacity: .5; cursor: default; }
+.ktog { flex: none; width: 34px; height: 20px; border-radius: 10px; background: rgba(255, 255, 255, .2); position: relative; }
+.ktog::after { content: ''; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .16s; }
+.kitp[aria-checked="true"] .ktog { background: var(--ho-red, #ff2438); }
+.kitp[aria-checked="true"] .ktog::after { transform: translateX(14px); }
+.kitnote { margin: 0; font-size: 12px; color: rgba(255, 255, 255, .6); }
+.kitcancel { align-self: flex-start; min-height: 40px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .25); background: none; color: #fff; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 15px; text-transform: uppercase; cursor: pointer; }
+.kitsets button:focus-visible, .kitp:focus-visible, .kitcancel:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Optik-Reiter (mit Bodykit sechs Einträge): eine Zeile, seitlich wischbar */
+.otabs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+.otabs::-webkit-scrollbar { display: none; }
+.otabs > button { flex: none; }

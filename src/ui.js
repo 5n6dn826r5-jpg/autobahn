@@ -37,6 +37,8 @@ import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=2026122004
 import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261220045847';
 import { TT, ttBest, fmtTime } from './timetrial.js?v=20261220045847';
 import { masteryOf, MASTERY_KM } from './mastery.js?v=20261220045847';
+import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261220045847';
+import { loadModel } from './glbcar.js?v=20261220045847';
 import { ACHV_ROWS } from './erfolge-data.js?v=20261220045847';
 import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261220045847';
 
@@ -1029,7 +1031,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           }
           // Optik: Lack, Sticker (optikui.js) – Extras: Tönung, Unterboden, Kennzeichen (wie bisher je Auto)
           garage.lower(steerOf(t).lower);
-          const tabs = `<div class="chips tusub otabs" role="tablist"><button class="oback" data-oback aria-label="Zurück zu Motor, Federung, Handling, Nitro">${svg('left', 18)}</button>${[['lack', 'Lack'], ['felgen', 'Felgen'], ['boost', 'Boost'], ['sticker', 'Sticker'], ['extras', 'Extras']].map(([k, n]) => `<button role="tab" data-osub="${k}" aria-selected="${k === osub}" class="${k === osub ? 'on' : ''}">${k === 'boost' ? svg('flame', 15) : ''}${n}</button>`).join('')}</div>`;
+          const tabs = `<div class="chips tusub otabs" role="tablist"><button class="oback" data-oback aria-label="Zurück zu Motor, Federung, Handling, Nitro">${svg('left', 18)}</button>${[['lack', 'Lack'], ['felgen', 'Felgen'], ['boost', 'Boost'], ['sticker', 'Sticker'], ['bodykit', 'Bodykit'], ['extras', 'Extras']].map(([k, n]) => `<button role="tab" data-osub="${k}" aria-selected="${k === osub}" class="${k === osub ? 'on' : ''}">${k === 'boost' ? svg('flame', 15) : ''}${n}</button>`).join('')}</div>`;
+          if (osub === 'bodykit') { renderKit(tabs); return; }
           if (osub !== 'extras') {
             tb.innerHTML = `${tabs}<div class="obody" id="obody"></div>`;
             optik.render(tb.querySelector('#obody'), btn, osub);
@@ -1110,6 +1113,53 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           fit3d(body);
         };
         const resetPreview = () => { preview = selOf(custom); garage.preview(preview); };
+        // Bodykit: Auswahl nur in der Vorschau, „Übernehmen“ kauft fehlende Teile und speichert, „Abbrechen“ stellt zurück
+        let kitDraft = null, kitFor = null;
+        const kitKey = () => car.shape || car.key;
+        const kitSame = () => JSON.stringify([...kitDraft].sort()) === JSON.stringify([...custom.kit.on].sort());
+        const kitCost = () => kitDraft.filter((p) => !custom.kit.owned.includes(p)).reduce((n, p) => n + KIT_PARTS.find((x) => x.key === p).price, 0);
+        const kitPreview = () => garage.preview({ ...selOf(custom), kit: { on: kitDraft } });
+        const renderKit = (tabs) => {
+          if (kitFor !== car.key || !kitDraft) { kitDraft = [...custom.kit.on]; kitFor = car.key; }
+          const sup = car.model ? kitSupport(kitKey()) : {};
+          const anyOk = KIT_PARTS.some((p) => sup[p.key]);
+          if (car.model && !anyOk && !kitSupport.tried?.[car.key]) {
+            (kitSupport.tried ||= {})[car.key] = 1;
+            loadModel(kitKey()).then(() => { if (osub === 'bodykit') render(); });       // Messung braucht das geladene Modell
+          }
+          // Sets nur mit den an diesem Modell passenden Teilen (Track: mindestens zwei Teile, Widebody: mit Verbreiterung)
+          const setParts = (S) => S.parts.filter((p) => sup[p]);
+          const sets = KIT_SETS.map((S) => {
+            const ps = setParts(S), ok = S.key === 'serie' || (S.key === 'wide' ? ps.includes('wide') : ps.length >= 2);
+            const on = JSON.stringify([...ps].sort()) === JSON.stringify([...kitDraft].sort());
+            return ok ? `<button role="radio" data-kset="${S.key}" aria-checked="${on}"><b>${S.name}</b><small>${ps.length ? ps.map((p) => KIT_PARTS.find((x) => x.key === p).name).join(' · ') : 'Originalzustand'}</small></button>` : '';
+          }).join('');
+          const parts = KIT_PARTS.map((P) => {
+            if (!sup[P.key]) return `<div class="kitp na"><span><b>${P.name}</b><small>Für dieses Modell nicht verfügbar</small></span></div>`;
+            const own = custom.kit.owned.includes(P.key), on = kitDraft.includes(P.key);
+            return `<button class="kitp" role="switch" data-kpart="${P.key}" aria-checked="${on}"><span><b>${P.name}</b><small>${own ? 'Im Besitz' : `${fmt(P.price)} Münzen`}</small></span><i class="ktog"></i></button>`;
+          }).join('');
+          tb.innerHTML = `${tabs}<div class="kitwrap">${anyOk ? `<div class="kitsets" role="radiogroup" aria-label="Bodykit-Sets">${sets}</div><div class="kitparts">${parts}</div>` : `<p class="kitnote">${car.model ? 'Bodykit wird für dieses Modell vorbereitet …' : 'Für dieses Fahrzeug gibt es keine Bodykit-Teile.'}</p>`}
+            <p class="kitnote">Nur Optik: Fahrverhalten und Trefferfläche bleiben unverändert. „Serie“ stellt den Originalzustand wieder her.</p>
+            ${kitSame() ? '' : '<button class="kitcancel" data-kcancel>Abbrechen</button>'}</div>`;
+          const cost = kitCost();
+          btn.className = 'carbtn'; btn.disabled = false;
+          if (kitSame()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; }
+          else if (cost > save.coins) { btn.textContent = `Zu wenig Münzen · ${fmt(cost)}`; btn.disabled = true; }
+          else { btn.textContent = cost ? `Übernehmen · ${fmt(cost)} Münzen` : 'Übernehmen'; btn.classList.add('go'); }
+          kitPreview();
+          fit3d(body);
+        };
+        const applyKit = () => {
+          if (!kitDraft || kitSame()) return;
+          const cost = kitCost();
+          if (cost > save.coins) return;
+          if (cost) { spend(save, cost, `optik:kit:${kitDraft.filter((p) => !custom.kit.owned.includes(p)).join('+')}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + cost; }
+          custom.kit.owned = [...new Set([...custom.kit.owned, ...kitDraft])];
+          custom.kit.on = [...kitDraft];
+          writeSave(save); apply(); sound.play('tap', { gain: 0.7 });
+          paintWallets(screen); resetPreview(); render();
+        };
         body.querySelector('.cats').addEventListener('click', (e) => {
           const b = e.target.closest('button[data-area]');
           if (!b) return;
@@ -1132,11 +1182,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             return;
           }
           if (ea) { custom.esound = esPending; writeSave(save); sound.play('tap', { gain: 0.6 }); render(); return; }
+          const ks = e.target.closest('[data-kset]'), kp = e.target.closest('[data-kpart]');
+          if (ks) { const sup = kitSupport(car.shape || car.key); kitDraft = KIT_SETS.find((x) => x.key === ks.dataset.kset).parts.filter((p) => sup[p]); render(); sound.play('tap', { gain: 0.4 }); return; }
+          if (kp) { const k = kp.dataset.kpart; kitDraft = kitDraft.includes(k) ? kitDraft.filter((x) => x !== k) : [...kitDraft, k]; render(); sound.play('tap', { gain: 0.4 }); return; }
+          if (e.target.closest('[data-kcancel]')) { kitDraft = [...custom.kit.on]; resetPreview(); render(); sound.play('tap', { gain: 0.4 }); return; }
           if (e.target.closest('[data-oback]')) {
             optik.leave(); garage.hold = false;
             area = tuneArea = lastArea || 'motor'; view = null; resetPreview(); render(); sound.play('tap', { gain: 0.4 }); return;
           }
           const os = e.target.closest('button[data-osub]');
+          if (os && osub === 'bodykit' && os.dataset.osub !== 'bodykit') { kitDraft = null; resetPreview(); }   // Vorschau verwerfen
           if (os) {
             if (os.dataset.osub === 'extras' && osub !== 'extras') optik.leave();
             osub = tuneOsub = os.dataset.osub;
@@ -1165,6 +1220,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (sw) { pick = sw.dataset.k; render(); sound.play('tap', { gain: 0.4 }); }
         });
         btn.addEventListener('click', () => {
+          if (area === 'optik' && osub === 'bodykit') { applyKit(); return; }
           if (area === 'optik' && osub !== 'extras') { optik.button(); return; }
           if (area === 'optik' && osub === 'extras' && ocat === 'glow') { glowUI.button(); return; }
           if (area !== 'optik') {

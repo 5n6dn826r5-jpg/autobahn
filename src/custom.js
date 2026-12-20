@@ -1,3 +1,4 @@
+import { setBodykit, sanitizeKit } from './bodykit.js?v=20261220045847';
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
 import { recolor, setNitroColor } from './cars.js?v=20261220045847';
@@ -65,6 +66,7 @@ export function normalizeOptik(c, factoryKey) {
   c.fx = sanitizeFx(c.fx);
   if (!c.fx && c.paint) c.paint.sel = factoryKey;
   c.stickers = sanitizeStickers(c.stickers);
+  c.kit = sanitizeKit(c.kit);
   if (!HORNS[c.horn]) c.horn = 'std';
   if (!/^(std|smoke_[a-z]+)$/.test(c.smoke || '')) c.smoke = 'std';
   if (!/^(std|exhaust_[a-z]+)$/.test(c.exhaust || '')) c.exhaust = 'std';
@@ -107,4 +109,5 @@ export function applyCustom(car, sel) {
   if (t && car.meshes.glass) car.meshes.glass.material = glassMat(t[2]);
   // Unterbodenbeleuchtung (Shader auf der Fahrbahn, underglow.js); ältere Auswahl wird übernommen
   setUnderglow(car, sel.ug || sanitizeUg(null, sel.glow && sel.glow !== 'aus' ? sel.glow : null));
+  setBodykit(car, sel.kit || null);        // optionale Zusatzteile; ohne Auswahl Serienzustand
 }

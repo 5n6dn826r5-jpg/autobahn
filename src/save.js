@@ -188,7 +188,7 @@ export function customFor(s, carKey, paintKey) {
 }
 
 /** nur die gewählten Schlüssel: { paint, rims, tint, glow } */
-export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tint.sel, glow: c.glow.sel, ug: c.ug ? { ...c.ug } : null, fx: c.fx || null, rimFx: Number.isInteger(c.rimFx) ? c.rimFx : null, boost: Number.isInteger(c.boost) ? c.boost : null, stickers: c.stickers || [], horn: c.horn || 'std' });
+export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tint.sel, glow: c.glow.sel, ug: c.ug ? { ...c.ug } : null, fx: c.fx || null, rimFx: Number.isInteger(c.rimFx) ? c.rimFx : null, boost: Number.isInteger(c.boost) ? c.boost : null, stickers: c.stickers || [], horn: c.horn || 'std', kit: c.kit && Array.isArray(c.kit.on) ? { on: [...c.kit.on] } : null });
 
 /** gesicherten Spielstand übernehmen (Admin): prüft und ersetzt alles außer der PIN */
 export function importData(s, d) {
