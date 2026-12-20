@@ -1,9 +1,9 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261220041642';
-import { normalizePlate } from './platecore.js?v=20261220041642';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261220041642';
+import { randomPlate } from './plates.js?v=20261220045847';
+import { normalizePlate } from './platecore.js?v=20261220045847';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261220045847';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto

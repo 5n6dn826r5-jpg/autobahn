@@ -1,38 +1,39 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261220041642';
-import { freeToday, countAd } from './ads.js?v=20261220041642';
-import { ACTIONS } from './scoring.js?v=20261220041642';
-import { CARS } from './garage.js?v=20261220041642';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261220041642';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261220041642';
-import { drawPlate } from './plates.js?v=20261220041642';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261220041642';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261220041642';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261220041642';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261220041642';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261220041642';
-import { PASS_PAINTS } from './optik.js?v=20261220041642';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261220041642';
-import { PLATE_FRAMES } from './plateframe.js?v=20261220041642';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261220041642';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261220041642';
-import * as P from './pass.js?v=20261220041642';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261220041642';
-import { createPassUI } from './passui.js?v=20261220041642';
-import { EVENTS } from './config.js?v=20261220041642';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261220041642';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261220041642';
-import { vehicleInfo } from './marken.js?v=20261220041642';
-import { createOptikUI } from './optikui.js?v=20261220041642';
-import { createGlowUI } from './glowui.js?v=20261220041642';
-import * as acc from './account.js?v=20261220041642';
-import { createShopUI, gem } from './shopui.js?v=20261220041642';
-import { refresh as shopRefresh } from './shop.js?v=20261220041642';
-import { rpc as rpcOnline } from './online.js?v=20261220041642';
-import { refreshMissions, textOf, rewardOf, claimMission, claimable, dailyState, dailyReward, claimDaily, timeLeft } from './missions.js?v=20261220041642';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261220041642';
-import { spend } from './coins.js?v=20261220041642';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261220041642';
+import { createCrashView } from './crashview.js?v=20261220045847';
+import { freeToday, countAd } from './ads.js?v=20261220045847';
+import { ACTIONS } from './scoring.js?v=20261220045847';
+import { CARS } from './garage.js?v=20261220045847';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261220045847';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261220045847';
+import { drawPlate } from './plates.js?v=20261220045847';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261220045847';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261220045847';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261220045847';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261220045847';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261220045847';
+import { PASS_PAINTS } from './optik.js?v=20261220045847';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261220045847';
+import { PLATE_FRAMES } from './plateframe.js?v=20261220045847';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261220045847';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261220045847';
+import * as P from './pass.js?v=20261220045847';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261220045847';
+import { createPassUI } from './passui.js?v=20261220045847';
+import { EVENTS } from './config.js?v=20261220045847';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261220045847';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261220045847';
+import { vehicleInfo } from './marken.js?v=20261220045847';
+import { createOptikUI } from './optikui.js?v=20261220045847';
+import { createGlowUI } from './glowui.js?v=20261220045847';
+import * as acc from './account.js?v=20261220045847';
+import { createShopUI, gem } from './shopui.js?v=20261220045847';
+import { refresh as shopRefresh } from './shop.js?v=20261220045847';
+import { rpc as rpcOnline } from './online.js?v=20261220045847';
+import { refreshMissions, claimable, dailyState } from './missions.js?v=20261220045847';
+import { createAufgaben } from './aufgaben.js?v=20261220045847';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261220045847';
+import { spend } from './coins.js?v=20261220045847';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261220045847';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -123,43 +124,18 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function closeModal() { modalEl.classList.remove('show'); }
   modalEl.addEventListener('click', (e) => { if (e.target === modalEl || e.target.closest('[data-close]')) closeModal(); });
 
-  // Tagesbelohnung als Block (im Fenster und auf der Aufgaben-Seite)
-  function dailyHTML() {
-    const st = dailyState(save);
-    const first = Math.floor((st.next - 1) / 7) * 7 + 1;
-    let days = '';
-    for (let d = first; d < first + 7; d++) {
-      const r = dailyReward(d);
-      const cls = d <= st.streak && (st.claimed || d < st.next) ? 'done' : (!st.claimed && d === st.next) ? 'today' : '';
-      days += `<div class="day ${cls}${(d - 1) % 7 === 6 ? ' big' : ''}"><span class="dn">Tag ${d}</span>${COIN}<b>${fmt(r.coins)}</b>${r.nitro ? `<span class="dnit">${NITRO_IC}${r.nitro}</span>` : ''}</div>`;
-    }
-    const r = dailyReward(st.next);
-    return `<div class="dailybox">
-        <div class="dh"><span class="dt">${svg('gift', 20)}Tagesbelohnung</span><span class="streak${st.streak ? ' on' : ''}">${svg('flame', 18)}${st.streak} ${st.streak === 1 ? 'Tag' : 'Tage'} Serie</span></div>
-        <div class="days">${days}</div>
-        ${st.claimed ? '<button class="carbtn wide" disabled>Morgen wieder da</button>'
-          : `<button class="carbtn go wide" data-claimdaily>Abholen · ${rewardTxt(r)}</button>`}
-        <p class="dnote">${st.claimed ? 'Komm morgen wieder, sonst beginnt deine Serie von vorn.' : r.bonus ? `Serien-Bonus +${r.bonus} %` : 'Jeden Tag abholen hält die Serie am Leben.'}</p>
-      </div>`;
-  }
-  function bindDaily(root, after) {
-    const b = root.querySelector('[data-claimdaily]');
-    if (!b) return;
-    b.addEventListener('click', () => {
-      const r = claimDaily(save);
-      if (!r) return;
-      sound.play('coins');
-      if (navigator.vibrate && save.settings.vibration) navigator.vibrate([20, 30, 20]);
-      refresh();
-      after();
-    });
-  }
-  /** beim Start im Menü: Tagesbelohnung anbieten, wenn noch nicht abgeholt */
-  function showDaily() {
-    if (dailyState(save).claimed || openName) return;
-    const render = () => modal(`${dailyHTML()}<button class="glink" data-close>Später</button>`, (c) => bindDaily(c, () => { render(); setTimeout(closeModal, 900); }));
-    render();
-  }
+  // Aufgaben, 7-Tage-Übersicht und Meldung am Tagesanfang (aufgaben.js, Vorlage HO-Aufgaben)
+  const aufg = createAufgaben({
+    save, sound, stage,
+    refresh: () => refresh(),
+    open: (n, o) => open(n, o),
+    reopen: (n) => { const sc = grabScroll(); open(n, { back: true, quiet: true }); putScroll(sc); requestAnimationFrame(() => putScroll(sc)); },
+    body: () => $('#screenbody'),
+    grabScroll: () => grabScroll(), putScroll: (l) => putScroll(l),
+    setBack: (label, fn) => { const hb = screen.querySelector('.hback'); hb.hidden = false; hb.setAttribute('aria-label', label); hb.onclick = fn; },
+    canPopup: () => !openName && !modalEl.classList.contains('show') && !crashView.open,
+  });
+  const showDaily = () => aufg.showDaily();
 
   // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
   // Guthabenleiste (gemeinsame Komponente, Vorlage HO-Guthaben): Rekord · Münzen (→ Münzen tauschen) · Diamanten (→ Diamanten kaufen)
@@ -1360,45 +1336,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         }).catch(() => fail(navigator.onLine ? 'Das Fahrzeug konnte nicht geladen werden.' : 'Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.'));
       },
     },
-    aufgaben: {
-      title: 'Aufgaben',
-      body() {
-        refreshMissions(save);
-        const m = save.missions;
-        const row = (kind) => (t, i) => {
-          const pct = Math.round(100 * Math.min(1, t.prog / t.goal));
-          const isKm = t.id.toLowerCase().includes('meters');
-          const prog = isKm ? `${km(t.prog)} / ${km(t.goal)} km` : `${fmt(t.prog)} / ${fmt(t.goal)}`;
-          const btn = t.claimed ? `<span class="tok">${svg('right', 16)}Erledigt</span>`
-            : t.done ? `<button class="carbtn go tclaim" data-k="${kind}" data-i="${i}">Abholen</button>` : '';
-          return `<li class="task${t.done ? ' done' : ''}${t.claimed ? ' claimed' : ''}">
-              <div class="tt">${textOf(kind, t)}</div>
-              <div class="tbar"><i style="width:${pct}%"></i></div>
-              <div class="tf"><span class="tp">${prog}</span><span class="trw">${rewardTxt(rewardOf(kind, t))}</span>${btn}</div>
-            </li>`;
-        };
-        return `<div class="scroll tasks">
-            <div id="dailyslot">${dailyHTML()}</div>
-            <h3 class="th">Heute <span>${timeLeft('day')}</span></h3>
-            <ul class="tlist">${m.daily.map(row('daily')).join('')}</ul>
-            <h3 class="th">Diese Woche <span>${timeLeft('week')}</span></h3>
-            <ul class="tlist">${m.weekly.map(row('weekly')).join('')}</ul>
-            <p class="note">Jede Aufgabe zahlt einmal pro Tag bzw. Woche Münzen. Fortschritt zählt am Ende jeder Runde, in beiden Spielmodi.</p>
-          </div>`;
-      },
-      bind(body) {
-        // nach dem Abholen an derselben Stelle bleiben (kein Sprung nach oben)
-        const again = () => { const sc = grabScroll(); open('aufgaben', { back: true, quiet: true }); putScroll(sc); requestAnimationFrame(() => putScroll(sc)); };
-        bindDaily(body, again);
-        body.querySelectorAll('.tclaim').forEach((b) => b.addEventListener('click', () => {
-          const r = claimMission(save, b.dataset.k, Number(b.dataset.i));
-          if (!r) return;
-          sound.play('coins');
-          refresh();
-          again();
-        }));
-      },
-    },
+    aufgaben: aufg.tasks,
+    tagesbelohnung: aufg.calendar,
     liste: {
       title: 'Bestenliste',
       body() {
@@ -1688,7 +1627,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     body.innerHTML = s.body();
     if (!opt.quiet) onOpen(name);
     if (s.bind) s.bind(body);
-    const tab = name === 'plate' ? (plateCar ? 'garage' : 'profil') : name === 'settings' ? 'profil' : name === 'tuning' ? 'garage' : name === 'showroom' ? 'liste' : name;
+    const tab = name === 'plate' ? (plateCar ? 'garage' : 'profil') : name === 'settings' ? 'profil' : name === 'tuning' ? 'garage' : name === 'showroom' ? 'liste' : name === 'tagesbelohnung' ? 'aufgaben' : name;
     bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === tab));
   }
   function close() {
@@ -1753,7 +1692,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
   function refresh() {
     refreshMissions(save);
-    $('#taskdot').classList.toggle('on', claimable(save) > 0 || !dailyState(save).claimed);
+    { const on = claimable(save) > 0 || !dailyState(save).claimed, tb = $('#taskdot'); tb.classList.toggle('on', on); const b = tb.closest('button'); if (on) b.setAttribute('aria-label', aufg.dotLabel); else b.removeAttribute('aria-label'); }
     refreshPass();
     showMode();
     paintWallets();
@@ -1773,5 +1712,5 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   renderChip();
   const showGarage = (key) => { focusKey = key || null; open('garage'); };
-  return { registerExtMenu, accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return crashView.open; }, crashView };
+  return { registerExtMenu, accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, maybeDaily: () => aufg.maybeDaily(), get dailyOpen() { return aufg.popOpen; }, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return crashView.open; }, crashView };
 }
