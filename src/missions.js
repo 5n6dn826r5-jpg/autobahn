@@ -2,20 +2,20 @@
 // Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261220011149';
-import { earn } from './coins.js?v=20261220011149';
+import { writeSave } from './save.js?v=20261220041642';
+import { earn } from './coins.js?v=20261220041642';
 
 
 // Feste Aufgaben (HIGHWAY OVERDOSE): drei Tagesaufgaben zu je 750 Münzen, eine Wochenaufgabe zu 7.500 Münzen.
 // Jede Aufgabe zahlt einmal pro Tag bzw. Woche (abholen). Verpasste Tage kosten nichts.
 // Fortschritt wird am Ende jeder Runde verbucht, beide Spielmodi zählen.
 const DAILY = [
-  { id: 'meters', goal: 5000, reward: 750, text: () => 'Fahre insgesamt 5 km' },
-  { id: 'near', goal: 10, reward: 750, text: () => 'Schaffe 10 knappe oder sehr knappe Manöver' },
-  { id: 'exits', goal: 3, reward: 750, text: () => 'Passiere 3 Ausfahrten' },
+  { id: 'meters', goal: 7500, reward: 750, text: (g) => `Fahre insgesamt ${(g / 1000).toLocaleString('de-DE')} km` },
+  { id: 'near', goal: 15, reward: 750, text: (g) => `Schaffe ${g} knappe oder sehr knappe Manöver` },
+  { id: 'exits', goal: 5, reward: 750, text: (g) => `Passiere ${g} Ausfahrten` },
 ];
 const WEEKLY = [
-  { id: 'meters', goal: 100000, reward: 7500, text: () => 'Fahre in dieser Woche 100 km' },
+  { id: 'meters', goal: 150000, reward: 7500, text: (g) => `Fahre in dieser Woche ${(g / 1000).toLocaleString('de-DE')} km` },
 ];
 const SET = 2;   // Version der Aufgabenliste: ältere Listen werden ersetzt
 export const REWARDS = { daily: DAILY.map((d) => ({ coins: d.reward })), weekly: WEEKLY.map((d) => ({ coins: d.reward })) };

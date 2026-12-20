@@ -1,11 +1,11 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar } from './cars.js?v=20261220011149';
-import { damageCar, repairCar } from './damage.js?v=20261220011149';
-import { RAIL_INNER, laneX } from './world.js?v=20261220011149';
-import { vfOf } from './ghost.js?v=20261220011149';
-import { KONTROLLVERLUST } from './config.js?v=20261220011149';
+import { buildCar } from './cars.js?v=20261220041642';
+import { damageCar, repairCar } from './damage.js?v=20261220041642';
+import { RAIL_INNER, laneX } from './world.js?v=20261220041642';
+import { vfOf } from './ghost.js?v=20261220041642';
+import { KONTROLLVERLUST } from './config.js?v=20261220041642';
 
 const KV_GAP = KONTROLLVERLUST.policeGap;
 

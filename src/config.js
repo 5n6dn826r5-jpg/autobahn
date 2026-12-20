@@ -74,17 +74,18 @@ export const TRAFFIC = {
 // Anteil Zweiergruppen, Tempo-Streuung (km/h), LKW-Anteil, Anteil besonderer Muster (versetzt, Slalom, Kolonne)
 export const GHOST = {
   curve: [
-    [0,   1.35, 0.14, 8,  0.03, 0.12],
-    [10,  0.98, 0.3,  18, 0.06, 0.25],
-    [25,  0.74, 0.42, 28, 0.08, 0.35],
-    [45,  0.58, 0.52, 36, 0.1,  0.4],
-    [80,  0.48, 0.58, 42, 0.12, 0.44],
-    [150, 0.42, 0.62, 44, 0.12, 0.46],   // Obergrenze
+    // schwerer (20.12.2026): Abstände ×0,8, Doppel +0,08, Stufen nach 70 % der Zeit (vorher 0/10/25/45/80/150 s, 1,35…0,42)
+    [0,   1.08, 0.22, 8,  0.03, 0.12],
+    [7,   0.78, 0.38, 18, 0.06, 0.25],
+    [18,  0.59, 0.5,  28, 0.08, 0.35],
+    [32,  0.46, 0.6,  36, 0.1,  0.4],
+    [56,  0.38, 0.66, 42, 0.12, 0.44],
+    [105, 0.34, 0.7,  44, 0.12, 0.46],   // Obergrenze
   ],
-  calmFrom: 40,             // ab hier ab und zu kurz durchatmen ...
+  calmFrom: 50,             // ab hier ab und zu kurz durchatmen ... (vorher 40)
   calmEvery: [24, 34],      // ... alle 24–34 s ...
   calmLen: 3.5,             // ... für 3,5 s
-  calmFactor: 2.2,          // dann so viel mehr Abstand
+  calmFactor: 1.8,          // dann so viel mehr Abstand (vorher 2,2)
   laneKmh: [92, 108, 124],  // Grundtempo je Spur (links fährt der Gegenverkehr rechts, also langsamer)
   truckKmh: 84,
   spawnMin: 330,            // Autos tauchen im Dunst auf (Nebel ab 110 m, dicht bei 400 m)
@@ -122,9 +123,9 @@ export const CRASH = {
 
 // Ereignisse auf dem Standstreifen: mobiler Blitzer, Pannenautos und Polizeikontrollen. Alles hier zentral einstellbar.
 export const SHOULDER_EVENTS = {
-  firstAfter: [700, 1300],   // erstes Ereignis nach so vielen Metern Runde (zufällig dazwischen)
-  minGap: 550,              // gemeinsame Mindestpause zwischen zwei Ereignissen (m) ...
-  extraGap: 700,            // ... plus zufällig bis zu so viel mehr (im Schnitt alle 900 m, vorher 1.950 m)
+  firstAfter: [400, 800],    // erstes Ereignis nach so vielen Metern Runde (zufällig dazwischen; vorher 700–1.300)
+  minGap: 300,              // gemeinsame Mindestpause zwischen zwei Ereignissen (m) ...
+  extraGap: 300,            // ... plus zufällig bis zu so viel mehr (im Schnitt alle 450 m; vorher 900 m)
   planAhead: 1000,          // so weit voraus wird ein Ereignis eingeplant (Ausfahrten und Baustellen sind dann bekannt)
   buildAhead: 470,          // ab hier wird es gebaut und ist im Dunst zu sehen (bei 360 km/h > 4 s Reaktionszeit)
   minAhead: 520,            // nie näher als so viel vor dem Spieler einplanen
@@ -222,7 +223,8 @@ export const ADS = {
 export const STRECKENBONI = {
   atlas: 'assets/streckenboni.png', columns: 3, rows: 2,           // 5 Herz, 1 Superboost, 2 XP, 4 Diamant
   firstAtM: 350, gapM: [500, 750],                                // erste Gelegenheit, danach alle 500–750 m
-  sizeM: 1.05, hoverM: 1.05,                                      // Größe in der Welt, Schwebehöhe
+  sizeM: 2.1, hoverM: 1.6,                                        // Größe in der Welt (vorher 1,05), Schwebehöhe
+  hitSizeM: 1.05,                                                 // Trefferzone wie vorher (nur die Anzeige ist größer)
   pickupTol: 0.35,                                                // Toleranz zur Fahrzeugbreite (m)
   sightS: 2.0, planMinM: 90,                                      // mindestens 2 s freie Sicht (inkl. Nitro)
   items: {

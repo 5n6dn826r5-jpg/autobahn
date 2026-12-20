@@ -136,7 +136,7 @@ export function createPassUI(c) {
       const ic = M_ICON[d.m] ?? 'star';
       return `<article class="bpmis${it.done ? ' complete' : ''}"><div class="bprow"><div class="bpmi">${typeof ic === 'number' ? art(ic) : I(ic)}</div><h3 class="bpgrow">${esc(d.txt)}</h3>
           <span class="bpgain">+${fmt(d.xp)}${art(8)}<span class="sr"> XP</span></span></div>
-        <div class="bplow"><b>${val(v)} / ${fmt(d.goal)}</b>${meter(v / d.goal)}${it.done ? `<span class="bpfin">${I('check')}Erledigt</span>` : !week && !m.swapped ? `<button type="button" class="bpswap" data-a="swap:${i}">${I('swap')}Tauschen</button>` : ''}</div></article>`;
+        <div class="bplow"><b>${val(v)} / ${d.goal % 1 ? d.goal.toLocaleString('de-DE') : fmt(d.goal)}</b>${meter(v / d.goal)}${it.done ? `<span class="bpfin">${I('check')}Erledigt</span>` : !week && !m.swapped ? `<button type="button" class="bpswap" data-a="swap:${i}">${I('swap')}Tauschen</button>` : ''}</div></article>`;
     }).join('');
     return `${smallBanner('Missionen', timer(`Noch ${seasonLeft()}`, 'season2'))}<div class="bppad">
       <div class="bpchips" role="tablist">${['Täglich', 'Wöchentlich'].map((l, i) => `<button type="button" role="tab" aria-selected="${!!i === week}" class="${!!i === week ? 'active' : ''}" data-a="period:${i}">${l}<small>${i ? done(m.weekly) : done(m.daily)} / ${i ? m.weekly.length : m.daily.length}</small></button>`).join('')}</div>

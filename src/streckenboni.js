@@ -3,11 +3,11 @@
 // die Wirkung (Tempo, Rettung, XP, Wertung) setzt main.js mit den Werten aus diesem Modul um.
 // Nichts davon wird gespeichert: jede neue Fahrt beginnt leer, alte Rückmeldungen werden über die Runden-ID verworfen.
 import * as THREE from 'three';
-import { STRECKENBONI as SB } from './config.js?v=20261220011149';
-import { Rundenherz } from './rundenherz.js?v=20261220011149';
-import * as acc from './account.js?v=20261220011149';
-import { laneX } from './world.js?v=20261220011149';
-import { mulberry32 } from './events.js?v=20261220011149';
+import { STRECKENBONI as SB } from './config.js?v=20261220041642';
+import { Rundenherz } from './rundenherz.js?v=20261220041642';
+import * as acc from './account.js?v=20261220041642';
+import { laneX } from './world.js?v=20261220041642';
+import { mulberry32 } from './events.js?v=20261220041642';
 
 const KINDS = ['herz', 'superboost', 'xp', 'diamant'];
 const ICON = {
@@ -67,7 +67,7 @@ export class TrackBonus {
     o.ground.rotation.x = -Math.PI / 2;
     o.ground.position.y = 0.03;
     o.group.add(o.ground, o.sprite);
-    for (let i = 0; i < 3; i++) { const s = new THREE.Sprite(this.sparkMat.herz); s.scale.setScalar(0.16); o.sparks.push(s); o.group.add(s); }
+    for (let i = 0; i < 3; i++) { const s = new THREE.Sprite(this.sparkMat.herz); s.scale.setScalar(0.16 * SB.sizeM / 1.05); o.sparks.push(s); o.group.add(s); }
     this.scene.add(o.group);
     return o;
   }
@@ -267,7 +267,7 @@ export class TrackBonus {
       o.sprite.position.y = SB.hoverM + bob * 0.07;
       o.sprite.scale.setScalar(SB.sizeM * (1 + 0.04 * bob));
       o.ground.visible = true;
-      o.sparks.forEach((s, i) => { const a = this.t * 1.6 + o.phase + i * 2.09; s.position.set(Math.cos(a) * 0.55, SB.hoverM + Math.sin(a * 1.3) * 0.35, Math.sin(a) * 0.3); });
+      o.sparks.forEach((s, i) => { const a = this.t * 1.6 + o.phase + i * 2.09; const f = SB.sizeM / 1.05; s.position.set(Math.cos(a) * 0.55 * f, SB.hoverM + Math.sin(a * 1.3) * 0.35 * f, Math.sin(a) * 0.3 * f); });
       o.lastZ = o.prevZ; o.prevZ = z;
     }
   }
@@ -280,7 +280,7 @@ export class TrackBonus {
   /** Aufnahme: überstrichener Weg zwischen letztem und aktuellem Schritt, physische Fahrzeugbreite + Toleranz */
   collect(c) {
     if (!this.active) return;
-    const hw = c.player.wid / 2 + SB.pickupTol + SB.sizeM * 0.35, hl = c.player.len / 2;
+    const hw = c.player.wid / 2 + SB.pickupTol + (SB.hitSizeM || SB.sizeM) * 0.35, hl = c.player.len / 2;
     const x0 = c.prevX, x1 = c.player.x;
     const hits = [];
     for (const o of this.items) {
