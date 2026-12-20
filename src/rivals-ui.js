@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Rivalen-Seite (Steckbriefe), Vorstellung des Leihwagens, Sieg-/Niederlage-Karte.
-import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261220010037';
-import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261220010037';
-import { CARS } from './garage.js?v=20261220010037';
-import { countUp, burst, reduced } from './passfx.js?v=20261220010037';
-import { walletHTML, paintWallets } from './wallet.js?v=20261220010037';
+import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261220011149';
+import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261220011149';
+import { CARS } from './garage.js?v=20261220011149';
+import { countUp, burst, reduced } from './passfx.js?v=20261220011149';
+import { walletHTML, paintWallets } from './wallet.js?v=20261220011149';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
@@ -13,7 +13,7 @@ const condText = (n) => (n.task.km ? `${km(n.task.goal)} ${n.task.label}` : n.ta
 const img = (k, cls = '') => `<img class="rv-img ${cls}" src="assets/cars/${esc(k)}.webp" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`;
 
 /**
- * h: { save, sound, startRace(r, rev), onClose(), onOpen() }
+ * h: { save, sound, startRace(r, rev), prepare(r) → Promise (Leihwagen-Modell laden), onClose(), onOpen() }
  */
 export function createRivalsUI(h) {
   const { save } = h;
@@ -108,9 +108,16 @@ export function createRivalsUI(h) {
       <p class="rv-sp">${esc(r.special)}</p>
       <p class="rv-dist">Strecke: <b>${km(raceMeters(r))} km</b>${rev ? ' · etwas stärker als beim ersten Mal' : ''}</p>
       <div class="rv-btns"><button class="rv-btn big" data-a="go">Los geht's</button><button class="rv-btn ghost" data-a="x">Zurück</button></div>`, (el) => {
-      el.querySelector('[data-a="go"]').addEventListener('click', () => { closeModal(); close(); h.startRace(r, rev); });
+      const go = el.querySelector('[data-a="go"]');
+      go.addEventListener('click', () => {
+        if (go.disabled) return;
+        go.disabled = true; go.textContent = 'Leihwagen lädt …';
+        // erst losfahren, wenn das Modell des Leihwagens da ist (sonst fährt das alte Ersatzmodell)
+        Promise.resolve(h.prepare ? h.prepare(r) : true).then(() => { if (!go.isConnected) return; closeModal(); close(); h.startRace(r, rev); });
+      });
       el.querySelector('[data-a="x"]').addEventListener('click', closeModal);
     });
+    if (h.prepare) h.prepare(r);                              // Modell schon beim Öffnen vorladen
   }
 
   /** nach dem Rennen */
@@ -147,7 +154,8 @@ export function createRivalsUI(h) {
           <div class="rv-cardbig">${img(r.car, r.boss && !isWon(save, r.id) ? 'sil' : '')}<h2>${esc(r.boss && !isWon(save, r.id) ? '???' : r.name)}</h2></div>
           <p class="rv-quote">„${esc(r.say.lose)}“</p>
           <div class="rv-btns col"><button class="rv-btn big" data-a="again">Nochmal</button><button class="rv-btn ghost" data-a="x">Zurück</button></div></div>`, (el) => {
-        el.querySelector('[data-a="again"]').addEventListener('click', () => { closeModal(); h.startRace(r, res.rev); });
+        el.querySelector('[data-a="again"]').addEventListener('click', (e) => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true;
+          Promise.resolve(h.prepare ? h.prepare(r) : true).then(() => { if (!b.isConnected) return; closeModal(); h.startRace(r, res.rev); }); });
         el.querySelector('[data-a="x"]').addEventListener('click', () => { closeModal(); open(); });
       });
     }
