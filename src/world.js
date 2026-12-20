@@ -2,9 +2,9 @@
 // Schutzplanken, Gegenfahrbahn, Wiese und Bäume.
 // Alles Wiederholte steckt in Gruppen, die beim Fahren um ihre Periode verschoben werden.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261220045847';
+import { mergeGeometries, mergeVertices } from '../vendor/addons/BufferGeometryUtils.js?v=20261220045847';
 import { ROAD } from './config.js?v=20261220045847';
-import { asphaltTexture, grainNormalTexture, grassTexture } from './textures.js?v=20261220045847';
+import { asphaltTexture, grainNormalTexture, grassTexture, roadNoiseTexture } from './textures.js?v=20261220045847';
 
 const LW = ROAD.laneWidth;
 const HALF = (ROAD.lanes * LW) / 2;            // 5,625 m: Fahrbahnrand links/rechts der Spuren
@@ -123,19 +123,20 @@ export function guardrailGeometry(len, facing) {
 }
 
 // Baumkronen aus mehreren weichen Kugeln mit Farbverlauf (oben heller, unten dunkler)
-export function crownGeometry(seed, rnd) {
+export function crownGeometry(seed, rnd, low = 0) {
   const parts = [];
   const n = 4 + Math.floor(rnd() * 2);
   for (let i = 0; i < n; i++) {
     const r = 0.8 + rnd() * 0.5;
-    const s = new THREE.SphereGeometry(r, 12, 8);
+    const s = low ? new THREE.IcosahedronGeometry(r, 1) : new THREE.SphereGeometry(r, 12, 8);
     const a = (i / n) * Math.PI * 2 + rnd();
     const rad = i === 0 ? 0 : 0.55 + rnd() * 0.4;
     s.translate(Math.cos(a) * rad, (i === 0 ? 0.55 : rnd() * 0.9), Math.sin(a) * rad);
     s.deleteAttribute('uv');
     parts.push(s);
   }
-  const g = mergeGeometries(parts, false);
+  let g = mergeGeometries(parts, false);
+  if (low) { g.deleteAttribute('normal'); g = mergeVertices(g); }   // weiche Normalen auch bei wenigen Flächen
   const p = g.attributes.position;
   const col = new Float32Array(p.count * 3);
   for (let i = 0; i < p.count; i++) {
@@ -152,6 +153,60 @@ export function crownGeometry(seed, rnd) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.computeVertexNormals();
   return g;
+}
+
+// Asphalt: Abwechslung über die absolute Streckenposition (keine sichtbare Wiederholung):
+// grobe Grundfarbe, ausgebesserte Felder, Bitumenfugen; Details blenden mit der Entfernung aus.
+// Die Textur selbst (Markierungen, Körnung, Reifenspuren) wiederholt sich alle 18 m wie der Strich.
+const ROAD_P = [173, 61, 13];      // Perioden der Rauschebenen (m)
+function patchAsphalt(mat, U, mirror) {
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U, { uMirror: { value: mirror } });
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vRoadW;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n  vRoadW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vRoadW;
+uniform sampler2D uNoise; uniform vec4 uOff; uniform vec4 uCell; uniform float uMirror; uniform float uSum; uniform float uDetail;
+float roadHash(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+  {
+    float zw = vRoadW.z;
+    float xl = (uMirror > 0.0 ? vRoadW.x : uSum - vRoadW.x) + ${HALF.toFixed(3)};   // 0 … 11,25 m über die Spuren
+    float n0 = texture2D(uNoise, vec2(xl / 41.0, uOff.x - zw / ${ROAD_P[0]}.0)).r;
+    float n1 = texture2D(uNoise, vec2(xl / 17.0 + 0.37, uOff.y - zw / ${ROAD_P[1]}.0)).g;
+    float n3 = texture2D(uNoise, vec2(xl / 9.0 + 0.61, uOff.z - zw / ${ROAD_P[2]}.0)).a;
+    float tone = 0.93 + (n0 - 0.5) * 0.26 + (n1 - 0.5) * 0.12;
+    float fade = (1.0 - smoothstep(35.0, 95.0, length(vViewPosition))) * uDetail;
+    // ausgebesserte Felder: innerhalb einer Spur, 9 m lang, mit dunkler Fuge
+    float cz = uCell.y - zw / 9.0;
+    float ci = mod(floor(cz) + uCell.x, 1024.0);
+    float lane = floor(xl / ${LW.toFixed(2)});
+    if (lane >= 0.0 && lane < ${ROAD.lanes}.0) {
+      float fx = fract(xl / ${LW.toFixed(2)}), fz = fract(cz);
+      float h = roadHash(vec2(ci, lane + 3.0));
+      if (h < 0.05) {
+        float x0 = 0.12 + roadHash(vec2(ci, lane + 9.0)) * 0.12, x1 = 0.88 - roadHash(vec2(ci + 5.0, lane)) * 0.12;
+        float z0 = 0.1 + h * 3.0, z1 = 0.9 - roadHash(vec2(ci, lane + 17.0)) * 0.3;
+        float inside = step(x0, fx) * step(fx, x1) * step(z0, fz) * step(fz, z1);
+        float seam = inside * (1.0 - step(x0 + 0.012, fx) * step(fx, x1 - 0.012) * step(z0 + 0.006, fz) * step(fz, z1 - 0.006));
+        tone *= mix(1.0, 0.8 + n3 * 0.12, inside);
+        tone *= 1.0 - seam * 0.45 * fade;
+      }
+      // Bitumenfugen quer über eine Spur (selten, leicht gewellt)
+      float jz = uCell.w - zw / 23.0;
+      float ji = mod(floor(jz) + uCell.z, 1024.0);
+      if (roadHash(vec2(ji, lane + 31.0)) < 0.2) {
+        float ly = abs(fract(jz) - 0.5 - 0.004 * sin(xl * 2.1 + ji));
+        float w = 0.0016 + fwidth(jz) * 0.6;
+        tone *= 1.0 - (1.0 - smoothstep(w * 0.4, w, ly)) * 0.5 * fade;
+      }
+    }
+    diffuseColor.rgb *= tone;
+  }`);
+  };
+  mat.customProgramCacheKey = () => 'asphalt' + mirror;
 }
 
 export function createWorld(scene, renderer) {
@@ -217,6 +272,9 @@ export function createWorld(scene, renderer) {
     map: asphaltMap, normalMap: grain, normalScale: new THREE.Vector2(0.55, 0.55),
     roughness: 0.86, metalness: 0,
   });
+  const roadU = { uNoise: { value: roadNoiseTexture(256) }, uOff: { value: new THREE.Vector4() }, uCell: { value: new THREE.Vector4() },
+    uSum: { value: OUR_C + OPP_C }, uDetail: { value: 1 } };
+  patchAsphalt(asphaltMat, roadU, 1);
   const road = new THREE.Mesh(new THREE.PlaneGeometry(roadW, len).rotateX(-Math.PI / 2), asphaltMat);
   road.position.set((xMin + xMax) / 2, 0, zMid);
   road.receiveShadow = true;
@@ -229,6 +287,7 @@ export function createWorld(scene, renderer) {
   oppMat.map.repeat.set(-1, len / period);
   oppMat.map.offset.set(1, 0);
   oppMat.map.needsUpdate = true;
+  patchAsphalt(oppMat, roadU, -1);
   const opp = new THREE.Mesh(new THREE.PlaneGeometry(oppW, len).rotateX(-Math.PI / 2), oppMat);
   opp.position.set(OPP_R - oppW / 2 + 0.35, 0, zMid);
   opp.receiveShadow = true;
@@ -259,6 +318,7 @@ export function createWorld(scene, renderer) {
   const rails = [
     { x: RAIL_L, facing: 1 },            // Mitte, zu uns
     { x: OPP_R + 0.35, facing: -1 },     // Mitte, zur Gegenfahrbahn
+    { x: OPP_R - oppW + 0.3, facing: 1 }, // außen an der Gegenfahrbahn
   ];
   const tmp = new THREE.Object3D();
   const postGeo = new THREE.BoxGeometry(0.1, 0.72, 0.06);
@@ -336,8 +396,15 @@ export function createWorld(scene, renderer) {
   const assets = { steel, postMat, crowns, crownMat, trunkGeo, trunkMat, aniso };
   return {
     assets,
+    trees: sTrees.group,
+    outerGrass: [grassR, grassL],
+    roadU,
     update(distance, camera, focusX) {
       for (const s of scrollers) s.update(distance);
+      // Asphalt-Abwechslung über die absolute Position (Bruchteile in double genau gerechnet)
+      const o = roadU.uOff.value, cl = roadU.uCell.value;
+      o.set((distance / ROAD_P[0]) % 1, (distance / ROAD_P[1]) % 1, (distance / ROAD_P[2]) % 1, 0);
+      cl.set(Math.floor(distance / 9) % 1024, (distance / 9) % 1, Math.floor(distance / 23) % 1024, (distance / 23) % 1);
       sky.position.copy(camera.position);
       // Sonne + Schattenkamera mit dem Auto mitführen
       sun.target.position.set(focusX, 0, -10);
@@ -361,6 +428,7 @@ export function createWorld(scene, renderer) {
         m.color.setScalar(1 - a.wet * 0.3);
         m.envMapIntensity = 1 + a.wet * 1.2;
       }
+      if (this.onAtmo) this.onAtmo(a);
     },
   };
 }

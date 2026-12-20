@@ -58,6 +58,7 @@ import { Skidmarks } from './skidmarks.js?v=20261220045847';
 import { Garage, carByKey } from './garage.js?v=20261220045847';
 import { Sound } from './audio.js?v=20261220045847';
 import { Music } from './music.js?v=20261220045847';
+import { Landscape } from './landscape.js?v=20261220045847';
 
 // iPhone als App (Home-Bildschirm oder iOS-App): 100dvh passt dort nicht. Die Höhe kommt aus der echten Ansicht (innerHeight).
 // iOS-Fehler: Oft endet die Ansicht ~59 px über dem Bildschirmrand, darunter liegt ein Streifen, den keine Seite nutzen kann.
@@ -143,6 +144,12 @@ const world = createWorld(scene, renderer);
 if (window.__load) window.__load(65);   // Welt gebaut
 setSignAniso(world.assets.aniso);
 const features = new Features(scene, world.assets);
+// Landschaft (Gelände, Baumgruppen, Brücken, Windräder, Horizont) ersetzt die alten Baumreihen und die flache Wiese
+const land = new Landscape(scene, features, { aniso: world.assets.aniso, quality: ANDROID ? 'low' : 'high' });
+world.trees.visible = false;
+for (const m of world.outerGrass) m.visible = false;
+for (const m of [...features.crownInst, features.trunkInst]) m.visible = false;
+world.onAtmo = (a) => land.setAtmosphere(a);
 const player = new Player(scene);
 const traffic = new Traffic(scene);
 const chase = new ChaseCamera();
@@ -1605,7 +1612,7 @@ const mainLoop = (now) => {
   world.update(state.scroll, chase.cam, chase.x);
   weather.update(real * admin.timeScale, state.distance, state.mode !== 'idle', player, state.speed);
   weather.follow(chase.cam);
-  features.updateRoadside(state.scroll);
+  features.updateRoadside(state.scroll); land.update(state.scroll, chase.cam);
   adaptQuality(real);
 
   hud.dist.textContent = `${fmtKm(state.distance)} km`;
@@ -1717,7 +1724,7 @@ function renderNow() {
     chase.updateCrash(1 / 60, player, state.crashT);
     hud.dist.textContent = `${fmtKm(state.distance)} km`;
     world.update(state.scroll, chase.cam, chase.x);
-    features.updateRoadside(state.scroll);
+    features.updateRoadside(state.scroll); land.update(state.scroll, chase.cam);
     renderer.render(scene, chase.cam);
     return;
   }
@@ -1726,7 +1733,7 @@ function renderNow() {
   const frac = speedFrac();
   chase.update(1 / 60, player.x, frac);
   world.update(state.scroll, chase.cam, chase.x);
-  features.updateRoadside(state.scroll);
+  features.updateRoadside(state.scroll); land.update(state.scroll, chase.cam);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { tut, get rv() { return rv; }, get rvUI() { return rvUI; }, startRace: (r, rev) => startRace(r, rev), get race() { return race; }, events: evDir, setDuel: (d) => { duel = d; }, setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, bonus, crashSide: (sd) => crashSide(sd), get heartPending() { return heartPending; }, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor } });
+Object.assign(window, { renderer, scene, game: { land, tut, get rv() { return rv; }, get rvUI() { return rvUI; }, startRace: (r, rev) => startRace(r, rev), get race() { return race; }, events: evDir, setDuel: (d) => { duel = d; }, setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, bonus, crashSide: (sd) => crashSide(sd), get heartPending() { return heartPending; }, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor } });

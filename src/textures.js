@@ -103,6 +103,7 @@ export function asphaltTexture(opts, maxAniso) {
   const shoulderX = new Float32Array(W);
   const solidX = new Float32Array(W);
   const dashX = new Float32Array(W);
+  const edgeX = new Float32Array(W);  // heller Saum neben den durchgezogenen Linien
   const edge = 1.2 * mPerPxX; // weiche Kante ~1 Pixel
   for (let x = 0; x < W; x++) {
     const mx = opts.xMin + (x + 0.5) * mPerPxX;
@@ -120,6 +121,8 @@ export function asphaltTexture(opts, maxAniso) {
     for (const s of opts.solid) {
       const a = smooth(s.x - s.w / 2 - edge, s.x - s.w / 2 + edge, mx) * (1 - smooth(s.x + s.w / 2 - edge, s.x + s.w / 2 + edge, mx));
       solidX[x] = Math.max(solidX[x], a);
+      const dd = (mx - s.x) / 0.9;
+      edgeX[x] = Math.max(edgeX[x], Math.exp(-dd * dd) * (1 - a));
     }
     for (const s of opts.dashed) {
       const a = smooth(s.x - s.w / 2 - edge, s.x - s.w / 2 + edge, mx) * (1 - smooth(s.x + s.w / 2 - edge, s.x + s.w / 2 + edge, mx));
@@ -139,17 +142,18 @@ export function asphaltTexture(opts, maxAniso) {
       const u = x / W;
       const i = (y * W + x) * 4;
       // Grundton + Flecken
-      let val = 86 + (patches(u * 1.5, v * 3) - 0.5) * 9;
-      // Körnung: Gestein im Asphalt
+      let val = 64 + (patches(u * 1.5, v * 3) - 0.5) * 8;
+      // Körnung: Gestein im Asphalt (Splitt hell, Poren dunkel)
       const gr = r();
-      val += (gr - 0.5) * 26;
-      if (gr > 0.985) val += 26;          // helle Splitter
-      else if (gr < 0.012) val -= 30;     // dunkle Poren
-      // Reifenspuren: dunkler und glatter
+      val += (gr - 0.5) * 24;
+      if (gr > 0.982) val += 30;          // helle Splitter
+      else if (gr < 0.016) val -= 22;     // dunkle Poren
+      // Reifenspuren: poliert (etwas heller, glatter), Mitte der Spur dunkler (Öl)
       const wx = wearX[x];
-      val -= wx * 9;
-      // Standstreifen: staubiger, heller
-      val += shoulderX[x] * 7;
+      val += wx * 5;
+      // Standstreifen: staubiger, heller; Ränder neben den Markierungen leicht heller
+      val += shoulderX[x] * 8;
+      val += edgeX[x] * 6;
 
       // Markierung, gleichmäßig abgenutzt: Körnung scheint durch
       let paint = Math.max(solidX[x], dashX[x] * dashZ[y]);
@@ -159,7 +163,7 @@ export function asphaltTexture(opts, maxAniso) {
         let cover = 0.72 - (wear - 0.5) * 0.35 - Math.abs(gr - 0.5) * 0.5;
         if (gr < 0.07) cover *= 0.25;
         paint *= Math.min(1, Math.max(0, cover));
-        val = val + (208 - val) * paint;
+        val = val + (214 - val) * paint;
       }
       const vv = Math.max(0, Math.min(255, val));
       d[i] = vv - 1;
@@ -236,4 +240,21 @@ export function grassTexture(size, maxAniso) {
   }
   g.putImageData(img, 0, 0);
   return toTexture(c, true, maxAniso);
+}
+
+/** kachelbares Rauschen für die Fahrbahn (R grob, G mittel, B fein, A Flecken); wird über die absolute Streckenposition gelesen */
+export function roadNoiseTexture(size = 256) {
+  const a = fbm(size, size, [[4, 4], [8, 8]], 71);
+  const b = fbm(size, size, [[12, 12], [24, 24]], 83);
+  const c = fbm(size, size, [[48, 48], [96, 96]], 97);
+  const d = fbm(size, size, [[6, 6], [14, 14], [30, 30]], 131);
+  const data = new Uint8Array(size * size * 4);
+  for (let i = 0; i < size * size; i++) {
+    data[i * 4] = a[i] * 255; data[i * 4 + 1] = b[i] * 255; data[i * 4 + 2] = c[i] * 255; data[i * 4 + 3] = d[i] * 255;
+  }
+  const t = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+  t.needsUpdate = true;
+  return t;
 }

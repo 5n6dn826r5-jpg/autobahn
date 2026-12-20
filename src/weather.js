@@ -6,9 +6,10 @@ const C = (h) => new THREE.Color(h);
 // Stimmungen: Himmel, Sonne/Mond, Umgebungslicht, Nebel
 const MOODS = {
   tag: {
-    zenith: C(0x3f7fc4), mid: C(0x8db8e0), horizon: C(0xcfdde8), ground: C(0x4d5249), cloudCol: C(0xffffff), cloud: 0.85, stars: 0,
-    sunCol: C(0xffeecc), sunGlow: 1, sunDir: new THREE.Vector3(-0.45, 0.78, -0.42), sunLight: C(0xfff1dc), sunI: 2.6,
-    hemiSky: C(0xcfe3f5), hemiGround: C(0x4a5a38), hemiI: 0.35, envI: 0.85, fog: C(0xcfdde8), fogNear: 110, fogFar: 400, exposure: 1.05, night: 0,
+    // warmes Seitenlicht von vorn links, kühle Schatten, heller gut lesbarer Horizont (Referenz HO-Autobahn)
+    zenith: C(0x2c69b6), mid: C(0x7fb0de), horizon: C(0xdde6ea), ground: C(0x4d5249), cloudCol: C(0xfff8ee), cloud: 0.8, stars: 0,
+    sunCol: C(0xffe2b4), sunGlow: 1.1, sunDir: new THREE.Vector3(-0.66, 0.5, -0.56), sunLight: C(0xffdcaa), sunI: 3.0,
+    hemiSky: C(0xb4cbe6), hemiGround: C(0x3d4a2f), hemiI: 0.45, envI: 0.8, fog: C(0xc8d6e0), fogNear: 150, fogFar: 480, exposure: 1.0, night: 0,
   },
   daemmerung: {
     zenith: C(0x26386a), mid: C(0xb07a72), horizon: C(0xf29a5c), ground: C(0x3a3433), cloudCol: C(0xf3b08a), cloud: 0.8, stars: 0.15,
