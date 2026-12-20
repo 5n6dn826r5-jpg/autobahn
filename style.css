@@ -2775,3 +2775,20 @@ body.tt-fxtop #passfx { z-index: 460; }
 #ttres .ttgo { background: #ff2b43; }
 #ttres .ttback { background: #2a2e37; }
 #ttres button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Meisterschaft: Banner und Rahmen (Freischaltung über Fahrzeugstufen) */
+.bn-apex { --bn: linear-gradient(160deg, transparent 0 46%, rgba(255, 43, 67, .85) 46% 49%, transparent 49% 52%, rgba(255, 204, 74, .7) 52% 53.5%, transparent 53.5%), radial-gradient(ellipse at 80% 120%, rgba(255, 43, 67, .35), transparent 60%), linear-gradient(135deg, #0c0d11, #23262e); }
+.fr-stahl { --fr: conic-gradient(#8c949c, #d6dbe0, #6d757d, #b9c0c6, #8c949c); padding: 3px; }
+.fr-meistergold { --fr: conic-gradient(#b8862b, #ffe29a, #a8741f, #ffd15c, #fff1c2, #b8862b); box-shadow: 0 0 12px rgba(255, 204, 74, .45); padding: 4px; }
+
+/* Meisterschaft im Garagen-Panel */
+.mst { margin-top: 6px; }
+.mst .mh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; }
+.mst .mh b { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+.mst .mh span { font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .8); }
+.mst .mdots { display: flex; gap: 3px; margin: 5px 0 4px; }
+.mst .mdots i { flex: 1; height: 5px; background: rgba(255, 255, 255, .14); }
+.mst .mdots i.on { background: #ffcc4a; }
+.mst .mdots i.cur { background: linear-gradient(90deg, #ffcc4a var(--p), rgba(255, 255, 255, .14) var(--p)); }
+.mst .mn { font-size: 12px; color: rgba(255, 255, 255, .7); }
+.mst .mn em { font-style: normal; color: #ffcc4a; }

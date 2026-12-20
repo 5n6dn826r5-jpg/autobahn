@@ -1,3 +1,4 @@
+import { maxMastery } from './mastery.js?v=20261220045847';
 // Banner (Hintergrund der Profilkarte) und Profilrahmen (um das Profilbild).
 // Stil des Logos: Schwarz, Anthrazit, Weiß, Silber, Racing Red. Aussehen in style.css (.bn-… / .fr-…).
 // Freischaltung aus den Profilwerten; „gift“ nur über Geschenkcodes (rewards.items: ["banner:midnight"]).
@@ -25,6 +26,7 @@ export const BANNERS = [
   { key: 'skyline', name: 'Skyline bei Nacht', r: 'episch', c: ['pass'] },
   { key: 'foerderturm', name: 'Vollmond über der Stadt', r: 'legendaer', c: ['pass'] },
   { key: 'kokerei', name: 'Feuerschein', r: 'episch', c: ['pass'] },
+  { key: 'apex', name: 'Apex', r: 'episch', c: ['mastery', 6] },
 ];
 export const FRAMES = [
   { key: 'schlicht', name: 'Schlicht', r: 'standard', c: null },
@@ -42,6 +44,8 @@ export const FRAMES = [
   { key: 'ruhrnights', name: 'Midnight Run', r: 'legendaer', c: ['pass'] },
   { key: 'hochofen', name: 'Glut', r: 'episch', c: ['pass'] },
   { key: 'goldzeche', name: 'Goldrausch', r: 'legendaer', c: ['pass'] },
+  { key: 'stahl', name: 'Stahl', r: 'selten', c: ['mastery', 3] },
+  { key: 'meistergold', name: 'Meistergold', r: 'legendaer', c: ['mastery', 8] },
 ];
 const EV_NAMES = { rtw: 'Rettungsgasse gebildet', unwetter: 'Unwetter überstanden' };
 const de = (n) => Math.round(n).toLocaleString('de-DE');
@@ -57,6 +61,7 @@ function value(save, c) {
   if (k === 'wins') return car.wins1v1 || 0;
   if (k === 'ev') return Object.values(car.events || {}).reduce((a, b) => a + b, 0);
   if (k.startsWith('ev:')) return (car.events || {})[k.slice(3)] || 0;
+  if (k === 'mastery') return maxMastery(save);
   return 0;
 }
 export function condText(c) {
@@ -71,6 +76,7 @@ export function condText(c) {
   if (k.startsWith('ev:')) return `${n}× ${EV_NAMES[k.slice(3)] || k.slice(3)}`;
   if (k === 'gift') return 'Nur über Geschenkcode';
   if (k === 'pass') return 'Battle Pass Saison 1';
+  if (k === 'mastery') return `Meisterschaft Stufe ${n} mit einem Auto`;
   return '';
 }
 export function status(save, kind, item) {

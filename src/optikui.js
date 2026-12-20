@@ -3,6 +3,7 @@
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
 import { optionOf } from './custom.js?v=20261220045847';
 import { selOf } from './save.js?v=20261220045847';
+import { masteryOf } from './mastery.js?v=20261220045847';
 import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261220045847';
 import { spend } from './coins.js?v=20261220045847';
 
@@ -58,7 +59,7 @@ export function createOptikUI(h) {
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(saved);
   // Pass-Lacke: im Battle Pass abgeholt -> für jedes eigene Auto gratis
   const rvWon = (id) => !!(save.rivals && save.rivals.won && save.rivals.won[id]);
-  const passPaints = () => Object.keys(PASS_PAINTS).filter((k) => { const P = PASS_PAINTS[k]; return P.rival ? P.car === car.key && rvWon(P.rival) : save.pass && Array.isArray(save.pass.soon) && save.pass.soon.includes(k); });
+  const passPaints = () => Object.keys(PASS_PAINTS).filter((k) => { const P = PASS_PAINTS[k]; if (P.mastery) return save.cars.owned.includes(car.key) && masteryOf(save, car.key).lvl >= P.mastery; return P.rival ? P.car === car.key && rvWon(P.rival) : save.pass && Array.isArray(save.pass.soon) && save.pass.soon.includes(k); });
   const samefx = (a, b) => JSON.stringify(sanitizeFx(a)) === JSON.stringify(sanitizeFx(b));
   const isPassFx = (fx) => !!fx && passPaints().some((k) => samefx(PASS_PAINTS[k].fx, fx));
   const needsPay = () => !!draft.fx && !cust.paintUnlock && JSON.stringify(draft.fx) !== JSON.stringify(saved.fx) && !isPassFx(draft.fx);

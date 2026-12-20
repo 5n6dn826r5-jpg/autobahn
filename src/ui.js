@@ -36,6 +36,7 @@ import { spend } from './coins.js?v=20261220045847';
 import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261220045847';
 import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261220045847';
 import { TT, ttBest, fmtTime } from './timetrial.js?v=20261220045847';
+import { masteryOf, MASTERY_KM } from './mastery.js?v=20261220045847';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -797,6 +798,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const step = (d) => { const o = order(); show(o.at((o.indexOf(carIndex) + d + o.length) % o.length), d); };
         const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
         const bar = (v, g) => `<div class="ubar"><i style="width:${Math.round(100 * Math.min(1, v / Math.max(1, g)))}%"></i></div>`;
+        // Meisterschaft: Stufe, Fortschritt bis zur nächsten, nächste Belohnung, Meisterlack auf Stufe 10
+        const masteryHTML = (v) => {
+          const M = masteryOf(save, v.key), num = (x) => x.toLocaleString('de-DE', { maximumFractionDigits: 0 });
+          const dots = MASTERY_KM.map((_, i) => { const l = i + 1; return l <= M.lvl ? '<i class="on"></i>' : l === M.lvl + 1 ? `<i class="cur" style="--p:${Math.round(M.frac * 100)}%"></i>` : '<i></i>'; }).slice(1).join('');
+          return `<div class="mst" aria-label="Meisterschaft Stufe ${M.lvl} von 10">
+              <div class="mh"><b>Meisterschaft · Stufe ${M.lvl}</b><span>${M.max ? 'Höchste Stufe' : `${num(M.into)} / ${num(M.need)} km bis Stufe ${M.lvl + 1}`}</span></div>
+              <div class="mdots">${dots}</div>
+              <div class="mn">${M.max ? 'Meisterlack freigeschaltet' : `Nächste Belohnung: <em>${M.next.name(v.name)}</em>${M.lvl < 9 ? ' · Stufe 10: Meisterlack' : ''}`}</div></div>`;
+        };
         const show = (i, dir) => {
           carIndex = (i + VEHICLES.length) % VEHICLES.length;
           const v = VEHICLES[carIndex];
@@ -823,7 +833,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             u = `<div class="ul">${svg('star', 15)}<span>Nur im Battle Pass · Stufe ${v.pass.tier} (${v.pass.track === 'p' ? 'Premium' : 'Gratis'})</span></div><div class="us">Nicht im Shop kaufbar – im Pass freispielen.</div>`;
           } else if (st.owned) {
             u = `<div class="ul">${svg(st.selected ? 'check' : 'key', 15)}<span>${st.selected ? 'Ausgewählt – dein Auto' : 'Im Besitz'}${favs().includes(v.key) ? ' · Favorit' : ''}</span></div>
-              <div class="us">Mit diesem Auto gefahren: ${kmTxt(save.career.carMeters[v.key] || 0)} km</div>`;
+              <div class="us">Mit diesem Auto gefahren: ${kmTxt(save.career.carMeters[v.key] || 0)} km</div>${masteryHTML(v)}`;
           } else {
             u = `<div class="ul">${svg(st.status === 'soon' ? 'clock' : st.kmOk ? 'cart' : 'lock', 15)}<span>${v.km ? `Ab ${fmt(v.km)} km` : 'Sofort'} · ${crTxt(v.price)}</span></div>`;
             if (v.km) u += `${bar(st.kmDone, st.kmNeed)}<div class="us">Gefahren: ${kmTxt(Math.min(st.kmDone, st.kmNeed))} / ${fmt(v.km)} km${st.kmLeft > 0 ? ` · noch ${kmTxt(st.kmLeft)} km` : ' · Strecke erreicht'}</div>`;

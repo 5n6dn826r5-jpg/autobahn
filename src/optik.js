@@ -32,6 +32,9 @@ export const PASS_PAINTS = {
   paint_season: { name: 'Midnight Run', fx: { hex: 0x13203f, finish: 'perl', pearl: 0xff2438, amt: 0.95 } },
   paint_chrome: { name: 'Chrom Silber', fx: { hex: 0xdfe3e8, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
 };
+// Meisterschafts-Lacke: für das Auto, das die Stufe erreicht hat (mastery: Stufe)
+PASS_PAINTS.paint_ms_graphit = { name: 'Graphit Satin', fx: { hex: 0x3b3e44, finish: 'satin', pearl: 0x6fa8ff, amt: 0.5 }, mastery: 4 };
+PASS_PAINTS.paint_ms_meister = { name: 'Meisterlack', fx: { hex: 0x15171c, finish: 'perl', pearl: 0xffcc4a, amt: 1 }, mastery: 10 };
 // Rivalen-Lacke: nur für dasselbe Auto, nach dem Sieg (rival: id, car: Fahrzeug)
 for (const r of RIVALS) for (const [car, p] of [[r.car, r.paint], [r.car2, r.paint2]]) if (car && p) PASS_PAINTS[`paint_rv_${r.id}_${car}`] = { name: p.name, fx: p.fx, rival: r.id, car };
 

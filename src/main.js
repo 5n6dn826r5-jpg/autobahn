@@ -61,6 +61,7 @@ import { Music } from './music.js?v=20261220045847';
 import { Landscape } from './landscape.js?v=20261220045847';
 import { worldById } from './worlds.js?v=20261220045847';
 import { Draft } from './draft.js?v=20261220045847';
+import { initMastery, masteryAfterRun } from './mastery.js?v=20261220045847';
 import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult } from './timetrial.js?v=20261220045847';
 
 // iPhone als App (Home-Bildschirm oder iOS-App): 100dvh passt dort nicht. Die Höhe kommt aus der echten Ansicht (innerHeight).
@@ -184,6 +185,7 @@ const save = loadSave();
 // Karriere (Münzen, Kilometer, Sonderaufgaben) auf Stand bringen; Platzhalter sind nie im Besitz oder ausgewählt
 save.career = migrateCareer(save.career, save);
 initCareer(save);
+initMastery(save);          // Meisterschaft: bisher erreichte Stufen still übernehmen
 checkSpecials(save);    // schon erfüllte Sonderaufgaben: jetzt eingebaute Autos freischalten
 writeSave(save);
 const credits = new RunCredits(save);
@@ -1028,6 +1030,7 @@ function endRun(title = 'Crash') {
   if (crBonus) passLines.push(`Münzen-Boost: +${crBonus.toLocaleString('de-DE')} Münzen`);
   if (!duel) passLines.push(...rv.normalEnd(mode));   // Rivalen: Ruf und Aufgabe
   missionsDone.push(...passLines);
+  missionsDone.push(...masteryAfterRun(save, save.cars.selected, carByKey(save.cars.selected).name));
   for (const v of specials) missionsDone.push(`Sonderaufgabe ${v.name}${v.playable ? ' – freigeschaltet' : ' – erfüllt (Auto demnächst verfügbar)'}`);
   credits.dirty = false;
   state.result = {
@@ -1448,9 +1451,10 @@ function step(dt) {
     }
     // Münzen je 100 m (und je 5 km im Geisterfahrer-Modus); Kilometer zählen dauerhaft, auch je Auto
     credits.distance(state.distance);
-    if (!tut?.active) {                       // Tutorial-Kilometer zählen nicht (Events, Statistik)
+    if (!tut?.active && !state.timeTrial) {   // Tutorial- und Zeitrennen-Kilometer zählen nicht (Events, Statistik)
       save.career.meters += state.speed * dt;
-      save.career.carMeters[save.cars.selected] = (save.career.carMeters[save.cars.selected] || 0) + state.speed * dt;
+      // je Auto (Meisterschaft): nur das eigene Auto, nie ein Leihwagen
+      if (!(race && race.r.loaner)) save.career.carMeters[save.cars.selected] = (save.career.carMeters[save.cars.selected] || 0) + state.speed * dt;
     }
     creditSaveT += dt;
     if (creditSaveT > 3 && credits.dirty) { creditSaveT = 0; writeSave(save); credits.dirty = false; }
