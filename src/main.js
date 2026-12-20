@@ -1798,6 +1798,7 @@ const ACTION_FLAT = new Set(['ausfahrt', 'rausch', 'meister', 'kontrolle']);
 
 // Motor, Fahrtwind, Martinshorn, Blinker
 let blinkOn = false, sirenPrev = 0;
+let engPrevV = 0, engLoad = 0.3, engLoadHi = false, engPopT = -99;
 function updateSound(real, frac) {
   sound.useEngine(save.cars.selected);
   if (!sound.ready) return;
@@ -1806,7 +1807,19 @@ function updateSound(real, frac) {
   const sp = state.speed / kmh(state.vmax || 250);
   const fade = crashMode ? Math.max(0, 1 - state.crashT * 1.5) : 1;
   const ks = kv.scale;                         // Zeitlupe beim Kontrollverlust: Motor tiefer, Umgebung leiser
-  sound.loop('engine').set((0.7 + sp * 0.85) * (0.8 + 0.2 * ks), (run ? 0.13 : 0.07) * fade * (0.75 + 0.25 * ks));
+  // Auspuffsound des eigenen Autos (Leihwagen: Serie); Last aus der Tempoänderung, Nitro = Volllast
+  const cu = save.custom && save.custom[save.cars.selected], loaned = !!state.timeTrial || !!(race && race.r.loaner);
+  const emode = !loaned && cu && (cu.esound === 'sport' || cu.esound === 'race') ? cu.esound : 'serie';
+  const dv = real > 0 ? (state.speed - engPrevV) / real : 0; engPrevV = state.speed;
+  engLoad += ((run ? Math.max(0, Math.min(1, state.nitroT > 0 ? 1 : 0.4 + dv * 0.18)) : 0.15) - engLoad) * Math.min(1, real * (emode === 'race' ? 12 : 5));
+  sound.engineTone(emode, engLoad);
+  const rr = emode === 'race' ? 0.64 + sp * 0.98 : 0.7 + sp * 0.85;
+  sound.loop('engine').set(rr * (0.8 + 0.2 * ks), (run ? 0.13 : 0.07) * fade * (0.75 + 0.25 * ks));
+  // Fehlzündung bei deutlichem Lastwechsel (Race + freigeschaltete Fehlzündungen), nie doppelt mit dem Nitro-Ende
+  if (run && emode === 'race' && cu && cu.exhaust === 'exhaust_backfire' && dv < -3 && engLoadHi && state.time - engPopT > 4 && state.nitroT <= 0) {
+    engPopT = state.time; drive.liftPop();
+  }
+  engLoadHi = engLoad > 0.55;
   sound.loop('rain').set(1, weather.rain * (1 - weather.tunnel * 0.85) * 0.55 * (0.5 + 0.5 * ks));
   const ws = Math.min(1.3, state.speed / kmh(300));
   sound.loop('nitro_loop').set(0.9 + state.nitroK * 0.2, state.nitroK * 0.5 * fade);

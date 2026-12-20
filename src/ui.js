@@ -239,6 +239,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     </div>`);
   stage.appendChild(screen);
   let openName = null;
+  let esPending = null, esFor = null, esStop = null;     // Auspuffsound: Auswahl vor dem Übernehmen, laufende Vorschau
+  const stopEsPreview = () => { if (esStop) { esStop(); esStop = null; } };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopEsPreview(); });
   let carIndex = 0;
   let focusKey = null;     // Garage mit diesem Auto öffnen (z. B. nach einer Lieferung)
   let tuneCar = null, tuneArea = null, tuneStart = null;   // zuletzt im Tuning gezeigtes Auto und Bereich
@@ -1040,11 +1043,22 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             const ok = ownedK(k), cur = (custom[field] || 'std') === k;
             const dot = d.rgb ? `<i class="smdot" style="--c:rgb(${d.rgb.map((x) => Math.round(x * 255)).join(',')})"></i>` : svg(ok ? icon : 'lock', 18);
             return `<button class="hornbtn${cur ? ' on' : ''}" data-px="${field}:${k}" ${ok ? '' : 'disabled'}>${ok ? dot : svg('lock', 18)}<span>${d.name}</span>${ok ? '' : '<small>Battle Pass</small>'}</button>`; }).join('')}</div>${hint}`;
+          // Auspuffsound (Serie/Sport/Race) je Auto: erst „Übernehmen“ speichert; Sport/Race über Motor-Tuning freigeschaltet
+          const esoundHTML = () => {
+            const tt = tuneOf(save, car.key), lvl = (tt.motor && tt.motor.on) || 0, cur = custom.esound || 'serie';
+            if (esPending == null || esFor !== car.key) { esPending = cur; esFor = car.key; }
+            const modes = [['serie', 'Serie', 'Originalklang', 0], ['sport', 'Sport', 'Tiefer unter Last', 1], ['race', 'Race', 'Direkt und rau', 3]];
+            return `${sub}<h4 class="esh">Auspuffsound</h4><div class="esound" role="radiogroup" aria-label="Auspuffsound">${modes.map(([k, n, d, need]) => {
+              const ok = lvl >= need;
+              return `<button role="radio" data-es="${k}" aria-checked="${esPending === k}" ${ok ? '' : 'disabled'}>${ok ? '' : svg('lock', 14)}<b>${n}</b><small>${ok ? d : `ab Motor Stufe ${need === 1 ? 'I' : 'III'}`}</small></button>`; }).join('')}</div>
+              <div class="esrow"><button class="esplay" data-esplay>${svg('play', 16)}Anhören</button><button class="esapply" data-esapply ${esPending === cur ? 'hidden' : ''}>Übernehmen</button></div>
+              <h4 class="esh">Effekt</h4>`;
+          };
           if (ocat === 'smoke' || ocat === 'exhaust') {
             const burn = ownedK('start_burnout');
             tb.innerHTML = ocat === 'smoke'
               ? passList(SMOKES, 'smoke', 'smoke', `${burn ? `<div class="set row burnrow"><span>Burnout beim Start</span><button class="toggle" role="switch" data-burn aria-checked="${custom.burnout !== false}"><i></i></button></div>` : ''}<div class="carname small" id="optname">Farbiger Qualm bei Doppel-, Slalom-Manövern und Kontrollverlust</div>`)
-              : passList(EXHAUSTS, 'exhaust', 'exhaust', '<div class="carname small" id="optname">Flammen beim Zünden und Ende von Nitro · Fehlzündungen knallen am Ende</div>');
+              : esoundHTML() + passList(EXHAUSTS, 'exhaust', 'exhaust', '<div class="carname small" id="optname">Flammen beim Zünden und Ende von Nitro · Fehlzündungen knallen am Ende und in Race beim Gaswegnehmen</div>').replace(sub, '');
             btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.className = 'carbtn own'; btn.disabled = true;
             fit3d(body);
             return;
@@ -1109,6 +1123,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           sound.play('tap', { gain: 0.4 });
         });
         tb.addEventListener('click', (e) => {
+          const es = e.target.closest('[data-es]'), ep = e.target.closest('[data-esplay]'), ea = e.target.closest('[data-esapply]');
+          if (!ep) stopEsPreview();
+          if (es && !es.disabled) { esPending = es.dataset.es; render(); sound.play('tap', { gain: 0.4 }); return; }
+          if (ep) {
+            stopEsPreview();
+            esStop = sound.enginePreview(car.key, esPending || 'serie', { pops: custom.exhaust === 'exhaust_backfire' && esPending === 'race' });
+            return;
+          }
+          if (ea) { custom.esound = esPending; writeSave(save); sound.play('tap', { gain: 0.6 }); render(); return; }
           if (e.target.closest('[data-oback]')) {
             optik.leave(); garage.hold = false;
             area = tuneArea = lastArea || 'motor'; view = null; resetPreview(); render(); sound.play('tap', { gain: 0.4 }); return;
@@ -1753,6 +1776,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === tab));
   }
   function close() {
+    stopEsPreview(); esPending = null;
     runLeave();
     if (!openName) return;
     if (openName === 'diamanten') dropShopBack();

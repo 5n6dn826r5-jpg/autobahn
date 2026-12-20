@@ -192,7 +192,7 @@ export class Sound {
         l.rate = rate; l.gain = gain;
         if (l.src) {
           const t = this.ctx.currentTime;
-          l.src.playbackRate.setTargetAtTime(rate, t, 0.06);
+          l.src.playbackRate.setTargetAtTime(rate, t, name === 'engine' ? this.engineTc : 0.06);
           l.g.gain.setTargetAtTime(gain, t, 0.08);
         } else if (gain > 0 && this.has(name) && this.ctx) this.startLoop(name, l);
       },
@@ -207,9 +207,77 @@ export class Sound {
     src.playbackRate.value = l.rate;
     const g = this.ctx.createGain();
     g.gain.value = l.gain;
-    src.connect(g).connect(this.master);
+    if (name === 'engine') {
+      // Auspuffsound: Tiefen (Sport) und rauer Mitteltonbereich (Race) als Filter vor der Lautstärke; Serie = neutral
+      if (!this.eng) this.eng = this.engineChain();
+      src.connect(this.eng.input);
+      this.eng.output.connect(g);
+    } else src.connect(g);
+    g.connect(this.master);
     src.start();
     l.src = src; l.g = g;
+  }
+
+  /** Filterkette für den Motor: Low-Shelf (Tiefen unter Last), Peaking (Rauheit), Ausgleich der Lautstärke */
+  engineChain() {
+    const c = this.ctx, low = c.createBiquadFilter(), mid = c.createBiquadFilter(), trim = c.createGain();
+    low.type = 'lowshelf'; low.frequency.value = 160; low.gain.value = 0;
+    mid.type = 'peaking'; mid.frequency.value = 1500; mid.Q.value = 1.1; mid.gain.value = 0;
+    trim.gain.value = 1;
+    low.connect(mid); mid.connect(trim);
+    return { input: low, output: trim, low, mid, trim };
+  }
+
+  /** Klang je Modus und Last (0 Gas weg … 1 Volllast). Serie bleibt die Originalmischung. */
+  static engineParams(mode, load) {
+    if (mode === 'sport') return { low: 3 + 5 * load, mid: 1, trim: 0.84 - 0.06 * load, tc: 0.05 };
+    if (mode === 'race') return { low: 3, mid: 2 + 4 * load, trim: 0.86 - 0.05 * load, tc: 0.022 };
+    return { low: 0, mid: 0, trim: 1, tc: 0.06 };
+  }
+  engineTone(mode, load) {
+    if (!this.eng || !this.ctx) return;
+    this.engMode = mode;
+    const P = Sound.engineParams(mode, load), t = this.ctx.currentTime;
+    this.eng.low.gain.setTargetAtTime(P.low, t, 0.12);
+    this.eng.mid.gain.setTargetAtTime(P.mid, t, 0.08);
+    this.eng.trim.gain.setTargetAtTime(P.trim, t, 0.12);
+  }
+  /** Reaktionszeit der Motorschleife (Race: direkter auf Drehzahl und Lastwechsel) */
+  get engineTc() { return Sound.engineParams(this.engMode || 'serie', 0.5).tc; }
+
+  /** Vorschau „Anhören“: Leerlauf, Hochdrehen, Gaswegnehmen (ca. 3 s); Rückgabe: stop() */
+  enginePreview(key, mode, { pops = false, gain = 0.55 } = {}) {
+    if (!this.ctx) return () => {};
+    if (this.ctx.state !== 'running') this.wake();
+    let src = null, g = null, popT = [], stopped = false;
+    const stop = () => {
+      stopped = true;
+      for (const id of popT) clearTimeout(id);
+      if (src && g) { const t = this.ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.04); try { src.stop(t + 0.2); } catch { /* schon aus */ } }
+    };
+    this.engineBuf(key).then((b) => {
+      const buf = b || (this.buffers.engine && this.buffers.engine[0]);
+      if (!buf || stopped) return;
+      const c = this.ctx, t = c.currentTime + 0.02, ch = this.engineChain();
+      src = c.createBufferSource(); g = c.createGain();
+      src.buffer = buf; src.loop = true;
+      const P0 = Sound.engineParams(mode, 0.2), P1 = Sound.engineParams(mode, 1), P2 = Sound.engineParams(mode, 0);
+      const fast = mode === 'race' ? 0.5 : 1;
+      const r = src.playbackRate;
+      r.setValueAtTime(0.62, t); r.setValueAtTime(0.62, t + 0.7);
+      r.linearRampToValueAtTime(1.45, t + 0.7 + 0.9 * fast);
+      r.setValueAtTime(1.45, t + 1.85); r.exponentialRampToValueAtTime(0.66, t + 1.85 + 0.7 * fast);
+      ch.low.gain.setValueAtTime(P0.low, t); ch.low.gain.linearRampToValueAtTime(P1.low, t + 1.5); ch.low.gain.linearRampToValueAtTime(P2.low, t + 2.2);
+      ch.mid.gain.setValueAtTime(P0.mid, t); ch.mid.gain.linearRampToValueAtTime(P1.mid, t + 1.5); ch.mid.gain.linearRampToValueAtTime(P2.mid, t + 2.2);
+      ch.trim.gain.value = P1.trim;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.08);
+      g.gain.setValueAtTime(gain, t + 2.75); g.gain.linearRampToValueAtTime(0, t + 3.1);
+      src.connect(ch.input); ch.output.connect(g).connect(this.master);
+      src.start(t); src.stop(t + 3.15);
+      // Fehlzündungen nur beim Gaswegnehmen (Lastwechsel), höchstens zwei
+      if (pops) popT = [1880, 2120].map((ms, i) => setTimeout(() => { if (!stopped) this.play('backfire', { gain: 0.7 - i * 0.15, rate: 0.96 + i * 0.06, gap: 0.1 }); }, ms + (mode === 'race' ? 0 : 120)));
+    });
+    return stop;
   }
 }
 

@@ -102,12 +102,23 @@ export function createDriveFx(h) {
     const e = cur().exhaust;
     if (e === 'exhaust_flame') pipeFlames(4, false);
     else if (e === 'exhaust_backfire') {
+      lastPop = performance.now() / 1000 + 0.5;
       [0, 0.17, 0.41].forEach((d, i) => setTimeout(() => {
         if (state.mode !== 'run') return;
         pipeFlames(3, true); sparks(6);
         sound.play('backfire', { gain: 0.85, rate: 0.95 + Math.random() * 0.1 });
       }, d * 1000 + (i ? Math.random() * 40 : 0)));
     }
+  }
+
+  /** einzelne Fehlzündung beim Gaswegnehmen (Race-Auspuffsound): kurzer Knall, kleine Flamme */
+  let lastPop = -9;
+  function liftPop() {
+    const now = performance.now() / 1000;
+    if (now - lastPop < 1.5 || cur().exhaust !== 'exhaust_backfire') return;
+    lastPop = now;
+    pipeFlames(2, true); sparks(3);
+    sound.play('backfire', { gain: 0.6, rate: 1 + Math.random() * 0.08 });
   }
 
   function update(dt) {
@@ -121,5 +132,5 @@ export function createDriveFx(h) {
   }
   function clear() { for (const j of jobs) if (j.end) j.end(); jobs.length = 0; }
 
-  return { tyreSmoke, burnout, exhaustStart, exhaustEnd, update, clear };
+  return { tyreSmoke, burnout, exhaustStart, exhaustEnd, liftPop, update, clear };
 }
