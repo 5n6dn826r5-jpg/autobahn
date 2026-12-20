@@ -37,6 +37,8 @@ import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=2026122004
 import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261220045847';
 import { TT, ttBest, fmtTime } from './timetrial.js?v=20261220045847';
 import { masteryOf, MASTERY_KM } from './mastery.js?v=20261220045847';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261220045847';
+import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261220045847';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -1395,6 +1397,38 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         });
       },
     },
+    erfolge: {
+      title: 'Erfolge',
+      body() {
+        const fresh = new Set(evaluateAchv(save).map((x) => `${x.row.metric}`));
+        if (fresh.size) writeSave(save);
+        const n = achvCount(save), f = (v, unit) => (unit === 'm' ? `${(v / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} km` : Math.floor(v).toLocaleString('de-DE'));
+        const rowHTML = (r) => {
+          const S = rowState(save, r);
+          const tierTxt = S.tier ? AROMAN[S.tier - 1] : '–';
+          const ms = r.th.map((t, i) => { const got = save.achv.got[r.ids[i]]; return `<li class="${got ? 'ok' : ''}"><i class="abadge t${i + 1}${got ? '' : ' off'}">${AROMAN[i]}</i><span>${esc(r.targets[i])}</span><small>${got ? `${svg('check', 14)}${new Date(got).toLocaleDateString('de-DE')}` : i === S.tier ? `${f(S.v, r.unit)} / ${f(t, r.unit)}` : ''}</small></li>`; }).join('');
+          return `<li class="arow${S.done ? ' done' : ''}${fresh.has(r.metric) ? ' new' : ''}">
+              <button class="ahead" aria-expanded="false"><i class="abadge t${Math.max(1, S.tier)}${S.tier ? '' : ' off'}">${tierTxt}</i>
+                <span class="atx"><b>${esc(r.name)}</b><small>${S.done ? 'Alle Stufen erreicht · Titel freigeschaltet' : `Stufe ${AROMAN[S.tier] || 'I'}: ${esc(r.targets[S.tier])}`}</small>
+                <span class="abar"><i style="width:${Math.round(S.frac * 100)}%"></i></span></span>
+                <span class="anum">${S.done ? svg('check', 18) : `${f(S.v, r.unit)}<em>/ ${f(S.next, r.unit)}</em>`}</span></button>
+              <div class="adet" hidden><ol>${ms}</ol><p>Belohnung je Stufe: Abzeichen ${AROMAN.join(' · ')} · Stufe V zusätzlich Titel „${esc(r.name)}“</p></div></li>`;
+        };
+        return `<div class="scroll achv">
+            <div class="atotal"><b>${n}</b><span>von ${TOTAL} Erfolgen</span><div class="abar big"><i style="width:${Math.round(100 * n / TOTAL)}%"></i></div></div>
+            ${CATEGORIES.map((c) => `<h3 class="th">${c}</h3><ol class="arows">${ACHV_ROWS.filter((r) => r.cat === c).map(rowHTML).join('')}</ol>`).join('')}
+          </div>`;
+      },
+      bind(body) {
+        body.addEventListener('click', (e) => {
+          const h = e.target.closest('.ahead');
+          if (!h) return;
+          const d = h.nextElementSibling, on = d.hidden;
+          d.hidden = !on; h.setAttribute('aria-expanded', String(on));
+          sound.play('tap', { gain: 0.3 });
+        });
+      },
+    },
     zeitrennen: {
       title: 'Zeitrennen',
       body() {
@@ -1527,6 +1561,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             ${Object.keys(PLATE_FRAMES).some((k) => (save.pass && (save.pass.soon || []).includes(k))) ? `<h3 class="th">Kennzeichen-Rahmen</h3>
             <div class="hornlist pframes">${[['', 'Ohne Rahmen'], ...Object.entries(PLATE_FRAMES).map(([k, f]) => [k, f.name])].map(([k, n]) => { const ok = !k || (save.pass.soon || []).includes(k);
               return `<button class="hornbtn${(save.plateFrame || '') === k ? ' on' : ''}" data-pframe="${k}" ${ok ? '' : 'disabled'}>${svg(ok ? 'plate' : 'lock', 18)}<span>${n}</span>${ok ? '' : '<small>Battle Pass</small>'}</button>`; }).join('')}</div>` : ''}
+            <button class="achbtn" id="pach">${svg('badge', 22)}<span><b>Erfolge</b><small>${achvCount(save)} von ${TOTAL} freigeschaltet</small></span>${svg('right', 20)}</button>
             <button class="carbtn wide alt" id="pcopy">Fahrer-ID #${esc(save.profile.driverId)} kopieren</button>
             <h3 class="th">Banner &amp; Rahmen</h3>
             <div class="cosrow" data-kind="banner">${cosTiles('banner')}</div>
@@ -1554,6 +1589,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       },
       bind(body) {
         fillCard(body, plateOf(save));
+        body.querySelector('#pach').addEventListener('click', () => { sound.play('tap', { gain: 0.4 }); open('erfolge'); });
         body.querySelector('#pplatebtn').addEventListener('click', () => { plateFrom = 'profil'; open('plate'); });
         body.querySelectorAll('[data-pframe]').forEach((b) => b.addEventListener('click', () => {
           if (b.disabled) return;

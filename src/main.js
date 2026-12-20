@@ -62,6 +62,7 @@ import { Landscape } from './landscape.js?v=20261220045847';
 import { worldById } from './worlds.js?v=20261220045847';
 import { Draft } from './draft.js?v=20261220045847';
 import { initMastery, masteryAfterRun } from './mastery.js?v=20261220045847';
+import { initAchv, evaluateAchv, bookRun, bump, achvLines } from './achievements.js?v=20261220045847';
 import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult } from './timetrial.js?v=20261220045847';
 
 // iPhone als App (Home-Bildschirm oder iOS-App): 100dvh passt dort nicht. Die Höhe kommt aus der echten Ansicht (innerHeight).
@@ -167,6 +168,7 @@ document.getElementById('dash').appendChild(draftBar);
 let draftShown = '';
 function paintDraft() {
   if (state.mode !== 'run' && draft.phase !== 'idle') draft.cancel();
+  if (draft.phase === 'boost' && draftShown !== 'boost' && state.mode === 'run') bump(save, 'draft');   // ausgelöster Schub (Erfolge)
   const m = draft.meter, ph = m > 0 ? draft.phase : '';
   if (ph !== draftShown) { draftShown = ph; draftBar.className = ph; }
   if (ph) draftBar.lastChild.firstChild.style.transform = `scaleX(${m.toFixed(3)})`;
@@ -186,6 +188,7 @@ const save = loadSave();
 save.career = migrateCareer(save.career, save);
 initCareer(save);
 initMastery(save);          // Meisterschaft: bisher erreichte Stufen still übernehmen
+initAchv(save); evaluateAchv(save);   // Erfolge: aus vorhandenen Statistiken nachtragen (still)
 checkSpecials(save);    // schon erfüllte Sonderaufgaben: jetzt eingebaute Autos freischalten
 writeSave(save);
 const credits = new RunCredits(save);
@@ -767,6 +770,13 @@ function trialFinish() {
   if (!R || R.shown) return;
   R.shown = true;
   const res = recordTrial(save, R);
+  // Erfolge: Tore (inkl. Ziel, nur rechtzeitig), beendete Zeitrennen, verbesserte Bestzeiten, Meter je Welt
+  bump(save, 'gates', R.splits.length);
+  if (R.state === 'finish') bump(save, 'finishes');
+  if (res.record && res.prev) bump(save, 'pbs');
+  bookRun(save, { runId: state.runId, world: R.world, meters: Math.min(state.distance, TT.lengthM), ghost: false });
+  const ach = achvLines(evaluateAchv(save));
+  if (ach.length) setTimeout(() => banner(ach[0], true), 600);
   writeSave(save);
   state.timeTrial = null;
   ttGates.hide(); ttHud.show(false);
@@ -783,6 +793,7 @@ function trialFinish() {
 function startRun() {
   if (needsSetup(save)) return;          // erst das Fahrerprofil einrichten
   state.mode = 'run';
+  state.runId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;   // eine Fahrt wird genau einmal gebucht
   stage.classList.add('running');
   state.distance = 0;
   if (state.trial) state.trialRun = state.trial;   // diese Fahrt ist die Probefahrt
@@ -840,7 +851,7 @@ features.on('exit', (ex) => {
   score.action('ausfahrt');
   if (rausch) score.action('rausch');
 });
-features.on('zone', () => { if (state.mode === 'run') score.action('baustelle'); });
+features.on('zone', () => { if (state.mode === 'run') { score.action('baustelle'); if (!tut?.active) bump(save, 'works'); } });
 features.on('closure', (z) => traffic.purgeLane(z.lane, z.r0 - state.scroll, state.speed));
 
 let keys = { left: false, right: false };
@@ -1031,6 +1042,8 @@ function endRun(title = 'Crash') {
   if (!duel) passLines.push(...rv.normalEnd(mode));   // Rivalen: Ruf und Aufgabe
   missionsDone.push(...passLines);
   missionsDone.push(...masteryAfterRun(save, save.cars.selected, carByKey(save.cars.selected).name));
+  bookRun(save, { runId: state.runId, world: save.world || 'autobahn', meters: state.distance, ghost: mode === 'geister' });
+  missionsDone.push(...achvLines(evaluateAchv(save)));
   for (const v of specials) missionsDone.push(`Sonderaufgabe ${v.name}${v.playable ? ' – freigeschaltet' : ' – erfüllt (Auto demnächst verfügbar)'}`);
   credits.dirty = false;
   state.result = {

@@ -54,3 +54,41 @@
 .ttroute li.fin svg { background: var(--ho-red, #ff2438); }
 .ttsub { margin: 6px 0 0; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 20px; text-transform: uppercase; border-left: 3px solid var(--ho-red, #ff2438); padding-left: 8px; }
 .ttstart { min-height: 52px; margin-top: 6px; border: 0; background: var(--ho-red, #ff2438); color: #fff; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+
+/* Erfolge: Gesamtstand, Reihen je Kategorie, gestufte Abzeichen, Details mit allen Meilensteinen */
+.achbtn { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 56px; margin: 10px 0 4px; padding: 10px 14px; background: rgba(255, 204, 74, .08); border: 1px solid rgba(255, 204, 74, .35); border-radius: 6px; color: #fff; text-align: left; font: inherit; cursor: pointer; }
+.achbtn > svg:first-child { color: #ffcc4a; }
+.achbtn b { display: block; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 18px; text-transform: uppercase; }
+.achbtn small { display: block; font-size: 12px; color: rgba(255, 255, 255, .7); }
+.achv { padding: 12px 16px calc(env(safe-area-inset-bottom) + 84px); }
+.atotal { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 10px; padding: 12px 14px; background: rgba(255, 255, 255, .04); border-radius: 6px; }
+.atotal b { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 34px; color: #ffcc4a; font-variant-numeric: tabular-nums; }
+.atotal .abar { grid-column: 1 / -1; }
+.abar { display: block; height: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.abar.big { height: 6px; }
+.abar i { display: block; height: 100%; background: #ffcc4a; }
+.arows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.arow { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); border-radius: 6px; }
+.arow.new { border-color: #ffcc4a; }
+.ahead { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 62px; padding: 10px 12px; background: none; border: 0; color: #fff; text-align: left; font: inherit; cursor: pointer; }
+.ahead:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.atx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.atx b { font-weight: 600; font-size: 15px; }
+.atx small { font-size: 12px; color: rgba(255, 255, 255, .7); }
+.anum { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.anum em { display: block; font-style: normal; font-weight: 600; font-size: 11px; color: rgba(255, 255, 255, .55); }
+.arow.done .anum { color: #ffcc4a; }
+.abadge { display: grid; place-items: center; width: 36px; height: 40px; font-style: italic; font-weight: 700; font-family: var(--cond); font-size: 14px; color: #111; clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%); }
+.abadge.t1 { background: linear-gradient(160deg, #e0a46c, #9a5f2c); }
+.abadge.t2 { background: linear-gradient(160deg, #eef1f4, #9aa2aa); }
+.abadge.t3 { background: linear-gradient(160deg, #ffe08a, #c08a1e); }
+.abadge.t4 { background: linear-gradient(160deg, #e6f6ff, #7fb4cf); }
+.abadge.t5 { background: linear-gradient(160deg, #ff8fa0, #ff2b43 55%, #7a0d1a); color: #fff; }
+.abadge.off { background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .45); }
+.adet { padding: 0 12px 12px; }
+.adet ol { list-style: none; margin: 0; padding: 0; }
+.adet li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, .06); font-size: 13px; }
+.adet li .abadge { width: 26px; height: 30px; font-size: 11px; }
+.adet li small { display: flex; align-items: center; gap: 4px; font-size: 12px; color: rgba(255, 255, 255, .6); font-variant-numeric: tabular-nums; }
+.adet li.ok small { color: #6ee7a0; }
+.adet p { margin: 8px 0 0; font-size: 12px; color: rgba(255, 255, 255, .6); }
