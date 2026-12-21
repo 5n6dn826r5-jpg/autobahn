@@ -1,7 +1,7 @@
 // Postfach (Punkt 49): Spielneuigkeiten, Systemhinweise, Freundesnachrichten (Anfragen, geteilte Fahrten) und echte
 // Geschenke. Lesen und Abholen sind getrennt. Geschenke werden vom Server genau einmal je Transaktion vergeben
 // (online.js applyGift); die Abholung zeigt die Lieferung und markiert sie auf dem Server (giftShown).
-import { giftsOf, rpc } from './online.js?v=20261221214730';
+import { giftsOf, rpc } from './online.js?v=20261221221105';
 
 // echte Hinweise zu diesem Spielstand (keine Werbung, keine erfundenen Ereignisse)
 export const NEWS = [

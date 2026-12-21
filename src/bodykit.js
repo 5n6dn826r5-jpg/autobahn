@@ -4,8 +4,8 @@
 // und als eigene Gruppe an die Karosserie gehängt. „Serie“ entfernt die Gruppe vollständig (Originalzustand).
 // Fahrphysik und Kollisionsbreite bleiben unverändert (Hitbox aus GLB_CARS).
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261221214730';
-import { modelReady, GLB_CARS } from './glbcar.js?v=20261221214730';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261221221105';
+import { modelReady, GLB_CARS } from './glbcar.js?v=20261221221105';
 
 export const KIT_PARTS = [
   { key: 'lip', name: 'Frontlippe', price: 2500 },
