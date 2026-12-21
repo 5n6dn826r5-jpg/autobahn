@@ -337,7 +337,7 @@
 #screen .lbseg button, #screen .lbsub .seg button { height: auto; min-height: 44px; }
 #screen .lbseg button { min-width: 50px; padding: 0 12px; }
 /* Fahrerkarte oben links lässt Platz für Postfach, Einstellungen und Menü */
-#pchip#pchip { max-width: min(46vw, calc(100vw - 176px)); }
+#pchip#pchip { max-width: min(46vw, calc(100vw - 222px)); }
 #pchip#pchip > span { min-width: 0; overflow: hidden; }
 #pchip#pchip > span b, #pchip#pchip > span small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ulbtns .carbtn { white-space: normal; line-height: 1.1; padding: 6px 8px; font-size: 15px; }

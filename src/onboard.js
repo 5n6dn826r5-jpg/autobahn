@@ -1,10 +1,10 @@
 // HIGHWAY OVERDOSE – Fahrerprofil: Pflicht-Einrichtung (3 Schritte), Avatar-Auswahl mit Bildausschnitt, Fahrerkarte,
 // Willkommensanimation (einmalig, überspringbar).
-import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261221030521';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261221030521';
-import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261221030521';
-import { drawPlate } from './plates.js?v=20261221030521';
-import { writeSave } from './save.js?v=20261221030521';
+import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261221031050';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261221031050';
+import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261221031050';
+import { drawPlate } from './plates.js?v=20261221031050';
+import { writeSave } from './save.js?v=20261221031050';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,8 +12,8 @@ const flagSrc = (iso) => new URL(`../assets/plates/flags/${String(iso || 'de').t
 
 // ---------------------------------------------------------------- Fahrerkarte
 /** Karte als HTML; Kennzeichen wird danach mit fillCard gezeichnet */
-import { titleText } from './titles.js?v=20261221030521';
-import { current as currentCos, framed } from './cosmetics.js?v=20261221030521';
+import { titleText } from './titles.js?v=20261221031050';
+import { current as currentCos, framed } from './cosmetics.js?v=20261221031050';
 export function cardHTML(save, d = {}) {
   const p = save.profile, plate = normalizePlate(d.plate || save.plate);
   const c = countryOf(plate.iso);
