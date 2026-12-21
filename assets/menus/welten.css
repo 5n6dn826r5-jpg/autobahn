@@ -311,6 +311,7 @@
 
 /* Freischaltung (Punkt 50) */
 #hounlock { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px); background: rgba(5, 6, 9, 0.82); opacity: 0; transition: opacity 0.2s; pointer-events: auto; }
+#hounlock:not(.show) { pointer-events: none; }
 #hounlock.show { opacity: 1; }
 .ulcard { position: relative; width: min(100%, 380px); display: grid; justify-items: center; gap: 8px; padding: 22px 18px 18px; border: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid var(--rc); border-radius: 6px; background: linear-gradient(180deg, rgba(22, 24, 30, 0.96), rgba(12, 13, 17, 0.98)); text-align: center; overflow: hidden; }
 .ulpulse { position: absolute; left: 50%; top: 42%; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--rc) 55%, transparent), transparent 65%); opacity: 0; animation: ulpulse 0.9s ease-out 0.05s both; pointer-events: none; }

@@ -1,11 +1,11 @@
 // Freischaltungen (Punkt 50): eine gemeinsame Inszenierung für Auto, Lack, Titel, Rahmen, Banner und Abzeichen.
 // Zeigt nur, was bereits gutgeschrieben und gespeichert ist; die Warteschlange liegt im Spielstand (save.unlockQ),
 // Schliessen, Überspringen oder ein Neustart vergeben nichts erneut. Mehrere Belohnungen werden gebündelt.
-import { framed } from './cosmetics.js?v=20261221032839';
-import { avatarMarkup } from './profile.js?v=20261221032839';
-import { PASS_PAINTS } from './optik.js?v=20261221032839';
-import { writeSave } from './save.js?v=20261221032839';
-import { reducedMotion } from './prefs.js?v=20261221032839';
+import { framed } from './cosmetics.js?v=20261221042900';
+import { avatarMarkup } from './profile.js?v=20261221042900';
+import { PASS_PAINTS } from './optik.js?v=20261221042900';
+import { writeSave } from './save.js?v=20261221042900';
+import { reducedMotion } from './prefs.js?v=20261221042900';
 
 export const RARITY_COL = { common: '#b9c1cc', rare: '#5ddfff', epic: '#ff2b43', legend: '#ffcc4a' };
 const RARITY_DE = { common: 'Gewöhnlich', rare: 'Selten', epic: 'Episch', legend: 'Legendär' };
@@ -74,7 +74,10 @@ export function createUnlock({ stage, sound, save, onGarage, onProfile }) {
       el = document.createElement('div');
       el.id = 'hounlock'; el.setAttribute('data-ui', ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'ultitle');
       stage.appendChild(el);
-      render();
+      try { render(); } catch (err) {   // nie eine leere, unsichtbare Ebene stehen lassen
+        console.warn('Freischaltung nicht darstellbar', err);
+        el.remove(); el = null; save.unlockQ = []; writeSave(save); return false;
+      }
       requestAnimationFrame(() => el && el.classList.add('show'));
       el.addEventListener('click', (e) => {
         const b = e.target.closest('button');
