@@ -64,6 +64,8 @@ export function createUnlock({ stage, sound, save, onGarage, onProfile }) {
   }
   return {
     get active() { return !!el; },
+    /** ausblenden ohne als gesehen zu markieren (z. B. wenn eine Fahrt startet); erscheint später erneut */
+    hide() { if (!el) return; const e = el; el = null; list = []; e.remove(); },
     pending: () => unlockQ(save).length,
     /** zeigt die Warteschlange (gebündelt); nur aufrufen, wenn nichts anderes offen ist */
     show() {

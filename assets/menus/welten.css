@@ -340,3 +340,4 @@
 #pchip#pchip { max-width: min(46vw, calc(100vw - 176px)); }
 #pchip#pchip > span { min-width: 0; overflow: hidden; }
 #pchip#pchip > span b, #pchip#pchip > span small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ulbtns .carbtn { white-space: normal; line-height: 1.1; padding: 6px 8px; font-size: 15px; }

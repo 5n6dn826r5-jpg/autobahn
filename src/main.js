@@ -1884,6 +1884,7 @@ const mainLoop = (now) => {
   if (state.mode === 'crash') chase.updateCrash(real, player, state.crashT);
   else { chase.update(real, player.x, frac); if (rv) rv.camera(real); }
   updateSweep(real);
+  if (unlockUI.active && state.mode !== 'idle') unlockUI.hide();   // Freischaltung nie über einer Fahrt
   if ((unlockCheck -= real) < 0) { unlockCheck = 0.5; if (state.mode === 'idle' && !ui.screen && !ui.resultOpen && !delivery.active && !unlockUI.active && !document.getElementById('ttres') && !document.querySelector('#duel:not([hidden])') && unlockUI.pending()) unlockUI.show(); }
   if (gfxPending && state.mode === 'idle') { gfxPending = false; land.setQuality(lowGfx(save, ANDROID) ? 'low' : 'high'); }
   if (state.mode === 'run') placePopups();
