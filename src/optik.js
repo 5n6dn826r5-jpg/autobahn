@@ -4,9 +4,9 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { RIVALS } from './rivals-config.js?v=20261221095228';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261221095228';
-import { TAGS } from './tags.js?v=20261221095228';
+import { RIVALS } from './rivals-config.js?v=20261221204556';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261221204556';
+import { TAGS } from './tags.js?v=20261221204556';
 
 // ------------------------------------------------------------------ Lack
 export const PAINT_PRICE = 1500;

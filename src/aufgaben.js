@@ -2,7 +2,7 @@
 // Alle drei Abholwege nutzen claimDaily / claimMission aus missions.js und denselben Spielstand.
 // Vor jeder Buchung wird das Datum erneut geprüft: hat der Tag gewechselt, wird zuerst die Anzeige aktualisiert.
 
-import { refreshMissions, textOf, rewardOf, claimMission, dailyState, dailyReward, claimDaily, dayKey } from './missions.js?v=20261221095228';
+import { refreshMissions, textOf, rewardOf, claimMission, dailyState, dailyReward, claimDaily, dayKey } from './missions.js?v=20261221204556';
 
 // Texte an einer Stelle (zum Übersetzen)
 const T = {

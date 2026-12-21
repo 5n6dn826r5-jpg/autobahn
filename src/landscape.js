@@ -6,12 +6,12 @@
 // (Bezugspunkt base), pro Bild verschiebt sich nur die Gruppe.
 // Bauteile („kits“) werden nur für die aktive Welt erzeugt und beim Wechsel freigegeben.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261221095228';
-import { ROADX, crownGeometry } from './world.js?v=20261221095228';
-import { rampX } from './features.js?v=20261221095228';
-import { grassTexture } from './textures.js?v=20261221095228';
-import { WORLDS, worldById } from './worlds.js?v=20261221095228';
-import { horizonTexture, facadeTextures, plainGroundTexture, poolTexture, dotTexture } from './worldart.js?v=20261221095228';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261221204556';
+import { ROADX, crownGeometry } from './world.js?v=20261221204556';
+import { rampX } from './features.js?v=20261221204556';
+import { grassTexture } from './textures.js?v=20261221204556';
+import { WORLDS, worldById } from './worlds.js?v=20261221204556';
+import { horizonTexture, facadeTextures, plainGroundTexture, poolTexture, dotTexture } from './worldart.js?v=20261221204556';
 
 const CHUNK = 60;
 const AHEAD = 520, BEHIND = 60;

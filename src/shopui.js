@@ -1,13 +1,13 @@
 // Shop im Spiel: Reiter „Münzen“ (Diamanten tauschen), „Diamanten“ (Pakete), „Nitro“ (Kanister für Münzen), „Battle Pass“
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261221095228';
-import { passOf } from './pass.js?v=20261221095228';
-import { REWARDS, PASS } from './pass-config.js?v=20261221095228';
-import * as acc from './account.js?v=20261221095228';
-import { ADS, NITRO } from './config.js?v=20261221095228';
-import { freeToday, countAd } from './ads.js?v=20261221095228';
-import { writeSave } from './save.js?v=20261221095228';
-import { earn, spend } from './coins.js?v=20261221095228';
+import * as S from './shop.js?v=20261221204556';
+import { passOf } from './pass.js?v=20261221204556';
+import { REWARDS, PASS } from './pass-config.js?v=20261221204556';
+import * as acc from './account.js?v=20261221204556';
+import { ADS, NITRO } from './config.js?v=20261221204556';
+import { freeToday, countAd } from './ads.js?v=20261221204556';
+import { writeSave } from './save.js?v=20261221204556';
+import { earn, spend } from './coins.js?v=20261221204556';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {

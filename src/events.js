@@ -3,10 +3,10 @@
 // Höchstens ein Event gleichzeitig (Tunnel darf zusätzlich laufen), Pause dazwischen, erste Minute frei.
 // Kein echtes Licht in der Szene (würde alle Shader neu übersetzen): Leuchten sind selbstleuchtende Flächen.
 import * as THREE from 'three';
-import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261221095228';
-import { laneX, RAIL_INNER } from './world.js?v=20261221095228';
-import { EVENTS, TRAFFIC } from './config.js?v=20261221095228';
-import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261221095228';
+import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261221204556';
+import { laneX, RAIL_INNER } from './world.js?v=20261221204556';
+import { EVENTS, TRAFFIC } from './config.js?v=20261221204556';
+import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261221204556';
 
 const kmh = (v) => v / 3.6;
 export function mulberry32(seed) {
@@ -211,8 +211,9 @@ class Ladung {
 
 // Tunnel: Portal mit Hügel, Wände, Decke, Neonbänder und Natriumlampen; Spiegelungen als Lichtflecken auf der Fahrbahn
 let tunnelParts = null;
+export const TUNNEL_H = 9.6;
 function buildTunnel(scene) {
-  const L = 520, WX = RAIL_INNER.right + 1.0, H = 5.8;
+  const L = 520, WX = RAIL_INNER.right + 1.0, H = TUNNEL_H;   // hoch genug, dass die Kamera auch bei Polizei und Boost unter der Decke bleibt
   const g = new THREE.Group();
   const tc = document.createElement('canvas'); tc.width = 64; tc.height = 64;
   const tg = tc.getContext('2d'); tg.fillStyle = '#c9c6bd'; tg.fillRect(0, 0, 64, 64); tg.fillStyle = '#b3afa4'; tg.fillRect(0, 0, 64, 3); tg.fillRect(0, 0, 3, 64);

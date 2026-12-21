@@ -1,7 +1,7 @@
 // Verfolgerkamera: schwebt hinter und über dem Auto, folgt seitlich gedämpft,
 // wird bei hohem Tempo etwas weiter und wackelt beim Crash.
 import * as THREE from 'three';
-import { CAMERA } from './config.js?v=20261221095228';
+import { CAMERA } from './config.js?v=20261221204556';
 
 export class ChaseCamera {
   constructor() {
@@ -12,6 +12,7 @@ export class ChaseCamera {
     this.t = 0;
     this.look = new THREE.Vector3();
     this.policeF = 0;
+    this.tunnelK = 0; this.tunnelCeil = 7.8;
     this.policeTarget = 0;
     this.skidF = 0;          // Kontrollverlust: Kamera etwas weiter weg, höher, seitlich versetzt
     this.skidTarget = 0;
@@ -78,7 +79,9 @@ export class ChaseCamera {
     this.skidF += (this.skidTarget - this.skidF) * (1 - Math.exp(-2.4 * dt));
     const kf = this.skidF;
     const back = CAMERA.back + 1.0 * speedFrac + 4.5 * this.policeF + 2.6 * kf;
-    const height = CAMERA.height - 0.25 * speedFrac + 1.8 * this.policeF + 1.2 * kf;
+    let height = CAMERA.height - 0.25 * speedFrac + 1.8 * this.policeF + 1.2 * kf;
+    // im Tunnel nie über die Decke (tunnelK 0 draußen … 1 drinnen, wird von außen gesetzt)
+    if (this.tunnelK > 0) height = Math.min(height, height + (this.tunnelCeil - height) * this.tunnelK);
     // dezente Bewegung: etwas zur Seite, langsames Pendeln
     const kx = kf * (this.skidSide * 1.5 + Math.sin(this.t * 1.3) * 0.35);
 
