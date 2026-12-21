@@ -2,7 +2,7 @@
 // Getrennt vom Geisterfahrer-Modus (ghost.js). Ein Geist ist nur mit derselben Konfiguration (ttKey: Welt, Strecken-,
 // Fahrzeug-, Verkehrs- und Regelversion) und demselben Seed kompatibel. Er hat keine Kollision und beeinflusst nichts.
 import * as THREE from 'three';
-import { TT, ttKey, ttSeed, fmtDelta } from './timetrial.js?v=20261221031050';
+import { TT, ttKey, ttSeed, fmtDelta } from './timetrial.js?v=20261221032839';
 
 export const REPLAY = { v: 1, hz: 20, maxSamples: 90 * 20 + 2, maxStep: 6, maxX: 12, maxChars: 60000 };
 const LOCAL_KEY = 'autobahn.ttghosts';      // neuer Schlüssel, bestehende Speicherstände bleiben unberührt

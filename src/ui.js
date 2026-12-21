@@ -1,50 +1,50 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261221031050';
-import { freeToday, countAd } from './ads.js?v=20261221031050';
-import { ACTIONS } from './scoring.js?v=20261221031050';
-import { CARS } from './garage.js?v=20261221031050';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261221031050';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261221031050';
-import { reducedMotion } from './prefs.js?v=20261221031050';
-import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached } from './mail.js?v=20261221031050';
-import { drawPlate } from './plates.js?v=20261221031050';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261221031050';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261221031050';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261221031050';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261221031050';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261221031050';
-import { PASS_PAINTS } from './optik.js?v=20261221031050';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261221031050';
-import { PLATE_FRAMES } from './plateframe.js?v=20261221031050';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261221031050';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261221031050';
-import * as P from './pass.js?v=20261221031050';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261221031050';
-import { createPassUI } from './passui.js?v=20261221031050';
-import { EVENTS } from './config.js?v=20261221031050';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261221031050';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261221031050';
-import { vehicleInfo } from './marken.js?v=20261221031050';
-import { createOptikUI } from './optikui.js?v=20261221031050';
-import { createGlowUI } from './glowui.js?v=20261221031050';
-import * as acc from './account.js?v=20261221031050';
-import { createShopUI, gem } from './shopui.js?v=20261221031050';
-import { refresh as shopRefresh } from './shop.js?v=20261221031050';
-import { rpc as rpcOnline } from './online.js?v=20261221031050';
-import { refreshMissions, claimable, dailyState } from './missions.js?v=20261221031050';
-import { createAufgaben } from './aufgaben.js?v=20261221031050';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261221031050';
-import { spend } from './coins.js?v=20261221031050';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261221031050';
-import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261221031050';
-import { TT, ttBest, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261221031050';
-import { loadOwnGhost } from './replay.js?v=20261221031050';
-import { masteryOf, MASTERY_KM } from './mastery.js?v=20261221031050';
-import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261221031050';
-import { loadModel } from './glbcar.js?v=20261221031050';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261221031050';
-import { ownedTitles } from './titles.js?v=20261221031050';
-import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261221031050';
+import { createCrashView } from './crashview.js?v=20261221032839';
+import { freeToday, countAd } from './ads.js?v=20261221032839';
+import { ACTIONS } from './scoring.js?v=20261221032839';
+import { CARS } from './garage.js?v=20261221032839';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261221032839';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261221032839';
+import { reducedMotion } from './prefs.js?v=20261221032839';
+import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached } from './mail.js?v=20261221032839';
+import { drawPlate } from './plates.js?v=20261221032839';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261221032839';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261221032839';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261221032839';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261221032839';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261221032839';
+import { PASS_PAINTS } from './optik.js?v=20261221032839';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261221032839';
+import { PLATE_FRAMES } from './plateframe.js?v=20261221032839';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261221032839';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261221032839';
+import * as P from './pass.js?v=20261221032839';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261221032839';
+import { createPassUI } from './passui.js?v=20261221032839';
+import { EVENTS } from './config.js?v=20261221032839';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261221032839';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261221032839';
+import { vehicleInfo } from './marken.js?v=20261221032839';
+import { createOptikUI } from './optikui.js?v=20261221032839';
+import { createGlowUI } from './glowui.js?v=20261221032839';
+import * as acc from './account.js?v=20261221032839';
+import { createShopUI, gem } from './shopui.js?v=20261221032839';
+import { refresh as shopRefresh } from './shop.js?v=20261221032839';
+import { rpc as rpcOnline } from './online.js?v=20261221032839';
+import { refreshMissions, claimable, dailyState } from './missions.js?v=20261221032839';
+import { createAufgaben } from './aufgaben.js?v=20261221032839';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261221032839';
+import { spend } from './coins.js?v=20261221032839';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261221032839';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261221032839';
+import { TT, ttBest, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261221032839';
+import { loadOwnGhost } from './replay.js?v=20261221032839';
+import { masteryOf, MASTERY_KM } from './mastery.js?v=20261221032839';
+import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261221032839';
+import { loadModel } from './glbcar.js?v=20261221032839';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261221032839';
+import { ownedTitles } from './titles.js?v=20261221032839';
+import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261221032839';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -790,14 +790,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function podiumHTML(rows) {
     if (!rows.length) return '';
     const place = (r, n) => {
-      if (!r) return `<div class="pdslot p${n} empty" aria-hidden="true"><div class="pdbase"><b>${n}</b></div></div>`;
+      if (!r) return `<div class="pdslot pd${n} empty" aria-hidden="true"><div class="pdbase"><b>${n}</b></div></div>`;
       const real = r.car && CARS.some((c) => c.key === r.car && c.model);
-      return `<button class="pdslot p${n}${r.me || (r.id && r.id === save.profile.driverId) ? ' me' : ''}" data-p="${esc(r.id || '')}" aria-label="Platz ${n}: ${esc(r.name)}, ${esc(String(r.val))}">
+      return `<button class="pdslot pd${n}${r.me || (r.id && r.id === save.profile.driverId) ? ' me' : ''}" data-p="${esc(r.id || '')}" aria-label="Platz ${n}: ${esc(r.name)}, ${esc(String(r.val))}">
           <div class="pdcar">${real ? `<img src="assets/cars/${esc(r.car)}.webp" alt="" loading="lazy" onerror="this.outerHTML=''">` : SIL}</div>
           <span class="pdname">${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<b>${esc(r.name)}</b></span><em>${r.val}</em>
           <div class="pdbase"><b>${n}</b></div></button>`;
     };
-    return `<div class="podium">${place(rows[1], 2)}${place(rows[0], 1)}${place(rows[2], 3)}</div>`;
+    return `<div class="lbpodium">${place(rows[1], 2)}${place(rows[0], 1)}${place(rows[2], 3)}</div>`;
   }
   // ---------- Fahrerprofil: Schaukasten, Bestwerte, Titel, Abzeichen (Punkt 42) ----------
   function badgeList() {
@@ -806,17 +806,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
   function badgesHTML() {
     const sel = (save.cosmetics?.badges || []).map((m) => badgeList().find((x) => x.r.metric === m)).filter(Boolean);
-    return sel.length ? `<div class="pbshow" aria-label="Abzeichen im Profil">${sel.map((x) => `<span class="pbadge t${x.tier}"><i>${AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</span>`).join('')}</div>` : '';
+    return sel.length ? `<div class="prbshow" aria-label="Abzeichen im Profil">${sel.map((x) => `<span class="prbadge t${x.tier}"><i>${AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</span>`).join('')}</div>` : '';
   }
   function badgePick() {
     const all = badgeList(), sel = save.cosmetics?.badges || [];
     if (!all.length) return '<p class="pnote">Noch kein Abzeichen. Erfolge schaltest du beim Fahren frei.</p>';
-    return all.map((x) => `<button class="pbadge pick t${x.tier}" data-badge="${x.r.metric}" aria-pressed="${sel.includes(x.r.metric)}"><i>${AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</button>`).join('');
+    return all.map((x) => `<button class="prbadge pick t${x.tier}" data-badge="${x.r.metric}" aria-pressed="${sel.includes(x.r.metric)}"><i>${AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</button>`).join('');
   }
   function titlesHTML() {
     const list = ownedTitles(save), eq = save.cosmetics?.title || '';
     if (!list.length) return '<p class="pnote">Titel gibt es im Battle Pass, ab Meisterschaftsstufe 5 und auf Erfolgsstufe V.</p>';
-    return `<button class="ptitle" data-title="" aria-pressed="${!eq}">Ohne Titel</button>` + list.map((t) => `<button class="ptitle" data-title="${esc(t.key)}" aria-pressed="${t.key === eq}">${esc(t.text)}<small>${t.src}</small></button>`).join('');
+    return `<button class="prtitle" data-title="" aria-pressed="${!eq}">Ohne Titel</button>` + list.map((t) => `<button class="prtitle" data-title="${esc(t.key)}" aria-pressed="${t.key === eq}">${esc(t.text)}<small>${t.src}</small></button>`).join('');
   }
   function showcaseHTML() {
     const k = save.cars.selected, c = CARS.find((x) => x.key === k), M = masteryOf(save, k);
@@ -1525,7 +1525,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         return `<div class="scroll wlist" role="radiogroup" aria-label="Strecke">${WORLD_IDS.map((id) => {
           const W = WORLDS[id], on = id === cur;
           return `<button class="wcard${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-world="${id}" style="background-image:url('assets/menus/welten/${id}.webp')">
-              <span class="wtx"><small>${W.region}</small><b>${W.title}</b><em>${W.landmarks}</em></span>
+              <span class="wpx"><small>${W.region}</small><b>${W.title}</b><em>${W.landmarks}</em></span>
               <i class="wck" aria-hidden="true">${on ? svg('check', 16) : svg('right', 22)}</i></button>`;
         }).join('')}</div>`;
       },
@@ -1800,9 +1800,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             <h3 class="th">Persönliche Bestwerte</h3>
             <div class="pbest">${bestCells()}</div>
             <h3 class="th">Titel</h3>
-            <div class="ptitles">${titlesHTML()}</div>
+            <div class="prtitles">${titlesHTML()}</div>
             <h3 class="th">Abzeichen im Profil <span class="thsub">– bis zu drei</span></h3>
-            <div class="pbadges">${badgePick()}</div>
+            <div class="prbadges">${badgePick()}</div>
             <h3 class="th">Banner &amp; Rahmen</h3>
             <div class="cosrow" data-kind="banner">${cosTiles('banner')}</div>
             <div class="cosrow" data-kind="frame">${cosTiles('frame')}</div>
@@ -1831,14 +1831,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         fillCard(body, plateOf(save));
         body.querySelector('#pach').addEventListener('click', () => { sound.play('tap', { gain: 0.4 }); open('erfolge'); });
         body.querySelector('#pfriends').addEventListener('click', () => { sound.play('tap', { gain: 0.4 }); close(); if (onDuel) onDuel(); });
-        body.querySelector('.ptitles').addEventListener('click', (e) => {
+        body.querySelector('.prtitles').addEventListener('click', (e) => {
           const b = e.target.closest('[data-title]');
           if (!b) return;
           save.cosmetics.title = b.dataset.title || null;
           writeSave(save); pushProfile(save).catch(() => {}); renderChip(); sound.play('tap', { gain: 0.5 });
           open('profil', { back: true });
         });
-        body.querySelector('.pbadges').addEventListener('click', (e) => {
+        body.querySelector('.prbadges').addEventListener('click', (e) => {
           const b = e.target.closest('[data-badge]');
           if (!b) return;
           const list = Array.isArray(save.cosmetics.badges) ? save.cosmetics.badges.slice() : [];

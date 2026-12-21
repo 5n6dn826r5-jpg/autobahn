@@ -2,19 +2,19 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
-import { walletHTML, paintWallets } from './wallet.js?v=20261221031050';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261221031050';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261221031050';
-import { loadModel } from './glbcar.js?v=20261221031050';
-import { CARS } from './garage.js?v=20261221031050';
-import { applyCustom } from './custom.js?v=20261221031050';
-import { customFor, selOf, writeSave } from './save.js?v=20261221031050';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261221031050';
-import { cleanSel } from './showroom.js?v=20261221031050';
-import { avatarMarkup } from './profile.js?v=20261221031050';
-import { framed, safeCos } from './cosmetics.js?v=20261221031050';
-import { WORLD_IDS, worldById } from './worlds.js?v=20261221031050';
-import { ttKey, fmtTime } from './timetrial.js?v=20261221031050';
+import { walletHTML, paintWallets } from './wallet.js?v=20261221032839';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261221032839';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261221032839';
+import { loadModel } from './glbcar.js?v=20261221032839';
+import { CARS } from './garage.js?v=20261221032839';
+import { applyCustom } from './custom.js?v=20261221032839';
+import { customFor, selOf, writeSave } from './save.js?v=20261221032839';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261221032839';
+import { cleanSel } from './showroom.js?v=20261221032839';
+import { avatarMarkup } from './profile.js?v=20261221032839';
+import { framed, safeCos } from './cosmetics.js?v=20261221032839';
+import { WORLD_IDS, worldById } from './worlds.js?v=20261221032839';
+import { ttKey, fmtTime } from './timetrial.js?v=20261221032839';
 
 const ROUNDS = 3, LOST_AFTER = 10000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -198,7 +198,7 @@ export function createDuel(h) {
     if (!acc.length) { panel('<p class="dmsg">Du hast noch keine Freunde. Füge zuerst jemanden über Namen oder Freundescode hinzu.</p><div class="dbtns wide"><button class="carbtn go" data-lobby>Freunde öffnen</button></div>', (el) => el.querySelector('[data-lobby]').addEventListener('click', () => openLobby())); return; }
     const wname = worldById(g.world).title;
     panel(`<div class="dscroll">
-        <p class="dsub"><b>${esc(wname)}</b> · ${fmtTime(g.time)}</p>
+        <p class="gsharesub"><b>${esc(wname)}</b> · ${fmtTime(g.time)}</p>
         <p class="dnote">Ausgewählte Freunde können gegen deine Fahrt antreten. Sie sehen nur Zeit und Fahrlinie. Du kannst die Freigabe jederzeit zurückziehen; nicht ausgewählte Freunde verlieren den Zugriff.</p>
         <ul class="dpick">${acc.map((f) => `<li><label>${av(f)}<span>${esc(f.name)}</span><input type="checkbox" value="${esc(f.id)}" ${shared.includes(f.id) ? 'checked' : ''}></label></li>`).join('')}</ul>
         <p class="dmsg" id="dmsg"></p>

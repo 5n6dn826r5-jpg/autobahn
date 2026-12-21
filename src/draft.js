@@ -3,7 +3,7 @@
 // eingeblendet (650 ms), dann +12 km/h für 1,5 s (nie über die Höchstgeschwindigkeit), danach 5 s Pause.
 // Pro Vordermann nur eine Auslösung. Keine Quelle: Gegenverkehr, Polizei, Geister. Kein Schub mit Nitro oder Superboost.
 // Die bisherige LKW-Windschattenwertung (traffic.js, Ereignis „windschatten“) bleibt davon unberührt.
-import { DRAFT } from './config.js?v=20261221031050';
+import { DRAFT } from './config.js?v=20261221032839';
 
 const kmh = (v) => v / 3.6;
 const sstep = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };

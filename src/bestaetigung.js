@@ -7,7 +7,7 @@
 // – Die Sitzung wird unter dem bisherigen Schlüssel für das Spiel übernommen, aber nie über die Anmeldung einer anderen
 //   Person geschrieben. Der Spielstand (autobahn.save) wird nicht angefasst; den Cloud-Abgleich macht das Spiel wie bisher.
 // – Die Ansicht bekommt nur { kind, verified, signedIn }: keine Tokens, keine E-Mail-Adresse.
-import { SB_URL, KEY, AUTH_KEY, sessionRecord } from './authcore.js?v=20261221031050';
+import { SB_URL, KEY, AUTH_KEY, sessionRecord } from './authcore.js?v=20261221032839';
 
 const SEEN = 'autobahn.bestaetigt';   // nur dieser Tab (sessionStorage): Kennung für Neuladen und Zurück, kein Token
 const LIMIT = 15000;                    // ms bis „Prüfung unterbrochen“
