@@ -2,21 +2,24 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
-import { walletHTML, paintWallets } from './wallet.js?v=20261220045847';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261220045847';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261220045847';
-import { loadModel } from './glbcar.js?v=20261220045847';
-import { CARS } from './garage.js?v=20261220045847';
-import { applyCustom } from './custom.js?v=20261220045847';
-import { customFor, selOf, writeSave } from './save.js?v=20261220045847';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261220045847';
-import { cleanSel } from './showroom.js?v=20261220045847';
-import { avatarMarkup } from './profile.js?v=20261220045847';
-import { framed, safeCos } from './cosmetics.js?v=20261220045847';
+import { walletHTML, paintWallets } from './wallet.js?v=20261221005648';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261221005648';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261221005648';
+import { loadModel } from './glbcar.js?v=20261221005648';
+import { CARS } from './garage.js?v=20261221005648';
+import { applyCustom } from './custom.js?v=20261221005648';
+import { customFor, selOf, writeSave } from './save.js?v=20261221005648';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261221005648';
+import { cleanSel } from './showroom.js?v=20261221005648';
+import { avatarMarkup } from './profile.js?v=20261221005648';
+import { framed, safeCos } from './cosmetics.js?v=20261221005648';
+import { WORLD_IDS, worldById } from './worlds.js?v=20261221005648';
+import { ttKey, fmtTime } from './timetrial.js?v=20261221005648';
 
 const ROUNDS = 3, LOST_AFTER = 10000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ERR = { profil: 'Leg zuerst ein Online-Profil an (Name).', mehrdeutig: 'Mehrere Spieler heißen so – nimm den Freundescode.', unbekannt: 'Kein Spieler gefunden.', selbst: 'Das bist du selbst.', schon: 'Schon befreundet oder angefragt.', zuviele: 'Zu viele offene Anfragen.', keinfreund: 'Nur Freunde können eingeladen werden.', abgelaufen: 'Die Einladung ist abgelaufen.' };
+const ERR = { profil: 'Leg zuerst ein Online-Profil an (Name).', mehrdeutig: 'Mehrere Spieler heißen so – nimm den Freundescode.', unbekannt: 'Kein Spieler gefunden.', selbst: 'Das bist du selbst.', schon: 'Schon befreundet oder angefragt.', zuviele: 'Zu viele offene Anfragen.', keinfreund: 'Nur Freunde können eingeladen werden.', abgelaufen: 'Die Einladung ist abgelaufen.', auth: 'Dein Online-Profil ist auf diesem Gerät nicht angemeldet.', keinebestzeit: 'Auf dem Server liegt eine andere Bestzeit – fahr die Zeit noch einmal und teile dann.', daten: 'Die Aufzeichnung ist beschädigt oder zu groß.' };
+const MISSING = 'Diese Funktion ist auf dem Server noch nicht eingerichtet (Migration ausstehend).';
 
 // ---------------------------------------------------------------- Realtime (Phoenix-Protokoll, nur Broadcast)
 class Channel {
@@ -88,8 +91,9 @@ export function createDuel(h) {
         <div class="dlists">
         ${inc.length ? `<h3 class="th">Anfragen</h3><ul class="dgrid">${inc.map((f) => tile(f, `<span class="dbtns"><button class="dsmall go" data-acc="${esc(f.id)}">Annehmen</button><button class="dsmall" data-dec="${esc(f.id)}">Nein</button></span>`)).join('')}</ul>` : ''}
         <h3 class="th">Freunde <span class="thsub">– zum Einladen antippen</span></h3>
-        <ul class="dgrid">${acc.length ? acc.map((f) => tile(f, `<button class="dsmall dx" data-rem="${esc(f.id)}" aria-label="${esc(f.name)} entfernen">✕</button>`, `data-inv="${esc(f.id)}" role="button" tabindex="0" aria-label="${esc(f.name)} einladen"`)).join('') : '<li class="empty">Noch keine Freunde – füge jemanden über Namen oder Code hinzu.</li>'}</ul>
+        <ul class="dgrid">${acc.length ? acc.map((f) => tile(f, `<button class="dsmall dx" data-rem="${esc(f.id)}" aria-label="${esc(f.name)} entfernen">✕</button><button class="dsmall dcmp" data-cmp="${esc(f.id)}" aria-label="Mit ${esc(f.name)} vergleichen">Vergleich</button>`, `data-inv="${esc(f.id)}" role="button" tabindex="0" aria-label="${esc(f.name)} einladen"`)).join('') : '<li class="empty">Noch keine Freunde – füge jemanden über Namen oder Code hinzu.</li>'}</ul>
         ${out.length ? `<h3 class="th">Gesendet</h3><ul class="dgrid">${out.map((f) => tile(f, '<span class="dwait">wartet auf Antwort</span>')).join('')}</ul>` : ''}
+        <div id="dshared"></div>
         </div>
         <p class="dnote">3 Runden · beide fahren gleichzeitig mit demselben Verkehr · wer zuerst crasht, verliert die Runde · ohne Polizei und Kontrollverlust</p>
       </div></div>`;
@@ -120,14 +124,98 @@ export function createDuel(h) {
     el.querySelector('#dadd').addEventListener('click', add);
     el.querySelector('#dq').addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
     el.querySelector('.dlists').addEventListener('click', async (e) => {
-      const b = e.target.closest('button[data-acc],button[data-dec],button[data-rem],[data-inv]');
+      const b = e.target.closest('button[data-acc],button[data-dec],button[data-rem],button[data-cmp],[data-inv]');
       if (!b) return;
       h.sound.play('tap', { gain: 0.5 });
+      if (b.dataset.cmp) return openCompare(friends.find((f) => f.id === b.dataset.cmp));
       if (b.dataset.inv) return invite(friends.find((f) => f.id === b.dataset.inv));
       if (b.dataset.rem && !b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Sicher?'; return; }
       const action = b.dataset.acc ? 'accept' : b.dataset.dec ? 'decline' : 'remove';
-      try { await rpc('autobahn_friend_set', { ...auth(), p_other: b.dataset.acc || b.dataset.dec || b.dataset.rem, p_action: action }); } catch { /* nächste Liste zeigt den Stand */ }
-      openLobby(action === 'accept' ? 'Freund hinzugefügt.' : '');
+      try { await rpc('autobahn_friend_set', { ...auth(), p_other: b.dataset.acc || b.dataset.dec || b.dataset.rem, p_action: action }); } catch { msg('Gerade keine Verbindung – bitte noch einmal versuchen.'); return; }
+      openLobby({ accept: 'Freund hinzugefügt.', decline: 'Anfrage abgelehnt.', remove: 'Freund entfernt. Geteilte Geister sind für euch beide nicht mehr sichtbar.' }[action]);
+    });
+    loadShared(el);
+  }
+
+  // ---------------------------------------------------------------- Vergleich je Modus und Strecke (Punkt 32)
+  async function openCompare(f) {
+    if (!f) return;
+    show(`<div class="dpanel"><div class="dhead"><h2>Vergleich</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div><p class="dmsg">Lädt …</p></div>`);
+    let r;
+    try { r = await rpc('autobahn_friend_compare', { ...auth(), p_other: f.id }); } catch (e) {
+      show(`<div class="dpanel"><div class="dhead"><h2>Vergleich</h2><button class="dclose" data-x>✕</button></div><p class="dmsg">${e.status === 404 ? MISSING : 'Gerade keine Verbindung.'}</p><button class="dsmall" data-back>Zurück</button></div>`, (el) => el.querySelector('[data-back]').addEventListener('click', () => openLobby()));
+      return;
+    }
+    if (!r || !r.ok) { openLobby(ERR[r && r.err] || 'Vergleich nicht möglich.'); return; }
+    const A = r.me || {}, B = r.friend || {};
+    const row = (label, a, b, fmt, lowWins = false) => {
+      const has = (v) => v !== null && v !== undefined && v > 0;
+      const win = has(a) && has(b) ? (lowWins ? (a < b ? 'a' : b < a ? 'b' : '') : (a > b ? 'a' : b > a ? 'b' : '')) : has(a) ? 'a' : has(b) ? 'b' : '';
+      return `<tr><th scope="row">${label}</th><td class="${win === 'a' ? 'lead' : ''}">${has(a) ? fmt(a) : '–'}</td><td class="${win === 'b' ? 'lead' : ''}">${has(b) ? fmt(b) : '–'}</td></tr>`;
+    };
+    const pts = (v) => Number(v).toLocaleString('de-DE');
+    const tt = WORLD_IDS.map((id) => worldById(id)).map((w) => row(w.title, A.tt?.[ttKey(w.id)], B.tt?.[ttKey(w.id)], (ms) => fmtTime(ms / 1000), true)).join('');
+    show(`<div class="dpanel"><div class="dhead"><h2>Du gegen ${esc(B.name || f.name)}</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>
+      <div class="dscroll">
+        <table class="dcmpt"><thead><tr><th></th><th scope="col">Du</th><th scope="col">${esc(B.name || f.name)}</th></tr></thead>
+          <tbody><tr class="sec"><th colspan="3">Rekorde je Modus</th></tr>
+          ${row('Klassisch', A.best, B.best, pts)}${row('Geisterfahrer', A.gbest, B.gbest, pts)}
+          <tr class="sec"><th colspan="3">Zeitrennen je Strecke</th></tr>${tt}</tbody></table>
+        <p class="dnote">Zeiten zählen nur mit gleicher Strecken-, Fahrzeug- und Regelversion. Ein Strich heißt: noch keine gemeldete Zeit.</p>
+        <div class="dbtns wide"><button class="carbtn go" data-inv>1v1 einladen</button><button class="dsmall" data-back>Zurück</button></div>
+      </div></div>`, (el) => {
+      el.querySelector('[data-inv]').addEventListener('click', () => invite(f));
+      el.querySelector('[data-back]').addEventListener('click', () => openLobby());
+    });
+  }
+
+  // ---------------------------------------------------------------- Geteilte Zeitrennen-Geister (Punkt 33)
+  async function loadShared(el) {
+    const box = el.querySelector('#dshared');
+    if (!box) return;
+    let mine;
+    try { mine = await rpc('autobahn_ghost_mine', auth()); } catch { return; }   // ohne Migration: Bereich bleibt leer
+    if (!Array.isArray(mine) || !mine.length || !box.isConnected) return;
+    const wname = (key) => { const id = WORLD_IDS.find((w) => ttKey(w) === key); return id ? worldById(id).title : key.split('|')[0]; };
+    box.innerHTML = `<h3 class="th">Geteilte Zeitrennen <span class="thsub">– nur ausgewählte Freunde sehen sie</span></h3>
+      <ul class="dshl">${mine.map((g) => `<li><span><b>${esc(wname(g.key))}</b><small>${fmtTime(g.time / 1000)} · an ${g.to.length} ${g.to.length === 1 ? 'Freund' : 'Freunde'}</small></span><button class="dsmall" data-unshare="${esc(g.key)}">Zurückziehen</button></li>`).join('')}</ul>`;
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-unshare]');
+      if (!b) return;
+      if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Löschen?'; return; }
+      try { const r = await rpc('autobahn_ghost_revoke', { ...auth(), p_key: b.dataset.unshare, p_viewer: null }); openLobby(r && r.ok ? 'Geist gelöscht. Niemand kann ihn mehr laden.' : 'Hat nicht geklappt.'); } catch { openLobby('Gerade keine Verbindung.'); }
+    });
+  }
+  /** Bestzeit-Geist bewusst an ausgewählte Freunde senden (aufgerufen von der Ergebniskarte oder der Startseite) */
+  async function shareGhost(g) {
+    const panel = (body, bind) => show(`<div class="dpanel"><div class="dhead"><h2>Geist teilen</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>${body}</div>`, bind);
+    if (!save.profile.name || !save.profile.token) { panel(`<p class="dmsg">${ERR.profil}</p>`); return; }
+    panel('<p class="dmsg">Lädt …</p>');
+    let shared = [];
+    try { await loadFriends(); } catch (e) { panel(`<p class="dmsg">${e.status === 404 ? MISSING : 'Gerade keine Verbindung.'}</p>`); return; }
+    try { const mine = await rpc('autobahn_ghost_mine', auth()); const m = Array.isArray(mine) && mine.find((x) => x.key === g.key); if (m) shared = m.to; } catch { /* Vorauswahl leer */ }
+    const acc = friends.filter((f) => f.status === 'accepted');
+    if (!acc.length) { panel('<p class="dmsg">Du hast noch keine Freunde. Füge zuerst jemanden über Namen oder Freundescode hinzu.</p><div class="dbtns wide"><button class="carbtn go" data-lobby>Freunde öffnen</button></div>', (el) => el.querySelector('[data-lobby]').addEventListener('click', () => openLobby())); return; }
+    const wname = worldById(g.world).title;
+    panel(`<div class="dscroll">
+        <p class="dsub"><b>${esc(wname)}</b> · ${fmtTime(g.time)}</p>
+        <p class="dnote">Ausgewählte Freunde können gegen deine Fahrt antreten. Sie sehen nur Zeit und Fahrlinie. Du kannst die Freigabe jederzeit zurückziehen; nicht ausgewählte Freunde verlieren den Zugriff.</p>
+        <ul class="dpick">${acc.map((f) => `<li><label>${av(f)}<span>${esc(f.name)}</span><input type="checkbox" value="${esc(f.id)}" ${shared.includes(f.id) ? 'checked' : ''}></label></li>`).join('')}</ul>
+        <p class="dmsg" id="dmsg"></p>
+        <div class="dbtns wide"><button class="carbtn go" data-send>Senden</button><button class="dsmall" data-x>Abbrechen</button></div>
+      </div>`, (el) => {
+      el.querySelector('[data-send]').addEventListener('click', async (e) => {
+        const b = e.currentTarget, to = [...el.querySelectorAll('.dpick input:checked')].map((i) => i.value), msg = (t) => { el.querySelector('#dmsg').textContent = t; };
+        b.disabled = true; msg('Wird gesendet …');
+        try {
+          const ms = Math.round(g.time * 1000), splits = g.splits.map((t) => Math.round(t * 1000)); splits[splits.length - 1] = ms;
+          const s1 = await rpc('autobahn_tt_submit', { ...auth(), p_key: g.key, p_time_ms: ms, p_splits: splits });
+          if (!s1 || !s1.ok) { msg(ERR[s1 && s1.err] || 'Zeit wurde nicht angenommen.'); b.disabled = false; return; }
+          const r = await rpc('autobahn_ghost_publish', { ...auth(), p_key: g.key, p_time_ms: ms, p_data: g.data, p_to: to });
+          if (!r || !r.ok) { msg(ERR[r && r.err] || 'Teilen hat nicht geklappt.'); b.disabled = false; return; }
+          panel(`<p class="dmsg">${r.shared ? `Geteilt mit ${r.shared} ${r.shared === 1 ? 'Freund' : 'Freunden'}.` : 'Freigabe für alle Freunde zurückgezogen.'}</p><div class="dbtns wide"><button class="carbtn go" data-x>Fertig</button></div>`);
+        } catch (err) { msg(err.status === 404 ? MISSING : 'Gerade keine Verbindung – bitte noch einmal versuchen.'); b.disabled = false; }
+      });
     });
   }
 
@@ -380,5 +468,5 @@ export function createDuel(h) {
   setTimeout(async () => { if (save.profile.token && navigator.onLine) { try { await loadFriends(); } catch { /* egal */ } startPolling(); } }, 4000);
   window.addEventListener('pagehide', () => { if (M) M.ch.send('bye', {}); });
 
-  return { openLobby, closeUi, frame, onRunEnd, active: () => !!M && (M.phase === 'run' || M.phase === 'count' || M.phase === 'end'), get match() { return M; } };
+  return { openLobby, closeUi, frame, onRunEnd, shareGhost, openCompare, active: () => !!M && (M.phase === 'run' || M.phase === 'count' || M.phase === 'end'), get match() { return M; } };
 }

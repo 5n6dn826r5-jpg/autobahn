@@ -1,46 +1,47 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261220045847';
-import { freeToday, countAd } from './ads.js?v=20261220045847';
-import { ACTIONS } from './scoring.js?v=20261220045847';
-import { CARS } from './garage.js?v=20261220045847';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261220045847';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261220045847';
-import { drawPlate } from './plates.js?v=20261220045847';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261220045847';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261220045847';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261220045847';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261220045847';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261220045847';
-import { PASS_PAINTS } from './optik.js?v=20261220045847';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261220045847';
-import { PLATE_FRAMES } from './plateframe.js?v=20261220045847';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261220045847';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261220045847';
-import * as P from './pass.js?v=20261220045847';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261220045847';
-import { createPassUI } from './passui.js?v=20261220045847';
-import { EVENTS } from './config.js?v=20261220045847';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261220045847';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261220045847';
-import { vehicleInfo } from './marken.js?v=20261220045847';
-import { createOptikUI } from './optikui.js?v=20261220045847';
-import { createGlowUI } from './glowui.js?v=20261220045847';
-import * as acc from './account.js?v=20261220045847';
-import { createShopUI, gem } from './shopui.js?v=20261220045847';
-import { refresh as shopRefresh } from './shop.js?v=20261220045847';
-import { rpc as rpcOnline } from './online.js?v=20261220045847';
-import { refreshMissions, claimable, dailyState } from './missions.js?v=20261220045847';
-import { createAufgaben } from './aufgaben.js?v=20261220045847';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261220045847';
-import { spend } from './coins.js?v=20261220045847';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261220045847';
-import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261220045847';
-import { TT, ttBest, fmtTime } from './timetrial.js?v=20261220045847';
-import { masteryOf, MASTERY_KM } from './mastery.js?v=20261220045847';
-import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261220045847';
-import { loadModel } from './glbcar.js?v=20261220045847';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261220045847';
-import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261220045847';
+import { createCrashView } from './crashview.js?v=20261221005648';
+import { freeToday, countAd } from './ads.js?v=20261221005648';
+import { ACTIONS } from './scoring.js?v=20261221005648';
+import { CARS } from './garage.js?v=20261221005648';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261221005648';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261221005648';
+import { drawPlate } from './plates.js?v=20261221005648';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261221005648';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261221005648';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261221005648';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261221005648';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261221005648';
+import { PASS_PAINTS } from './optik.js?v=20261221005648';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261221005648';
+import { PLATE_FRAMES } from './plateframe.js?v=20261221005648';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261221005648';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261221005648';
+import * as P from './pass.js?v=20261221005648';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261221005648';
+import { createPassUI } from './passui.js?v=20261221005648';
+import { EVENTS } from './config.js?v=20261221005648';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261221005648';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261221005648';
+import { vehicleInfo } from './marken.js?v=20261221005648';
+import { createOptikUI } from './optikui.js?v=20261221005648';
+import { createGlowUI } from './glowui.js?v=20261221005648';
+import * as acc from './account.js?v=20261221005648';
+import { createShopUI, gem } from './shopui.js?v=20261221005648';
+import { refresh as shopRefresh } from './shop.js?v=20261221005648';
+import { rpc as rpcOnline } from './online.js?v=20261221005648';
+import { refreshMissions, claimable, dailyState } from './missions.js?v=20261221005648';
+import { createAufgaben } from './aufgaben.js?v=20261221005648';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261221005648';
+import { spend } from './coins.js?v=20261221005648';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261221005648';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261221005648';
+import { TT, ttBest, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261221005648';
+import { loadOwnGhost } from './replay.js?v=20261221005648';
+import { masteryOf, MASTERY_KM } from './mastery.js?v=20261221005648';
+import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261221005648';
+import { loadModel } from './glbcar.js?v=20261221005648';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261221005648';
+import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261221005648';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -93,7 +94,7 @@ export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class
 // iPhone-App (Capacitor-Hülle): keine angekündigten, noch nicht nutzbaren Funktionen (Apple 2.1), kein Freischalten per Code (3.1.1)
 const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onTimeTrial, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onTimeTrial, onShareGhost, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -194,6 +195,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   $('#title').appendChild(worldPill);
   worldPill.addEventListener('click', (e) => { e.stopPropagation(); if (!$('#title').classList.contains('show')) return; sound.play('tap', { gain: 0.35 }); open('welten'); });
   let worldBack = false;      // Streckenwahl aus der Zeitrennen-Seite geöffnet
+  let ttChoice = null;        // gewählter Geist im Zeitrennen ({ kind: 'own'|'friend', id, name, key }) – nur für diese Sitzung
   function showWorld() {
     const W = worldById(save.world);
     worldPill.querySelector('b').textContent = W.title;
@@ -1511,7 +1513,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     zeitrennen: {
       title: 'Zeitrennen',
       body() {
-        const W = worldById(save.world), bt = ttBest(save, W.id), car = CARS.find((c) => c.key === TT.loaner);
+        const W = worldById(save.world), bt = ttBest(save, W.id), car = CARS.find((c) => c.key === TT.loaner), own = !!loadOwnGhost(ttKey(W.id));
         const steps = Array.from({ length: TT.gates + 1 }, (_, i) => `<li class="${i === TT.gates ? 'fin' : ''}">${i === TT.gates ? svg('flag', 16) : PINS}<span>${i + 1} km</span></li>`).join('');
         return `<div class="scroll ttprep">
             <div class="tthero" style="background-image:url('assets/menus/welten/${W.id}.webp')"><small>${W.region} / ${TT.lengthM / 1000} km</small><b>${W.title}<i>.</i></b></div>
@@ -1521,17 +1523,59 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             <div class="ttrow"><span class="ttico">${svg('garage', 20)}</span><span><b>${car ? car.name : 'Leihwagen'}</b><small>Einheitswagen · Serie</small></span><strong>${car ? car.vmax : ''} km/h</strong></div>
             <div class="ttrow"><span class="ttico gold">${svg('liste', 20)}</span><span><b>Deine Bestzeit</b><small>Ohne Rettung oder Verbrauchsitems</small></span><strong>${bt ? fmtTime(bt.time) : '–'}</strong></div>
             <button class="ttrow ttlink" data-tw><span class="ttico">${PIN_ICON}</span><span><b>Strecke wechseln</b><small>${W.title}</small></span>${svg('right', 20)}</button>
+            <h3 class="ttsub">Gegner</h3>
+            <div class="ttghosts" role="radiogroup" aria-label="Gegner im Zeitrennen">
+              <button class="ttrow ttopt" role="radio" data-g="none"><span class="ttico">${svg('clock', 20)}</span><span><b>Ohne Geist</b><small>Allein gegen die Uhr</small></span><i class="ttradio"></i></button>
+              ${own ? `<button class="ttrow ttopt" role="radio" data-g="own"><span class="ttico cyan">${svg('car', 20)}</span><span><b>Deine Bestzeit</b><small>Fährt als Geist mit</small></span><strong>${bt ? fmtTime(bt.time) : ''}</strong><i class="ttradio"></i></button>` : ''}
+              <div id="ttfr">${save.profile.token && save.profile.name ? '<p class="ttwait">Geteilte Fahrten von Freunden werden geladen …</p>' : '<p class="ttwait">Mit Online-Profil können Freunde dir Fahrten als Geist schicken.</p>'}</div>
+            </div>
+            ${own && save.profile.token && save.profile.name ? `<button class="ttrow ttlink" data-share><span class="ttico">${svg('profile', 20)}</span><span><b>Bestzeit an Freunde senden</b><small>Du wählst, wer sie sehen darf</small></span>${svg('right', 20)}</button>` : ''}
             <button class="ttstart" data-tt>Zeitrennen starten</button>
           </div>`;
       },
       bind(body) {
         body.querySelector('[data-tw]').addEventListener('click', () => { sound.play('tap', { gain: 0.4 }); worldBack = true; open('welten'); });
+        const W = worldById(save.world), key = ttKey(W.id), group = body.querySelector('.ttghosts'), bt = ttBest(save, W.id);
+        if (ttChoice && ttChoice.key !== key) ttChoice = null;                       // Geist gehört zu einer anderen Strecke
+        const mark = () => group.querySelectorAll('.ttopt').forEach((o) => {
+          const on = ttChoice ? (o.dataset.g === ttChoice.kind && (o.dataset.g !== 'friend' || o.dataset.id === ttChoice.id)) : o.dataset.g === 'none';
+          o.setAttribute('aria-checked', String(on));
+        });
+        group.addEventListener('click', (e) => {
+          const o = e.target.closest('.ttopt');
+          if (!o) return;
+          sound.play('tap', { gain: 0.4 });
+          ttChoice = o.dataset.g === 'none' ? null : { kind: o.dataset.g, id: o.dataset.id || null, name: o.dataset.name || null, key };
+          mark();
+        });
+        mark();
+        // Geteilte Fahrten von Freunden: Liste nur für diese Konfiguration; Fehler blockieren die Fahrt nie
+        const fr = body.querySelector('#ttfr');
+        if (save.profile.token && save.profile.name) {
+          const late = new Promise((_, rej) => setTimeout(() => rej(new Error('zeit')), 4000));
+          Promise.race([rpcOnline('autobahn_ghost_list', { p_player: save.profile.pid, p_secret: save.profile.token, p_key: key }), late]).then((list) => {
+            if (!fr.isConnected) return;
+            list = Array.isArray(list) ? list : [];
+            if (!list.length) { fr.innerHTML = '<p class="ttwait">Noch keine geteilte Fahrt eines Freundes auf dieser Strecke.</p>'; return; }
+            fr.innerHTML = list.map((g) => {
+              const t = g.time / 1000, d = bt ? t - bt.time : null, nm = (g.by && g.by.name) || 'Freund';
+              return `<button class="ttrow ttopt" role="radio" data-g="friend" data-id="${esc(g.id)}" data-name="${esc(nm)}"><span class="ttico cyan">${svg('profile', 20)}</span><span><b>${esc(nm)}</b><small>${d === null ? 'Geteilte Fahrt' : `${fmtDelta(d)} zu deiner Bestzeit`}</small></span><strong>${fmtTime(t)}</strong><i class="ttradio"></i></button>`;
+            }).join('');
+            mark();
+          }).catch((e) => {
+            if (!fr.isConnected) return;
+            fr.innerHTML = `<p class="ttwait">${e && e.status === 404 ? 'Geteilte Fahrten sind auf dem Server noch nicht eingerichtet.' : 'Geteilte Fahrten gerade nicht erreichbar. Du kannst trotzdem fahren.'}</p>`;
+            if (ttChoice && ttChoice.kind === 'friend') { ttChoice = null; mark(); }
+          });
+        }
+        const sh = body.querySelector('[data-share]');
+        if (sh) sh.addEventListener('click', () => { sound.play('tap', { gain: 0.4 }); if (onShareGhost) onShareGhost(W.id); });
         body.querySelector('[data-tt]').addEventListener('click', (e) => {
           const b = e.currentTarget;
           if (b.disabled) return;
           sound.play('tap', { gain: 0.7 });
-          b.disabled = true; b.textContent = 'Leihwagen lädt …';      // Modell wird vor dem Start geladen (höchstens 6 s)
-          if (onTimeTrial) onTimeTrial();
+          b.disabled = true; b.textContent = ttChoice ? 'Leihwagen und Geist laden …' : 'Leihwagen lädt …';      // höchstens 6 s
+          if (onTimeTrial) onTimeTrial(ttChoice);
         });
       },
     },

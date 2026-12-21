@@ -2,9 +2,9 @@
 // oder Anzahl eindeutiger IDs); neue Zähler (Windschattenschübe, Baustellen, Tore, Zeitrennen, Geisterfahrer-Meter,
 // Welten) beginnen bei 0. Freigeschaltete Stufen bleiben dauerhaft (auch über Saisonwechsel). Keine Münzen oder Diamanten.
 // save.achv = { v, m: { Zähler }, worldM: { Welt: Meter }, got: { id: Zeit }, lastRun }
-import { ACHV_ROWS, ACHV_VERSION } from './erfolge-data.js?v=20261220045847';
-import { masteryOf } from './mastery.js?v=20261220045847';
-import { WORLD_IDS } from './worlds.js?v=20261220045847';
+import { ACHV_ROWS, ACHV_VERSION } from './erfolge-data.js?v=20261221005648';
+import { masteryOf } from './mastery.js?v=20261221005648';
+import { WORLD_IDS } from './worlds.js?v=20261221005648';
 
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 export const CATEGORIES = ['Strecke', 'Können', 'Sammlung'];
@@ -76,12 +76,13 @@ export function evaluateAchv(save) {
   return out;
 }
 /** Zähler einer gewerteten Fahrt einmal buchen (runId schützt vor doppelter Buchung) */
-export function bookRun(save, { runId, world, meters, ghost }) {
+export function bookRun(save, { runId, world, meters, ghost, replay }) {
   const a = initAchv(save);
   if (!runId || a.lastRun === runId) return false;
   a.lastRun = runId;
   if (world && meters > 0) a.worldM[world] = (a.worldM[world] || 0) + meters;
   if (ghost && meters > 0) a.m.wrongway += meters;
+  if (replay) a.m.ghost += 1;   // gegen einen geteilten oder eigenen Geist beendetes Zeitrennen
   return true;
 }
 export function bump(save, key, n = 1) { const a = initAchv(save); a.m[key] = (a.m[key] || 0) + n; }

@@ -1,69 +1,70 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { walletHTML, paintWallets } from './wallet.js?v=20261220045847';
-import { needsSetup, ensureIdentity } from './profile.js?v=20261220045847';
+import { walletHTML, paintWallets } from './wallet.js?v=20261221005648';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261221005648';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, kmh, paceKmh } from './config.js?v=20261220045847';
-import { createAds } from './ads.js?v=20261220045847';
-import { startCoins, book, earn as earnCoins } from './coins.js?v=20261220045847';
-import { vfOf } from './ghost.js?v=20261220045847';
-import { createWorld, laneX } from './world.js?v=20261220045847';
-import { OppTraffic } from './decor.js?v=20261220045847';
-import { Player } from './player.js?v=20261220045847';
-import { Traffic } from './traffic.js?v=20261220045847';
-import { ChaseCamera } from './camera.js?v=20261220045847';
-import { createInput } from './input.js?v=20261220045847';
-import { Features } from './features.js?v=20261220045847';
-import { Score } from './scoring.js?v=20261220045847';
-import { Police } from './police.js?v=20261220045847';
-import { Particles } from './particles.js?v=20261220045847';
-import { damageCar, repairCar } from './damage.js?v=20261220045847';
-import { RAIL_INNER } from './world.js?v=20261220045847';
-import { loadSignFont, setSignAniso, setSignColor } from './signs.js?v=20261220045847';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261220045847';
-import { createAdmin } from './admin.js?v=20261220045847';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261220045847';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel } from './cars.js?v=20261220045847';
-import { ShoulderEvents } from './shoulder.js?v=20261220045847';
-import { Kontrollverlust } from './kontrolle.js?v=20261220045847';
-import { loadModel } from './glbcar.js?v=20261220045847';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261220045847';
-import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261220045847';
-import { finishRun, refreshMissions } from './missions.js?v=20261220045847';
-import { createTutorial } from './tutorial.js?v=20261220045847';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, kmh, paceKmh } from './config.js?v=20261221005648';
+import { createAds } from './ads.js?v=20261221005648';
+import { startCoins, book, earn as earnCoins } from './coins.js?v=20261221005648';
+import { vfOf } from './ghost.js?v=20261221005648';
+import { createWorld, laneX } from './world.js?v=20261221005648';
+import { OppTraffic } from './decor.js?v=20261221005648';
+import { Player } from './player.js?v=20261221005648';
+import { Traffic } from './traffic.js?v=20261221005648';
+import { ChaseCamera } from './camera.js?v=20261221005648';
+import { createInput } from './input.js?v=20261221005648';
+import { Features } from './features.js?v=20261221005648';
+import { Score } from './scoring.js?v=20261221005648';
+import { Police } from './police.js?v=20261221005648';
+import { Particles } from './particles.js?v=20261221005648';
+import { damageCar, repairCar } from './damage.js?v=20261221005648';
+import { RAIL_INNER } from './world.js?v=20261221005648';
+import { loadSignFont, setSignAniso, setSignColor } from './signs.js?v=20261221005648';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261221005648';
+import { createAdmin } from './admin.js?v=20261221005648';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261221005648';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel, buildCar } from './cars.js?v=20261221005648';
+import { ShoulderEvents } from './shoulder.js?v=20261221005648';
+import { Kontrollverlust } from './kontrolle.js?v=20261221005648';
+import { loadModel } from './glbcar.js?v=20261221005648';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261221005648';
+import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261221005648';
+import { finishRun, refreshMissions } from './missions.js?v=20261221005648';
+import { createTutorial } from './tutorial.js?v=20261221005648';
 let tut = null;                     // Tutorial (tutorial.js), wird unten angelegt
-import { createRivals, hasReady } from './rivals.js?v=20261220045847';
-import { createRivalsUI } from './rivals-ui.js?v=20261220045847';
+import { createRivals, hasReady } from './rivals.js?v=20261221005648';
+import { createRivalsUI } from './rivals-ui.js?v=20261221005648';
 let rv = null, rvUI = null;         // Rivalen (rivals.js), werden unten angelegt
 let race = null;                    // laufendes Rivalen-Rennen { r, rev, prevMode }
 let rvSlow = { s: 1, t: 0 };        // Zeitlupe beim Zieleinlauf
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts } from './online.js?v=20261220045847';
-import { syncShowroom } from './showroom.js?v=20261220045847';
-import { hornSound } from './custom.js?v=20261220045847';
-import { createDriveFx } from './drivefx.js?v=20261220045847';
-import { createDelivery } from './delivery.js?v=20261220045847';
-import { tickUnderglow } from './underglow.js?v=20261220045847';
-import { Tacho } from './tacho.js?v=20261220045847';
-import { EventDirector, mulberry32 } from './events.js?v=20261220045847';
-import { createDuel } from './duel.js?v=20261220045847';
-import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261220045847';
-import { Weather } from './weather.js?v=20261220045847';
-import { createUI } from './ui.js?v=20261220045847';
-import { initAccount } from './account.js?v=20261220045847';
-import { initShop, refresh as shopRefresh } from './shop.js?v=20261220045847';
-import { TrackBonus } from './streckenboni.js?v=20261220045847';
-import { seasonInfo } from './pass.js?v=20261220045847';
-import { PASS } from './pass-config.js?v=20261220045847';
-import { Overlay } from './overlay.js?v=20261220045847';
-import { Skidmarks } from './skidmarks.js?v=20261220045847';
-import { Garage, carByKey } from './garage.js?v=20261220045847';
-import { Sound } from './audio.js?v=20261220045847';
-import { Music } from './music.js?v=20261220045847';
-import { Landscape } from './landscape.js?v=20261220045847';
-import { worldById } from './worlds.js?v=20261220045847';
-import { Draft } from './draft.js?v=20261220045847';
-import { initMastery, masteryAfterRun } from './mastery.js?v=20261220045847';
-import { initAchv, evaluateAchv, bookRun, bump, achvLines } from './achievements.js?v=20261220045847';
-import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult } from './timetrial.js?v=20261220045847';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts, rpc as onlineRpc } from './online.js?v=20261221005648';
+import { syncShowroom } from './showroom.js?v=20261221005648';
+import { hornSound } from './custom.js?v=20261221005648';
+import { createDriveFx } from './drivefx.js?v=20261221005648';
+import { createDelivery } from './delivery.js?v=20261221005648';
+import { tickUnderglow } from './underglow.js?v=20261221005648';
+import { Tacho } from './tacho.js?v=20261221005648';
+import { EventDirector, mulberry32 } from './events.js?v=20261221005648';
+import { createDuel } from './duel.js?v=20261221005648';
+import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261221005648';
+import { Weather } from './weather.js?v=20261221005648';
+import { createUI } from './ui.js?v=20261221005648';
+import { initAccount } from './account.js?v=20261221005648';
+import { initShop, refresh as shopRefresh } from './shop.js?v=20261221005648';
+import { TrackBonus } from './streckenboni.js?v=20261221005648';
+import { seasonInfo } from './pass.js?v=20261221005648';
+import { PASS } from './pass-config.js?v=20261221005648';
+import { Overlay } from './overlay.js?v=20261221005648';
+import { Skidmarks } from './skidmarks.js?v=20261221005648';
+import { Garage, carByKey } from './garage.js?v=20261221005648';
+import { Sound } from './audio.js?v=20261221005648';
+import { Music } from './music.js?v=20261221005648';
+import { Landscape } from './landscape.js?v=20261221005648';
+import { worldById } from './worlds.js?v=20261221005648';
+import { Draft } from './draft.js?v=20261221005648';
+import { initMastery, masteryAfterRun } from './mastery.js?v=20261221005648';
+import { initAchv, evaluateAchv, bookRun, bump, achvLines } from './achievements.js?v=20261221005648';
+import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult, ttKey } from './timetrial.js?v=20261221005648';
+import { Recorder, ReplayGhost, decodeRec, validateRec, encodeRec, storeOwnGhost, loadOwnGhost } from './replay.js?v=20261221005648';
 
 // iPhone als App (Home-Bildschirm oder iOS-App): 100dvh passt dort nicht. Die Höhe kommt aus der echten Ansicht (innerHeight).
 // iOS-Fehler: Oft endet die Ansicht ~59 px über dem Bildschirmrand, darunter liegt ein Streifen, den keine Seite nutzen kann.
@@ -160,6 +161,8 @@ const traffic = new Traffic(scene);
 const draft = new Draft();
 const ttGates = new TrialGates(scene);
 let ttHud = null;              // Anzeige des Zeitrennens (wird bei der ersten Zeitfahrt angelegt)
+let ttRec = null, ttGhost = null;   // Aufzeichnung der laufenden Zeitfahrt und gewählter Geist (replay.js)
+const ttGhostEl = document.createElement('div'); ttGhostEl.id = 'ttghost'; ttGhostEl.hidden = true; ttGhostEl.setAttribute('aria-live', 'off');
 // schmale hellblaue Ladeanzeige für den Windschattenschub
 const draftBar = document.createElement('div');
 draftBar.id = 'draftbar'; draftBar.setAttribute('aria-hidden', 'true');
@@ -359,7 +362,13 @@ const ui = createUI(stage, save, {
   onClose() { menuOpen = false; sound.play('tap', { gain: 0.5, rate: 0.85 }); },
   onMode(m) { setMode(m); sound.play('tap', { gain: 0.6 }); },
   onWorld(id) { if (state.mode === 'idle') applyWorld(id); },
-  onTimeTrial() { startTimeTrial(); },
+  onTimeTrial(choice) { startTimeTrial(choice || null); },
+  async onShareGhost(world) {
+    const data = loadOwnGhost(ttKey(world));
+    if (!data) return;
+    try { const rec = await decodeRec(data); duelUI.shareGhost({ key: rec.key, world, time: rec.time, splits: rec.splits, data }); }
+    catch { banner('Die gespeicherte Fahrt ist beschädigt.', false); }
+  },
   onDuel() { sound.play('tap', { gain: 0.6 }); duelUI.openLobby(); },
   onGift(items) { ui.close(); deliver(items); },
   onTutorial(k) { if (state.mode !== 'idle' || !tut) return; if (k === 'drive') tut.startDrive(0); else tut.startTour(); },
@@ -670,7 +679,7 @@ const kv = new Kontrollverlust({
 
 function toIdle() {
   if (state.timeTrial && !state.timeTrial.shown) {   // Zeitrennen anders verlassen: ohne Wertung aufräumen
-    state.timeTrial = null; ttGates.hide(); if (ttHud) ttHud.show(false); stage.classList.remove('tt'); features.autoZones = true; credits.mute = false;
+    state.timeTrial = null; ttRec = null; clearTrialGhost(); ttGates.hide(); if (ttHud) ttHud.show(false); stage.classList.remove('tt'); features.autoZones = true; credits.mute = false;
     setTimeout(() => { if (state.mode === 'idle') { applyPlayerCar(); refreshNitro(); } }, 0);
   }
   if (inputCtl) inputCtl.reset();               // Steuerung frei: ein nie angekommenes Loslassen blockiert die nächste Fahrt nicht
@@ -732,14 +741,27 @@ function dailyTick() { if (state.mode === 'idle' && !ui.screen && !ui.resultOpen
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(dailyTick, 600); });
 
 // ---------- Zeitrennen (timetrial.js)
-async function startTimeTrial() {
+async function startTimeTrial(choice = null) {
   if (state.mode !== 'idle' || needsSetup(save) || tut?.active) return;
   if (ui.screen) ui.close();
   if (ui.resultOpen) ui.hideResult?.();
+  const world = worldById(save.world).id;
+  const ghostP = choice ? loadTrialGhost(choice, world) : null;   // parallel zum Leihwagen, höchstens 5 s
   await prepareLoaner({ loaner: TT.loaner });            // Leihwagen-Modell laden (höchstens 6 s)
+  const gh = ghostP ? await ghostP : null;
   if (state.mode !== 'idle') return;
   if (!ttHud) ttHud = new TrialHUD(stage);
-  state.timeTrial = new TimeTrialRun(worldById(save.world).id);
+  if (!ttGhostEl.isConnected) stage.append(ttGhostEl);
+  clearTrialGhost();
+  if (gh && gh.rec) {
+    let car;
+    try { car = buildCar(carByKey(TT.loaner).shape, 0xd9dde1); } catch { car = buildCar('golf', 0xd9dde1, { code: true }); }
+    ttGhost = new ReplayGhost(scene, car, gh.rec, gh.name);
+    ttGhost.friend = choice.kind === 'friend';   // nur Freundesgeister zählen für den Erfolg
+    ttGhostEl.textContent = `Geist: ${gh.name}`; ttGhostEl.hidden = false;
+  } else if (gh && gh.err) setTimeout(() => banner(`Geist nicht geladen: ${gh.err} Fahrt ohne Geist.`, false), 400);
+  state.timeTrial = new TimeTrialRun(world);
+  ttRec = new Recorder(world);
   applyPlayerCar(TT.loaner);                             // Serie, Standardlack, kein Tuning; Besitz und aktives Auto bleiben
   features.autoZones = false;                            // keine Baustellen in der gewerteten Zeitfahrt
   credits.mute = true;                                   // keine Münzen im Zeitrennen (Ergebnis zählt nur als Zeit)
@@ -752,6 +774,8 @@ function beginTrialCount() {
   state.distance = 0;
   ttGates.show(state.scroll);
   ttHud.show(true);
+  if (ttRec) ttRec.sample(0, 0, player.x, player.yaw);
+  if (ttGhost) ttGhost.update(0, 0, player.x);
   state.paused = 'count';
   state.countEnd = performance.now() + COUNT_FROM * COUNT_STEP * 1000;
   state.countShown = 0;
@@ -770,11 +794,16 @@ function trialFinish() {
   if (!R || R.shown) return;
   R.shown = true;
   const res = recordTrial(save, R);
+  const rec = ttRec ? ttRec.finish(R) : null;
+  const usedGhost = !!(ttGhost && ttGhost.friend);
+  ttRec = null; clearTrialGhost();
+  if (rec && res.record) encodeRec(rec).then((data) => storeOwnGhost(rec.key, data)).catch(() => {});   // eigener Bestzeit-Geist
+  if (R.state === 'finish' && res.record) submitTrialTime(R);
   // Erfolge: Tore (inkl. Ziel, nur rechtzeitig), beendete Zeitrennen, verbesserte Bestzeiten, Meter je Welt
   bump(save, 'gates', R.splits.length);
   if (R.state === 'finish') bump(save, 'finishes');
   if (res.record && res.prev) bump(save, 'pbs');
-  bookRun(save, { runId: state.runId, world: R.world, meters: Math.min(state.distance, TT.lengthM), ghost: false });
+  bookRun(save, { runId: state.runId, world: R.world, meters: Math.min(state.distance, TT.lengthM), ghost: false, replay: usedGhost && R.state === 'finish' });
   const ach = achvLines(evaluateAchv(save));
   if (ach.length) setTimeout(() => banner(ach[0], true), 600);
   writeSave(save);
@@ -786,8 +815,45 @@ function trialFinish() {
   toIdle();
   applyPlayerCar();
   refreshNitro();
+  const canShare = !!(rec && res.record && save.profile.token && save.profile.name);
   showTrialResult(stage, { run: R, prev: res.prev, record: res.record, worldName: worldById(R.world).title, sound,
-    onRetry: () => startTimeTrial(), onDone: () => {} });
+    onRetry: () => startTimeTrial(lastGhostChoice), onDone: () => {},
+    onShare: canShare ? () => encodeRec(rec).then((data) => duelUI.shareGhost({ key: rec.key, world: R.world, time: rec.time, splits: rec.splits, data })) : null });
+}
+let lastGhostChoice = null;
+function clearTrialGhost() {
+  if (ttGhost) { ttGhost.dispose(); ttGhost = null; }
+  ttGhostEl.hidden = true;
+}
+const GHOST_ERR = { keinzugriff: 'Die Freigabe wurde zurückgezogen.', weg: 'Der Geist wurde gelöscht.', auth: 'Online-Profil nicht angemeldet.' };
+/** Geist laden und prüfen. Gibt { rec, name } oder { err } zurück; blockiert die Fahrt nie länger als 5 s. */
+async function loadTrialGhost(choice, world) {
+  lastGhostChoice = choice;
+  const late = new Promise((res) => setTimeout(() => res({ err: 'Zeitüberschreitung.' }), 5000));
+  const work = (async () => {
+    try {
+      let data, name;
+      if (choice.kind === 'own') { data = loadOwnGhost(ttKey(world)); name = 'deiner Bestzeit'; }
+      else {
+        if (!save.profile.token) return { err: 'Kein Online-Profil.' };
+        const r = await onlineRpc('autobahn_ghost_get', { p_player: save.profile.pid, p_secret: save.profile.token, p_id: choice.id });
+        if (!r || !r.ok) return { err: GHOST_ERR[r && r.err] || 'Der Server hat abgelehnt.' };
+        data = r.data; name = (r.by && r.by.name) || choice.name || 'Freund';
+      }
+      if (!data) return { err: 'Keine Aufzeichnung vorhanden.' };
+      const rec = await decodeRec(data);
+      const bad = validateRec(rec, world);
+      return bad ? { err: bad } : { rec, name };
+    } catch (e) { return { err: e && e.status === 404 ? 'Geister sind auf dem Server noch nicht eingerichtet.' : 'Gerade keine Verbindung.' }; }
+  })();
+  return Promise.race([work, late]);
+}
+/** neue Bestzeit an den Server melden (für Vergleich und Teilen unter Freunden); offline oder ohne Migration: still */
+function submitTrialTime(R) {
+  if (!save.profile.token || !save.profile.name || !navigator.onLine) return;
+  const ms = Math.round(R.endT * 1000);
+  const splits = R.splits.map((t) => Math.round(t * 1000)); splits[splits.length - 1] = ms;
+  onlineRpc('autobahn_tt_submit', { p_player: save.profile.pid, p_secret: save.profile.token, p_key: ttKey(R.world), p_time_ms: ms, p_splits: splits }).catch(() => {});
 }
 
 function startRun() {
@@ -1459,8 +1525,11 @@ function step(dt) {
     const dPrev = state.distance;
     state.distance += state.speed * dt;
     if (state.timeTrial && state.timeTrial.state === 'run') {
-      state.timeTrial.step(dt, dPrev, state.distance);
-      if (state.timeTrial.state !== 'run') trialStop();
+      const R = state.timeTrial;
+      R.step(dt, dPrev, state.distance);
+      if (ttRec) ttRec.sample(R.state === 'finish' ? R.endT : R.t, R.state === 'finish' ? TT.lengthM : state.distance, player.x, player.yaw);   // im Ziel genau bei 5 km
+      if (ttGhost) { ttGhost.update(R.t, state.distance, player.x); ttGhostEl.textContent = ttGhost.label(); }
+      if (R.state !== 'run') trialStop();
     }
     // Münzen je 100 m (und je 5 km im Geisterfahrer-Modus); Kilometer zählen dauerhaft, auch je Auto
     credits.distance(state.distance);
@@ -1884,4 +1953,4 @@ function renderNow() {
   features.updateRoadside(state.scroll); land.update(state.scroll, chase.cam);
   renderer.render(scene, chase.cam);
 }
-Object.assign(window, { renderer, scene, game: { land, draft, tut, setWorld: (id) => (state.mode === 'idle' ? applyWorld(id) : null), get world() { return save.world || 'autobahn'; }, get rv() { return rv; }, get rvUI() { return rvUI; }, startRace: (r, rev) => startRace(r, rev), get race() { return race; }, events: evDir, setDuel: (d) => { duel = d; }, setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, bonus, crashSide: (sd) => crashSide(sd), get heartPending() { return heartPending; }, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor } });
+Object.assign(window, { renderer, scene, game: { land, draft, tut, setWorld: (id) => (state.mode === 'idle' ? applyWorld(id) : null), get world() { return save.world || 'autobahn'; }, get rv() { return rv; }, get rvUI() { return rvUI; }, startRace: (r, rev) => startRace(r, rev), get race() { return race; }, events: evDir, setDuel: (d) => { duel = d; }, setMode, get mode() { return ghostMode() ? 'geister' : 'klassisch'; }, state, player, traffic, chase, features, score, police, pol, ui, save, garage, weather, admin, music, overlay, skid, sound, toIdle, startRun, startChase, showResult, step, renderNow, fireNitro, tacho, applyPlayerCar, fx, damageCar, credits, endRun, shoulder: shoulderEv, bonus, crashSide: (sd) => crashSide(sd), get heartPending() { return heartPending; }, pauseRun, resumeRun, kv, kvForce: () => kv.force(), customFor, get duelUI() { return duelUI; } } });

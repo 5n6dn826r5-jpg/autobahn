@@ -1,0 +1,189 @@
+// Geisterfahrt im Zeitrennen (Punkt 33): Aufzeichnung mit 20 Hz, Kompression, Prüfung, Wiedergabe als Geisterauto.
+// Getrennt vom Geisterfahrer-Modus (ghost.js). Ein Geist ist nur mit derselben Konfiguration (ttKey: Welt, Strecken-,
+// Fahrzeug-, Verkehrs- und Regelversion) und demselben Seed kompatibel. Er hat keine Kollision und beeinflusst nichts.
+import * as THREE from 'three';
+import { TT, ttKey, ttSeed, fmtDelta } from './timetrial.js?v=20261221005648';
+
+export const REPLAY = { v: 1, hz: 20, maxSamples: 90 * 20 + 2, maxStep: 6, maxX: 12, maxChars: 60000 };
+const LOCAL_KEY = 'autobahn.ttghosts';      // neuer Schlüssel, bestehende Speicherstände bleiben unberührt
+
+/** nimmt Proben im festen 20-Hz-Raster auf (zwischen zwei Simulationsschritten linear eingeteilt) */
+export class Recorder {
+  constructor(world) {
+    this.world = world; this.key = ttKey(world); this.seed = ttSeed(world);
+    this.d = []; this.x = []; this.yaw = []; this.next = 0; this.prev = null; this.full = false;
+  }
+  sample(t, d, x, yaw) {
+    if (this.full || !Number.isFinite(t)) return;
+    const p = this.prev, step = 1 / REPLAY.hz;
+    if (!p) { this.push(d, x, yaw); this.next = step; this.prev = { t, d, x, yaw }; return; }
+    while (this.next <= t + 1e-9) {
+      const f = t > p.t ? (this.next - p.t) / (t - p.t) : 1;
+      this.push(p.d + (d - p.d) * f, p.x + (x - p.x) * f, p.yaw + (yaw - p.yaw) * f);
+      this.next += step;
+      if (this.full) return;
+    }
+    this.prev = { t, d, x, yaw };
+  }
+  push(d, x, yaw) {
+    this.d.push(d); this.x.push(x); this.yaw.push(yaw);
+    if (this.d.length >= REPLAY.maxSamples) this.full = true;
+  }
+  /** fertige Aufzeichnung (nur für eine beendete Fahrt) */
+  finish(run) {
+    if (run.state !== 'finish' || this.d.length < 20) return null;
+    return { v: REPLAY.v, key: this.key, seed: this.seed, hz: REPLAY.hz, time: Math.round(run.endT * 1000) / 1000,
+      splits: run.splits.map((s) => Math.round(s * 1000) / 1000), d: this.d.slice(), x: this.x.slice(), yaw: this.yaw.slice() };
+  }
+}
+
+// ---------------------------------------------------------------- Kompression
+// Ganzzahlen: Strecke in cm (Differenzen), Querposition in cm, Kurs in Milliradiant (beides Differenzen).
+// Danach Deflate (CompressionStream, wo vorhanden), sonst roh. Ergebnis: "HO1z:" oder "HO1r:" + Base64.
+const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+async function pipe(u8, Stream) {
+  const out = new Response(new Blob([u8]).stream().pipeThrough(new Stream('deflate-raw')));
+  return new Uint8Array(await out.arrayBuffer());
+}
+function packRec(rec) {
+  const n = rec.d.length, head = new TextEncoder().encode(JSON.stringify({ v: rec.v, key: rec.key, seed: rec.seed, hz: rec.hz, time: rec.time, splits: rec.splits, n }));
+  const body = new Int16Array(n * 3);
+  let pd = 0, px = 0, py = 0;
+  for (let i = 0; i < n; i++) {
+    const d = Math.round(rec.d[i] * 100), x = Math.round(rec.x[i] * 100), y = Math.round(rec.yaw[i] * 1000);
+    body[i] = clamp16(d - pd); body[n + i] = clamp16(x - px); body[2 * n + i] = clamp16(y - py);
+    pd += body[i]; px += body[n + i]; py += body[2 * n + i];      // Fehler laufen nicht auf
+  }
+  const u = new Uint8Array(4 + head.length + body.byteLength);
+  new DataView(u.buffer).setUint32(0, head.length, true);
+  u.set(head, 4); u.set(new Uint8Array(body.buffer), 4 + head.length);
+  return u;
+}
+const clamp16 = (v) => Math.max(-32768, Math.min(32767, v));
+export async function encodeRec(rec) {
+  const raw = packRec(rec);
+  if (typeof CompressionStream === 'function') { try { return `HO1z:${b64(await pipe(raw, CompressionStream))}`; } catch { /* roh */ } }
+  return `HO1r:${b64(raw)}`;
+}
+export async function decodeRec(str) {
+  if (typeof str !== 'string' || str.length > REPLAY.maxChars) throw new Error('daten');
+  const m = /^HO1([zr]):([A-Za-z0-9+/=]+)$/.exec(str);
+  if (!m) throw new Error('format');
+  let u = unb64(m[2]);
+  if (m[1] === 'z') { if (typeof DecompressionStream !== 'function') throw new Error('entpacken'); u = await pipe(u, DecompressionStream); }
+  const hl = new DataView(u.buffer, u.byteOffset, u.byteLength).getUint32(0, true);
+  if (hl > 4096 || 4 + hl > u.length) throw new Error('format');
+  const head = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + hl)));
+  const n = head.n | 0, bytes = u.subarray(4 + hl);
+  if (!(n > 0) || bytes.length !== n * 6) throw new Error('format');
+  const body = new Int16Array(bytes.slice().buffer);
+  const rec = { v: head.v, key: head.key, seed: head.seed, hz: head.hz, time: head.time, splits: head.splits, d: [], x: [], yaw: [] };
+  let d = 0, x = 0, y = 0;
+  for (let i = 0; i < n; i++) { d += body[i]; x += body[n + i]; y += body[2 * n + i]; rec.d.push(d / 100); rec.x.push(x / 100); rec.yaw.push(y / 1000); }
+  return rec;
+}
+
+/** Prüfung: passt die Aufzeichnung zu dieser Strecke und ist sie fahrbar? Gibt einen Fehlertext oder null zurück. */
+export function validateRec(rec, world) {
+  if (!rec || rec.v !== REPLAY.v || rec.hz !== REPLAY.hz) return 'Anderes Aufzeichnungsformat.';
+  if (rec.key !== ttKey(world) || rec.seed !== ttSeed(world)) return 'Gehört zu einer anderen Strecke oder Regelversion.';
+  const n = rec.d.length;
+  if (n < 20 || n > REPLAY.maxSamples || rec.x.length !== n || rec.yaw.length !== n) return 'Aufzeichnung unvollständig.';
+  if (!(rec.time > 20 && rec.time <= TT.startS + TT.gates * TT.bonusS)) return 'Unmögliche Zeit.';
+  if (Math.abs((n - 1) / rec.hz - rec.time) > 0.12) return 'Zeit passt nicht zur Aufzeichnung.';
+  if (!Array.isArray(rec.splits) || rec.splits.length !== TT.gates + 1 || Math.abs(rec.splits[TT.gates] - rec.time) > 0.01) return 'Zwischenzeiten fehlen.';
+  for (let i = 0; i < n; i++) {
+    const dd = i ? rec.d[i] - rec.d[i - 1] : 0;
+    if (!Number.isFinite(rec.d[i]) || dd < -0.02 || dd > REPLAY.maxStep * (20 / rec.hz) || Math.abs(rec.x[i]) > REPLAY.maxX || !Number.isFinite(rec.yaw[i])) return 'Aufzeichnung nicht plausibel.';
+  }
+  if (rec.d[n - 1] < TT.lengthM - 8) return 'Die Fahrt endet vor dem Ziel.';
+  for (let k = 0; k <= TT.gates; k++) {   // Zwischenzeiten müssen zur Strecke passen
+    const t = timeAt(rec, (k + 1) * TT.gateEvery);
+    if (t === null || Math.abs(t - rec.splits[k]) > 0.12) return 'Zwischenzeiten passen nicht zur Fahrt.';
+  }
+  return null;
+}
+
+/** Zeitpunkt, zu dem die Aufzeichnung Meter m erreicht (lineare Einteilung zwischen Proben) */
+export function timeAt(rec, m) {
+  const d = rec.d, n = d.length;
+  if (m <= d[0]) return 0;
+  if (m > d[n - 1]) {   // knapp hinter der letzten Probe (Ziel liegt zwischen zwei Rasterpunkten): mit dem letzten Tempo weiterrechnen
+    const v = (d[n - 1] - d[n - 2]) * rec.hz;
+    return m - d[n - 1] <= 10 && v > 0.5 ? (n - 1) / rec.hz + (m - d[n - 1]) / v : null;
+  }
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (d[mid] < m) lo = mid; else hi = mid; }
+  const f = d[hi] > d[lo] ? (m - d[lo]) / (d[hi] - d[lo]) : 0;
+  return (lo + f) / rec.hz;
+}
+/** Zustand der Aufzeichnung zur Zeit t */
+export function poseAt(rec, t) {
+  const n = rec.d.length, f = Math.max(0, Math.min(n - 1, t * rec.hz)), i = Math.min(n - 2, Math.floor(f)), a = f - i;
+  const L = (A) => A[i] + (A[i + 1] - A[i]) * a;
+  return { d: L(rec.d), x: L(rec.x), yaw: L(rec.yaw), done: f >= n - 1 };
+}
+
+// ---------------------------------------------------------------- lokal gespeicherter eigener Bestzeit-Geist
+export function loadOwnGhost(key) {
+  try { const all = JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}'); return typeof all[key] === 'string' ? all[key] : null; } catch { return null; }
+}
+export function storeOwnGhost(key, data) {
+  try {
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}') || {}; } catch { all = {}; }   // nur dieser eigene Schlüssel
+    all[key] = data;
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(all));
+    return true;
+  } catch { return false; }
+}
+
+// ---------------------------------------------------------------- Darstellung
+const GHOST_BLUE = 0x8fd8ff;
+/** durchsichtiges Auto mit hellblauem Umriss; wird nie in den Verkehr eingetragen (keine Kollision) */
+export class ReplayGhost {
+  constructor(scene, car, rec, name) {
+    this.scene = scene; this.rec = rec; this.name = name; this.car = car;
+    const fill = new THREE.MeshBasicMaterial({ color: GHOST_BLUE, transparent: true, opacity: 0.22, depthWrite: false, fog: false });
+    const line = new THREE.MeshBasicMaterial({ color: GHOST_BLUE, transparent: true, opacity: 0.75, side: THREE.BackSide, depthWrite: false, fog: false });
+    const outline = new THREE.Group();
+    car.group.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(car.group.matrixWorld).invert();
+    car.group.traverse((o) => {
+      if (!o.isMesh) return;
+      o.material = fill; o.castShadow = false; o.receiveShadow = false; o.renderOrder = 3;
+      const hull = new THREE.Mesh(o.geometry, line);
+      hull.matrixAutoUpdate = false;
+      hull.matrix.multiplyMatrices(inv, o.matrixWorld);
+      hull.renderOrder = 2;
+      outline.add(hull);
+    });
+    outline.scale.set(1.035, 1.03, 1.02);       // Umriss: Rückseiten leicht vergrößert
+    car.group.add(outline);
+    car.group.visible = false;
+    scene.add(car.group);
+    this.delta = null;
+  }
+  /** t: Simulationsuhr der Zeitfahrt, d: zurückgelegte Meter des Spielers, px: Querposition des Spielers */
+  update(t, d, px) {
+    this.playerX = px;
+    const p = poseAt(this.rec, t), z = -(p.d - d);
+    const g = this.car.group;
+    g.visible = z > -300 && z < 30 && !(Math.abs(z) < 3.5 && Math.abs(p.x - this.playerX) < 1.2);   // im Spieler: ausblenden
+    g.position.set(p.x, 0, z);
+    g.rotation.y = p.yaw;
+    const tg = timeAt(this.rec, d);
+    this.delta = tg === null ? null : t - tg;     // > 0: hinter dem Geist (an derselben Stelle der Strecke)
+    return this.delta;
+  }
+  label() {
+    if (this.delta === null) return `${this.name} im Ziel`;
+    const dd = this.delta;
+    return Math.abs(dd) < 0.005 ? `gleichauf mit ${this.name}` : `${fmtDelta(dd)} ${dd > 0 ? 'hinter' : 'vor'} ${this.name}`;
+  }
+  dispose() {
+    this.scene.remove(this.car.group);
+    this.car.group.traverse((o) => { if (o.isMesh && o.material && o.material.dispose) o.material.dispose(); });
+  }
+}

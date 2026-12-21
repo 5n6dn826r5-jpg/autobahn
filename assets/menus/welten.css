@@ -130,3 +130,39 @@
 .otabs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
 .otabs::-webkit-scrollbar { display: none; }
 .otabs > button { flex: none; }
+
+/* Zeitrennen: Gegner-Geist wählen (Punkt 33) */
+.ttico.cyan { color: #5ddfff; }
+.ttghosts { display: grid; gap: 8px; }
+.ttopt { grid-template-columns: 28px 1fr auto 22px; cursor: pointer; transition: border-color 0.18s, background-color 0.18s; }
+.ttopt[aria-checked="true"] { border-color: #5ddfff; background: rgba(93, 223, 255, 0.08); }
+.ttradio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); box-sizing: border-box; }
+.ttopt[aria-checked="true"] .ttradio { border-color: #5ddfff; background: radial-gradient(circle, #5ddfff 0 4px, transparent 5px); }
+.ttopt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#ttfr { display: grid; gap: 8px; }
+.ttwait { margin: 2px 2px 0; font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+/* Abstand zur gewählten Geisterfahrt während der Zeitfahrt */
+#ttghost {
+  position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top) + 92px);
+  padding: 5px 12px; background: rgba(8, 14, 20, 0.72); border: 1px solid rgba(93, 223, 255, 0.55); border-radius: 4px;
+  color: #bfefff; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 16px; letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none;
+}
+#ttres .ttshare { border-color: rgba(93, 223, 255, 0.55); color: #bfefff; }
+/* Freunde: Vergleich und geteilte Fahrten (Punkt 32/33) */
+.dtile .dcmp { position: absolute; top: 4px; left: 4px; height: 26px; padding: 0 7px; font-size: 12px; background: rgba(0, 0, 0, 0.4); }
+.dcmpt { width: 100%; border-collapse: collapse; font-size: 15px; color: #fff; }
+.dcmpt th, .dcmpt td { padding: 9px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: right; font-variant-numeric: tabular-nums; }
+.dcmpt th[scope="row"], .dcmpt thead th:first-child { text-align: left; font-weight: 600; }
+.dcmpt thead th { font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.dcmpt tr.sec th { padding-top: 16px; text-align: left; font: italic 700 15px/1 'Barlow Condensed', sans-serif; color: #ffcc4a; border-bottom: 0; }
+.dcmpt td.lead { color: #5ddfff; font-weight: 700; }
+.dbtns.wide { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+.dbtns.wide .carbtn { flex: 1; min-height: 44px; }
+.dbtns.wide .dsmall { min-height: 44px; }
+.dsub { margin: 4px 0 6px; color: #fff; font-size: 16px; }
+.dpick, .dshl { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.dpick label { display: grid; grid-template-columns: auto 1fr 24px; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; color: #fff; cursor: pointer; }
+.dpick input { width: 20px; height: 20px; accent-color: #5ddfff; }
+.dshl li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 6px 10px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; color: #fff; }
+.dshl b { display: block; } .dshl small { color: rgba(255, 255, 255, 0.65); }

@@ -4,7 +4,7 @@
 // Pickups, Polizei und Zufallsereignisse; Verkehr und Wetter aus einem festen Startwert je Welt.
 // Bestzeiten gelten nur für dieselbe Strecken-, Fahrzeug-, Verkehrs- und Regelversion (Schlüssel ttKey).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261220045847';
+import { ROADX } from './world.js?v=20261221005648';
 
 export const TT = {
   lengthM: 5000, startS: 40, gateEvery: 1000, gates: 4, bonusS: 12,
@@ -148,7 +148,7 @@ export function recordTrial(save, run) {
 }
 
 /** Ergebniskarte: Zeit oder „nicht beendet“, Abschnitte mit Abweichung zur bisherigen Bestzeit, direkt wiederholen */
-export function showTrialResult(stage, { run, prev, record, worldName, sound, onRetry, onDone }) {
+export function showTrialResult(stage, { run, prev, record, worldName, sound, onRetry, onDone, onShare }) {
   document.getElementById('ttres')?.remove();
   const done = run.state === 'finish';
   const why = { timeout: 'Zeit abgelaufen', crash: 'Crash', quit: 'Aufgegeben' }[run.state] || 'Nicht beendet';
@@ -172,6 +172,7 @@ export function showTrialResult(stage, { run, prev, record, worldName, sound, on
       ${rows ? `<ol class="ttsec" aria-label="Abschnitte">${rows}</ol>` : `<p class="ttd">Kein Tor erreicht</p>`}
       <p class="ttnote">Leihwagen Serie · ohne Nitro, Rettung und Pickups</p>
       <button class="ttgo" data-retry>Nochmal fahren</button>
+      ${onShare ? '<button class="ttback ttshare" data-share>Als Geist an Freunde senden</button>' : ''}
       <button class="ttback" data-done>Weiter</button>
     </div>`;
   stage.appendChild(el);
@@ -179,6 +180,8 @@ export function showTrialResult(stage, { run, prev, record, worldName, sound, on
   const close = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 200); };
   el.querySelector('[data-retry]').addEventListener('click', (e) => { e.stopPropagation(); sound?.play('tap', { gain: 0.6 }); close(); onRetry(); });
   el.querySelector('[data-done]').addEventListener('click', (e) => { e.stopPropagation(); sound?.play('tap', { gain: 0.5 }); close(); onDone(); });
+  const sh = el.querySelector('[data-share]');
+  if (sh) sh.addEventListener('click', (e) => { e.stopPropagation(); sound?.play('tap', { gain: 0.5 }); close(); onShare(); });
   el.querySelector('[data-retry]').focus({ preventScroll: true });
   return el;
 }

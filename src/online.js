@@ -2,21 +2,21 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261220045847';
-import { publicAvatar } from './profile.js?v=20261220045847';
-import { CARS } from './garage.js?v=20261220045847';
-import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261220045847';
-import { weekKey } from './missions.js?v=20261220045847';
+import { writeSave } from './save.js?v=20261221005648';
+import { publicAvatar } from './profile.js?v=20261221005648';
+import { CARS } from './garage.js?v=20261221005648';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261221005648';
+import { weekKey } from './missions.js?v=20261221005648';
 
-import { SB_URL, KEY } from './authcore.js?v=20261220045847';
-import * as acc from './account.js?v=20261220045847';
+import { SB_URL, KEY } from './authcore.js?v=20261221005648';
+import * as acc from './account.js?v=20261221005648';
 export { SB_URL, KEY };
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261220045847';
-import { plateKey } from './platecore.js?v=20261220045847';
-import { earn } from './coins.js?v=20261220045847';
+export { plateKey } from './platecore.js?v=20261221005648';
+import { plateKey } from './platecore.js?v=20261221005648';
+import { earn } from './coins.js?v=20261221005648';
 
 export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
@@ -37,7 +37,7 @@ function publicStats(save) {
   return {
     runs: s.runs, km: Math.round(s.meters / 100) / 10, bestKm: Math.round(s.bestMeters / 100) / 10,
     escapes: s.escapes, haarscharf: s.haarscharf, topSpeed: s.topSpeed, cars: save.cars.owned.length,
-    fav: fav ? fav[0] : save.cars.selected, streak: save.daily.best || 0, missions: s.missions || 0,
+    fav: fav ? fav[0] : save.cars.selected, streak: save.daily.best || 0, missions: s.missions || 0, gbest: (save.modes && save.modes.geister && save.modes.geister.best) || 0,
     cos: { ...cosCurrent(save), t: (save.cosmetics && save.cosmetics.title) || null }, w1v1: (save.career && save.career.wins1v1) || 0,
   };
 }
