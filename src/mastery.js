@@ -39,13 +39,16 @@ export function initMastery(save) {
   for (const k of save.cars?.owned || []) if (!Number.isFinite(save.mastery[k])) save.mastery[k] = masteryOf(save, k).lvl;
 }
 /** nach einer gewerteten Fahrt: neue Stufen genau einmal melden. Rückgabe: Textzeilen */
-export function masteryAfterRun(save, key, carName) {
+export function masteryAfterRun(save, key, carName, gained = null) {
   initMastery(save);
   const now = masteryOf(save, key).lvl, had = Number.isFinite(save.mastery[key]) ? save.mastery[key] : 1;
   if (now <= had) return [];
   save.mastery[key] = now;
   const out = [];
-  for (let l = had + 1; l <= now; l++) out.push(`Meisterschaft ${carName}: Stufe ${l} · ${MASTERY_REWARDS[l - 1].name(carName)}`);
+  for (let l = had + 1; l <= now; l++) {
+    out.push(`Meisterschaft ${carName}: Stufe ${l} · ${MASTERY_REWARDS[l - 1].name(carName)}`);
+    if (gained) gained.push({ lvl: l, reward: MASTERY_REWARDS[l - 1] });
+  }
   return out;
 }
 /** freigeschaltete Titel (aus Meisterschaft): [{ text, car, lvl }] */

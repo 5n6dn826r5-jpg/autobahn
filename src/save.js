@@ -1,9 +1,10 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261221005648';
-import { normalizePlate } from './platecore.js?v=20261221005648';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261221005648';
+import { randomPlate } from './plates.js?v=20261221021041';
+import { normalizePlate } from './platecore.js?v=20261221021041';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261221021041';
+import { cleanPrefs } from './prefs.js?v=20261221021041';
 
 const KEY = 'autobahn.save';
 const VERSION = 4;          // 2: Kennzeichen, Autos, Optik je Auto · 3: Credits-Karriere (Kilometer, Sonderaufgaben, Wunschauto) · 4: Tuning je Auto
@@ -68,6 +69,7 @@ function migrate(d) {
       sound: Number.isFinite(d.settings?.sound) ? Math.max(0, Math.min(100, d.settings.sound)) : f.settings.sound,
       music: Number.isFinite(d.settings?.music) ? Math.max(0, Math.min(100, d.settings.music)) : f.settings.music,
       vibration: typeof d.settings?.vibration === 'boolean' ? d.settings.vibration : f.settings.vibration,
+      ...cleanPrefs(d.settings || {}),        // Grafik, Bewegung, Kamera, HUD-Seite (prefs.js)
     },
     plate: validPlate(d.plate) ? normalizePlate(d.plate) : f.plate,
     cars: {
@@ -135,7 +137,13 @@ function migrate(d) {
 export function loadSave() {
   let data = null;
   let raw = null;
-  try { raw = localStorage.getItem(KEY); data = JSON.parse(raw || 'null'); } catch { data = null; }
+  try { raw = localStorage.getItem(KEY); } catch { raw = null; }
+  try { data = JSON.parse(raw || 'null'); } catch { data = null; }
+  // Lesefehler: den unlesbaren Stand nie verlieren – vor jedem neuen Speichern unverändert daneben sichern
+  if (raw && (!data || typeof data !== 'object')) {
+    try { if (!localStorage.getItem(`${KEY}.lesefehler`)) localStorage.setItem(`${KEY}.lesefehler`, raw); } catch { /* voll */ }
+    console.warn('Spielstand nicht lesbar – Kopie unter', `${KEY}.lesefehler`);
+  }
   // vor dem Umstellen auf ein neues Format: den alten Spielstand unverändert daneben sichern (einmalig)
   if (raw && data && (Number(data.v) || 0) < VERSION) {
     const bk = `${KEY}.sicherung-v${Number(data.v) || 0}`;

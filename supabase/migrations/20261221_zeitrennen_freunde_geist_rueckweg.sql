@@ -1,5 +1,9 @@
 -- Rückweg zu 20261221_zeitrennen_freunde_geist.sql: entfernt nur die neuen Funktionen und Tabellen.
 -- Bestehende Freundschaften, Einladungen, Profile und Spielstände bleiben unberührt.
+drop function if exists public.autobahn_friends_board(uuid, text);
+drop function if exists public.autobahn_tt_friends(uuid, text, text);
+drop function if exists public.autobahn_tt_board(text, integer);
+drop function if exists public.autobahn_ghost_inbox(uuid, text);
 drop function if exists public.autobahn_ghost_revoke(uuid, text, text, text);
 drop function if exists public.autobahn_ghost_mine(uuid, text);
 drop function if exists public.autobahn_ghost_get(uuid, text, uuid);

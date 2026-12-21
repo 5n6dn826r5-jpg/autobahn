@@ -1,7 +1,7 @@
 // Verfolgerkamera: schwebt hinter und über dem Auto, folgt seitlich gedämpft,
 // wird bei hohem Tempo etwas weiter und wackelt beim Crash.
 import * as THREE from 'three';
-import { CAMERA } from './config.js?v=20261221005648';
+import { CAMERA } from './config.js?v=20261221021041';
 
 export class ChaseCamera {
   constructor() {
@@ -16,7 +16,11 @@ export class ChaseCamera {
     this.skidF = 0;          // Kontrollverlust: Kamera etwas weiter weg, höher, seitlich versetzt
     this.skidTarget = 0;
     this.skidSide = 1;
+    this.stable = false;     // Einstellung „Stabilisierte Kamera“: weniger Wackeln und Neigung
+    this.introT = 0; this.introD = 1;   // Kamerafahrt im Hauptmenü: von schräg hinten in die Fahrposition
   }
+  intro(dur = 1.6) { this.introT = this.introD = dur; }
+  stopIntro() { this.introT = 0; }
 
   resize(aspect) {
     this.aspect = aspect;
@@ -41,7 +45,7 @@ export class ChaseCamera {
     const dist = CAMERA.back + 0.4 - e * 1.2;
     const h = CAMERA.height - e * 2.2;
     this.trauma = Math.max(0, this.trauma - dt * 1.4);
-    const s2 = this.trauma * this.trauma;
+    const s2 = this.trauma * this.trauma * (this.stable ? 0.35 : 1);
     const n = (f, o) => Math.sin(this.t * f + o) * 0.6 + Math.sin(this.t * f * 2.3 + o * 1.7) * 0.4;
     const cx = car.x, cz = car.z || 0;
     this.cam.position.set(cx + Math.sin(ang) * dist + s2 * 0.8 * n(37, 0.3), h + s2 * 0.5 * n(41, 1.1), cz + Math.cos(ang) * dist);
@@ -80,15 +84,22 @@ export class ChaseCamera {
 
     // Wackeln (trauma² für natürliches Abklingen)
     this.trauma = Math.max(0, this.trauma - dt * 1.4);
-    const s = this.trauma * this.trauma;
+    const s = this.trauma * this.trauma * (this.stable ? 0.35 : 1);
     const n = (f, o) => Math.sin(this.t * f + o) * 0.6 + Math.sin(this.t * f * 2.3 + o * 1.7) * 0.4;
     const sx = s * 0.9 * n(37, 0.3);
     const sy = s * 0.6 * n(41, 1.1);
+    const kxs = kx * (this.stable ? 0.5 : 1);
 
-    this.cam.position.set(this.x + sx + kx, height + sy, back);
-    this.look.set(this.x * 0.6 + kx * 0.25, CAMERA.lookY - 0.3 * kf, -CAMERA.lookAhead * (1 - 0.35 * kf));
+    this.cam.position.set(this.x + sx + kxs, height + sy, back);
+    this.look.set(this.x * 0.6 + kxs * 0.25, CAMERA.lookY - 0.3 * kf, -CAMERA.lookAhead * (1 - 0.35 * kf));
+    if (this.introT > 0) {
+      // Startbild: Kamera gleitet von schräg hinten oben in die bekannte Fahrposition (weich auslaufend)
+      this.introT = Math.max(0, this.introT - dt);
+      const k = 1 - this.introT / this.introD, e = 1 - (1 - k) ** 3, w = 1 - e;
+      this.cam.position.x += 3.6 * w; this.cam.position.y += 1.6 * w; this.cam.position.z += 5.5 * w;
+    }
     this.cam.lookAt(this.look);
-    // leichte Neigung beim Spurwechsel
-    this.cam.rotation.z += (playerX * CAMERA.followX - this.x) * -0.012 + s * 0.04 * n(29, 2.0);
+    // leichte Neigung beim Spurwechsel (stabilisiert: keine Neigung)
+    if (!this.stable) this.cam.rotation.z += (playerX * CAMERA.followX - this.x) * -0.012 + s * 0.04 * n(29, 2.0);
   }
 }

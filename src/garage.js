@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261221005648';
-import { lowerCar } from './tuning.js?v=20261221005648';
+import { fullName } from './marken.js?v=20261221021041';
+import { lowerCar } from './tuning.js?v=20261221021041';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261221005648';
-import { loadModel } from './glbcar.js?v=20261221005648';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261221005648';
-import { applyCustom } from './custom.js?v=20261221005648';
-import { stickerEuler } from './optik.js?v=20261221005648';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261221021041';
+import { loadModel } from './glbcar.js?v=20261221021041';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261221021041';
+import { applyCustom } from './custom.js?v=20261221021041';
+import { stickerEuler } from './optik.js?v=20261221021041';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -97,7 +97,7 @@ export class Garage {
     this.cam = new THREE.PerspectiveCamera(32, 1, 0.5, 80);
 
     // Boden, der in den Hintergrund übergeht
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: 0.9 }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: 0.62, metalness: 0.12 }));
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     s.add(floor);
@@ -131,6 +131,24 @@ export class Garage {
     s.add(rim);
     this.lights = [[hemi, 0.55], [key, 2.6], [rim, 1.6]];
     this.night = false;
+
+    // weiche Lichtleisten im Hintergrund (Punkt 40); spiegeln sich über die Studio-Umgebung im Lack
+    this.strips = new THREE.Group();
+    const glowTex = (() => {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 8;
+      const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 64, 0);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 64, 8);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    })();
+    // senkrechte Lichtsäulen links und rechts hinter der Drehscheibe (im Bild neben dem Auto)
+    for (const [x, z, h, o] of [[-3.1, -7, 2.8, 0.6], [3.1, -7, 2.8, 0.6], [-4.6, -12, 2.6, 0.32], [4.6, -12, 2.6, 0.32]]) {
+      const core = new THREE.Mesh(new THREE.PlaneGeometry(0.07, h), new THREE.MeshBasicMaterial({ color: 0xf2f4f8, transparent: true, opacity: o + 0.3, fog: false }));
+      const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.1, h * 1.02), new THREE.MeshBasicMaterial({ map: glowTex, color: 0xcfd8e6, transparent: true, opacity: o * 0.4, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
+      core.position.set(x, h / 2 + 0.05, z); halo.position.set(x, h / 2 + 0.05, z - 0.02);
+      this.strips.add(core, halo);
+    }
+    s.add(this.strips);
 
     // Stoff für Autos, deren Modell noch fehlt (Abdeckplane)
     this.cloth = new THREE.MeshStandardMaterial({ color: 0xb9bec6, roughness: 0.95, metalness: 0 });
@@ -279,11 +297,31 @@ export class Garage {
   setPlate(p) { if (this.car) setPlate(this.car, p); }
   /** Unterboden live ändern (Schieberegler, Farbkreis), ohne die übrige Optik neu aufzubauen */
   previewGlow(u) { if (this.car && this.car.ug) setUnderglow(this.car, u); }
+  /** Studio-Umgebung: dunkler Raum mit drei Lichtleisten oben und weichen Seitenflächen (Spiegelungen im Lack) */
+  studioEnv(renderer) {
+    const env = new THREE.Scene();
+    env.background = new THREE.Color(0x050608);
+    const panel = (w, h, x, y, z, rx, ry, k) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m);
+    };
+    for (const x of [-2.2, 0, 2.2]) panel(0.45, 9, x, 6, 0, -Math.PI / 2, 0, 3.2);   // Lichtleisten über dem Auto
+    panel(7, 2.2, -8, 2.2, 0, 0, Math.PI / 2, 0.9);                                  // weiche Seitenflächen
+    panel(7, 2.2, 8, 2.2, 0, 0, -Math.PI / 2, 0.6);
+    panel(12, 0.25, 0, 3.4, -9, 0, 0, 1.6);                                          // Leiste hinten
+    const pm = new THREE.PMREMGenerator(renderer);
+    const tex = pm.fromScene(env, 0.035).texture;
+    pm.dispose();
+    this.scene.environment = tex;
+    this.baseEnvI = 0.85;
+    this.scene.environmentIntensity = this.night ? 0.1 : this.baseEnvI;
+  }
   /** Tag/Nacht nur für die Vorschau der Unterbodenbeleuchtung; die übrige Garage bleibt unverändert */
   setNight(on) {
     this.night = !!on;
     for (const [l, i] of this.lights) l.intensity = i * (on ? 0.14 : 1);
-    this.scene.environmentIntensity = on ? 0.1 : 0.7;
+    this.scene.environmentIntensity = on ? 0.1 : (this.baseEnvI || 0.7);
+    if (this.strips) this.strips.visible = !on;
   }
 
   // ---------------------------------------------------------------- Showroom (öffentliches Profil)
@@ -310,7 +348,7 @@ export class Garage {
       this.floorMat = this.scene.children.find((o) => o.isMesh && o.geometry.type === 'CircleGeometry')?.material;
     }
     if (this.deco) this.deco.visible = this.showroom;
-    if (this.floorMat) { this.floorMat.roughness = on ? 0.55 : 0.9; this.floorMat.metalness = on ? 0.25 : 0; }
+    if (this.floorMat) { this.floorMat.roughness = on ? 0.55 : 0.62; this.floorMat.metalness = on ? 0.25 : 0.12; }
     this.scene.fog.far = on ? 60 : 40;
     if (!on) { this.headlights(false); this.setNight(false); this.boostPreview(false); this.hold = false; this.zoom = 1; this.elev = 17; this.frame(); }
   }

@@ -1,10 +1,10 @@
 // HIGHWAY OVERDOSE – Fahrerprofil: Pflicht-Einrichtung (3 Schritte), Avatar-Auswahl mit Bildausschnitt, Fahrerkarte,
 // Willkommensanimation (einmalig, überspringbar).
-import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261221005648';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261221005648';
-import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261221005648';
-import { drawPlate } from './plates.js?v=20261221005648';
-import { writeSave } from './save.js?v=20261221005648';
+import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261221021041';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261221021041';
+import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261221021041';
+import { drawPlate } from './plates.js?v=20261221021041';
+import { writeSave } from './save.js?v=20261221021041';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,8 +12,8 @@ const flagSrc = (iso) => new URL(`../assets/plates/flags/${String(iso || 'de').t
 
 // ---------------------------------------------------------------- Fahrerkarte
 /** Karte als HTML; Kennzeichen wird danach mit fillCard gezeichnet */
-import { TITLES as TITLE_NAMES } from './pass-config.js?v=20261221005648';
-import { current as currentCos, framed } from './cosmetics.js?v=20261221005648';
+import { titleText } from './titles.js?v=20261221021041';
+import { current as currentCos, framed } from './cosmetics.js?v=20261221021041';
 export function cardHTML(save, d = {}) {
   const p = save.profile, plate = normalizePlate(d.plate || save.plate);
   const c = countryOf(plate.iso);
@@ -23,7 +23,7 @@ export function cardHTML(save, d = {}) {
     <div class="dc-in">
       <div class="dc-top"><span class="dc-logo">HIGHWAY <b>OVERDOSE</b></span><span class="dc-type">DRIVER CARD</span></div>
       <div class="dc-mid">${framed(avatarMarkup(d.name ?? p.name, d.avatar ?? p.avatar, 'dc-av'), cos.f, 'dc-fr')}
-        <div class="dc-who"><span class="dc-name">${esc(cleanName(d.name ?? p.name) || 'Fahrer')}</span>${(d.title ?? save.cosmetics?.title) ? `<span class="dc-title">${esc(TITLE_NAMES[d.title ?? save.cosmetics.title] || '')}</span>` : ''}
+        <div class="dc-who"><span class="dc-name">${esc(cleanName(d.name ?? p.name) || 'Fahrer')}</span>${(d.title ?? save.cosmetics?.title) ? `<span class="dc-title">${esc(titleText(d.title ?? save.cosmetics.title))}</span>` : ''}
           <span class="dc-k">DRIVER ID</span><span class="dc-id">#${esc(p.driverId)}</span></div>
         <img class="dc-flag" alt="${esc(c ? c.de : '')}" src="${flagSrc(plate.iso)}"></div>
       <canvas class="dc-plate" width="1024" height="300" aria-label="Dein Kennzeichen"></canvas>

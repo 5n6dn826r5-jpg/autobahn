@@ -6,12 +6,12 @@
 // (Bezugspunkt base), pro Bild verschiebt sich nur die Gruppe.
 // Bauteile („kits“) werden nur für die aktive Welt erzeugt und beim Wechsel freigegeben.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261221005648';
-import { ROADX, crownGeometry } from './world.js?v=20261221005648';
-import { rampX } from './features.js?v=20261221005648';
-import { grassTexture } from './textures.js?v=20261221005648';
-import { WORLDS, worldById } from './worlds.js?v=20261221005648';
-import { horizonTexture, facadeTextures, plainGroundTexture, poolTexture, dotTexture } from './worldart.js?v=20261221005648';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261221021041';
+import { ROADX, crownGeometry } from './world.js?v=20261221021041';
+import { rampX } from './features.js?v=20261221021041';
+import { grassTexture } from './textures.js?v=20261221021041';
+import { WORLDS, worldById } from './worlds.js?v=20261221021041';
+import { horizonTexture, facadeTextures, plainGroundTexture, poolTexture, dotTexture } from './worldart.js?v=20261221021041';
 
 const CHUNK = 60;
 const AHEAD = 520, BEHIND = 60;
@@ -826,6 +826,15 @@ export class Landscape {
   }
 
   /** Welt wechseln: alte Bauteile freigeben, neue erzeugen (nur vor einer Fahrt aufrufen) */
+  /** Grafikdetails umschalten (Einstellungen): Deko neu aufbauen, nur im Startbildschirm aufrufen */
+  setQuality(q) {
+    q = q === 'low' ? 'low' : 'high';
+    if (q === this.quality) return false;
+    this.quality = q;
+    const P = this.profile; this.profile = null;
+    if (P) this.setWorld(P);
+    return true;
+  }
   setWorld(P) {
     if (typeof P === 'string') P = worldById(P);
     if (this.profile === P) return;

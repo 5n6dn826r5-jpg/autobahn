@@ -134,6 +134,39 @@ begin
   return jsonb_build_object('ok', true, 'id', g.id, 'key', g.track_key, 'time', g.time_ms, 'data', g.data, 'by', autobahn_pub(g.owner));
 end $$;
 
+-- Postfach: alle für mich freigegebenen Fahrten (über alle Strecken), nur von aktuellen Freunden
+create or replace function public.autobahn_ghost_inbox(p_player uuid, p_secret text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  if not autobahn_me(p_player, p_secret) then return '[]'::jsonb; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id', g.id, 'key', g.track_key, 'time', g.time_ms, 'at', g.created_at, 'by', autobahn_pub(g.owner)) order by g.created_at desc)
+    from autobahn_ghosts g join autobahn_ghost_share s on s.ghost = g.id
+    where s.viewer = p_player and autobahn_is_friend(p_player, g.owner)), '[]'::jsonb);
+end $$;
+
+-- Bestenliste Zeitrennen je Strecke: öffentlich (nur öffentliche Profilangaben), oder nur Freunde und ich
+create or replace function public.autobahn_tt_board(p_key text, p_limit integer default 50)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(x order by (x ->> 'time')::int), '[]'::jsonb) from (
+    select autobahn_pub(b.player) || jsonb_build_object('time', b.time_ms) as x
+    from autobahn_tt_best b where b.track_key = p_key order by b.time_ms limit least(greatest(coalesce(p_limit, 50), 1), 100)) t
+$$;
+create or replace function public.autobahn_tt_friends(p_player uuid, p_secret text, p_key text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  if not autobahn_me(p_player, p_secret) then return '[]'::jsonb; end if;
+  return coalesce((select jsonb_agg(autobahn_pub(b.player) || jsonb_build_object('time', b.time_ms, 'me', b.player = p_player) order by b.time_ms)
+    from autobahn_tt_best b where b.track_key = p_key and (b.player = p_player or autobahn_is_friend(p_player, b.player))), '[]'::jsonb);
+end $$;
+-- Punkte-Bestenliste nur mit Freunden (und mir)
+create or replace function public.autobahn_friends_board(p_player uuid, p_secret text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  if not autobahn_me(p_player, p_secret) then return '[]'::jsonb; end if;
+  return coalesce((select jsonb_agg(autobahn_pub(p.player) || jsonb_build_object('me', p.player = p_player, 'gbest', coalesce((p.stats ->> 'gbest')::bigint, 0)) order by p.best desc)
+    from autobahn_players p where p.player = p_player or autobahn_is_friend(p_player, p.player)), '[]'::jsonb);
+end $$;
+
 -- eigene Freigaben ansehen, widerrufen (Freigabe entziehen) oder ganz löschen
 create or replace function public.autobahn_ghost_mine(p_player uuid, p_secret text)
 returns jsonb language plpgsql security definer set search_path = public as $$
@@ -167,3 +200,7 @@ grant execute on function public.autobahn_ghost_list(uuid, text, text) to anon, 
 grant execute on function public.autobahn_ghost_get(uuid, text, uuid) to anon, authenticated;
 grant execute on function public.autobahn_ghost_mine(uuid, text) to anon, authenticated;
 grant execute on function public.autobahn_ghost_revoke(uuid, text, text, text) to anon, authenticated;
+grant execute on function public.autobahn_ghost_inbox(uuid, text) to anon, authenticated;
+grant execute on function public.autobahn_tt_board(text, integer) to anon, authenticated;
+grant execute on function public.autobahn_tt_friends(uuid, text, text) to anon, authenticated;
+grant execute on function public.autobahn_friends_board(uuid, text) to anon, authenticated;

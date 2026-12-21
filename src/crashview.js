@@ -1,4 +1,4 @@
-import { walletHTML, paintWallets } from './wallet.js?v=20261221005648';
+import { walletHTML, paintWallets } from './wallet.js?v=20261221021041';
 /* Highway Overdose – Crash- und Ergebnisansicht (Vorlage HO-Crash-Redesign, vorlage/crash.mjs).
    Rein darstellend: Anzeigen, Details öffnen/schließen und Neuzeichnen buchen nichts.
    Eine Instanz pro Bühne. Aktionen kommen als Handler von außen (next | resume | finish | double). */

@@ -46,13 +46,19 @@ select pg_temp.ok(jsonb_array_length(autobahn_ghost_list(:B, :SB, :K)) = 1, 'B s
 select pg_temp.ok(jsonb_array_length(autobahn_ghost_list(:B, :SB, 'alpenpass|t1|gt3rs-serie|v1|r1')) = 0, 'nur kompatible Konfiguration');
 select pg_temp.ok(jsonb_array_length(autobahn_ghost_list(:C, :SC, :K)) = 0, 'C sieht keinen Geist');
 select pg_temp.ok((autobahn_ghost_get(:B, :SB, (select id from autobahn_ghosts where owner = :A)) ->> 'ok')::boolean, 'B lädt den Geist');
+select pg_temp.ok(jsonb_array_length(autobahn_ghost_inbox(:B, :SB)) = 1, 'Postfach von B zeigt die Fahrt');
+select pg_temp.ok(jsonb_array_length(autobahn_ghost_inbox(:C, :SC)) = 0, 'Postfach von C bleibt leer');
+select pg_temp.ok(jsonb_array_length(autobahn_tt_friends(:A, :SA, :K)) = 2, 'Freunde-Zeiten: A und B');
+select pg_temp.ok(jsonb_array_length(autobahn_tt_friends(:C, :SC, :K)) = 0, 'C sieht keine Freunde-Zeiten');
+select pg_temp.ok((autobahn_tt_board(:K) -> 0 ->> 'time')::int = 84102 and (autobahn_tt_board(:K) -> 0) ? 'name' and not ((autobahn_tt_board(:K) -> 0) ? 'player'), 'öffentliche Zeitrennen-Liste: schnellste zuerst, ohne Konto-ID');
+select pg_temp.ok(jsonb_array_length(autobahn_friends_board(:A, :SA)) = 2 and jsonb_array_length(autobahn_friends_board(:C, :SC)) = 1, 'Freunde-Bestenliste: A mit B, C nur allein');
 select pg_temp.ok(autobahn_ghost_get(:C, :SC, (select id from autobahn_ghosts where owner = :A)) ->> 'err' = 'keinzugriff', 'C darf den Geist nicht laden');
 select pg_temp.ok(autobahn_ghost_get(:C, 'falsch-falsch-falsch-falsch-falsch!', (select id from autobahn_ghosts where owner = :A)) ->> 'err' = 'auth', 'ohne gültiges Geheimnis kein Zugriff');
 select pg_temp.ok((select count(*) from autobahn_ghosts g where g.data ~ 'TestA|91000001|geheim') = 0, 'keine Kontodaten in der Aufzeichnung');
 
 -- Freundschaft beendet: Zugriff sofort weg
 select autobahn_friend_set(:B, :SB, '91000001', 'remove');
-select pg_temp.ok(jsonb_array_length(autobahn_ghost_list(:B, :SB, :K)) = 0, 'nach Entfernen der Freundschaft kein Geist mehr');
+select pg_temp.ok(jsonb_array_length(autobahn_ghost_list(:B, :SB, :K)) = 0 and jsonb_array_length(autobahn_ghost_inbox(:B, :SB)) = 0, 'nach Entfernen der Freundschaft kein Geist mehr');
 select pg_temp.ok(autobahn_ghost_get(:B, :SB, (select id from autobahn_ghosts where owner = :A)) ->> 'err' = 'keinzugriff', 'nach Entfernen kein Laden mehr');
 -- Widerruf und Löschen
 select pg_temp.ok((autobahn_ghost_revoke(:A, :SA, :K) ->> 'deleted')::int = 1, 'A löscht den Geist');

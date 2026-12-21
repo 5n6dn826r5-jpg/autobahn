@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Rivalen-Seite (Steckbriefe), Vorstellung des Leihwagens, Sieg-/Niederlage-Karte.
-import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261221005648';
-import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261221005648';
-import { CARS } from './garage.js?v=20261221005648';
-import { countUp, burst, reduced } from './passfx.js?v=20261221005648';
-import { walletHTML, paintWallets } from './wallet.js?v=20261221005648';
+import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261221021041';
+import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261221021041';
+import { CARS } from './garage.js?v=20261221021041';
+import { countUp, burst, reduced } from './passfx.js?v=20261221021041';
+import { walletHTML, paintWallets } from './wallet.js?v=20261221021041';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');

@@ -2,9 +2,9 @@
 // Schutzplanken, Gegenfahrbahn, Wiese und Bäume.
 // Alles Wiederholte steckt in Gruppen, die beim Fahren um ihre Periode verschoben werden.
 import * as THREE from 'three';
-import { mergeGeometries, mergeVertices } from '../vendor/addons/BufferGeometryUtils.js?v=20261221005648';
-import { ROAD } from './config.js?v=20261221005648';
-import { asphaltTexture, grainNormalTexture, grassTexture, roadNoiseTexture } from './textures.js?v=20261221005648';
+import { mergeGeometries, mergeVertices } from '../vendor/addons/BufferGeometryUtils.js?v=20261221021041';
+import { ROAD } from './config.js?v=20261221021041';
+import { asphaltTexture, grainNormalTexture, grassTexture, roadNoiseTexture } from './textures.js?v=20261221021041';
 
 const LW = ROAD.laneWidth;
 const HALF = (ROAD.lanes * LW) / 2;            // 5,625 m: Fahrbahnrand links/rechts der Spuren
@@ -411,7 +411,10 @@ export function createWorld(scene, renderer) {
       sun.position.copy(sun.target.position).addScaledVector(sunDir, 60);
     },
     /** Tageszeit und Wetter: Himmel, Licht, Nebel, nasse Fahrbahn */
+    reflect: true,              // Einstellung „Spiegelungen“
     setAtmosphere(a) {
+      this.lastAtmo = a;
+      const rf = this.reflect === false ? 0.4 : 1;
       const u = sky.material.uniforms;
       u.zenith.value.copy(a.zenith); u.mid.value.copy(a.mid); u.horizon.value.copy(a.horizon); u.ground.value.copy(a.ground);
       u.cloudCol.value.copy(a.cloudCol); u.cloudCover.value = a.cloud; u.stars.value = a.stars;
@@ -420,13 +423,13 @@ export function createWorld(scene, renderer) {
       u.sunDir.value = sunDir;
       sun.color.copy(a.sunLight); sun.intensity = a.sunI;
       hemi.color.copy(a.hemiSky); hemi.groundColor.copy(a.hemiGround); hemi.intensity = a.hemiI;
-      scene.environmentIntensity = a.envI;
+      scene.environmentIntensity = a.envI * rf;
       scene.fog.color.copy(a.fog); scene.fog.near = a.fogNear; scene.fog.far = a.fogFar;
       scene.background.copy(a.fog);
       for (const m of [asphaltMat, oppMat]) {
         m.roughness = 0.86 - a.wet * 0.55;
         m.color.setScalar(1 - a.wet * 0.3);
-        m.envMapIntensity = 1 + a.wet * 1.2;
+        m.envMapIntensity = rf < 1 ? 0.6 : 1 + a.wet * 1.2;
       }
       if (this.onAtmo) this.onAtmo(a);
     },
