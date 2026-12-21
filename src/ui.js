@@ -1,50 +1,50 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261221204556';
-import { freeToday, countAd } from './ads.js?v=20261221204556';
-import { ACTIONS } from './scoring.js?v=20261221204556';
-import { CARS } from './garage.js?v=20261221204556';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261221204556';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261221204556';
-import { reducedMotion } from './prefs.js?v=20261221204556';
-import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached } from './mail.js?v=20261221204556';
-import { drawPlate } from './plates.js?v=20261221204556';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261221204556';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261221204556';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261221204556';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261221204556';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261221204556';
-import { PASS_PAINTS } from './optik.js?v=20261221204556';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261221204556';
-import { PLATE_FRAMES } from './plateframe.js?v=20261221204556';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261221204556';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261221204556';
-import * as P from './pass.js?v=20261221204556';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261221204556';
-import { createPassUI } from './passui.js?v=20261221204556';
-import { EVENTS } from './config.js?v=20261221204556';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261221204556';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261221204556';
-import { vehicleInfo } from './marken.js?v=20261221204556';
-import { createOptikUI } from './optikui.js?v=20261221204556';
-import { createGlowUI } from './glowui.js?v=20261221204556';
-import * as acc from './account.js?v=20261221204556';
-import { createShopUI, gem } from './shopui.js?v=20261221204556';
-import { refresh as shopRefresh } from './shop.js?v=20261221204556';
-import { rpc as rpcOnline } from './online.js?v=20261221204556';
-import { refreshMissions, claimable, dailyState } from './missions.js?v=20261221204556';
-import { createAufgaben } from './aufgaben.js?v=20261221204556';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261221204556';
-import { spend } from './coins.js?v=20261221204556';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261221204556';
-import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261221204556';
-import { TT, ttBest, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261221204556';
-import { loadOwnGhost } from './replay.js?v=20261221204556';
-import { masteryOf, MASTERY_KM } from './mastery.js?v=20261221204556';
-import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261221204556';
-import { loadModel } from './glbcar.js?v=20261221204556';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261221204556';
-import { ownedTitles } from './titles.js?v=20261221204556';
-import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261221204556';
+import { createCrashView } from './crashview.js?v=20261221214730';
+import { freeToday, countAd } from './ads.js?v=20261221214730';
+import { ACTIONS } from './scoring.js?v=20261221214730';
+import { CARS } from './garage.js?v=20261221214730';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261221214730';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261221214730';
+import { reducedMotion } from './prefs.js?v=20261221214730';
+import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached } from './mail.js?v=20261221214730';
+import { drawPlate } from './plates.js?v=20261221214730';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261221214730';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261221214730';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261221214730';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261221214730';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261221214730';
+import { PASS_PAINTS } from './optik.js?v=20261221214730';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261221214730';
+import { PLATE_FRAMES } from './plateframe.js?v=20261221214730';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261221214730';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261221214730';
+import * as P from './pass.js?v=20261221214730';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261221214730';
+import { createPassUI } from './passui.js?v=20261221214730';
+import { EVENTS } from './config.js?v=20261221214730';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261221214730';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261221214730';
+import { vehicleInfo } from './marken.js?v=20261221214730';
+import { createOptikUI } from './optikui.js?v=20261221214730';
+import { createGlowUI } from './glowui.js?v=20261221214730';
+import * as acc from './account.js?v=20261221214730';
+import { createShopUI, gem } from './shopui.js?v=20261221214730';
+import { refresh as shopRefresh } from './shop.js?v=20261221214730';
+import { rpc as rpcOnline } from './online.js?v=20261221214730';
+import { refreshMissions, claimable, dailyState } from './missions.js?v=20261221214730';
+import { createAufgaben } from './aufgaben.js?v=20261221214730';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261221214730';
+import { spend } from './coins.js?v=20261221214730';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261221214730';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261221214730';
+import { TT, ttBest, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261221214730';
+import { loadOwnGhost } from './replay.js?v=20261221214730';
+import { masteryOf, MASTERY_KM } from './mastery.js?v=20261221214730';
+import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261221214730';
+import { loadModel } from './glbcar.js?v=20261221214730';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261221214730';
+import { ownedTitles } from './titles.js?v=20261221214730';
+import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261221214730';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -261,6 +261,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const stopEsPreview = () => { if (esStop) { esStop(); esStop = null; } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopEsPreview(); });
   let carIndex = 0;
+  // Garagenfilter: eigener Schlüssel (Spielstand bleibt unberührt); merkt Filter und zuletzt gesehenes Auto je Filter
+  const GF_TABS = [['all', 'Alle'], ['own', 'Im Besitz'], ['not', 'Nicht im Besitz']];
+  const GF_KEY = 'ho.garage.filter';
+  const gfLoad = () => { try { const o = JSON.parse(localStorage.getItem(GF_KEY)) || {}; return { f: GF_TABS.some(([k]) => k === o.f) ? o.f : 'all', pos: o.pos && typeof o.pos === 'object' ? o.pos : {} }; } catch { return { f: 'all', pos: {} }; } };
+  const gfSave = (g) => { try { localStorage.setItem(GF_KEY, JSON.stringify(g)); } catch {} };
   let focusKey = null;     // Garage mit diesem Auto öffnen (z. B. nach einer Lieferung)
   let tuneCar = null, tuneArea = null, tuneStart = null;   // zuletzt im Tuning gezeigtes Auto und Bereich
   let tuneOsub = null;                  // zuletzt gezeigter Optik-Tab (lack, sticker, extras)
@@ -837,7 +842,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       title: 'Garage',
       body() {
         return `<div class="stagearea" id="carstage"></div>
+          <div class="carfilt" id="carfilt" role="tablist" aria-label="Fahrzeuge filtern"><i class="cfind" aria-hidden="true"></i>${GF_TABS.map(([k, n]) => `<button role="tab" data-gf="${k}" aria-selected="false"><span class="cfn">${n}</span><span class="cfc"></span></button>`).join('')}</div>
           <div class="phsym" id="phsym" hidden>${svg('car', 92)}<span>Demnächst verfügbar</span></div>
+          <div class="cfempty" id="cfempty" hidden>${svg('check', 30)}<b>Du besitzt bereits alle verfügbaren Fahrzeuge.</b><span>Wechsle zu „Alle“, um sie dir anzusehen.</span></div>
           <div class="carpanel">
             <div class="carrow">
               <button class="arrow l" aria-label="Voriges Auto">${svg('left', 26)}</button>
@@ -863,7 +870,41 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const f = favs().map((k) => VEHICLES.findIndex((v) => v.key === k)).filter((i) => i >= 0 && save.cars.owned.includes(VEHICLES[i].key));
           return [...f, ...VEHICLES.map((_, i) => i).filter((i) => !f.includes(i))];
         };
-        const step = (d) => { const o = order(); show(o.at((o.indexOf(carIndex) + d + o.length) % o.length), d); };
+        // Filter: Alle / Im Besitz / Nicht im Besitz – Besitz nach der bestehenden Spiellogik (carState), Probefahrten zählen nicht
+        const gf = gfLoad();
+        const isOwned = (i) => carState(save, VEHICLES[i].key).owned;
+        const inF = (f, i) => f === 'all' || (f === 'own') === isOwned(i);
+        const list = (f = gf.f) => order().filter((i) => inF(f, i));
+        const filt = body.querySelector('#carfilt'), empty = body.querySelector('#cfempty'), panel = body.querySelector('.carpanel');
+        const paintFilt = () => {
+          const all = VEHICLES.length, own = VEHICLES.reduce((n, _, i) => n + (isOwned(i) ? 1 : 0), 0), cnt = { all, own, not: all - own };
+          filt.querySelectorAll('[data-gf]').forEach((b, n) => {
+            const on = b.dataset.gf === gf.f;
+            b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on));
+            b.querySelector('.cfc').textContent = cnt[b.dataset.gf];
+            b.setAttribute('aria-label', `${GF_TABS[n][1]}, ${cnt[b.dataset.gf]} Fahrzeuge`);
+            if (on) filt.style.setProperty('--cfi', n);
+          });
+          const none = list().length === 0;
+          empty.hidden = !none; panel.hidden = none;
+          body.querySelectorAll('.arrow').forEach((a) => { a.disabled = list().length < 2; });
+          if (none) queueMicrotask(() => { garage.empty(); body.querySelector('#phsym').hidden = true; });
+        };
+        const step = (d) => {
+          const o = list(); if (!o.length) return;
+          const at = o.indexOf(carIndex);
+          show(at < 0 ? o[d > 0 ? 0 : o.length - 1] : o.at((at + d + o.length) % o.length), d);
+        };
+        filt.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-gf]'); if (!b || b.dataset.gf === gf.f) return;
+          gf.pos[gf.f] = VEHICLES[carIndex]?.key; gf.f = b.dataset.gf; gfSave(gf);
+          sound.play('tap', { gain: 0.5 });
+          const o = list(), keyIdx = (k) => VEHICLES.findIndex((v) => v.key === k);
+          // nie automatisch ausrüsten: nur die Anzeige wechselt (zuletzt gesehenes Auto dieses Filters, sonst das ausgewählte, sonst das erste)
+          const pick = [carIndex, keyIdx(gf.pos[gf.f]), keyIdx(save.cars.selected)].find((i) => o.includes(i)) ?? o[0];
+          paintFilt();
+          if (pick != null) show(pick, 0);
+        });
         const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
         const bar = (v, g) => `<div class="ubar"><i style="width:${Math.round(100 * Math.min(1, v / Math.max(1, g)))}%"></i></div>`;
         // Meisterschaft: Stufe, Fortschritt bis zur nächsten, nächste Belohnung, Meisterlack auf Stufe 10
@@ -879,6 +920,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           carIndex = (i + VEHICLES.length) % VEHICLES.length;
           const v = VEHICLES[carIndex];
           const st = carState(save, v.key);
+          if (inF(gf.f, carIndex)) { gf.pos[gf.f] = v.key; gfSave(gf); }
+          paintFilt();
           const c = v.car;
           // 3D nur für eingebaute Autos; Platzhalter bekommen ein neutrales Symbol, kein Ersatzmodell
           if (c) { garage.show(CARS.indexOf(c), dir, selOf(customFor(save, c.key, c.paint)), plateOf(save, c.key)); garage.lower(steerOf(tuneOf(save, c.key)).lower); }
@@ -993,8 +1036,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         body.querySelector('.arrow.l').addEventListener('click', () => { step(-1); sound.play('tap', { gain: 0.5 }); });
         body.querySelector('.arrow.r').addEventListener('click', () => { step(1); sound.play('tap', { gain: 0.5 }); });
         dragRotate(body.querySelector('#carstage'));
-        carIndex = Math.max(0, VEHICLES.findIndex((v) => v.key === (focusKey || save.cars.selected))); focusKey = null;
-        show(carIndex, 1);
+        carIndex = Math.max(0, VEHICLES.findIndex((v) => v.key === (focusKey || save.cars.selected)));
+        if (!inF(gf.f, carIndex)) {
+          // ein bestimmtes Auto wurde angefragt (z. B. aus dem Shop): dann „Alle“; sonst das zuletzt gesehene Auto dieses Filters
+          if (focusKey) { gf.f = 'all'; gfSave(gf); }
+          else { const o = list(), r = VEHICLES.findIndex((v) => v.key === gf.pos[gf.f]); carIndex = o.includes(r) ? r : (o[0] ?? carIndex); }
+        }
+        focusKey = null;
+        paintFilt();
+        if (list().length) show(carIndex, 1);
       },
     },
     tuning: {
