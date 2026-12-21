@@ -1,7 +1,7 @@
 // Kfz-Kennzeichen: zufällige für den Verkehr (deutsch, gemischt), Zeichnen für Menüs.
 // Das weltweite System (Länderprofile, Regeln, Zufall) steckt in platecore.js, die Zeichen-Engine in platedraw.js.
-import { drawPlateFrame } from './plateframe.js?v=20261221054654';
-import { loadProfile, whenReady, drawPlateSide, normalizePlate, plateText as textOf, loadIndex } from './platecore.js?v=20261221054654';
+import { drawPlateFrame } from './plateframe.js?v=20261221095228';
+import { loadProfile, whenReady, drawPlateSide, normalizePlate, plateText as textOf, loadIndex } from './platecore.js?v=20261221095228';
 
 // bunt gemischte Kürzel aus ganz Deutschland (keine bestimmte Region)
 export const CITY_CODES = ['B', 'M', 'HH', 'K', 'F', 'S', 'D', 'L', 'DD', 'H', 'N', 'KA', 'MZ', 'WI', 'HB', 'BN', 'A', 'R', 'KI', 'FR', 'MA', 'HD', 'OS', 'ER'];
