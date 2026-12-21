@@ -1,9 +1,9 @@
-import { setBodykit, sanitizeKit } from './bodykit.js?v=20261221042900';
+import { setBodykit, sanitizeKit } from './bodykit.js?v=20261221054425';
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: tuning.js OPTIK_PRICE).
 import * as THREE from 'three';
-import { recolor, setNitroColor } from './cars.js?v=20261221042900';
-import { setUnderglow, sanitizeUg } from './underglow.js?v=20261221042900';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261221042900';
+import { recolor, setNitroColor } from './cars.js?v=20261221054425';
+import { setUnderglow, sanitizeUg } from './underglow.js?v=20261221054425';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261221054425';
 
 export const SHOP_CATS = [
   {

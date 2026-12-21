@@ -4,8 +4,8 @@
 // Münzen = Server-Stand + noch offene Buchungen. Ohne Verbindung oder solange der Server nicht eingerichtet ist,
 // läuft alles wie bisher weiter und die Buchungen warten. Beim ersten Abgleich übernimmt der Server den bisherigen
 // Stand (höchstens 500.000). Gegen Schummeln prüft der Server Obergrenzen je Art (siehe SQL-Datei).
-import { rpc } from './online.js?v=20261221042900';
-import * as acc from './account.js?v=20261221042900';
+import { rpc } from './online.js?v=20261221054425';
+import * as acc from './account.js?v=20261221054425';
 
 const MAX_Q = 500;                 // so viele offene Buchungen höchstens (ältere gehen im Grundstand auf)
 const PER_CALL = 150;
