@@ -1,4 +1,4 @@
-import { maxMastery } from './mastery.js?v=20261221054425';
+import { maxMastery } from './mastery.js?v=20261221054654';
 // Banner (Hintergrund der Profilkarte) und Profilrahmen (um das Profilbild).
 // Stil des Logos: Schwarz, Anthrazit, Weiß, Silber, Racing Red. Aussehen in style.css (.bn-… / .fr-…).
 // Freischaltung aus den Profilwerten; „gift“ nur über Geschenkcodes (rewards.items: ["banner:midnight"]).

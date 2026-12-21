@@ -2,19 +2,19 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
-import { walletHTML, paintWallets } from './wallet.js?v=20261221054425';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261221054425';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261221054425';
-import { loadModel } from './glbcar.js?v=20261221054425';
-import { CARS } from './garage.js?v=20261221054425';
-import { applyCustom } from './custom.js?v=20261221054425';
-import { customFor, selOf, writeSave } from './save.js?v=20261221054425';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261221054425';
-import { cleanSel } from './showroom.js?v=20261221054425';
-import { avatarMarkup } from './profile.js?v=20261221054425';
-import { framed, safeCos } from './cosmetics.js?v=20261221054425';
-import { WORLD_IDS, worldById } from './worlds.js?v=20261221054425';
-import { ttKey, fmtTime } from './timetrial.js?v=20261221054425';
+import { walletHTML, paintWallets } from './wallet.js?v=20261221054654';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261221054654';
+import { buildCar, usesModel, hasModel } from './cars.js?v=20261221054654';
+import { loadModel } from './glbcar.js?v=20261221054654';
+import { CARS } from './garage.js?v=20261221054654';
+import { applyCustom } from './custom.js?v=20261221054654';
+import { customFor, selOf, writeSave } from './save.js?v=20261221054654';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261221054654';
+import { cleanSel } from './showroom.js?v=20261221054654';
+import { avatarMarkup } from './profile.js?v=20261221054654';
+import { framed, safeCos } from './cosmetics.js?v=20261221054654';
+import { WORLD_IDS, worldById } from './worlds.js?v=20261221054654';
+import { ttKey, fmtTime } from './timetrial.js?v=20261221054654';
 
 const ROUNDS = 3, LOST_AFTER = 10000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -71,7 +71,9 @@ export function createDuel(h) {
   const hud = document.createElement('div'); hud.id = 'duelhud'; hud.hidden = true;
   stage.append(root, hud);
   const show = (html, bind) => { root.innerHTML = html; root.hidden = false; requestAnimationFrame(() => paintWallets(root)); root.querySelectorAll('[data-x]').forEach((b) => b.addEventListener('click', () => { closeUi(); })); if (bind) bind(root); };
-  const closeUi = () => { root.hidden = true; root.innerHTML = ''; lobbyOpen = false; };
+  let gen = 0;   // wird beim Schließen erhöht: späte Server-Antworten öffnen ein geschlossenes Fenster nicht wieder
+  const live = () => { const g = gen; return () => g === gen; };
+  const closeUi = () => { gen++; root.hidden = true; root.innerHTML = ''; lobbyOpen = false; };
   const av = (p, cls = 'sm') => framed(`<span class="av ${cls}">${avatarMarkup(p.name, p.avatar)}</span>`, safeCos(p.cos).f, cls === 'sm' ? 'frsm' : '');
 
   // ---------------------------------------------------------------- Freunde
@@ -102,11 +104,13 @@ export function createDuel(h) {
     if (!save.profile.name || !save.profile.token) { show(`<div class="dpanel"><div class="dhead"><h2>1v1</h2><button class="dclose" data-x>✕</button></div>${walletHTML()}<p class="dmsg">${ERR.profil}</p></div>`); return; }
     lobbyOpen = true;
     show('<div class="dpanel"><p class="dmsg">Lädt …</p></div>');
+    const ok = live();
     try { await loadFriends(); } catch (e) {
+      if (!ok()) return;
       show(`<div class="dpanel"><div class="dhead"><h2>1v1</h2><button class="dclose" data-x>✕</button></div>${walletHTML()}<p class="dmsg">${e.status === 404 ? 'Der Server ist für Freunde/1v1 noch nicht eingerichtet (supabase-1v1.sql ausführen).' : 'Gerade keine Verbindung.'}</p></div>`);
       return;
     }
-    if (!lobbyOpen) return;
+    if (!lobbyOpen || !ok()) return;
     show(lobbyHTML(msg), bindLobby);
     startPolling();
   }
@@ -117,7 +121,9 @@ export function createDuel(h) {
       const q = el.querySelector('#dq').value.trim();
       if (q.length < 2) return;
       try {
+        const ok = live();
         const r = await rpc('autobahn_friend_add', { ...auth(), p_query: q });
+        if (!ok()) return;
         openLobby(r && r.ok ? (r.accepted ? 'Ihr seid jetzt Freunde!' : 'Anfrage gesendet.') : (ERR[r && r.err] || 'Hat nicht geklappt.'));
       } catch { msg('Gerade keine Verbindung.'); }
     };
@@ -131,7 +137,9 @@ export function createDuel(h) {
       if (b.dataset.inv) return invite(friends.find((f) => f.id === b.dataset.inv));
       if (b.dataset.rem && !b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Sicher?'; return; }
       const action = b.dataset.acc ? 'accept' : b.dataset.dec ? 'decline' : 'remove';
+      const ok = live();
       try { await rpc('autobahn_friend_set', { ...auth(), p_other: b.dataset.acc || b.dataset.dec || b.dataset.rem, p_action: action }); } catch { msg('Gerade keine Verbindung – bitte noch einmal versuchen.'); return; }
+      if (!ok()) return;
       openLobby({ accept: 'Freund hinzugefügt.', decline: 'Anfrage abgelehnt.', remove: 'Freund entfernt. Geteilte Geister sind für euch beide nicht mehr sichtbar.' }[action]);
     });
     loadShared(el);
@@ -141,11 +149,13 @@ export function createDuel(h) {
   async function openCompare(f) {
     if (!f) return;
     show(`<div class="dpanel"><div class="dhead"><h2>Vergleich</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div><p class="dmsg">Lädt …</p></div>`);
-    let r;
+    let r; const ok = live();
     try { r = await rpc('autobahn_friend_compare', { ...auth(), p_other: f.id }); } catch (e) {
+      if (!ok()) return;
       show(`<div class="dpanel"><div class="dhead"><h2>Vergleich</h2><button class="dclose" data-x>✕</button></div><p class="dmsg">${e.status === 404 ? MISSING : 'Gerade keine Verbindung.'}</p><button class="dsmall" data-back>Zurück</button></div>`, (el) => el.querySelector('[data-back]').addEventListener('click', () => openLobby()));
       return;
     }
+    if (!ok()) return;
     if (!r || !r.ok) { openLobby(ERR[r && r.err] || 'Vergleich nicht möglich.'); return; }
     const A = r.me || {}, B = r.friend || {};
     const row = (label, a, b, fmt, lowWins = false) => {
@@ -183,7 +193,8 @@ export function createDuel(h) {
       const b = e.target.closest('[data-unshare]');
       if (!b) return;
       if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Löschen?'; return; }
-      try { const r = await rpc('autobahn_ghost_revoke', { ...auth(), p_key: b.dataset.unshare, p_viewer: null }); openLobby(r && r.ok ? 'Geist gelöscht. Niemand kann ihn mehr laden.' : 'Hat nicht geklappt.'); } catch { openLobby('Gerade keine Verbindung.'); }
+      const ok = live();
+      try { const r = await rpc('autobahn_ghost_revoke', { ...auth(), p_key: b.dataset.unshare, p_viewer: null }); if (!ok()) return; openLobby(r && r.ok ? 'Geist gelöscht. Niemand kann ihn mehr laden.' : 'Hat nicht geklappt.'); } catch { if (ok()) openLobby('Gerade keine Verbindung.'); }
     });
   }
   /** Bestzeit-Geist bewusst an ausgewählte Freunde senden (aufgerufen von der Ergebniskarte oder der Startseite) */
@@ -191,9 +202,10 @@ export function createDuel(h) {
     const panel = (body, bind) => show(`<div class="dpanel"><div class="dhead"><h2>Geist teilen</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>${body}</div>`, bind);
     if (!save.profile.name || !save.profile.token) { panel(`<p class="dmsg">${ERR.profil}</p>`); return; }
     panel('<p class="dmsg">Lädt …</p>');
-    let shared = [];
-    try { await loadFriends(); } catch (e) { panel(`<p class="dmsg">${e.status === 404 ? MISSING : 'Gerade keine Verbindung.'}</p>`); return; }
+    let shared = []; const ok = live();
+    try { await loadFriends(); } catch (e) { if (!ok()) return; panel(`<p class="dmsg">${e.status === 404 ? MISSING : 'Gerade keine Verbindung.'}</p>`); return; }
     try { const mine = await rpc('autobahn_ghost_mine', auth()); const m = Array.isArray(mine) && mine.find((x) => x.key === g.key); if (m) shared = m.to; } catch { /* Vorauswahl leer */ }
+    if (!ok()) return;
     const acc = friends.filter((f) => f.status === 'accepted');
     if (!acc.length) { panel('<p class="dmsg">Du hast noch keine Freunde. Füge zuerst jemanden über Namen oder Freundescode hinzu.</p><div class="dbtns wide"><button class="carbtn go" data-lobby>Freunde öffnen</button></div>', (el) => el.querySelector('[data-lobby]').addEventListener('click', () => openLobby())); return; }
     const wname = worldById(g.world).title;
@@ -213,6 +225,7 @@ export function createDuel(h) {
           if (!s1 || !s1.ok) { msg(ERR[s1 && s1.err] || 'Zeit wurde nicht angenommen.'); b.disabled = false; return; }
           const r = await rpc('autobahn_ghost_publish', { ...auth(), p_key: g.key, p_time_ms: ms, p_data: g.data, p_to: to });
           if (!r || !r.ok) { msg(ERR[r && r.err] || 'Teilen hat nicht geklappt.'); b.disabled = false; return; }
+          if (!root.isConnected || root.hidden) return;
           panel(`<p class="dmsg">${r.shared ? `Geteilt mit ${r.shared} ${r.shared === 1 ? 'Freund' : 'Freunden'}.` : 'Freigabe für alle Freunde zurückgezogen.'}</p><div class="dbtns wide"><button class="carbtn go" data-x>Fertig</button></div>`);
         } catch (err) { msg(err.status === 404 ? MISSING : 'Gerade keine Verbindung – bitte noch einmal versuchen.'); b.disabled = false; }
       });
@@ -222,15 +235,17 @@ export function createDuel(h) {
   // ---------------------------------------------------------------- Einladungen
   async function invite(f, rematch = false) {
     if (!f) return;
+    const ok = live();
     try {
       const r = await rpc('autobahn_invite', { ...auth(), p_friend: f.id });
+      if (!ok()) { if (r && r.ok) rpc('autobahn_invite_set', { ...auth(), p_invite: r.id, p_action: 'cancel' }).catch(() => {}); return; }
       if (!r || !r.ok) { openLobby(ERR[r && r.err] || 'Einladung ging nicht.'); return; }
       waitInv = { id: r.id, seed: r.seed, opp: f, t0: Date.now() };
       show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(f, 'big')}<h2>Warte auf ${esc(f.name)} …</h2><p class="dmsg" id="dwm">${rematch ? 'Revanche angefragt' : 'Einladung gesendet'}. ${esc(f.name)} muss annehmen – die Anfrage gilt 2 Minuten.</p><button class="carbtn wide" id="dcancel">Abbrechen</button></div>`, (el) => {
         el.querySelector('#dcancel').addEventListener('click', () => { rpc('autobahn_invite_set', { ...auth(), p_invite: waitInv.id, p_action: 'cancel' }).catch(() => {}); waitInv = null; openLobby(); });
       });
       startPolling(2000);
-    } catch { openLobby('Gerade keine Verbindung.'); }
+    } catch { if (ok()) openLobby('Gerade keine Verbindung.'); }
   }
   function startPolling(ms = 0) {
     clearTimeout(pollT);
