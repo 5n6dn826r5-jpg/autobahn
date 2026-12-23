@@ -3,10 +3,10 @@
 // Höchstens ein Event gleichzeitig (Tunnel darf zusätzlich laufen), Pause dazwischen, erste Minute frei.
 // Kein echtes Licht in der Szene (würde alle Shader neu übersetzen): Leuchten sind selbstleuchtende Flächen.
 import * as THREE from 'three';
-import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261221221105';
-import { laneX, RAIL_INNER } from './world.js?v=20261221221105';
-import { EVENTS, TRAFFIC } from './config.js?v=20261221221105';
-import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261221221105';
+import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261223010247';
+import { laneX, RAIL_INNER } from './world.js?v=20261223010247';
+import { EVENTS, TRAFFIC } from './config.js?v=20261223010247';
+import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261223010247';
 
 const kmh = (v) => v / 3.6;
 export function mulberry32(seed) {
