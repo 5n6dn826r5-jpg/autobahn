@@ -90,7 +90,7 @@ def find_car(q):
 def cmd_create(a):
     cars = [find_car(q) for q in (a.car or [])]
     if a.all_cars:                       # alle spielbaren Fahrzeuge (Liste tools/gift_cars.json)
-        cars = [c for c in CARS if c['spielbar']]
+        cars = [c for c in CARS if c['spielbar'] and not c.get('nur_einzeln')]   # Rivalen-Trophäe nur auf ausdrücklichen Wunsch
     if len({c['id'] for c in cars}) != len(cars):
         sys.exit('Ein Fahrzeug ist doppelt angegeben.')
     coins = int(a.coins or 0)

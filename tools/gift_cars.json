@@ -344,6 +344,15 @@
    "modell": "Tempesta",
    "echt": "Lamborghini Revuelto",
    "spielbar": true
+  },
+  {
+   "id": "jesko_od",
+   "fiktiv": "Nordheim Ragnar OVERDOSE Edition",
+   "marke": "Nordheim",
+   "modell": "Ragnar OVERDOSE Edition",
+   "echt": "Ragnar Overdose Edition",
+   "spielbar": true,
+   "nur_einzeln": true
   }
  ]
 }

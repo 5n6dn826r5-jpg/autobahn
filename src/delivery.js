@@ -3,14 +3,14 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
-import { find as cosFind } from './cosmetics.js?v=20261223211553';
+import { find as cosFind } from './cosmetics.js?v=20261223233401';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261223211553';
-import { loadModel } from './glbcar.js?v=20261223211553';
-import { applyCustom } from './custom.js?v=20261223211553';
-import { customFor, selOf } from './save.js?v=20261223211553';
-import { CARS } from './garage.js?v=20261223211553';
-import { vehicleInfo } from './marken.js?v=20261223211553';
+import { buildCar, setPlate } from './cars.js?v=20261223233401';
+import { loadModel } from './glbcar.js?v=20261223233401';
+import { applyCustom } from './custom.js?v=20261223233401';
+import { customFor, selOf } from './save.js?v=20261223233401';
+import { CARS } from './garage.js?v=20261223233401';
+import { vehicleInfo } from './marken.js?v=20261223233401';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound
@@ -272,8 +272,8 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
 
   /** Fahrzeug in die Garage stellen (echtes Modell mit Werkslack und persönlichem Kennzeichen) */
   async function placeCar(S, key) {
-    await loadModel(key);
     const c = CARS.find((x) => x.key === key);
+    await loadModel(c.shape);                // jesko_od nutzt das Modell vom jesko
     const car = buildCar(c.shape, 0x888888);
     applyCustom(car, selOf(customFor(save, key, c.paint)));
     setPlate(car, save.plate);
