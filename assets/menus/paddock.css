@@ -454,3 +454,29 @@ body .tt-panel{max-height:calc(100dvh - 36px);overflow-y:auto}
 #screen.view3d .cfempty span{font-size:14px;color:#9aa5b6}
 #screen.view3d .arrow:disabled{opacity:.35;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#screen.view3d .carfilt .cfind{transition:none}}
+
+/* Garage kompakt: flacher Detailbereich, damit das Auto groß bleibt (Zusatzinfos auf Antippen) */
+#screen.s-garage .carfilt{margin-bottom:6px}
+#screen.s-garage .carfilt button{min-height:36px;flex-direction:row;gap:5px;padding:3px 2px}
+#screen.s-garage .carfilt .cfn{font-size:clamp(11px,3.3vw,13px);letter-spacing:0}
+#screen.s-garage .carfilt .cfc{font-size:14px}
+#screen.s-garage .carrow{width:100%;align-items:center}
+#screen.s-garage .arrow{width:42px;height:42px}
+#screen.s-garage .carname{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:9px;row-gap:0;font-size:27px}
+#screen.s-garage .carname .blogo{width:38px;height:38px;margin:0;grid-row:1/3}
+#screen.s-garage .carname .bname{justify-self:start;letter-spacing:.14em;font-size:12px}
+#screen.s-garage .carname .plogo{height:14px}
+#screen.s-garage .carname .mname{justify-self:start;text-align:left;font-size:clamp(20px,6.6vw,27px)}
+#screen.s-garage .carspec{margin:6px 0 0}
+#screen.s-garage .carspec .cs{padding:5px 0}
+#screen.s-garage .carspec .cs b{display:inline;font-size:18px;margin:0}
+#screen.s-garage .unlock{width:100%;margin:6px 0 8px}
+#screen.s-garage .mst{display:block;width:100%;margin:0;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#screen.s-garage .mst .mh b{font-size:14px}
+#screen.s-garage .mst .mh span{display:inline-flex;align-items:center;gap:7px}
+#screen.s-garage .mst .mchev{width:7px;height:7px;border:solid #ff6473;border-width:0 2px 2px 0;transform:rotate(225deg) translate(-2px,-2px);transition:transform .2s}
+#screen.s-garage .mst[aria-expanded=true] .mchev{transform:rotate(45deg)}
+#screen.s-garage .mst .mdots{margin:4px 0 0}
+#screen.s-garage .mst .mn{margin-top:6px;line-height:1.4}
+#screen.s-garage .mst .mn[hidden]{display:none}
+#screen.s-garage .showrow{margin:0 0 8px}

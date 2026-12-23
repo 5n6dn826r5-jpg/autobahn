@@ -2,7 +2,7 @@
 // einmal weiterfahren, Gratis-Belohnung). Läuft über das Capacitor-Plugin @capacitor-community/admob und ist
 // nur aktiv, wenn die App dieses Plugin mitbringt (Android-Test-App). Im Browser, in der normalen App und
 // auf dem iPhone ist alles aus: available() = false, es wird nichts geladen und nichts angezeigt.
-import { ADS } from './config.js?v=20261223010247';
+import { ADS } from './config.js?v=20261223011427';
 
 const plugin = () => {
   const C = window.Capacitor;

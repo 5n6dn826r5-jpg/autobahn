@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261223010247';
-import { lowerCar } from './tuning.js?v=20261223010247';
+import { fullName } from './marken.js?v=20261223011427';
+import { lowerCar } from './tuning.js?v=20261223011427';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261223010247';
-import { loadModel } from './glbcar.js?v=20261223010247';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261223010247';
-import { applyCustom } from './custom.js?v=20261223010247';
-import { stickerEuler } from './optik.js?v=20261223010247';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261223011427';
+import { loadModel } from './glbcar.js?v=20261223011427';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261223011427';
+import { applyCustom } from './custom.js?v=20261223011427';
+import { stickerEuler } from './optik.js?v=20261223011427';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -230,6 +230,8 @@ export class Garage {
     // sonst liegt es auf kurzen Bildschirmen oder bei hohen Menüs (Unterboden) dahinter.
     if (free > 40) d = Math.max(d, Math.min(this.radius * (0.585 + 1.17 * Math.sin(el)) * h / (2 * Math.tan(vh / 2) * free * 0.92), 40));
     d *= this.zoom;
+    // Nebel wandert mit der Kamera, sonst verschluckt er das Auto, sobald sie weit weg steht (wenig Platz über dem Menü)
+    this.scene.fog.near = Math.max(22, d + 6); this.scene.fog.far = Math.max(40, d + 24);
     this.cam.position.set(0, Math.sin(el) * d + 0.7, Math.cos(el) * d);
     this.cam.lookAt(0, 0.7, 0);
     // Auto in die freie Fläche zwischen Kopfzeile und Leiste unten schieben (misst die UI, sonst 40 % Bildhöhe)

@@ -1,50 +1,50 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261223010247';
-import { freeToday, countAd } from './ads.js?v=20261223010247';
-import { ACTIONS } from './scoring.js?v=20261223010247';
-import { CARS } from './garage.js?v=20261223010247';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261223010247';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261223010247';
-import { reducedMotion } from './prefs.js?v=20261223010247';
-import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached } from './mail.js?v=20261223010247';
-import { drawPlate } from './plates.js?v=20261223010247';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261223010247';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261223010247';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261223010247';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261223010247';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261223010247';
-import { PASS_PAINTS } from './optik.js?v=20261223010247';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261223010247';
-import { PLATE_FRAMES } from './plateframe.js?v=20261223010247';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261223010247';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261223010247';
-import * as P from './pass.js?v=20261223010247';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261223010247';
-import { createPassUI } from './passui.js?v=20261223010247';
-import { EVENTS } from './config.js?v=20261223010247';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261223010247';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261223010247';
-import { vehicleInfo } from './marken.js?v=20261223010247';
-import { createOptikUI } from './optikui.js?v=20261223010247';
-import { createGlowUI } from './glowui.js?v=20261223010247';
-import * as acc from './account.js?v=20261223010247';
-import { createShopUI, gem } from './shopui.js?v=20261223010247';
-import { refresh as shopRefresh } from './shop.js?v=20261223010247';
-import { rpc as rpcOnline } from './online.js?v=20261223010247';
-import { refreshMissions, claimable, dailyState } from './missions.js?v=20261223010247';
-import { createAufgaben } from './aufgaben.js?v=20261223010247';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261223010247';
-import { spend } from './coins.js?v=20261223010247';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261223010247';
-import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261223010247';
-import { TT, ttBest, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261223010247';
-import { loadOwnGhost } from './replay.js?v=20261223010247';
-import { masteryOf, MASTERY_KM } from './mastery.js?v=20261223010247';
-import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261223010247';
-import { loadModel } from './glbcar.js?v=20261223010247';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261223010247';
-import { ownedTitles } from './titles.js?v=20261223010247';
-import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261223010247';
+import { createCrashView } from './crashview.js?v=20261223011427';
+import { freeToday, countAd } from './ads.js?v=20261223011427';
+import { ACTIONS } from './scoring.js?v=20261223011427';
+import { CARS } from './garage.js?v=20261223011427';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261223011427';
+import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261223011427';
+import { reducedMotion } from './prefs.js?v=20261223011427';
+import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached } from './mail.js?v=20261223011427';
+import { drawPlate } from './plates.js?v=20261223011427';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261223011427';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261223011427';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261223011427';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261223011427';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261223011427';
+import { PASS_PAINTS } from './optik.js?v=20261223011427';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261223011427';
+import { PLATE_FRAMES } from './plateframe.js?v=20261223011427';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261223011427';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261223011427';
+import * as P from './pass.js?v=20261223011427';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261223011427';
+import { createPassUI } from './passui.js?v=20261223011427';
+import { EVENTS } from './config.js?v=20261223011427';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261223011427';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261223011427';
+import { vehicleInfo } from './marken.js?v=20261223011427';
+import { createOptikUI } from './optikui.js?v=20261223011427';
+import { createGlowUI } from './glowui.js?v=20261223011427';
+import * as acc from './account.js?v=20261223011427';
+import { createShopUI, gem } from './shopui.js?v=20261223011427';
+import { refresh as shopRefresh } from './shop.js?v=20261223011427';
+import { rpc as rpcOnline } from './online.js?v=20261223011427';
+import { refreshMissions, claimable, dailyState } from './missions.js?v=20261223011427';
+import { createAufgaben } from './aufgaben.js?v=20261223011427';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261223011427';
+import { spend } from './coins.js?v=20261223011427';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261223011427';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261223011427';
+import { TT, ttBest, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261223011427';
+import { loadOwnGhost } from './replay.js?v=20261223011427';
+import { masteryOf, MASTERY_KM } from './mastery.js?v=20261223011427';
+import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261223011427';
+import { loadModel } from './glbcar.js?v=20261223011427';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261223011427';
+import { ownedTitles } from './titles.js?v=20261223011427';
+import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261223011427';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -908,13 +908,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
         const bar = (v, g) => `<div class="ubar"><i style="width:${Math.round(100 * Math.min(1, v / Math.max(1, g)))}%"></i></div>`;
         // Meisterschaft: Stufe, Fortschritt bis zur nächsten, nächste Belohnung, Meisterlack auf Stufe 10
+        let moreOpen = false;   // Zusatzinfos (Kilometer, nächste Belohnung, Showroom) erst auf Antippen, damit das Auto Platz hat
         const masteryHTML = (v) => {
           const M = masteryOf(save, v.key), num = (x) => x.toLocaleString('de-DE', { maximumFractionDigits: 0 });
           const dots = MASTERY_KM.map((_, i) => { const l = i + 1; return l <= M.lvl ? '<i class="on"></i>' : l === M.lvl + 1 ? `<i class="cur" style="--p:${Math.round(M.frac * 100)}%"></i>` : '<i></i>'; }).slice(1).join('');
-          return `<div class="mst" aria-label="Meisterschaft Stufe ${M.lvl} von 10">
-              <div class="mh"><b>Meisterschaft · Stufe ${M.lvl}</b><span>${M.max ? 'Höchste Stufe' : `${num(M.into)} / ${num(M.need)} km bis Stufe ${M.lvl + 1}`}</span></div>
+          return `<button class="mst" data-more aria-expanded="${moreOpen}" aria-label="Meisterschaft Stufe ${M.lvl} von 10, mehr anzeigen">
+              <div class="mh"><b>Meisterschaft · Stufe ${M.lvl}</b><span>${M.max ? 'Höchste Stufe' : `${num(M.into)} / ${num(M.need)} km`}<i class="mchev"></i></span></div>
               <div class="mdots">${dots}</div>
-              <div class="mn">${M.max ? 'Meisterlack freigeschaltet' : `Nächste Belohnung: <em>${M.next.name(v.name)}</em>${M.lvl < 9 ? ' · Stufe 10: Meisterlack' : ''}`}</div></div>`;
+              <div class="mn"${moreOpen ? '' : ' hidden'}>Mit diesem Auto gefahren: ${kmTxt(save.career.carMeters[v.key] || 0)} km<br>${M.max ? 'Meisterlack freigeschaltet' : `Nächste Belohnung: <em>${M.next.name(v.name)}</em>${M.lvl < 9 ? ' · Stufe 10: Meisterlack' : ''}`}</div></button>`;
         };
         const show = (i, dir) => {
           carIndex = (i + VEHICLES.length) % VEHICLES.length;
@@ -943,8 +944,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           } else if (v.pass && !st.owned) {
             u = `<div class="ul">${svg('star', 15)}<span>Nur im Battle Pass · Stufe ${v.pass.tier} (${v.pass.track === 'p' ? 'Premium' : 'Gratis'})</span></div><div class="us">Nicht im Shop kaufbar – im Pass freispielen.</div>`;
           } else if (st.owned) {
-            u = `<div class="ul">${svg(st.selected ? 'check' : 'key', 15)}<span>${st.selected ? 'Ausgewählt – dein Auto' : 'Im Besitz'}${favs().includes(v.key) ? ' · Favorit' : ''}</span></div>
-              <div class="us">Mit diesem Auto gefahren: ${kmTxt(save.career.carMeters[v.key] || 0)} km</div>${masteryHTML(v)}`;
+            u = masteryHTML(v);   // ausgewählt / Favorit zeigen schon die Knöpfe
           } else {
             u = `<div class="ul">${svg(st.status === 'soon' ? 'clock' : st.kmOk ? 'cart' : 'lock', 15)}<span>${v.km ? `Ab ${fmt(v.km)} km` : 'Sofort'} · ${crTxt(v.price)}</span></div>`;
             if (v.km) u += `${bar(st.kmDone, st.kmNeed)}<div class="us">Gefahren: ${kmTxt(Math.min(st.kmDone, st.kmNeed))} / ${fmt(v.km)} km${st.kmLeft > 0 ? ` · noch ${kmTxt(st.kmLeft)} km` : ' · Strecke erreicht'}</div>`;
@@ -975,7 +975,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           favBtn.hidden = !st.owned;
           body.querySelector('#tunego').hidden = !(st.owned && c);
           const sr = showroomOf(save), sw = body.querySelector('#showrow');
-          sw.innerHTML = st.owned && canExhibit(save, v.key)
+          sw.innerHTML = moreOpen && st.owned && canExhibit(save, v.key)
             ? (sr.car === v.key ? `<span class="showtag">${svg('star', 14)}Im Showroom</span><button class="showlink" data-myshow>Meinen Showroom ansehen</button>`
               : `<button class="showbtn" data-exh="${v.key}">${svg('star', 14)}Im Showroom ausstellen</button>`) : '';
           const isFav = favs().includes(v.key);
@@ -983,6 +983,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           favBtn.setAttribute('aria-label', isFav ? 'Favorit entfernen' : 'Als Favorit markieren');
           fit3d(body);
         };
+        body.querySelector('#unlock').addEventListener('click', (e) => {
+          if (!e.target.closest('[data-more]')) return;
+          moreOpen = !moreOpen; sound.play('tap', { gain: 0.4 }); show(carIndex, 0);
+        });
         body.querySelector('#showrow').addEventListener('click', async (e) => {
           if (e.target.closest('[data-myshow]')) { openShowroom(save.profile.driverId); return; }
           const b = e.target.closest('[data-exh]');
