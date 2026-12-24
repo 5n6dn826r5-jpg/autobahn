@@ -96,4 +96,5 @@ export function repairCar(car) {
   car.orig = null;
   car.origMat = null;
   car.damaged = false;
+  if (car.nachReparatur) { const f = car.nachReparatur; car.nachReparatur = null; f(); }      // Tuningteile, die während des Schadens geladen wurden (bodykit.js)
 }

@@ -2,6 +2,7 @@
 -- HIGHWAY OVERDOSE – Preisprüfung für Münzkäufe (Katalogversion 2). NUR FÜR DIE TESTUMGEBUNG vorbereitet, nicht live ausgeführt.
 -- Reihenfolge: nach supabase-muenzen.sql und supabase-shop.sql, zusammen mit supabase-shop-katalog.sql. Mehrfach ausführbar.
 -- Rückweg: supabase-muenzen.sql und supabase-shop.sql erneut ausführen (Tabellen dürfen stehen bleiben). Guthaben und Besitz ändern sich nicht.
+-- VORSCHLAG, noch nicht freigegeben: kit:diff 4600, kit:hood 6500
 --
 -- Einstellungen in autobahn_coin_settings ('katalog'):
 --   version       neueste Preisliste auf dem Server
@@ -581,6 +582,8 @@ insert into public.autobahn_coin_prices (version, item, price) values
   (2, 'kit:skirts', 4600),
   (2, 'kit:wing', 6500),
   (2, 'kit:wide', 14000),
+  (2, 'kit:diff', 4600),
+  (2, 'kit:hood', 6500),
   (2, 'nitro:1', 160),
   (2, 'nitro:5', 700),
   (2, 'plate:0', 8000),

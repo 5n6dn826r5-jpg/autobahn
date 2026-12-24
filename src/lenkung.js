@@ -4,12 +4,12 @@
 // bewegt die Räder (Skinning) – kein zusätzlicher Zeichenaufruf. Punkte, Normalen und Dreiecke bleiben die geteilten
 // Originaldaten des Modells, die Zuordnung wird je Modell einmal berechnet.
 import * as THREE from 'three';
-import { modelReady } from './glbcar.js?v=20261224112555';
-import { setBrake } from './cars.js?v=20261224112555';
+import { modelReady } from './glbcar.js?v=20261224122606';
+import { setBrake } from './cars.js?v=20261224122606';
 
 export const LENK = {
   max: 10 * Math.PI / 180,   // größter Einschlag (alle Modelle nachgemessen, auch mit Bodykit: kein Reifen berührt das Radhaus)
-  eng: { manta: 0.8, m4f82: 0.8, m3e30: 0.8, panamera: 0.9 },  // Modelle mit weniger Platz: Anteil am größten Einschlag
+  eng: { m4f82: 0.75, m3e30: 0.8, manta: 0.8, panamera: 0.9, m3gtr: 0.9 },      // Modelle mit weniger Platz im Radhaus: Anteil am größten Einschlag (nur Optik)
   vVoll: 13, aVoll: 110,     // Querbewegung (m/s) und Querbeschleunigung (m/s²) für vollen Einschlag, beide Anteile zusammen
   tempo: 13,                 // Dämpfung (1/s): folgt weich, ohne nachzuschwingen
   luft: 0.02,                // so weit federt ein Rad beim Wanken höchstens ins Radhaus, der Rest hebt die Karosserie
@@ -34,8 +34,13 @@ function radMasse(geo) {
     b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.min(b[2], z);
     b[3] = Math.max(b[3], x); b[4] = Math.max(b[4], y); b[5] = Math.max(b[5], z);
   }
-  const l = q.map((b) => ({ x: (b[0] + b[3]) / 2, y: (b[1] + b[4]) / 2, z: (b[2] + b[5]) / 2, r: (b[4] - b[1]) / 2, rz: (b[5] - b[2]) / 2, w: (b[3] - b[0]) / 2 }));
-  const gut = l.every((w) => w.r > 0.2 && w.r < 0.6 && Math.abs(w.r - w.rz) < 0.013 && w.w < 0.25);
+  // Neuere Modelle haben unten abgeplattete Reifen (Aufstandsfläche): Halbmesser aus der Länge, Mitte von oben gemessen. Sonst drehten sich die
+  // Räder bis zu 10 mm neben der Achse. platt = so viel fehlt der Höhe am halben Durchmesser
+  const l = q.map((b) => {
+    const rz = (b[5] - b[2]) / 2, h = (b[4] - b[1]) / 2, platt = rz - h, r = platt > 0 ? rz : h;
+    return { x: (b[0] + b[3]) / 2, y: b[4] - r, z: (b[2] + b[5]) / 2, r, platt, w: (b[3] - b[0]) / 2 };
+  });
+  const gut = l.every((w) => w.r > 0.2 && w.r < 0.6 && w.platt > -0.01 && w.platt < 0.015 && w.w < 0.25);
   const m = gut ? { l, xm } : null;
   masse.set(geo, m);
   return m;
@@ -203,13 +208,13 @@ function zeige(car, R, skelette) {
   const heb = Math.max(0, ...R.m.map((w) => hub(w, 0))) - LENK.luft;
   car.body.position.y = heb > 0 ? heb : 0;
   for (let i = 0; i < 4; i++) R.federweg[i] = hub(R.m[i], car.body.position.y);
-  const sl = Math.sin(R.einschlag), cl = Math.cos(R.einschlag);
+  const sl = Math.sin(R.einschlag), cl = Math.cos(R.einschlag), spur = car.spur;      // Widebody: Räder je Seite weiter außen [vorn, hinten], nur Optik (bodykit.js)
   for (const { b, mesh } of skelette) {
     const lift = mesh ? -mesh.position.y : 0;
     for (let i = 0; i < 4; i++) {
       const w = R.m[i], v = i < 2;
       if (v) M.set(cl, 0, sl, 0, 0, 1, 0, 0, -sl, 0, cl, 0, 0, 0, 0, 1); else M.identity();
-      M.setPosition(w.x, w.y + R.federweg[i] + lift, w.z);
+      M.setPosition(w.x + (spur ? Math.sign(w.x) * spur[v ? 0 : 1] : 0), w.y + R.federweg[i] + lift, w.z);
       b[1 + i].matrixWorld.copy(M).multiply(D.makeTranslation(-w.x, -w.y, -w.z));
       b[5 + i].matrixWorld.copy(M).multiply(D.makeRotationX(-R.winkel[v ? 0 : 1])).multiply(D.makeTranslation(-w.x, -w.y, -w.z));
     }

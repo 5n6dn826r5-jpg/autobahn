@@ -2,8 +2,8 @@
 // Flügelmauern und darüber ein Hügel aus dem Boden der jeweiligen Welt; in der Stadt eine Einhausung ohne Hügel.
 // Kein Auto fährt durch eine Wand: die Maße stehen in RAUM und werden von tests/welt-strecke.test.mjs geprüft.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224112555';
-import { lichtstreifen } from './spiegelung.js?v=20261224112555';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224122606';
+import { lichtstreifen } from './spiegelung.js?v=20261224122606';
 
 export const TUNNEL_L = 520;
 export const TUNNEL_HOEHE = 9.6;                 // hoch genug für die Kamera auch bei Polizei und Boost

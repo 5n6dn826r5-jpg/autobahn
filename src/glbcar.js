@@ -4,7 +4,7 @@
 // Lack, Felgen, Tönung, Bremslicht, Blinker, Schaden und Tuning ohne Sonderfälle.
 // Geladen wird erst bei Bedarf (gewähltes Auto, Garage); danach liegt das Modell im Speicher und offline im Service Worker.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224112555';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224122606';
 
 const MODEL_V = 2;    // bei neuen Modelldateien erhöhen, dann lädt jedes Handy sie neu (einzelne Autos: Feld v im Eintrag)
 
@@ -84,7 +84,7 @@ function parseGLB(buf) {
   const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)));
   const binOff = 20 + jsonLen;
   const bin = new Uint8Array(buf, binOff + 8, dv.getUint32(binOff, true));
-  const lists = {}, mats = {};
+  const lists = {}, mats = {}, wo = {}, zahl = {};      // wo: Material im GLB -> [Bauteil, erstes Dreieck darin] (Tuningteile blenden Serienteile aus, bodykit.js)
   // eingebettete Bilder (Embleme, Felgenlogos): einmal als Textur, Bild kommt asynchron nach
   const texCache = {};
   const texOf = (ti) => {
@@ -114,6 +114,7 @@ function parseGLB(buf) {
         g.applyMatrix4(m);
         if (!g.attributes.normal) g.computeVertexNormals();
         (lists[key] ||= []).push(g);
+        wo[def.name] = [key, zahl[key] || 0]; zahl[key] = wo[def.name][1] + (g.index || g.attributes.position).count / 3;
         const pbr = def.pbrMetallicRoughness || {};
         mats[key] = {
           color: pbr.baseColorFactor || [1, 1, 1, 1], metal: pbr.metallicFactor ?? 1, rough: pbr.roughnessFactor ?? 1,
@@ -135,7 +136,7 @@ function parseGLB(buf) {
     });
     geos[k] = norm.length > 1 ? mergeGeometries(norm, false) : norm[0];
   }
-  return { geos, mats };
+  return { geos, mats, wo };
 }
 
 const ready = new Map();     // schlüssel -> { geos, mats }

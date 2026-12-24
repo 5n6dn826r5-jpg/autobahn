@@ -1,10 +1,10 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261224112555';
-import { normalizePlate } from './platecore.js?v=20261224112555';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261224112555';
-import { cleanPrefs, cleanKlang } from './prefs.js?v=20261224112555';
+import { randomPlate } from './plates.js?v=20261224122606';
+import { normalizePlate } from './platecore.js?v=20261224122606';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261224122606';
+import { cleanPrefs, cleanKlang } from './prefs.js?v=20261224122606';
 
 const KEY = 'autobahn.save';
 export const SAVE_KEY = KEY;
@@ -498,6 +498,7 @@ export function vereinige(a, b, { basis = null, fremd = false } = {}) {
     const x = A.custom?.[k], y = B.custom?.[k], c = o.custom[k];
     if (!objekt(x) || !objekt(y)) continue;
     for (const f of ['paint', 'rims', 'tint', 'glow', 'kit']) if (objekt(c[f])) c[f] = { ...c[f], owned: menge(x[f]?.owned, y[f]?.owned) };
+    if (x.kitPlus || y.kitPlus) c.kitPlus = menge(x.kitPlus, y.kitPlus);      // neue Bodykit-Teile (bodykit.js)
     for (const f of new Set([...Object.keys(x), ...Object.keys(y)])) if (/Unlock$/.test(f)) c[f] = !!(x[f] || y[f]);
   }
   for (const k of Object.keys(o.tuning || {})) {
@@ -632,7 +633,7 @@ export function customFor(s, carKey, paintKey) {
 }
 
 /** nur die gewählten Schlüssel: { paint, rims, tint, glow } */
-export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tint.sel, glow: c.glow.sel, ug: c.ug ? { ...c.ug } : null, fx: c.fx || null, rimFx: Number.isInteger(c.rimFx) ? c.rimFx : null, boost: Number.isInteger(c.boost) ? c.boost : null, stickers: c.stickers || [], horn: c.horn || 'std', kit: c.kit && Array.isArray(c.kit.on) ? { on: [...c.kit.on] } : null });
+export const selOf = (c) => ({ paint: c.paint.sel, rims: c.rims.sel, tint: c.tint.sel, glow: c.glow.sel, ug: c.ug ? { ...c.ug } : null, fx: c.fx || null, rimFx: Number.isInteger(c.rimFx) ? c.rimFx : null, boost: Number.isInteger(c.boost) ? c.boost : null, stickers: c.stickers || [], horn: c.horn || 'std', kit: c.kit && Array.isArray(c.kit.on) ? { on: [...c.kit.on], v: { ...c.kit.v }, m: { ...c.kit.m } } : null });
 
 /** gesicherten Spielstand übernehmen (Admin, Konto, Sicherung): prüft und ersetzt alles außer der PIN.
  *  false: kein Spielstand oder nicht gespeichert (Speicher voll) – dann bleibt alles, wie es war */

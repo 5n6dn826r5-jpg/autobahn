@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Kaufen mit Münzen: ein Weg für alle Artikel.
 // Vorschau, Bestätigung, Abbuchung und Buchung (Beleg) lesen denselben Preis aus preise.js. Weicht der Preis zwischen
 // Anzeige und Bestätigung ab, wird NICHT gebucht: Der Dialog zeigt den neuen Betrag und fragt noch einmal.
-import { preisVon, KATALOG_VERSION } from './preise.js?v=20261224112555';
-import { spend, serverKatalog } from './coins.js?v=20261224112555';
-import { writeSave } from './save.js?v=20261224112555';
+import { preisVon, KATALOG_VERSION } from './preise.js?v=20261224122606';
+import { spend, serverKatalog } from './coins.js?v=20261224122606';
+import { writeSave } from './save.js?v=20261224122606';
 
 const liste = (ids) => (Array.isArray(ids) ? ids : [ids]);
 
@@ -90,9 +90,10 @@ export function nimmZurueck(save, id) {
     return true;
   }
   if (art === 'kit') {
-    const k = cust(b) && cust(b).kit;
-    if (!k || !k.owned.includes(a)) return false;
+    const k = cust(b) && cust(b).kit, plus = cust(b) && cust(b).kitPlus;
+    if (!k || !(k.owned.includes(a) || (Array.isArray(plus) && plus.includes(a)))) return false;      // nur noch in der Sicherung: Eine ältere Fassung hat kit bereinigt
     k.owned = k.owned.filter((x) => x !== a); k.on = k.on.filter((x) => x !== a);
+    if (Array.isArray(plus)) cust(b).kitPlus = plus.filter((x) => x !== a);      // Sicherung der neuen Teile (bodykit.js)
     return true;
   }
   if (art === 'optik') {

@@ -1,9 +1,9 @@
-import { setBodykit, sanitizeKit } from './bodykit.js?v=20261224112555';
+import { setBodykit, pflegeKit } from './bodykit.js?v=20261224122606';
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: preise.js).
 import * as THREE from 'three';
-import { recolor, setNitroColor } from './cars.js?v=20261224112555';
-import { setUnderglow, sanitizeUg } from './underglow.js?v=20261224112555';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261224112555';
+import { recolor, setNitroColor } from './cars.js?v=20261224122606';
+import { setUnderglow, sanitizeUg } from './underglow.js?v=20261224122606';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261224122606';
 
 export const SHOP_CATS = [
   {
@@ -66,7 +66,7 @@ export function normalizeOptik(c, factoryKey) {
   c.fx = sanitizeFx(c.fx);
   if (!c.fx && c.paint) c.paint.sel = factoryKey;
   c.stickers = sanitizeStickers(c.stickers);
-  c.kit = sanitizeKit(c.kit);
+  pflegeKit(c);
   if (!HORNS[c.horn]) c.horn = 'std';
   if (!/^(std|smoke_[a-z]+)$/.test(c.smoke || '')) c.smoke = 'std';
   if (!/^(std|exhaust_[a-z]+)$/.test(c.exhaust || '')) c.exhaust = 'std';
@@ -97,6 +97,8 @@ export function applyCustom(car, sel) {
   // freier Lack (eigenes Material je Auto) oder Werkslack
   if (sel.fx) applyPaintFx(car, sel.fx);
   else { const p = optionOf('paint', sel.paint); if (p) recolor(car, p[2]); }
+  // optionale Zusatzteile, ohne Auswahl Serienzustand. Vor den Stickern: Sie liegen auch auf Haube und Radläufen. Kommen die Teile erst später an, werden sie neu aufgelegt
+  setBodykit(car, sel.kit || null, () => setStickers(car, sel.stickers || []));
   setStickers(car, sel.stickers || []);
   setNitroColor(car, Number.isInteger(sel.boost) ? sel.boost : null);   // Boost-Farbe (null = Original)
   // Felgen: Serienfelge des Modells behält ihre eigene Oberfläche; eine gewählte Felgenfarbe (Farbkreis) ersetzt sie
@@ -109,5 +111,4 @@ export function applyCustom(car, sel) {
   if (t && car.meshes.glass) car.meshes.glass.material = glassMat(t[2]);
   // Unterbodenbeleuchtung (Shader auf der Fahrbahn, underglow.js); ältere Auswahl wird übernommen
   setUnderglow(car, sel.ug || sanitizeUg(null, sel.glow && sel.glow !== 'aus' ? sel.glow : null));
-  setBodykit(car, sel.kit || null);        // optionale Zusatzteile; ohne Auswahl Serienzustand
 }

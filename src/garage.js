@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261224112555';
-import { lowerCar } from './tuning.js?v=20261224112555';
+import { fullName } from './marken.js?v=20261224122606';
+import { lowerCar } from './tuning.js?v=20261224122606';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel, disposeCar } from './cars.js?v=20261224112555';
-import { loadModel } from './glbcar.js?v=20261224112555';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261224112555';
-import { applyCustom } from './custom.js?v=20261224112555';
-import { stickerEuler } from './optik.js?v=20261224112555';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel, disposeCar } from './cars.js?v=20261224122606';
+import { loadModel } from './glbcar.js?v=20261224122606';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261224122606';
+import { applyCustom } from './custom.js?v=20261224122606';
+import { stickerEuler } from './optik.js?v=20261224122606';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
@@ -164,6 +164,15 @@ export class Garage {
   tilt(dDeg) { this.elev = THREE.MathUtils.clamp(this.elev + dDeg, 4, 72); this.frame(); }
   resetView() { this.zoom = 1; this.elev = 17; this.hold = false; this.frame(); }
 
+  /** Fläche für Sticker: das Lack-Netz, mit Bodykit auch Haube und Radläufe (bodykit.js) */
+  lackNetz() {
+    const pm = this.car && this.car.meshes.paint;
+    if (!pm || !this.car.kitFlaeche) return pm;
+    const m = (this.kitNetz ||= new THREE.Mesh());
+    m.geometry = this.car.kitFlaeche(); m.matrixWorld.copy(pm.matrixWorld);
+    return m;
+  }
+
   /** Punkt auf der Lackfläche um dist in Schriftrichtung versetzen (Sticker duplizieren) */
   snap(pL, nL, dist, rot) {
     const pm = this.car && this.car.meshes.paint;
@@ -175,7 +184,7 @@ export class Garage {
     const origin = pm.localToWorld(target.clone().addScaledVector(n, 0.4));
     const dir = n.clone().transformDirection(pm.matrixWorld).negate();
     this.ray.set(origin, dir);
-    const hit = this.ray.intersectObject(pm, false)[0];
+    const hit = this.ray.intersectObject(this.lackNetz(), false)[0];
     if (!hit) return null;
     return { point: pm.worldToLocal(hit.point.clone()).toArray(), normal: hit.face.normal.clone().normalize().toArray() };
   }
@@ -187,16 +196,17 @@ export class Garage {
     const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     this.scene.updateMatrixWorld(true);
     this.ray.setFromCamera(ndc, this.cam);
-    const pm = this.car.meshes.paint;
-    const objs = [];
-    this.car.body.traverseVisible((o) => { if (o.isMesh && (!paintOnly || o === pm)) objs.push(o); });
+    const pm = this.car.meshes.paint, netz = this.lackNetz();
+    const objs = netz !== pm ? [netz] : [];
+    this.car.body.traverseVisible((o) => { if (o.isMesh && (!paintOnly || (o === pm && netz === pm))) objs.push(o); });
     const hits = this.ray.intersectObjects(objs, false);
     let hit = hits[0];
     if (!hit) return null;
+    if (netz !== pm) hit = hits.find((h) => h.object === netz && h.distance < hits[0].distance + 0.001) || hit;      // Anbauteil genau dort: zählt als Lack
     // Sticker liegen genau auf dem Lack: bei fast gleichem Abstand zählt der Sticker
     if (!paintOnly) { const st = hits.find((h) => h.object.userData.sticker !== undefined && h.distance < hits[0].distance + 0.03); if (st) hit = st; }
     if (hit.object.userData.sticker !== undefined && !paintOnly) return { kind: 'sticker', index: hit.object.userData.sticker };
-    if (hit.object !== pm) return { kind: 'protected', name: Object.entries(this.car.meshes).find(([, m]) => m === hit.object)?.[0] || '' };
+    if (hit.object !== pm && hit.object !== netz) return { kind: 'protected', name: Object.entries(this.car.meshes).find(([, m]) => m === hit.object)?.[0] || '' };
     const point = pm.worldToLocal(hit.point.clone());
     const normal = hit.face.normal.clone().normalize();
     return { kind: 'paint', point: point.toArray(), normal: normal.toArray() };
@@ -216,17 +226,18 @@ export class Garage {
     const hh = 2 * Math.atan(Math.tan(vh / 2) * a);
     const el = THREE.MathUtils.degToRad(this.elev);
     const h = this.h || 800, w = this.w || 400;
-    const free = this.fBot - this.fTop;
+    const free = this.fBot - this.fTop, hoch = Math.max(0, (this.hoehe || 0) - 1.5);      // Geländewagen und Vans: mehr Höhe einplanen, sonst rutscht das Dach unter die Kopfzeile
     const links = this.fL || 0, rechts = this.fR || w;                       // freie Breite (Querformat: Bedienfeld rechts)
     let d = Math.min(this.radius / Math.tan(hh / 2) * w / Math.max(80, rechts - links), 22);
     // Auch in der Höhe einpassen: Das Auto (mit Blickwinkel) darf nie höher sein als die freie Fläche über dem Menü,
     // sonst liegt es auf kurzen Bildschirmen oder bei hohen Menüs (Unterboden) dahinter.
-    if (free > 40) d = Math.max(d, Math.min(this.radius * (0.585 + 1.17 * Math.sin(el)) * h / (2 * Math.tan(vh / 2) * free * 0.92), 40));
+    if (free > 40) d = Math.max(d, Math.min((this.radius * (0.585 + 1.17 * Math.sin(el)) + hoch * 1.2) * h / (2 * Math.tan(vh / 2) * free * 0.92), 40));
     d *= this.zoom;
     // Nebel wandert mit der Kamera, sonst verschluckt er das Auto, sobald sie weit weg steht (wenig Platz über dem Menü)
     this.scene.fog.near = Math.max(22, d + 6); this.scene.fog.far = Math.max(40, d + 24);
-    this.cam.position.set(0, Math.sin(el) * d + 0.7, Math.cos(el) * d);
-    this.cam.lookAt(0, 0.7, 0);
+    const y0 = 0.7 + hoch * 0.6;
+    this.cam.position.set(0, Math.sin(el) * d + y0, Math.cos(el) * d);
+    this.cam.lookAt(0, y0, 0);
     // Auto in die freie Fläche zwischen Kopfzeile und Leiste unten schieben (misst die UI, sonst 40 % Bildhöhe)
     const y = free > 40 ? this.fTop + free * 0.46 : h * 0.4;
     this.cam.setViewOffset(w, h, w / 2 - (links + rechts) / 2, h / 2 - y, w, h);
@@ -270,6 +281,7 @@ export class Garage {
     this.popT = 0;
     this.table.add(car.group);
     this.radius = car.len / 2 + 0.5;
+    this.hoehe = new THREE.Box3().setFromObject(car.body).max.y;
     this.frame();
     this.slide = 1;
     this.slideDir = dir;
@@ -389,7 +401,11 @@ export class Garage {
     const d = (dxPx / Math.max(1, this.w)) * Math.PI * 1.6;
     this.angle += d;
     this.spin = d * 60;
+    this.ziel = null;
   }
+
+  /** Bodykit: Auto zum gewählten Teil drehen (Winkel ab Heckansicht, auf der näheren Seite). Ziehen beendet die Drehung sofort */
+  blick(w) { this.ziel = Math.sin(this.angle) < 0 ? -w : w; this.hold = true; this.spin = 0; }
 
   update(dt) {
     // Klappscheinwerfer im Wechsel auf und zu
@@ -403,6 +419,11 @@ export class Garage {
       const c = this.boostT % 2.4, k = c < 0.15 ? c / 0.15 : c < 1.1 ? 1 : c < 1.45 ? 1 - (c - 1.1) / 0.35 : 0;   // ein-/ausblenden
       setNitro(this.car, k * (0.9 + 0.1 * Math.sin(this.boostT * 9)), this.popT);
       if (!this.dragging && Math.abs(this.spin) < 0.05) this.angle += (Math.atan2(Math.sin(0.55 - this.angle), Math.cos(0.55 - this.angle))) * (1 - Math.exp(-3 * dt));
+    }
+    if (this.ziel != null && !this.dragging) {
+      const d = Math.atan2(Math.sin(this.ziel - this.angle), Math.cos(this.ziel - this.angle));
+      this.angle += this.calm ? d : d * (1 - Math.exp(-5 * dt));
+      if (this.calm || Math.abs(d) < 0.004) this.ziel = null;
     }
     if (!this.dragging) {
       this.spin *= Math.exp(-2.5 * dt);

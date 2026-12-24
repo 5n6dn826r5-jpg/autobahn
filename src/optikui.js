@@ -1,12 +1,12 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261224112555';
-import { selOf } from './save.js?v=20261224112555';
-import { masteryOf } from './mastery.js?v=20261224112555';
-import { FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261224112555';
-import { OPTIK_PREIS } from './preise.js?v=20261224112555';
-import { zahle, kaufDialog } from './kauf.js?v=20261224112555';
+import { optionOf } from './custom.js?v=20261224122606';
+import { selOf } from './save.js?v=20261224122606';
+import { masteryOf } from './mastery.js?v=20261224122606';
+import { FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261224122606';
+import { OPTIK_PREIS } from './preise.js?v=20261224122606';
+import { zahle, kaufDialog } from './kauf.js?v=20261224122606';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',

@@ -146,7 +146,8 @@ class Liste:
         mv = re.search(r'MODEL_V = ([0-9]+)', lies(self.root / 'src/glbcar.js'))
         self.modell_v = mv.group(1) if mv else '0'
         if self._da('models/cars/golf.glb', 'Startauto'):
-            self.grund.append(f'models/cars/golf.glb?v={self.modell_v}')
+            v = re.search(r"^  golf: \{.*?\bv: (\d+)", lies(self.root / 'src/glbcar.js'), re.M)      # eigene Modellnummer des Autos geht vor
+            self.grund.append(f'models/cars/golf.glb?v={v.group(1) if v else self.modell_v}')
         d('assets/cars/golf.webp')
         for f in ('data/plates/index.json', 'data/plates/DE.json', 'data/kuerzel.json', 'sounds/manifest.json'):
             d(f, True)
@@ -191,7 +192,7 @@ def pruefe_ordner(l, ordner):
     """Enthält der Ordner alles, was index.html, Importe, Stylesheets und feste Pfade nennen – und alle Ordner, die das Spiel nachlädt?"""
     ziel = pathlib.Path(ordner)
     fehlt = [p for p in dict.fromkeys(l.pfade()) if not (ziel / p).is_file()]
-    for d in ('models/cars', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates'):
+    for d in ('models/cars', 'models/tuning', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates'):
         for f in (l.root / d).rglob('*'):
             r = f.relative_to(l.root)
             if f.is_file() and not (ziel / r).is_file():

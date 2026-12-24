@@ -4,8 +4,9 @@
 // Nur im Menü und erst, wenn kurz Ruhe ist, nie während einer Fahrt. Gehalten werden höchstens zwei Autos (eigenes und Leihwagen)
 // mit je zwei kleinen Bildern; fehlt eines, zeigt die Oberfläche das Serienbild aus assets/cars.
 import * as THREE from 'three';
-import { usesModel, hasModel, setNitro } from './cars.js?v=20261224112555';
-import { whenReady } from './platecore.js?v=20261224112555';
+import { usesModel, hasModel, setNitro } from './cars.js?v=20261224122606';
+import { whenReady } from './platecore.js?v=20261224122606';
+import { kitLaden, spaeter } from './bodykit.js?v=20261224122606';
 
 const BREITE = 640;                                     // größte Bildbreite in Gerätepixeln, Höhe = Hälfte
 const RUHE = 1.1, PAUSE = 0.3;                          // Sekunden nach der letzten Änderung bzw. zwischen zwei Aufnahmen
@@ -31,7 +32,8 @@ export function createAutobild({ renderer, garage, player, darf, danach, auto })
   }
 
   /** nach jedem Übernehmen, Autowechsel und beim Start: wie das Auto jetzt aussieht. Gleiches Aussehen macht nichts. */
-  function melde({ key, shape, leih = false, optik = null, tiefer = 0 }) {
+  function melde(was) {
+    const { key, shape, leih = false, optik = null, tiefer = 0 } = was;
     const schild = player.car.plate ? player.car.plate.value : null, modell = !hasModel(shape) || !!usesModel(shape);
     let kennung;
     try { kennung = JSON.stringify([key, modell, tiefer, optik, schild]); } catch { kennung = `${key}-${Math.random()}`; }
@@ -40,7 +42,8 @@ export function createAutobild({ renderer, garage, player, darf, danach, auto })
     offen = da && da.kennung === kennung && da.vorn && da.hinten ? [] : modell ? ['vorn', 'hinten'] : [];      // Ersatzmodell wird nicht aufgenommen
     warte = RUHE;
     const z = ziel, los = () => { z.bereit = true; };
-    if (schild) whenReady(schild).then(los, los); else los();
+    // Schild und Tuningteile abwarten. Teile nicht erreichbar: Bild in Serie, ein neues, sobald sie da sind
+    Promise.all([schild ? whenReady(schild).catch(() => {}) : null, kitLaden(shape, optik && optik.kit).then((ok) => { if (!ok) { z.kennung += ' ohne Teile'; spaeter(lager, shape, () => { if (z === ziel) melde(was); }); } })]).then(los, los);
   }
 
   /** je Bild aus der Hauptschleife, vor dem normalen Zeichnen (das die Aufnahme noch im selben Bild überdeckt) */
@@ -116,6 +119,7 @@ export function createAutobild({ renderer, garage, player, darf, danach, auto })
     kasten.makeEmpty(); car.group.updateMatrixWorld(true);
     const inv = car.group.matrixWorld.clone().invert();
     for (const k of ['paint', 'glass', 'tire', 'dark', 'trim']) { const m = car.meshes[k]; if (!m || !m.geometry) continue; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); kasten.union(ein.copy(m.geometry.boundingBox).applyMatrix4(lage.multiplyMatrices(inv, m.matrixWorld))); }
+    for (const m of (car.kitGroup && car.kitGroup.children) || []) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); kasten.union(ein.copy(m.geometry.boundingBox).applyMatrix4(lage.multiplyMatrices(inv, m.matrixWorld))); }
     if (kasten.isEmpty()) kasten.set(new THREE.Vector3(-car.wid / 2, 0, -car.len / 2), new THREE.Vector3(car.wid / 2, 1.4, car.len / 2));
     kasten.min.y = Math.min(0, kasten.min.y);
     kasten.getCenter(mitte).applyMatrix4(car.group.matrixWorld);

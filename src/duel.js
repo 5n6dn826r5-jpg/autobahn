@@ -2,20 +2,21 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
-import { walletHTML, paintWallets } from './wallet.js?v=20261224112555';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261224112555';
-import { sauber } from './fremd.js?v=20261224112555';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261224112555';
-import { loadModel } from './glbcar.js?v=20261224112555';
-import { CARS } from './garage.js?v=20261224112555';
-import { applyCustom } from './custom.js?v=20261224112555';
-import { customFor, selOf, writeSave, REGELN } from './save.js?v=20261224112555';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261224112555';
-import { cleanSel } from './showroom.js?v=20261224112555';
-import { avatarMarkup } from './profile.js?v=20261224112555';
-import { framed, safeCos } from './cosmetics.js?v=20261224112555';
-import { WORLD_IDS, worldById } from './worlds.js?v=20261224112555';
-import { ttKey, ttBest, fmtTime, fmtDelta, TT } from './timetrial.js?v=20261224112555';
+import { walletHTML, paintWallets } from './wallet.js?v=20261224122606';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261224122606';
+import { sauber } from './fremd.js?v=20261224122606';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261224122606';
+import { loadModel } from './glbcar.js?v=20261224122606';
+import { CARS } from './garage.js?v=20261224122606';
+import { applyCustom } from './custom.js?v=20261224122606';
+import { customFor, selOf, writeSave, REGELN } from './save.js?v=20261224122606';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261224122606';
+import { cleanSel } from './showroom.js?v=20261224122606';
+import { kitBereit, kitErsetzen, kitLaden } from './bodykit.js?v=20261224122606';
+import { avatarMarkup } from './profile.js?v=20261224122606';
+import { framed, safeCos } from './cosmetics.js?v=20261224122606';
+import { WORLD_IDS, worldById } from './worlds.js?v=20261224122606';
+import { ttKey, ttBest, fmtTime, fmtDelta, TT } from './timetrial.js?v=20261224122606';
 /** Kennung der Regeln: Beide im 1v1 brauchen denselben Verkehr und dieselbe Strecke */
 const FAIR = `r${REGELN.klassisch}s${TT.version.track}`;
 
@@ -563,12 +564,13 @@ export function createDuel(h) {
   function buildGhost() {
     stage.classList.add('duel');
     const info = CARS.find((c) => c.key === M.opp.car) || CARS[0];
-    const ready = !hasModel(info.shape) || usesModel(info.shape);
+    const kit = info.model && M.opp.sel ? cleanSel(M.opp.sel)?.kit : null;
+    const ready = (!hasModel(info.shape) || usesModel(info.shape)) && kitBereit(info.shape, kit);
     const key = `${info.key}:${ready}`;
     if (M.ghost && M.ghost.key === key) { M.ghost.car.group.visible = false; return; }
     dropGhost();
     // Modell noch nicht geladen: kurz Ersatz, danach das echte Auto des Gegners
-    if (!ready) loadModel(info.shape).then(() => { if (M && M.ghost && M.ghost.key === key) { const v = M.ghost.car.group.visible; buildGhost(); if (M.ghost) M.ghost.car.group.visible = v; } });
+    if (!ready) Promise.all([loadModel(info.shape), kitLaden(info.shape, kit)]).then(() => { if (M && M.ghost && M.ghost.key === key) { const v = M.ghost.car.group.visible; buildGhost(); if (M.ghost) M.ghost.car.group.visible = v; } });
     let car;
     try { car = buildCar(info.shape, 0xd9dde1); } catch { car = buildCar('golf', 0xd9dde1, { code: true }); }
     if (info.model && M.opp.sel) { try { applyCustom(car, cleanSel(M.opp.sel)); if (car.ug && !car.ug.set.on) car.group.remove(car.ug.light); } catch (e) { console.warn('1v1: Optik des Gegners nicht übernommen', e); } }
@@ -582,6 +584,7 @@ export function createDuel(h) {
     car.group.visible = false;
     h.scene.add(car.group);
     M.ghost = { car, key };
+    kitErsetzen(car, kit, () => { if (M && M.ghost && M.ghost.car === car) { const v = car.group.visible; dropGhost(); buildGhost(); if (M.ghost) M.ghost.car.group.visible = v; } });
   }
   /** Gegnerauto entfernen und seine Grafikdaten freigeben (Modellwechsel, Matchende) */
   function dropGhost() {

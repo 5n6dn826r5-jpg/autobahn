@@ -1,403 +1,344 @@
-// Bodykits (Punkt 13): Frontlippe, Seitenschweller, Heckflügel und Widebody-Radlaufverbreiterungen als eigene,
-// optionale Zusatzteile. Die Fahrzeugmodelle (GLB) werden nie verändert: die Außenhaut wird einmal je Modell
-// abgetastet (Stoßstange, Schweller, Radläufe, Heckdeckel), die Teile folgen genau diesen Linien und greifen
-// ein Stück ins Blech, damit nichts klafft oder schwebt. Sie hängen als eigene Gruppe an der Karosserie.
-// „Serie“ entfernt die Gruppe vollständig (Originalzustand). Endrohre bleiben unverändert und frei.
-// Fahrphysik und Kollisionsbreite bleiben unverändert (Hitbox aus GLB_CARS).
+// Bodykit: eigene, optionale Tuningteile je Auto (models/tuning/<id>.glb, gebaut in Blender). Die Fahrzeugmodelle werden nie verändert.
+// Geladen wird erst, wenn ein Auto wirklich Teile trägt oder das Bodykit-Menü offen ist. Bis dahin steht das Auto in Serie, danach
+// werden die Teile von selbst angebaut. Welche Teile es gibt, steht in tuningteile.js (das Menü braucht dafür nichts zu laden).
+// Alle montierten Teile werden je Oberfläche zu einem Netz zusammengefasst: höchstens vier Zeichenaufrufe je Auto.
+// Fahrphysik und Trefferfläche bleiben unverändert, „Serie“ stellt den Originalzustand exakt wieder her.
 import * as THREE from 'three';
-import { modelReady, GLB_CARS } from './glbcar.js?v=20261224112555';
+import { modelReady } from './glbcar.js?v=20261224122606';
+import { TUNING, TUNING_V } from './tuningteile.js?v=20261224122606';
+import { altSupport, altGeo } from './bodykit-alt.js?v=20261224122606';      // Rückfall für Teile, die es noch nicht als Datei gibt
 
 // Preise je Teil: preise.js (KIT_PREIS)
 export const KIT_PARTS = [
-  { key: 'lip', name: 'Frontlippe' },
-  { key: 'skirts', name: 'Seitenschweller' },
-  { key: 'wing', name: 'Heckflügel' },
-  { key: 'wide', name: 'Widebody' },
+  { key: 'wing', name: 'Heckspoiler', v: ['dezent', 'sport', 'race'] },
+  { key: 'diff', name: 'Heckdiffusor', v: ['sport', 'race'] },
+  { key: 'lip', name: 'Frontlippe', v: ['sport', 'perf'] },
+  { key: 'skirts', name: 'Seitenschweller', v: ['sport', 'perf'] },
+  { key: 'hood', name: 'Motorhaube', v: ['perf'] },
+  { key: 'wide', name: 'Widebody', v: ['breit'] },
 ];
+export const KIT_VARIANTEN = { dezent: 'Dezent', sport: 'Sport', race: 'Race', perf: 'Performance', breit: 'Breit' };
+export const KIT_FINISHS = [['lack', 'Wagenfarbe'], ['glanz', 'Glanzschwarz'], ['matt', 'Mattschwarz'], ['carbon', 'Carbon']];
 export const KIT_SETS = [
-  { key: 'serie', name: 'Serie', parts: [] },
-  { key: 'track', name: 'Track', parts: ['lip', 'skirts', 'wing'] },
-  { key: 'wide', name: 'Widebody', parts: ['lip', 'skirts', 'wing', 'wide'] },
+  { key: 'serie', name: 'Serie', v: {} },
+  { key: 'sport', name: 'Sport', v: { wing: 'sport', diff: 'sport', lip: 'sport', skirts: 'sport' } },
+  { key: 'perf', name: 'Performance', v: { wing: 'race', diff: 'race', lip: 'perf', skirts: 'perf', hood: 'perf' } },
+  { key: 'wide', name: 'Widebody', v: { wing: 'race', diff: 'race', lip: 'perf', skirts: 'perf', wide: 'breit' } },
 ];
-// Modelle, die für Teile eigene, von Hand gebaute Meshes bräuchten (Geländewagen/SUV/Van: Form passt nicht zu den
-// erzeugten Teilen). Für sie werden die betroffenen Teile nicht angeboten.
-export const NEEDS_OWN_MESH = { g63: ['lip', 'skirts', 'wing', 'wide'], urus: ['wing', 'wide'], rsq8: ['wing', 'wide'], multipla: ['wing', 'wide'] };
+/** Variante für Käufe aus der Zeit vor den Varianten (und wenn keine gewählt ist) */
+const ALT_V = { lip: 'sport', skirts: 'sport', wing: 'race', wide: 'breit', diff: 'sport', hood: 'perf' };
+const TEIL = Object.fromEntries(KIT_PARTS.map((p) => [p.key, p]));
+const FINISH = new Set(KIT_FINISHS.map(([k]) => k));
 
+// ---------------------------------------------------------------- Spielstand und Übertragung
+/** Variante und Oberfläche der genannten Teile, geprüft. Unbekanntes fällt auf den Standard */
+function wahl(k, teile) {
+  const v = {}, m = {};
+  for (const p of teile) {
+    v[p] = TEIL[p].v.includes(k.v?.[p]) ? k.v[p] : ALT_V[p];
+    if (FINISH.has(k.m?.[p])) m[p] = k.m[p];              // ohne Eintrag: Standardfinish des Teils
+  }
+  return { v, m };
+}
+const bekannt = (l) => [...new Set(Array.isArray(l) ? l.filter((p) => typeof p === 'string' && Object.hasOwn(TEIL, p)) : [])];
+/** Spielstand: { owned, on, v: {Teil: Variante}, m: {Teil: Oberfläche} } */
 export function sanitizeKit(k) {
-  const o = k && typeof k === 'object' ? k : {};
-  const owned = Array.isArray(o.owned) ? o.owned.filter((p) => KIT_PARTS.some((x) => x.key === p)) : [];
-  const on = Array.isArray(o.on) ? o.on.filter((p) => owned.includes(p)) : [];
-  return { owned: [...new Set(owned)], on: [...new Set(on)] };
+  const o = k && typeof k === 'object' ? k : {}, owned = bekannt(o.owned);
+  return { owned, on: bekannt(o.on).filter((p) => owned.includes(p)), ...wahl(o, owned) };
+}
+const ALT_TEILE = new Set(['lip', 'skirts', 'wing', 'wide']);
+/** Bodykit eines Autos im Spielstand prüfen. Käufe der neuen Teile stehen zusätzlich in kitPlus: Eine ältere Fassung (altes Fenster, Start ohne
+ *  Netz, zweites Gerät) streicht in kit alles, was sie nicht kennt, lässt fremde Felder aber stehen. So geht kein bezahltes Teil verloren */
+export function pflegeKit(c) {
+  const k = c.kit && typeof c.kit === 'object' ? c.kit : {}, neu = (l) => bekannt(l).filter((p) => !ALT_TEILE.has(p));
+  c.kit = sanitizeKit({ ...k, owned: [...bekannt(k.owned), ...neu(c.kitPlus)] });
+  const plus = neu(c.kit.owned);
+  if (plus.length) c.kitPlus = plus; else delete c.kitPlus;
+}
+/** nur das Aussehen (Vorschau, Showroom, 1 gegen 1), auch für fremde Daten */
+export function kitAussehen(k) {
+  const o = k && typeof k === 'object' ? k : {}, on = bekannt(o.on);
+  return { on, ...wahl(o, on) };
 }
 
-// ---------------------------------------------------------------- Abtasten der Außenhaut (je Modell und Bereich einmal, erst bei Bedarf)
-const NICHT_BLECH = /^(tire|rim|disc|caliper|glass|emb_|plate)|logo/;     // Räder, Scheiben, Embleme und Schilder zählen nicht zur Außenhaut
-/** Dreiecke im Bereich (box: x0 = kleinstes |x|, y1, z0, z1) in Punkte von höchstens etwa 1,4 cm Abstand zerlegen: f(|x|, y, z) */
-function punkte(geos, box, f) {
-  for (const [name, g] of Object.entries(geos)) {
-    if (NICHT_BLECH.test(name) || !g.attributes?.position) continue;
-    const P = g.attributes.position.array, I = g.index ? g.index.array : null, n = I ? I.length : P.length / 3;
-    for (let i = 0; i < n; i += 3) {
-      const a = (I ? I[i] : i) * 3, b = (I ? I[i + 1] : i + 1) * 3, c = (I ? I[i + 2] : i + 2) * 3;
-      const az = P[a + 2], bz = P[b + 2], cz = P[c + 2];
-      if ((az < box.z0 && bz < box.z0 && cz < box.z0) || (az > box.z1 && bz > box.z1 && cz > box.z1)) continue;
-      const ay = P[a + 1], by = P[b + 1], cy = P[c + 1];
-      if (ay > box.y1 && by > box.y1 && cy > box.y1) continue;
-      const ax = P[a], bx = P[b], cx = P[c];
-      if (Math.abs(ax) < box.x0 && Math.abs(bx) < box.x0 && Math.abs(cx) < box.x0) continue;
-      const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
-      const L = Math.sqrt(Math.max(ux * ux + uy * uy + uz * uz, vx * vx + vy * vy + vz * vz, (vx - ux) ** 2 + (vy - uy) ** 2 + (vz - uz) ** 2));
-      const m = Math.min(300, Math.ceil(L / 0.014));
-      for (let s = 0; s <= m; s++) for (let t = 0; t <= m - s; t++) {
-        const p = s / m, q = t / m, z = az + uz * p + vz * q, y = ay + uy * p + vy * q;
-        if (z >= box.z0 && z <= box.z1 && y <= box.y1 && y > 0) f(Math.abs(ax + ux * p + vx * q), y, z);
+// ---------------------------------------------------------------- Was gibt es an welchem Auto?
+/** Varianten eines Teils an diesem Modell (leer = gibt es nicht) */
+export function kitVarianten(key, teil) {
+  const neu = Object.hasOwn(TUNING, key) && TUNING[key][teil];
+  return neu ? Object.keys(neu) : altSupport(key)[teil] ? [ALT_V[teil]] : [];
+}
+export const kitSupport = (key) => Object.fromEntries(KIT_PARTS.map((p) => [p.key, kitVarianten(key, p.key).length > 0]));
+const ausDatei = (key, teil) => Object.hasOwn(TUNING, key) && !!TUNING[key][teil];
+/** Oberfläche ab Werk */
+export const kitStandard = (key, teil, v) => (ausDatei(key, teil) ? TUNING[key][teil][v] : teil === 'wide' ? 'lack' : 'carbon');
+/** Was wirklich angebaut wird: [{ p, v, f }]. Fehlt die gewünschte Variante an diesem Modell, gilt die ähnlichste */
+export function kitPlan(key, kit) {
+  if (!kit || !Array.isArray(kit.on) || !kit.on.length) return [];
+  const k = kitAussehen(kit), plan = [];
+  for (const { key: p, v: reihe } of KIT_PARTS) {
+    const da = k.on.includes(p) ? kitVarianten(key, p) : [];
+    if (!da.length) continue;
+    const w = reihe.indexOf(k.v[p]), v = [...da].sort((a, b) => Math.abs(reihe.indexOf(a) - w) - Math.abs(reihe.indexOf(b) - w))[0];
+    plan.push({ p, v, f: k.m[p] || kitStandard(key, p, v) });
+  }
+  return plan;
+}
+/** Schnellauswahl für dieses Modell: nur Pakete, die sich wirklich unterscheiden */
+export function kitSets(key) {
+  const da = new Set(), l = [];
+  for (const S of KIT_SETS) {
+    const plan = kitPlan(key, { on: Object.keys(S.v), v: S.v }), id = plan.map((t) => `${t.p}:${t.v}`).join();
+    if (S.key !== 'serie' && (da.has(id) || (S.key === 'wide' ? !plan.some((t) => t.p === 'wide') : plan.length < 2))) continue;
+    da.add(id); l.push({ key: S.key, name: S.name, on: plan.map((t) => t.p), v: Object.fromEntries(plan.map((t) => [t.p, t.v])), m: {} });
+  }
+  return l;
+}
+
+// ---------------------------------------------------------------- Laden
+const KACHEL = 0.032;                                       // Kantenlänge der Carbonkachel in m (vier Fäden)
+/** Dreiecke mit UV aus Boxprojektion: je Dreieck die Ebene, in die es am ehesten zeigt. Punkte an Projektionsgrenzen werden doppelt */
+function mitUV(pos, nor, idx) {
+  const n = new Map(), P = [], N = [], U = [], I = new Uint32Array(idx.length);
+  for (let i = 0; i < idx.length; i += 3) {
+    const [a, b, c] = [idx[i] * 3, idx[i + 1] * 3, idx[i + 2] * 3];
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2], vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const nx = Math.abs(uy * vz - uz * vy), ny = Math.abs(uz * vx - ux * vz), nz = Math.abs(ux * vy - uy * vx), e = ny >= nx && ny >= nz ? 1 : nx >= nz ? 0 : 2;
+    for (let k = 0; k < 3; k++) {
+      const q = idx[i + k], id = q * 3 + e; let j = n.get(id);
+      if (j === undefined) {
+        const o = q * 3, x = pos[o], y = pos[o + 1], z = pos[o + 2];
+        n.set(id, j = P.length / 3); P.push(x, y, z); N.push(nor[o], nor[o + 1], nor[o + 2]);
+        U.push((e === 0 ? z : x) / KACHEL, (e === 1 ? z : y) / KACHEL);
       }
+      I[i + k] = j;
     }
   }
+  return { pos: new Float32Array(P), nor: new Float32Array(N), uv: new Float32Array(U), idx: I };
 }
-/** Lücken füllen (nächster gültiger Wert), Ausreißer mit Median entfernen, dann glätten */
-function glatt(v, r = 2, rund = 2) {
-  const n = v.length, g = v.slice();
-  for (let i = 0; i < n; i++) if (g[i] === null) { let k = 1; while (k < n && (v[i - k] ?? null) === null && (v[i + k] ?? null) === null) k++; g[i] = v[i - k] ?? v[i + k] ?? 0; }
-  const at = (a, i) => a[Math.max(0, Math.min(n - 1, i))];
-  let o = g.map((_, i) => { const w = []; for (let k = -r; k <= r; k++) w.push(at(g, i + k)); return w.sort((p, q) => p - q)[r]; });
-  for (let t = 0; t < rund; t++) o = o.map((_, i) => (at(o, i - 1) + 2 * at(o, i) + at(o, i + 1)) / 4);
-  return o;
-}
-/** untere Kante einer Blechkarte M (je Streifen NY Höhen zu 1 cm, Wert = Abstand nach außen):
- *  u = Unterkante, y = Höhe der äußeren Kante direkt darüber, r = Abstand dieser Kante. null = zu lückenhaft.
- *  Zurückgesetzter Unterboden oder ein vorstehender Stoßfänger ließen die Linie springen: Es gilt die Tiefe mit der ruhigsten Linie. */
-const NY = 60, TIEFEN = [0.08, 0.12, 0.16, 0.2, 0.24];
-function unterkante(M, n, min, med, rund) {
-  const aus = []; for (let i = 0; i < n; i++) { let o = 0; for (let j = 0; j < 55; j++) o = Math.max(o, M[i * NY + j]); aus.push(o); }
-  let best = null;
-  for (const tief of TIEFEN) {
-    const u = aus.map((o, i) => { if (o > min) for (let j = 0; j < 45; j++) if (M[i * NY + j] > o - tief) return j; return null; });
-    if (u.filter((v) => v !== null).length < n * 0.9) continue;
-    const g = glatt(u, 2, 0); let unruhe = tief * 20; for (let i = 1; i < n; i++) unruhe += Math.abs(g[i] - g[i - 1]);
-    if (!best || unruhe < best.unruhe) best = { unruhe, u };
+/** kleiner Leser für die Teiledateien (Aufbau: VERTRAG der Tuningteile). Liefert Name -> { weg, rad, nabe, netze: { wahl, lack, dunkel } } */
+function liesTeile(buf) {
+  const dv = new DataView(buf);
+  if (dv.getUint32(0, true) !== 0x46546c67) throw new Error('kein GLB');
+  const nj = dv.getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, nj))), ab = 28 + nj;
+  const werte = (i, breit, typ, teiler) => {
+    const a = J.accessors[i], b = J.bufferViews[a.bufferView], T = { 5120: Int8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array }[a.componentType];
+    const q = new T(buf.slice(ab + (b.byteOffset || 0) + (a.byteOffset || 0), ab + (b.byteOffset || 0) + b.byteLength)), s = (b.byteStride || breit * T.BYTES_PER_ELEMENT) / T.BYTES_PER_ELEMENT, o = new typ(a.count * breit);
+    for (let k = 0; k < a.count; k++) for (let c = 0; c < breit; c++) o[k * breit + c] = q[k * s + c] / teiler;
+    return o;
+  };
+  const teile = new Map();
+  for (const i of J.scenes[J.scene || 0].nodes) {
+    const nd = J.nodes[i], x = nd.extras || {}, netze = {}, gr = (nd.scale || [1])[0];
+    for (const p of J.meshes[nd.mesh].primitives) netze[J.materials[p.material].name] = mitUV(werte(p.attributes.POSITION, 3, Float32Array, 32767 / gr), werte(p.attributes.NORMAL, 3, Float32Array, 127), werte(p.indices, 1, Uint32Array, 1));
+    teile.set(nd.name, { weg: x.weg || {}, rad: x.rad || null, nabe: x.nabe || [{}, {}], netze });
   }
-  if (!best) return null;
-  const u = glatt(best.u, med, rund), r = [], y = [];
-  for (let i = 0; i < n; i++) {
-    const j0 = Math.round(u[i]); let k = 0; for (let j = j0; j < j0 + 7; j++) k = Math.max(k, M[i * NY + j]);
-    if (k < min) { r.push(null); y.push(null); continue; }
-    let jo = j0; while (M[i * NY + jo] < k - 0.03) jo++;
-    y.push(jo); r.push(Math.max(M[i * NY + jo], M[i * NY + jo + 1], M[i * NY + jo + 2]));
-  }
-  return { u: u.map((v) => v / 100), y: glatt(y, med, rund).map((v) => v / 100), r: glatt(r, 2, 3) };
+  return teile;
 }
 
-const basisCache = new Map();
-/** Grundmaße eines geladenen Modells (Räder, Länge, Heckdeckel); null = Modell (noch) nicht da oder ohne vier Räder */
-export function kitAnchors(key) {
-  if (basisCache.has(key)) return basisCache.get(key);
-  const m = modelReady(key), d = GLB_CARS[key];
-  if (!m || !d || !m.geos.paint || !m.geos.tire) return null;
-  const P = m.geos.paint.attributes.position, T = m.geos.tire.attributes.position;
-  let zMin = 1e9, zMax = -1e9, xMax = 0, yMax = -1e9;
-  for (let i = 0; i < P.count; i++) { const z = P.getZ(i); zMin = Math.min(zMin, z); zMax = Math.max(zMax, z); xMax = Math.max(xMax, Math.abs(P.getX(i))); yMax = Math.max(yMax, P.getY(i)); }
-  // Räder: vier Quadranten der Reifengeometrie
-  const q = {};
-  for (let i = 0; i < T.count; i++) {
-    const x = T.getX(i), y = T.getY(i), z = T.getZ(i), k = `${x > 0 ? 'r' : 'l'}${z > 0 ? 'h' : 'v'}`;
-    const w = q[k] || (q[k] = { x1: 0, y0: 1e9, y1: -1e9, z0: 1e9, z1: -1e9 });
-    w.x1 = Math.max(w.x1, Math.abs(x)); w.y0 = Math.min(w.y0, y); w.y1 = Math.max(w.y1, y); w.z0 = Math.min(w.z0, z); w.z1 = Math.max(w.z1, z);
+const fertig = new Map(), laeuft = new Map(), fehler = new Map();      // Modell -> Teile | Promise | Zeitpunkt des Fehlschlags
+const PAUSE_MS = 20000;
+const VERSUCHE = 3, versuche = new Map();                              // danach erst wieder beim Autowechsel, im Menü oder wenn das Netz zurückkommt
+const wartend = new Map();                                             // Auto, Autobild oder Menü -> { key, f }: nachholen, sobald die Teile da sind
+const nachholen = (key) => { for (const [wer, w] of [...wartend]) if (!key || w.key === key) { wartend.delete(wer); w.f(); } };
+/** f aufrufen, wenn sich das Laden wieder lohnt oder die Teile da sind (je Empfänger nur der letzte Auftrag) */
+export function spaeter(wer, key, f) {
+  for (const a of [...wartend.keys()]) if (a.disposed) wartend.delete(a);
+  if (!wer.disposed) wartend.set(wer, { key, f });
+}
+if (typeof window !== 'undefined') window.addEventListener('online', () => { fehler.clear(); versuche.clear(); nachholen(null); });
+/** Teiledatei eines Modells laden (einmal). true = da, false = gerade nicht erreichbar (das Auto bleibt in Serie) */
+export function ladeTeile(key) {
+  if (fertig.has(key)) return Promise.resolve(true);
+  if (!Object.hasOwn(TUNING, key) || Date.now() - (fehler.get(key) ?? -PAUSE_MS) < PAUSE_MS) return Promise.resolve(false);
+  if (!laeuft.has(key)) laeuft.set(key, fetch(`models/tuning/${key}.glb?v=${TUNING_V}`)
+    .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
+    .then((b) => { fertig.set(key, liesTeile(b)); setTimeout(() => nachholen(key)); return true; })
+    .catch((e) => {
+      console.warn(`Tuningteile ${key} nicht geladen, Serienzustand`, e); fehler.set(key, Date.now());
+      // Aussetzer ohne Netzverlust (kein online-Ereignis): von selbst noch ein paar Mal versuchen, solange jemand wartet
+      const n = (versuche.get(key) || 0) + 1; versuche.set(key, n);
+      if (n <= VERSUCHE) setTimeout(() => { if (!fertig.has(key) && [...wartend.values()].some((w) => w.key === key)) ladeTeile(key); }, PAUSE_MS + 100);
+      return false;
+    })
+    .finally(() => laeuft.delete(key)));
+  return laeuft.get(key);
+}
+const fehlt = (key, plan) => !fertig.has(key) && plan.some((t) => ausDatei(key, t.p));
+/** Ist für dieses Aussehen nichts mehr zu laden? (auch true, wenn das Laden gerade fehlgeschlagen ist) */
+export const kitBereit = (key, kit) => !fehlt(key, kitPlan(key, kit)) || fehler.has(key);
+/** Teiledatei fürs Menü: 'da' | 'laedt' | 'fehlt' (nicht erreichbar) */
+export const kitStatus = (key) => (fertig.has(key) || !Object.hasOwn(TUNING, key) ? 'da' : fehler.has(key) ? 'fehlt' : 'laedt');
+/** lädt nur, wenn das Auto wirklich Teile trägt; true = Aussehen vollständig */
+export const kitLaden = (key, kit) => (fehlt(key, kitPlan(key, kit)) ? ladeTeile(key) : Promise.resolve(true));
+
+const altCache = new Map();
+/** Daten eines geplanten Teils */
+function teilDaten(key, t) {
+  if (ausDatei(key, t.p)) return fertig.get(key).get(`${t.p}_${t.v}`) || null;
+  const id = `${key}:${t.p}`;
+  if (!altCache.has(id)) {
+    const g = altGeo(key, t.p);
+    altCache.set(id, { weg: {}, rad: null, nabe: [{}, {}], netze: { wahl: mitUV(g.attributes.position.array, g.attributes.normal.array, g.index.array) } });
   }
-  if (Object.keys(q).length !== 4) { basisCache.set(key, null); return null; }
-  const rad = (k) => { const w = q[k]; return { cz: (w.z0 + w.z1) / 2, cy: (w.y0 + w.y1) / 2, r: (w.y1 - w.y0) / 2, outer: w.x1, y0: w.y0 }; };
-  // Heckdeckel: höchster Lackpunkt mittig im hinteren Bereich; Werksflügel: Karosserie deutlich darüber am Heckende
-  let deck = -1e9, high = 0;
-  for (let i = 0; i < P.count; i++) {
-    const z = P.getZ(i), x = Math.abs(P.getX(i)), y = P.getY(i);
-    if (z > zMax - 0.5 && z < zMax - 0.12 && x < 0.3 && y > deck) deck = y;
-  }
-  for (const [name, geo] of Object.entries(m.geos)) {
-    if (/^(tire|rim|disc|caliper|glass|lamp|tail|head|blink|plate|emb_)/.test(name) || !geo.attributes?.position) continue;
-    const Q = geo.attributes.position;
-    for (let i = 0; i < Q.count; i++) if (Q.getZ(i) > zMax - 0.75 && Math.abs(Q.getX(i)) > 0.45 && Q.getY(i) > deck + 0.12) high++;
-  }
-  const a = { key, geos: m.geos, len: d.len, wid: d.wid, zMin, zMax, xMax, yMax, wf: rad('rv'), wr: rad('rh'), deck, factoryWing: high > 30 };
-  basisCache.set(key, a);
-  return a;
+  return altCache.get(id);
 }
 
-/** Stoßstange als Zylinder um die Achse vor den Vorderrädern abgewickelt: 0° = geradeaus, 90° = zur Seite */
-function messeFront(a) {
-  const zA = a.wf.cz - a.wf.r - 0.03, n = 45, M = new Float32Array(n * (NY + 3));
-  punkte(a.geos, { x0: 0, y1: 0.59, z0: -9, z1: zA }, (x, y, z) => {
-    const i = Math.round(Math.atan2(x, zA - z) / (Math.PI / 2) * (n - 1)), j = i * NY + ((y * 100) | 0), rho = Math.hypot(x, zA - z);
-    if (rho > M[j]) M[j] = rho;
-  });
-  const k = unterkante(M, n, 0.2, 4, 6);
-  return k && { zA, n, ...k };
-}
-/** Schweller: Unterkante und Breite entlang der Seite zwischen den Rädern */
-function messeSeite(a) {
-  const z0 = a.wf.cz + a.wf.r + 0.06, z1 = a.wr.cz - a.wr.r - 0.06;
-  if (z1 - z0 < 0.8) return null;
-  const n = Math.round((z1 - z0) / 0.02), M = new Float32Array(n * (NY + 3));
-  punkte(a.geos, { x0: 0.45, y1: 0.59, z0, z1 }, (x, y, z) => { const j = Math.min(n - 1, ((z - z0) / (z1 - z0) * n) | 0) * NY + ((y * 100) | 0); if (x > M[j]) M[j] = x; });
-  const k = unterkante(M, n, 0.4, 5, 6);
-  if (!k) return null;
-  // Enden, an denen das Blech schon zum Radausschnitt hochläuft, gehören nicht mehr zum Schweller
-  const auf = (i) => { const j = i * NY + Math.round(k.y[i] * 100); return Math.max(M[j + 5], M[j + 6], M[j + 7]) < k.r[i] - 0.06; };
-  let a0 = 0, a1 = n; while (a0 < 10 && auf(a0)) a0++; while (a1 > n - 10 && auf(a1 - 1)) a1--;
-  const dz = (z1 - z0) / (n - 1);
-  return { z0: z0 + a0 * dz, z1: z0 + (a1 - 1) * dz, n: a1 - a0, u: k.u.slice(a0, a1), y: k.y.slice(a0, a1), r: k.r.slice(a0, a1) };
-}
-/** Radlauf: Kante des Kotflügels je Winkel (0° = hinten, 90° = oben, 180° = vorn) und die Fläche darüber */
-function messeRadlauf(a, w) {
-  const NW = 111, NR = 46, r0 = w.r * 0.86, B = new Float32Array(NW * NR);      // −20° … 200° in 2°, 1-cm-Ringe
-  punkte(a.geos, { x0: w.outer - 0.3, y1: w.cy + w.r + 0.34, z0: w.cz - w.r - 0.34, z1: w.cz + w.r + 0.34 }, (x, y, z) => {
-    const dz = z - w.cz, dy = y - w.cy; let g = Math.atan2(dy, dz) * 180 / Math.PI; if (g < -90) g += 360;
-    const i = Math.round((g + 20) / 2), j = Math.floor((Math.hypot(dz, dy) - r0) * 100);
-    if (i >= 0 && i < NW && j >= 0 && j < NR && x > B[i * NR + j]) B[i * NR + j] = x;
-  });
-  const re = [];
-  for (let i = 0; i < NW; i++) {
-    // Kante = erster Ring, an dem Blech nahe der Außenfläche steht (Innenkotflügel und Radhaus liegen tiefer)
-    let mx = 0; for (let j = 0; j < Math.min(NR, Math.round((w.r * 0.14 + 0.2) * 100)); j++) mx = Math.max(mx, B[i * NR + j]);
-    let j = 0; while (j < NR && !(mx > w.outer - 0.2 && B[i * NR + j] > mx - 0.05)) j++;
-    re.push(j < NR && r0 + j / 100 < w.r + 0.24 ? r0 + j / 100 : null);
+// ---------------------------------------------------------------- Oberflächen (für alle Autos gemeinsam)
+const ORDNUNG = ['lack', 'glanz', 'matt', 'carbon'];
+let stoffe = null;
+/** feines Köpergewebe (2 über 2), 4 × 4 Fäden je Kachel. Kleiner Kontrast und Mipmaps: aus der Ferne eine ruhige dunkle Fläche */
+function gewebe() {
+  const S = 128, F = S / 4, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d'), b = g.createImageData(S, S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const i = Math.floor(x / F), j = Math.floor(y / F), kette = (i + j) % 4 < 2, q = ((kette ? x : y) % F) / F;      // Lage quer zum Faden
+    const faser = Math.sin((kette ? x : y) * 2.4) * 2.5, w = (kette ? 40 : 21) * (0.62 + 0.38 * Math.sin(Math.PI * q)) + faser, o = (y * S + x) * 4;
+    b.data[o] = w; b.data[o + 1] = w * 1.02; b.data[o + 2] = w * 1.07; b.data[o + 3] = 255;
   }
-  // Zierlinien, die quer durch den Radausschnitt laufen, täuschen eine zu enge Kante vor: am Verlauf der Nachbarwinkel ausrichten
-  const roh = re.slice();
-  for (let i = 0; i < NW; i++) {
-    if (roh[i] === null) continue;
-    const w = roh.slice(Math.max(0, i - 15), i + 16).filter((v) => v !== null).sort((p, q) => p - q), soll = w[Math.floor(w.length * 0.7)];
-    if (roh[i] < soll - 0.012) re[i] = soll;
+  g.putImageData(b, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function stoff(f) {
+  if (!stoffe) {
+    const D = { shadowSide: THREE.DoubleSide };
+    stoffe = {
+      glanz: new THREE.MeshPhysicalMaterial({ color: 0x08090a, roughness: 0.3, metalness: 0, clearcoat: 0.75, clearcoatRoughness: 0.03, ...D }),
+      matt: new THREE.MeshPhysicalMaterial({ color: 0x0b0c0e, roughness: 0.78, metalness: 0, specularIntensity: 0.28, ...D }),      // wenig Glanz: sonst färbt die tiefe Sonne flache Flächen braun
+      carbon: new THREE.MeshPhysicalMaterial({ map: gewebe(), roughness: 0.42, metalness: 0.15, clearcoat: 0.55, clearcoatRoughness: 0.08, ...D }),
+    };
   }
-  let i0 = 55, i1 = 55; while (i0 > 0 && re[i0 - 1] !== null) i0--; while (i1 < NW - 1 && re[i1 + 1] !== null) i1++;      // zusammenhängender Bogen um den Scheitel
-  if (re[55] === null) return null;
-  const xAt = (i, r) => { const j = Math.round((r - r0) * 100); let x = 0; for (let p = -1; p <= 1; p++) for (let q = -1; q <= 1; q++) { const ii = i + p, jj = j + q; if (ii >= 0 && ii < NW && jj >= 0 && jj < NR) x = Math.max(x, B[ii * NR + jj]); } return x; };
-  // Enden: nur so weit herunter, wie über der ganzen Breite des Anbauteils Blech ist (nichts ragt unter die Karosserie)
-  const voll = (i) => [0.012, 0.045, 0.08, 0.11].every((d) => xAt(i, re[i] + d) > w.outer - 0.24);
-  while (i0 < 55 && !voll(i0)) i0++; while (i1 > 55 && !voll(i1)) i1--;
-  i0 += 1; i1 -= 1;
-  if (i1 - i0 < 55) return null;
-  const rho = glatt(re.slice(i0, i1 + 1), 3, 4);
-  // nutzbare Blechbreite über der Kante: Auf flachen Kotflügeln knickt die Fläche am Kamm zur Haube ab, das Teil endet davor (sonst steht es frei über dem Blech)
-  const L = new Uint8Array(NW * NR);                                              // Leuchten bleiben ebenfalls frei
-  punkte(Object.fromEntries(Object.entries(a.geos).filter(([n]) => /^(tail|head|blink|lamp)/.test(n))), { x0: w.outer - 0.3, y1: w.cy + w.r + 0.34, z0: w.cz - w.r - 0.34, z1: w.cz + w.r + 0.34 }, (x, y, z) => {
-    const dz = z - w.cz, dy = y - w.cy, i = Math.round((Math.atan2(dy, dz) * 180 / Math.PI + 20) / 2), j = Math.floor((Math.hypot(dz, dy) - r0) * 100);
-    if (i >= 0 && i < NW && j >= 0 && j < NR) L[i * NR + j] = 1;
-  });
-  const frei = rho.map((r, n) => {
-    const x0 = xAt(i0 + n, r + 0.012); let d = 0.03;
-    while (d < 0.11 && xAt(i0 + n, r + d + 0.02) > x0 - 0.05 && !L[(i0 + n) * NR + Math.round((r + d + 0.01 - r0) * 100)]) d += 0.01;
-    return d;
-  });
-  const breit = glatt(frei.map((_, n) => Math.min(...frei.slice(Math.max(0, n - 6), n + 7))), 2, 16);
-  return { a0: -20 + 2 * i0, rho, breit, x: [0.012, 0.045, 0.08, 0.11].map((d) => glatt(rho.map((r, n) => xAt(i0 + n, r + d) || null), 3, 4)) };
-}
-const messCache = new Map();
-/** Linien eines Bereichs (front | seite | rad | heck), je Modell einmal gemessen */
-function linien(a, was) {
-  const id = `${a.key}:${was}`;
-  if (!messCache.has(id)) messCache.set(id, was === 'front' ? messeFront(a) : was === 'seite' ? messeSeite(a) : [messeRadlauf(a, a.wf), messeRadlauf(a, a.wr)]);
-  return messCache.get(id);
-}
-/** höchster Punkt der Karosserie an einer Stelle (Fuß der Flügelstützen) */
-function oben(a, x, z) { let y = 0; punkte(a.geos, { x0: 0, y1: 9, z0: z - 0.02, z1: z + 0.02 }, (px, py) => { if (Math.abs(px - x) < 0.02 && py > y) y = py; }); return y; }
-
-/** Eignungsliste (gemessen, tests/bodykit-passung.test.mjs prüft sie gegen jedes Modell): l = Frontlippe, s = Schweller, f = Heckflügel, w = Widebody.
- *  Ohne f: Werksflügel, Steil- oder Fließheck, Cabrio bzw. flaches Heck. Nicht unterstützte Teile werden nie angeboten. */
-export const KIT_FIT = {
-  e60: 'lsfw', rs3: 'lsw', m3e46csl: 'lsw', r34: 'lsw', cls63: 'lsfw', m4f82: 'lsw', rs6: 'lsw', m3: 'lsfw',
-  m5f90: 'lsfw', r8: 'lsw', f812: 'lsw', multipla: 'ls', m3e30: 'lsfw', golf: 'lsw', mx5: 'lsw', gt3rs: 'lsw',
-  urus: 'ls', gt63: 'lsfw', gtr: 'lsw', hellcat: 'lsw', aventador: 'lsw', c63w204: 'lsfw', supra: 'lsw', g63: '',
-  panamera: 'lsw', c8: 'lsw', chiron: 'lsw', jesko: 'lsw', manta: 'lsfw', evo2: 'lsfw', quattro: 'lsw', m3gtr: 'lsw',
-  carreragt: 'lsw', gryaris: 'lsw', m2g87: 'lsw', rsq8: 'ls', s15: 'lsw', m1e26: 'lsw', slsblack: 'lsw', f40: 'lsw',
-  mcl750: 'lsw', sf90: 'lsw', revuelto: 'lsw',
-};
-// Modelle mit kleinem Werksspoiler auf dem Heckdeckel: statt eines zweiten Flügels darüber bekommt er eine Carbon-Abrisskante
-const AUFSATZ = ['m3e30', 'evo2'];
-const BUCHSTABE = { lip: 'l', skirts: 's', wing: 'f', wide: 'w' };
-/** Eignung direkt am geladenen Modell messen */
-export function kitMessen(key) {
-  const a = kitAnchors(key), own = NEEDS_OWN_MESH[key] || [], out = {};
-  for (const p of KIT_PARTS) out[p.key] = !!a && !own.includes(p.key);
-  if (!a) return out;
-  if (a.factoryWing || a.deck + 0.35 > a.yMax) out.wing = false;      // kein zweiter Spoiler, kein Flügel über der Dachlinie
-  if (out.skirts && !linien(a, 'seite')) out.skirts = false;
-  if (out.lip && !linien(a, 'front')) out.lip = false;
-  if (out.wide && linien(a, 'rad').some((x) => !x)) out.wide = false;
-  return out;
-}
-/** welche Teile an diesem Modell passen */
-export function kitSupport(key) {
-  const f = KIT_FIT[key] || '';
-  return Object.fromEntries(KIT_PARTS.map((p) => [p.key, f.includes(BUCHSTABE[p.key])]));
+  return stoffe[f];
 }
 
-// ---------------------------------------------------------------- Teile (Geometrie je Modell zwischengespeichert)
-/** Querschnitte zu einem geschlossenen Körper verbinden. ringe: Liste gleich langer Punktlisten [x, y, z];
- *  weich: Punkte, an denen die Fläche weich weiterläuft (sonst harte Kante). s = -1 spiegelt auf die andere Seite. */
-function koerper(out, ringe, weich = []) {
-  const n = ringe[0].length;
-  for (const s of [1, -1]) {
-    const tri = (a, b, c) => (s > 0 ? out.idx.push(a, b, c) : out.idx.push(a, c, b)), i0 = out.idx.length;
-    const punkt = (p) => { out.pos.push(p[0] * s, p[1], p[2]); return out.pos.length / 3 - 1; };
-    // Punktreihen: an weichen Punkten teilen sich beide Nachbarflächen dieselben Punkte
-    let links = null;
-    for (let k = 0; k < n; k++) {
-      const a = links || ringe.map((R) => punkt(R[k])), b = ringe.map((R) => punkt(R[(k + 1) % n]));
-      for (let i = 0; i < ringe.length - 1; i++) { tri(a[i], b[i], a[i + 1]); tri(b[i], b[i + 1], a[i + 1]); }
-      links = weich.includes((k + 1) % n) ? b : null;
-    }
-    for (const [R, um] of [[ringe[0], true], [ringe[ringe.length - 1], false]]) {      // Enden schließen
-      const p = R.map(punkt);
-      for (let k = 1; k < n - 1; k++) if (um) tri(p[0], p[k + 1], p[k]); else tri(p[0], p[k], p[k + 1]);
-    }
-    // Außenseite nach außen: bei umgekehrtem Umlauf des Querschnitts (negatives Volumen) alle Dreiecke wenden
-    let v = 0; const I = out.idx, Q = out.pos;
-    for (let i = i0; i < I.length; i += 3) {
-      const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3;
-      v += Q[a] * (Q[b + 1] * Q[c + 2] - Q[b + 2] * Q[c + 1]) - Q[a + 1] * (Q[b] * Q[c + 2] - Q[b + 2] * Q[c]) + Q[a + 2] * (Q[b] * Q[c + 1] - Q[b + 1] * Q[c]);
-    }
-    if (v < 0) for (let i = i0; i < I.length; i += 3) { const t = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = t; }
-  }
-}
-function fertig(out) {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(out.pos, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(out.pos.length / 3 * 2), 2));
-  g.setIndex(out.idx);
-  g.computeVertexNormals();
+// ---------------------------------------------------------------- Geometrien
+const netzCache = new Map(), NETZE_MAX = 32;
+/** Netze zu einer Geometrie verbinden (zwischengespeichert, die ältesten fallen weg) */
+function verbinde(id, l) {
+  let g = netzCache.get(id);
+  if (g) { netzCache.delete(id); netzCache.set(id, g); return g; }
+  const n = l.reduce((a, q) => a + q.pos.length / 3, 0), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), idx = new (n > 65535 ? Uint32Array : Uint16Array)(l.reduce((a, q) => a + q.idx.length, 0));
+  let o = 0, k = 0;
+  for (const q of l) { pos.set(q.pos, o * 3); nor.set(q.nor, o * 3); uv.set(q.uv, o * 2); for (const i of q.idx) idx[k++] = i + o; o += q.pos.length / 3; }
+  g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  netzCache.set(id, g);
+  if (netzCache.size > NETZE_MAX) { const [a, b] = netzCache.entries().next().value; netzCache.delete(a); b.dispose(); }      // steht sie noch irgendwo, lädt die Grafikkarte sie einfach neu
   return g;
 }
-const leer = () => ({ pos: [], idx: [] });
-const stufe = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
-const BODENFREI = 0.078;       // tiefste Unterkante der Teile: auch mit der stärksten Tieferlegung (6,5 cm) über der Fahrbahn
 
-function baueLippe(a) {
-  // Kante unter der Stoßstange, folgt ihrer Rundung bis kurz vor den Radlauf und läuft dort aus
-  const L = linien(a, 'front'), ringe = [];
-  for (let i = 0; i < L.n; i++) {
-    const t = i / (L.n - 1), w = t * Math.PI / 2, sw = Math.sin(w), cw = Math.cos(w), k = 1 - stufe((t - 0.62) / 0.36);
-    const u = Math.max(BODENFREI + 0.014, L.u[i]), y = Math.max(u, L.y[i]), r = L.r[i], o = 0.006 + 0.04 * k;
-    const P = (rho, h) => [rho * sw, h, L.zA - rho * cw];
-    ringe.push([P(r - 0.16, u - 0.014), P(r - 0.05, y + 0.03), P(r + 0.004, y + 0.028), P(r + o, u + 0.004 + (y - u) * 0.3), P(r + o - 0.004, u - 0.014)]);
+const RAD = /^(tire|rim|disc|caliper)$|_logo$/;              // Radteile wie in lenkung.js
+const ableitung = new WeakMap();
+/** Seriengeometrie ohne die Dreiecke in weg und/oder mit nach außen gesetzten Rädern. Die Vorlage bleibt unberührt, alle übrigen Daten sind geteilt.
+ *  weg: [[erstes Dreieck, Anzahl], …] · rad: null oder { m: [vorn, hinten], nur: null (alles) | [Bereiche vorn, Bereiche hinten] } */
+function ableiten(geo, weg, rad) {
+  if (!ableitung.has(geo)) ableitung.set(geo, new Map());
+  const lager = ableitung.get(geo), id = JSON.stringify([weg, rad]);
+  if (lager.has(id)) return lager.get(id);
+  const P = geo.attributes.position, I = geo.index ? geo.index.array : null, n = I ? I.length : P.count, g = new THREE.BufferGeometry();
+  for (const [k, a] of Object.entries(geo.attributes)) g.setAttribute(k, a);
+  if (weg.length) {
+    const aus = new Uint8Array(n / 3); for (const [a, z] of weg) aus.fill(1, a, a + z);
+    const N = new (P.count > 65535 ? Uint32Array : Uint16Array)(aus.reduce((s, x) => s - x * 3, n)); let k = 0;
+    for (let i = 0; i < n; i++) if (!aus[(i / 3) | 0]) N[k++] = I ? I[i] : i;
+    g.setIndex(new THREE.BufferAttribute(N, 1));
+  } else g.setIndex(geo.index);
+  if (rad) {
+    const p = P.clone(), dran = new Uint8Array(P.count); let xm = 0;
+    for (let i = 0; i < P.count; i++) xm = Math.max(xm, Math.abs(P.getX(i)));
+    if (rad.nur) rad.nur.forEach((l) => { for (const [a, z] of l) for (let i = a * 3; i < (a + z) * 3; i++) dran[I ? I[i] : i] = 1; }); else dran.fill(1);
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i); if (dran[i] && Math.abs(x) > xm * 0.45) p.setX(i, x + Math.sign(x) * rad.m[P.getZ(i) < 0 ? 0 : 1]); }
+    g.setAttribute('position', p);
+  } else { if (geo.boundingBox) g.boundingBox = geo.boundingBox.clone(); if (geo.boundingSphere) g.boundingSphere = geo.boundingSphere.clone(); }
+  lager.set(id, g);
+  return g;
+}
+const flaechen = new Map();
+/** Fläche für Sticker: Lack ohne ausgeblendete Teile, dazu Haube und Radläufe */
+function stickerFlaeche(id, lack, netze) {
+  if (!flaechen.has(id)) {
+    const P = lack.attributes.position, I = lack.index ? lack.index.array : Uint32Array.from({ length: P.count }, (_, i) => i), g = new THREE.BufferGeometry();
+    const n = P.count + netze.reduce((a, q) => a + q.pos.length / 3, 0), pos = new Float32Array(n * 3), idx = new Uint32Array(I.length + netze.reduce((a, q) => a + q.idx.length, 0));
+    pos.set(P.array.subarray(0, P.count * 3)); idx.set(I); let o = P.count, k = I.length;
+    for (const q of netze) { pos.set(q.pos, o * 3); for (const i of q.idx) idx[k++] = i + o; o += q.pos.length / 3; }
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+    if (flaechen.size > 3) flaechen.delete(flaechen.keys().next().value);
+    flaechen.set(id, g);
   }
-  const out = leer(); koerper(out, ringe);
-  return fertig(out);
-}
-function baueSchweller(a) {
-  const S = linien(a, 'seite'), ringe = [];
-  for (let i = 0; i < S.n; i++) {
-    const t = i / (S.n - 1), z = S.z0 + (S.z1 - S.z0) * t, k = stufe(t / 0.12) * (0.75 + 0.25 * t) * stufe((1 - t) / 0.05);
-    const u = Math.max(BODENFREI + 0.02, S.u[i]), y = Math.max(u, S.y[i]), x = S.r[i];
-    ringe.push([[x - 0.15, u - 0.02, z], [x - 0.05, y + 0.05, z], [x + 0.004, y + 0.046, z], [x + 0.01 + 0.008 * k, y + 0.008, z], [x + 0.012 + 0.04 * k, u - 0.004, z], [x + 0.012 + 0.038 * k, u - 0.02, z]]);
-  }
-  const out = leer(); koerper(out, ringe);
-  return fertig(out);
-}
-export const WIDE_M = 0.04;    // Verbreiterung je Seite an der Radlaufkante
-function baueRadlauf(a) {
-  // ausgestellter Kotflügel: setzt außen am Blech an, baucht zur Radlaufkante hin aus und greift innen um die Kante
-  const out = leer();
-  linien(a, 'rad').forEach((B, k) => {
-    const w = k ? a.wr : a.wf, n = B.rho.length, ringe = [];
-    for (let i = 0; i < n; i++) {
-      const g = (B.a0 + 2 * i) * Math.PI / 180, c = Math.cos(g), s = Math.sin(g), t = i / (n - 1), e = stufe(Math.min(t, 1 - t) / 0.2), m = B.breit[i] / 0.11, b = WIDE_M * (0.1 + 0.9 * e) * (0.6 + 0.4 * m), q = (0.24 + 0.76 * e) * m;
-      const r = B.rho[i], P = (x, rho) => [x, w.cy + s * rho, w.cz + c * rho];
-      // Blechfläche im Abstand d von der Kante; zu den Enden hin wird das Teil schmaler und flacher
-      const D = [0.012, 0.045, 0.08, 0.11], X = (d) => { let k = 0; while (k < 2 && d > D[k + 1]) k++; const f = Math.max(0, Math.min(1, (d - D[k]) / (D[k + 1] - D[k]))); return B.x[k][i] * (1 - f) + B.x[k + 1][i] * f; };
-      const x0 = Math.max(X(0.012), X(0.045 * q) - 0.02);
-      ringe.push([P(x0 - 0.05, r - 0.004), P(x0 + b, r - 0.008), P(x0 + b + 0.003 * e, r + 0.01 * q), P(X(0.045 * q) + b * 0.8, r + 0.045 * q), P(X(0.08 * q) + b * 0.34, r + 0.08 * q), P(X(0.11 * q) - 0.006, r + 0.11 * q), P(X(0.11 * q) - 0.05, r + 0.1 * q)]);
-    }
-    koerper(out, ringe, [2, 3, 4]);
-  });
-  return fertig(out);
-}
-/** Carbon-Abrisskante auf dem Werksspoiler: folgt dessen Hinterkante über die ganze Breite */
-function baueAbrisskante(a) {
-  const NX = 34, NZ = 50, H = new Float32Array(NX * NZ), z0 = a.zMax - 0.7, za = [], zb = [], ya = [], yb = [];
-  punkte(a.geos, { x0: 0, y1: 9, z0, z1: a.zMax + 0.04 }, (x, y, z) => { const i = Math.round(x / 0.025), j = ((z - z0) / 0.015) | 0; if (i < NX && j < NZ && y > H[i * NZ + j]) H[i * NZ + j] = y; });
-  for (let i = 0; i < NX; i++) {
-    let j = NZ - 1; while (j > 0 && H[i * NZ + j] < a.deck + 0.03) j--;
-    if (!j) break;
-    zb.push(z0 + (j + 0.5) * 0.015); yb.push(H[i * NZ + j]); za.push(z0 + (j - 6) * 0.015); ya.push(Math.max(H[i * NZ + j - 7], H[i * NZ + j - 6], H[i * NZ + j - 5]));
-  }
-  const [A, B, C, D] = [za, zb, ya, yb].map((v) => glatt(v, 2, 3)), n = A.length, ringe = [];
-  for (let i = 0; i < n; i++) {
-    const x = i * 0.025, k = 0.35 + 0.65 * stufe((n - 1 - i) / 5);
-    ringe.push([[x, C[i] + 0.004, A[i]], [x, D[i] + 0.012, B[i] - 0.02], [x, D[i] + 0.012 + 0.045 * k, B[i] + 0.05 * k], [x, D[i] + 0.004 + 0.043 * k, B[i] + 0.008 + 0.05 * k], [x, D[i] - 0.012, B[i] + 0.008], [x, C[i] - 0.012, A[i] + 0.01]]);
-  }
-  const out = leer(); koerper(out, ringe, [1]);
-  return fertig(out);
-}
-function baueFluegel(a) {
-  if (AUFSATZ.includes(a.key)) return baueAbrisskante(a);
-  // Blatt mit Flügelprofil, zwei schlanke Stützen im Heckdeckel, Endplatten; bleibt unter der Dachlinie und hinter der Scheibe
-  const zf = a.zMax - 0.2, W = Math.min(a.wid * 0.8, 1.62) / 2, xs = W * 0.55;
-  let vor = 0; while (vor < 0.16 && oben(a, xs, zf + 0.075 - vor) < oben(a, xs, zf + 0.02 - vor) - 0.04) vor += 0.02;      // Fuß vor die abfallende Deckelkante setzen
-  const fuss = Math.min(a.deck, ...[-0.05, 0.02, 0.07].map((d) => oben(a, xs, zf + d - vor)).filter((y) => y > a.deck - 0.3));
-  const y = Math.min(a.deck + 0.25, a.yMax - 0.07), zb = zf + 0.03;
-  const out = leer();
-  const PROFIL = [[-0.15, 0.004], [-0.13, 0.02], [-0.05, 0.026], [0.06, 0.02], [0.14, 0.034], [0.142, 0.026], [0.06, 0.004], [-0.05, -0.004], [-0.13, -0.004]];
-  const ringe = [];
-  for (let i = 0; i <= 10; i++) { const x = W * i / 10, dy = -0.018 * (i / 10) ** 2; ringe.push(PROFIL.map(([z, h]) => [x, y + h + dy, zb + z])); }
-  koerper(out, ringe, [1, 2, 3, 6, 7, 8]);
-  // Endplatten
-  const EP = [[-0.17, -0.05], [-0.17, 0.035], [0.12, 0.075], [0.165, 0.07], [0.165, -0.05]];
-  koerper(out, [W - 0.002, W + 0.012].map((x) => EP.map(([z, h]) => [x, y + h - 0.018, zb + z])));
-  // Stützen: unten im Deckel verankert, oben im Blatt
-  const ST = [[-0.075, 0], [-0.045, 1], [0.045, 1], [0.05, 0]];
-  koerper(out, [xs - 0.009, xs + 0.009].map((x) => ST.map(([z, k]) => [x, k ? y + 0.006 : fuss - 0.03, zf + 0.02 + z - (k ? 0 : vor)])));
-  return fertig(out);
-}
-const BAU = { lip: baueLippe, skirts: baueSchweller, wing: baueFluegel, wide: baueRadlauf };
-const geoCache = new Map();
-function partGeo(key, part) {
-  const id = `${key}:${part}`;
-  if (!geoCache.has(id)) geoCache.set(id, BAU[part](kitAnchors(key)));
-  return geoCache.get(id);
+  return flaechen.get(id);
 }
 
-const carbon = new THREE.MeshStandardMaterial({ color: 0x15171b, roughness: 0.38, metalness: 0.25 });
-
-/** Bodykit an ein gebautes Auto (Garage, Profil, Startbild, Rennen, Ergebnis). kit = { on: [Teile] } */
-export function setBodykit(car, kit) {
-  baueAn(car, kit);
-  if (car.plate) { car.schildFrei = schildFrei; schildFrei(car); }
-}
-/** Vorderes Kennzeichen über die Frontlippe setzen, wenn sie es sonst verdeckt (bei tief sitzenden Schildern); ohne Lippe Serienlage */
-function schildFrei(car) {
-  const s = car.plate.front;
-  if (!s) return;
-  const g = s.group, serie = g.userData.serie || (g.userData.serie = { y: g.userData.baseY ?? g.position.y, z: g.position.z });
-  const lippe = car.kitGroup && car.kitGroup.children.find((m) => m.userData.kitPart === 'lip');
-  const w = s.mesh.scale.x / 2, h = s.mesh.scale.y / 2;
-  let dy = 0, z = serie.z;
-  if (lippe) {
-    const p = lippe.geometry.attributes.position;
-    let oben = -1;
-    for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i)) < w + 0.03 && p.getZ(i) < serie.z + 0.03) oben = Math.max(oben, p.getY(i));
-    dy = Math.max(0, Math.min(0.1, oben + 0.006 - (serie.y - h)));
-    // auf der neuen Höhe vor dem Blech bleiben
-    if (dy > 0) {
-      const b = car.meshes.paint.geometry.attributes.position;
-      for (let i = 0; i < b.count; i++) if (Math.abs(b.getX(i)) < w && Math.abs(b.getY(i) - serie.y - dy) < h && b.getZ(i) < z + 0.004) z = b.getZ(i) - 0.004;
-    }
+// ---------------------------------------------------------------- An- und Abbauen
+const Z = new WeakMap();                                     // Auto -> { kit, sig, serie: Bauteil -> Originalgeometrie, lippe }
+/** Bodykit an ein gebautes Auto (Garage, Profil, Startbild, Rennen, Ergebnis). kit = { on, v, m }.
+ *  danach(): die Fläche hat sich nachträglich geändert (Teile kamen erst jetzt an), z. B. Sticker neu auflegen */
+export function setBodykit(car, kit, danach = null, spaet = false) {
+  const key = car.type, plan = car.glb && key ? kitPlan(key, kit) : [];
+  if (!plan.length && !Z.has(car)) { schild(car); return; }
+  if (!Z.has(car)) Z.set(car, { kit, sig: '', serie: new Map(), lippe: [] });
+  const z = Z.get(car), nochmal = () => { if (!car.disposed && z.kit === kit) setBodykit(car, kit, danach, true); };      // nur, wenn nicht inzwischen anders gewählt
+  z.kit = kit;
+  if (car.orig && z.sig !== signatur(plan)) { ladeTeile(key); car.nachReparatur = nochmal; return; }      // verbeultes Blech: erst nach der Reparatur umbauen
+  if (fehlt(key, plan)) {
+    baue(car, []);
+    ladeTeile(key).then((ok) => {
+      if (ok) nochmal(); else if (z.kit === kit) spaeter(car, key, nochmal);
+    });
+  } else {
+    baue(car, plan);
+    if (spaet && danach) danach();
   }
-  g.position.y += serie.y + dy - (g.userData.baseY ?? g.position.y);
-  g.userData.baseY = serie.y + dy;
-  g.position.z = z;
+  schild(car);
 }
-function baueAn(car, kit) {
+/** Auto mit eigenen Materialien (Geist des Gegners im 1 gegen 1): fehlende Teile nie nachträglich anbauen, sie stünden undurchsichtig am
+ *  durchsichtigen Auto. Stattdessen f aufrufen, sobald sie da sind (Auto neu bauen) */
+export function kitErsetzen(car, kit, f) {
+  const z = Z.get(car);
+  if (z) z.kit = undefined;
+  if (car.glb && fehlt(car.type, kitPlan(car.type, kit))) spaeter(car, car.type, f);
+}
+const signatur = (plan) => plan.map((t) => `${t.p}:${t.v}:${t.f}`).join();
+function baue(car, plan) {
+  const z = Z.get(car), sig = signatur(plan), key = car.type;
+  if (z.sig === sig) { syncKitPaint(car); return; }
+  // zurück auf Serie
   if (car.kitGroup) { car.body.remove(car.kitGroup); car.kitGroup = null; }
-  const on = kit && Array.isArray(kit.on) ? kit.on : [];
-  if (!on.length || !car.glb || !car.type) return;
-  const sup = kitSupport(car.type);
+  for (const [k, g] of z.serie) car.meshes[k].geometry = g;
+  z.serie.clear(); z.lippe = []; z.sig = sig; delete car.spur; delete car.kitFlaeche;
+  if (!plan.length) return;
+  const wo = modelReady(key).wo, weg = {}, nabe = {}, lage = {}, namen = {}, haut = []; let rad = null;
+  /** Bereiche aus der Teiledatei (Material im Auto-GLB) auf die Bauteile des Spiels umrechnen */
+  const bereiche = (ziel, liste) => { for (const [m, l] of Object.entries(liste || {})) if (wo[m]) for (const [a, n] of l) (ziel[wo[m][0]] ||= []).push([a + wo[m][1], n]); };
+  for (const t of plan) {
+    const d = teilDaten(key, t);
+    if (!d) continue;
+    bereiche(weg, d.weg);
+    if (d.rad) { rad = d.rad; d.nabe.forEach((l, i) => { const q = {}; bereiche(q, l); for (const [k, b] of Object.entries(q)) (nabe[k] ||= [[], []])[i].push(...b); }); }
+    for (const [platz, netz] of Object.entries(d.netze)) {
+      const f = platz === 'wahl' ? t.f : platz === 'lack' ? 'lack' : 'matt';
+      (lage[f] ||= []).push(netz); (namen[f] ||= []).push(`${t.p}_${t.v}.${platz}`);
+    }
+    if (t.p === 'lip') z.lippe = Object.values(d.netze);
+    if (t.p === 'hood' || t.p === 'wide') haut.push([`${t.p}_${t.v}`, Object.values(d.netze)]);
+  }
+  const tausche = (k, g) => { const m = car.meshes[k]; z.serie.set(k, m.geometry); m.geometry = g; };
+  for (const [k, m] of Object.entries(car.meshes)) {
+    // bewegliche Räder (lenkung.js) setzt das Skelett nach außen, feste eine abgeleitete Geometrie
+    const r = rad && !m.isSkinnedMesh && (RAD.test(k) || nabe[k]) ? { m: rad, nur: RAD.test(k) ? null : nabe[k] } : null;
+    if (weg[k] || r) tausche(k, ableiten(m.geometry, weg[k] || [], r));
+  }
+  if (rad) car.spur = rad;
+  if (haut.length) {
+    const lack = car.meshes.paint.geometry, id = `${key}|${JSON.stringify(weg.paint || 0)}|${haut.map((h) => h[0]).join()}`;
+    car.kitFlaeche = () => stickerFlaeche(id, lack, haut.flatMap((h) => h[1]));
+  }
   const grp = new THREE.Group();
   grp.name = 'bodykit';
-  for (const p of on) {
-    if (!sup[p] || !BAU[p]) continue;
-    const lack = p === 'wide' && car.meshes.paint;
-    const m = new THREE.Mesh(partGeo(car.type, p), lack ? car.meshes.paint.material : carbon);
-    m.castShadow = true; m.userData.kitPart = p; m.userData.paintLinked = !!lack;
+  for (const f of ORDNUNG) if (lage[f]) {
+    const m = new THREE.Mesh(verbinde(`${key}|${namen[f].join()}`, lage[f]), f === 'lack' ? car.meshes.paint.material : stoff(f));
+    m.castShadow = true; m.userData.kitPart = f;
     grp.add(m);
   }
   // schon tiefergelegtes Auto (Vorschau in der Garage): Teile sitzen auf der Höhe der Karosserie
@@ -408,5 +349,29 @@ function baueAn(car, kit) {
 /** nach einem Lackwechsel: lackierte Teile übernehmen das neue Material */
 export function syncKitPaint(car) {
   if (!car.kitGroup || !car.meshes.paint) return;
-  for (const m of car.kitGroup.children) if (m.userData.paintLinked) m.material = car.meshes.paint.material;
+  for (const m of car.kitGroup.children) if (m.userData.kitPart === 'lack') m.material = car.meshes.paint.material;
+}
+
+function schild(car) { if (car.plate) { car.schildFrei = schildFrei; schildFrei(car); } }
+/** Vorderes Kennzeichen über die Frontlippe setzen, wenn sie es sonst verdeckt (bei tief sitzenden Schildern); ohne Lippe Serienlage */
+function schildFrei(car) {
+  const s = car.plate.front;
+  if (!s) return;
+  const g = s.group, serie = g.userData.serie || (g.userData.serie = { y: g.userData.baseY ?? g.position.y, z: g.position.z });
+  const lippe = (car.kitGroup && Z.get(car)?.lippe) || [];
+  const w = s.mesh.scale.x / 2, h = s.mesh.scale.y / 2;
+  let dy = 0, z = serie.z;
+  if (lippe.length) {
+    let oben = -1;
+    for (const { pos: p } of lippe) for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i]) < w + 0.03 && p[i + 2] < serie.z + 0.03) oben = Math.max(oben, p[i + 1]);
+    dy = Math.max(0, Math.min(0.1, oben + 0.006 - (serie.y - h)));
+    // auf der neuen Höhe vor dem Blech bleiben
+    if (dy > 0) {
+      const b = car.meshes.paint.geometry.attributes.position;
+      for (let i = 0; i < b.count; i++) if (Math.abs(b.getX(i)) < w && Math.abs(b.getY(i) - serie.y - dy) < h && b.getZ(i) < z + 0.004) z = b.getZ(i) - 0.004;
+    }
+  }
+  g.position.y += serie.y + dy - (g.userData.baseY ?? g.position.y);
+  g.userData.baseY = serie.y + dy;
+  g.position.z = z;
 }

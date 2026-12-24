@@ -6,9 +6,9 @@
 // Stand (höchstens 500.000). Gegen Schummeln prüft der Server Obergrenzen je Art (siehe SQL-Datei).
 // Einnahmen über einer Tagesgrenze (z. B. zwei offline abgeholte Tagesboni) warten hier bis zum nächsten Tag.
 // Eine laufende Fahrt steht als save.fahrtOffen im Spielstand: Wird die App beendet, bucht sie der nächste Start einmal.
-import { rpc } from './online.js?v=20261224112555';
-import * as acc from './account.js?v=20261224112555';
-import { SAVE_KEY } from './save.js?v=20261224112555';
+import { rpc } from './online.js?v=20261224122606';
+import * as acc from './account.js?v=20261224122606';
+import { SAVE_KEY } from './save.js?v=20261224122606';
 
 const PER_CALL = 150;
 // Tagesgrenzen des Servers (Tag in Berlin): Anzahl je Art, Summe je Art

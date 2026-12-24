@@ -4,9 +4,9 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { RIVALS } from './rivals-config.js?v=20261224112555';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261224112555';
-import { TAGS } from './tags.js?v=20261224112555';
+import { RIVALS } from './rivals-config.js?v=20261224122606';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261224122606';
+import { TAGS } from './tags.js?v=20261224122606';
 
 // ------------------------------------------------------------------ Lack
 export const FINISHES = [
@@ -291,9 +291,9 @@ export function stickerEuler(n, r) {
   _q.multiply(_qr.setFromAxisAngle(_z, r));
   return new THREE.Euler().setFromQuaternion(_q);
 }
-/** Aufkleber-Geometrie im Koordinatensystem des Lack-Meshes (nur Dreiecke, die zur Normalen zeigen: nichts scheint auf der Gegenseite durch) */
-export function decalGeometry(paintMesh, st) {
-  const tri = triangles(paintMesh.geometry);
+/** Aufkleber-Geometrie auf der Lackfläche geo, im Koordinatensystem des Lack-Meshes (nur Dreiecke, die zur Normalen zeigen: nichts scheint auf der Gegenseite durch) */
+export function decalGeometry(geo, st) {
+  const tri = triangles(geo);
   _p.fromArray(st.p); _n.fromArray(st.n).normalize();
   const asp = STICKERS[st.t].aspect;
   const w = st.s, h = st.s / asp;
@@ -329,12 +329,13 @@ export function setStickers(car, list) {
   const pm = car.meshes.paint;
   if (!pm) return;
   const old = car.stickerMeshes || [];
+  const geo = list.length && car.kitFlaeche ? car.kitFlaeche() : pm.geometry;      // Bodykit: auch auf Haube und Radläufen, nicht auf ausgeblendeten Serienteilen
   const next = [];
   list.forEach((st, i) => {
-    const sig = JSON.stringify(st);
+    const sig = JSON.stringify(st) + geo.uuid;
     let m = old.find((o) => o.userData.sig === sig && !next.includes(o));
     if (!m) {
-      const g = decalGeometry(pm, st);
+      const g = decalGeometry(geo, st);
       if (!g) { next.push(null); return; }
       m = new THREE.Mesh(g, stickerMaterial(st.t));
       m.userData.sig = sig;

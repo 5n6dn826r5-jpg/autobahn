@@ -5,12 +5,12 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Münzen
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261224112555';
-import { CARS } from './garage.js?v=20261224112555';
-import { writeSave, alteRekorde } from './save.js?v=20261224112555';
-import { AUTO_PREIS } from './preise.js?v=20261224112555';
-import { zahle } from './kauf.js?v=20261224112555';
-import { merkeFahrt } from './coins.js?v=20261224112555';
+import { vehicleInfo, fullName } from './marken.js?v=20261224122606';
+import { CARS } from './garage.js?v=20261224122606';
+import { writeSave, alteRekorde } from './save.js?v=20261224122606';
+import { AUTO_PREIS } from './preise.js?v=20261224122606';
+import { zahle } from './kauf.js?v=20261224122606';
+import { merkeFahrt } from './coins.js?v=20261224122606';
 
 /** Belohnungen in Münzen */
 export const CR = {

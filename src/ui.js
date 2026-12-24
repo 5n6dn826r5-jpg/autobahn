@@ -1,58 +1,57 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261224112555';
-import { freeToday, countAd } from './ads.js?v=20261224112555';
-import { ACTIONS } from './scoring.js?v=20261224112555';
-import { CARS } from './garage.js?v=20261224112555';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261224112555';
-import { customFor, selOf, writeSave, setFehlerHook, bestOf, alteRekorde } from './save.js?v=20261224112555';
-import { createWiederherstellung } from './wiederherstellung.js?v=20261224112555';
-import { reducedMotion } from './prefs.js?v=20261224112555';
-import { KLANGGRUPPEN } from './audio.js?v=20261224112555';
-import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached, postLegen, hatPost } from './mail.js?v=20261224112555';
-import { drawPlate } from './plates.js?v=20261224112555';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261224112555';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261224112555';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261224112555';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261224112555';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261224112555';
-import { PASS_PAINTS } from './optik.js?v=20261224112555';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261224112555';
-import { PLATE_FRAMES } from './plateframe.js?v=20261224112555';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261224112555';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261224112555';
-import * as P from './pass.js?v=20261224112555';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261224112555';
-import { createPassUI } from './passui.js?v=20261224112555';
-import { EVENTS } from './config.js?v=20261224112555';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, stagePrice, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261224112555';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261224112555';
-import { vehicleInfo } from './marken.js?v=20261224112555';
-import { createOptikUI } from './optikui.js?v=20261224112555';
-import { createGlowUI } from './glowui.js?v=20261224112555';
-import * as acc from './account.js?v=20261224112555';
-import { createShopUI, gem } from './shopui.js?v=20261224112555';
-import { refresh as shopRefresh } from './shop.js?v=20261224112555';
-import { rpc as rpcOnline } from './online.js?v=20261224112555';
-import { refreshMissions, claimable, dailyState, verpasstVon, verpasstGesehen, tagText } from './missions.js?v=20261224112555';
-import { createAufgaben } from './aufgaben.js?v=20261224112555';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261224112555';
-import { OPTIK_PREIS, KIT_PREIS } from './preise.js?v=20261224112555';
-import { zahle, kaufDialog } from './kauf.js?v=20261224112555';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261224112555';
-import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261224112555';
-import { TT, ttBest, ttAlt, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261224112555';
-import { loadOwnGhost } from './replay.js?v=20261224112555';
-import { masteryOf, MASTERY_KM, masteryBadges } from './mastery.js?v=20261224112555';
-import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261224112555';
-import { loadModel } from './glbcar.js?v=20261224112555';
-import { GF_TABS, ANSICHTEN, createGarageListe } from './garageliste.js?v=20261224112555';
-import { createEbenen } from './ebenen.js?v=20261224112555';
-import { createMeldungen } from './meldungen.js?v=20261224112555';
-import { eigenerPlatz } from './leaderboard.js?v=20261224112555';
-import { freischaltungen, enqueueUnlocks, unlockQ } from './unlock.js?v=20261224112555';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261224112555';
-import { ownedTitles } from './titles.js?v=20261224112555';
-import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount } from './achievements.js?v=20261224112555';
+import { createCrashView } from './crashview.js?v=20261224122606';
+import { freeToday, countAd } from './ads.js?v=20261224122606';
+import { ACTIONS } from './scoring.js?v=20261224122606';
+import { CARS } from './garage.js?v=20261224122606';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261224122606';
+import { customFor, selOf, writeSave, setFehlerHook, bestOf, alteRekorde } from './save.js?v=20261224122606';
+import { createWiederherstellung } from './wiederherstellung.js?v=20261224122606';
+import { reducedMotion } from './prefs.js?v=20261224122606';
+import { KLANGGRUPPEN } from './audio.js?v=20261224122606';
+import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached, postLegen, hatPost } from './mail.js?v=20261224122606';
+import { drawPlate } from './plates.js?v=20261224122606';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261224122606';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261224122606';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261224122606';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261224122606';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261224122606';
+import { PASS_PAINTS } from './optik.js?v=20261224122606';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261224122606';
+import { PLATE_FRAMES } from './plateframe.js?v=20261224122606';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261224122606';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261224122606';
+import * as P from './pass.js?v=20261224122606';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261224122606';
+import { createPassUI } from './passui.js?v=20261224122606';
+import { EVENTS } from './config.js?v=20261224122606';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, stagePrice, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261224122606';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261224122606';
+import { vehicleInfo } from './marken.js?v=20261224122606';
+import { createOptikUI } from './optikui.js?v=20261224122606';
+import { createGlowUI } from './glowui.js?v=20261224122606';
+import * as acc from './account.js?v=20261224122606';
+import { createShopUI, gem } from './shopui.js?v=20261224122606';
+import { refresh as shopRefresh } from './shop.js?v=20261224122606';
+import { rpc as rpcOnline } from './online.js?v=20261224122606';
+import { refreshMissions, claimable, dailyState, verpasstVon, verpasstGesehen, tagText } from './missions.js?v=20261224122606';
+import { createAufgaben } from './aufgaben.js?v=20261224122606';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261224122606';
+import { OPTIK_PREIS, KIT_PREIS } from './preise.js?v=20261224122606';
+import { zahle, kaufDialog } from './kauf.js?v=20261224122606';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261224122606';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261224122606';
+import { TT, ttBest, ttAlt, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261224122606';
+import { loadOwnGhost } from './replay.js?v=20261224122606';
+import { masteryOf, MASTERY_KM, masteryBadges } from './mastery.js?v=20261224122606';
+import { KIT_PARTS, KIT_VARIANTEN, KIT_FINISHS, kitSets, kitVarianten, kitPlan, kitAussehen, kitStatus, sanitizeKit, pflegeKit, ladeTeile, spaeter } from './bodykit.js?v=20261224122606';
+import { GF_TABS, ANSICHTEN, createGarageListe } from './garageliste.js?v=20261224122606';
+import { createEbenen } from './ebenen.js?v=20261224122606';
+import { createMeldungen } from './meldungen.js?v=20261224122606';
+import { eigenerPlatz } from './leaderboard.js?v=20261224122606';
+import { freischaltungen, enqueueUnlocks, unlockQ } from './unlock.js?v=20261224122606';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261224122606';
+import { ownedTitles } from './titles.js?v=20261224122606';
+import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount } from './achievements.js?v=20261224122606';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -1245,8 +1244,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const glowUI = createGlowUI({ save, garage, crTxt, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); paintWallets(); },
           onApply: () => apply(), price: OPTIK_PREIS.unterboden, carName: () => esc(car.name), carKey: () => car.key });
         let glowCust = null;
-        leaveHook = () => { stopEsPreview(); tuneStand = null; optik.leave(); glowUI.leave(); garage.hold = false; };
-        tuneStand = () => ({ car: car.key, area, lastArea, view, osub, ocat, pick, kit: kitFor === car.key && kitDraft ? [...kitDraft] : null, optik: optik.entwurf(), glow: glowUI.entwurf() });
+        leaveHook = () => { stopEsPreview(); tuneStand = null; optik.leave(); glowUI.leave(); garage.hold = false; garage.ziel = null; };
+        tuneStand = () => ({ car: car.key, area, lastArea, view, osub, ocat, pick, kit: kitFor === car.key && kitDraft ? kitAussehen(kitDraft) : null, optik: optik.entwurf(), glow: glowUI.entwurf() });
         let custom, preview, t, pick;
         const btn = body.querySelector('#tubtn');
         const tb = body.querySelector('#tubody');
@@ -1396,33 +1395,36 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         // Bodykit: Auswahl nur in der Vorschau, „Übernehmen“ kauft fehlende Teile und speichert, „Abbrechen“ stellt zurück
         let kitDraft = null, kitFor = null;
         const kitKey = () => car.shape || car.key;
-        const kitSame = () => JSON.stringify([...kitDraft].sort()) === JSON.stringify([...custom.kit.on].sort());
-        const kitCost = () => kitDraft.filter((p) => !custom.kit.owned.includes(p)).reduce((n, p) => n + KIT_PREIS[p], 0);
-        const kitPreview = () => garage.preview({ ...selOf(custom), kit: { on: kitDraft } });
+        const kitBild = (k) => JSON.stringify(kitPlan(kitKey(), k));                      // was am Auto wirklich zu sehen ist
+        const kitSame = () => kitBild(kitDraft) === kitBild(custom.kit);
+        const kitPreview = () => garage.preview({ ...selOf(custom), kit: kitAussehen(kitDraft) });
+        let kitLaedt = null;
         const renderKit = (tabs) => {
-          if (kitFor !== car.key || !kitDraft) { kitDraft = [...custom.kit.on]; kitFor = car.key; }
-          const sup = car.model ? kitSupport(kitKey()) : {};
-          const anyOk = KIT_PARTS.some((p) => sup[p.key]);
-          if (car.model && !anyOk && !kitSupport.tried?.[car.key]) {
-            (kitSupport.tried ||= {})[car.key] = 1;
-            loadModel(kitKey()).then(() => { if (osub === 'bodykit') render(); });       // Messung braucht das geladene Modell
+          if (kitFor !== car.key || !kitDraft) { kitDraft = kitAussehen(custom.kit); kitFor = car.key; }
+          const key = kitKey(), plan = kitPlan(key, kitDraft), da = car.model ? KIT_PARTS.filter((P) => kitVarianten(key, P.key).length) : [], nicht = KIT_PARTS.filter((P) => !da.includes(P));
+          // Teiledatei schon beim Öffnen holen: Beim Antippen steht das Teil dann sofort am Auto
+          const status = da.length ? kitStatus(key) : 'da';
+          if (status !== 'da' && kitLaedt !== key) {
+            kitLaedt = key;
+            const neu = () => { if (tb.isConnected && area === 'optik' && osub === 'bodykit' && kitKey() === key) render(); };
+            ladeTeile(key).then((ok) => { kitLaedt = null; if (!ok) spaeter(tb, key, neu); if (ok || status === 'laedt') neu(); });
           }
-          // Sets nur mit den an diesem Modell passenden Teilen (Track: mindestens zwei Teile, Widebody: mit Verbreiterung)
-          const setParts = (S) => S.parts.filter((p) => sup[p]);
-          const sets = KIT_SETS.map((S) => {
-            const ps = setParts(S), ok = S.key === 'serie' || (S.key === 'wide' ? ps.includes('wide') : ps.length >= 2);
-            const on = JSON.stringify([...ps].sort()) === JSON.stringify([...kitDraft].sort());
-            return ok ? `<button role="radio" data-kset="${S.key}" aria-checked="${on}"><b>${S.name}</b><small>${ps.length ? ps.map((p) => KIT_PARTS.find((x) => x.key === p).name).join(' · ') : 'Originalzustand'}</small></button>` : '';
+          const wahl = plan.map((q) => `${q.p}:${q.v}`).join(), sets = da.length ? kitSets(key) : [];
+          const setHTML = sets.length < 2 ? '' : `<div class="kitsets" role="radiogroup" aria-label="Schnellauswahl">${sets.map((S) => {
+            return `<button role="radio" data-kset="${S.key}" aria-checked="${S.on.map((p) => `${p}:${S.v[p]}`).join() === wahl}"><b>${S.name}</b></button>`; }).join('')}</div>`;
+          const teile = da.map((P) => {
+            const own = custom.kit.owned.includes(P.key), q = plan.find((x) => x.p === P.key);
+            const knopf = (v, name) => `<button role="radio" data-kvar="${P.key}:${v}" aria-checked="${v === (q ? q.v : '')}">${name}</button>`;
+            return `<section class="kitp" data-kpart="${P.key}"><h4><b>${P.name}</b><small class="${own ? 'own' : ''}">${own ? 'Im Besitz' : `${fmt(KIT_PREIS[P.key])} Münzen`}</small></h4>
+              <div class="kitv" role="radiogroup" aria-label="${P.name}">${knopf('', 'Serie')}${kitVarianten(key, P.key).map((v) => knopf(v, KIT_VARIANTEN[v])).join('')}</div>
+              ${q ? `<div class="kitf" role="radiogroup" aria-label="Oberfläche ${P.name}">${KIT_FINISHS.map(([f, n]) => `<button role="radio" data-kfin="${P.key}:${f}" aria-checked="${f === q.f}"><i class="kf-${f}"></i>${n}</button>`).join('')}</div>` : ''}</section>`;
           }).join('');
-          const parts = KIT_PARTS.map((P) => {
-            if (!sup[P.key]) return `<div class="kitp na"><span><b>${P.name}</b><small>Für dieses Modell nicht verfügbar</small></span></div>`;
-            const own = custom.kit.owned.includes(P.key), on = kitDraft.includes(P.key);
-            return `<button class="kitp" role="switch" data-kpart="${P.key}" aria-checked="${on}"><span><b>${P.name}</b><small>${own ? 'Im Besitz' : `${fmt(KIT_PREIS[P.key])} Münzen`}</small></span><i class="ktog"></i></button>`;
-          }).join('');
-          tb.innerHTML = `${tabs}<div class="kitwrap">${anyOk ? `<div class="kitsets" role="radiogroup" aria-label="Bodykit-Sets">${sets}</div><div class="kitparts">${parts}</div>` : `<p class="kitnote">${car.model ? 'Bodykit wird für dieses Modell vorbereitet …' : 'Für dieses Fahrzeug gibt es keine Bodykit-Teile.'}</p>`}
-            <p class="kitnote">Nur Optik: Fahrverhalten und Trefferfläche bleiben unverändert. „Serie“ stellt den Originalzustand wieder her.</p>
+          const stand = status === 'da' ? '' : `<p class="kitnote" role="status">${status === 'laedt' ? 'Teile werden geladen …' : 'Die Teile sind gerade nicht erreichbar. Sie erscheinen, sobald du wieder online bist.'}</p>`;
+          tb.innerHTML = `${tabs}<div class="kitwrap">${stand}${da.length ? `${setHTML}<div class="kitparts">${teile}</div>` : '<p class="kitnote">Für dieses Fahrzeug gibt es keine Bodykit-Teile.</p>'}
+            ${da.length && nicht.length ? `<p class="kitnote">Für dieses Modell nicht verfügbar: ${nicht.map((P) => P.name).join(', ')}.</p>` : ''}
+            <p class="kitnote">Ein Kauf schaltet alle Varianten und Oberflächen des Teils frei. Nur Optik: Fahrverhalten und Trefferfläche bleiben unverändert.</p>
             ${kitSame() ? '' : '<button class="kitcancel" data-kcancel>Abbrechen</button>'}</div>`;
-          const cost = kitCost();
+          const cost = plan.filter((q) => !custom.kit.owned.includes(q.p)).reduce((n, q) => n + KIT_PREIS[q.p], 0);
           btn.className = 'carbtn'; btn.disabled = false;
           if (kitSame()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; }
           else if (cost > save.coins) { btn.textContent = `Zu wenig Münzen · ${fmt(cost)}`; btn.disabled = true; }
@@ -1430,12 +1432,21 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           kitPreview();
           fit3d(body);
         };
+        /** Teil wählen (v leer = Serie), Oberfläche bleibt; ohne eigene Wahl gilt die Standardoberfläche der Variante */
+        const kitWaehle = (p, v) => {
+          kitDraft.on = kitDraft.on.filter((x) => x !== p);
+          if (v) { kitDraft.on.push(p); kitDraft.v[p] = v; }
+        };
+        /** Vorschau auf das Fahrzeugende drehen, an dem das Teil sitzt: Heck, Seite oder Front */
+        const KIT_BLICK = { wing: 0.55, diff: 0.4, wide: 0.85, skirts: 1.25, lip: 2.6, hood: 2.6 };
         const applyKit = () => {
           if (!kitDraft || kitSame()) return;
-          const cust = custom, draft = [...kitDraft], neu = draft.filter((p) => !cust.kit.owned.includes(p));
+          const cust = custom, draft = kitAussehen(kitDraft), on = kitPlan(kitKey(), draft).map((q) => q.p), neu = on.filter((p) => !cust.kit.owned.includes(p));
           const uebernehmen = () => {
-            cust.kit.owned = [...new Set([...cust.kit.owned, ...draft])];
-            cust.kit.on = [...draft];
+            const k = cust.kit, m = { ...k.m };
+            for (const p of on) delete m[p];                             // Standardoberfläche steht nicht im Entwurf: eine früher gewählte darf nicht wieder durchkommen
+            cust.kit = sanitizeKit({ owned: [...k.owned, ...neu], on, v: { ...k.v, ...draft.v }, m: { ...m, ...draft.m } });
+            pflegeKit(cust);
             writeSave(save);
           };
           const zeigen = () => { apply(); refresh(); paintWallets(screen); resetPreview(); render(); };
@@ -1471,16 +1482,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             return;
           }
           if (ea) { custom.esound = esPending; writeSave(save); sound.play('tap', { gain: 0.6 }); render(); return; }
-          const ks = e.target.closest('[data-kset]'), kp = e.target.closest('[data-kpart]');
-          if (ks) { const sup = kitSupport(car.shape || car.key); kitDraft = KIT_SETS.find((x) => x.key === ks.dataset.kset).parts.filter((p) => sup[p]); render(); sound.play('tap', { gain: 0.4 }); return; }
-          if (kp) { const k = kp.dataset.kpart; kitDraft = kitDraft.includes(k) ? kitDraft.filter((x) => x !== k) : [...kitDraft, k]; render(); sound.play('tap', { gain: 0.4 }); return; }
-          if (e.target.closest('[data-kcancel]')) { kitDraft = [...custom.kit.on]; resetPreview(); render(); sound.play('tap', { gain: 0.4 }); return; }
+          const ks = e.target.closest('[data-kset]'), kv = e.target.closest('[data-kvar]'), kf = e.target.closest('[data-kfin]');
+          if (ks) { kitDraft = kitAussehen(kitSets(kitKey()).find((x) => x.key === ks.dataset.kset)); if (kitDraft.on.length) garage.blick(KIT_BLICK.wing); render(); sound.play('tap', { gain: 0.4 }); return; }
+          if (kv) { const [p, v] = kv.dataset.kvar.split(':'); kitWaehle(p, v); garage.blick(KIT_BLICK[p]); render(); sound.play('tap', { gain: 0.4 }); return; }
+          if (kf) { const [p, f] = kf.dataset.kfin.split(':'); kitDraft.m[p] = f; garage.blick(KIT_BLICK[p]); render(); sound.play('tap', { gain: 0.4 }); return; }
+          if (e.target.closest('[data-kcancel]')) { kitDraft = kitAussehen(custom.kit); resetPreview(); render(); sound.play('tap', { gain: 0.4 }); return; }
           if (e.target.closest('[data-oback]')) {
             optik.leave(); garage.hold = false;
             area = tuneArea = lastArea || 'motor'; view = null; resetPreview(); render(); sound.play('tap', { gain: 0.4 }); return;
           }
           const os = e.target.closest('button[data-osub]');
-          if (os && osub === 'bodykit' && os.dataset.osub !== 'bodykit') { kitDraft = null; resetPreview(); }   // Vorschau verwerfen
+          if (os && osub === 'bodykit' && os.dataset.osub !== 'bodykit') { kitDraft = null; garage.ziel = null; resetPreview(); }   // Vorschau verwerfen
           if (os) {
             if (os.dataset.osub === 'extras' && osub !== 'extras') optik.leave();
             osub = tuneOsub = os.dataset.osub;

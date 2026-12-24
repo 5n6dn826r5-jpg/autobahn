@@ -7,7 +7,7 @@
 // Dazu die Obergrenze je Minute (c_rate): 15.000 statt 10.000, sonst kürzt der Server ehrliche Fahrten im voll ausgebauten Jesko.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { AUTO_PREIS, KATALOG_VERSION, KIT_PREIS, NITRO_PREIS, OPTIK_PREIS, TUNING_BEREICHE, kennzeichenPreis, tuningPreis } from '../src/preise.js';
+import { AUTO_PREIS, KATALOG_VERSION, KIT_PREIS, NITRO_PREIS, OPTIK_PREIS, PREIS_VORSCHLAG, TUNING_BEREICHE, kennzeichenPreis, tuningPreis } from '../src/preise.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const ZIEL = `${root}supabase-preise.sql`;
@@ -63,7 +63,7 @@ export function sql() {
 -- HIGHWAY OVERDOSE – Preisprüfung für Münzkäufe (Katalogversion ${KATALOG_VERSION}). NUR FÜR DIE TESTUMGEBUNG vorbereitet, nicht live ausgeführt.
 -- Reihenfolge: nach supabase-muenzen.sql und supabase-shop.sql, zusammen mit supabase-shop-katalog.sql. Mehrfach ausführbar.
 -- Rückweg: supabase-muenzen.sql und supabase-shop.sql erneut ausführen (Tabellen dürfen stehen bleiben). Guthaben und Besitz ändern sich nicht.
---
+${PREIS_VORSCHLAG.length ? `-- VORSCHLAG, noch nicht freigegeben: ${PREIS_VORSCHLAG.map((k) => `${k} ${katalog()[k]}`).join(', ')}\n` : ''}--
 -- Einstellungen in autobahn_coin_settings ('katalog'):
 --   version       neueste Preisliste auf dem Server
 --   min           älteste noch angenommene Preisliste (offene Käufe älterer Spielversionen zählen mit ihrem damaligen Preis)

@@ -40,8 +40,11 @@ export const vollausbauPreis = (key) => TUNING_BEREICHE.reduce((a, b) => a + [1,
 
 /** Optik je Auto */
 export const OPTIK_PREIS = { lack: 2200, felgen: 4200, boost: 12000, tint: 1400, unterboden: 6000 };
-/** Anbauteile je Auto */
-export const KIT_PREIS = { lip: 3800, skirts: 4600, wing: 6500, wide: 14000 };
+/** Anbauteile je Auto (ein Kauf schaltet alle Varianten und Oberflächen des Teils frei) */
+export const KIT_PREIS = { lip: 3800, skirts: 4600, wing: 6500, wide: 14000, diff: 4600, hood: 6500 };
+/** VORSCHLAG, NOCH NICHT FREIGEGEBEN: neue Teile ohne Preis in der Basis. Vor der Veröffentlichung bestätigen und den Server-Katalog
+ *  (supabase-preise.sql) einspielen, sonst lehnt der Server diese Käufe ab. Nach der Freigabe Liste leeren. */
+export const PREIS_VORSCHLAG = ['kit:diff', 'kit:hood'];
 /** Nitro-Kanister: einzeln und 5er-Pack (Pack günstiger als 5 einzelne, teurer als 4) */
 export const NITRO_PREIS = { einzeln: 160, pack: 5, packPreis: 700 };
 /** Wunschkennzeichen ändern: n = bisher bezahlte Änderungen (die Ersteinrichtung bleibt gratis) */
