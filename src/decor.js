@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Verkehr auf der Gegenfahrbahn: reine Kulisse, in jedem Modus.
 // Keine Kollision, keine Punkte, kein Einfluss auf Spielregeln oder 1v1 (nur Math.random, nie der Spiel-Zufall).
-import { kmh } from './config.js?v=20261223233401';
-import { oppLaneX } from './world.js?v=20261223233401';
+import { kmh } from './config.js?v=20261224004630';
+import { oppLaneX } from './world.js?v=20261224004630';
 
 const TYPES = ['sedan', 'golf', 'kombi', 'small', 'suv', 'sedan', 'golf', 'truck'];
 const MAX = 9;              // höchstens so viele gleichzeitig (Leistung auf dem Handy)

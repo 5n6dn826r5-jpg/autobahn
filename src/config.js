@@ -80,6 +80,20 @@ export const TRAFFIC = {
   despawnBehind: 30,        // hinter der Kamera entfernen
 };
 
+// Spurlage: kein Auto fährt exakt mittig. Versatz als Anteil des freien Platzes in der Spur ((Spurbreite − Fahrzeugbreite) / 2:
+// Kleinwagen 1,02 m, SUV 0,92 m, LKW 0,58 m). Gemessen: auf der Leitlinie sind es je Seite nur 25–40 cm bis zur Trefferfläche,
+// deshalb reichen die 5–20 cm der meisten Autos allein nicht – einzelne müssen spürbar näher an der Linie fahren.
+export const SPURLAGE = {
+  typen: [   // Anteil, Grundversatz (von–bis), Lenkkorrektur in m (von–bis), Dauer einer Korrektur (s), Pause dazwischen (s)
+    { key: 'genau',   p: 0.25, base: [0, 0.10],    amp: [0.02, 0.04], move: [3.5, 6],   pause: [2.5, 6] },
+    { key: 'normal',  p: 0.55, base: [0.10, 0.42], amp: [0.04, 0.09], move: [2.5, 5.5], pause: [0.8, 3.5] },
+    { key: 'ungenau', p: 0.20, base: [0.40, 0.60], amp: [0.08, 0.12], move: [2, 4.5],   pause: [0.2, 1.6] },
+  ],
+  rand: 0.24,               // m Luft zwischen Karosserie und Leitlinie bleiben immer
+  stufe: [0.9, 1.12],       // Grundversatz: Rundenbeginn → spät in der Runde
+  ruhe: [0.7, 1.5],         // s bis zur Begegnung: darüber lenkt das Auto frei, darunter wird es ruhig, zuletzt hält es seine Lage
+};
+
 // Geisterfahrer: der ganze Verkehr auf deiner Fahrbahn kommt dir entgegen.
 // Schwierigkeit nach Fahrzeit (s), dazwischen fließend: Abstand zwischen zwei Begegnungen (s),
 // Anteil Zweiergruppen, Tempo-Streuung (km/h), LKW-Anteil, Anteil besonderer Muster (versetzt, Slalom, Kolonne)

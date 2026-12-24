@@ -9,9 +9,9 @@
 //   Reaktionszeit und Querbewegung noch durch alle Autos kommst, die dir bis dahin begegnen.
 //   Geht das nicht, kommt das Auto in eine andere Spur oder fällt weg.
 // - In derselben Spur holt ein schnelleres Auto nie ein langsameres ein, es gibt keine Spurwechsel.
-import { ROAD, GHOST, kmh } from './config.js?v=20261223233401';
-import { TRAFFIC_TYPES } from './cars.js?v=20261223233401';
-import { laneX } from './world.js?v=20261223233401';
+import { ROAD, GHOST, kmh } from './config.js?v=20261224004630';
+import { TRAFFIC_TYPES } from './cars.js?v=20261224004630';
+import { laneX } from './world.js?v=20261224004630';
 
 /** Geschwindigkeit in deiner Fahrtrichtung (Gegenverkehr negativ) */
 export const vfOf = (e) => (e.dir === -1 ? -e.speed : e.speed);
@@ -166,11 +166,12 @@ export class GhostSpawner {
       if (zonesOf(ctx).some((zn) => zn.lane === lane && zn.r0 - 30 < ctx.rP + d && zn.r1 + 50 > ctx.rP - 40)) continue;
       const v = this.followSpeed(lane, d, i === 0 ? it.v : this.speedFor(lane, it.truck, this.level(this.t).spread), len, ctx.playerSpeed);
       if (v === null) continue;
-      const cand = { x: laneX(lane), z: -d, len, wid, speed: v, dir: -1 };
+      const lage = this.tr.newLage(wid, this.run ? this.t / 60 : 0);
+      const cand = { x: laneX(lane) + lage.b, z: -d, len, wid: wid + 2 * lage.amp, speed: v, dir: -1 };   // samt Platz für Lenkkorrekturen
       if (!this.fair(ctx, cand)) continue;
       if (i > 0) this.stats.moved++;
       this.stats.spawned++;
-      return this.tr.spawnOncoming(type, lane, -d, v);
+      return this.tr.spawnOncoming(type, lane, -d, v, lage);
     }
     this.stats.dropped++;
     return null;
@@ -230,7 +231,7 @@ export class GhostSpawner {
       horizon = Math.max(horizon, t1);
       m++;
     };
-    for (const e of this.tr.cars) if (!e.hit && e.z < 40) addObs(e.x, e.z, e.len, e.wid, vfOf(e));
+    for (const e of this.tr.cars) if (!e.hit && e.z < 40) addObs(e.lage && !e.dodge ? laneX(e.lane) + e.lage.b : e.x, e.z, e.len, e.wid + (e.lage ? 2 * e.lage.amp : 0), vfOf(e));
     if (cand) addObs(cand.x, cand.z, cand.len, cand.wid, -cand.speed);
     const steps = Math.min(MAX_STEPS, Math.ceil(horizon / DT) + 2);
     // Baustellen: gesperrte Spur ist auf ihrer Länge zu
