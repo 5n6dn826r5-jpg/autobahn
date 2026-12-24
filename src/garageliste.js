@@ -1,6 +1,6 @@
 // Garage: Besitzfilter, Suche, Sortierung, Marke, Kategorie, Favoriten – und die Übersicht als Raster oder Liste.
 // Rein zum Finden und Ansehen: Antippen zeigt ein Auto, ausgerüstet wird erst mit „Fahren“ in der 3D-Ansicht.
-import { VEHICLES, carState } from './career.js?v=20261224111855';
+import { VEHICLES, carState } from './career.js?v=20261224112555';
 
 export const GF_TABS = [['all', 'Alle'], ['own', 'Im Besitz'], ['not', 'Nicht im Besitz']];
 export const ANSICHTEN = [['3d', 'Einzelansicht in 3D', 'wuerfel'], ['raster', 'Raster', 'raster'], ['liste', 'Liste', 'zeilen']];

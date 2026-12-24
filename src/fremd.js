@@ -1,6 +1,6 @@
 // Angaben anderer Spieler (Server, 1v1-Kanal, importierter Spielstand) auf harmlose Werte bringen, bevor eine Ansicht sie zeigt.
 // Eine Stelle statt vieler: Texte ohne HTML-Zeichen, Zahlenfelder als Zahl, Fahrzeuge nur aus der eigenen Liste.
-import { CARS } from './garage.js?v=20261224111855';
+import { CARS } from './garage.js?v=20261224112555';
 
 const ZAHL = new Set(['km', 'bestKm', 'best_km', 'week_km', 'runs', 'escapes', 'haarscharf', 'topSpeed', 'cars', 'streak', 'missions', 'gbest', 'w1v1', 'best', 'week_best', 'score', 'time',
   'likes', 'likes_total', 'rank']);

@@ -5,7 +5,7 @@
 // „Serie“ entfernt die Gruppe vollständig (Originalzustand). Endrohre bleiben unverändert und frei.
 // Fahrphysik und Kollisionsbreite bleiben unverändert (Hitbox aus GLB_CARS).
 import * as THREE from 'three';
-import { modelReady, GLB_CARS } from './glbcar.js?v=20261224111855';
+import { modelReady, GLB_CARS } from './glbcar.js?v=20261224112555';
 
 // Preise je Teil: preise.js (KIT_PREIS)
 export const KIT_PARTS = [

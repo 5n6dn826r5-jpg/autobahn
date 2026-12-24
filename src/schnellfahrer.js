@@ -3,9 +3,9 @@
 // Damit gibt es eine echte Quelle für den Windschattenschub (draft.js): Der normale Verkehr ist dafür immer zu langsam.
 // Er plant seinen Weg voraus und wechselt früh, blinkt beim Spurwechsel, nutzt zur Not kurz den Standstreifen (nie, wo dort
 // etwas steht) und zählt nicht für die Polizei. Bist du an ihm vorbei, fällt er zurück und fährt dir nie auf.
-import { ROAD, SCHNELLFAHRER as SF, kmh } from './config.js?v=20261224111855';
-import { setBlinker, setBrake } from './cars.js?v=20261224111855';
-import { laneX } from './world.js?v=20261224111855';
+import { ROAD, SCHNELLFAHRER as SF, kmh } from './config.js?v=20261224112555';
+import { setBlinker, setBrake } from './cars.js?v=20261224112555';
+import { laneX } from './world.js?v=20261224112555';
 
 const L = ROAD.lanes + 1, DT = 0.1, N = 46;      // Planung: 3 Spuren + Standstreifen, 4,6 s in Zehnteln
 const X = (l) => (l === ROAD.lanes ? laneX(ROAD.lanes - 1) + 3.4 : laneX(l));

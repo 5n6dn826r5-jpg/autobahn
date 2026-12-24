@@ -1,80 +1,80 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { walletHTML, paintWallets } from './wallet.js?v=20261224111855';
-import { needsSetup, ensureIdentity } from './profile.js?v=20261224111855';
+import { walletHTML, paintWallets } from './wallet.js?v=20261224112555';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261224112555';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, KURVE, POLIZEI, kurve, kmh, paceKmh, startKmhOf } from './config.js?v=20261224111855';
-import { createAds } from './ads.js?v=20261224111855';
-import { startCoins, book, earn as earnCoins } from './coins.js?v=20261224111855';
-import { nimmZurueck } from './kauf.js?v=20261224111855';
-import { vfOf } from './ghost.js?v=20261224111855';
-import { createWorld, laneX } from './world.js?v=20261224111855';
-import { OppTraffic } from './decor.js?v=20261224111855';
-import { Player } from './player.js?v=20261224111855';
-import { Traffic } from './traffic.js?v=20261224111855';
-import { ChaseCamera } from './camera.js?v=20261224111855';
-import { createInput } from './input.js?v=20261224111855';
-import { Bildtakt } from './bildtakt.js?v=20261224111855';
-import { Bildqualitaet, STUFEN } from './bildqualitaet.js?v=20261224111855';
-import { Features } from './features.js?v=20261224111855';
-import { Score } from './scoring.js?v=20261224111855';
-import { Police } from './police.js?v=20261224111855';
-import { Particles } from './particles.js?v=20261224111855';
-import { damageCar, repairCar } from './damage.js?v=20261224111855';
-import { RAIL_INNER } from './world.js?v=20261224111855';
-import { loadSignFont, setSignAniso, setSignColor } from './signs.js?v=20261224111855';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261224111855';
-import { createAdmin } from './admin.js?v=20261224111855';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261224111855';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel, buildCar } from './cars.js?v=20261224111855';
-import { ShoulderEvents } from './shoulder.js?v=20261224111855';
-import { Kontrollverlust } from './kontrolle.js?v=20261224111855';
-import { loadModel } from './glbcar.js?v=20261224111855';
-import { vorbereiten } from './lenkung.js?v=20261224111855';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261224111855';
-import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261224111855';
-import { finishRun, refreshMissions } from './missions.js?v=20261224111855';
-import { createTutorial } from './tutorial.js?v=20261224111855';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, KURVE, POLIZEI, kurve, kmh, paceKmh, startKmhOf } from './config.js?v=20261224112555';
+import { createAds } from './ads.js?v=20261224112555';
+import { startCoins, book, earn as earnCoins } from './coins.js?v=20261224112555';
+import { nimmZurueck } from './kauf.js?v=20261224112555';
+import { vfOf } from './ghost.js?v=20261224112555';
+import { createWorld, laneX } from './world.js?v=20261224112555';
+import { OppTraffic } from './decor.js?v=20261224112555';
+import { Player } from './player.js?v=20261224112555';
+import { Traffic } from './traffic.js?v=20261224112555';
+import { ChaseCamera } from './camera.js?v=20261224112555';
+import { createInput } from './input.js?v=20261224112555';
+import { Bildtakt } from './bildtakt.js?v=20261224112555';
+import { Bildqualitaet, STUFEN } from './bildqualitaet.js?v=20261224112555';
+import { Features } from './features.js?v=20261224112555';
+import { Score } from './scoring.js?v=20261224112555';
+import { Police } from './police.js?v=20261224112555';
+import { Particles } from './particles.js?v=20261224112555';
+import { damageCar, repairCar } from './damage.js?v=20261224112555';
+import { RAIL_INNER } from './world.js?v=20261224112555';
+import { loadSignFont, setSignAniso, setSignColor } from './signs.js?v=20261224112555';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261224112555';
+import { createAdmin } from './admin.js?v=20261224112555';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261224112555';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel, buildCar } from './cars.js?v=20261224112555';
+import { ShoulderEvents } from './shoulder.js?v=20261224112555';
+import { Kontrollverlust } from './kontrolle.js?v=20261224112555';
+import { loadModel } from './glbcar.js?v=20261224112555';
+import { vorbereiten } from './lenkung.js?v=20261224112555';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261224112555';
+import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261224112555';
+import { finishRun, refreshMissions } from './missions.js?v=20261224112555';
+import { createTutorial } from './tutorial.js?v=20261224112555';
 let tut = null;                     // Tutorial (tutorial.js), wird unten angelegt
-import { createRivals, hasReady } from './rivals.js?v=20261224111855';
-import { createRivalsUI } from './rivals-ui.js?v=20261224111855';
+import { createRivals, hasReady } from './rivals.js?v=20261224112555';
+import { createRivalsUI } from './rivals-ui.js?v=20261224112555';
 let rv = null, rvUI = null;         // Rivalen (rivals.js), werden unten angelegt
 let race = null;                    // laufendes Rivalen-Rennen { r, rev, prevMode }
 let rvSlow = { s: 1, t: 0 };        // Zeitlupe beim Zieleinlauf
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts, rpc as onlineRpc } from './online.js?v=20261224111855';
-import { syncShowroom } from './showroom.js?v=20261224111855';
-import { hornSound } from './custom.js?v=20261224111855';
-import { createDriveFx } from './drivefx.js?v=20261224111855';
-import { createDelivery } from './delivery.js?v=20261224111855';
-import { tickUnderglow } from './underglow.js?v=20261224111855';
-import { Tacho } from './tacho.js?v=20261224111855';
-import { EventDirector, mulberry32 } from './events.js?v=20261224111855';
-import { createDuel } from './duel.js?v=20261224111855';
-import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261224111855';
-import { Weather } from './weather.js?v=20261224111855';
-import { createUI } from './ui.js?v=20261224111855';
-import { initAccount } from './account.js?v=20261224111855';
-import { initShop, refresh as shopRefresh } from './shop.js?v=20261224111855';
-import { TrackBonus } from './streckenboni.js?v=20261224111855';
-import { seasonInfo } from './pass.js?v=20261224111855';
-import { PASS } from './pass-config.js?v=20261224111855';
-import { Overlay } from './overlay.js?v=20261224111855';
-import { Skidmarks } from './skidmarks.js?v=20261224111855';
-import { Garage, carByKey } from './garage.js?v=20261224111855';
-import { Sound } from './audio.js?v=20261224111855';
-import { Music } from './music.js?v=20261224111855';
-import { Landscape } from './landscape.js?v=20261224111855';
-import { worldById } from './worlds.js?v=20261224111855';
-import { Draft } from './draft.js?v=20261224111855';
-import { Schnellfahrer } from './schnellfahrer.js?v=20261224111855';
-import { initMastery, masteryAfterRun } from './mastery.js?v=20261224111855';
-import { initAchv, evaluateAchv, bookRun, bump, achvLines } from './achievements.js?v=20261224111855';
-import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult, ttKey, ttBest } from './timetrial.js?v=20261224111855';
-import { reducedMotion, lowGfx } from './prefs.js?v=20261224111855';
-import { logGift, isRead } from './mail.js?v=20261224111855';
-import { createUnlock, enqueueUnlocks } from './unlock.js?v=20261224111855';
-import { titleText } from './titles.js?v=20261224111855';
-import { createAutobild } from './autobild.js?v=20261224111855';
-import { Recorder, ReplayGhost, decodeRec, validateRec, encodeRec, storeOwnGhost, loadOwnGhost } from './replay.js?v=20261224111855';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts, rpc as onlineRpc } from './online.js?v=20261224112555';
+import { syncShowroom } from './showroom.js?v=20261224112555';
+import { hornSound } from './custom.js?v=20261224112555';
+import { createDriveFx } from './drivefx.js?v=20261224112555';
+import { createDelivery } from './delivery.js?v=20261224112555';
+import { tickUnderglow } from './underglow.js?v=20261224112555';
+import { Tacho } from './tacho.js?v=20261224112555';
+import { EventDirector, mulberry32 } from './events.js?v=20261224112555';
+import { createDuel } from './duel.js?v=20261224112555';
+import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261224112555';
+import { Weather } from './weather.js?v=20261224112555';
+import { createUI } from './ui.js?v=20261224112555';
+import { initAccount } from './account.js?v=20261224112555';
+import { initShop, refresh as shopRefresh } from './shop.js?v=20261224112555';
+import { TrackBonus } from './streckenboni.js?v=20261224112555';
+import { seasonInfo } from './pass.js?v=20261224112555';
+import { PASS } from './pass-config.js?v=20261224112555';
+import { Overlay } from './overlay.js?v=20261224112555';
+import { Skidmarks } from './skidmarks.js?v=20261224112555';
+import { Garage, carByKey } from './garage.js?v=20261224112555';
+import { Sound } from './audio.js?v=20261224112555';
+import { Music } from './music.js?v=20261224112555';
+import { Landscape } from './landscape.js?v=20261224112555';
+import { worldById } from './worlds.js?v=20261224112555';
+import { Draft } from './draft.js?v=20261224112555';
+import { Schnellfahrer } from './schnellfahrer.js?v=20261224112555';
+import { initMastery, masteryAfterRun } from './mastery.js?v=20261224112555';
+import { initAchv, evaluateAchv, bookRun, bump, achvLines } from './achievements.js?v=20261224112555';
+import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult, ttKey, ttBest } from './timetrial.js?v=20261224112555';
+import { reducedMotion, lowGfx } from './prefs.js?v=20261224112555';
+import { logGift, isRead } from './mail.js?v=20261224112555';
+import { createUnlock, enqueueUnlocks } from './unlock.js?v=20261224112555';
+import { titleText } from './titles.js?v=20261224112555';
+import { createAutobild } from './autobild.js?v=20261224112555';
+import { Recorder, ReplayGhost, decodeRec, validateRec, encodeRec, storeOwnGhost, loadOwnGhost } from './replay.js?v=20261224112555';
 
 // iPhone als App (Home-Bildschirm oder iOS-App): 100dvh passt dort nicht. Die Höhe kommt aus der echten Ansicht (innerHeight).
 // iOS-Fehler: Oft endet die Ansicht ~59 px über dem Bildschirmrand, darunter liegt ein Streifen, den keine Seite nutzen kann.
@@ -237,6 +237,7 @@ let duel = null;                 // 1v1-Runde: { seed, ... } (duel.js)
 const sound = new Sound(new URL(import.meta.url).searchParams.get('v') || '0');
 const evDir = new EventDirector({ scene, traffic, features, weather, sound, score, save, banner: (t, w) => banner(t, w), stage, steht: () => !!state.paused || state.mode !== 'run' });
 sound.volume = save.settings.sound / 100;
+sound.setGruppen(save.settings.klang);
 const music = new Music(sound);
 music.volume = save.settings.music / 100;
 // Werbung (belohnte Videos): nur aktiv, wenn die App das AdMob-Plugin hat (Android-Test-App), sonst alles aus
@@ -400,7 +401,7 @@ const ui = createUI(stage, save, {
   onCar: () => (state.trial && !state.trialRun && save.cars.selected === probeWahl ? applyPlayerCar(state.trial) : applyPlayerCar()),
   // Probefahrt per Video: gesperrtes Auto im Serienzustand für eine Fahrt
   onTrial: (key, name) => { applyPlayerCar(key); probeWahl = save.cars.selected; state.trial = key; state.trialRun = null; banner(`Probefahrt: ${name || 'Auto'} – eine Fahrt`, true); },
-  onSettings() { writeSave(save); sound.setVolume(save.settings.sound / 100); music.setVolume(save.settings.music / 100); },
+  onSettings() { writeSave(save); sound.setVolume(save.settings.sound / 100); sound.setGruppen(save.settings.klang); music.setVolume(save.settings.music / 100); },
   onOpen() { menuOpen = true; silenceLoops(); sound.play('tap', { gain: 0.7 }); },
   onClose() { menuOpen = false; sound.play('tap', { gain: 0.5, rate: 0.85 }); },
   onMode(m) { setMode(m); sound.play('tap', { gain: 0.6 }); },
@@ -540,7 +541,6 @@ function fireNitro() {
   score.render();
   hud.nitroBtn.classList.add('on');
   refreshNitro();
-  sound.play('nitro', { gain: 0.95 });
   drive.exhaustStart();
   overlay.doFlash(0.07, '120,180,255');
   vib([20, 30, 40]);
@@ -1078,11 +1078,12 @@ const fmtKm = (m) => (m / 1000).toFixed(1).replace('.', ',');
 // ---------- Pause-Menü: Spiel steht, Lautstärke und Vibration einstellbar, Runde beenden; weiter nur mit Countdown
 const pauseEl = $('#pause'), countEl = $('#countdown'), countNum = $('#countnum');
 const COUNT_FROM = 3, COUNT_STEP = 0.75;          // 3 – 2 – 1, je 0,75 s
-function silenceLoops() { for (const n of ['engine', 'rain', 'nitro_loop', 'wind', 'siren']) sound.loop(n).set(1, 0); }
+function silenceLoops() { sound.ruhe(); for (const n of ['rain', 'siren']) sound.loop(n).set(1, 0); }
 function syncPauseSettings() {
   const s = save.settings;
   $('#psound').value = s.sound; $('#psoundv').textContent = `${s.sound} %`;
   $('#pmusic').value = s.music; $('#pmusicv').textContent = `${s.music} %`;
+  $('#pmotor').value = s.klang.motor; $('#pmotorv').textContent = `${s.klang.motor} %`;
   $('#pvib').setAttribute('aria-checked', String(s.vibration));
 }
 function pauseRun() {
@@ -1146,6 +1147,7 @@ $('#pquit').addEventListener('click', () => {
   sofortErgebnis();                      // nur, wenn die Fahrt gerade wirklich gewertet wurde
 });
 $('#psound').addEventListener('input', (e) => { save.settings.sound = Number(e.target.value); $('#psoundv').textContent = `${e.target.value} %`; sound.setVolume(save.settings.sound / 100); });
+$('#pmotor').addEventListener('input', (e) => { save.settings.klang.motor = Number(e.target.value); $('#pmotorv').textContent = `${e.target.value} %`; sound.setGruppen(save.settings.klang); });
 $('#pmusic').addEventListener('input', (e) => { save.settings.music = Number(e.target.value); $('#pmusicv').textContent = `${e.target.value} %`; music.setVolume(save.settings.music / 100); });
 $('#pvib').addEventListener('click', () => {
   save.settings.vibration = !save.settings.vibration;
@@ -1634,7 +1636,7 @@ function handleEvents(events) {
     else if (ev.type === 'pass') {
       credits.pass(ev.e, ev.minGap, state.time, state.nitroT > 0);
       const near = ev.minGap < 0.9;
-      sound.play(ev.truck ? 'pass_truck' : 'pass', { gain: near ? 0.85 : 0.25, rate: (ev.truck ? 0.72 : 1) * (0.92 + Math.random() * 0.16 + (near ? 0.06 : 0)), gap: 0.06 });
+      sound.vorbei({ nah: Math.max(0, Math.min(1, 1.15 - ev.minGap / 1.6)), seite: Math.max(-1, Math.min(1, ((ev.e && ev.e.x) - player.x) / 2 || 0)), rel: state.speed - vfOf(ev.e), lkw: !!ev.truck });
       if (ev.minGap < 0.25) score.action('haarscharf');
       else if (ev.minGap < 0.9) score.action('knapp', ghostMode() ? GHOST_LABELS.knapp : undefined);
       if (ev.minGap < 0.9) addDot();
@@ -2116,33 +2118,31 @@ const ACTION_FLAT = new Set(['ausfahrt', 'rausch', 'meister', 'kontrolle']);
 
 // Motor, Fahrtwind, Martinshorn, Blinker
 let blinkOn = false, sirenPrev = 0;
-let engPrevV = 0, engLoad = 0.3, engLoadHi = false, engPopT = -99;
+let engHi = -99, engPopT = -99;
 function updateSound(real, frac) {
   sound.useEngine((state.car && state.car.key) || save.cars.selected);      // auch Leihwagen und Probefahrt klingen nach sich selbst
-  if (!sound.ready) return;
   if (menuOpen) return;                        // in Menüs (Garage, Pass, Showroom …) keine Motor-/Fahrgeräusche
   const run = state.mode === 'run', crashMode = state.mode === 'crash';
-  const sp = state.speed / kmh(state.vmax || 250);
   const fade = crashMode ? Math.max(0, 1 - state.crashT * 1.5) : 1;
   const ks = kv.scale;                         // Zeitlupe beim Kontrollverlust: Motor tiefer, Umgebung leiser
-  // Auspuffsound des eigenen Autos (Leihwagen: Serie); Last aus der Tempoänderung, Nitro = Volllast
+  // Auspuffsound des eigenen Autos (Leihwagen: Serie)
   const cu = save.custom && save.custom[save.cars.selected], loaned = !!state.timeTrial || !!state.trial || !!(race && race.r.loaner);
   const motor = !loaned && cu && cu.esound && cu.esound !== 'serie' ? tuneOf(save, save.cars.selected).motor.on || 0 : 0;
   const emode = motor >= 1 && cu.esound === 'sport' ? 'sport' : motor >= 3 && cu.esound === 'race' ? 'race' : 'serie';
-  const dv = real > 0 ? (state.speed - engPrevV) / real : 0; engPrevV = state.speed;
-  engLoad += ((run ? Math.max(0, Math.min(1, state.nitroT > 0 ? 1 : 0.4 + dv * 0.18)) : 0.15) - engLoad) * Math.min(1, real * (emode === 'race' ? 12 : 5));
-  sound.engineTone(emode, engLoad);
-  const rr = emode === 'race' ? 0.64 + sp * 0.98 : 0.7 + sp * 0.85;
-  sound.loop('engine').set(rr * (0.8 + 0.2 * ks), (run ? 0.13 : 0.07) * fade * (0.75 + 0.25 * ks));
+  sound.setAuspuff(emode);
+  // Drehzahl, Gang und Last leitet antrieb.js aus dem Tempo ab; an der Fahrphysik ändert das nichts
+  sound.fahre(real, {
+    v: state.speed, t100: state.car && state.car.t100, vmax: state.vmax || 250, nitro: run && state.nitroT > 0 && !bonus.superActive, sup: run && bonus.superActive,
+    lenk: Math.abs(player.vx || 0) / 6, modus: run ? (kv.driving ? 'crash' : 'fahrt') : crashMode ? 'crash' : 'rollen',
+  }, { an: (run ? 1 : 0.7) * fade * (0.75 + 0.25 * ks), wind: (crashMode ? Math.max(0, 1 - state.crashT) : 1) * (0.45 + 0.55 * ks), zeitlupe: 0.8 + 0.2 * ks });
   // Fehlzündung bei deutlichem Lastwechsel (Race + freigeschaltete Fehlzündungen), nie doppelt mit dem Nitro-Ende
-  if (run && emode === 'race' && cu && cu.exhaust === 'exhaust_backfire' && dv < -3 && engLoadHi && state.time - engPopT > 4 && state.nitroT <= 0) {
+  const last = sound.motor ? sound.motor.antrieb.gas : 0;
+  if (last > 0.55) engHi = state.time;
+  if (run && emode === 'race' && cu && cu.exhaust === 'exhaust_backfire' && last < 0.15 && state.time - engHi < 0.7 && state.time - engPopT > 4 && state.nitroT <= 0) {
     engPopT = state.time; drive.liftPop();
   }
-  engLoadHi = engLoad > 0.55;
+  if (!sound.ready) return;
   sound.loop('rain').set(1, weather.rain * (1 - weather.tunnel * 0.85) * 0.55 * (0.5 + 0.5 * ks));
-  const ws = Math.min(1.3, state.speed / kmh(300));
-  sound.loop('nitro_loop').set(0.9 + state.nitroK * 0.2, state.nitroK * 0.5 * fade);
-  sound.loop('wind').set((0.85 + ws * 0.4) * (0.85 + 0.15 * ks), (0.05 + ws * 0.32) * (crashMode ? Math.max(0, 1 - state.crashT) : 1) * (0.45 + 0.55 * ks));
   // Martinshorn: lauter, je näher, Tonhöhe nach Annäherung (Doppler)
   if (police.active && run) {
     const d = police.nearest(player);

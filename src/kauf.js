@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Kaufen mit Münzen: ein Weg für alle Artikel.
 // Vorschau, Bestätigung, Abbuchung und Buchung (Beleg) lesen denselben Preis aus preise.js. Weicht der Preis zwischen
 // Anzeige und Bestätigung ab, wird NICHT gebucht: Der Dialog zeigt den neuen Betrag und fragt noch einmal.
-import { preisVon, KATALOG_VERSION } from './preise.js?v=20261224111855';
-import { spend, serverKatalog } from './coins.js?v=20261224111855';
-import { writeSave } from './save.js?v=20261224111855';
+import { preisVon, KATALOG_VERSION } from './preise.js?v=20261224112555';
+import { spend, serverKatalog } from './coins.js?v=20261224112555';
+import { writeSave } from './save.js?v=20261224112555';
 
 const liste = (ids) => (Array.isArray(ids) ? ids : [ids]);
 

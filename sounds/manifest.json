@@ -1,15 +1,5 @@
 {
  "sounds": {
-  "pass": [
-   "pass_1.mp3",
-   "pass_2.mp3",
-   "pass_3.mp3"
-  ],
-  "pass_truck": [
-   "pass_1.mp3",
-   "pass_2.mp3",
-   "pass_3.mp3"
-  ],
   "blink_on": [
    "blink_on.mp3"
   ],
@@ -54,23 +44,11 @@
   "tap": [
    "tap.mp3"
   ],
-  "engine": [
-   "engine.wav"
-  ],
   "siren": [
    "siren.wav"
   ],
-  "wind": [
-   "wind.wav"
-  ],
   "rain": [
    "rain.wav"
-  ],
-  "nitro": [
-   "nitro.mp3"
-  ],
-  "nitro_loop": [
-   "nitro_loop.wav"
   ],
   "kv_skid": [
    "kv_skid.mp3"
@@ -98,11 +76,6 @@
   ],
   "horn_std": [
    "horn_1.mp3"
-  ],
-  "backfire": [
-   "backfire_0.mp3",
-   "backfire_1.mp3",
-   "backfire_2.mp3"
   ],
   "burnout": [
    "burnout.mp3"

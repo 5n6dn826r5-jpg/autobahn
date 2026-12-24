@@ -1,10 +1,10 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261224111855';
-import { normalizePlate } from './platecore.js?v=20261224111855';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261224111855';
-import { cleanPrefs } from './prefs.js?v=20261224111855';
+import { randomPlate } from './plates.js?v=20261224112555';
+import { normalizePlate } from './platecore.js?v=20261224112555';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261224112555';
+import { cleanPrefs, cleanKlang } from './prefs.js?v=20261224112555';
 
 const KEY = 'autobahn.save';
 export const SAVE_KEY = KEY;
@@ -33,7 +33,7 @@ function fresh() {
     regeln: { ...REGELN },                      // Regelversion, zu der best/runs (und modes) gehören
     rekordeAlt: {},                             // Bestwerte früherer Regelversionen: '<modus>|r1' -> { regel, best, bestMeters, runs, bis }
     rekordJeRegel: {},                          // bester Wert der laufenden Regelversion (falls eine ältere Spielversion dazwischenfunkt)
-    settings: { sound: 80, music: 60, vibration: true },
+    settings: { sound: 80, music: 60, vibration: true, klang: cleanKlang() },
     plate: randomPlate(),
     cars: { owned: ['golf'], selected: 'golf', favs: [] },
     custom: {},                                 // je Auto: { paint, rims, tint, glow } mit owned und sel

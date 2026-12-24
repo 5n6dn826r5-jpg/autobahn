@@ -87,6 +87,8 @@ class Liste:
                 continue
             self.module.append(datei)
             js = ohne_kommentare(lies(self.root / datei))
+            # AudioWorklets werden nicht importiert, sondern über addModule geladen: für den Start ohne Netz genauso nötig
+            js = re.sub(r'addModule\(new URL\(`(\./[\w-]+\.js)\$\{V\}`', rf"import '\1?v={self.version}'", js)
             for spec in re.findall(r"""(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([\w@./?=-]+)['"]""", js):
                 ziel, _, q = self.karte.get(spec, spec).partition('?')
                 if spec in self.karte:
@@ -146,7 +148,7 @@ class Liste:
         if self._da('models/cars/golf.glb', 'Startauto'):
             self.grund.append(f'models/cars/golf.glb?v={self.modell_v}')
         d('assets/cars/golf.webp')
-        for f in ('data/plates/index.json', 'data/plates/DE.json', 'data/kuerzel.json', 'sounds/manifest.json', 'sounds/engine/golf.wav'):
+        for f in ('data/plates/index.json', 'data/plates/DE.json', 'data/kuerzel.json', 'sounds/manifest.json'):
             d(f, True)
         for dateien in json.loads(lies(self.root / 'sounds/manifest.json'))['sounds'].values():
             for f in dateien:
@@ -189,7 +191,7 @@ def pruefe_ordner(l, ordner):
     """Enthält der Ordner alles, was index.html, Importe, Stylesheets und feste Pfade nennen – und alle Ordner, die das Spiel nachlädt?"""
     ziel = pathlib.Path(ordner)
     fehlt = [p for p in dict.fromkeys(l.pfade()) if not (ziel / p).is_file()]
-    for d in ('models/cars', 'sounds/engine', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates'):
+    for d in ('models/cars', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates'):
         for f in (l.root / d).rglob('*'):
             r = f.relative_to(l.root)
             if f.is_file() and not (ziel / r).is_file():

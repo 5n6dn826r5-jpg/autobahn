@@ -4,7 +4,7 @@
 // Pickups, Polizei und Zufallsereignisse; Verkehr und Wetter aus einem festen Startwert je Welt.
 // Bestzeiten gelten nur für dieselbe Strecken-, Fahrzeug-, Verkehrs- und Regelversion (Schlüssel ttKey).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261224111855';
+import { ROADX } from './world.js?v=20261224112555';
 
 export const TT = {
   lengthM: 5000, startS: 32, gateEvery: 1000, gates: 4, bonusS: 14,

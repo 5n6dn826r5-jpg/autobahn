@@ -2,11 +2,11 @@
 // Ausfahrten (Schilder, Baken, Ausfahrtsspur, Abfahrt) und Baustellen.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (rP = Position des Spielers).
 import * as THREE from 'three';
-import { ROADX, laneX, guardrailGeometry, betonwandGeometry } from './world.js?v=20261224111855';
-import { asphaltTexture, grainNormalTexture } from './textures.js?v=20261224111855';
-import * as S from './signs.js?v=20261224111855';
-import { baustelleBauen, baustelleTakt, baustelleTeile } from './baustelle.js?v=20261224111855';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224111855';
+import { ROADX, laneX, guardrailGeometry, betonwandGeometry } from './world.js?v=20261224112555';
+import { asphaltTexture, grainNormalTexture } from './textures.js?v=20261224112555';
+import * as S from './signs.js?v=20261224112555';
+import { baustelleBauen, baustelleTakt, baustelleTeile } from './baustelle.js?v=20261224112555';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224112555';
 
 // interne Kennungen der 9 Ausfahrten (werden nirgends angezeigt; zählen für „9 Ausfahrten in einer Runde“)
 export const CITIES = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9'];

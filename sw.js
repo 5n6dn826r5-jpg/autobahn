@@ -9,7 +9,7 @@
 // Start: mit Netz immer die neueste Fassung vom Server. Antwortet er nicht (Zeitlimit) oder fehlt danach eine Datei der neuen
 // Fassung, startet der letzte vollständige Satz. Andere Seiten und Speicher derselben Adresse bleiben unberührt.
 // <liste> von tools/dateiliste.py erzeugt, nicht von Hand ändern
-const VERSION = '20261224111855';
+const VERSION = '20261224112555';
 const KERN = [
   './', 'manifest.webmanifest?', 'style.css?', 'crash.css?', 'assets/menus/paddock.css?', 'assets/menus/pakete.css?', 'assets/menus/diamanten.css?', 'guthaben.css?',
   'assets/menus/pass.css?', 'assets/menus/shop.css?', 'assets/menus/aufgaben.css?', 'assets/menus/welten.css?', 'assets/menus/garage.css?', 'src/gate.js?', 'src/main.js?',
@@ -25,10 +25,11 @@ const KERN = [
   'src/bodykit.js?', 'src/optik.js?', 'src/plateframe.js?', 'vendor/addons/RoundedBoxGeometry.js?', 'src/carbody.js?', 'src/marken.js?', 'src/tutorial-texte.js?',
   'src/passfx.js?', 'src/rivals-config.js?', 'src/cosmetics.js?', 'src/authcore.js?', 'src/fremd.js?', 'src/tunnel.js?', 'src/crashview.js?', 'src/wiederherstellung.js?',
   'src/onboard.js?', 'src/plateui.js?', 'src/passicons.js?', 'src/passui.js?', 'src/optikui.js?', 'src/glowui.js?', 'src/shopui.js?', 'src/aufgaben.js?',
-  'src/garageliste.js?', 'src/ebenen.js?', 'src/meldungen.js?', 'src/leaderboard.js?', 'src/erfolge-data.js?', 'src/shop-katalog.js?', 'src/rundenherz.js?', 'src/baeume.js?',
-  'src/worldart.js?', 'src/platedraw.js?', 'vendor/addons/DecalGeometry.js?', 'src/tags.js?', 'fonts/barlow-condensed-latin-600-normal.woff2',
-  'fonts/barlow-condensed-latin-700-normal.woff2', 'fonts/barlow-condensed-latin-600-italic.woff2', 'fonts/barlow-condensed-latin-700-italic.woff2',
-  'fonts/barlow-latin-500-normal.woff2', 'fonts/barlow-latin-600-normal.woff2',
+  'src/garageliste.js?', 'src/ebenen.js?', 'src/meldungen.js?', 'src/leaderboard.js?', 'src/erfolge-data.js?', 'src/shop-katalog.js?', 'src/rundenherz.js?',
+  'src/motorsound.js?', 'src/motorprofile.js?', 'src/baeume.js?', 'src/worldart.js?', 'src/platedraw.js?', 'vendor/addons/DecalGeometry.js?', 'src/tags.js?',
+  'src/motorkern.js?', 'src/antrieb.js?', 'src/motorworklet.js?', 'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-700-normal.woff2',
+  'fonts/barlow-condensed-latin-600-italic.woff2', 'fonts/barlow-condensed-latin-700-italic.woff2', 'fonts/barlow-latin-500-normal.woff2',
+  'fonts/barlow-latin-600-normal.woff2',
 ];
 const GRUND = [
   'icons/ho-favicon.ico', 'icons/ho-favicon.svg', 'icons/ho-apple-touch-icon.png', 'brand/logo.svg', 'icons/ho-icon-192.png', 'icons/ho-icon-512.png',
@@ -40,12 +41,10 @@ const GRUND = [
   'assets/plates/fonts/fe-eng.woff2', 'assets/plates/fonts/din-500.woff2', 'assets/plates/fonts/din-700.woff2', 'assets/plates/emblems/rs-cross.svg',
   'assets/menus/welten/alpenpass.webp', 'assets/menus/welten/autobahn.webp', 'assets/menus/welten/duenenring.webp', 'assets/menus/welten/red_canyon.webp',
   'assets/menus/welten/tokyo_bay.webp', 'models/cars/golf.glb?v=2', 'assets/cars/golf.webp', 'data/plates/index.json?', 'data/plates/DE.json?', 'data/kuerzel.json?',
-  'sounds/manifest.json?', 'sounds/engine/golf.wav?', 'sounds/pass_1.mp3?', 'sounds/pass_2.mp3?', 'sounds/pass_3.mp3?', 'sounds/blink_on.mp3?', 'sounds/blink_off.mp3?',
-  'sounds/squeal_1.mp3?', 'sounds/squeal_2.mp3?', 'sounds/horn_1.mp3?', 'sounds/horn_2.mp3?', 'sounds/crash.mp3?', 'sounds/crash2.mp3?', 'sounds/glass_1.mp3?',
-  'sounds/glass_2.mp3?', 'sounds/combo.mp3?', 'sounds/exit.mp3?', 'sounds/coins.mp3?', 'sounds/record.mp3?', 'sounds/win.mp3?', 'sounds/tap.mp3?', 'sounds/engine.wav?',
-  'sounds/siren.wav?', 'sounds/wind.wav?', 'sounds/rain.wav?', 'sounds/nitro.mp3?', 'sounds/nitro_loop.wav?', 'sounds/kv_skid.mp3?', 'sounds/kv_warn.mp3?',
-  'sounds/kv_ok.mp3?', 'sounds/kv_tap.mp3?', 'sounds/horn_retro.mp3?', 'sounds/horn_zeche.mp3?', 'sounds/horn_italo.mp3?', 'sounds/horn_schiff.mp3?',
-  'sounds/backfire_0.mp3?', 'sounds/backfire_1.mp3?', 'sounds/backfire_2.mp3?', 'sounds/burnout.mp3?',
+  'sounds/manifest.json?', 'sounds/blink_on.mp3?', 'sounds/blink_off.mp3?', 'sounds/squeal_1.mp3?', 'sounds/squeal_2.mp3?', 'sounds/horn_1.mp3?', 'sounds/horn_2.mp3?',
+  'sounds/crash.mp3?', 'sounds/crash2.mp3?', 'sounds/glass_1.mp3?', 'sounds/glass_2.mp3?', 'sounds/combo.mp3?', 'sounds/exit.mp3?', 'sounds/coins.mp3?', 'sounds/record.mp3?',
+  'sounds/win.mp3?', 'sounds/tap.mp3?', 'sounds/siren.wav?', 'sounds/rain.wav?', 'sounds/kv_skid.mp3?', 'sounds/kv_warn.mp3?', 'sounds/kv_ok.mp3?', 'sounds/kv_tap.mp3?',
+  'sounds/horn_retro.mp3?', 'sounds/horn_zeche.mp3?', 'sounds/horn_italo.mp3?', 'sounds/horn_schiff.mp3?', 'sounds/burnout.mp3?',
 ];
 // </liste>
 

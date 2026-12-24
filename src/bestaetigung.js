@@ -8,7 +8,7 @@
 //   Person geschrieben. Der Spielstand (autobahn.save) wird nicht angefasst; den Cloud-Abgleich macht das Spiel wie bisher.
 // – Bei „invalid“ lässt sich eine neue Bestätigungsmail anfordern (Sperrzeit, neutrale Antwort, die Adresse wird nicht gespeichert).
 // – Die Ansicht bekommt nur { kind, verified, signedIn }: keine Tokens, keine E-Mail-Adresse.
-import { SB_URL, KEY, AUTH_KEY, sessionRecord, resendSignup, resendWait } from './authcore.js?v=20261224111855';
+import { SB_URL, KEY, AUTH_KEY, sessionRecord, resendSignup, resendWait } from './authcore.js?v=20261224112555';
 
 const SEEN = 'autobahn.bestaetigt';   // nur dieser Tab (sessionStorage): Kennung für Neuladen und Zurück, kein Token
 const LIMIT = 15000;                    // ms bis „Prüfung unterbrochen“

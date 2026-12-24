@@ -6,19 +6,19 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261224111855';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261224111855';
-import { loadModel } from './glbcar.js?v=20261224111855';
-import { CARS } from './garage.js?v=20261224111855';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261224111855';
-import { selOf } from './save.js?v=20261224111855';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261224111855';
-import { laneX, ROADX } from './world.js?v=20261224111855';
-import { passOf } from './pass.js?v=20261224111855';
-import { TITLES } from './pass-config.js?v=20261224111855';
-import { checkSpecials } from './career.js?v=20261224111855';
-import { burst, reduced } from './passfx.js?v=20261224111855';
-import { earn } from './coins.js?v=20261224111855';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261224112555';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261224112555';
+import { loadModel } from './glbcar.js?v=20261224112555';
+import { CARS } from './garage.js?v=20261224112555';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261224112555';
+import { selOf } from './save.js?v=20261224112555';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261224112555';
+import { laneX, ROADX } from './world.js?v=20261224112555';
+import { passOf } from './pass.js?v=20261224112555';
+import { TITLES } from './pass-config.js?v=20261224112555';
+import { checkSpecials } from './career.js?v=20261224112555';
+import { burst, reduced } from './passfx.js?v=20261224112555';
+import { earn } from './coins.js?v=20261224112555';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) TITLES[`rv_${r.id}`] = r.title;
@@ -183,7 +183,7 @@ export function createRivals(G) {
     G.traffic.blockers = blockerList;                      // Verkehr zieht nicht in ihn hinein
     car.group.position.set(run.disc.x, 0, 34);
     car.group.visible = true;
-    G.sound.play('nitro', { gain: 0.4, rate: 0.8 });
+    G.sound.vorbei({ nah: 0.6, seite: 0, rel: 34, gain: 0.8 });
   }
   function discoveryTick(dt) {
     const d = run.disc, len = d.car.len || 4.6, wid = d.car.wid || 1.9, P = G.player;

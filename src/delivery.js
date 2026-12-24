@@ -3,15 +3,15 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
-import { find as cosFind } from './cosmetics.js?v=20261224111855';
+import { find as cosFind } from './cosmetics.js?v=20261224112555';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261224111855';
-import { loadModel } from './glbcar.js?v=20261224111855';
-import { applyCustom } from './custom.js?v=20261224111855';
-import { customFor, selOf } from './save.js?v=20261224111855';
-import { CARS } from './garage.js?v=20261224111855';
-import { vehicleInfo } from './marken.js?v=20261224111855';
-import { reducedMotion } from './prefs.js?v=20261224111855';
+import { buildCar, setPlate } from './cars.js?v=20261224112555';
+import { loadModel } from './glbcar.js?v=20261224112555';
+import { applyCustom } from './custom.js?v=20261224112555';
+import { customFor, selOf } from './save.js?v=20261224112555';
+import { CARS } from './garage.js?v=20261224112555';
+import { vehicleInfo } from './marken.js?v=20261224112555';
+import { reducedMotion } from './prefs.js?v=20261224112555';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound
@@ -90,8 +90,9 @@ function synth(sound) {
     done() { if (!ok()) return; const t = ctx().currentTime; [659, 784, 988, 1319].forEach((f, i) => tone(t + i * 0.07, 0.7, f, f, 'triangle', 0.04, 0.01)); },
     error() { if (!ok()) return; const t = ctx().currentTime; tone(t, 0.18, 220, 160, 'square', 0.04); tone(t + 0.2, 0.25, 180, 120, 'square', 0.04); },
     /** Motor: Anlasser, Zündung, Leerlauf, Gasstoß – Zündfrequenz = Drehzahl/60 · Zylinder/2 */
-    engine(kind, k = 1) {
+    engine(kind, k = 1, key = null) {
       if (!ok()) return { stop() {}, rev() {} };
+      if (key && sound.standmotor) return sound.standmotor(key, { gain: 0.8 * k });      // derselbe Motorklang wie auf der Strasse
       const E = ENGINES[kind] || ENGINES.v8, c = ctx(), t = c.currentTime;
       // Anlasser
       const st = c.createOscillator(); st.type = 'sawtooth'; st.frequency.value = 150;
@@ -291,7 +292,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
       const sp = new THREE.SpotLight(0xeaf2ff, 0, 14, 0.42, 0.5, 1.3); sp.position.copy(cone.position); sp.target.position.set(sx * car.wid * 0.33, 0, -car.len / 2 - 6); car.body.add(sp, sp.target); spots.push(sp);
     }
     const lampOn = (k) => { clones.forEach((m) => { m.emissiveIntensity = 2.4 * k; }); spots.forEach((sp) => { sp.intensity = 22 * k; }); S.coneMat.opacity = 0.05 * k; };
-    return { car, wheels, lampOn, clones, info: { c, v: vehicleInfo(key), tier: (DELIVERY_CARS[key] || ['sport'])[0], engine: (DELIVERY_CARS[key] || ['sport', 'v8'])[1] } };
+    return { car, wheels, lampOn, clones, info: { c, key, v: vehicleInfo(key), tier: (DELIVERY_CARS[key] || ['sport'])[0], engine: (DELIVERY_CARS[key] || ['sport', 'v8'])[1] } };
   }
 
   function dispose(S) {
@@ -521,7 +522,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     sfx.ambience(6);
     await wait(st.q.reduce ? 200 : 900);
     // Szene 2: Motorstart hinter dem Tor
-    st.engine = sfx.engine(C.info.engine, leg ? 1.2 : 1); vib(40);
+    st.engine = sfx.engine(C.info.engine, leg ? 1.2 : 1, C.info.key); vib(40);
     await wait(st.q.reduce ? 300 : 1500);
     // Szene 3: Tor öffnet (Legendär: dramatischer, langsamer), Scheinwerfer gehen an, sobald sichtbar
     const doorDur = (leg ? 3.4 : r.tier === 'elite' ? 2.8 : 2.3) * (st.q.reduce ? 0.3 : 1);
