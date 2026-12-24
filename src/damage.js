@@ -5,10 +5,31 @@ import * as THREE from 'three';
 const crackedGlass = new THREE.MeshStandardMaterial({ color: 0x5d6b77, roughness: 0.55, metalness: 0.1 });
 const deadLight = new THREE.MeshStandardMaterial({ color: 0x2a1a1a, roughness: 0.5 });
 const deadHead = new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: 0.4 });
+const BROKEN = new Set([crackedGlass, deadLight, deadHead]);
 
 function hash3(x, y, z) {
   const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
   return h - Math.floor(h);
+}
+
+/** kaputtes Material eines Bauteils ab dieser Aufpralltiefe (null = bleibt heil) */
+function brokenMat(k, depth) {
+  if (k === 'glass') return depth > 0.2 ? crackedGlass : null;
+  if (depth <= 0.12) return null;
+  return k === 'tail' || k === 'blinkL' || k === 'blinkR' ? deadLight : k === 'head' ? deadHead : null;
+}
+/** Originalmaterial genau einmal merken: nie ein schon kaputtes (Verkehrsautos kommen aus einem Vorrat und fahren weiter) */
+function breakMat(car, k, m, depth) {
+  const mat = brokenMat(k, depth);
+  if (!mat) return;
+  if (!car.origMat[k] && !BROKEN.has(m.material)) car.origMat[k] = m.material;
+  m.material = mat;
+}
+/** Bauteile und angebaute Bodykit-Teile (verformen sich mit, sonst schweben sie vor dem eingedrückten Blech) */
+function partsOf(car) {
+  const l = Object.entries(car.meshes);
+  if (car.kitGroup) for (const m of car.kitGroup.children) l.push([`kit:${m.userData.kitPart}`, m]);
+  return l;
 }
 
 /**
@@ -21,28 +42,23 @@ export function damageCar(car, point, dir, depth, full = true) {
   if (!full) {
     // leichte Variante (Polizei, Verkehr): nur Scheiben und Lichter kaputt, kein Verbiegen – kostet fast nichts
     for (const [k, m] of Object.entries(car.meshes)) {
+      if (!brokenMat(k, depth)) continue;
       const g0 = car.orig[k] || m.geometry;
       if (!g0.boundingBox) g0.computeBoundingBox();
       if (g0.boundingBox.distanceToPoint(point) > R) continue;
-      const mat = k === 'glass' && depth > 0.2 ? crackedGlass
-        : (k === 'tail' || k === 'blinkL' || k === 'blinkR') && depth > 0.12 ? deadLight
-          : k === 'head' && depth > 0.12 ? deadHead : null;
-      if (!mat) continue;
-      if (!car.origMat[k]) car.origMat[k] = m.material;
-      m.material = mat;
+      breakMat(car, k, m, depth);
     }
     car.damaged = true;
     return;
   }
   const d = dir.clone().normalize();
   const v = new THREE.Vector3();
-  for (const [k, m] of Object.entries(car.meshes)) {
+  for (const [k, m] of partsOf(car)) {
     const g0 = car.orig[k] || m.geometry;
     if (!g0.boundingBox) g0.computeBoundingBox();
     if (g0.boundingBox.distanceToPoint(point) > R) continue;
     if (!car.orig[k]) {
       car.orig[k] = m.geometry;
-      car.origMat[k] = m.material;
       m.geometry = m.geometry.clone();
     }
     const p = m.geometry.attributes.position;
@@ -65,9 +81,7 @@ export function damageCar(car, point, dir, depth, full = true) {
     if (touched) {
       p.needsUpdate = true;
       m.geometry.computeVertexNormals();
-      if (k === 'glass' && depth > 0.2) m.material = crackedGlass;
-      if ((k === 'tail' || k === 'blinkL' || k === 'blinkR') && depth > 0.12) m.material = deadLight;
-      if (k === 'head' && depth > 0.12) m.material = deadHead;
+      breakMat(car, k, m, depth);
     }
   }
   car.damaged = true;
@@ -75,8 +89,8 @@ export function damageCar(car, point, dir, depth, full = true) {
 
 export function repairCar(car) {
   if (!car.orig) return;
-  for (const [k, m] of Object.entries(car.meshes)) {
-    if (car.orig[k]) { m.geometry.dispose(); m.geometry = car.orig[k]; }
+  for (const [k, m] of partsOf(car)) {
+    if (car.orig[k] && m.geometry !== car.orig[k]) { m.geometry.dispose(); m.geometry = car.orig[k]; }
     if (car.origMat && car.origMat[k]) m.material = car.origMat[k];
   }
   car.orig = null;

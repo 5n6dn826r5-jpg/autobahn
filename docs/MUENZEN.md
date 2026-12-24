@@ -1,7 +1,8 @@
-# Münzen auf dem Server (Stand 19.12.2026)
+# Münzen auf dem Server (Stand 22.12.2026)
 
 Schritt 1 von 2 gegen Schummeln: Der **Münzstand** liegt auf dem Server (`supabase-muenzen.sql`), das Spiel bucht dorthin (`src/coins.js`).
-Schritt 2 (später): **Besitz** (Autos, Tuning, Optik) ebenfalls auf dem Server, mit Preistabelle.
+Schritt 2, erster Teil (vorbereitet, nicht eingespielt): **Preistabelle** auf dem Server (`supabase-preise.sql`, erzeugt aus `src/preise.js`).
+Später: **Besitz** (Autos, Tuning, Optik) ebenfalls auf dem Server.
 
 ## Ablauf
 
@@ -30,6 +31,13 @@ Schritt 2 (später): **Besitz** (Autos, Tuning, Optik) ebenfalls auf dem Server,
 | Geschenkcode `code` | nur mit Beleg (`autobahn_redemptions`), einmal |
 | Diamanten-Tausch `grant` | nur mit Beleg (`autobahn_grants`) und angemeldetem Konto, einmal |
 | Leitstelle `admin`, `admin_zero` | nur Admin-Konten (`autobahn_is_admin`) |
-| Ausgabe `spend` | nur mit genug Münzen; `refund` höchstens die Ausgabe, einmal |
+| Ausgabe `spend` | nur mit genug Münzen; mit `supabase-preise.sql` auch nur zum Preis der mitgeschickten Preisliste (`m.v`); `refund` höchstens die Ausgabe, einmal |
 
 Ein neuer Münz-Weg im Spiel braucht eine eigene Art hier und im SQL, sonst lehnt der Server ihn ab (`kind`).
+
+## Reihenfolge der SQL-Dateien
+
+`supabase-muenzen.sql` → `supabase-preise.sql` → `supabase-regeln.sql`. Alle drei sind mehrfach ausführbar und ändern keine Guthaben.
+Alle legen `autobahn_coins_sync` an oder ergänzen sie: Wer eine davon erneut ausführt, führt danach die folgenden auch noch einmal aus.
+Rückweg: `supabase-muenzen.sql` allein schaltet Preisprüfung und Belegregeln wieder ab.
+Prüfung: `node tests/server-sql.test.mjs`, `node tests/server-preise.test.mjs`, `node tests/server-regeln.test.mjs`.

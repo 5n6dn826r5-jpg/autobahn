@@ -8,7 +8,7 @@ Gesichert auf Zweig `arbeit-unterboden` (nicht `main`, das Spiel ist unveränder
 
 ## Neu (gebaut, erster Test läuft noch)
 - `src/underglow.js`: Shader auf der Fahrbahn, 1 Fläche, 2 Durchgänge (Licht auf dem Belag multiplikativ = Asphalt sichtbar, kein Ausbrennen; schwaches additives Leuchten). 4 Leisten aus echten Modellmaßen (Reifen-Box → Achsen, Lack-Unterkante → Bodenfreiheit), 3 Gauß-Schichten, weiche Vereinigung, runder Randausgleich, Dithering. Tieferlegung (`car.lowerM`), Tag/Dämmerung/Nacht (`weather.mood.night`), Nässe (`weather.rain`). Modi Static, Breathing, Rainbow, Wave, Dual, Speed. Schwaches Punktlicht für Schimmer an Schwellern/Reifen.
-- `src/glowui.js`: Optik → Extras → Unterboden: Ein/Aus, Tag/Nacht nur Vorschau, Modi, Farbkreis + Sättigung, 14 Neonfarben, Intensität 0–100 (Standard 75), Kauf einmal je Auto (Preis 4.000 unverändert), danach alles gratis.
+- `src/glowui.js`: Optik → Extras → Unterboden: Ein/Aus, Tag/Nacht nur Vorschau, Modi, Farbkreis + Sättigung, 14 Neonfarben, Intensität 0–100 (Standard 75), Kauf einmal je Auto (damals 4.000, seit Preisliste 2 vom 22.12.2026: 6.000, Quelle `src/preise.js`), danach alles gratis.
 - Speicherung je Auto: `custom.ug {on, hex, hex2, sat, int, mode}`, `custom.glowUnlock` (alte Käufe → freigeschaltet, alte Farbe übernommen).
 - Geändert: custom.js, save.js (selOf + ug), garage.js (previewGlow, setNight, Tick), main.js (Tick), tuning.js (`car.lowerM`), ui.js (Extras-Zweig), style.css.
 

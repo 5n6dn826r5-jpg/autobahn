@@ -52,7 +52,7 @@ Website-Navigation, Sprachwahl, Konto-Menü, Login, Kaufweg (Stripe), Prüfungen
 
 - Spiel 390 × 844, 320 × 568, Querformat 844 × 390, Tablet 768 × 1024; Webshop 320, 390, 430, Querformat, Tablet, 1366 auf Deutsch und Englisch.
 - Gast, angemeldet, abgelaufene Sitzung, Verkauf gesperrt, Abbruch, Doppeltipp (eine Buchung), Erfolg, Fehler.
-- Beispiele: Stufe 12 + 1.200 Diamanten → 5 Stufen (450) → Stufe 17, 750; 100 Diamanten → 650 und 14.200 Münzen; 1.200 ausgeben → „Dir fehlen 550“; Abbrechen ändert nichts; Premium 800 (frischer Stand) → 400, danach „Schon freigeschaltet“.
+- Beispiele (Preisliste 2): Stufe 12 + 1.200 Diamanten → 5 Stufen (550) → Stufe 17, 650; Tausch 115 → 535 und 10.000 Münzen mehr; Paket für 1.450 → „Dir fehlen 915“; Abbrechen ändert nichts; Premium 950 bei 1.200 (frischer Stand) → 250, danach „Schon freigeschaltet“.
 - Offline-Paket: Stylesheets und Bilder kommen ohne Netz aus dem Service-Worker-Speicher.
 - Fahrt: keine zusätzlichen Animationen (gleiche Liste wie ohne Paddock); „Bewegung reduzieren“ schaltet alle Design-Animationen ab.
 - Projekttests: `dbtest.sh` 31/31, Ablauf Website ↔ Spiel (`fullflow.mjs`).

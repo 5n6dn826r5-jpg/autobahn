@@ -1,11 +1,11 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar } from './cars.js?v=20261224004630';
-import { damageCar, repairCar } from './damage.js?v=20261224004630';
-import { RAIL_INNER, laneX } from './world.js?v=20261224004630';
-import { vfOf } from './ghost.js?v=20261224004630';
-import { KONTROLLVERLUST } from './config.js?v=20261224004630';
+import { buildCar } from './cars.js?v=20261224111855';
+import { damageCar, repairCar } from './damage.js?v=20261224111855';
+import { RAIL_INNER, laneX } from './world.js?v=20261224111855';
+import { vfOf } from './ghost.js?v=20261224111855';
+import { KONTROLLVERLUST, POLIZEI as PZ } from './config.js?v=20261224111855';
 
 const KV_GAP = KONTROLLVERLUST.policeGap;
 
@@ -95,6 +95,8 @@ export class Police {
     for (const p of this.pool) { p.car.group.visible = false; scene.add(p.car.group); }
     this.active = false;
     this.t = 0;
+    this.blinkT = 0;             // eigene Uhr: das Blaulicht blinkt auch weiter, wenn die 30 s stehen (Kontrollverlust, Schutz)
+    this.weg = [];               // nach dem Ende: Wagen, die noch zurückfallen (nachlauf)
     this.listeners = {};
   }
 
@@ -102,18 +104,24 @@ export class Police {
   emit(ev, ...a) { for (const f of this.listeners[ev] || []) f(...a); }
 
   reset() {
-    for (const u of this.units) { u.p.car.group.visible = false; u.p.light.material.opacity = 0; u.p.halo.material.opacity = 0; repairCar(u.p.car); }
+    for (const u of this.units.concat(this.weg)) this.abbauen(u);
     this.units = [];
+    this.weg = [];
     this.active = false;
+    this.steht = false;
     this.history = [];
   }
+
+  /** Wagen ausblenden, Licht aus, wieder heil */
+  abbauen(u) { u.p.car.group.visible = false; policeLights(u.p, 0, false); repairCar(u.p.car); }
 
   start(n, player, playerSpeed, traffic) {
     this.reset();
     this.active = true;
-    this.t = 0;
+    this.t = 0; this.pt = 0;    // pt: Dauer für den steigenden Druck (das Tutorial setzt t vor)
     this.farT = 0;
     this.trickCool = 0;
+    this.joined = n > 1;         // zweiter Wagen schon dabei
     this.reserve = n;            // Verstärkung: so oft kommt ein gecrashter Wagen von hinten wieder
     for (let i = 0; i < n; i++) {
       const p = this.pool[i];
@@ -136,6 +144,20 @@ export class Police {
     }
   }
 
+  /** zweiter Wagen kommt weit hinten dazu (wie die Verstärkung nach einem Polizei-Crash) */
+  addUnit(playerSpeed) {
+    const p = this.pool[1];
+    if (!p || this.units.some((u) => u.p === p)) return false;
+    p.car.group.visible = true;
+    p.car.group.rotation.set(0, 0, 0);
+    this.units.push({
+      p, x: laneX(Math.floor(Math.random() * 3)), z: 125, vx: 0, yaw: 0, speed: playerSpeed + 12,
+      len: p.car.len, wid: p.car.wid, crashed: false, crashedT: 0, spin: 0, braking: 0, wasClose: 0, lag: 0.24, seen: null, reactT: 0, dodgeT: 0, dodgeX: 0,
+      offset: 0.5,
+    });
+    return true;
+  }
+
   /** nächstes Fahrzeug im Weg (vor dem Streifenwagen, in seiner Spur) */
   obstacle(u, traffic, x, look) {
     let best = null, bestGap = look;
@@ -147,6 +169,26 @@ export class Police {
       if (Math.abs(e.x - x) < (e.wid + u.wid) / 2 + 0.25) { best = e; bestGap = gap; }
     }
     return best ? { e: best, gap: bestGap } : null;
+  }
+
+  /** Wie weit links und rechts darf der Wagen fahren? Leitplanken und die Leitbaken jeder Sperrung bis `voraus` Meter vor ihm (dieselben Punkte wie bei deinem Auto) */
+  grenzen(u, ctx, voraus) {
+    let li = RAIL_INNER.left + 1, re = RAIL_INNER.right - 1;
+    const r = (ctx.rP || 0) - u.z, von = r - u.len / 2 - 4, bis = r + u.len / 2 + voraus, hw = u.wid / 2 + 0.25;
+    for (const z of ctx.zones || []) {
+      if (bis < z.r0 - 20 || von > z.r1 + 50) continue;
+      for (const [br, bx] of z.bakes) if (br > von && br < bis) { if (z.lane) re = Math.min(re, bx - hw); else li = Math.max(li, bx + hw); }
+    }
+    return [li, re];
+  }
+
+  /** neu dabei (noch hinter der Kamera): nicht in einer gesperrten Spur anfangen und dann nicht in einem Auto */
+  einreihen(u, traffic, ctx) {
+    u.da = true;
+    const [li, re] = this.grenzen(u, ctx, u.speed * 1.3 + 10), x = Math.max(li, Math.min(re, u.x));
+    if (x === u.x) return;
+    u.x = x;
+    for (let k = 0; k < 10 && traffic.cars.some((e) => Math.abs(e.x - x) < 2.6 && Math.abs(e.z - u.z) < (e.len + u.len) / 2 + 3); k++) u.z += 9;
   }
 
   laneClear(u, traffic, x, look) {
@@ -173,7 +215,7 @@ export class Police {
     this.obs = traffic.blk && traffic.blk.length ? this.hitList.concat(traffic.blk) : this.hitList;
     // Kontrollverlust: Verfolgung läuft weiter (Blaulicht, Sirene, folgt dir), aber mit Abstand und ohne Zugriff;
     // die 30 s laufen so lange nicht weiter
-    if (!hold) this.t += dt;
+    if (!hold) { this.t += dt; this.pt += dt; }
     this.trickCool -= dt;
     // Linie des Spielers mit Verzögerung
     this.history.push({ t: time, x: player.x });
@@ -183,21 +225,22 @@ export class Police {
       return this.history[0].x;
     };
 
-    const flash = Math.floor(this.t * 7) % 2;
+    this.blinkT += dt;
+    const flash = Math.floor(this.blinkT * 7) % 2;
     let allFar = true, anyActive = false;
+    // Druck steigt mit der Dauer der Verfolgung
+    const press = Math.min(1, Math.max(0, (this.pt - PZ.rampFrom) / (PZ.rampTo - PZ.rampFrom)));
+    const mix = ([a, b]) => a + (b - a) * press;
+    if (!hold && this.units.length === 1 && !this.joined && !this.farT && this.pt > PZ.joinAfter && (ctx.distance || 0) > PZ.joinFrom && !this.units[0].crashed && this.addUnit(playerSpeed)) {
+      this.joined = true;
+      ev.push({ type: 'backup' });
+    }
     for (const u of this.units) {
       // Blaulicht
-      u.p.lights[0].material = flash ? BLUE_ON : BLUE_OFF;
-      u.p.lights[1].material = flash ? BLUE_OFF : BLUE_ON;
-      u.p.light.material.opacity = u.crashed ? 0 : (flash ? 0.34 : 0.16);
-      u.p.light.position.x = flash ? -0.6 : 0.6;
-      u.p.halo.material.opacity = u.crashed ? 0 : (flash ? 0.9 : 0.35);
-      u.p.halo.position.x = flash ? -0.32 : 0.32;
+      this.licht(u, flash);
 
       if (u.crashed) {
-        u.speed = Math.max(0, u.speed - 10 * dt);
-        u.yaw += u.spin * dt; u.spin *= Math.exp(-1.4 * dt);
-        u.x += u.vx * dt; u.vx *= Math.exp(-1.6 * dt);
+        this.schleudern(u, dt);
         u.crashedT += dt;
         // Verstärkung: nach kurzer Zeit kommt der Wagen repariert von hinten wieder
         if (u.crashedT > 2.4 && this.reserve > 0) {
@@ -206,12 +249,15 @@ export class Police {
           u.crashed = false; u.crashedT = 0; u.spin = 0; u.vx = 0; u.yaw = 0; u.braking = 0; u.seen = null;
           u.z = 125; u.speed = playerSpeed + 12;
           u.x = Math.max(RAIL_INNER.left + 1, Math.min(RAIL_INNER.right - 1, laneX(Math.floor(Math.random() * 3))));
+          this.einreihen(u, traffic, ctx);
           u.p.car.group.rotation.set(0, 0, 0);
           anyActive = true;
           ev.push({ type: 'backup' });
         }
       } else {
         anyActive = true;
+        if (!u.da) this.einreihen(u, traffic, ctx);
+        const [li, re] = this.grenzen(u, ctx, u.speed * 1.3 + 10);          // gesperrte Spur früh verlassen
         // Zielspur: genau da, wo du an dieser Stelle des Verkehrs warst (dein Weg durch die Lücken),
         // plus eine kleine Reaktionszeit
         const closing = Math.max(4, playerSpeed - 23.6);
@@ -220,11 +266,11 @@ export class Police {
         const look = 20 + Math.max(0, u.speed - 23) * 1.5;
         const ob = this.obstacle(u, traffic, u.x, look);
         if (ob) {
-          // Reaktionszeit: erst nach 0,3 s wird ausgewichen oder gebremst
-          if (u.seen !== ob.e) { u.seen = ob.e; u.reactT = 0.2; }
+          // Reaktionszeit: erst danach wird ausgewichen oder gebremst
+          if (u.seen !== ob.e) { u.seen = ob.e; u.reactT = mix(PZ.react); }
           u.reactT -= dt;
           if (u.reactT <= 0) {
-            const cands = [laneX(0), laneX(1), laneX(2)].filter((x) => Math.abs(x - u.x) < 4.2 && Math.abs(x - u.x) > 0.5 && this.laneClear(u, traffic, x, look));
+            const cands = [laneX(0), laneX(1), laneX(2)].filter((x) => Math.abs(x - u.x) < 4.2 && Math.abs(x - u.x) > 0.5 && x >= li && x <= re && this.laneClear(u, traffic, x, look));
             if (cands.length) {
               u.dodgeX = cands.reduce((b, x) => (Math.abs(x - tx) < Math.abs(b - tx) ? x : b));
               u.dodgeT = 1.0;
@@ -233,9 +279,11 @@ export class Police {
           }
         } else u.seen = null;
         if (u.dodgeT > 0) { u.dodgeT -= dt; tx = u.dodgeX; }
+        tx = Math.max(li, Math.min(re, tx));
         // seitlich fahren (gedämpft, begrenzt)
         const ax = 24 * (tx - u.x) - 2 * Math.sqrt(24) * u.vx;
         u.vx = Math.max(-8.5, Math.min(8.5, u.vx + ax * dt));
+        const xAlt = u.x;
         u.x = Math.max(RAIL_INNER.left + 1, Math.min(RAIL_INNER.right - 1, u.x + u.vx * dt));
         u.yaw += (-Math.atan2(u.vx, Math.max(u.speed, 5)) * 0.85 - u.yaw) * (1 - Math.exp(-12 * dt));
         // Tempo: holt auf, bremst bei Hindernis
@@ -244,10 +292,13 @@ export class Police {
           u.speed = Math.max((ob ? vfOf(ob.e) : playerSpeed) - 2, u.speed - 13 * dt);
         } else {
           // weit hinten kräftig aufholen, nah dran langsam heranschieben
-          let want = playerSpeed + (u.z > 45 ? 16 : u.z > 15 ? 5 : 0.85);
+          let want = playerSpeed + (u.z > 45 ? 16 : u.z > 15 ? mix(PZ.mid) : mix(PZ.push));
           if (hold) want = playerSpeed + Math.max(-6, Math.min(16, (u.z - u.len / 2 - KV_GAP) * 0.35));
           u.speed += Math.max(-8 * dt, Math.min((u.z > 45 ? 10 : 6) * dt, want - u.speed));
         }
+        this.abstand(u, xAlt, dt);
+        const [l0, r0] = this.grenzen(u, ctx, 0);          // Baken halten ihn wie die Leitplanke
+        if (u.x < l0 || u.x > r0) { u.x = Math.max(l0, Math.min(r0, u.x)); u.vx = 0; }
         // nah dran?
         const gapToPlayer = u.z - u.len / 2 - player.len / 2;
         u.wasClose = gapToPlayer < 8 && Math.abs(u.x - player.x) < 1.6 ? 1.2 : Math.max(0, u.wasClose - dt);
@@ -289,16 +340,81 @@ export class Police {
     return d;
   }
 
-  /** nach Ende der Verfolgung: Wagen fallen zurück und verschwinden */
+  licht(u, flash) {
+    policeLights(u.p, flash);
+    if (u.crashed) u.p.light.material.opacity = u.p.halo.material.opacity = 0;
+  }
+
+  /** gecrashter Wagen dreht sich aus */
+  schleudern(u, dt) {
+    u.speed = Math.max(0, u.speed - 10 * dt);
+    u.yaw += u.spin * dt; u.spin *= Math.exp(-1.4 * dt);
+    u.x += u.vx * dt; u.vx *= Math.exp(-1.6 * dt);
+  }
+
+  /** zwei Wagen fahren nie ineinander: nebeneinander nicht hineinziehen, der hintere reiht sich ein */
+  abstand(u, xAlt, dt) {
+    const o = this.units.length > 1 && this.units.find((q) => q !== u && !q.crashed);
+    if (!o) return;
+    const dz = u.z - o.z, b = (u.wid + o.wid) / 2 + 0.12, neben = Math.abs(dz) < u.len + 0.4;
+    if (neben && Math.abs(u.x - o.x) < b && Math.abs(xAlt - o.x) >= b - 0.01) { u.x = o.x + Math.sign(xAlt - o.x) * b; u.vx = 0; }
+    if (dz < 0 || (dz === 0 && u === this.units[0])) return;
+    if (Math.abs(u.x - o.x) < b + 0.3 || (neben && o.braking <= 0)) {
+      const max = o.speed + Math.max(-4, (dz - u.len - 1.5) * 1.2);
+      if (u.speed > max) u.speed = Math.max(max, u.speed - 13 * dt);
+    }
+  }
+
+  /** Ende der Verfolgung. Läuft nachlauf() mit, fallen die Wagen sichtbar zurück, sonst sind sie sofort weg */
   stop() {
     this.active = false;
-    for (const u of this.units) { u.p.car.group.visible = false; u.p.light.material.opacity = 0; u.p.halo.material.opacity = 0; repairCar(u.p.car); }
+    this.obs = null;
+    for (const u of this.units) { if (this.tickt) { u.wegT = 0; this.weg.push(u); } else this.abbauen(u); }
     this.units = [];
   }
 
   /** beim Erwischen: alle bremsen mit dir */
   freeze(playerSpeed) {
-    for (const u of this.units) u.speed = playerSpeed;
+    this.steht = true;
+    for (const u of this.units) if (!u.crashed) u.speed = playerSpeed;
+  }
+
+  /** in jedem Schritt des Spiels: Wagen nach dem Ende zurückfallen lassen, nach deinem Crash Blaulicht weiter blinken lassen */
+  nachlauf(dt, playerSpeed, traffic) {
+    this.tickt = true;
+    if (this.steht) {
+      this.steht = false;
+      this.blinkT += dt;
+      for (const u of this.units) {
+        this.licht(u, Math.floor(this.blinkT * 7) % 2);
+        if (u.crashed) { this.schleudern(u, dt); this.stellen(u, dt, playerSpeed); }
+      }
+    }
+    if (!this.weg.length) return;
+    this.blinkT += dt;
+    for (const u of this.weg) {
+      u.wegT += dt;
+      if (u.crashed) this.schleudern(u, dt);
+      else {
+        // Blaulicht noch kurz an, dann vom Gas; hinter langsameren Autos bremsen statt hindurchfahren
+        if (u.wegT < 0.7) this.licht(u, Math.floor(this.blinkT * 7) % 2); else policeLights(u.p, 0, false);
+        const ob = this.obstacle(u, traffic, u.x, 16);
+        const ziel = ob ? Math.min(playerSpeed - 9, vfOf(ob.e) - 1) : playerSpeed - 9;
+        u.speed = Math.max(0, ziel, u.speed - (ob ? 16 : 7) * dt);
+        u.vx *= Math.exp(-5 * dt); u.x += u.vx * dt;
+        u.yaw *= Math.exp(-6 * dt);
+      }
+      this.stellen(u, dt, playerSpeed);
+    }
+    // hinter der Kamera (oder nach 6 s): weg
+    this.weg = this.weg.filter((u) => { if (u.z - u.len / 2 < 20 && (u.wegT < 6 || playerSpeed < 9)) return true; this.abbauen(u); return false; });
+  }
+
+  /** nur zurückfallen, nie auf dich auffahren */
+  stellen(u, dt, playerSpeed) {
+    u.z += Math.max(0, playerSpeed - u.speed) * dt;
+    u.p.car.group.position.set(u.x, 0, u.z);
+    u.p.car.group.rotation.y = u.yaw;
   }
 
   get visibleUnits() { return this.units; }

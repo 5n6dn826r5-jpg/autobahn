@@ -1,11 +1,12 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261224004630';
-import { selOf } from './save.js?v=20261224004630';
-import { masteryOf } from './mastery.js?v=20261224004630';
-import { PAINT_PRICE, FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261224004630';
-import { spend } from './coins.js?v=20261224004630';
+import { optionOf } from './custom.js?v=20261224111855';
+import { selOf } from './save.js?v=20261224111855';
+import { masteryOf } from './mastery.js?v=20261224111855';
+import { FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261224111855';
+import { OPTIK_PREIS } from './preise.js?v=20261224111855';
+import { zahle, kaufDialog } from './kauf.js?v=20261224111855';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -37,9 +38,10 @@ function hexToHsv(n) {
   if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
   return { h: ((h * 60) + 360) % 360, s: mx ? d / mx : 0, v: mx };
 }
-const BOOST_PRICE = 7500;    // Boost-Farbe: einmal je Auto, Original bleibt gratis – nur Optik, kein Leistungsplus
+const BOOST_PRICE = OPTIK_PREIS.boost;    // Boost-Farbe: einmal je Auto, Original bleibt gratis – nur Optik, kein Leistungsplus
 const BOOST_PRESETS = [['Neonblau', 0x1f6bff], ['Eisblau', 0x9fd8ff], ['Cyan', 0x00e5ff], ['Rot', 0xff2a1a], ['Orange', 0xff7a00], ['Giftgrün', 0x5cff1f], ['Violett', 0x8a3dff], ['Pink', 0xff2fb4], ['Goldgelb', 0xffc21a], ['Weiß', 0xf4f7ff]];
-const RIM_PRICE = 3000;      // Felgenfarbe: einmal je Auto (wie früher eine Felgenfarbe), danach jede Farbe gratis
+const RIM_PRICE = OPTIK_PREIS.felgen;      // Felgenfarbe: einmal je Auto (wie früher eine Felgenfarbe), danach jede Farbe gratis
+const PAINT_PRICE = OPTIK_PREIS.lack;   // freie Lackwahl: einmal je Auto
 const SIZE = { nummer: 0.42, streifen: 0.6, form: 0.5, flamme: 1.15, sponsor: 0.62, tag: 0.8 };
 const sizeOf = (t) => (t === 'side' ? 1.6 : t === 'twin' || t === 'twinB' ? 0.55
   : STICKERS[t].cat === 'tag' ? SIZE.tag * Math.min(1, STICKERS[t].aspect)   // Tags: längste Seite 0,8 m (Neon steht hochkant)
@@ -85,6 +87,15 @@ export function createOptikUI(h) {
     garage.preview(selOf(cust));
     garage.resetView();
   }
+  /** nicht übernommene Auswahl mitnehmen (Ausflug in den Shop) und danach wieder einsetzen */
+  const entwurf = () => (car && draft && dirty() ? clone(draft) : null);
+  function setzeEntwurf(d) {
+    if (!car || !d) return;
+    draft = { ...clone(saved), ...clone(d) };
+    hsv = hexToHsv(draft.fx ? draft.fx.hex : factoryHex());
+    if (draft.fx) pearlHsv = hexToHsv(draft.fx.pearl);
+    preview();
+  }
   const placing = () => tab === 'sticker' && mode === 'platzieren';
 
   // ---------------------------------------------------------------- Rendern
@@ -105,17 +116,17 @@ export function createOptikUI(h) {
     if (!dirty()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; return; }
     if (needsBoostPay()) {
       if (save.coins < BOOST_PRICE) { btn.innerHTML = `${svg('lock', 18)}Boost-Farbe · noch ${crTxt(BOOST_PRICE - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Boost-Farbe freischalten · ${crTxt(BOOST_PRICE)}`; btn.classList.add('buy'); }
+      else { btn.innerHTML = `Boost kaufen · ${crTxt(BOOST_PRICE)}`; btn.classList.add('buy'); }
       return;
     }
     if (needsRimPay()) {
       if (save.coins < RIM_PRICE) { btn.innerHTML = `${svg('lock', 18)}Felgenfarbe · noch ${crTxt(RIM_PRICE - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Felgenfarbe freischalten · ${crTxt(RIM_PRICE)}`; btn.classList.add('buy'); }
+      else { btn.innerHTML = `Felgen kaufen · ${crTxt(RIM_PRICE)}`; btn.classList.add('buy'); }
       return;
     }
     if (needsPay()) {
       if (save.coins < PAINT_PRICE) { btn.innerHTML = `${svg('lock', 18)}Freie Lackwahl · noch ${crTxt(PAINT_PRICE - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Lack freischalten · ${crTxt(PAINT_PRICE)}`; btn.classList.add('buy'); }
+      else { btn.innerHTML = `Lack kaufen · ${crTxt(PAINT_PRICE)}`; btn.classList.add('buy'); }
       return;
     }
     btn.textContent = 'Übernehmen'; btn.classList.add('go');
@@ -180,8 +191,8 @@ export function createOptikUI(h) {
   function renderBoost() {
     if (draft.boost !== null) boostHsv = hexToHsv(draft.boost);
     tb.innerHTML = `<div class="bpre" role="group" aria-label="Boost-Farben">
-        <button data-bpre="-1" class="bp"><i style="background:linear-gradient(135deg,#cdeeff,#2f7dff)"></i>Original</button>
-        ${BOOST_PRESETS.map(([n, c], i) => `<button data-bpre="${i}" class="bp"><i style="background:${hex6(c)}"></i>${n}</button>`).join('')}
+        <button data-bpre="-1" class="bvor"><i style="background:linear-gradient(135deg,#cdeeff,#2f7dff)"></i>Original</button>
+        ${BOOST_PRESETS.map(([n, c], i) => `<button data-bpre="${i}" class="bvor"><i style="background:${hex6(c)}"></i>${n}</button>`).join('')}
       </div>
       <div class="paintrow">
         <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="Farbkreis: Boost-Farbe"></canvas>
@@ -485,44 +496,35 @@ export function createOptikUI(h) {
   function button() {
     if (!dirty()) return;
     if (needsBoostPay()) {
-      confirmBuy('Boost-Farbe', BOOST_PRICE, () => {
-        if (cust.boostUnlock || save.coins < BOOST_PRICE) return false;      // keine doppelte Abbuchung, nie ins Minus
-        spend(save, BOOST_PRICE, 'optik:boost'); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + BOOST_PRICE; cust.boostUnlock = true; return true;
-      }, () => { commit(); if (tab === 'boost') syncBoost(); setButton(); });
+      confirmBuy('Boost-Farbe', 'boost', 'boostUnlock', () => { commit(); if (tab === 'boost') syncBoost(); setButton(); });
       return;
     }
     if (needsRimPay()) {
-      confirmBuy('Felgenfarbe', RIM_PRICE, () => {
-        if (cust.rimUnlock || save.coins < RIM_PRICE) return false;
-        spend(save, RIM_PRICE, 'optik:rim'); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + RIM_PRICE; cust.rimUnlock = true; return true;
-      }, () => { commit(); if (tab === 'felgen') syncRim(); setButton(); });
+      confirmBuy('Felgenfarbe', 'felgen', 'rimUnlock', () => { commit(); if (tab === 'felgen') syncRim(); setButton(); });
       return;
     }
     if (needsPay()) {
-      confirmBuy('Freie Lackwahl', PAINT_PRICE, () => {
-        if (cust.paintUnlock || save.coins < PAINT_PRICE) return false;
-        spend(save, PAINT_PRICE, 'optik:paint'); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + PAINT_PRICE; cust.paintUnlock = true; return true;
-      }, () => { commit(); if (tab === 'lack') syncPaint(); setButton(); });
+      confirmBuy('Freie Lackwahl', 'lack', 'paintUnlock', () => { commit(); if (tab === 'lack') syncPaint(); setButton(); });
       return;
     }
     commit(); sound.play('tap', { gain: 0.6 });
     if (tab === 'lack') syncPaint(); else if (tab === 'felgen') syncRim(); else if (tab === 'boost') syncBoost(); else renderStickers();
     setButton();
   }
-  function confirmBuy(what, price, pay, done) {
-    modal(`<div class="buyconf"><h3>${what}</h3><p class="bname">${esc(car.name)}</p>
-      <dl><dt>Preis</dt><dd>${crTxt(price)}</dd><dt>Guthaben</dt><dd>${crTxt(save.coins)}</dd><dt>Danach</dt><dd>${crTxt(save.coins - price)}</dd></dl>
-      <button class="carbtn buy wide" data-buy>Kaufen und übernehmen</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
-      m.querySelector('[data-buy]').addEventListener('click', () => {
-        const ok = pay();          // zieht höchstens einmal ab
-        closeModal();
-        if (!ok) return;
-        sound.play('coins');
-        h.refresh(); h.onApply();
-        done();
-      });
+  /** Freischaltung kaufen: art = Kennung in preise.js, feld = Merker im Spielstand (nie doppelt abbuchen) */
+  function confirmBuy(what, art, feld, done) {
+    const c = cust, key = car.key;
+    kaufDialog({ save, modal, closeModal, crTxt }, {
+      titel: what, name: esc(car.name), ids: `optik:${art}:${key}`, knopf: 'Kaufen',
+      buche: (preis) => {
+        if (c[feld] || c !== cust) return { ok: false };
+        const r = zahle(save, `optik:${art}:${key}`, preis);
+        if (r.ok) c[feld] = true;
+        return r;
+      },
+      fertig: () => { sound.play('coins'); h.refresh(); h.onApply(); done(); },
     });
   }
 
-  return { enter, leave, render, click, button, pointer, placing, dirty: () => !!draft && dirty() };
+  return { enter, leave, render, click, button, pointer, placing, entwurf, setzeEntwurf, dirty: () => !!draft && dirty() };
 }

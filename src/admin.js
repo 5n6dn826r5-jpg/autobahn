@@ -2,12 +2,12 @@
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
 // Nur für eingetragene Spielkonten: Der Server muss autobahn_is_admin() bestätigen (supabase-admin.sql),
 // sonst öffnet sich nichts. Gäste und alle anderen Konten kommen nicht hinein.
-import { TRAFFIC, kmh, paceKmh } from './config.js?v=20261224004630';
-import { writeSave } from './save.js?v=20261224004630';
-import * as konto from './account.js?v=20261224004630';
-import { CARS } from './garage.js?v=20261224004630';
-import { SHOP_CATS } from './custom.js?v=20261224004630';
-import { earn, adminZero } from './coins.js?v=20261224004630';
+import { TRAFFIC, KURVE, kmh, paceKmh } from './config.js?v=20261224111855';
+import { writeSave } from './save.js?v=20261224111855';
+import * as konto from './account.js?v=20261224111855';
+import { CARS } from './garage.js?v=20261224111855';
+import { SHOP_CATS } from './custom.js?v=20261224111855';
+import { earn, adminZero } from './coins.js?v=20261224111855';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);
@@ -18,7 +18,7 @@ async function hash(pin) {
 export function createAdmin(stage, g) {
   const { save } = g;
   if (!save.admin) save.admin = {};
-  const base = { gapStart: TRAFFIC.gapStart, gapEnd: TRAFFIC.gapEnd, twoCarsStart: TRAFFIC.twoCarsStart, twoCarsEnd: TRAFFIC.twoCarsEnd };
+  const base = { gapStart: TRAFFIC.gapStart, gapEnd: TRAFFIC.gapEnd, twoCarsStart: TRAFFIC.twoCarsStart, twoCarsEnd: TRAFFIC.twoCarsEnd, kGap: KURVE.gapEnd, kTwo: KURVE.twoEnd };
   const A = {
     open: false, timeScale: 1, noPolice: false, photo: false, density: 1,
     orbit: { yaw: 0.6, pitch: 0.28, dist: 7.5 },
@@ -183,6 +183,8 @@ export function createAdmin(stage, g) {
       TRAFFIC.gapEnd = base.gapEnd / A.density;
       TRAFFIC.twoCarsStart = Math.min(0.95, base.twoCarsStart * Math.sqrt(A.density));
       TRAFFIC.twoCarsEnd = Math.min(0.95, base.twoCarsEnd * Math.sqrt(A.density));
+      KURVE.gapEnd = base.kGap / A.density;                 // die Schwierigkeitskurve bestimmt die Dichte ab km 4 mit
+      KURVE.twoEnd = Math.min(0.95, base.kTwo * Math.sqrt(A.density));
     }
   });
 
@@ -231,7 +233,7 @@ export function createAdmin(stage, g) {
       writeSave(save); g.applyPlayerCar(); refresh();
     } else if (a === 'wipe') {
       if (!confirmTap(b, 'Sicher? Nochmal tippen')) return;
-      save.best = 0; save.runs = [];
+      save.best = 0; save.runs = []; save.rekordeAlt = {}; save.rekordJeRegel = {}; save.wochen = {};
       writeSave(save); refresh();
     } else if (a === 'export') {
       const blob = new Blob([JSON.stringify(save, null, 1)], { type: 'application/json' });

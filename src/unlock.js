@@ -1,11 +1,19 @@
 // Freischaltungen (Punkt 50): eine gemeinsame Inszenierung für Auto, Lack, Titel, Rahmen, Banner und Abzeichen.
 // Zeigt nur, was bereits gutgeschrieben und gespeichert ist; die Warteschlange liegt im Spielstand (save.unlockQ),
 // Schliessen, Überspringen oder ein Neustart vergeben nichts erneut. Mehrere Belohnungen werden gebündelt.
-import { framed } from './cosmetics.js?v=20261224004630';
-import { avatarMarkup } from './profile.js?v=20261224004630';
-import { PASS_PAINTS } from './optik.js?v=20261224004630';
-import { writeSave } from './save.js?v=20261224004630';
-import { reducedMotion } from './prefs.js?v=20261224004630';
+import { framed } from './cosmetics.js?v=20261224111855';
+import { avatarMarkup } from './profile.js?v=20261224111855';
+import { PASS_PAINTS } from './optik.js?v=20261224111855';
+import { writeSave } from './save.js?v=20261224111855';
+import { reducedMotion } from './prefs.js?v=20261224111855';
+
+// Gezeigt wird über die gemeinsame Warteschlange im Hauptmenü (meldungen.js): sie meldet sich hier an und ruft zeige()
+let tor = null, instanz = null;
+export const freischaltungen = {
+  anmelden(anstossen) { tor = anstossen; },
+  bereit: () => !!instanz && !instanz.active && instanz.pending() > 0,
+  zeige: () => (instanz ? instanz.zeige() : false),
+};
 
 export const RARITY_COL = { common: '#b9c1cc', rare: '#5ddfff', epic: '#ff2b43', legend: '#ffcc4a' };
 const RARITY_DE = { common: 'Gewöhnlich', rare: 'Selten', epic: 'Episch', legend: 'Legendär' };
@@ -54,21 +62,24 @@ export function createUnlock({ stage, sound, save, onGarage, onProfile }) {
     sound?.play('record', { gain: 0.35 });
   }
   function finish(target) {
-    const shown = new Set(list.map((x) => x.id));
+    const shown = new Set((target ? list.slice(0, idx + 1) : list).map((x) => x.id));
     save.unlockQ = unlockQ(save).filter((x) => !shown.has(x.id));    // gesehen: aus der Warteschlange, nichts wird erneut vergeben
     writeSave(save);
     el.classList.remove('show');
     const e = el; el = null; list = [];
     setTimeout(() => e.remove(), 200);
     if (target && target.kind) (target.kind === 'car' || target.kind === 'paint' ? onGarage : onProfile)?.(target);
+    if (target && tor && unlockQ(save).length) tor();      // der Rest folgt, sobald das Hauptmenü wieder frei ist
   }
-  return {
+  return instanz = {
     get active() { return !!el; },
     /** ausblenden ohne als gesehen zu markieren (z. B. wenn eine Fahrt startet); erscheint später erneut */
     hide() { if (!el) return; const e = el; el = null; list = []; e.remove(); },
     pending: () => unlockQ(save).length,
-    /** zeigt die Warteschlange (gebündelt); nur aufrufen, wenn nichts anderes offen ist */
-    show() {
+    /** anstellen: erscheint, sobald das Hauptmenü frei ist und nichts Wichtigeres wartet */
+    show() { if (!tor) return this.zeige(); if (unlockQ(save).length) tor(); return false; },
+    /** zeigt die Freischaltungen gebündelt (nur aus der Warteschlange) */
+    zeige() {
       if (el || !unlockQ(save).length) return false;
       list = unlockQ(save).slice(0, 12); idx = 0;
       el = document.createElement('div');

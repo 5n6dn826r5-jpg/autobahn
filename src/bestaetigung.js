@@ -6,8 +6,9 @@
 //   Erfolg nur bei bestätigter E-Mail und Registrierungskontext. Keine Auswertung der Token-Inhalte im Browser.
 // – Die Sitzung wird unter dem bisherigen Schlüssel für das Spiel übernommen, aber nie über die Anmeldung einer anderen
 //   Person geschrieben. Der Spielstand (autobahn.save) wird nicht angefasst; den Cloud-Abgleich macht das Spiel wie bisher.
+// – Bei „invalid“ lässt sich eine neue Bestätigungsmail anfordern (Sperrzeit, neutrale Antwort, die Adresse wird nicht gespeichert).
 // – Die Ansicht bekommt nur { kind, verified, signedIn }: keine Tokens, keine E-Mail-Adresse.
-import { SB_URL, KEY, AUTH_KEY, sessionRecord } from './authcore.js?v=20261224004630';
+import { SB_URL, KEY, AUTH_KEY, sessionRecord, resendSignup, resendWait } from './authcore.js?v=20261224111855';
 
 const SEEN = 'autobahn.bestaetigt';   // nur dieser Tab (sessionStorage): Kennung für Neuladen und Zurück, kein Token
 const LIMIT = 15000;                    // ms bis „Prüfung unterbrochen“
@@ -68,6 +69,40 @@ export async function signupResult(ret) {
   return { kind: 'signup', verified: true, signedIn };
 }
 
+// ---------------------------------------------------------------- Bestätigungsmail erneut senden
+const TEXT = {
+  de: { label: 'Noch nicht bestätigt? Lass dir eine neue Mail schicken.', mail: 'E-Mail', go: 'Neue Mail senden', wait: (s) => `Erneut senden in ${s} s`, busy: 'Wird gesendet …',
+    adresse: 'Bitte gib eine gültige E-Mail-Adresse ein.', ok: 'Wenn diese Adresse noch nicht bestätigt ist, ist eine neue Mail unterwegs. Schau auch im Spam-Ordner nach.',
+    warten: 'Die letzte Mail ist gerade erst raus. Bitte warte noch kurz.', viele: 'Zu viele Versuche. Bitte in ein paar Minuten nochmal.', netz: 'Keine Internetverbindung.', fehler: 'Das hat nicht geklappt. Bitte später nochmal versuchen.' },
+  en: { label: 'Not confirmed yet? Get a new email.', mail: 'Email', go: 'Send new email', wait: (s) => `Send again in ${s} s`, busy: 'Sending …',
+    adresse: 'Please enter a valid email address.', ok: 'If this address is not confirmed yet, a new email is on its way. Please check your spam folder too.',
+    warten: 'The last email was only just sent. Please wait a moment.', viele: 'Too many attempts. Please try again in a few minutes.', netz: 'No internet connection.', fehler: 'That didn’t work. Please try again later.' },
+};
+function erneutSenden() {
+  const $ = (id) => document.getElementById(id), form = $('again');
+  if (!form || !form.hidden) return;
+  const mail = $('again-mail'), go = $('again-go'), msg = $('again-msg');
+  let meldung = '', laeuft = false, uhr = 0;
+  const zeigen = () => {
+    const T = TEXT[document.documentElement.lang === 'en' ? 'en' : 'de'], s = resendWait();
+    $('again-label').textContent = T.label; mail.placeholder = T.mail;
+    go.disabled = laeuft || s > 0; go.textContent = laeuft ? T.busy : s ? T.wait(s) : T.go;
+    const m = meldung ? T[meldung] : ''; if (msg.textContent !== m) msg.textContent = m;
+    if (s && !uhr) uhr = setInterval(zeigen, 1000); else if (!s && uhr) { clearInterval(uhr); uhr = 0; }
+  };
+  new MutationObserver(zeigen).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });     // Sprachwechsel oben rechts
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (go.disabled) return;
+    const adresse = mail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) { meldung = 'adresse'; zeigen(); mail.focus(); return; }
+    laeuft = true; meldung = ''; zeigen();
+    meldung = await resendSignup(adresse).catch(() => 'fehler');
+    laeuft = false; zeigen();
+  });
+  form.hidden = false; zeigen();
+}
+
 // ---------------------------------------------------------------- Seite
 const ret = typeof window.hoTakeReturn === 'function' ? window.hoTakeReturn() : { hash: '', search: '' };
 const result = signupResult(ret).catch(() => ({ kind: 'network' }));
@@ -78,5 +113,6 @@ const view = new Promise((ok) => {
 Promise.all([result, view]).then(([r, ui]) => {
   if (!ui) return;
   if (r && r.kind === 'signup' && r.verified === true) ui.show(r.signedIn === true ? 'signed' : 'confirmed');
-  else ui.show(r && r.kind === 'network' ? 'problem' : 'invalid');
+  else if (r && r.kind === 'network') ui.show('problem');
+  else { ui.show('invalid'); erneutSenden(); }
 });

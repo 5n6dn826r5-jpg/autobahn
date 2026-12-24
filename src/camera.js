@@ -1,7 +1,7 @@
 // Verfolgerkamera: schwebt hinter und über dem Auto, folgt seitlich gedämpft,
 // wird bei hohem Tempo etwas weiter und wackelt beim Crash.
 import * as THREE from 'three';
-import { CAMERA } from './config.js?v=20261224004630';
+import { CAMERA } from './config.js?v=20261224111855';
 
 export class ChaseCamera {
   constructor() {
@@ -18,9 +18,12 @@ export class ChaseCamera {
     this.skidTarget = 0;
     this.skidSide = 1;
     this.stable = false;     // Einstellung „Stabilisierte Kamera“: weniger Wackeln und Neigung
+    this.calm = false;       // reduzierte Bewegung: kein Wackeln, Pendeln, Neigen, Schwenken, keine Kamerafahrt
     this.introT = 0; this.introD = 1;   // Kamerafahrt im Hauptmenü: von schräg hinten in die Fahrposition
   }
-  intro(dur = 1.6) { this.introT = this.introD = dur; }
+  intro(dur = 1.6) { this.introT = this.calm ? 0 : dur; this.introD = dur; }
+  /** Anteil des Wackelns, der ankommt */
+  get ruhe() { return this.calm ? 0 : this.stable ? 0.35 : 1; }
   stopIntro() { this.introT = 0; }
 
   resize(aspect) {
@@ -40,13 +43,13 @@ export class ChaseCamera {
   /** Crash: Kamera schwenkt langsam um das Wrack nach vorne, damit man die Schäden sieht */
   updateCrash(dt, car, t) {
     this.t += dt;
-    const k = Math.min(1, t / 2.4);
+    const k = this.calm ? (t < 0.9 ? 0 : 1) : Math.min(1, t / 2.4);        // ruhig: ein Schnitt statt Schwenk
     const e = k * k * (3 - 2 * k);
     const ang = e * 2.35;                       // 0 = hinten, ~135° = vorne rechts
     const dist = CAMERA.back + 0.4 - e * 1.2;
     const h = CAMERA.height - e * 2.2;
     this.trauma = Math.max(0, this.trauma - dt * 1.4);
-    const s2 = this.trauma * this.trauma * (this.stable ? 0.35 : 1);
+    const s2 = this.trauma * this.trauma * this.ruhe;
     const n = (f, o) => Math.sin(this.t * f + o) * 0.6 + Math.sin(this.t * f * 2.3 + o * 1.7) * 0.4;
     const cx = car.x, cz = car.z || 0;
     this.cam.position.set(cx + Math.sin(ang) * dist + s2 * 0.8 * n(37, 0.3), h + s2 * 0.5 * n(41, 1.1), cz + Math.cos(ang) * dist);
@@ -83,11 +86,11 @@ export class ChaseCamera {
     // im Tunnel nie über die Decke (tunnelK 0 draußen … 1 drinnen, wird von außen gesetzt)
     if (this.tunnelK > 0) height = Math.min(height, height + (this.tunnelCeil - height) * this.tunnelK);
     // dezente Bewegung: etwas zur Seite, langsames Pendeln
-    const kx = kf * (this.skidSide * 1.5 + Math.sin(this.t * 1.3) * 0.35);
+    const kx = kf * (this.skidSide * 1.5 + (this.calm ? 0 : Math.sin(this.t * 1.3) * 0.35));
 
     // Wackeln (trauma² für natürliches Abklingen)
     this.trauma = Math.max(0, this.trauma - dt * 1.4);
-    const s = this.trauma * this.trauma * (this.stable ? 0.35 : 1);
+    const s = this.trauma * this.trauma * this.ruhe;
     const n = (f, o) => Math.sin(this.t * f + o) * 0.6 + Math.sin(this.t * f * 2.3 + o * 1.7) * 0.4;
     const sx = s * 0.9 * n(37, 0.3);
     const sy = s * 0.6 * n(41, 1.1);
@@ -103,6 +106,6 @@ export class ChaseCamera {
     }
     this.cam.lookAt(this.look);
     // leichte Neigung beim Spurwechsel (stabilisiert: keine Neigung)
-    if (!this.stable) this.cam.rotation.z += (playerX * CAMERA.followX - this.x) * -0.012 + s * 0.04 * n(29, 2.0);
+    if (!this.stable && !this.calm) this.cam.rotation.z += (playerX * CAMERA.followX - this.x) * -0.012 + s * 0.04 * n(29, 2.0);
   }
 }

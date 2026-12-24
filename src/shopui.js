@@ -1,13 +1,18 @@
 // Shop im Spiel: Reiter „Münzen“ (Diamanten tauschen), „Diamanten“ (Pakete), „Nitro“ (Kanister für Münzen), „Battle Pass“
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261224004630';
-import { passOf } from './pass.js?v=20261224004630';
-import { REWARDS, PASS } from './pass-config.js?v=20261224004630';
-import * as acc from './account.js?v=20261224004630';
-import { ADS, NITRO } from './config.js?v=20261224004630';
-import { freeToday, countAd } from './ads.js?v=20261224004630';
-import { writeSave } from './save.js?v=20261224004630';
-import { earn, spend } from './coins.js?v=20261224004630';
+import * as S from './shop.js?v=20261224111855';
+import { passOf, rewardText } from './pass.js?v=20261224111855';
+import { REWARDS, PASS } from './pass-config.js?v=20261224111855';
+import * as acc from './account.js?v=20261224111855';
+import { ADS, NITRO } from './config.js?v=20261224111855';
+import { freeToday, countAd } from './ads.js?v=20261224111855';
+import { writeSave } from './save.js?v=20261224111855';
+import { earn } from './coins.js?v=20261224111855';
+import { NITRO_PREIS } from './preise.js?v=20261224111855';
+import { zahle } from './kauf.js?v=20261224111855';
+import { vehicleInfo } from './marken.js?v=20261224111855';
+import { BANNERS, FRAMES } from './cosmetics.js?v=20261224111855';
+import { reduced } from './passfx.js?v=20261224111855';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {
@@ -111,11 +116,12 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
         else { const p = passOf(save); p.boosts.xp = (p.boosts.xp || 0) + z.n; }
         writeSave(save); refreshAll();
         const seg = 360 / W.length, jitter = (Math.random() - 0.5) * seg * 0.6;
-        disc.style.transition = 'transform 4.2s cubic-bezier(.12,.7,.08,1)';
+        const ruhig = reduced();             // reduzierte Bewegung: Feld steht sofort, ohne Drehung
+        disc.style.transition = ruhig ? 'none' : 'transform 4.2s cubic-bezier(.12,.7,.08,1)';
         disc.style.transform = `rotate(${5 * 360 - (i + 0.5) * seg + jitter}deg)`;
         msg.textContent = 'Das Rad dreht …';
         sound.play('tap', { gain: 0.4 });
-        setTimeout(() => { msg.innerHTML = `Gewonnen: <b>${prizeTxt(z)}</b>${z.t === 'xpboost' ? ' – im Battle Pass unter Boosts aktivieren.' : ''}`; sound.play('coins'); btn.hidden = true; rerender(); }, 4300);
+        setTimeout(() => { msg.innerHTML = `Gewonnen: <b>${prizeTxt(z)}</b>${z.t === 'xpboost' ? ' – im Battle Pass unter Boosts aktivieren.' : ''}`; sound.play('coins'); btn.hidden = true; rerender(); }, ruhig ? 300 : 4300);
       });
     });
   }
@@ -130,13 +136,14 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
   function msgOf(err, r = {}) {
     return ({
       auth: 'Bitte melde dich mit deinem Spielkonto an.',
-      offline: 'Keine Verbindung zum Shop. Es wurde nichts gebucht.',
+      offline: r.unklar ? 'Die Antwort vom Shop fehlt. Wir prüfen, ob gebucht wurde. Es wird nie doppelt gebucht.' : 'Keine Verbindung zum Shop. Es wurde nichts gebucht.',
       server: 'Der Shop ist auf dem Server noch nicht eingerichtet.',
       funds: `Dir fehlen ${fmt(r.missing || 0)} Diamanten.`,
       changed: 'Preis oder Angebot hat sich geändert. Es wurde nichts gebucht – bitte neu prüfen.',
       season: 'Die Saison hat gewechselt oder ist beendet. Es wurde nichts gebucht.',
       max: 'Du hast die letzte Stufe schon erreicht.',
       range: 'So viele Stufen sind nicht mehr übrig. Es wurde nichts gebucht.',
+      level: 'Dein Pass-Stand ist noch nicht abgeglichen. Es wurde nichts gebucht. Warte kurz und versuch es noch einmal.',
       cancel: 'Kauf abgebrochen. Es wurde nichts abgebucht.',
       pending: 'Die Zahlung wird noch geprüft. Die Diamanten kommen, sobald sie bestätigt ist.',
       closed: 'Käufe sind noch nicht freigeschaltet.',
@@ -144,7 +151,7 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       platform: 'Käufe sind hier nicht möglich.',
       store: 'Der Store hat den Kauf nicht abgeschlossen.',
       owned: 'Du hast den Premium-Pass schon.',
-      player: 'Dein Online-Profil fehlt noch. Öffne einmal die Bestenliste, dann klappt es.',
+      player: 'Dein Fahrerprofil ist online noch nicht angemeldet. Es wurde nichts gebucht. Starte das Spiel mit Internet neu und versuche es noch einmal.',
       profil: 'Leg zuerst ein Fahrerprofil mit Namen an. Der Premium-Pass gehört zu deinem Profil. Es wurde nichts gebucht.',
       off: 'Der Premium-Pass ist gerade nicht im Shop.',
       verify: 'Der Kauf konnte noch nicht bestätigt werden. Er wird beim nächsten Start erneut geprüft.',
@@ -164,8 +171,10 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
     const guest = !acc.user();
     const pend = (st.orders || []).filter((o) => o.status === 'pending' && Date.now() - Date.parse(o.at) < 86400000);
     const needAcc = tab !== 'nitro';
-    return `${guest && needAcc ? `<button class="carbtn wide dlogin" data-login>Anmelden</button><p class="dnote">Diamanten gehören zu deinem Spielkonto. Melde dich an, um sie zu kaufen oder auszugeben.</p>` : ''}
-      ${needAcc && (st.status === 'offline' || st.status === 'server') ? `<p class="dnote warn">${msgOf(st.status)}</p>` : ''}
+    const weg = needAcc && (st.status === 'offline' || st.status === 'server');
+    return `${guest && needAcc ? `<div class="dacc"><p><b>Diamanten brauchen ein Spielkonto</b><small>Melde dich an, um sie zu kaufen oder auszugeben.</small></p><button class="carbtn go dlogin" data-login>Anmelden</button></div>` : ''}
+      ${weg ? `<div class="dacc warn" role="status"><p><b>Shop nicht erreichbar</b><small>${msgOf(st.status)}</small></p><button class="carbtn" data-retry>Erneut versuchen</button></div>` : ''}
+      ${needAcc && !guest && st.status === 'loading' && st.diamonds == null ? '<p class="dnote" role="status">Guthaben wird geladen …</p>' : ''}
       ${pend.length ? `<p class="dnote">${svg('clock', 16)} Zahlung wird geprüft (${pend.length}). Die Diamanten erscheinen nach der Bestätigung.</p>` : ''}
       ${note ? `<p class="dnote ok">${note}</p>` : ''}`;
   }
@@ -174,40 +183,48 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
     if (tab === 'kaufen') return `<div class="shhero cyan"><small>${S.PLATFORM === 'web' ? 'Webshop' : 'Store'}</small><h2>Diamanten<span>.</span></h2>${art(10, 'big')}</div>`;
     if (tab === 'nitro') return '<div class="shhero blue"><small>Boost</small><h2>Nitro<span>.</span></h2><p>Ein Vorrat für alle Autos</p></div>';
     const si = S.catalog().season, no = String((si && si.id) || 'S1').replace(/\D/g, '').padStart(2, '0');
-    return `<div class="shhero purple"><small>Saison ${no}</small><h2>Midnight<br>Run<span>.</span></h2></div>`;
+    const w = String(PASS.name || 'Battle Pass').split(' ');
+    return `<div class="shhero purple"><small>Saison ${no}</small><h2>${esc(w[0])}${w.length > 1 ? `<br>${esc(w.slice(1).join(' '))}` : ''}<span>.</span></h2></div>`;
   }
   function exchangeHTML() {
-    const have = S.diamonds(), on = !!acc.user();
-    return `<h3 class="shh">Tausch wählen</h3><div class="shrows">${S.catalog().exchange.map((e) => `<button type="button" class="shrow" data-ex="${e.id}" ${on ? '' : 'disabled'}
-        aria-label="${fmt(e.coins)} Münzen für ${fmt(e.diamonds)} Diamanten${have >= e.diamonds ? '' : ' – zu wenig Diamanten'}">${art(0)}<span class="shgrow">${fmt(e.coins)} Münzen</span><span class="shtag">${amt(10, e.diamonds)}</span></button>`).join('')}</div>
+    const have = S.diamonds(), on = !!acc.user(), liste = S.catalog().exchange;
+    if (!liste.length) return leer('Gerade gibt es keine Tauschangebote.');
+    // Mengenvorteil gegenüber dem kleinsten Tausch, abgerundet – nichts Festes, nur was die Zahlen hergeben
+    const klein = liste.reduce((a, b) => (b.diamonds < a.diamonds ? b : a)), kurs = (e) => e.coins / e.diamonds;
+    const mehr = (e) => Math.floor((kurs(e) / kurs(klein) - 1) * 100 + 1e-9);
+    return `<h3 class="shh">Tausch wählen</h3><div class="shrows">${liste.map((e) => `<button type="button" class="shrow" data-ex="${e.id}" ${on ? '' : 'disabled'}
+        aria-label="${fmt(e.coins)} Münzen für ${fmt(e.diamonds)} Diamanten${have >= e.diamonds ? '' : ' – zu wenig Diamanten'}">${art(0)}<span class="shgrow">${fmt(e.coins)} Münzen${mehr(e) > 0 ? `<small>${mehr(e)} % mehr Münzen je Diamant</small>` : ''}</span><span class="shtag">${amt(10, e.diamonds)}</span></button>`).join('')}</div>
       <p class="shnote">${svg('info', 16)}Du bezahlst mit Diamanten aus deinem Guthaben – kein Echtgeld, kein Rücktausch.</p>`;
   }
+  const leer = (t) => `<p class="dnote" role="status">${t}</p>`;
   function buyHTML() {
     const bs = S.buyState(), packs = S.catalog().items.filter((i) => i.kind === 'diamonds'), best = S.bestValue();
+    if (!packs.length) return leer('Gerade gibt es keine Diamantpakete.');
     const rows = packs.map((p) => {
       const pr = S.priceOf(p);
       const on = bs.ok && (pr || bs.via === 'web');
       const label = !bs.ok ? (bs.why === 'closed' ? 'Noch nicht freigeschaltet' : 'Nicht verfügbar')
         : bs.via === 'web' ? 'Im Webshop kaufen' : pr ? 'Kaufen' : 'Preis lädt …';
       return `<button type="button" class="shrow" data-buy="${p.id}" ${on ? '' : 'disabled'} aria-label="Diamantpaket ${esc(p.name)}, ${fmt(p.diamonds)} Diamanten, ${pr ? esc(pr.text) : 'Preis nicht verfügbar'} – ${label}">
-          ${art(10)}<span class="shgrow">${esc(p.name)}<small>${fmt(p.diamonds)} Diamanten${on ? '' : ` · ${label}`}${best === p.id && bs.ok ? ' · Bester Stückpreis' : ''}</small></span>
+          ${art(10)}<span class="shgrow">${fmt(p.diamonds)} Diamanten<small>Paket ${esc(p.name)}${pr && pr.value > 0 && S.PLATFORM === 'web' ? ` · ${S.euro(Math.round(pr.value * 10000 / p.diamonds)).replace(/\s/g, '\u00a0')}\u00a0je\u00a0100` : ''}${best === p.id ? ' · bester Stückpreis' : ''}</small></span>
           <span class="shtag">${pr ? esc(pr.text) : '–'}${on ? svg('right', 14) : ''}</span></button>`;
     }).join('');
     const info = S.PLATFORM === 'web'
       ? 'Kauf mit echtem Geld im Webshop auf highwayoverdose.com. Die Diamanten erscheinen danach automatisch im Spiel.'
       : 'Kauf mit echtem Geld über deinen Store. Es gilt der dort angezeigte Preis.';
-    return `<h3 class="shh">Pakete</h3><div class="shrows">${rows}</div>
-      <p class="shnote">${svg('cart', 16)}${info}${bs.test ? ' <b class="dtest">Testmodus · keine echte Zahlung</b>' : ''}</p>
+    return `<h3 class="shh">Pakete</h3>${bs.ok ? '' : `<p class="dnote">${msgOf(bs.why)}</p>`}${bs.test ? '<p class="dnote test"><b class="dtest">Testmodus</b> Es wird kein echtes Geld abgebucht.</p>' : ''}<div class="shrows">${rows}</div>
+      <p class="shnote">${svg('cart', 16)}${info}</p>
       <p class="dfine">Diamanten verfallen nicht, auch nicht beim Saisonwechsel. Keine Auszahlung, kein Rücktausch, kein Handel zwischen Spielern.</p>`;
   }
   function passHTML() {
     const { lvl, left, offers } = S.skipOffers();
-    const on = !!acc.user();
+    const on = !!acc.user(), eins = offers.find((o) => o.tiers === 1);
+    const spar = (o) => (eins && o.tiers > 1 ? Math.floor((1 - o.cost / (o.tiers * eins.cost)) * 100 + 1e-9) : 0);
     let body;
     if (!S.seasonActive()) body = '<p class="dnote">Gerade läuft keine Saison. Stufen können nicht gekauft werden.</p>';
     else if (left <= 0) body = '<p class="dnote">Du hast die letzte Stufe erreicht.</p>';
     else body = `<div class="shrows">${offers.map((o) => `<button type="button" class="shrow" data-skip="${o.tiers}" data-cost="${o.cost}" ${on ? '' : 'disabled'}>
-          <span class="shgrow">${o.end ? 'Bis zum Ende' : `${o.tiers} ${o.tiers === 1 ? 'Stufe' : 'Stufen'}`}<small>Stufe ${lvl} → ${lvl + o.tiers}</small></span>
+          <span class="shgrow">${o.end ? 'Bis zum Ende' : `${o.tiers} ${o.tiers === 1 ? 'Stufe' : 'Stufen'}`}<small>Stufe ${lvl} auf ${lvl + o.tiers}${spar(o) > 0 ? ` · je Stufe ${spar(o)} % günstiger` : ''}</small></span>
           <span class="shtag">${amt(10, o.cost)}</span></button>`).join('')}</div>`;
     const pi = S.premiumItem(), hasPrem = (save.pass && save.pass.premium) === (S.catalog().season && S.catalog().season.id);
     const prem = pi && S.seasonActive() ? (hasPrem
@@ -218,8 +235,8 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
   }
   // ---------------------------------------------------------------- Nitro (Münzen, gemeinsamer Vorrat save.nitro)
   const NITRO_MAX = 999;                         // Obergrenze des Spielstands (save.js)
-  const nitroOffers = () => [{ n: 1, price: NITRO.price }, { n: NITRO.pack, price: NITRO.packPrice }];
-  const nitroSaving = () => Math.round((1 - NITRO.packPrice / (NITRO.pack * NITRO.price)) * 100);
+  const nitroOffers = () => [{ n: 1, price: NITRO_PREIS.einzeln }, { n: NITRO_PREIS.pack, price: NITRO_PREIS.packPreis }];
+  const nitroSaving = () => Math.floor((1 - NITRO_PREIS.packPreis / (NITRO_PREIS.pack * NITRO_PREIS.einzeln)) * 100);
   const bottles = (n) => (n === 1 ? art(7) : `<span class="shbundle">${art(7).repeat(5)}</span>`);
   function nitroHTML() {
     const sm = NITRO.scoreMult, smTxt = sm === 2 ? 'Doppelte Punkte' : `${String(sm).replace('.', ',')}-fache Punkte`;
@@ -260,13 +277,13 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
   }
   const line = (label, k, from, to) => `<div class="shline"><span>${label}</span><b>${art(k)}${fmt(from)}${svg('right', 13)}<em>${fmt(to)}</em></b></div>`;
   /** Bestätigung von unten: Anzahl, Nitro und Münzen vorher/nachher; nichts wird gebucht, bevor „Kaufen“ gedrückt ist */
-  function nitroSheet(i) {
+  function nitroSheet(i, hinweis = '') {
     const o = nitroOffers()[i]; if (!o) return;
     const have = Math.max(0, save.nitro || 0), coins = Math.max(0, Math.round(save.coins || 0));
     if (have + o.n > NITRO_MAX) {
       const free = Math.max(0, NITRO_MAX - have);
       sheet('Nicht genug Platz', `<div class="shpile">${bottles(o.n)}</div><h2 class="shbig">+${o.n} Kanister</h2>
-        <p class="shp2">Dein Vorrat fasst höchstens ${fmt(NITRO_MAX)} Kanister. Du hast schon ${fmt(have)}${free ? `, es passen nur noch ${free} dazu` : ''}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.</p>
+        <p class="shp2">Dein Vorrat fasst höchstens ${fmt(NITRO_MAX)} Kanister. Du hast schon ${fmt(have)}${free ? `, es ${free === 1 ? 'passt' : 'passen'} nur noch ${free} dazu` : ''}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.</p>
         <button type="button" class="shcta gray" data-sx>Zurück</button>`);
       return;
     }
@@ -278,19 +295,19 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       return;
     }
     sheet('Nitro kaufen', `<div class="shpile">${bottles(o.n)}</div><h2 class="shbig">+${o.n} Kanister</h2>
-      ${line('Nitro', 7, have, have + o.n)}${line('Münzen', 6, coins, coins - o.price)}<p class="derr" role="status"></p>
+      ${line('Nitro', 7, have, have + o.n)}${line('Münzen', 6, coins, coins - o.price)}<p class="derr" role="status">${hinweis}</p>
       <button type="button" class="shcta" data-buynitro>Kaufen für ${amt(6, o.price)}</button><button type="button" class="shcta gray" data-sx>Abbrechen</button>`,
-    (sh) => sh.querySelector('[data-buynitro]').addEventListener('click', (e) => buyNitro(i, e.currentTarget)));
+    (sh) => sh.querySelector('[data-buynitro]').addEventListener('click', (e) => buyNitro(i, e.currentTarget, o.price)));
   }
-  function buyNitro(i, btn) {
+  function buyNitro(i, btn, gezeigt) {
     if (busy) return;
     busy = true;
     if (btn) btn.disabled = true;
     const o = nitroOffers()[i], have = Math.max(0, save.nitro || 0);
     // direkt vor dem Abbuchen erneut prüfen: Platz und Münzen – sonst nichts buchen
     if (!o || have + o.n > NITRO_MAX || (save.coins || 0) < o.price) { busy = false; nitroSheet(i); return; }
-    spend(save, o.price, `nitro:${o.n}`);
-    save.stats.coinsSpent = (save.stats.coinsSpent || 0) + o.price;
+    const r = zahle(save, `nitro:${o.n}`, gezeigt);
+    if (!r.ok) { busy = false; nitroSheet(i, r.err === 'preis' ? 'Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.' : r.err === 'version' ? 'Es gibt neue Preise. Bitte lade das Spiel neu.' : ''); return; }
     save.nitro = have + o.n;
     writeSave(save);
     sound.play('coins');
@@ -313,6 +330,8 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       root.querySelectorAll('[data-dt]').forEach((b) => b.addEventListener('click', () => { if (tab === b.dataset.dt) return; tab = b.dataset.dt; note = ''; sound.play('tap', { gain: 0.35 }); rerender(true); }));
       const lg = root.querySelector('[data-login]');
       if (lg) lg.addEventListener('click', () => accountDialog('login'));
+      const rt = root.querySelector('[data-retry]');
+      if (rt) rt.addEventListener('click', async () => { rt.disabled = true; rt.textContent = 'Lädt …'; await S.loadCatalog().catch(() => {}); await S.refresh().catch(() => {}); rerender(); });
       root.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => confirmBuy(S.catalog().items.find((i) => i.id === b.dataset.buy))));
       root.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => confirmExchange(S.catalog().exchange.find((e) => e.id === b.dataset.ex))));
       root.querySelectorAll('[data-nitro]').forEach((b) => b.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); nitroSheet(Number(b.dataset.nitro)); }));
@@ -334,7 +353,7 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
     const have = S.diamonds();
     return `<dl><dt>Kosten</dt><dd>${dia(cost)}</dd><dt>Dein Guthaben</dt><dd>${dia(have)}</dd></dl>
       <p class="tuinfo"><b>Dir fehlen ${dia(cost - have)}.</b></p>
-      <button class="carbtn wide go" data-topacks>Zu den Diamant-Paketen</button><button class="carbtn wide" data-close>Abbrechen</button>`;
+      <button class="carbtn wide go" data-topacks>Zu den Diamantpaketen</button><button class="carbtn wide" data-close>Abbrechen</button>`;
   }
   function bindShort(m) {
     const t = m.querySelector('[data-topacks]');
@@ -348,7 +367,9 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
     if (btn) btn.textContent = 'Wird gebucht …';
     const r = await fn();
     busy = false;
-    if (r.ok) { closeModal(); note = done(r); sound.play('coins', { gain: 0.7 }); refreshAll(); rerender(); return; }
+    const da = m.contains(btn) && m.closest('#modal')?.classList.contains('show');      // Fenster inzwischen zu: Ergebnis auf der Shopseite zeigen
+    if (!r.ok && !da) { note = msgOf(r.err, r); if (/^(changed|season|range|max)$/.test(r.err)) await S.loadCatalog(); refreshAll(); rerender(); return; }
+    if (r.ok) { if (da) closeModal(); note = done(r); sound.play('coins', { gain: 0.7 }); refreshAll(); rerender(); return; }
     const box = m.querySelector('.derr');
     if (box) box.textContent = msgOf(r.err, r);
     m.querySelectorAll('button').forEach((b) => { b.disabled = false; });
@@ -382,12 +403,13 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
       const [f, p] = REWARDS[t - 1];
       rw.push(`<li><b>${t}</b><span>${esc(rewardName(f))}</span><span class="${prem ? '' : 'lk'}">${prem ? '' : svg('lock', 12)}${esc(rewardName(p))}</span></li>`);
     }
-    if (have < cost) { modal(`<div class="gift dconf steps"><h3>Stufen überspringen</h3><p>Stufe ${lvl} ${svg('right', 14)} Stufe ${to}</p>${shortHTML(cost)}</div>`, bindShort); return; }
+    const liste = `<p class="dsub">Diese Belohnungen werden abholbar${prem ? '' : ' (Premium nur mit Premium-Pass)'}:</p>
+        <ul class="drw"><li class="h"><b>Stufe</b><span>Gratis</span><span>Premium</span></li>${rw.join('')}</ul>`;
+    if (have < cost) { modal(`<div class="gift dconf steps"><h3>Stufen überspringen</h3><dl><dt>Aktuelle Stufe</dt><dd>${lvl}</dd><dt>Zielstufe</dt><dd>${to}</dd></dl>${liste}${shortHTML(cost)}</div>`, bindShort); return; }
     modal(`<div class="gift dconf steps"><h3>Stufen überspringen</h3>
         <dl><dt>Aktuelle Stufe</dt><dd>${lvl}</dd><dt>Zielstufe</dt><dd>${to}</dd><dt>Preis</dt><dd>${dia(cost)}</dd>
           <dt>Diamanten danach</dt><dd>${dia(have - cost)}</dd></dl>
-        <p class="dsub">Diese Belohnungen werden abholbar${prem ? '' : ' (Premium nur mit Premium-Pass)'}:</p>
-        <ul class="drw"><li class="h"><b>Stufe</b><span>Gratis</span><span>Premium</span></li>${rw.join('')}</ul>
+        ${liste}
         <p class="dfine">Dein Fortschritt innerhalb der Stufe bleibt erhalten. Fahrerlevel und Bestenliste ändern sich nicht.</p><p class="derr" role="status"></p>
         <button class="carbtn buy wide" data-ok>${gem(16)} ${fmt(cost)} Diamanten ausgeben</button><button class="carbtn wide" data-close>Abbrechen</button></div>`,
     (m) => m.querySelector('[data-ok]').addEventListener('click', () => {
@@ -405,13 +427,14 @@ export function createShopUI({ save, modal, closeModal, svg, esc, fmt, crTxt, so
         <dl><dt>Premium-Pass</dt><dd>Diese Saison</dd><dt>Saison</dt><dd>${esc((S.catalog().season && S.catalog().season.id) || '')}</dd><dt>Preis</dt><dd>${dia(cost)}</dd><dt>Diamanten danach</dt><dd>${dia(have - cost)}</dd></dl>
         <p class="dfine">Schaltet die Premium-Reihe dieser Saison frei, auch für schon erreichte Stufen. Gilt nur für die laufende Saison.</p><p class="derr" role="status"></p>
         <button class="carbtn buy wide" data-ok>${gem(16)} ${fmt(cost)} Diamanten ausgeben</button><button class="carbtn wide" data-close>Abbrechen</button></div>`,
-    (m) => m.querySelector('[data-ok]').addEventListener('click', () => run(m, () => S.buyPremium(), () => 'Premium-Pass freigeschaltet. Hol dir deine Premium-Belohnungen im Battle Pass.')));
+    (m) => m.querySelector('[data-ok]').addEventListener('click', () => run(m, () => S.buyPremium(cost), () => 'Premium-Pass freigeschaltet. Hol dir deine Premium-Belohnungen im Battle Pass.')));
   }
   function rewardName(r) {
     if (!r) return '';
     if (r.t === 'multi') return r.list.map(rewardName).join(' + ');
-    return r.t === 'cr' ? `${r.n.toLocaleString('de-DE')} Münzen` : r.t === 'car' ? 'Auto' : r.t === 'boost' ? 'Boost' : r.t === 'title' ? 'Titel'
-      : r.t === 'banner' ? 'Banner' : r.t === 'frame' ? 'Rahmen' : r.name || 'Belohnung';
+    const aus = (l, art) => { const x = l.find((b) => b.key === r.k); return x ? `${art} „${x.name}“` : art; };
+    return r.t === 'cr' ? `${fmt(r.n)} Münzen` : r.t === 'car' ? vehicleInfo(r.k).name
+      : r.t === 'banner' ? aus(BANNERS, 'Banner') : r.t === 'frame' ? aus(FRAMES, 'Rahmen') : r.name || rewardText(r) || 'Belohnung';
   }
 
   function confirmBuy(item) {

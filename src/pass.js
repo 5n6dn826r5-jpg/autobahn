@@ -1,9 +1,9 @@
 // Battle Pass: Saison, XP, Stufen, Belohnungen, Missionen und Boosts. Zahlen in pass-config.js.
 // Spielstand: save.pass (neuer Schlüssel im Spielstand, alte Spielstände bekommen ihn beim Laden).
-import { PASS, REWARDS, DAILY, WEEKLY, BOOSTS, TITLES } from './pass-config.js?v=20261224004630';
-import { EVENTS } from './config.js?v=20261224004630';
-import { rpc } from './online.js?v=20261224004630';
-import { earn } from './coins.js?v=20261224004630';
+import { PASS, REWARDS, SAISONS, saisonConfig, BOOSTS, TITLES } from './pass-config.js?v=20261224111855';
+import { EVENTS } from './config.js?v=20261224111855';
+import { rpc } from './online.js?v=20261224111855';
+import { earn } from './coins.js?v=20261224111855';
 
 const DAY = 86400000;
 let season = null;                // { id, start (ms), end (ms) } – vom Server oder Fallback
@@ -44,16 +44,43 @@ export function passOf(save) {
   }
   if (!p || typeof p !== 'object' || p.key !== key) {
     const keep = p && typeof p === 'object' ? p : {};
+    const rest = (o) => ({ xp: 0, cr: 0, puffer: 0, start: 0, chance: 0, ...(o && typeof o === 'object' ? o : {}) });   // erspielte Boosts bleiben
     p = save.pass = {
       key, xp: 0, claimed: { f: [], p: [] }, bonus: 0,
       premium: keep.premium || null,                      // Premium gilt je Saison-ID (bleibt bei einem Neustart erhalten)
-      boosts: { xp: 0, cr: 0, puffer: 0, start: 0, chance: 0 }, active: { xp: 0, cr: 0, puffer: 0, start: 0, chance: 0 },
+      boosts: rest(keep.boosts), active: rest(keep.active),
       titles: Array.isArray(keep.titles) ? keep.titles : [], soon: Array.isArray(keep.soon) ? keep.soon : [],
       missions: null,
     };
+    if (typeof keep.key === 'string' && keep.xp > 0) nachreichen(save, keep);
   }
   p.claimed ||= { f: [], p: [] }; p.boosts ||= {}; p.active ||= {};
   return p;
+}
+/** Saisonwechsel: erreichte, aber nicht abgeholte Belohnungen der alten Saison gehen nicht verloren (jede genau einmal) */
+function nachreichen(save, alt) {
+  const id = alt.key.split('@')[0], lv = levelOf(alt.xp).lvl, texte = [], posten = [];
+  const da = { f: (alt.claimed && alt.claimed.f) || [], p: (alt.claimed && alt.claimed.p) || [] };
+  for (const track of alt.premium === id ? ['f', 'p'] : ['f']) {
+    for (let t = 1; t <= lv; t++) if (!da[track].includes(t)) { const r = REWARDS[t - 1][track === 'f' ? 0 : 1]; for (const x of einzeln(r)) posten.push({ ...x, stufe: t, spur: track, neu: !vorhanden(save, x) }); give(save, r, null, `pass:${id}:${t}:${track}`); texte.push(rewardText(r)); }
+  }
+  for (let n = (alt.bonus || 0) + 1; n <= Math.floor((alt.xp - totalXp()) / PASS.bonusEvery); n++) { earn(save, 'pass', PASS.bonusCr, `pass:${id}:bonus:${n}`); texte.push(`${PASS.bonusCr.toLocaleString('de-DE')} Münzen`); posten.push({ t: 'cr', n: PASS.bonusCr }); }
+  if (texte.length) save.pass.nachgereicht = { saison: id, liste: texte.slice(0, 120), posten };   // zum Anzeigen (nimmNachgereicht)
+}
+const einzeln = (r) => (r.t === 'multi' ? r.list.flatMap(einzeln) : [r]);
+/** gehört die Belohnung schon dem Spieler? Dann wird sie nicht noch einmal gefeiert */
+function vorhanden(save, r) {
+  if (r.t === 'car') return save.cars.owned.includes(r.k);
+  if (r.t === 'banner' || r.t === 'frame') return !!(save.cosmetics && save.cosmetics.gifts || []).includes(`${r.t}:${r.k}`);
+  if (r.t === 'title') return ((save.pass && save.pass.titles) || []).includes(r.k);
+  return false;
+}
+/** nachgereichte Belohnungen genau einmal zum Anzeigen entnehmen: { saison, liste, posten: [{ t, k, n, name, stufe, spur, neu }] } oder null. Speichern macht der Aufrufer */
+export function nimmNachgereicht(save) {
+  const n = save.pass && save.pass.nachgereicht;
+  if (!n) return null;
+  delete save.pass.nachgereicht;
+  return Array.isArray(n.liste) && n.liste.length ? { ...n, posten: Array.isArray(n.posten) ? n.posten : [] } : null;
 }
 export const isPremium = (save) => passOf(save).premium === seasonInfo().id;
 
@@ -83,20 +110,21 @@ export function claim(save, tier, track, apply) {
   if (track === 'p' && !isPremium(save)) return null;
   const r = REWARDS[tier - 1][track === 'f' ? 0 : 1];
   p.claimed[track].push(tier);
-  give(save, r, apply);
+  give(save, r, apply, `pass:${seasonInfo().id}:${tier}:${track}`);
   return r;
 }
 export function claimBonus(save) {
   const n = bonusOpen(save);
   if (!n) return 0;
-  passOf(save).bonus += n;
-  earn(save, 'pass', n * PASS.bonusCr, 'bonus');
+  const p = passOf(save);
+  for (let i = 0; i < n; i++) { p.bonus += 1; earn(save, 'pass', PASS.bonusCr, `pass:${seasonInfo().id}:bonus:${p.bonus}`); }   // je Kiste eine Buchung (Servergrenze 50.000 je Buchung)
   return n * PASS.bonusCr;
 }
-function give(save, r, apply) {
+/** ref: Beleg für die Münzbuchung, je Saison, Stufe und Spur eindeutig */
+function give(save, r, apply, ref) {
   const p = passOf(save);
-  if (r.t === 'multi') { for (const x of r.list) give(save, x, apply); return; }
-  if (r.t === 'cr') earn(save, 'pass', r.n, 'stufe');
+  if (r.t === 'multi') { for (const x of r.list) give(save, x, apply, ref); return; }
+  if (r.t === 'cr') earn(save, 'pass', r.n, ref);
   else if (r.t === 'car') { if (!save.cars.owned.includes(r.k)) save.cars.owned.push(r.k); }
   else if (r.t === 'banner' || r.t === 'frame') { save.cosmetics ||= { banner: 'asphalt', frame: 'schlicht', gifts: [] }; const id = `${r.t}:${r.k}`; if (!save.cosmetics.gifts.includes(id)) save.cosmetics.gifts.push(id); }
   else if (r.t === 'title') { if (!p.titles.includes(r.k)) p.titles.push(r.k); }
@@ -113,27 +141,42 @@ export function claimable(save) {
 }
 
 // ---------------------------------------------------------------- Missionen
-const evOk = (save, ev) => !ev || (save.career?.meters || 0) >= EVENTS.list[ev].unlockKm * 1000;
-function pick(pool, n, save, exclude = []) {
-  const ok = pool.filter((m) => evOk(save, m.ev) && !exclude.includes(m.id));
-  const out = [];
-  while (out.length < n && ok.length) out.push(ok.splice(Math.floor(Math.random() * ok.length), 1)[0]);
-  return out.map((m) => ({ id: m.id, prog: 0, done: false }));
+const evOk = (save, ev) => !ev || (EVENTS.list[ev] && (save.career?.meters || 0) >= EVENTS.list[ev].unlockKm * 1000);
+const machbar = (save, m) => evOk(save, m.ev) && (!m.best || (save.career?.bestRunMeters || 0) >= m.best * 1000)
+  && (!m.vmax || (save.stats?.topSpeed || 0) >= m.vmax) && (!m.duell || (save.career?.matches1v1 || 0) > 0);
+/** n Missionen ziehen; weg: Kennungen, die nicht kommen sollen, belegt: schon vergebene Messgrößen (nur mit Abwechslung) */
+function pick(pool, n, save, { weg = [], abwechslung = false, belegt = [] } = {}) {
+  let ok = pool.filter((m) => machbar(save, m) && !weg.includes(m.id));
+  const out = [], da = new Set(belegt);
+  while (out.length < n) {
+    const wahl = abwechslung ? ok.filter((m) => !da.has(m.m)) : ok;
+    if (!wahl.length) break;
+    const m = wahl[Math.floor(Math.random() * wahl.length)];
+    out.push(m); da.add(m.m); ok = ok.filter((x) => x !== m);
+  }
+  // Ziel, Text und XP stehen in der Mission: eine begonnene ändert sich auch durch ein Update nicht
+  return out.map((m) => ({ id: m.id, prog: 0, done: false, def: { ...m } }));
 }
 export function missionsOf(save) {
   const p = passOf(save), d = dayKey(), w = weekKey();
   let m = p.missions;
   if (!m || typeof m !== 'object') m = p.missions = {};
-  if (m.day !== d) { m.day = d; m.daily = pick(DAILY, PASS.dailyCount, save); m.swapped = false; }
-  if (m.week !== w) { m.week = w; m.weekly = pick(WEEKLY, PASS.weeklyCount, save); m.days = []; }
+  const K = saisonConfig(seasonInfo().id), gestern = Array.isArray(m.daily) ? m.daily.map((x) => x.id) : [];
+  if (m.day !== d || !Array.isArray(m.daily)) { m.day = d; m.daily = pick(K.daily, PASS.dailyCount, save, { abwechslung: K.abwechslung, weg: K.abwechslung ? gestern : [] }); m.swapped = false; }
+  if (m.week !== w || !Array.isArray(m.weekly)) { m.week = w; m.weekly = pick(K.weekly, PASS.weeklyCount, save, { abwechslung: K.abwechslung }); m.days = []; }
+  m.days ||= [];
   return m;
 }
-export const defOf = (id) => DAILY.find((x) => x.id === id) || WEEKLY.find((x) => x.id === id);
+const ALLE = Object.values(SAISONS).flatMap((k) => [...k.daily, ...k.weekly]);
+/** Angaben zu einer Mission (Kennung oder Eintrag aus dem Spielstand). Eine unbekannte Kennung gibt einen Platzhalter, nie undefined */
+export const defOf = (x) => (x && typeof x === 'object' && x.def && x.def.m ? x.def : ALLE.find((d) => d.id === (x && typeof x === 'object' ? x.id : x))
+  || { id: String((x && x.id) || x), txt: 'Mission nicht mehr verfügbar', m: '', goal: 1, xp: 0 });
 /** eine Tagesmission einmal am Tag tauschen */
 export function swapDaily(save, i) {
   const m = missionsOf(save);
   if (m.swapped || !m.daily[i] || m.daily[i].done) return false;
-  const nw = pick(DAILY, 1, save, m.daily.map((x) => x.id));
+  const K = saisonConfig(seasonInfo().id), bleibt = m.daily.filter((_, j) => j !== i).map((x) => defOf(x).m);
+  const nw = pick(K.daily, 1, save, { weg: m.daily.map((x) => x.id), abwechslung: K.abwechslung, belegt: bleibt });
   if (!nw.length) return false;
   m.daily[i] = nw[0]; m.swapped = true;
   return true;
@@ -141,7 +184,8 @@ export function swapDaily(save, i) {
 
 // ---------------------------------------------------------------- Fahrt verbuchen
 /** r: Zusammenfassung der Fahrt (main.js). Gibt Textzeilen für die Ergebnis-Karte zurück. */
-export function addRun(save, r, boostXp, trackXp = 0) {
+export function addRun(save, run, boostXp, trackXp = 0) {
+  const r = { ...run };
   const p = passOf(save), X = PASS.xp, lines = [];
   const lvl0 = levelOf(p.xp).lvl;
   let xp = r.km * X.km * (r.ghost ? X.ghostKm : 1) + (r.knapp || 0) * X.knapp + (r.haarscharf || 0) * X.haarscharf
@@ -157,7 +201,7 @@ export function addRun(save, r, boostXp, trackXp = 0) {
   const step = (list, isDaily) => {
     for (const it of list) {
       if (it.done) continue;
-      const d = defOf(it.id), v = Number(r[d.m]) || 0;
+      const d = defOf(it), v = Number(r[d.m]) || 0;
       if (d.agg === 'max') it.prog = Math.max(it.prog, v);
       else if (d.agg === 'count') it.prog += v >= d.min ? 1 : 0;
       else it.prog += v;
@@ -168,8 +212,7 @@ export function addRun(save, r, boostXp, trackXp = 0) {
     }
   };
   step(m.daily, true);
-  step(m.weekly, false);
-  if (r.dailies) step(m.weekly.filter((it) => defOf(it.id).m === 'dailies'), false);   // Tagesmissionen zählen für die Woche
+  step(m.weekly, false);                                   // enthält die eben erledigten Tagesmissionen (r.dailies) genau einmal
   p.xp += xp + mxp;
   if (xp > 0) lines.unshift(`Battle Pass: +${(xp + mxp).toLocaleString('de-DE')} XP${boostXp ? ' (XP-Boost ×2)' : sbXp ? ` (davon ${sbXp.toLocaleString('de-DE')} durch Doppelte XP)` : ''}`);
   const lvl1 = levelOf(p.xp).lvl;

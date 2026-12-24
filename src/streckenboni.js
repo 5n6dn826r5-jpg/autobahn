@@ -3,11 +3,11 @@
 // die Wirkung (Tempo, Rettung, XP, Wertung) setzt main.js mit den Werten aus diesem Modul um.
 // Nichts davon wird gespeichert: jede neue Fahrt beginnt leer, alte Rückmeldungen werden über die Runden-ID verworfen.
 import * as THREE from 'three';
-import { STRECKENBONI as SB } from './config.js?v=20261224004630';
-import { Rundenherz } from './rundenherz.js?v=20261224004630';
-import * as acc from './account.js?v=20261224004630';
-import { laneX } from './world.js?v=20261224004630';
-import { mulberry32 } from './events.js?v=20261224004630';
+import { STRECKENBONI as SB } from './config.js?v=20261224111855';
+import { Rundenherz } from './rundenherz.js?v=20261224111855';
+import * as acc from './account.js?v=20261224111855';
+import { laneX } from './world.js?v=20261224111855';
+import { mulberry32 } from './events.js?v=20261224111855';
 
 const KINDS = ['herz', 'superboost', 'xp', 'diamant'];
 const ICON = {
@@ -17,8 +17,8 @@ const ICON = {
 };
 
 export class TrackBonus {
-  constructor({ scene, stage, sound, vib, flash }) {
-    Object.assign(this, { scene, sound, vib, flash });
+  constructor({ scene, stage, sound, vib, flash, belegt = () => false }) {
+    Object.assign(this, { scene, sound, vib, flash, belegt });
     this.runId = 0;
     this.active = false;
     this.items = [];
@@ -90,19 +90,29 @@ export class TrackBonus {
     t.id = 'sbtoast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
     stage.append(h, t);
     this.el = { hud: h, heart: h.querySelector('.sbh-heart'), sup: h.querySelector('.sb-super'), xp: h.querySelector('.sb-xp'), toast: t };
+    this.el.supT = this.el.sup.querySelector('b'); this.el.xpT = this.el.xp.querySelector('b');
   }
-  toast(text, color) {
+  get meldet() { return performance.now() < (this.toastBis || 0); }
+  /** Fund kurz benennen; steht gerade eine große Meldung im Bild, erst danach (höchstens 7 s später) */
+  toast(text, color, versuch = 0) {
     const t = this.el.toast;
+    if (versuch < 28 && this.belegt()) { clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toast(text, color, versuch + 1), 250); return; }
+    this.toastBis = performance.now() + 1900;
     t.textContent = text; t.style.setProperty('--sbc', color || '#fff');
     t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
     clearTimeout(this.toastT); this.toastT = setTimeout(() => t.classList.remove('show'), 1800);
   }
+  /** läuft in jedem Simulationsschritt: nur bei einer sichtbaren Änderung (Herz, volle Sekunde) in die Seite schreiben */
   renderHud() {
+    const heart = this.active && this.heart.status === 'bereit', sup = Math.ceil(this.superT), xp = Math.ceil(this.xpT);
+    const bild = `${this.active}|${heart}|${sup}|${xp}`;
+    if (bild === this.hudBild) return;
+    this.hudBild = bild;
     const e = this.el;
-    e.heart.hidden = !(this.active && this.heart.status === 'bereit');
-    e.sup.hidden = !(this.superT > 0); if (this.superT > 0) e.sup.querySelector('b').textContent = `${Math.ceil(this.superT)} s`;
-    e.xp.hidden = !(this.xpT > 0); if (this.xpT > 0) e.xp.querySelector('b').textContent = `${Math.ceil(this.xpT)} s`;
-    e.hud.classList.toggle('on', this.active && (!e.heart.hidden || !e.sup.hidden || !e.xp.hidden));
+    e.heart.hidden = !heart;
+    e.sup.hidden = !(sup > 0); if (sup > 0) e.supT.textContent = `${sup} s`;
+    e.xp.hidden = !(xp > 0); if (xp > 0) e.xpT.textContent = `${xp} s`;
+    e.hud.classList.toggle('on', this.active && (heart || sup > 0 || xp > 0));
   }
 
   // ---------------------------------------------------------------- Rundenbeginn und -ende
@@ -132,6 +142,7 @@ export class TrackBonus {
     this.win = { km: 0, knapp: 0, haarscharf: 0, abgehaengt: 0, events: 0, rtw: 0 };
     this.heart = new Rundenherz({ soloErlaubt: false });
     this.dia.run = null; this.dia.token = null; this.dia.busy = false;
+    clearTimeout(this.toastT); this.toastBis = 0; this.el.toast.classList.remove('show');
     this.renderHud();
   }
   /** Werbung in dieser Runde gesperrt (sobald ein Herz gefunden wurde – auch nach Verbrauch oder Verzicht) */
@@ -142,6 +153,7 @@ export class TrackBonus {
   fatal(stats) {
     if (this.xpT > 0) this.xpClose(stats);
     this.superT = 0; this.xpT = 0;
+    this.touchedHeart = null;                  // im selben Schritt berührt: der Crash war zuerst, das Herz zählt auch nach einer Rettung nicht
     for (const o of this.items) if (o.kind !== 'herz') o.cancel = true;
     this.renderHud();
   }
@@ -259,7 +271,9 @@ export class TrackBonus {
         for (const e of c.traffic.cars) {
           if (Math.abs(e.x - o.x) < 1.9 && Math.abs(e.z - z) < (e.len || 4.5) / 2 + 2) { o.cancel = true; break; }
         }
-        if (c.features.hitsConstruction(o.r, o.x, 0.6, 1.2)) o.cancel = true;
+        // Spur inzwischen gesperrt (Baustelle, Einsatzstelle, Unfall): Fund verschwindet
+        if (c.features.hitsConstruction(o.r, o.x, 0.6, 1.2) || (c.ev && c.ev.hits && c.ev.hits(o.r, o.x, 0.6, 1.2))
+          || (c.zones || []).some((q) => q.lane === o.lane && o.r > q.r0 - 12 && o.r < q.r1 + 4)) o.cancel = true;
         if (o.cancel) { this.remove(o); continue; }
       }
       o.group.position.set(o.x, 0, z);
@@ -318,7 +332,7 @@ export class TrackBonus {
       if (this.xpT <= 0) this.xpOpen(c.stats);
       this.xpT = it.durationS;
       this.toast(it.label, it.color);
-      this.sound.play('coins', { gain: 0.6, rate: 1.25 });
+      this.sound.play('win', { gain: 0.45, rate: 1.4 });          // deutlich anders als der Diamant (Münzklang)
     } else if (o.kind === 'diamant') {
       this.sound.play('coins', { gain: 0.6, rate: 1.4 });
       this.diaClaim(o.find, c.distance);

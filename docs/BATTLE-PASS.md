@@ -314,6 +314,8 @@ Highlights stehen auf den Stufen **10, 25, 40 und 50**. Keine Stufe ist leer.
 | Gratis | 3 | 96.000 CR | Lacke, Titel, Banner, Rahmen, Boosts |
 | Premium | 7 | 121.500 CR | dazu alle Optik-Teile |
 
+Im Spiel (`src/pass-config.js`, Stand 22.12.2026): gratis 96.000, Premium 127.500 Münzen.
+
 ---
 
 ## 8. Design: Battle-Pass-Bildschirm (Handy, Hochformat)
@@ -345,10 +347,12 @@ Die Mockups liegen als eigene Design-Seite bei (siehe Link in der Nachricht).
 
 ## 9. Premium-Preis
 
+**Aktuell (Preisliste 2, 22.12.2026): 950 Diamanten**, Zielpreis 9,99 €, falls der Pass später direkt im Store verkauft wird. Maßgeblich ist `shop/katalog.json`. Die Tabelle ist das Konzept vom 17.12.2026.
+
 | Punkt | Inhalt |
 |---|---|
 | Marktüblich | Ein Premium-Pass kostet bei Handyspielen meist **5–10 €** (Brawl Pass 8,99 $, Plus-Variante 12,99 $; Fortnite 800 V-Bucks). |
-| Empfehlung | **4,99 €** für Saison 1, weil Spiel und Community neu sind. Optional später „Premium+“ für 9,99 € mit 10 Stufen sofort. |
+| Empfehlung (überholt) | 4,99 € für Saison 1, weil Spiel und Community neu sind. Optional später „Premium+“ für 9,99 € mit 10 Stufen sofort. |
 | Kauf später | Google Play Billing / StoreKit. Der Server prüft den Beleg und setzt `premium = true`. |
 | Bis dahin | Freischaltung per **Geschenkcode** (`tools/giftcodes.py … --pass-premium S1`, neues Reward-Feld `"pass": "S1"`). Oder Mert setzt in Supabase in der Tabelle `autobahn_pass` das Feld `premium = true` für eine Fahrer-ID. |
 | Regel | Echtgeld erst mit echtem Store-Kauf. Keine Testcodes in der Produktion liegen lassen. |

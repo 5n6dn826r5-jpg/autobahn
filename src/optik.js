@@ -1,15 +1,14 @@
 // HIGHWAY OVERDOSE – Optik: freie Lackierung (5 Oberflächen), 3D-Sticker.
 // Alles wird je Fahrzeug-ID im Spielstand unter custom[<id>] gespeichert (siehe custom.js normalizeOptik):
-//   fx: { hex, finish, pearl, amt } | null (= Werkslack) · paintUnlock: bool (1.500 CR einmal je Auto)
+//   fx: { hex, finish, pearl, amt } | null (= Werkslack) · paintUnlock: bool (einmal je Auto gekauft, Preis: preise.js)
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { RIVALS } from './rivals-config.js?v=20261224004630';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261224004630';
-import { TAGS } from './tags.js?v=20261224004630';
+import { RIVALS } from './rivals-config.js?v=20261224111855';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261224111855';
+import { TAGS } from './tags.js?v=20261224111855';
 
 // ------------------------------------------------------------------ Lack
-export const PAINT_PRICE = 1500;
 export const FINISHES = [
   ['glanz', 'Glanz', 'Klare, scharfe Spiegelungen'],
   ['matt', 'Matt', 'Breite, weiche Lichtreflexe'],

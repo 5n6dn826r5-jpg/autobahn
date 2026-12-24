@@ -2,11 +2,13 @@
 -- Codes mit rewards.skip_owned = true überspringen Fahrzeuge, die der Spieler schon besitzt,
 -- statt den ganzen Code abzulehnen. Alle anderen Codes verhalten sich wie bisher
 -- (Fahrzeug schon im Besitz -> 'owned', Code bleibt unverbraucht).
--- Einmal im Supabase SQL-Editor ausführen. Ersetzt nur die Funktion autobahn_redeem2, keine Daten.
+-- Kann gefahrlos erneut ausgeführt werden. Ersetzt nur die Funktion autobahn_redeem2, keine Daten. Diamanten-Codes bleiben dabei heil.
 
+-- Diese Funktion steht wortgleich in supabase.sql, supabase-unlockall.sql und supabase-codes-diamanten.sql (Prüfung:
+-- tests/server-sql.test.mjs). So ist die Reihenfolge egal, und ein erneut ausgeführtes Skript verbraucht nie einen Code, ohne die Diamanten zu buchen.
 create or replace function public.autobahn_redeem2(p_player uuid, p_secret text, p_code text, p_owned text[])
 returns jsonb language plpgsql security definer set search_path = public as $$
-declare c autobahn_codes; d text; norm text; t uuid; fails int; rw jsonb; newcars jsonb;
+declare c autobahn_codes; d text; norm text; t uuid; fails int; rw jsonb; newcars jsonb; dia int; uid uuid := auth.uid(); b jsonb;
 begin
   if not autobahn_auth(p_player, p_secret) then return jsonb_build_object('ok', false, 'reason', 'auth'); end if;
   select count(*) into fails from autobahn_code_fails where player = p_player and at > now() - interval '10 minutes';
@@ -41,8 +43,25 @@ begin
     -- Fahrzeug schon im Besitz: Code bleibt unverbraucht (keine automatische Umwandlung in Credits)
     return jsonb_build_object('ok', false, 'reason', 'owned');
   end if;
-  insert into autobahn_redemptions (code_id, player, rewards) values (c.id, p_player, rw) returning tx into t;
+  -- Diamanten nur mit Anmeldung; je Konto höchstens einmal je Code (sonst ginge es über mehrere Fahrerprofile)
+  dia := greatest(0, coalesce((rw ->> 'diamonds')::int, 0));
+  if dia > 0 then
+    -- Diamanten-Guthaben (supabase-shop.sql) noch nicht eingespielt: nichts verbrauchen, der Code bleibt gültig
+    if to_regprocedure('public.autobahn_wallet_book(uuid,integer,text,text,uuid,jsonb,integer)') is null then
+      return jsonb_build_object('ok', false, 'reason', 'server');
+    end if;
+    if uid is null then return jsonb_build_object('ok', false, 'reason', 'konto'); end if;
+    if c.per_player and exists (select 1 from autobahn_ledger where user_id = uid and kind = 'code' and ref = c.id::text) then
+      return jsonb_build_object('ok', false, 'reason', 'used');
+    end if;
+  end if;
+  t := gen_random_uuid();
+  insert into autobahn_redemptions (tx, code_id, player, rewards) values (t, c.id, p_player, rw);
   update autobahn_codes set redemptions = redemptions + 1 where id = c.id;
+  if dia > 0 then
+    b := autobahn_wallet_book(uid, dia, 'code', c.id::text, t, jsonb_build_object('player', p_player, 'tx', t));
+    return jsonb_build_object('ok', true, 'tx', t, 'rewards', rw, 'diamonds', (b ->> 'diamonds')::int);
+  end if;
   return jsonb_build_object('ok', true, 'tx', t, 'rewards', rw);
 end $$;
 

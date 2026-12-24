@@ -1,8 +1,8 @@
 // HIGHWAY OVERDOSE – Unterboden im Optik-Menü (Extras → Unterboden): Ein/Aus, Modus, Farbkreis, Neon-Farben, Intensität,
 // Tag/Nacht nur für die Vorschau. Alles wirkt sofort am Auto in der Garage; gespeichert wird erst mit „Übernehmen“.
 // Kauf wie bisher einmal je Auto (Preis unverändert); danach alle Farben und Modi gratis. Wer früher eine Farbe hatte, hat sie frei.
-import { UG, sanitizeUg } from './underglow.js?v=20261224004630';
-import { spend } from './coins.js?v=20261224004630';
+import { UG, sanitizeUg } from './underglow.js?v=20261224111855';
+import { zahle, kaufDialog } from './kauf.js?v=20261224111855';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const hex6 = (n) => `#${n.toString(16).padStart(6, '0').toUpperCase()}`;
@@ -33,6 +33,9 @@ export function createGlowUI(h) {
     draft = clone(saved);
     edit = 'a';
   }
+  /** nicht übernommene Auswahl mitnehmen (Ausflug in den Shop) und danach wieder einsetzen */
+  const entwurf = () => (cust && draft && dirty() ? clone(draft) : null);
+  const setzeEntwurf = (d) => { if (cust && d) { draft = sanitizeUg(d); live(); } };
   /** Unterboden verlassen (anderer Reiter, Menü zu): gespeicherter Stand und normale Garage */
   function leave() {
     if (!cust) return;
@@ -53,7 +56,7 @@ export function createGlowUI(h) {
     tb.innerHTML = `<div class="ugbox">
       <div class="ugtop"><label class="ugon"><button class="toggle" role="switch" id="ugon" aria-checked="${draft.on}" aria-label="Unterbodenbeleuchtung ein"><i></i></button><span>Unterboden</span></label>
         <div class="ugdn" role="radiogroup" aria-label="Vorschau">${['Tag', 'Nacht'].map((n, i) => `<button role="radio" data-ugdn="${i}" aria-checked="${garage.night === !!i}">${n}</button>`).join('')}</div></div>
-      <div class="chips ugmodes" role="radiogroup" aria-label="Modus">${UG.modes.map(([k, n]) => `<button role="radio" data-ugm="${k}" class="${k === m ? 'on' : ''}" aria-checked="${k === m}">${n}</button>`).join('')}${passModes().map(([k, n]) => `<button role="radio" data-ugm="${k}" class="ugpass${k === m ? ' on' : ''}" aria-checked="${k === m}" title="Battle Pass">★ ${n}</button>`).join('')}</div>
+      <div class="chips ugmodes" role="radiogroup" aria-label="Modus">${UG.modes.map(([k, n]) => `<button role="radio" data-ugm="${k}" class="${k === m ? 'on' : ''}" aria-checked="${k === m}">${n}</button>`).join('')}${passModes().map(([k, n]) => `<button role="radio" data-ugm="${k}" class="ugpass${k === m ? ' on' : ''}" aria-checked="${k === m}" title="Battle Pass">${svg('star', 13)}${n}</button>`).join('')}</div>
       <div class="ugcol"${m === 'rainbow' || FIXED.has(m) ? ' hidden' : ''}>
         ${m === 'dual' || m === 'cycle' ? `<div class="ugab" role="radiogroup" aria-label="Farbe bearbeiten">${(m === 'cycle' ? [['a', 'Farbe 1'], ['b', 'Farbe 2']] : [['a', 'Vorne'], ['b', 'Hinten']]).map(([k, n]) => `<button role="radio" data-uga="${k}" aria-checked="${edit === k}"><i style="--c:${hex6(k === 'a' ? draft.hex : draft.hex2)}"></i>${n}</button>`).join('')}</div>` : ''}
         <div class="paintrow">
@@ -66,7 +69,7 @@ export function createGlowUI(h) {
         </div>
         <div class="ugpre" role="radiogroup" aria-label="Neonfarben">${UG.presets.map(([k, n, x]) => `<button role="radio" data-ugp="${x}" title="${n}" aria-label="${n}" style="--c:${hex6(x)}"></button>`).join('')}</div>
       </div>
-      <label class="osl ugint"><span>Intensität <output id="ugintv"></output></span><input type="range" id="ugint" min="0" max="100" step="1" value="${draft.int}"></label>
+      <label class="osl ugint"><span>Intensität <output id="ugintv"></output></span><input type="range" id="ugint" aria-label="Intensität" min="0" max="100" step="1" value="${draft.int}"></label>
       <p class="pinfo" id="uginfo"></p></div>`;
     if (m !== 'rainbow') drawWheel();
     sync();
@@ -154,7 +157,7 @@ export function createGlowUI(h) {
     if (!dirty()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; return; }
     if (needsPay()) {
       if (save.coins < h.price) { btn.innerHTML = `${svg('lock', 18)}Unterboden · noch ${crTxt(h.price - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Unterboden freischalten · ${crTxt(h.price)}`; btn.classList.add('buy'); }
+      else { btn.innerHTML = `Unterboden kaufen · ${crTxt(h.price)}`; btn.classList.add('buy'); }
       return;
     }
     btn.textContent = 'Übernehmen'; btn.classList.add('go');
@@ -172,17 +175,17 @@ export function createGlowUI(h) {
   function button() {
     if (!cust || !dirty()) return;
     if (!needsPay()) { commit(); sound.play('tap', { gain: 0.6 }); return; }
-    h.modal(`<div class="buyconf"><h3>Unterbodenbeleuchtung</h3><p class="bname">${h.carName()}</p>
-      <dl><dt>Preis</dt><dd>${crTxt(h.price)}</dd><dt>Guthaben</dt><dd>${crTxt(save.coins)}</dd><dt>Danach</dt><dd>${crTxt(save.coins - h.price)}</dd></dl>
-      <button class="carbtn buy wide" data-buy>Kaufen und übernehmen</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
-      m.querySelector('[data-buy]').addEventListener('click', () => {
-        if (cust && !cust.glowUnlock && save.coins >= h.price) {
-          spend(save, h.price, 'glow'); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + h.price;
-          cust.glowUnlock = true;
-          h.closeModal(); sound.play('coins'); commit();
-        } else h.closeModal();
-      });
+    const c = cust, id = `optik:unterboden:${h.carKey()}`;
+    kaufDialog({ save, modal: h.modal, closeModal: h.closeModal, crTxt }, {
+      titel: 'Unterbodenbeleuchtung', name: h.carName(), ids: id, knopf: 'Kaufen',
+      buche: (preis) => {
+        if (!c || c !== cust || c.glowUnlock) return { ok: false };
+        const r = zahle(save, id, preis);
+        if (r.ok) c.glowUnlock = true;
+        return r;
+      },
+      fertig: () => { sound.play('coins'); commit(); },
     });
   }
-  return { enter, leave, render, button, dirty: () => !!draft && dirty(), active: () => !!cust };
+  return { enter, leave, render, button, entwurf, setzeEntwurf, dirty: () => !!draft && dirty(), active: () => !!cust };
 }

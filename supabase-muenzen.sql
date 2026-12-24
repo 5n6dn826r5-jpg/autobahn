@@ -1,6 +1,8 @@
 -- HIGHWAY OVERDOSE – Münzen auf dem Server (Schritt 1: Kontostand, Buchungen, Obergrenzen).
 -- Das Spiel merkt jede Münz-Änderung als Buchung (eigene ID, nie doppelt) und schickt sie mit autobahn_coins_sync.
 -- Der Server prüft und bucht; sein Stand ist maßgeblich. Mehrfach ausführbar.
+-- Achtung: Dieses Skript ersetzt autobahn_coins_sync durch die Fassung ohne Preisprüfung. Läuft supabase-preise.sql schon,
+-- danach supabase-preise.sql erneut ausführen (oder bewusst weglassen: Das ist der Rückweg). Guthaben ändern sich dabei nicht.
 --
 -- Regeln (Entscheidung 19.12.2026):
 --   Fahrt:        höchstens 10.000 Münzen je Minute Fahrzeit (Battle-Pass-Münzboost: doppelt).
@@ -39,6 +41,7 @@ alter table public.autobahn_coin_wallets enable row level security;   -- keine R
 alter table public.autobahn_coin_ledger enable row level security;
 revoke all on public.autobahn_coin_wallets from anon, authenticated;
 revoke all on public.autobahn_coin_ledger from anon, authenticated;
+revoke all on sequence public.autobahn_coin_ledger_id_seq from anon, authenticated;
 
 -- Buchungen abgleichen. p_local: Stand im Spiel ohne die noch offenen Buchungen (nur für die einmalige Übernahme).
 -- p_ops: [{ op: uuid, k: Art, n: Betrag (positiv), ref, m: { t: Fahrzeit s, b: Münzboost } }]
@@ -200,3 +203,8 @@ begin
 end $$;
 revoke all on function public.autobahn_coins_sync(uuid, text, bigint, jsonb) from public;
 grant execute on function public.autobahn_coins_sync(uuid, text, bigint, jsonb) to anon, authenticated;
+do $$ begin
+  if to_regclass('public.autobahn_coin_prices') is not null then
+    raise notice 'Die Preisprüfung ist jetzt aus. Zum Einschalten supabase-preise.sql erneut ausführen.';
+  end if;
+end $$;

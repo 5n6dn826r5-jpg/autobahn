@@ -2,8 +2,8 @@
 // Gäste spielen wie bisher nur mit dem Speicher auf dem Gerät. Mit Konto wird der Spielstand automatisch gesichert
 // und lässt sich auf einem neuen Handy oder nach dem Löschen der App wiederholen.
 // Sitzung liegt unter einem eigenen Schlüssel (autobahn.auth); der Spielstand-Schlüssel autobahn.save bleibt wie er ist.
-import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord } from './authcore.js?v=20261224004630';
-import { setWriteHook, importData } from './save.js?v=20261224004630';
+import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord, resendSignup, resendSperre, resendWait } from './authcore.js?v=20261224111855';
+import { setWriteHook, importData, istStand, gesperrt, sichereStand, vereinige, pruefeStand } from './save.js?v=20261224111855';
 
 export { WEB_URL };
 // Anbieter, die im Supabase-Dashboard schon eingerichtet sind (die anderen Knöpfe zeigen „bald“)
@@ -12,7 +12,7 @@ export const PROVIDERS = { google: true, apple: false, facebook: false };
 export const PUBLIC = true;
 
 let st = load();
-let save = null, timer = 0, busy = false;
+let save = null, timer = 0, laufend = null, aenderung = 0;
 const listeners = new Set();
 
 function load() { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch { return null; } }
@@ -51,7 +51,10 @@ async function auth(path, body, { method = 'POST', token } = {}) {
     });
   } catch { return { ok: false, msg: 'Keine Internetverbindung.' }; }
   let j = null; try { j = await r.json(); } catch { /* leer */ }
-  if (!r.ok) return { ok: false, status: r.status, msg: nice((j && (j.msg || j.error_description || j.message || j.error_code)) || '', r.status) };
+  if (!r.ok) {
+    const roh = (j && (j.msg || j.error_description || j.message || j.error_code)) || '';
+    return { ok: false, status: r.status, msg: nice(roh, r.status), ...(MSG[1][0].test(roh) || (j && j.error_code === 'email_not_confirmed') ? { unbestaetigt: true } : {}) };
+  }
   return { ok: true, data: j };
 }
 // Passwort vergessen und Anbieter-Anmeldung kehren wie bisher zum Spieleinstieg zurück
@@ -88,8 +91,16 @@ export async function signUp(email, password) {
   // Supabase meldet bei schon vorhandener E-Mail (aus Datenschutzgründen) ebenfalls Erfolg, aber ohne Identitäten
   const ids = r.data && (r.data.identities || (r.data.user && r.data.user.identities));
   if (Array.isArray(ids) && !ids.length) return { ok: false, msg: MSG[2][1] };
+  resendSperre();
   return { ok: true, confirm: true };
 }
+export { resendWait };
+const ERNEUT = {
+  ok: 'Wenn diese Adresse noch nicht bestätigt ist, ist eine neue Mail unterwegs. Schau auch im Spam-Ordner nach.',
+  warten: 'Die letzte Mail ist gerade erst raus. Bitte warte noch kurz.', viele: MSG[4][1], netz: 'Keine Internetverbindung.', fehler: 'Das hat nicht geklappt. Bitte später nochmal versuchen.',
+};
+/** Bestätigungsmail erneut senden (nach der Registrierung oder bei „email not confirmed“). Die Meldung verrät nie, ob es das Konto gibt */
+export async function resend(email) { const k = await resendSignup(email); return { ok: k === 'ok', msg: ERNEUT[k] || ERNEUT.fehler }; }
 export async function signIn(email, password) {
   const r = await auth('token?grant_type=password', { email, password });
   if (!r.ok) return r;
@@ -135,6 +146,8 @@ function parseAuth(h) {
   const access = p.get('access_token');
   let u = {};
   try { const b = access.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); const j = JSON.parse(atob(b)); u = { id: j.sub, email: j.email, app_metadata: j.app_metadata }; } catch { /* egal */ }
+  // ein fremder Link darf ein angemeldetes Konto nicht still austauschen (der Spielstand ginge sonst an das andere Konto)
+  if (st && st.user && st.user.id && u.id !== st.user.id) return { type: 'error', msg: 'Du bist schon mit einem anderen Konto angemeldet. Melde dich dort zuerst ab und öffne den Link dann noch einmal.' };
   setSession({ access_token: access, refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in'), user: u });
   return { type: p.get('type') || 'login' };
 }
@@ -171,18 +184,36 @@ export function summary(s) {
     runs: st2.runs || 0,
   };
 }
-const trivial = (s) => !s || (((s.stats && s.stats.runs) || 0) === 0 && !((s.profile && s.profile.name) || '').trim());
-const clean = (s) => { const c = JSON.parse(JSON.stringify(s)); delete c.admin; return c; };
+/** noch nichts, was verloren gehen könnte: keine Fahrt, kein Name, kein Besitz, keine Geschenke oder Käufe */
+const trivial = (s) => !s || (!((s.stats && s.stats.runs) || 0) && !((s.career && s.career.meters) || 0) && !((s.profile && s.profile.name) || '').trim()
+  && ((s.cars && s.cars.owned) || []).length < 2 && !((s.gifts && s.gifts.applied) || []).length && !((s.shop && s.shop.applied) || []).length);
+/** Kopie für die Cloud: ohne PIN und ohne die laufende Fahrt (die bucht nur dieses Gerät) */
+const clean = (s) => {
+  const c = JSON.parse(JSON.stringify(s));
+  if (c.fahrtOffen) c.coins = Math.max(0, c.coins - (c.fahrtOffen.n || 0));
+  delete c.admin; delete c.fahrtOffen; delete c.wiederhergestellt;
+  return c;
+};
 
 async function push(force) {
-  if (!st || !save || busy) return false;
-  busy = true;
+  while (laufend) await laufend;
+  // unlesbarer oder aus einer Sicherung geladener Stand: erst mit der Cloud abgleichen, nie darüber schreiben
+  if (!st || !save || gesperrt() || (save.wiederhergestellt && !force)) return false;
+  let fertig;
+  laufend = new Promise((r) => { fertig = r; });
+  const stand = aenderung;
   try {
     const r = await rpcU('autobahn_account_put', { p_save: clean(save), p_base: st.at || null, p_force: !!force });
-    if (r && r.ok) { st.at = r.at; st.dirty = false; st.err = ''; store(); return true; }
+    if (!st) return false;
+    if (r && r.ok) {
+      st.at = r.at; st.err = ''; st.dirty = stand !== aenderung;            // während des Sendens geändert: bleibt offen
+      store();
+      if (st.dirty) schedule();
+      return true;
+    }
     if (r && r.err === 'conflict') { st.conflict = true; st.err = 'conflict'; store(); return false; }
     st.err = 'fail'; store(); return false;
-  } catch (e) { if (st) { st.err = e.status === 401 ? 'auth' : 'offline'; store(); } return false; } finally { busy = false; }
+  } catch (e) { if (st) { st.err = e.status === 401 ? 'auth' : 'offline'; store(); } return false; } finally { laufend = null; fertig(); }
 }
 /** jetzt sichern (Knopf „Jetzt sichern“) */
 export const saveNow = () => { clearTimeout(timer); return push(false); };
@@ -194,31 +225,61 @@ function schedule() {
   timer = setTimeout(() => push(false), 20000);
 }
 
-/** Spielstand aus der Cloud übernehmen: alter Stand wird vorher gesichert, dann neu laden */
-function adopt(cloud, at) {
-  try { localStorage.setItem('autobahn.save.vorKonto', JSON.stringify(save)); } catch { /* voll */ }
-  importData(save, cloud);
-  st.at = at; st.dirty = false; st.conflict = false; st.err = ''; store();
-  location.reload();
+/** Stand übernehmen (aus der Cloud oder zusammengeführt): der alte Stand wird vorher gesichert, dann neu laden.
+ *  offen: true = dieser Stand muss noch in die Cloud. Lässt er sich nicht speichern, bleibt alles, wie es war. */
+async function adopt(neu, at, { offen = false } = {}) {
+  if (!gesperrt() && !trivial(save)) sichereStand(save);
+  if (!importData(save, neu)) { st.err = 'voll'; store(); return false; }
+  st.at = at; st.dirty = offen; st.conflict = false; st.err = ''; store();
+  if (offen) await push(false);
+  // inzwischen losgefahren? Erst nach der Fahrt neu laden
+  const laden = () => { if (faehrt()) setTimeout(laden, 1500); else location.reload(); };
+  laden();
+  return true;
 }
+/** Wird gerade gefahren? Dann nie neu laden */
+const faehrt = () => { const s = document.querySelector('#stage'); return !!(s && s.classList && s.classList.contains('running') === true); };
+let warten = 0;
 
 /**
- * Nach Anmeldung oder beim Start: Cloud und Gerät abgleichen.
- * ask(local, cloud) → Promise<'cloud'|'local'> zeigt die Auswahl, wenn beide Stände echten Fortschritt haben.
+ * Nach Anmeldung oder beim Start: Cloud und Gerät abgleichen. Derselbe Fahrer auf beiden Seiten wird ohne Nachfrage und ohne Verlust
+ * zusammengeführt (save.js vereinige). Nur bei verschiedenen Fahrern entscheidet der Spieler:
+ * ask(local, cloud, { beide: true }) → Promise<'cloud'|'local'|'beide'>
  */
 export async function sync(ask) {
   if (!st || !save) return;
+  clearTimeout(warten);
+  if (faehrt()) { warten = setTimeout(() => sync(ask), 15000); return; }
+  while (laufend) await laufend;
   let r;
   try { r = await rpcU('autobahn_account_get'); } catch (e) { if (st) { st.err = e.status === 401 ? 'auth' : 'offline'; store(); } return; }
-  const cloud = r && r.save, at = r && r.at;
-  if (!cloud) { st.at = null; await push(true); return; }                     // neues Konto: Gerät hochladen
-  if (st.at && st.at === at && !st.conflict) { if (st.dirty) await push(false); return; }   // nichts Neues in der Cloud
-  const samePid = cloud.profile && save.profile && cloud.profile.pid === save.profile.pid;
+  if (!st) return;
+  if (faehrt()) { warten = setTimeout(() => sync(ask), 15000); return; }        // während der Abfrage losgefahren
+  const at = r && r.at, zurueck = !!save.wiederhergestellt;
+  if (!r || !istStand(r.save)) {                                              // neues Konto (oder leerer Cloud-Stand): Gerät hochladen
+    if (gesperrt()) return;                                                   // der Stand auf dem Gerät ist unlesbar: nichts Leeres hochladen
+    st.at = at || null;
+    await push(true);
+    return;
+  }
+  const cloud = r.save;
+  if (gesperrt()) return adopt(cloud, at);                                    // Gerät unlesbar: der Cloud-Stand ist die Rettung
+  if (st.at && st.at === at && !st.conflict && !zurueck) { if (st.dirty) await push(false); return; }   // nichts Neues in der Cloud
+  if (faehrt()) { warten = setTimeout(() => sync(ask), 15000); return; }
+  const samePid = cloud.profile && save.profile && cloud.profile.pid && cloud.profile.pid === save.profile.pid;
   if (trivial(save)) return adopt(cloud, at);                                 // frisches Gerät: Cloud nehmen
-  if (samePid && st.at && !st.dirty) return adopt(cloud, at);                 // anderes Gerät war aktueller, hier nichts geändert
-  const pick = await ask(summary(save), summary(cloud));
+  if (samePid && st.at && !st.dirty && !st.conflict && !zurueck) return adopt(cloud, at);   // anderes Gerät war aktueller, hier nichts geändert
+  if (samePid) {
+    const wolke = pruefeStand(cloud), hierNeuer = !zurueck && (save.gespeichert || 0) >= (wolke.gespeichert || 0);
+    sichereStand(cloud);
+    return adopt(hierNeuer ? vereinige(save, wolke) : vereinige(wolke, save), at, { offen: true });
+  }
+  const pick = await ask(summary(save), summary(cloud), { beide: true });
+  if (!st) return;
   if (pick === 'cloud') return adopt(cloud, at);
-  st.conflict = false; store();
+  sichereStand(cloud);
+  if (pick === 'beide') return adopt(vereinige(pruefeStand(cloud), save, { fremd: true }), at, { offen: true });   // Fahrer des Kontos, Besitz und Rekorde aus beiden
+  st.conflict = false; delete save.wiederhergestellt; store();
   await push(true);
 }
 
@@ -227,7 +288,7 @@ export async function deleteAccount() {
   if (!st) return { ok: false };
   try {
     await rpcU('autobahn_account_delete', { p_player: (save.profile && save.profile.pid) || null, p_secret: (save.profile && save.profile.token) || null });
-  } catch (e) { return { ok: false, msg: e.status === 404 ? 'Server noch nicht eingerichtet (supabase-account.sql).' : 'Gerade keine Verbindung.' }; }
+  } catch (e) { return { ok: false, msg: e.status === 404 ? 'Das Konto lässt sich gerade nicht löschen. Bitte versuche es später noch einmal.' : 'Gerade keine Verbindung.' }; }
   clearTimeout(timer);
   st = null; store();
   return { ok: true };
@@ -236,7 +297,7 @@ export async function deleteAccount() {
 /** beim Spielstart einmal aufrufen */
 export function initAccount(s) {
   save = s;
-  setWriteHook(() => { if (st) schedule(); });
+  setWriteHook(() => { aenderung++; if (st) schedule(); });
   const flush = () => { if (st && st.dirty) push(false); };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   addEventListener('pagehide', flush);

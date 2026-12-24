@@ -9,10 +9,10 @@
 <meta name="theme-color" content="#090b10">
 <title>E-Mail-Bestätigung · HIGHWAY OVERDOSE</title>
 <link rel="icon" href="icons/ho-favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="bestaetigung/bestaetigung.css?v=20261224004630">
+<link rel="stylesheet" href="bestaetigung/bestaetigung.css?v=20261224111855">
 <!-- Rückgabe von Supabase Auth sofort aus der Adressleiste nehmen, dann echte Prüfung (kein Erfolg ohne Nachweis) -->
-<script src="bestaetigung/rueckweg.js?v=20261224004630"></script>
-<script type="module" async src="src/bestaetigung.js?v=20261224004630"></script>
+<script src="bestaetigung/rueckweg.js?v=20261224111855"></script>
+<script type="module" async src="src/bestaetigung.js?v=20261224111855"></script>
 </head>
 <body>
 <header class="ho-top">
@@ -43,6 +43,12 @@
    <p id="copy">Wir prüfen deinen Bestätigungslink.</p>
    <a class="ho-action" id="go" hidden href="./"><span></span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path d="m3 4 8 8-8 8m10-16 8 8-8 8"/></svg></a>
   </section>
+  <!-- nur bei ungültigem Link: Bestätigungsmail erneut anfordern (src/bestaetigung.js) -->
+  <form class="ho-again" id="again" hidden novalidate>
+   <label for="again-mail" id="again-label">Noch nicht bestätigt? Lass dir eine neue Mail schicken.</label>
+   <div><input id="again-mail" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="120" placeholder="E-Mail"><button id="again-go" type="submit">Neue Mail senden</button></div>
+   <p id="again-msg" role="status"></p>
+  </form>
  </div>
  <noscript>Bitte aktiviere JavaScript, um den Link zu prüfen. Please enable JavaScript to check the link.</noscript>
 </main>
@@ -50,5 +56,5 @@
  <div class="ho-word"><img src="bestaetigung/media/mark.svg" width="30" height="23" alt="">HIGHWAY OVERDOSE</div>
  <nav><a data-nav="privacy" id="privacy" href="https://highwayoverdose.com/datenschutz.html">Datenschutz</a><a data-nav="legal" id="legal" href="https://highwayoverdose.com/impressum.html">Impressum</a></nav>
 </div></footer>
-<script src="bestaetigung/ansicht.js?v=20261224004630"></script>
+<script src="bestaetigung/ansicht.js?v=20261224111855"></script>
 </body></html>

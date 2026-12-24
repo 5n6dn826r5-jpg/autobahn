@@ -1,0 +1,175 @@
+/* Garage-Übersicht (Raster, Liste), Ansichtsschalter, Filterhinweise, Dialog nach einem Lesefehler, frühere Rekorde.
+   Farben, Abstände und Schriften kommen aus dem gemeinsamen System in style.css (--ho-*). */
+
+/* ---------- Ansichtsschalter im Kopf ---------- */
+#screen .hslot:has(.gsicht){flex:none;display:flex}
+.gsicht{display:flex;gap:2px;padding:2px;background:#080b11d9;box-shadow:inset 0 0 0 1px var(--ho-rule);border-radius:var(--ho-r-s)}
+.gsicht button{appearance:none;border:0;background:none;width:var(--ho-hit);height:var(--ho-hit);display:grid;place-items:center;color:var(--ho-text-3);cursor:pointer;border-radius:3px;transition:color var(--ho-fast),background var(--ho-fast)}
+.gsicht button[aria-checked=true]{color:#fff;background:linear-gradient(107deg,#ff3c4b40,#fe183426),#1a1f2a;box-shadow:inset 0 -2px var(--ho-red)}
+.gsicht button:active{background:#ffffff1c}
+.gsicht button:focus-visible{outline:var(--ho-focus);outline-offset:-2px}
+@media (max-width:350px){.gsicht{padding:0;gap:0}#screen:has(.hback:not([hidden])) .gsicht{display:none}}   /* schmal: „Zurück“ führt schon in die Übersicht */
+
+/* ---------- Übersicht ---------- */
+#screenbody.gueber .stagearea,#screenbody.gueber .phsym,#screenbody.gueber .carpanel{visibility:hidden;pointer-events:none}
+.gliste{position:absolute;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:linear-gradient(170deg,#141821,#090b10 60%);padding:0 var(--ho-page) calc(var(--safe-b) + 96px);scrollbar-width:thin;scrollbar-color:#4b5465 transparent;touch-action:pan-y}
+.gliste[hidden]{display:none}
+.glkopf{position:sticky;top:0;z-index:3;margin:0 calc(var(--ho-page) * -1);padding:var(--ho-2) var(--ho-page) 6px;background:linear-gradient(#11151df7 82%,#11151de0);box-shadow:0 1px var(--ho-rule),0 10px 18px #06080d80}
+#screen.view3d .glkopf .carfilt{margin:0 0 var(--ho-2)}
+#screen.view3d .carfilt button{min-height:44px}
+.glsuche{display:flex;gap:var(--ho-2)}
+.glfeld{flex:1;min-width:0;display:flex;align-items:center;gap:var(--ho-2);height:44px;padding:0 var(--ho-3);background:#080b11;border:1px solid #475265;border-radius:var(--ho-r-s);color:var(--ho-text-3)}
+.glfeld:focus-within{border-color:#91e4ff;box-shadow:inset 0 0 0 1px #91e4ff}
+.glfeld svg{flex:none}
+.glfeld input{flex:1;min-width:0;height:100%;border:0;background:none;color:#fff;font:500 16px/1.2 var(--body);outline:none!important;appearance:none}
+.glfeld input::placeholder{color:var(--ho-text-3);opacity:1}
+.glfeld input::-webkit-search-cancel-button{appearance:none;width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/18px no-repeat;cursor:pointer}
+.glmehr,.gldir,.glfav{appearance:none;border:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#fff;background:linear-gradient(#2c3340,#20252f);box-shadow:inset 0 0 0 1px var(--ho-rule);border-radius:var(--ho-r-s);font:italic 700 16px/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;cursor:pointer}
+.glmehr{position:relative;flex:none;padding:0 14px}
+.glmehr.an{background:#303846;box-shadow:inset 0 -2px var(--ho-red),inset 0 0 0 1px var(--ho-rule-2)}
+.glmehr i{min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:var(--ho-red);color:#fff;font:700 13px/19px var(--cond);text-align:center}
+.glmehr i[hidden]{display:none}
+.glmehr:focus-visible,.gldir:focus-visible,.glfav:focus-visible,.glinfo button:focus-visible,.gkarte:focus-visible,.cfaktiv button:focus-visible,.gneu button:focus-visible{outline:var(--ho-focus);outline-offset:2px}
+.glwahl{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:var(--ho-2);margin-top:var(--ho-2)}
+.glwahl[hidden]{display:none}
+.glsel{position:relative;display:block;min-width:0;height:48px;background:#080b11;border:1px solid #475265;border-radius:var(--ho-r-s)}
+.glsel small{position:absolute;left:10px;top:6px;font:600 12px/1 var(--body);color:var(--ho-text-3);pointer-events:none}
+.glsel select{width:100%;height:100%;padding:18px 24px 3px 10px;border:0;background:none;color:#fff;font:600 16px/1.2 var(--cond);appearance:none;text-overflow:ellipsis;cursor:pointer}
+.glsel select option{background:#12161e;color:#fff}
+.glsel:after{content:'';position:absolute;right:11px;top:25px;width:7px;height:7px;border:solid var(--ho-text-2);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.gldir{height:48px}
+.gldir svg{transition:transform var(--ho-fast) var(--ho-ease)}
+.gldir.ab svg{transform:scaleY(-1)}
+.glwahl .glsel:nth-of-type(3){grid-column:1/3}
+.glfav[aria-pressed=true]{color:#fff;background:linear-gradient(107deg,#ff3c4b4d,#fe183433),#1a1f2a;box-shadow:inset 0 -2px var(--ho-red),inset 0 0 0 1px #ff253b80}
+.glfav[aria-pressed=true] svg{fill:currentColor}
+.glinfo{display:flex;align-items:center;justify-content:space-between;gap:var(--ho-2);min-height:30px;margin-top:4px;font:500 14px/1.25 var(--body);color:var(--ho-text-2)}
+.glinfo span{min-width:0;overflow-wrap:anywhere}
+.glinfo button,.cfaktiv button{appearance:none;border:0;background:none;color:var(--ho-red-text);font:600 14px/1 var(--body);min-height:44px;margin:-7px -8px -7px 0;padding:0 8px;cursor:pointer;flex:none;text-decoration:underline;text-underline-offset:3px}
+.glinfo button[hidden]{display:none}
+
+.glraster{list-style:none;margin:var(--ho-3) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:10px}
+.glraster[hidden]{display:none}
+.glraster li{min-width:0;display:flex}
+.gkarte{appearance:none;position:relative;width:100%;min-width:0;display:flex;flex-direction:column;text-align:left;padding:0;border:0;color:#fff;cursor:pointer;border-radius:var(--ho-r-m);overflow:hidden;background:linear-gradient(150deg,#262d3a,#171b23 62%);box-shadow:inset 0 0 0 1px var(--ho-rule);transition:transform var(--ho-fast) var(--ho-ease),box-shadow var(--ho-fast)}
+.gkarte:active{transform:scale(.98)}
+.gkarte .gbild{position:relative;display:block;background:radial-gradient(ellipse 62% 30% at 50% 82%,#000a,transparent 72%),linear-gradient(#ffffff0d,transparent)}
+.gkarte img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;padding:8px 6px 0;box-sizing:border-box}
+.gkarte .gmark{position:absolute;top:7px;right:7px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#090a0db8;color:var(--ho-red-text)}
+.gkarte .gmark svg{fill:currentColor}
+.gkarte .gmark.w{color:var(--ho-gold)}
+.gkarte .gtext{display:block;padding:4px 11px 8px;min-width:0}
+.gkarte .gtext small{display:block;font:600 12px/1.1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--ho-text-3)}
+.gkarte .gtext b{display:block;margin-top:2px;font:italic 700 20px/1.05 var(--cond);text-transform:uppercase;overflow-wrap:anywhere}
+.gkarte .gwerte{display:flex;align-items:center;gap:6px;margin-top:4px;font:500 13px/1.1 var(--body);color:var(--ho-text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gkarte .gwerte i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.gkarte .gstand{margin-top:auto;display:flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;font:600 14px/1.1 var(--body);color:var(--ho-text-2);background:#0a0d1373;box-shadow:inset 0 1px #ffffff12;font-variant-numeric:tabular-nums}
+.gkarte .gstand svg{flex:none}
+.gkarte .cru{display:inline}
+.gkarte.own .gstand{color:var(--ho-ok)}
+.gkarte.buy .gstand,.gkarte.cr .gstand{color:var(--ho-gold)}
+.gkarte.buy .gstand{background:#ffcc4a1f}
+.gkarte.pass .gstand{color:var(--ho-pass)}
+.gkarte.dein{box-shadow:inset 0 0 0 2px var(--ho-red)}
+.gkarte.dein .gstand{background:var(--pd-light,var(--ho-red));color:#fff}
+.gkarte.vor:not(.dein){box-shadow:inset 0 0 0 1px #dce8fbb5}
+.nurvor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Liste: eine Zeile je Auto */
+.glraster.zeilen{grid-template-columns:minmax(0,1fr);gap:var(--ho-2)}
+.zeilen .gkarte{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(88px,auto);align-items:center;min-height:68px}
+.zeilen .gkarte .gbild{align-self:stretch;display:flex;align-items:center}
+.zeilen .gkarte img{padding:4px}
+.zeilen .gkarte .gmark{top:4px;right:auto;left:4px;width:22px;height:22px}
+.zeilen .gkarte .gtext{padding:8px 6px 8px 10px}
+.zeilen .gkarte .gtext b{font-size:18px}
+.zeilen .gkarte .gstand{align-self:stretch;margin:0;justify-content:flex-end;text-align:right;padding:0 12px 0 10px;box-shadow:inset 1px 0 #ffffff12;font-size:13px}
+
+.glleer{display:flex;flex-direction:column;align-items:center;gap:var(--ho-2);padding:44px 12px;text-align:center;color:var(--ho-text-2);font:500 15px/1.4 var(--body)}
+.glleer[hidden]{display:none}
+.glleer>svg{color:var(--ho-text-3)}
+.glleer b{font:italic 700 24px/1.05 var(--cond);text-transform:uppercase;color:#fff}
+.glleer .carbtn,#screen.view3d .cfempty .carbtn{margin-top:var(--ho-2);flex:none;width:auto;min-width:220px;padding:0 22px}
+
+@media (max-width:370px){
+ .zeilen .gkarte{grid-template-columns:84px minmax(0,1fr) auto}
+ .zeilen .gkarte .gtext b{font-size:17px}
+ .zeilen .gkarte .gstand{flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;padding:0 10px 0 8px;max-width:92px}
+ .zeilen .gkarte .cru{display:block}
+}
+/* niedrige Fenster: nur die Besitzreiter bleiben stehen, Suche und Filter rollen mit */
+@media (max-height:700px){
+ .glkopf{display:contents}
+ .glkopf .glplatz{position:sticky;top:0;z-index:3;margin:0 calc(var(--ho-page) * -1);padding:6px var(--ho-page);background:#11151df7;box-shadow:0 1px var(--ho-rule)}
+ #screen.view3d .glkopf .carfilt{margin:0}
+ .glsuche{margin-top:var(--ho-2)}
+}
+
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+ .glwahl{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) minmax(0,1fr) auto}
+ .glwahl .glsel:nth-of-type(3){grid-column:auto}
+ .glfav{padding:0 14px}
+ #screen.view3d .carpanel:not(.shpanel){max-height:none}
+}
+
+/* ---------- Einzelansicht: aktive Filter, gerade gekauft ---------- */
+#screen.view3d .cfaktiv{position:relative;z-index:3;pointer-events:auto;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 2px 4px;font:500 14px/1.2 var(--body);color:var(--ho-text-2);text-align:left}
+#screen.view3d .cfaktiv[hidden]{display:none}
+#screen.view3d .cfaktiv span{min-width:0;overflow-wrap:anywhere}
+#screen.view3d .gneu{position:relative;z-index:3;pointer-events:auto;align-self:stretch;display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 8px;padding:4px 6px 4px 12px;background:#5ee8bb1c;box-shadow:inset 3px 0 var(--ho-ok),inset 0 0 0 1px #5ee8bb40;font:500 14px/1.25 var(--body);color:#fff;text-align:left}
+#screen.view3d .gneu[hidden]{display:none}
+.gneu>svg{flex:none;color:var(--ho-ok)}
+.gneu span{flex:1;min-width:0}
+.gneu button{appearance:none;border:0;flex:none;min-height:44px;margin:-4px 0;padding:0 12px;background:#ffffff1f;color:#fff;font:italic 700 15px/1.05 var(--cond);text-transform:uppercase;cursor:pointer;border-radius:3px}
+
+/* niedrige Hochformate: Platz für das Auto – Doppeltes (Logo, „Ausgewählt“, gefahrene km) entfällt */
+@media (orientation:portrait) and (max-height:765px),(orientation:landscape) and (max-height:500px) and (min-width:560px){
+ #screen.view3d .carpanel:not(.shoppanel):not(.shpanel) .carname .blogo{display:none}
+ #screen.view3d .carpanel:not(.shoppanel):not(.shpanel) .carrow{margin-block:0 4px}
+ #screen.view3d .unlock:has(.mst)>.ul,#screen.view3d .unlock:has(.mst)>.us,#screen.view3d .unlock .mst .mn{display:none}
+ #screen.view3d .unlock{margin-top:6px}
+ #screen.view3d .unlock .mst{margin-top:0}
+ #screen.view3d .carbtns{margin-top:6px}
+}
+@media (orientation:portrait) and (max-height:600px){
+ #screen.view3d .unlock:has(.mst){display:none}
+}
+
+/* ---------- Boost-Farben: fertige Töne (eigene Klasse, „bp“ gehört dem Battle Pass) ---------- */
+.bpre .bvor{appearance:none;flex:none;display:inline-flex;align-items:center;gap:7px;height:var(--ho-hit);padding:0 12px 0 8px;border:0;border-radius:var(--ho-r-s);background:linear-gradient(#2c3340,#20252f);box-shadow:inset 0 0 0 1px var(--ho-rule);color:#fff;font:600 15px/1 var(--cond);white-space:nowrap;cursor:pointer}
+.bpre .bvor i{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff40}
+.bpre .bvor.on{box-shadow:inset 0 0 0 1px #ffeadd,inset 0 -3px #ff9135}
+.bpre .bvor:focus-visible{outline:var(--ho-focus);outline-offset:-2px}
+
+/* ---------- Lesefehler des Spielstands ---------- */
+.wbox{display:flex;flex-direction:column;gap:var(--ho-3)}
+.wbox h3,.wbox p{margin:0}
+.wbox .note{font:500 15px/1.45 var(--body);color:var(--ho-text-2);opacity:1}
+.wbox .note b{color:#fff}
+.wbox .err:empty{display:none}
+.wic{width:52px;height:52px;display:grid;place-items:center;border-radius:var(--ho-r-m);background:#ffb44a1f;color:var(--ho-warn)}
+.wic.ok{background:#5ee8bb1f;color:var(--ho-ok)}
+.wwege,.wlist{display:flex;flex-direction:column;gap:var(--ho-2)}
+.wbox .carbtn.wide{width:100%}
+.wkarte{appearance:none;border:0;min-height:64px;padding:10px 14px;display:grid;gap:3px;text-align:left;color:#fff;background:linear-gradient(#2c3340,#20252f);box-shadow:inset 0 0 0 1px var(--ho-rule);border-radius:var(--ho-r-s);cursor:pointer}
+.wkarte b{font:italic 700 19px/1.1 var(--cond)}
+.wkarte small{font:500 13px/1.2 var(--body);color:var(--ho-text-3)}
+.wkarte span{font:500 14px/1.3 var(--body);color:var(--ho-text-2);font-variant-numeric:tabular-nums}
+.wkarte:focus-visible{outline:var(--ho-focus);outline-offset:2px}
+.wzeile>svg:first-child{color:var(--ho-warn)}
+
+/* ---------- Rekorde nach früheren Regeln ---------- */
+.palt{margin-top:var(--ho-2);padding:12px 14px;border-radius:var(--ho-r-m);background:#ffffff0a;box-shadow:inset 0 0 0 1px var(--ho-rule)}
+.palt h4{margin:0;font:italic 700 17px/1.1 var(--cond);text-transform:uppercase;color:#fff}
+.palt p{margin:4px 0 6px;font:500 13px/1.4 var(--body);color:var(--ho-text-3)}
+.palt ul{list-style:none;margin:0;padding:0}
+.palt li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--ho-rule);font:500 15px/1.2 var(--body);color:var(--ho-text-2)}
+.palt li small{margin-left:8px;font-size:13px;color:var(--ho-text-3)}
+.palt li b{font:italic 700 19px/1 var(--cond);color:var(--ho-text-2);font-variant-numeric:tabular-nums}
+#lb .lbalt{display:block;margin-top:18px;padding:8px 2px;font:600 14px/1.3 var(--body);color:var(--ho-text-3);background:none}
+#lb .alt{opacity:.75}
+#lb>.empty{padding-left:14px}
+
+@media (prefers-reduced-motion:reduce){.gkarte,.gldir svg,.gsicht button{transition:none}}
+#stage.rm .gkarte,#stage.rm .gldir svg,#stage.rm .gsicht button{transition:none}
+#screen .tusub2 button{min-width:var(--ho-hit)}

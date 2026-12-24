@@ -1,5 +1,7 @@
 {
   "_hinweis": "Einzige Stelle für Shop-Preise und -Mengen. Nach jeder Änderung: python3 tools/shop_katalog.py (schreibt supabase-shop-katalog.sql und die Kopie für die Website). Die SQL-Datei dann im Supabase SQL-Editor ausführen. Kennungen (id) nie ändern, nur Namen, Mengen und Preise.",
+  "version": 2,
+  "stand": "2026-12-22",
   "verkauf": {
     "web": false,
     "apple": false,
@@ -12,8 +14,8 @@
       "id": "dia_starter",
       "name": "Starter",
       "diamanten": 100,
-      "app_cent": 99,
-      "web_cent": 99,
+      "app_cent": 129,
+      "web_cent": 119,
       "apple": "de.highwayoverdose.game.dia_starter",
       "google": "dia_starter"
     },
@@ -21,8 +23,8 @@
       "id": "dia_turbo",
       "name": "Turbo",
       "diamanten": 550,
-      "app_cent": 499,
-      "web_cent": 469,
+      "app_cent": 649,
+      "web_cent": 599,
       "apple": "de.highwayoverdose.game.dia_turbo",
       "google": "dia_turbo"
     },
@@ -30,8 +32,8 @@
       "id": "dia_nitro",
       "name": "Nitro",
       "diamanten": 1200,
-      "app_cent": 999,
-      "web_cent": 899,
+      "app_cent": 1299,
+      "web_cent": 1149,
       "apple": "de.highwayoverdose.game.dia_nitro",
       "google": "dia_nitro"
     },
@@ -39,8 +41,8 @@
       "id": "dia_overdrive",
       "name": "Overdrive",
       "diamanten": 2600,
-      "app_cent": 1999,
-      "web_cent": 1799,
+      "app_cent": 2699,
+      "web_cent": 2399,
       "apple": "de.highwayoverdose.game.dia_overdrive",
       "google": "dia_overdrive"
     },
@@ -48,8 +50,8 @@
       "id": "dia_overdose",
       "name": "Overdose",
       "diamanten": 7000,
-      "app_cent": 4999,
-      "web_cent": 4499,
+      "app_cent": 6699,
+      "web_cent": 5999,
       "apple": "de.highwayoverdose.game.dia_overdose",
       "google": "dia_overdose"
     }
@@ -57,32 +59,32 @@
   "premium": {
     "id": "pass_premium",
     "name": "Premium-Pass",
-    "diamanten_preis": 800,
-    "app_cent": 699,
+    "diamanten_preis": 950,
+    "app_cent": 999,
     "apple": "de.highwayoverdose.game.pass_premium",
     "google": "pass_premium",
     "aktiv": true,
-    "_hinweis": "800 Diamanten = 5,99 € zum Web-Kurs des Nitro-Pakets (8,99 € für 1.200). In der App entsprechen 800 Diamanten zum Nitro-Kurs 6,66 €; app_cent ist der Zielpreis, falls der Pass später auch direkt im Store verkauft wird."
+    "_hinweis": "950 Diamanten. app_cent ist der Zielpreis, falls der Pass später auch direkt im Store verkauft wird."
   },
   "tausch": [
     {
       "id": "ex_50",
-      "diamanten": 50,
+      "diamanten": 60,
       "muenzen": 5000
     },
     {
       "id": "ex_100",
-      "diamanten": 100,
+      "diamanten": 115,
       "muenzen": 10000
     },
     {
       "id": "ex_550",
-      "diamanten": 550,
+      "diamanten": 650,
       "muenzen": 60000
     },
     {
       "id": "ex_1200",
-      "diamanten": 1200,
+      "diamanten": 1450,
       "muenzen": 150000
     }
   ],
@@ -90,17 +92,17 @@
     {
       "id": "skip_1",
       "stufen": 1,
-      "diamanten": 100
+      "diamanten": 120
     },
     {
       "id": "skip_5",
       "stufen": 5,
-      "diamanten": 450
+      "diamanten": 550
     },
     {
       "id": "skip_10",
       "stufen": 10,
-      "diamanten": 850
+      "diamanten": 1050
     }
   ]
 }

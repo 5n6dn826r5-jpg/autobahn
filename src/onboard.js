@@ -1,25 +1,25 @@
 // HIGHWAY OVERDOSE – Fahrerprofil: Pflicht-Einrichtung (3 Schritte), Avatar-Auswahl mit Bildausschnitt, Fahrerkarte,
 // Willkommensanimation (einmalig, überspringbar).
-import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261224004630';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261224004630';
-import { normalizePlate, countryOf, loadIndex } from './platecore.js?v=20261224004630';
-import { drawPlate } from './plates.js?v=20261224004630';
-import { writeSave } from './save.js?v=20261224004630';
+import { AVATARS, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261224111855';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261224111855';
+import { normalizePlate, countryOf, loadIndex, loadProfile, validate } from './platecore.js?v=20261224111855';
+import { drawPlate, randomPlate } from './plates.js?v=20261224111855';
+import { writeSave } from './save.js?v=20261224111855';
+import { reducedMotion } from './prefs.js?v=20261224111855';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const flagSrc = (iso) => new URL(`../assets/plates/flags/${String(iso || 'de').toLowerCase()}.svg`, import.meta.url).href;
 
 // ---------------------------------------------------------------- Fahrerkarte
 /** Karte als HTML; Kennzeichen wird danach mit fillCard gezeichnet */
-import { titleText } from './titles.js?v=20261224004630';
-import { current as currentCos, framed } from './cosmetics.js?v=20261224004630';
+import { titleText } from './titles.js?v=20261224111855';
+import { current as currentCos, framed } from './cosmetics.js?v=20261224111855';
 export function cardHTML(save, d = {}) {
   const p = save.profile, plate = normalizePlate(d.plate || save.plate);
   const c = countryOf(plate.iso);
   const km = Math.floor((save.stats.meters || 0) / 1000);
   const cos = d.cos || currentCos(save);
-  return `<div class="dcard bn-${cos.b}" tabindex="0" aria-label="Deine Fahrerkarte">
+  return `<div class="dcard bn-${cos.b}" role="group" aria-label="Deine Fahrerkarte">
     <div class="dc-in">
       <div class="dc-top"><span class="dc-logo">HIGHWAY <b>OVERDOSE</b></span><span class="dc-type">DRIVER CARD</span></div>
       <div class="dc-mid">${framed(avatarMarkup(d.name ?? p.name, d.avatar ?? p.avatar, 'dc-av'), cos.f, 'dc-fr')}
@@ -31,12 +31,12 @@ export function cardHTML(save, d = {}) {
       <span class="dc-glare" aria-hidden="true"></span>
     </div></div>`;
 }
-/** Kennzeichen zeichnen und leichte Neigung bei Berührung */
-export function fillCard(root, plate) {
+/** Kennzeichen zeichnen und leichte Neigung bei Berührung (nicht bei reduzierter Bewegung) */
+export function fillCard(root, plate, save) {
   const card = root.querySelector('.dcard');
   if (!card) return;
   drawPlate(card.querySelector('.dc-plate'), normalizePlate(plate));
-  if (reduced()) return;
+  if (reducedMotion(save) || root.closest?.('.rm')) return;
   const inner = card.querySelector('.dc-in');
   const move = (e) => {
     const r = card.getBoundingClientRect();
@@ -106,11 +106,14 @@ export function startOnboarding(h) {
   const p = save.profile;
   const cands = plateCandidates(save, h.carName);
   const draft = { name: p.name || '', avatar: p.avatar || '', plate: (cands[0] && cands[0].plate) || null, step: 1 };
+  // Der Vorschlag fürs erste Kennzeichen ist gewürfelt: nie eines zeigen, das die Eingabe selbst ablehnt (sonst geht es nicht weiter)
+  if (draft.plate && cands.length === 1 && cands[0].labels.join() === 'Profil' && draft.plate.iso === 'DE') loadProfile('DE').then((prof) => { for (let i = 0; i < 60 && validate(prof, draft.plate); i++) draft.plate = normalizePlate(randomPlate()); }).catch(() => {});
   const el = document.createElement('div');
   el.id = 'onboard';
   el.setAttribute('data-ui', '');
+  if (reducedMotion(save)) el.classList.add('still');
   el.innerHTML = `<div class="ob-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="ob-wrap"><div class="ob-prog" aria-label="Fortschritt"><span data-s="1">01</span><span data-s="2">02</span><span data-s="3">03</span></div>
+    <div class="ob-wrap"><div class="ob-prog" role="progressbar" aria-label="Einrichtung" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span data-s="1">Profil</span><span data-s="2">Kennzeichen</span><span data-s="3">Fahrerkarte</span></div>
     <div class="ob-body"></div></div>`;
   h.stage.appendChild(el);
   requestAnimationFrame(() => el.classList.add('show'));
@@ -118,18 +121,22 @@ export function startOnboarding(h) {
   const go = (n) => { draft.step = n; render(); };
 
   function render() {
-    el.querySelectorAll('.ob-prog span').forEach((s) => s.classList.toggle('on', Number(s.dataset.s) <= draft.step));
+    const prog = el.querySelector('.ob-prog');
+    prog.setAttribute('aria-valuenow', draft.step); prog.setAttribute('aria-valuetext', `Schritt ${draft.step} von 3`);
+    el.querySelectorAll('.ob-prog span').forEach((s) => { s.classList.toggle('on', Number(s.dataset.s) <= draft.step); s.classList.toggle('jetzt', Number(s.dataset.s) === draft.step); });
+    body.className = `ob-body ob-s${draft.step}`; el.querySelector('.ob-wrap').scrollTop = 0;
     body.classList.remove('in'); void body.offsetWidth; body.classList.add('in');
     if (draft.step === 1) step1(); else if (draft.step === 2) step2(); else step3();
   }
 
   function step1() {
-    body.innerHTML = `<p class="ob-k">01 – DEIN FAHRERPROFIL</p>
-      <h1 class="ob-h">WILLKOMMEN BEI<br><span>HIGHWAY OVERDOSE</span></h1>
-      <p class="ob-sub">Erstelle dein persönliches Fahrerprofil.</p>
+    const auto = save.cars.selected;
+    body.innerHTML = `<h1 class="ob-h">WILLKOMMEN BEI<br><span>HIGHWAY OVERDOSE</span></h1>
+      <p class="ob-sub">Leg dein Fahrerprofil an. Das dauert keine Minute.</p>
       <button class="ob-av" aria-label="Profilbild wählen">${avatarMarkup(draft.name, draft.avatar, 'big')}<span class="cam">+</span></button>
-      <div class="field ob-name"><input id="obname" class="pin" maxlength="24" autocomplete="nickname" placeholder="Dein Spielername" value="${esc(draft.name)}" enterkeyhint="next">
+      <div class="field ob-name"><label class="fl" for="obname">Fahrername</label><input id="obname" class="pin" maxlength="16" autocomplete="nickname" placeholder="3 bis 16 Zeichen" value="${esc(draft.name)}" enterkeyhint="next" aria-describedby="obmsg">
         <div class="ob-cnt"><span id="obmsg" role="status"></span><span id="obcount">0/16</span></div></div>
+      <div class="ob-car"><img src="${new URL(`../assets/cars/${esc(auto)}.webp`, import.meta.url).href}" alt="" decoding="async"><span><small>${save.cars.owned.length > 1 ? 'Dein Auto' : 'Dein erstes Auto'}</small><b>${esc(h.carName(auto))}</b><small>Steht schon in deiner Garage</small></span></div>
       <button class="carbtn go wide" id="obnext">Weiter</button>`;
     const inp = body.querySelector('#obname'), next = body.querySelector('#obnext');
     const upd = () => {
@@ -150,9 +157,8 @@ export function startOnboarding(h) {
   function step2() {
     const pick = cands.length > 1 ? `<div class="field"><span class="fl">Deine bisherigen Kennzeichen – welches wird dein persönliches?</span>
       <div class="chips ob-cands">${cands.map((c, i) => `<button data-i="${i}">${esc(c.labels.join(', '))}</button>`).join('')}</div></div>` : '';
-    body.innerHTML = `<p class="ob-k">02 – DEIN KENNZEICHEN</p><h1 class="ob-h">DEIN KENNZEICHEN</h1>
-      <p class="ob-sub">Wähle das Kennzeichen, das dich auf der Autobahn begleitet.</p>
-      <div class="ob-free"><b>ERSTES KENNZEICHEN KOSTENLOS</b><small>Spätere Kennzeichenänderungen kosten Münzen.</small></div>
+    body.innerHTML = `<h1 class="ob-h">DEIN KENNZEICHEN</h1>
+      <p class="ob-sub">Das erste ist kostenlos. Spätere Änderungen kosten Münzen.</p>
       ${pick}<div class="ob-plate"></div>`;
     const box = body.querySelector('.ob-plate');
     const mount = (cur) => {
@@ -171,11 +177,12 @@ export function startOnboarding(h) {
   }
 
   function step3() {
-    body.innerHTML = `<p class="ob-k">03 – DEINE FAHRERKARTE</p><h1 class="ob-h">DEINE FAHRERKARTE</h1>
+    body.innerHTML = `<h1 class="ob-h">DEINE FAHRERKARTE</h1>
+      <p class="ob-sub">Alles richtig? Du kannst sie später im Profil ändern.</p>
       ${cardHTML(save, draft)}
       <p class="err" id="obfail" role="alert"></p>
-      <div class="pbtns"><button class="carbtn" id="obedit">Profil bearbeiten</button><button class="carbtn go" id="obgo">Losfahren</button></div>`;
-    fillCard(body, draft.plate);
+      <div class="pbtns"><button class="carbtn" id="obedit">Ändern</button><button class="carbtn go" id="obgo">Losfahren</button></div>`;
+    fillCard(body, draft.plate, save);
     body.querySelector('#obedit').addEventListener('click', () => go(1));
     let done = false;
     body.querySelector('#obgo').addEventListener('click', async () => {
@@ -203,10 +210,10 @@ export function startOnboarding(h) {
     body.innerHTML = `<div class="wl-card">${cardHTML(save)}</div>
       <div class="wl-greet"><h1>WILLKOMMEN, ${esc(save.profile.name.toUpperCase())}</h1><p>DEINE REISE BEGINNT JETZT.</p></div>
       <button class="glink wl-skip">Überspringen</button>`;
-    fillCard(body, save.plate);
+    fillCard(body, save.plate, save);
     const timers = [];
     // reduzierte Bewegung: keine Kamerabewegung, nur ruhige Überblendungen – Begrüßung bleibt lesbar
-    const T = reduced() ? { w1: 0, w2: 700, start: 900, w3: 900, end: 2800 } : { w1: 50, w2: 1500, start: 2100, w3: 2500, end: 4300 };
+    const T = reducedMotion(save) ? { w1: 0, w2: 700, start: 900, w3: 900, end: 2800 } : { w1: 50, w2: 1500, start: 2100, w3: 2500, end: 4300 };
     const at = (ms, f) => timers.push(setTimeout(f, ms));
     const finish = () => { timers.forEach(clearTimeout); el.classList.add('out'); setTimeout(() => { el.remove(); h.onDone(); }, 450); };
     body.querySelector('.wl-skip').addEventListener('click', finish);

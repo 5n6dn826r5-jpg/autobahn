@@ -38,7 +38,7 @@ create or replace function public.autobahn_plate_free(p_plate text, p_driver tex
 returns boolean language sql security definer set search_path = public stable as $$
   select not exists (select 1 from autobahn_players where plate = p_plate and driver_id is distinct from p_driver);
 $$;
-revoke select on public.autobahn_players from anon, authenticated;
+revoke all on public.autobahn_players from anon, authenticated;
 grant select (name, avatar, car, best, best_km, week, week_best, week_km, stats, updated_at, driver_id) on public.autobahn_players to anon, authenticated;
 
 -- ------------------------------------------------------------------ Hilfen

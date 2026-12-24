@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Tutorial: Willkommen, spielbare Fahrstunde (Klassik) und Menü-Tour.
 // Alle Texte stehen in tutorial-texte.js. Das Tutorial ändert keine Spielregeln: es setzt nur gezielt Verkehr,
 // bremst kurz die Zeit und fängt Crashs ab (Station neu statt Rundenende). Nichts davon wird gewertet.
-import { TUT_TEXT as T } from './tutorial-texte.js?v=20261224004630';
-import { burst, countUp, reduced } from './passfx.js?v=20261224004630';
-import { earn } from './coins.js?v=20261224004630';
+import { TUT_TEXT as T } from './tutorial-texte.js?v=20261224111855';
+import { burst, countUp, reduced } from './passfx.js?v=20261224111855';
+import { earn } from './coins.js?v=20261224111855';
 
 export const TUT_REWARD = { cr: 2500, nitro: 5 };
 const CAP = 150;                       // Tempo im Tutorial (km/h)
@@ -519,7 +519,7 @@ export function createTutorial(G) {
     if (give) {
       t.reward = true;
       earn(G.save, 'tutorial', TUT_REWARD.cr);
-      G.save.nitro = (G.save.nitro || 0) + TUT_REWARD.nitro;
+      G.save.nitro = Math.min(999, (G.save.nitro || 0) + TUT_REWARD.nitro);
       persist();
       G.refreshNitro();
       G.ui.refresh && G.ui.refresh();
@@ -549,11 +549,13 @@ export function createTutorial(G) {
   // ---------------------------------------------------------------- Dialoge
   function modal(html, onPick) {
     const wrap = h(`<div class="tt-modal" data-ui>${html}</div>`);
+    let zu = false;
     document.body.appendChild(wrap);
     requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('show')));
     wrap.addEventListener('click', (e) => {
       const b = e.target.closest('[data-a]');
-      if (!b) return;
+      if (!b || zu) return;
+      zu = true;                                           // Doppeltipp löst die Auswahl nur einmal aus
       G.sound.play('tap', { gain: 0.5 });
       wrap.classList.remove('show');
       setTimeout(() => wrap.remove(), 220);
@@ -613,6 +615,7 @@ export function createTutorial(G) {
     const st = steps[i];
     const ui = G.ui;
     if (st.open) { if (ui.screen !== st.open) ui.open(st.open); } else if (ui.screen) ui.close();
+    if (st.tab) document.querySelector(`.settabs [data-tab="${st.tab}"]`)?.click();      // Einstellungen: Bereich mit dem Ziel
     G.sound.play('tap', { gain: 0.4, rate: 1.15 });
     const bub = tour.el.querySelector('.tt-bub');
     bub.classList.remove('show');

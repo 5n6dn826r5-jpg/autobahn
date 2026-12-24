@@ -41,7 +41,7 @@ function paintOne(w, v) {
   let ok = false;
   if (w.offsetParent !== null || w.getClientRects().length) {
     for (const k of [1, 0.93, 0.86]) { scale(k); if (fits()) { ok = true; break; } }
-    if (!ok) { scale(1); text(true); if (!fits()) scale(0.86); }
+    if (!ok) { text(true); for (const k of [1, 0.86, 0.74, 0.62, 0.5]) { scale(k); if (fits()) break; } }      // kleinere Stufen nur bei großer Systemschrift
   }
   const lock = w.classList.contains('locked');
   const name = { coins: ['Münzen', 'Münzen tauschen'], gems: ['Diamanten', 'Diamanten kaufen'], nitro: ['Nitro-Kanister', 'Nitro kaufen'] };
@@ -58,7 +58,10 @@ const values = () => {
 };
 
 /** alle Leisten im Dokument (oder in root) neu füllen */
+let spaeter = 0;
 export function paintWallets(root = document) {
+  // Während des Starts liegt der Ladebildschirm darüber; jede Messung würde das ganze Layout erzwingen. Einmal im ersten Bild danach reicht
+  if (!window.__booted) { spaeter ||= requestAnimationFrame(() => { spaeter = 0; paintWallets(); }); return; }
   const v = values();
   last = `${v.coins}|${v.gems}|${v.nitro}`;
   root.querySelectorAll('[data-wallet]').forEach((w) => paintOne(w, v));

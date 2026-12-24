@@ -12,7 +12,7 @@ on:
         default: '1.0.0'
   push:
     branches: [main]
-    paths: ['ios-app/**', 'tools/ios_www.sh', '.github/workflows/ios.yml']
+    paths: ['ios-app/**', 'tools/ios_www.sh', 'tools/dateiliste.py', '.github/workflows/ios.yml']
 permissions:
   contents: read
 jobs:

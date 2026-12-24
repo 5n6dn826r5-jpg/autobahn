@@ -1,10 +1,11 @@
 // Öffentliches Fahrerprofil: eigenes Ausstellungsfahrzeug, Privatsphäre, Hochladen der gespeicherten Konfiguration.
 // Hochgeladen wird nur, was im Spielstand gespeichert ist (keine Optik-Vorschau), und nur bei Änderungen.
-import { CARS } from './garage.js?v=20261224004630';
-import { customFor, selOf, writeSave } from './save.js?v=20261224004630';
-import { tuneOf, AREAS } from './tuning.js?v=20261224004630';
-import { pushShowroom, pushPrivacy } from './online.js?v=20261224004630';
-import { sanitizeStickers } from './optik.js?v=20261224004630';
+import { CARS } from './garage.js?v=20261224111855';
+import { customFor, selOf, writeSave } from './save.js?v=20261224111855';
+import { tuneOf, AREAS } from './tuning.js?v=20261224111855';
+import { pushShowroom, pushPrivacy } from './online.js?v=20261224111855';
+import { sanitizeStickers } from './optik.js?v=20261224111855';
+import { KIT_PARTS } from './bodykit.js?v=20261224111855';
 
 export const PRIV_DEFAULT = { profile: true, showroom: true, plate: false, stats: true };
 /** neutrales Kennzeichen, wenn der Besitzer seins nicht freigibt (die echte Kombination wird dann nicht übertragen) */
@@ -81,6 +82,7 @@ export function cleanSel(sel) {
   o.ug = sel.ug && typeof sel.ug === 'object' ? { ...sel.ug } : null;
   o.fx = sel.fx && typeof sel.fx === 'object' ? sel.fx : null;
   o.stickers = sanitizeStickers(sel.stickers);
+  o.kit = { on: sel.kit && Array.isArray(sel.kit.on) ? KIT_PARTS.map((p) => p.key).filter((k) => sel.kit.on.includes(k)) : [] };   // nur bekannte Teile
   o.horn = typeof sel.horn === 'string' && /^[a-z_]{2,20}$/.test(sel.horn) ? sel.horn : 'std';
   return o;
 }

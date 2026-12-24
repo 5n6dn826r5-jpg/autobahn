@@ -102,14 +102,21 @@ export class Score {
     this.render();
   }
 
-  render() {
+  /** Anzeige vormerken: Gerechnet wird in Teilschritten, geschrieben nur einmal je Bild (zeige) */
+  render() { this.neu = true; }
+  zeige() {
+    if (!this.neu) return;
+    this.neu = false;
     const { score, mult, bar } = this.el;
     score.textContent = fmt(this.total);
-    const m = this.mult * this.chase * this.nitro;
-    mult.textContent = `×${m}`;
+    const m = this.mult * this.chase * this.nitro * (this.boost || 1);
+    const mt = `×${String(m).replace('.', ',')}`;
+    if (mult.textContent !== mt) mult.textContent = mt;                 // nur bei neuer Stufe, sonst jedes Bild ein neuer Textknoten
     const wrap = mult.parentElement;
-    wrap.classList.toggle('on', this.count >= 2 || this.nitro > 1);
-    const level = String(Math.min(5, m));
+    wrap.classList.toggle('on', m > 1);
+    const grund = [this.nitro > 1 && 'Nitro', this.chase > 1 && 'Polizei', this.boost > 1 && 'Boost'].filter(Boolean).join(' · ');
+    if (wrap.dataset.grund !== grund) wrap.dataset.grund = grund;
+    const level = String(Math.min(5, Math.floor(m)));
     if (wrap.dataset.level !== level) {
       // kurzer Puls bei jeder neuen Stufe
       if (m > Number(wrap.dataset.level || 1)) { wrap.classList.remove('bump'); void wrap.offsetWidth; wrap.classList.add('bump'); }
@@ -121,6 +128,13 @@ export class Score {
   }
 
   popup(label, pts, m) {
+    const da = this.rows.find((r) => r.label === label);
+    if (da) {                                   // gleiches Manöver, solange die Zeile steht: zusammenfassen
+      da.n++; da.pts += pts; this.zeile(da, m);
+      this.el.popups.appendChild(da.el);         // neu einhängen: Einblendung beginnt von vorn
+      this.ablauf(da);
+      return;
+    }
     const d = document.createElement('div');
     d.className = 'pop';
     // unterste freie Zeile nehmen, damit sich nichts überlagert
@@ -131,15 +145,22 @@ export class Score {
     }
     let row = 0;
     while (this.rows.some((r) => r.row === row)) row++;
-    const entry = { row, el: d };
+    const entry = { row, el: d, label, n: 1, pts, t: 0 };
     this.rows.push(entry);
     d.style.setProperty('--row', String(row));
-    if (pts >= 1000) d.classList.add('big');
-    d.innerHTML = `<span class="pl">${label}</span><span class="pp">+${fmt(pts)}</span>${m > 1 ? `<span class="pm">×${m}</span>` : ''}`;
+    this.zeile(entry, m);
     pops.appendChild(d);
-    setTimeout(() => {
-      d.remove();
-      const i = this.rows.indexOf(entry);
+    this.ablauf(entry);
+  }
+  zeile(r, m) {
+    r.el.classList.toggle('big', r.pts >= 1000);
+    r.el.innerHTML = `<span class="pl">${r.label}${r.n > 1 ? ` ${r.n}×` : ''}</span><span class="pp">+${fmt(r.pts)}</span>${m > 1 ? `<span class="pm">×${String(m).replace('.', ',')}</span>` : ''}`;
+  }
+  ablauf(r) {
+    clearTimeout(r.t);
+    r.t = setTimeout(() => {
+      r.el.remove();
+      const i = this.rows.indexOf(r);
       if (i >= 0) this.rows.splice(i, 1);
     }, 1100);
   }

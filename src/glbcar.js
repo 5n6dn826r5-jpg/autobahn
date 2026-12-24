@@ -4,7 +4,7 @@
 // Lack, Felgen, Tönung, Bremslicht, Blinker, Schaden und Tuning ohne Sonderfälle.
 // Geladen wird erst bei Bedarf (gewähltes Auto, Garage); danach liegt das Modell im Speicher und offline im Service Worker.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224004630';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224111855';
 
 const MODEL_V = 2;    // bei neuen Modelldateien erhöhen, dann lädt jedes Handy sie neu (einzelne Autos: Feld v im Eintrag)
 
@@ -140,20 +140,23 @@ function parseGLB(buf) {
 
 const ready = new Map();     // schlüssel -> { geos, mats }
 const pending = new Map();   // schlüssel -> Promise
-const failed = new Set();
+const failed = new Map();    // schlüssel -> Zeitpunkt des Fehlschlags; nach kurzer Pause oder sobald das Netz wieder da ist neu versuchen
+const RETRY_MS = 20000;
+const gesperrt = (key) => { const t = failed.get(key); if (t === undefined) return false; if (Date.now() - t < RETRY_MS) return true; failed.delete(key); return false; };
+if (typeof window !== 'undefined') window.addEventListener('online', () => failed.clear());
 
-export const hasModel = (key) => !!GLB_CARS[key] && !failed.has(key);
+export const hasModel = (key) => !!GLB_CARS[key] && !gesperrt(key);
 export const modelReady = (key) => ready.get(key) || null;
 
 /** Modell laden (einmal); liefert true, sobald es bereitsteht, false bei Fehler (dann bleibt das Code-Modell) */
 export function loadModel(key) {
-  if (!GLB_CARS[key] || failed.has(key)) return Promise.resolve(false);
+  if (!GLB_CARS[key] || gesperrt(key)) return Promise.resolve(false);
   if (ready.has(key)) return Promise.resolve(true);
   if (!pending.has(key)) {
     pending.set(key, fetch(`models/cars/${key}.glb?v=${GLB_CARS[key].v || MODEL_V}`)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
       .then((buf) => { ready.set(key, parseGLB(buf)); return true; })
-      .catch((e) => { console.warn(`Fahrzeugmodell ${key} nicht geladen, Ersatzmodell aktiv`, e); failed.add(key); return false; })
+      .catch((e) => { console.warn(`Fahrzeugmodell ${key} nicht geladen, Ersatzmodell aktiv`, e); failed.set(key, Date.now()); return false; })
       .finally(() => pending.delete(key)));
   }
   return pending.get(key);

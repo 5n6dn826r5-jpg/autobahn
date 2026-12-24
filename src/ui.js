@@ -1,50 +1,57 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261224004630';
-import { freeToday, countAd } from './ads.js?v=20261224004630';
-import { ACTIONS } from './scoring.js?v=20261224004630';
-import { CARS } from './garage.js?v=20261224004630';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261224004630';
-import { customFor, selOf, writeSave, bestOf } from './save.js?v=20261224004630';
-import { reducedMotion } from './prefs.js?v=20261224004630';
-import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached } from './mail.js?v=20261224004630';
-import { drawPlate } from './plates.js?v=20261224004630';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261224004630';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261224004630';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261224004630';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261224004630';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261224004630';
-import { PASS_PAINTS } from './optik.js?v=20261224004630';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261224004630';
-import { PLATE_FRAMES } from './plateframe.js?v=20261224004630';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261224004630';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261224004630';
-import * as P from './pass.js?v=20261224004630';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261224004630';
-import { createPassUI } from './passui.js?v=20261224004630';
-import { EVENTS } from './config.js?v=20261224004630';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, OPTIK_PRICE, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261224004630';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261224004630';
-import { vehicleInfo } from './marken.js?v=20261224004630';
-import { createOptikUI } from './optikui.js?v=20261224004630';
-import { createGlowUI } from './glowui.js?v=20261224004630';
-import * as acc from './account.js?v=20261224004630';
-import { createShopUI, gem } from './shopui.js?v=20261224004630';
-import { refresh as shopRefresh } from './shop.js?v=20261224004630';
-import { rpc as rpcOnline } from './online.js?v=20261224004630';
-import { refreshMissions, claimable, dailyState } from './missions.js?v=20261224004630';
-import { createAufgaben } from './aufgaben.js?v=20261224004630';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261224004630';
-import { spend } from './coins.js?v=20261224004630';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261224004630';
-import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261224004630';
-import { TT, ttBest, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261224004630';
-import { loadOwnGhost } from './replay.js?v=20261224004630';
-import { masteryOf, MASTERY_KM } from './mastery.js?v=20261224004630';
-import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261224004630';
-import { loadModel } from './glbcar.js?v=20261224004630';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261224004630';
-import { ownedTitles } from './titles.js?v=20261224004630';
-import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount, evaluateAchv } from './achievements.js?v=20261224004630';
+import { createCrashView } from './crashview.js?v=20261224111855';
+import { freeToday, countAd } from './ads.js?v=20261224111855';
+import { ACTIONS } from './scoring.js?v=20261224111855';
+import { CARS } from './garage.js?v=20261224111855';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261224111855';
+import { customFor, selOf, writeSave, setFehlerHook, bestOf, alteRekorde } from './save.js?v=20261224111855';
+import { createWiederherstellung } from './wiederherstellung.js?v=20261224111855';
+import { reducedMotion } from './prefs.js?v=20261224111855';
+import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached, postLegen, hatPost } from './mail.js?v=20261224111855';
+import { drawPlate } from './plates.js?v=20261224111855';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261224111855';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261224111855';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261224111855';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261224111855';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261224111855';
+import { PASS_PAINTS } from './optik.js?v=20261224111855';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261224111855';
+import { PLATE_FRAMES } from './plateframe.js?v=20261224111855';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261224111855';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261224111855';
+import * as P from './pass.js?v=20261224111855';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261224111855';
+import { createPassUI } from './passui.js?v=20261224111855';
+import { EVENTS } from './config.js?v=20261224111855';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, stagePrice, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261224111855';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261224111855';
+import { vehicleInfo } from './marken.js?v=20261224111855';
+import { createOptikUI } from './optikui.js?v=20261224111855';
+import { createGlowUI } from './glowui.js?v=20261224111855';
+import * as acc from './account.js?v=20261224111855';
+import { createShopUI, gem } from './shopui.js?v=20261224111855';
+import { refresh as shopRefresh } from './shop.js?v=20261224111855';
+import { rpc as rpcOnline } from './online.js?v=20261224111855';
+import { refreshMissions, claimable, dailyState, verpasstVon, verpasstGesehen, tagText } from './missions.js?v=20261224111855';
+import { createAufgaben } from './aufgaben.js?v=20261224111855';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261224111855';
+import { OPTIK_PREIS, KIT_PREIS } from './preise.js?v=20261224111855';
+import { zahle, kaufDialog } from './kauf.js?v=20261224111855';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261224111855';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261224111855';
+import { TT, ttBest, ttAlt, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261224111855';
+import { loadOwnGhost } from './replay.js?v=20261224111855';
+import { masteryOf, MASTERY_KM, masteryBadges } from './mastery.js?v=20261224111855';
+import { KIT_PARTS, KIT_SETS, kitSupport } from './bodykit.js?v=20261224111855';
+import { loadModel } from './glbcar.js?v=20261224111855';
+import { GF_TABS, ANSICHTEN, createGarageListe } from './garageliste.js?v=20261224111855';
+import { createEbenen } from './ebenen.js?v=20261224111855';
+import { createMeldungen } from './meldungen.js?v=20261224111855';
+import { eigenerPlatz } from './leaderboard.js?v=20261224111855';
+import { freischaltungen, enqueueUnlocks, unlockQ } from './unlock.js?v=20261224111855';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261224111855';
+import { ownedTitles } from './titles.js?v=20261224111855';
+import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount } from './achievements.js?v=20261224111855';
 
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
@@ -87,6 +94,11 @@ const ICON = {
   swap: '<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 12 4 4-4 4"/><path d="M21 16H7"/>',
   gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M3.5 13h17M12 9v11.5"/><path d="M12 9C9.5 9 7 8 7 6s2.5-2.2 5 3c2.5-5.2 5-5 5-3s-2.5 3-5 3z"/>',
   play: '<circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.6v6.8l5.6-3.4z"/>',
+  raster: '<rect x="4" y="4" width="6.6" height="6.6" rx="1"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1"/>',
+  zeilen: '<path d="M4 6h3.5M4 12h3.5M4 18h3.5M11 6h9M11 12h9M11 18h9"/>',
+  wuerfel: '<path d="M12 3.2l7.8 4.4v8.8L12 20.8l-7.8-4.4V7.6z"/><path d="M4.4 7.7L12 12l7.6-4.3M12 12v8.6"/>',
+  regler: '<path d="M4 7h9M17.5 7H20M4 17h2.5M11 17h9"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="8.7" cy="17" r="2.2"/>',
+  umkehr: '<path d="M7.5 19V5M4 8.5 7.5 5 11 8.5M16.5 5v14M13 15.5l3.5 3.5 3.5-3.5"/>',
 };
 const svg = (name, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
@@ -97,7 +109,7 @@ export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class
 // iPhone-App (Capacitor-Hülle): keine angekündigten, noch nicht nutzbaren Funktionen (Apple 2.1), kein Freischalten per Code (3.1.1)
 const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onTimeTrial, onShareGhost, onPrefs, onMail, onGift, onDuel, onTutorial, onOnboarded, onRivals, sound, garage, ads }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onTimeTrial, onShareGhost, onPrefs, onMail, onGift, onDuel, onTutorial, onOnboarded, onRivals, onErfolge, sound, garage, ads }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -124,16 +136,26 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const NITRO_IC = '<svg class="nic" viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="5" width="8" height="13" rx="3" fill="#D9DDE3"/><rect x="8" y="2.5" width="4" height="3" rx="1" fill="#D9DDE3"/></svg>';
   const rewardTxt = (r) => `${crTxt(r.coins)}${r.nitro ? ` <span class="rn2">${NITRO_IC}${r.nitro}</span>` : ''}`;
 
+  let ebenen = null;                          // Fenster, Fokus und „Zurück“ (ebenen.js), wird unten angelegt
+  const meldungen = createMeldungen({ frei: (art) => menueFrei(art) });
   // ---------- kleines Fenster (fremdes Profil, Tagesbelohnung) ----------
-  const modalEl = el('<div id="modal" data-ui><div class="mcard"></div></div>');
+  const modalEl = el('<div id="modal" data-ui><div class="mcard" role="dialog" aria-modal="true" tabindex="-1"></div></div>');
   stage.appendChild(modalEl);
-  function modal(html, bind) {
-    modalEl.querySelector('.mcard').innerHTML = html;
+  let modalOpt = {};
+  /** opt.ab: wird gerufen, wenn das Fenster ohne Auswahl geschlossen wird (daneben tippen, Escape, Zurück) · opt.fest: nur über seine Knöpfe zu schließen */
+  function modal(html, bind, opt = {}) {
+    const karte = modalEl.querySelector('.mcard');
+    modalOpt = opt;
+    karte.innerHTML = html; karte.scrollTop = 0;
+    const h = karte.querySelector('h2,h3');
+    if (h) { h.id ||= 'mtitel'; karte.setAttribute('aria-labelledby', h.id); karte.removeAttribute('aria-label'); } else { karte.removeAttribute('aria-labelledby'); karte.setAttribute('aria-label', 'Hinweis'); }
     modalEl.classList.add('show');
-    if (bind) bind(modalEl.querySelector('.mcard'));
+    if (bind) bind(karte);
+    if (ebenen) ebenen.pruefe();
   }
-  function closeModal() { modalEl.classList.remove('show'); }
-  modalEl.addEventListener('click', (e) => { if (e.target === modalEl || e.target.closest('[data-close]')) closeModal(); });
+  function closeModal() { modalEl.classList.remove('show'); modalOpt = {}; }
+  function modalAb() { if (modalOpt.fest) return; const f = modalOpt.ab; closeModal(); if (f) f(); }
+  modalEl.addEventListener('click', (e) => { if (e.target === modalEl || e.target.closest('[data-close]')) modalAb(); });
 
   // Aufgaben, 7-Tage-Übersicht und Meldung am Tagesanfang (aufgaben.js, Vorlage HO-Aufgaben)
   const aufg = createAufgaben({
@@ -144,9 +166,23 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     body: () => $('#screenbody'),
     grabScroll: () => grabScroll(), putScroll: (l) => putScroll(l),
     setBack: (label, fn) => { const hb = screen.querySelector('.hback'); hb.hidden = false; hb.setAttribute('aria-label', label); hb.onclick = fn; },
-    canPopup: () => !openName && !modalEl.classList.contains('show') && !crashView.open,
+    canPopup: () => !openName && !crashView.open && [null, '#dailypop'].includes(ebenen.oberste()),
   });
-  const showDaily = () => aufg.showDaily();
+  const showDaily = () => meldungen.melde('tagesbonus', () => aufg.showDaily());
+  // Verpasste Aufgaben des letzten Wechsels: einmal unten in „Aufgaben“, nach dem Verlassen der Seite weg
+  let verpasstDa = false;
+  function verpasstZeigen(body) {
+    const v = verpasstVon(save), regeln = body.querySelector('.aqrules');
+    if (!v || !regeln) return;
+    verpasstDa = true;
+    const wert = (x, n) => (x.id === 'meters' ? (n / 1000).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : fmt(n));
+    const zeile = (x) => { const p = Math.min(x.prog, x.goal), j = x.kind === 'weekly' ? 3 : ({ near: 1, exits: 2 }[x.id] || 0);
+      return `<li class="aqjob missed j${j}"><div class="aqmotif"><i></i></div><div class="aqcontent"><div class="aqgoal">${esc(x.text)}</div>
+        <div class="aqbar" aria-hidden="true"><b style="width:${Math.min(100, (p / x.goal) * 100) || 0}%"></b></div>
+        <div class="aqrow"><span class="aqratio">${svg('close', 13)} Verpasst · ${wert(x, p)} / ${wert(x, x.goal)}${x.id === 'meters' ? ' km' : ''}</span><span class="aqreward" aria-label="${fmt(x.coins)} Münzen nicht erhalten"><i aria-hidden="true" class="sha it" style="--x:0%;--y:0%"></i>+${fmt(x.coins)}</span></div></div></li>`; };
+    regeln.before(el(`<div class="aqmiss"><div class="aqsec"><h3>Verpasst</h3><span class="aqtime">${esc([...new Set(v.liste.map((x) => tagText(x.raum)))].join(' · '))}</span></div><ol>${v.liste.map(zeile).join('')}</ol></div>`));
+  }
+  function verpasstWeg() { if (verpasstDa) { verpasstDa = false; verpasstGesehen(save); } }
 
   // ---------- Leerlauf: Rekord und Münzen unter dem Logo ----------
   // Guthabenleiste (gemeinsame Komponente, Vorlage HO-Guthaben): Rekord · Münzen (→ Münzen tauschen) · Diamanten (→ Diamanten kaufen)
@@ -261,15 +297,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const stopEsPreview = () => { if (esStop) { esStop(); esStop = null; } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopEsPreview(); });
   let carIndex = 0;
-  // Garagenfilter: eigener Schlüssel (Spielstand bleibt unberührt); merkt Filter und zuletzt gesehenes Auto je Filter
-  const GF_TABS = [['all', 'Alle'], ['own', 'Im Besitz'], ['not', 'Nicht im Besitz']];
-  const GF_KEY = 'ho.garage.filter';
-  const gfLoad = () => { try { const o = JSON.parse(localStorage.getItem(GF_KEY)) || {}; return { f: GF_TABS.some(([k]) => k === o.f) ? o.f : 'all', pos: o.pos && typeof o.pos === 'object' ? o.pos : {} }; } catch { return { f: 'all', pos: {} }; } };
-  const gfSave = (g) => { try { localStorage.setItem(GF_KEY, JSON.stringify(g)); } catch {} };
+  // Garagenfilter und Übersicht (garageliste.js): merkt je Profil Filter, Ansicht und zuletzt gesehenes Auto
+  let glZeige = () => {}, glGeaendert = () => {};
+  const gl = createGarageListe({ save, esc, svg, crTxt, sound, zeige: (i) => glZeige(i), geaendert: () => glGeaendert() });
+  let gDetail = false;     // Einzelansicht wurde aus der Übersicht geöffnet: „Zurück“ führt dorthin
+  let gRueck = null;       // { ueber, detail } vor dem Ausflug in den Shop
+  let gNeu = null;         // gerade gekauftes Auto (Hinweis mit direktem Weg)
   let focusKey = null;     // Garage mit diesem Auto öffnen (z. B. nach einer Lieferung)
   let tuneCar = null, tuneArea = null, tuneStart = null;   // zuletzt im Tuning gezeigtes Auto und Bereich
   let tuneOsub = null;                  // zuletzt gezeigter Optik-Tab (lack, sticker, extras)
   let tuneReturn = false, ocatStart = null;
+  let tuneStand = null, tuneRueck = null;   // Tuning vor dem Ausflug in den Shop: Auto, Bereich, Stufe, Reiter und nicht übernommene Auswahl
   let plateCar = null;                    // (alt) Kennzeichen je Auto – seit dem Fahrerprofil gilt ein persönliches Kennzeichen
   let plateFrom = 'profil';               // wohin „Abbrechen“ auf der Kennzeichen-Seite zurückführt
   let lbTab = 'week', lbShow = 'week', lbFm = 'klassisch', lbTw = null, lbTs = 'all';
@@ -290,7 +328,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const time = (sec) => { const m = Math.floor((sec || 0) / 60); return m >= 60 ? `${Math.floor(m / 60)} Std. ${m % 60} Min.` : `${m} Min.`; };
     const items = [
       ['Rekord', best != null ? fmt(best) : null],
-      ['Runden', st.runs != null ? fmt(st.runs) : null],
+      ['Fahrten', st.runs != null ? fmt(st.runs) : null],
       ['Kilometer', st.km != null ? dec(st.km) : null],
       ['Längste Fahrt', st.bestKm != null ? `${dec(st.bestKm)} km` : null],
       ['Höchsttempo', st.topSpeed ? `${st.topSpeed} km/h` : null],
@@ -320,9 +358,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       // Niedrige Bildschirme (iPhone mit Kamera-Aussparung und Home-Leiste): das Menü darf das Auto nicht verdecken.
       // Reicht der Platz nicht, wird nur der Inhalt im Menü scrollbar, damit über dem Menü genug Fläche für das Auto bleibt.
       const tb = body.querySelector('.tubody');
-      if (tb && !pn.classList.contains('shpanel')) {
+      const pr = pn.getBoundingClientRect(), seite = innerWidth > innerHeight && pr.left > innerWidth * 0.3;   // Querformat: Bedienfeld rechts neben dem Auto
+      if (tb && !seite && !pn.classList.contains('shpanel')) {
         const bar = document.getElementById('menubar'), floor = bar ? bar.getBoundingClientRect().top : innerHeight;
-        const minFree = Math.min(230, Math.max(150, (floor - top) * 0.3));
+        const minFree = Math.min(230, Math.max(innerHeight < 620 ? 104 : 150, (floor - top) * 0.3));
         const extra = tb.scrollHeight - tb.clientHeight;             // vom Begrenzen verdeckter Inhalt
         const freeNat = bot - extra - top;                            // freie Fläche, wenn das Menü voll aufgeklappt wäre
         const want = freeNat >= minFree ? '' : `${Math.max(120, Math.round(tb.scrollHeight - (minFree - freeNat)))}px`;
@@ -332,7 +371,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           bot = pn.getBoundingClientRect().top;
         }
       }
-      garage.focus(top, bot);
+      if (seite) garage.focus(top, innerHeight - 8, screen.getBoundingClientRect().left, pr.left); else garage.focus(top, bot);
       // Platzhalter-Symbol an dieselbe Stelle wie ein Auto
       const ph = body.querySelector('#phsym');
       if (ph && ph.offsetParent) ph.style.top = `${top + (bot - top) * 0.46 - ph.offsetParent.getBoundingClientRect().top - 60}px`;
@@ -409,13 +448,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const runLeave = () => { if (leaveHook) { const f = leaveHook; leaveHook = null; f(); } };
 
   // ---------- Kennzeichen ändern: Bestätigung mit Vorschau alt/neu, Preis, Guthaben ----------
-  function confirmPlate(np, back) {
+  function confirmPlate(np, back, hinweis = '') {
     return new Promise((resolve) => {
       const cost = nextPlateCost(save.profile.plateChanges), have = save.coins, ok = have >= cost;
-      modal(`<div class="pconf"><h3>${ok ? 'Kennzeichen ändern?' : 'Nicht genug Münzen'}</h3>
+      modal(`<div class="pconf"><h3>${ok ? 'Kennzeichen ändern?' : 'Zu wenig Münzen'}</h3>
           <span class="fl">Bisheriges Kennzeichen</span><canvas width="1024" height="300" id="pcold"></canvas>
           <span class="fl">Neues Kennzeichen</span><canvas width="1024" height="300" id="pcnew"></canvas>
-          ${ok ? `<dl><dt>Aktuelles Guthaben</dt><dd>${crTxt(have)}</dd><dt>Änderungskosten</dt><dd>${crTxt(cost)}</dd><dt>Verbleibendes Guthaben</dt><dd>${crTxt(have - cost)}</dd><dt>Nächste Änderung</dt><dd>${crTxt(nextPlateCost(save.profile.plateChanges + 1))}</dd></dl>`
+          ${hinweis ? `<p class="tuinfo bneu" role="alert">${hinweis}</p>` : ''}
+          ${ok ? `<dl><dt>Aktuelles Guthaben</dt><dd>${crTxt(have)}</dd><dt>Änderungskosten</dt><dd data-preis="${cost}">${crTxt(cost)}</dd><dt>Verbleibendes Guthaben</dt><dd>${crTxt(have - cost)}</dd><dt>Nächste Änderung</dt><dd>${crTxt(nextPlateCost(save.profile.plateChanges + 1))}</dd></dl>`
             : `<p class="tuinfo">Für diese Kennzeichenänderung benötigst du ${crTxt(cost)}.<br>Dein Guthaben beträgt ${crTxt(have)}.<br>Dir fehlen noch ${crTxt(cost - have)}.</p>`}
           <p class="err" id="pcerr" role="alert"></p>
           <div class="pbtns"><button class="carbtn" id="pcno">Abbrechen</button><button class="carbtn buy" id="pcyes" ${ok ? '' : 'disabled'}>Für ${cost.toLocaleString('de-DE')} Münzen ändern</button></div></div>`, (c) => {
@@ -426,15 +466,18 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         yes.addEventListener('click', async () => {
           if (yes.disabled) return;
           yes.disabled = true;                       // mehrfaches Tippen bucht nicht doppelt ab
+          let weg = false; c.querySelector('#pcno').addEventListener('click', () => { weg = true; });
           if (navigator.onLine) {
             try { if (!(await claimPlate(save, np))) { c.querySelector('#pcerr').textContent = 'Dieses Kennzeichen hat schon jemand.'; resolve('Dieses Kennzeichen hat schon jemand.'); return; } } catch { /* offline: später */ }
           }
-          const r = changePersonalPlate(save, np);
+          if (weg || !yes.isConnected || !modalEl.classList.contains('show')) return;         // während der Prüfung abgebrochen: nichts buchen
+          const r = changePersonalPlate(save, np, { gezeigt: cost });
+          if (!r.ok && r.err === 'preis') { closeModal(); resolve(await confirmPlate(np, back, 'Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.')); return; }
           if (!r.ok) { c.querySelector('#pcerr').textContent = r.msg; yes.disabled = false; return; }
           closeModal(); onCar(); refresh(); sound.play('coins', { gain: 0.7 });
           resolve(true); back();
         });
-      });
+      }, { ab: () => resolve(false) });
     });
   }
 
@@ -445,7 +488,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function renderChip() {
     const p = save.profile;
     chip.hidden = !p.setup;
-    chip.innerHTML = `${avatarMarkup(p.name, p.avatar, 'chipav')}<span><b>${esc(p.name)}</b><small>#${esc(p.driverId || '')}</small></span>`;
+    chip.innerHTML = `${avatarMarkup(p.name, p.avatar, 'chipav')}<span><b>${esc(p.name)}</b>${p.driverId ? `<small>#${esc(p.driverId)}</small>` : ''}</span>`;
   }
   function onboard() {
     startOnboarding({
@@ -524,6 +567,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
 
   /** Spielstand übertragen: alter Gerät → Code, neues Gerät → Code eingeben (z. B. vom Browser in die Android-App) */
+  // ---------- Lesefehler des Spielstands (wiederherstellung.js) ----------
+  const wieder = createWiederherstellung({ save, modal, closeModal, esc, svg, sound,
+    konto: acc.visible() ? () => accountDialog() : null, erneut: () => meldungen.anstossen() });
   // ---------- Spielerkonto (Anmeldung, Cloud-Spielstand) ----------
   const PROV = [['google', 'Mit Google anmelden'], ['apple', 'Mit Apple anmelden'], ['facebook', 'Mit Facebook anmelden']];
   const PICO = {
@@ -538,7 +584,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     return { label: 'Konto', sub: i.err === 'offline' ? 'Offline – wird später gesichert' : i.dirty ? 'Angemeldet · Sicherung ausstehend' : 'Angemeldet · gesichert' };
   };
   const fmtAt = (t) => { if (!t) return 'noch nie'; const d = new Date(t); return `${d.toLocaleDateString('de-DE')} ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`; };
-  function accountDialog(mode = 'login', note = '') {
+  /** opt.mail: Adresse einer eben angelegten Registrierung (Feld vorbelegen, Bestätigungsmail erneut anbieten) */
+  function accountDialog(mode = 'login', note = '', opt = {}) {
     const u = acc.user();
     if (u) {
       const i = acc.syncInfo();
@@ -572,7 +619,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       ${fgt ? '<p class="gdesc">Gib deine E-Mail ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.</p>'
         : `<p class="gdesc">Mit Konto wird dein Spielstand gesichert. Du kannst ihn auf ein neues Handy mitnehmen und verlierst nichts, wenn du die App löschst.</p>
       <p class="acc-guest">${svg('lock', 16)} Als Gast wird nur auf diesem Gerät gespeichert. Wird die App gelöscht, ist der Fortschritt weg.</p>
-      ${PROV.some(([k]) => acc.PROVIDERS[k] || !IOS_APP) ? `<div class="acc-prov">${PROV.filter(([k]) => acc.PROVIDERS[k] || !IOS_APP).map(([k, n]) => `<button class="acc-pbtn ${k}" data-prov="${k}" ${acc.PROVIDERS[k] ? '' : 'disabled'}>${PICO[k]}<span>${n}</span>${acc.PROVIDERS[k] ? '' : '<small>bald</small>'}</button>`).join('')}</div>
+      ${PROV.some(([k]) => acc.PROVIDERS[k]) ? `<div class="acc-prov">${PROV.filter(([k]) => acc.PROVIDERS[k]).map(([k, n]) => `<button class="acc-pbtn ${k}" data-prov="${k}">${PICO[k]}<span>${n}</span></button>`).join('')}</div>
       <div class="acc-or"><span>oder mit Highway-Overdose-Konto</span></div>` : ''}`}
       ${note ? `<p class="acc-note">${note}</p>` : ''}
       <form class="acc-form" novalidate>
@@ -582,9 +629,23 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         <button class="carbtn go" id="ago" type="submit">${fgt ? 'Link schicken' : reg ? 'Konto erstellen' : 'Anmelden'}</button>
       </form>
       <p class="err" id="amsg" role="alert"></p>
+      <div class="acc-again" hidden><button class="carbtn wide" type="button" id="aagain">Mail erneut senden</button><p class="acc-note" role="status" hidden></p></div>
       <div class="acc-links">${fgt ? '<button data-m="login">Zurück zur Anmeldung</button>'
         : reg ? '<button data-m="login">Schon ein Konto? Anmelden</button>' : '<button data-m="register">Neues Konto erstellen</button><button data-m="forgot">Passwort vergessen?</button>'}</div></div>`, (c) => {
       const msg = c.querySelector('#amsg'), go = c.querySelector('#ago');
+      // Bestätigungsmail noch einmal: nach der Registrierung und wenn die Adresse noch nicht bestätigt ist
+      let anMail = '', uhr = 0;
+      const nochmal = c.querySelector('#aagain'), info = c.querySelector('.acc-again .acc-note');
+      const takt = () => { const s = acc.resendWait(); if (!nochmal.isConnected) { clearInterval(uhr); return; } nochmal.disabled = s > 0; nochmal.textContent = s ? `Erneut senden in ${s} s` : 'Mail erneut senden'; if (!s) { clearInterval(uhr); uhr = 0; } };
+      const zaehlen = () => { takt(); if (!uhr) uhr = setInterval(takt, 1000); };
+      const erneutAnbieten = (mail) => { anMail = mail; info.hidden = true; c.querySelector('.acc-again').hidden = false; zaehlen(); };
+      nochmal.addEventListener('click', async () => {
+        if (nochmal.disabled) return;
+        nochmal.disabled = true; msg.textContent = '';
+        const r = await acc.resend(anMail);
+        info.textContent = r.msg; info.hidden = false; zaehlen();
+      });
+      if (opt.mail) { c.querySelector('#aemail').value = opt.mail; erneutAnbieten(opt.mail); }
       c.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => accountDialog(b.dataset.m)));
       c.querySelectorAll('[data-prov]').forEach((b) => b.addEventListener('click', () => acc.oauth(b.dataset.prov)));
       c.querySelector('form').addEventListener('submit', async (e) => {
@@ -598,9 +659,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         go.disabled = true; const t0 = go.textContent; go.textContent = '…';
         const r = fgt ? await acc.recover(email) : reg ? await acc.signUp(email, pw) : await acc.signIn(email, pw);
         go.disabled = false; go.textContent = t0;
-        if (!r.ok) { msg.textContent = r.msg; return; }
+        if (!r.ok) { msg.textContent = r.msg; if (r.unbestaetigt) erneutAnbieten(email); else if (email !== anMail) c.querySelector('.acc-again').hidden = true; return; }
         if (fgt) { accountDialog('login', `Wenn es ein Konto mit <b>${esc(email)}</b> gibt, ist ein Link unterwegs. Schau auch im Spam-Ordner nach.`); return; }
-        if (r.confirm) { accountDialog('login', `Fast geschafft: Wir haben dir eine Mail an <b>${esc(email)}</b> geschickt. Tippe auf den Link darin und melde dich dann hier an.`); return; }
+        if (r.confirm) { accountDialog('login', `Fast geschafft: Wir haben dir eine Mail an <b>${esc(email)}</b> geschickt. Tippe auf den Link darin und melde dich dann hier an.`, { mail: email }); return; }
         closeModal(); refreshAcc();
         await acc.sync(askSave);
         refreshAcc();
@@ -627,17 +688,20 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     });
   }
   /** Auswahl, wenn Gerät und Konto unterschiedliche Spielstände haben */
-  function askSave(local, cloud) {
+  function askSave(local, cloud, opt = {}) {
     return new Promise((res) => {
       const card = (t, s, k) => `<button class="acc-pick" data-pick="${k}"><b>${t}</b><span>${esc(s.name)}</span>
-        <span>${s.km.toLocaleString('de-DE')} km · ${s.runs.toLocaleString('de-DE')} Fahrten</span><span>${s.cars} Autos · ${crTxt(s.coins)}</span></button>`;
+        <span>${s.km.toLocaleString('de-DE')} km · ${s.runs === 1 ? '1 Fahrt' : `${s.runs.toLocaleString('de-DE')} Fahrten`}</span><span>${s.cars === 1 ? '1 Auto' : `${s.cars} Autos`} · ${crTxt(s.coins)}</span></button>`;
       modal(`<div class="gift acc"><h3>Welchen Spielstand behalten?</h3>
         <p class="gdesc">Auf diesem Gerät und in deinem Konto liegen unterschiedliche Spielstände. Der andere wird ersetzt – vorher legen wir eine Sicherung auf dem Gerät ab.</p>
-        <div class="acc-picks">${card('Dieses Gerät', local, 'local')}${card('Konto (Cloud)', cloud, 'cloud')}</div></div>`, (c) => {
+        <div class="acc-picks">${card('Dieses Gerät', local, 'local')}${card('Konto (Cloud)', cloud, 'cloud')}</div>
+        ${opt.beide ? '<button class="carbtn go wide" data-pick="beide">Beide zusammenführen</button><p class="gdesc" style="margin-top:10px">Autos, Teile und Rekorde aus beiden. Name und Münzen kommen aus dem Konto.</p>' : ''}</div>`, (c) => {
         c.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { closeModal(); res(b.dataset.pick); }));
-      });
+      }, { fest: true });        // ohne Wahl bliebe der Abgleich für immer hängen
     });
   }
+  /** wie askSave, aber erst wenn das Hauptmenü frei ist (Abgleich im Hintergrund beim Start) */
+  const askSpaeter = (local, cloud, opt) => new Promise((res) => meldungen.melde('konto', () => { askSave(local, cloud, opt).then(res); }));
   function refreshAcc() {
     const row = stage.querySelector('#setacc small');
     if (row) row.textContent = accState().sub;
@@ -648,13 +712,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     acc.onAppLogin((r) => afterAuth(r));
     const r = acc.handleRedirect();
     if (r) { await afterAuth(r); return; }
-    if (acc.user()) acc.sync(askSave);
+    if (acc.user()) acc.sync(askSpaeter);
   }
   /** nach Rückkehr aus E-Mail-Link oder Anbieter-Anmeldung (Browser oder App) */
   async function afterAuth(r) {
-    if (r.type === 'recovery') { passwordDialog(); return; }
-    if (r.type === 'error') { accountDialog('login', r.msg); return; }
-    if (acc.user()) { await acc.sync(askSave); accountDialog('login', r.type === 'signup' ? 'E-Mail bestätigt – du bist angemeldet.' : ''); }
+    if (r.type === 'recovery') { meldungen.melde('konto', () => passwordDialog()); return; }
+    if (r.type === 'error') { meldungen.melde('konto', () => accountDialog('login', r.msg)); return; }
+    if (acc.user()) { await acc.sync(askSpaeter); meldungen.melde('konto', () => accountDialog('login', r.type === 'signup' ? 'E-Mail bestätigt – du bist angemeldet.' : '')); }
   }
   function passwordDialog() {
     modal(`<div class="gift acc"><h3>Neues Passwort</h3>
@@ -717,7 +781,24 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const PASS_RESET_H = 4;
   function passLevelUp(n) { levelToast(n); sound.play('record', { gain: 0.6 }); }
 
-  function refreshPass() { const d = $('#passdot'); if (d) d.classList.toggle('on', P.claimable(save) > 0); }
+  function refreshPass() { const d = $('#passdot'); if (d) d.classList.toggle('on', P.claimable(save) > 0); passNachgereicht(); }
+  /** Saisonwechsel: still nachgereichte Belohnungen einmal zeigen – Autos, Titel, Rahmen und Banner als Freischaltung, alles zusammen im Postfach */
+  function passNachgereicht() {
+    const n = P.nimmNachgereicht(save);
+    if (!n) return;
+    const id = `saison:${n.saison}`, RK = { std: 'common', rare: 'rare', epic: 'epic', leg: 'legend' };
+    if (!hatPost(save, id)) {                     // auf einem anderen Gerät schon gezeigt: nur aufräumen
+      const da = n.posten.filter((r) => r.neu && ['car', 'title', 'banner', 'frame'].includes(r.t));
+      enqueueUnlocks(save, da.map((r) => ({ id: `p:${n.saison}:${r.stufe}:${r.spur}:${r.t}`, kind: r.t, ...(r.t === 'car' ? { car: r.k } : { ref: r.k }), name: labelOfR(r), ...(r.t === 'title' ? { text: P.rewardText(r).replace(/^Titel „|“$/g, '') } : {}),
+        rarity: RK[rarOf(r, r.stufe)] || 'rare', src: `Battle Pass · Stufe ${r.stufe}, nachgereicht` })));
+      const mz = n.posten.reduce((s, r) => s + (r.t === 'cr' ? r.n : 0), 0), zahl = new Map();
+      for (const r of n.posten) if (r.t !== 'cr' && (r.neu || !['car', 'title', 'banner', 'frame'].includes(r.t))) { const l = labelOfR(r); zahl.set(l, (zahl.get(l) || 0) + 1); }
+      const teile = [mz ? `${fmt(mz)} Münzen` : '', ...[...zahl].map(([l, k]) => (k > 1 ? `${k}× ${l}` : l))].filter(Boolean);
+      postLegen(save, { id, title: 'Belohnungen der letzten Saison', text: `Erreicht, aber nicht abgeholt. Schon gutgeschrieben: ${(teile.length ? teile : n.liste).join(', ')}.`, act: { screen: 'pass', label: 'Zum Battle Pass' } });
+      meldungen.anstossen();
+    }
+    writeSave(save); paintMailDot();
+  }
 
   // ---------- Melden und Blockieren (Apple 1.2) ----------
   const blockedSet = () => new Set((save.blocked || []).map((b) => b.driver));
@@ -727,7 +808,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const i = save.blocked.findIndex((b) => b.driver === driver);
     if (i >= 0) save.blocked.splice(i, 1); else save.blocked.push({ driver, name: String(name || '').slice(0, 24) });
     writeSave(save);
+    if (i < 0) fahrtenEntziehen(driver);
     return i < 0;
+  }
+  /** blockierter Spieler: eigene geteilte Zeitrennen-Fahrten für ihn zurückziehen (offline: still) */
+  function fahrtenEntziehen(driver) {
+    const p = save.profile;
+    if (!p.token || !p.name) return;
+    const a = { p_player: p.pid, p_secret: p.token };
+    rpcOnline('autobahn_ghost_mine', a).then((l) => Promise.all((Array.isArray(l) ? l : []).filter((g) => Array.isArray(g.to) && g.to.includes(String(driver)))
+      .map((g) => rpcOnline('autobahn_ghost_revoke', { ...a, p_key: g.key, p_viewer: String(driver) })))).catch(() => {});
   }
   function reportDialog(driver, name) {
     const R = [['name', 'Anstößiger Name'], ['kennzeichen', 'Anstößiges Kennzeichen oder Fahrzeug'], ['betrug', 'Betrug oder Cheaten'], ['sonstiges', 'Etwas anderes']];
@@ -790,6 +880,19 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     setTitle: (k) => { save.cosmetics.title = k || null; writeSave(save); pushProfile(save).catch(() => {}); renderChip(); },
   });
   addEventListener('resize', () => passUI.resize());
+  // Tastatur geht auf oder das Gerät wird gedreht: Das Feld, in das gerade getippt wird, bleibt samt Rand im Bild.
+  // Nur der eigene Rollbereich bewegt sich (scrollIntoView verschöbe auch die Bühne).
+  const feldInsBild = () => requestAnimationFrame(() => {
+    const a = document.activeElement;
+    if (!a || !a.matches('textarea,input:not([type=range],[type=checkbox],[type=radio])')) return;
+    let r = a.parentElement;
+    while (r && !(r.scrollHeight > r.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(r).overflowY))) r = r.parentElement;
+    if (!r) return;
+    const f = a.getBoundingClientRect(), b = r.getBoundingClientRect(), unten = f.bottom + 72 - b.bottom, oben = f.top - 16 - b.top;
+    if (oben < 0) r.scrollTop += oben; else if (unten > 0) r.scrollTop += Math.min(unten, oben);
+  });
+  addEventListener('resize', feldInsBild);
+  if (window.visualViewport) visualViewport.addEventListener('resize', feldInsBild);
 
   // ---------- Bestenliste: Podest 2 – 1 – 3 (Punkt 43). Nur echte Fahrzeuge mit Bild, sonst neutrale Silhouette ----------
   const SIL = '<svg class="pdsil" viewBox="0 0 120 48" aria-hidden="true"><path d="M8 34c0-5 3-8 9-9l14-3 12-9c3-2 6-3 10-3h20c4 0 7 1 10 4l9 8 13 2c6 1 9 4 9 9v4c0 2-1 3-3 3h-6a10 10 0 0 0-20 0H44a10 10 0 0 0-20 0h-13c-2 0-3-1-3-3z" fill="currentColor"/></svg>';
@@ -808,33 +911,49 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   // ---------- Fahrerprofil: Schaukasten, Bestwerte, Titel, Abzeichen (Punkt 42) ----------
   function badgeList() {
     const got = save.achv?.got || {};
-    return ACHV_ROWS.map((r) => ({ r, tier: r.ids.reduce((t, id, i) => (got[id] ? i + 1 : t), 0) })).filter((x) => x.tier > 0);
+    return [...masteryBadges(save, carName).map((b) => ({ r: { metric: b.key, name: b.text }, tier: b.lvl >= 7 ? 4 : 1, z: `M${b.lvl}` })),
+      ...ACHV_ROWS.map((r) => ({ r, tier: r.ids.reduce((t, id, i) => (got[id] ? i + 1 : t), 0) })).filter((x) => x.tier > 0)];
   }
   function badgesHTML() {
     const sel = (save.cosmetics?.badges || []).map((m) => badgeList().find((x) => x.r.metric === m)).filter(Boolean);
-    return sel.length ? `<div class="prbshow" aria-label="Abzeichen im Profil">${sel.map((x) => `<span class="prbadge t${x.tier}"><i>${AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</span>`).join('')}</div>` : '';
+    return sel.length ? `<div class="prbshow" aria-label="Abzeichen im Profil">${sel.map((x) => `<span class="prbadge t${x.tier}"><i>${x.z || AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</span>`).join('')}</div>` : '';
   }
   function badgePick() {
     const all = badgeList(), sel = save.cosmetics?.badges || [];
     if (!all.length) return '<p class="pnote">Noch kein Abzeichen. Erfolge schaltest du beim Fahren frei.</p>';
-    return all.map((x) => `<button class="prbadge pick t${x.tier}" data-badge="${x.r.metric}" aria-pressed="${sel.includes(x.r.metric)}"><i>${AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</button>`).join('');
+    return all.map((x) => `<button class="prbadge pick t${x.tier}" data-badge="${x.r.metric}" aria-pressed="${sel.includes(x.r.metric)}"><i>${x.z || AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</button>`).join('');
   }
   function titlesHTML() {
     const list = ownedTitles(save), eq = save.cosmetics?.title || '';
-    if (!list.length) return '<p class="pnote">Titel gibt es im Battle Pass, ab Meisterschaftsstufe 5 und auf Erfolgsstufe V.</p>';
+    if (!list.length) return '<p class="pnote">Titel gibt es im Battle Pass, für besiegte Rivalen, ab Meisterschaftsstufe 5 und auf Erfolgsstufe V.</p>';
     return `<button class="prtitle" data-title="" aria-pressed="${!eq}">Ohne Titel</button>` + list.map((t) => `<button class="prtitle" data-title="${esc(t.key)}" aria-pressed="${t.key === eq}">${esc(t.text)}<small>${t.src}</small></button>`).join('');
+  }
+  /** eigenes Auto, wie es gebaut ist (autobild.js); solange es noch kein Bild gibt oder es nicht lädt, das Serienbild */
+  function autoBild(ansicht, k = null) {
+    const s = spiel && spiel.autobild ? spiel.autobild.quelle(ansicht, k) : { src: `assets/cars/${k || save.cars.selected}.webp`, key: k || save.cars.selected };
+    return `<img class="autobild${s.echt ? ' echt' : ''}" data-autobild="${ansicht}" data-auto="${esc(s.key)}" src="${esc(s.src)}" alt="" decoding="async" onerror="this.onerror=()=>{this.style.visibility='hidden'};this.classList.remove('echt');this.src='assets/cars/'+this.dataset.auto+'.webp'">`;
   }
   function showcaseHTML() {
     const k = save.cars.selected, c = CARS.find((x) => x.key === k), M = masteryOf(save, k);
     if (!c) return '';
-    return `<div class="pshow"><img src="assets/cars/${esc(k)}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><small>Ausgewähltes Fahrzeug</small><b>${esc(c.name)}</b><em>Meisterschaft Stufe ${M.lvl}</em></span></div>`;
+    return `<div class="pshow">${autoBild('vorn', k)}<span><small>Ausgewähltes Fahrzeug</small><b>${esc(c.name)}</b><em>Meisterschaft Stufe ${M.lvl}</em></span></div>`;
   }
   function bestCells() {
     const km = (m) => `${(Math.round((m || 0) / 100) / 10).toLocaleString('de-DE')} km`;
     const times = WORLD_IDS.map((w) => ttBest(save, w)).filter(Boolean).map((b) => b.time);
     const cells = [['Klassisch', fmt(save.best || 0)], ['Geisterfahrer', fmt(bestOf(save, 'geister') || 0)], ['Zeitrennen', times.length ? fmtTime(Math.min(...times)) : '–'],
-      ['Distanz', km(save.stats.meters)], ['Längste Fahrt', km(save.stats.bestMeters)], ['Serie', `${save.daily?.best || 0} Tage`]];
+      ['Distanz', km(save.stats.meters)], ['Längste Fahrt', km(save.stats.bestMeters)], ['Serie', `${save.daily?.best || 0} ${save.daily?.best === 1 ? 'Tag' : 'Tage'}`]];
     return cells.map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('');
+  }
+  /** Bestwerte früherer Regeln: bleiben sichtbar, zählen aber nicht gegen die heutigen */
+  const tagVon = (t) => (t ? new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
+  const alteBest = () => [['klassisch', 'Klassisch'], ['geister', 'Geisterfahrer']].flatMap(([m, n]) => alteRekorde(save, m).filter((a) => a.best > 0).map((a) => ({ m, n, ...a })));
+  function alteBestHTML() {
+    const l = [...alteBest().map((a) => ({ n: a.n, tag: a.bis ? `bis ${tagVon(a.bis)}` : '', wert: fmt(a.best) })),
+      ...ttAlt(save).filter((a) => WORLD_IDS.includes(a.world)).map((a) => ({ n: `Zeitrennen ${worldById(a.world).title}`, tag: a.date ? `vom ${tagVon(a.date)}` : '', wert: fmtTime(a.time) }))];
+    if (!l.length) return '';
+    return `<div class="palt"><h4>Nach früheren Regeln</h4><p>Die Wertung wurde überarbeitet. Diese Rekorde bleiben dir erhalten, neue Fahrten zählen getrennt.</p>
+      <ul>${l.map((a) => `<li><span>${a.n}${a.tag ? `<small>${a.tag}</small>` : ''}</span><b>${a.wert}</b></li>`).join('')}</ul></div>`;
   }
   const screens = {
     diamanten: shopUI.screen,
@@ -845,7 +964,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           <div class="phsym" id="phsym" hidden>${svg('car', 92)}<span>Demnächst verfügbar</span></div>
           <div class="carpanel">
             <div class="carfilt" id="carfilt" role="tablist" aria-label="Fahrzeuge filtern"><i class="cfind" aria-hidden="true"></i>${GF_TABS.map(([k, n]) => `<button role="tab" data-gf="${k}" aria-selected="false"><span class="cfn">${n}</span><span class="cfc"></span></button>`).join('')}</div>
-            <div class="cfempty" id="cfempty" hidden>${svg('check', 30)}<b>Du besitzt bereits alle verfügbaren Fahrzeuge.</b><span>Wechsle zu „Alle“, um sie dir anzusehen.</span></div>
+            <div class="cfaktiv" id="cfaktiv" hidden><span></span><button data-leerweg="reset">Zurücksetzen</button></div>
+            <div class="gneu" id="gneu" role="status" hidden></div>
+            <div class="cfempty" id="cfempty" hidden></div>
             <div class="carrow">
               <button class="arrow l" aria-label="Voriges Auto">${svg('left', 26)}</button>
               <div class="carname" id="carname"></div>
@@ -856,7 +977,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             <div class="showrow" id="showrow"></div>
             <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="Als Wunschauto markieren">${svg('star', 22)}</button><button class="wishbtn fav" id="favbtn" aria-pressed="false" aria-label="Als Favorit markieren" hidden>${svg('heart', 22)}</button><button class="wishbtn tunego" id="tunego" aria-label="Dieses Auto tunen" hidden>${svg('tuning', 22)}<span>Tuning</span></button></div>
             <button class="trialbtn" id="trialbtn" hidden></button>
-          </div>`;
+          </div>${gl.html()}`;
       },
       bind(body) {
         const btn = body.querySelector('#carbtn');
@@ -866,27 +987,24 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const dec = (n) => String(n).replace('.', ',');
         // Reihenfolge beim Blättern: Favoriten (gekaufte Autos) zuerst, dann alle anderen wie gewohnt
         const favs = () => (save.cars.favs ||= []);
-        const order = () => {
-          const f = favs().map((k) => VEHICLES.findIndex((v) => v.key === k)).filter((i) => i >= 0 && save.cars.owned.includes(VEHICLES[i].key));
-          return [...f, ...VEHICLES.map((_, i) => i).filter((i) => !f.includes(i))];
-        };
         // Filter: Alle / Im Besitz / Nicht im Besitz – Besitz nach der bestehenden Spiellogik (carState), Probefahrten zählen nicht
-        const gf = gfLoad();
-        const isOwned = (i) => carState(save, VEHICLES[i].key).owned;
-        const inF = (f, i) => f === 'all' || (f === 'own') === isOwned(i);
-        const list = (f = gf.f) => order().filter((i) => inF(f, i));
+        const gf = gl.g, gfSave = () => gl.sichern();
+        const list = (f = gf.f) => gl.liste(f);
         const filt = body.querySelector('#carfilt'), empty = body.querySelector('#cfempty'), panel = body.querySelector('.carpanel');
         const paintFilt = () => {
-          const all = VEHICLES.length, own = VEHICLES.reduce((n, _, i) => n + (isOwned(i) ? 1 : 0), 0), cnt = { all, own, not: all - own };
+          const cnt = gl.zahlen();
           filt.querySelectorAll('[data-gf]').forEach((b, n) => {
             const on = b.dataset.gf === gf.f;
             b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on));
             b.querySelector('.cfc').textContent = cnt[b.dataset.gf];
-            b.setAttribute('aria-label', `${GF_TABS[n][1]}, ${cnt[b.dataset.gf]} Fahrzeuge`);
+            b.setAttribute('aria-label', `${GF_TABS[n][1]}, ${cnt[b.dataset.gf]} ${cnt[b.dataset.gf] === 1 ? 'Fahrzeug' : 'Fahrzeuge'}`);
             if (on) filt.style.setProperty('--cfi', n);
           });
           const none = list().length === 0;
           empty.hidden = !none; panel.classList.toggle('cfnone', none);
+          if (none) { const t = gl.leer(); empty.innerHTML = `${svg(t.icon, 30)}<b>${esc(t.titel)}</b><span>${esc(t.text)}</span><button class="carbtn go" data-leerweg="${t.knopf[0]}">${t.knopf[1]}</button>`; }
+          const zus = gl.aktiv(), ca = body.querySelector('#cfaktiv');
+          ca.hidden = !zus.length || none; ca.querySelector('span').textContent = zus.join(' · ');
           body.querySelectorAll('.arrow').forEach((a) => { a.disabled = list().length < 2; });
           if (none) queueMicrotask(() => { garage.empty(); body.querySelector('#phsym').hidden = true; });
         };
@@ -897,13 +1015,54 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         };
         filt.addEventListener('click', (e) => {
           const b = e.target.closest('[data-gf]'); if (!b || b.dataset.gf === gf.f) return;
-          gf.pos[gf.f] = VEHICLES[carIndex]?.key; gf.f = b.dataset.gf; gfSave(gf);
+          if (uebersicht()) gl.merkeRollen(); else gf.pos[gf.f] = VEHICLES[carIndex]?.key;
+          gf.f = b.dataset.gf; gfSave();
           sound.play('tap', { gain: 0.5 });
           const o = list(), keyIdx = (k) => VEHICLES.findIndex((v) => v.key === k);
           // nie automatisch ausrüsten: nur die Anzeige wechselt (zuletzt gesehenes Auto dieses Filters, sonst das ausgewählte, sonst das erste)
           const pick = [carIndex, keyIdx(gf.pos[gf.f]), keyIdx(save.cars.selected)].find((i) => o.includes(i)) ?? o[0];
           paintFilt();
+          if (uebersicht()) { gl.zeigen(true, VEHICLES[carIndex]?.key); return; }
           if (pick != null) show(pick, 0);
+        });
+        // Übersicht (Raster, Liste) oder Einzelansicht in 3D: Umschalter im Kopf, beim Rollen immer sichtbar
+        const sec = body.querySelector('#gliste'), slot = screen.querySelector('.hslot'), hback = screen.querySelector('.hback');
+        const uebersicht = () => !sec.hidden;
+        slot.innerHTML = `<div class="gsicht" role="radiogroup" aria-label="Ansicht">${ANSICHTEN.map(([k, n, ic]) => `<button role="radio" data-gv="${k}" aria-label="${n}" title="${n}">${svg(ic, 21)}</button>`).join('')}</div>`;
+        const ansicht = (an) => {
+          (an ? sec.querySelector('.glplatz') : panel).prepend(filt);        // ein Besitzfilter, der mit der Ansicht umzieht
+          body.classList.toggle('gueber', an);
+          slot.querySelectorAll('[data-gv]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.gv === (an ? gf.ansicht : '3d'))));
+          hback.hidden = an || !gDetail; hback.setAttribute('aria-label', 'Zurück zur Übersicht'); hback.onclick = gDetail ? zurUebersicht : null;
+          gl.zeigen(an, VEHICLES[carIndex]?.key);
+          paintFilt();
+        };
+        const zurUebersicht = () => { sound.play('tap', { gain: 0.35 }); gDetail = false; ansicht(true); };
+        slot.firstChild.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-gv]'); if (!b) return;
+          sound.play('tap', { gain: 0.4 });
+          gDetail = false;
+          if (b.dataset.gv === '3d') { gf.ansicht = '3d'; gfSave(); ansicht(false); einzeln(); return; }
+          if (uebersicht()) gl.merkeRollen();
+          gf.ansicht = b.dataset.gv; gfSave(); ansicht(true);
+        });
+        /** Einzelansicht mit einem Auto, das zum Filter passt */
+        const einzeln = () => { const o = list(); if (o.length) show(o.includes(carIndex) ? carIndex : o[0], 0); };
+        gl.bind(sec);
+        glZeige = (i) => { gDetail = true; ansicht(false); show(i, 1); };
+        glGeaendert = () => { paintFilt(); if (!uebersicht()) einzeln(); };
+        panel.addEventListener('click', (e) => { const b = e.target.closest('[data-leerweg]'); if (b) { sound.play('tap', { gain: 0.4 }); gl.leerWeg(b.dataset.leerweg); } });
+        const neuEl = body.querySelector('#gneu');
+        const paintNeu = (key) => {
+          if (gNeu && gNeu !== key) gNeu = null;
+          neuEl.hidden = !gNeu;
+          if (gNeu) neuEl.innerHTML = `${svg('check', 18)}<span>Gekauft und ausgewählt.</span>${gf.f === 'not' ? '<button data-zumneuen>Im Besitz ansehen</button>' : ''}`;
+        };
+        neuEl.addEventListener('click', (e) => {
+          if (!e.target.closest('[data-zumneuen]') || !gNeu) return;
+          const i = VEHICLES.findIndex((v) => v.key === gNeu);
+          gf.f = 'own'; if (!gl.passtJetzt(i)) gl.zuruecksetzen(); gfSave();
+          sound.play('tap', { gain: 0.5 }); show(i, 0);
         });
         const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
         const bar = (v, g) => `<div class="ubar"><i style="width:${Math.round(100 * Math.min(1, v / Math.max(1, g)))}%"></i></div>`;
@@ -921,8 +1080,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           carIndex = (i + VEHICLES.length) % VEHICLES.length;
           const v = VEHICLES[carIndex];
           const st = carState(save, v.key);
-          if (inF(gf.f, carIndex)) { gf.pos[gf.f] = v.key; gfSave(gf); }
-          paintFilt();
+          if (gl.passtJetzt(carIndex)) { gf.pos[gf.f] = v.key; gfSave(); }
+          paintFilt(); paintNeu(v.key);
           const c = v.car;
           // 3D nur für eingebaute Autos; Platzhalter bekommen ein neutrales Symbol, kein Ersatzmodell
           if (c) { garage.show(CARS.indexOf(c), dir, selOf(customFor(save, c.key, c.paint)), plateOf(save, c.key)); garage.lower(steerOf(tuneOf(save, c.key)).lower); }
@@ -991,7 +1150,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (e.target.closest('[data-myshow]')) { openShowroom(save.profile.driverId); return; }
           const b = e.target.closest('[data-exh]');
           if (!b) return;
-          if (!save.profile.name) { modal(`<h3>Showroom</h3><p class="note">Leg zuerst ein Fahrerprofil an, damit andere dein Auto sehen können.</p><button class="carbtn go wide" data-close>Okay</button>`); return; }
+          if (!save.profile.name) { modal(`<h3>Showroom</h3><p class="note">Leg zuerst ein Fahrerprofil an, damit andere dein Auto sehen können.</p><button class="carbtn go wide" data-close>OK</button>`); return; }
           await exhibit(save, b.dataset.exh);
           sound.play('coins', { gain: 0.5 });
           show(carIndex, 0);
@@ -1017,15 +1176,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             refresh(); onCar(); show(carIndex, 0);
           } else if (st.status === 'buy') {
             // Kauf erst nach ausdrücklicher Bestätigung
-            modal(`<div class="buyconf"><h3>Kauf bestätigen</h3><p class="bname">${esc(v.name)}</p>
-                <dl><dt>Preis</dt><dd>${crTxt(v.price)}</dd><dt>Guthaben</dt><dd>${crTxt(save.coins)}</dd><dt>Danach</dt><dd>${crTxt(save.coins - v.price)}</dd></dl>
-                <button class="carbtn buy wide" data-buy>Kaufen · ${crTxt(v.price)}</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
-              m.querySelector('[data-buy]').addEventListener('click', () => {
-                if (!buyCar(save, v.key)) { closeModal(); return; }
-                selectCar(save, v.key);
-                sound.play('coins');
-                closeModal(); refresh(); onCar(); show(carIndex, 0);
-              });
+            kaufDialog({ save, modal, closeModal, crTxt }, {
+              titel: 'Kauf bestätigen', name: esc(v.name), ids: `car:${v.key}`, knopf: 'Kaufen',
+              buche: (preis) => buyCar(save, v.key, preis),
+              fertig: () => { selectCar(save, v.key); gNeu = v.key; sound.play('coins'); refresh(); onCar(); show(carIndex, 0); },
             });
           }
         });
@@ -1041,13 +1195,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         body.querySelector('.arrow.r').addEventListener('click', () => { step(1); sound.play('tap', { gain: 0.5 }); });
         dragRotate(body.querySelector('#carstage'));
         carIndex = Math.max(0, VEHICLES.findIndex((v) => v.key === (focusKey || save.cars.selected)));
-        if (!inF(gf.f, carIndex)) {
-          // ein bestimmtes Auto wurde angefragt (z. B. aus dem Shop): dann „Alle“; sonst das zuletzt gesehene Auto dieses Filters
-          if (focusKey) { gf.f = 'all'; gfSave(gf); }
+        const rueck = gRueck; gRueck = null;             // aus dem Shop zurück: Übersicht oder Einzelansicht wie vorher
+        const direkt = !!focusKey && !(rueck && rueck.ueber);
+        leaveHook = () => { if (uebersicht()) gl.merkeRollen(); };
+        if (!gl.passtJetzt(carIndex)) {
+          // ein bestimmtes Auto wurde angefragt (z. B. nach einer Lieferung): Filter öffnen; sonst das zuletzt gesehene Auto dieses Filters
+          if (direkt) { if (!gl.inTab(gf.f, carIndex)) gf.f = 'all'; if (!gl.passtJetzt(carIndex)) gl.zuruecksetzen(); gfSave(); }
           else { const o = list(), r = VEHICLES.findIndex((v) => v.key === gf.pos[gf.f]); carIndex = o.includes(r) ? r : (o[0] ?? carIndex); }
         }
         focusKey = null;
-        paintFilt();
+        gDetail = rueck ? rueck.detail : direkt && gf.ansicht !== '3d';
+        ansicht(gf.ansicht !== '3d' && !direkt);
         if (list().length) show(carIndex, 1);
       },
     },
@@ -1070,26 +1228,28 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         // Tuning gilt je Auto: alle eigenen Autos lassen sich hier durchblättern, ohne die Auswahl zu ändern
         const owned = () => { const o = CARS.filter((c) => save.cars.owned.includes(c.key)), f = save.cars.favs || []; return [...o.filter((c) => f.includes(c.key)).sort((a, b) => f.indexOf(a.key) - f.indexOf(b.key)), ...o.filter((c) => !f.includes(c.key))]; };
         // startet beim gewählten Auto; zurück von der Kennzeichen-Seite beim zuletzt getunten
-        let car = CARS.find((c) => c.key === (tuneReturn && tuneCar ? tuneCar : tuneStart || save.cars.selected)) || CARS[0];
+        const rueck = tuneRueck; tuneRueck = null;
+        let car = CARS.find((c) => c.key === (rueck ? rueck.car : tuneReturn && tuneCar ? tuneCar : tuneStart || save.cars.selected)) || CARS[0];
         tuneStart = null;
-        let area = tuneArea || 'motor';
+        let area = rueck ? rueck.area : tuneArea || 'motor';
         tuneReturn = false;
         let view = null;                          // angezeigte Stufe
-        let lastArea = null;                      // Leistungsbereich vor der Optik (Zurück-Pfeil)
+        let lastArea = rueck ? rueck.lastArea : null;   // Leistungsbereich vor der Optik (Zurück-Pfeil)
         // Optik: Lack | Sticker (optikui.js) und Extras (Tönung, Unterboden, Kennzeichen)
-        let osub = ocatStart ? 'extras' : (tuneOsub || 'lack');
-        let ocat = ocatStart || 'tint';
+        let osub = rueck ? rueck.osub : ocatStart ? 'extras' : (tuneOsub || 'lack');
+        let ocat = rueck ? rueck.ocat : ocatStart || 'tint';
         ocatStart = null;
         const optik = createOptikUI({ save, garage, crTxt, esc, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); paintWallets(); }, fit3d: () => fit3d(body), onApply: () => apply() });
         // Unterboden (Extras): eigener Bereich mit Farbkreis, Modi, Intensität; Kauf wie bisher einmal je Auto
         const glowUI = createGlowUI({ save, garage, crTxt, svg, modal, closeModal, sound, writeSave, refresh: () => { refresh(); paintWallets(); },
-          onApply: () => apply(), price: OPTIK_PRICE.glow, carName: () => esc(car.name) });
+          onApply: () => apply(), price: OPTIK_PREIS.unterboden, carName: () => esc(car.name), carKey: () => car.key });
         let glowCust = null;
-        leaveHook = () => { optik.leave(); glowUI.leave(); garage.hold = false; };
+        leaveHook = () => { stopEsPreview(); tuneStand = null; optik.leave(); glowUI.leave(); garage.hold = false; };
+        tuneStand = () => ({ car: car.key, area, lastArea, view, osub, ocat, pick, kit: kitFor === car.key && kitDraft ? [...kitDraft] : null, optik: optik.entwurf(), glow: glowUI.entwurf() });
         let custom, preview, t, pick;
         const btn = body.querySelector('#tubtn');
         const tb = body.querySelector('#tubody');
-        const priceOf = (k) => OPTIK_PRICE[k];
+        const priceOf = (k) => OPTIK_PREIS[k];
         const isSel = () => car.key === save.cars.selected;
         const apply = () => { if (isSel()) onCar(); };
         const loadCar = (dir) => {
@@ -1110,7 +1270,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const stageBtn = (a, n) => {
           const s = t[a.key];
           const cls = n === s.on ? 'inst' : n <= s.lvl ? 'own' : n === s.lvl + 1 ? 'next' : 'lock';
-          const sub = n === s.on ? 'Eingebaut' : n <= s.lvl ? 'Gekauft' : crTxt(a.stages[n - 1].price);
+          const sub = n === s.on ? 'Eingebaut' : n <= s.lvl ? 'Gekauft' : crTxt(stagePrice(car.key, a.key, n));
           return `<button class="stg ${cls}${n === view ? ' on' : ''}" data-n="${n}" aria-pressed="${n === view}"><b>${ROMAN[n]}</b><small>${n === 0 && n !== s.on ? 'Gratis' : sub}</small></button>`;
         };
         const effTable = (a, n) => {
@@ -1139,12 +1299,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             garage.lower(steerOf(t, area === 'federung' ? view : t.federung.on).lower);
             let h = `<div class="stages">${[0, 1, 2, 3].map((n) => stageBtn(a, n)).join('')}</div>${effTable(a, view)}`;
             tb.innerHTML = h;
-            const st = a.stages[view - 1];
+            const preis = view ? stagePrice(car.key, a.key, view) : 0;
             if (view === s.on) { btn.innerHTML = `${svg('check', 18)}${view ? `Stufe ${ROMAN[view]} eingebaut` : 'Serie eingebaut'}`; btn.classList.add('own'); btn.disabled = true; }
             else if (view <= s.lvl) { btn.textContent = view ? `Stufe ${ROMAN[view]} einbauen` : 'Serie einbauen'; btn.classList.add('go'); }
             else if (view > s.lvl + 1) { btn.innerHTML = `${svg('lock', 18)}Erst Stufe ${ROMAN[s.lvl + 1]} kaufen`; btn.disabled = true; }
-            else if (save.coins < st.price) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(st.price - save.coins)}`; btn.disabled = true; }
-            else { btn.innerHTML = `Stufe ${ROMAN[view]} kaufen · ${crTxt(st.price)}`; btn.classList.add('buy'); }
+            else if (save.coins < preis) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(preis - save.coins)}`; btn.disabled = true; }
+            else { btn.innerHTML = `Stufe ${ROMAN[view]} kaufen · ${crTxt(preis)}`; btn.classList.add('buy'); }
             fit3d(body);
             return;
           }
@@ -1164,7 +1324,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const passList = (defs, field, icon, hint) => `${sub}<div class="hornlist">${Object.entries(defs).map(([k, d]) => {
             const ok = ownedK(k), cur = (custom[field] || 'std') === k;
             const dot = d.rgb ? `<i class="smdot" style="--c:rgb(${d.rgb.map((x) => Math.round(x * 255)).join(',')})"></i>` : svg(ok ? icon : 'lock', 18);
-            return `<button class="hornbtn${cur ? ' on' : ''}" data-px="${field}:${k}" ${ok ? '' : 'disabled'}>${ok ? dot : svg('lock', 18)}<span>${d.name}</span>${ok ? '' : '<small>Battle Pass</small>'}</button>`; }).join('')}</div>${hint}`;
+            return `<button class="hornbtn${cur ? ' on' : ''}" data-px="${field}:${k}" ${ok ? '' : 'disabled'}>${ok ? dot : svg('lock', 18)}<span>${d.name}</span>${ok ? '' : `<small>Pass-Stufe ${REWARDS.findIndex((r) => JSON.stringify(r).includes(`"${k}"`)) + 1}</small>`}</button>`; }).join('')}</div>${hint}`;
           // Auspuffsound (Serie/Sport/Race) je Auto: erst „Übernehmen“ speichert; Sport/Race über Motor-Tuning freigeschaltet
           const esoundHTML = () => {
             const tt = tuneOf(save, car.key), lvl = (tt.motor && tt.motor.on) || 0, cur = custom.esound || 'serie';
@@ -1179,7 +1339,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (ocat === 'smoke' || ocat === 'exhaust') {
             const burn = ownedK('start_burnout');
             tb.innerHTML = ocat === 'smoke'
-              ? passList(SMOKES, 'smoke', 'smoke', `${burn ? `<div class="set row burnrow"><span>Burnout beim Start</span><button class="toggle" role="switch" data-burn aria-checked="${custom.burnout !== false}"><i></i></button></div>` : ''}<div class="carname small" id="optname">Farbiger Qualm bei Doppel-, Slalom-Manövern und Kontrollverlust</div>`)
+              ? passList(SMOKES, 'smoke', 'smoke', `${burn ? `<div class="set row burnrow"><span>Burnout beim Start</span><button class="toggle" role="switch" aria-label="Burnout beim Start" data-burn aria-checked="${custom.burnout !== false}"><i></i></button></div>` : ''}<div class="carname small" id="optname">Farbiger Qualm bei Doppel-, Slalom-Manövern und Kontrollverlust</div>`)
               : esoundHTML() + passList(EXHAUSTS, 'exhaust', 'exhaust', '<div class="carname small" id="optname">Flammen beim Zünden und Ende von Nitro · Fehlzündungen knallen am Ende und in Race beim Gaswegnehmen</div>').replace(sub, '');
             btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.className = 'carbtn own'; btn.disabled = true;
             fit3d(body);
@@ -1236,7 +1396,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         let kitDraft = null, kitFor = null;
         const kitKey = () => car.shape || car.key;
         const kitSame = () => JSON.stringify([...kitDraft].sort()) === JSON.stringify([...custom.kit.on].sort());
-        const kitCost = () => kitDraft.filter((p) => !custom.kit.owned.includes(p)).reduce((n, p) => n + KIT_PARTS.find((x) => x.key === p).price, 0);
+        const kitCost = () => kitDraft.filter((p) => !custom.kit.owned.includes(p)).reduce((n, p) => n + KIT_PREIS[p], 0);
         const kitPreview = () => garage.preview({ ...selOf(custom), kit: { on: kitDraft } });
         const renderKit = (tabs) => {
           if (kitFor !== car.key || !kitDraft) { kitDraft = [...custom.kit.on]; kitFor = car.key; }
@@ -1256,7 +1416,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const parts = KIT_PARTS.map((P) => {
             if (!sup[P.key]) return `<div class="kitp na"><span><b>${P.name}</b><small>Für dieses Modell nicht verfügbar</small></span></div>`;
             const own = custom.kit.owned.includes(P.key), on = kitDraft.includes(P.key);
-            return `<button class="kitp" role="switch" data-kpart="${P.key}" aria-checked="${on}"><span><b>${P.name}</b><small>${own ? 'Im Besitz' : `${fmt(P.price)} Münzen`}</small></span><i class="ktog"></i></button>`;
+            return `<button class="kitp" role="switch" data-kpart="${P.key}" aria-checked="${on}"><span><b>${P.name}</b><small>${own ? 'Im Besitz' : `${fmt(KIT_PREIS[P.key])} Münzen`}</small></span><i class="ktog"></i></button>`;
           }).join('');
           tb.innerHTML = `${tabs}<div class="kitwrap">${anyOk ? `<div class="kitsets" role="radiogroup" aria-label="Bodykit-Sets">${sets}</div><div class="kitparts">${parts}</div>` : `<p class="kitnote">${car.model ? 'Bodykit wird für dieses Modell vorbereitet …' : 'Für dieses Fahrzeug gibt es keine Bodykit-Teile.'}</p>`}
             <p class="kitnote">Nur Optik: Fahrverhalten und Trefferfläche bleiben unverändert. „Serie“ stellt den Originalzustand wieder her.</p>
@@ -1271,17 +1431,26 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         };
         const applyKit = () => {
           if (!kitDraft || kitSame()) return;
-          const cost = kitCost();
-          if (cost > save.coins) return;
-          if (cost) { spend(save, cost, `optik:kit:${kitDraft.filter((p) => !custom.kit.owned.includes(p)).join('+')}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + cost; }
-          custom.kit.owned = [...new Set([...custom.kit.owned, ...kitDraft])];
-          custom.kit.on = [...kitDraft];
-          writeSave(save); apply(); sound.play('tap', { gain: 0.7 });
-          paintWallets(screen); resetPreview(); render();
+          const cust = custom, draft = [...kitDraft], neu = draft.filter((p) => !cust.kit.owned.includes(p));
+          const uebernehmen = () => {
+            cust.kit.owned = [...new Set([...cust.kit.owned, ...draft])];
+            cust.kit.on = [...draft];
+            writeSave(save);
+          };
+          const zeigen = () => { apply(); refresh(); paintWallets(screen); resetPreview(); render(); };
+          if (!neu.length) { uebernehmen(); sound.play('tap', { gain: 0.7 }); zeigen(); return; }
+          const ids = neu.map((p) => `kit:${p}:${car.key}`);
+          kaufDialog({ save, modal, closeModal, crTxt }, {
+            titel: 'Bodykit', name: esc(car.name), ids, knopf: 'Kaufen',
+            vor: `<ul class="bliste">${neu.map((p) => `<li><span>${KIT_PARTS.find((x) => x.key === p).name}</span><b>${crTxt(KIT_PREIS[p])}</b></li>`).join('')}</ul>`,
+            buche: (preis) => { const r = zahle(save, ids, preis); if (r.ok) uebernehmen(); return r; },
+            fertig: () => { sound.play('coins'); zeigen(); },
+          });
         };
         body.querySelector('.cats').addEventListener('click', (e) => {
           const b = e.target.closest('button[data-area]');
           if (!b) return;
+          stopEsPreview();
           if (area === 'optik' && b.dataset.area !== 'optik') { optik.leave(); garage.hold = false; }
           if (area !== 'optik') lastArea = area;
           area = tuneArea = b.dataset.area;
@@ -1346,19 +1515,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             const a = areaOf(area), s = t[area];
             if (view <= s.lvl) { if (installStage(save, car.key, area, view)) { sound.play('tap', { gain: 0.6 }); apply(); render(); } return; }
             if (view !== s.lvl + 1) return;
-            const st = a.stages[view - 1];
             // Preis und Wirkung vor dem Kauf, abgebucht wird erst nach Bestätigung (einmal)
-            modal(`<div class="buyconf"><h3>${a.name} Stufe ${ROMAN[view]}</h3><p class="bname">${esc(car.name)}</p>${effTable(a, view)}
-                <dl><dt>Preis</dt><dd>${crTxt(st.price)}</dd><dt>Guthaben</dt><dd>${crTxt(save.coins)}</dd><dt>Danach</dt><dd>${crTxt(save.coins - st.price)}</dd></dl>
-                <button class="carbtn buy wide" data-buy>Kaufen und einbauen</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
-              m.querySelector('[data-buy]').addEventListener('click', () => {
-                const ok = buyStage(save, car.key, area);
-                closeModal();
-                if (!ok) return;
-                sound.play('coins');
-                view = t[area].lvl < 3 ? t[area].lvl + 1 : t[area].on;
-                refresh(); apply(); render();
-              });
+            const key = car.key, ar = area, n = view;
+            kaufDialog({ save, modal, closeModal, crTxt }, {
+              titel: `${a.name} Stufe ${ROMAN[n]}`, name: esc(car.name), vor: effTable(a, n), ids: `tune:${key}:${ar}:${n}`, knopf: 'Kaufen',
+              buche: (preis) => buyStage(save, key, ar, n, preis),
+              fertig: () => { sound.play('coins'); view = t[ar].lvl < 3 ? t[ar].lvl + 1 : t[ar].on; refresh(); apply(); render(); },
             });
             return;
           }
@@ -1370,18 +1532,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const slot = custom[ocat];
           if (!slot.owned.includes(pick)) {
             // Preis und Guthaben vor dem Kauf, abgebucht wird einmal nach Bestätigung
-            const price = priceOf(ocat), cat = SHOP_CATS.find((c) => c.key === ocat), item = pick;
-            if (save.coins < price) return;
-            modal(`<div class="buyconf"><h3>${cat.name}: ${esc(optionOf(ocat, item)[1])}</h3><p class="bname">${esc(car.name)}</p>
-                <dl><dt>Preis</dt><dd>${crTxt(price)}</dd><dt>Guthaben</dt><dd>${crTxt(save.coins)}</dd><dt>Danach</dt><dd>${crTxt(save.coins - price)}</dd></dl>
-                <button class="carbtn buy wide" data-buy>Kaufen und übernehmen</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
-              m.querySelector('[data-buy]').addEventListener('click', () => {
-                closeModal();
-                if (save.coins < price || slot.owned.includes(item)) return;
-                spend(save, price, `slot:${item}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + price; slot.owned.push(item); slot.sel = item;
-                writeSave(save); sound.play('coins');
-                refresh(); apply(); render();
-              });
+            const cat = SHOP_CATS.find((c) => c.key === ocat), item = pick, id = `optik:${ocat}:${item}:${car.key}`;
+            kaufDialog({ save, modal, closeModal, crTxt }, {
+              titel: `${cat.name}: ${esc(optionOf(ocat, item)[1])}`, name: esc(car.name), ids: id, knopf: 'Kaufen',
+              buche: (preis) => {
+                if (slot.owned.includes(item)) return { ok: false };
+                const r = zahle(save, id, preis);
+                if (r.ok) { slot.owned.push(item); slot.sel = item; writeSave(save); }
+                return r;
+              },
+              fertig: () => { sound.play('coins'); refresh(); apply(); render(); },
             });
             return;
           }
@@ -1393,6 +1553,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const flip = (d) => {
           const list = owned();
           if (list.length < 2) return;
+          stopEsPreview();
           car = list[(list.indexOf(car) + d + list.length) % list.length];
           loadCar(d); render();
           sound.play('tap', { gain: 0.5 });
@@ -1404,6 +1565,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         stageInput(body.querySelector('#carstage'), place);
         if (!save.cars.owned.includes(car.key)) car = CARS.find((c) => c.key === save.cars.selected) || CARS[0];
         loadCar(1);
+        if (rueck && rueck.car === car.key) {
+          view = rueck.view; pick = rueck.pick;
+          if (rueck.kit) { kitDraft = rueck.kit; kitFor = car.key; }
+          optik.setzeEntwurf(rueck.optik);
+          if (rueck.glow && area === 'optik' && osub === 'extras' && ocat === 'glow') { glowUI.enter(custom); glowCust = custom; glowUI.setzeEntwurf(rueck.glow); }
+        }
         render();
       },
     },
@@ -1512,7 +1679,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
               ${TUNE_AREAS.map((a) => `<div class="shst"><span>${esc(a.name)}</span><b>${lv(a.key) ? `Stufe ${ROMAN[lv(a.key)] || lv(a.key)}` : 'Serie'}</b></div>`).join('')}
             </div></div></div>
             ${r.stats_hidden && !r.me ? '' : `<div class="shsec"><button class="shsum" aria-expanded="false">Fahrerstatistik</button><div class="shin"><div class="shinner">
-              <div class="shst"><span>Highscore</span><b>${fmt(r.best || 0)}</b></div>
+              <div class="shst"><span>Rekord</span><b>${fmt(r.best || 0)}</b></div>
               <div class="shst"><span>Höchstgeschwindigkeit</span><b>${fmt(stats.topSpeed || 0)} km/h</b></div>
               <div class="shst"><span>Gefahrene Kilometer</span><b>${String(stats.km || 0).replace('.', ',')} km</b></div>
               <div class="shst"><span>Fahrten</span><b>${fmt(stats.runs || 0)}</b></div>
@@ -1598,8 +1765,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     erfolge: {
       title: 'Erfolge',
       body() {
-        const fresh = new Set(evaluateAchv(save).map((x) => `${x.row.metric}`));
-        if (fresh.size) writeSave(save);
+        // neu: eben erreicht oder noch nicht in der Freischaltung gezeigt
+        const jetzt = onErfolge ? onErfolge() : [], fresh = new Set([...jetzt.map((x) => x.row.metric), ...unlockQ(save).map((x) => (/^a:ho\.([a-z]+)\./.exec(x.id) || [])[1]).filter(Boolean)]);
         const n = achvCount(save), f = (v, unit) => (unit === 'm' ? `${(v / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} km` : Math.floor(v).toLocaleString('de-DE'));
         const rowHTML = (r) => {
           const S = rowState(save, r);
@@ -1638,13 +1805,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             <ol class="ttroute" aria-label="Streckenverlauf: Tore bei 1 bis 4 km, Ziel bei 5 km">${steps}</ol>
             <h3 class="ttsub">Startaufstellung</h3>
             <div class="ttrow"><span class="ttico">${svg('garage', 20)}</span><span><b>${car ? car.name : 'Leihwagen'}</b><small>Einheitswagen · Serie</small></span><strong>${car ? car.vmax : ''} km/h</strong></div>
-            <div class="ttrow"><span class="ttico gold">${svg('liste', 20)}</span><span><b>Deine Bestzeit</b><small>Ohne Rettung oder Verbrauchsitems</small></span><strong>${bt ? fmtTime(bt.time) : '–'}</strong></div>
+            <div class="ttrow"><span class="ttico gold">${svg('liste', 20)}</span><span><b>Deine Bestzeit</b><small>Ohne Nitro, Rettung und Extras</small></span><strong>${bt ? fmtTime(bt.time) : '–'}</strong></div>
             <button class="ttrow ttlink" data-tw><span class="ttico">${PIN_ICON}</span><span><b>Strecke wechseln</b><small>${W.title}</small></span>${svg('right', 20)}</button>
             <h3 class="ttsub">Gegner</h3>
             <div class="ttghosts" role="radiogroup" aria-label="Gegner im Zeitrennen">
               <button class="ttrow ttopt" role="radio" data-g="none"><span class="ttico">${svg('clock', 20)}</span><span><b>Ohne Geist</b><small>Allein gegen die Uhr</small></span><i class="ttradio"></i></button>
               ${own ? `<button class="ttrow ttopt" role="radio" data-g="own"><span class="ttico cyan">${svg('car', 20)}</span><span><b>Deine Bestzeit</b><small>Fährt als Geist mit</small></span><strong>${bt ? fmtTime(bt.time) : ''}</strong><i class="ttradio"></i></button>` : ''}
-              <div id="ttfr">${save.profile.token && save.profile.name ? '<p class="ttwait">Geteilte Fahrten von Freunden werden geladen …</p>' : '<p class="ttwait">Mit Online-Profil können Freunde dir Fahrten als Geist schicken.</p>'}</div>
+              <div id="ttfr">${save.profile.token && save.profile.name ? '<p class="ttwait">Geteilte Fahrten von Freunden werden geladen …</p>' : '<p class="ttwait">Gib dir im Fahrerprofil einen Namen, dann können Freunde dir Fahrten als Geist schicken.</p>'}</div>
             </div>
             ${own && save.profile.token && save.profile.name ? `<button class="ttrow ttlink" data-share><span class="ttico">${svg('profile', 20)}</span><span><b>Bestzeit an Freunde senden</b><small>Du wählst, wer sie sehen darf</small></span>${svg('right', 20)}</button>` : ''}
             <button class="ttstart" data-tt>Zeitrennen starten</button>
@@ -1672,7 +1839,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const late = new Promise((_, rej) => setTimeout(() => rej(new Error('zeit')), 4000));
           Promise.race([rpcOnline('autobahn_ghost_list', { p_player: save.profile.pid, p_secret: save.profile.token, p_key: key }), late]).then((list) => {
             if (!fr.isConnected) return;
-            list = Array.isArray(list) ? list : [];
+            list = (Array.isArray(list) ? list : []).filter((g) => g && g.id && !blockedSet().has(String(g.by && g.by.id)));
+            if (ttChoice && ttChoice.kind === 'friend' && !list.some((g) => g.id === ttChoice.id)) { ttChoice = null; mark(); }      // zurückgezogen oder blockiert
             if (!list.length) { fr.innerHTML = '<p class="ttwait">Noch keine geteilte Fahrt eines Freundes auf dieser Strecke.</p>'; return; }
             fr.innerHTML = list.map((g) => {
               const t = g.time / 1000, d = bt ? t - bt.time : null, nm = (g.by && g.by.name) || 'Freund';
@@ -1696,7 +1864,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         });
       },
     },
-    aufgaben: aufg.tasks,
+    aufgaben: { ...aufg.tasks, bind(body) { aufg.tasks.bind(body); verpasstZeigen(body); } },
     tagesbelohnung: aufg.calendar,
     liste: {
       title: 'Bestenliste',
@@ -1709,18 +1877,25 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             <div id="lbpod"></div><button class="carbtn wide alt" id="lbme" hidden>Meine Position zeigen</button>
             <form class="lbfind" id="lbfind"><input type="search" inputmode="search" maxlength="20" placeholder="Fahrer suchen: #12345678 oder Name" aria-label="Fahrer suchen"><button type="submit" aria-label="Suchen">${svg('search', 18)}</button></form>
             <ol class="rows ranks lb" id="lb"></ol>
+            <div id="lbown" role="status" hidden></div>
             <div id="lbjoin"></div>
           </div>`;
       },
       bind(body) {
         if (!lbTw) lbTw = worldById(save.world).id;
-        const lb = body.querySelector('#lb'), join = body.querySelector('#lbjoin'), pod = body.querySelector('#lbpod'), meBtn = body.querySelector('#lbme');
+        const lb = body.querySelector('#lb'), join = body.querySelector('#lbjoin'), pod = body.querySelector('#lbpod'), meBtn = body.querySelector('#lbme'), own = body.querySelector('#lbown');
         let req = 0;
+        /** feste Zeile „Dein Platz“ (Woche, Gesamt): x = { rank, score, km }, rank null = hinter den geladenen, x null = keine gewertete Runde */
+        const zeigePlatz = (x, t, geladen) => {
+          own.hidden = false;
+          own.innerHTML = x ? `<span class="lbop">Dein Platz <b>${x.rank ? fmt(x.rank) : `hinter ${geladen}`}</b></span><span class="rn">${fmt(x.score)}</span>${x.km == null ? '' : `<span class="rv">${String(x.km).replace('.', ',')} km</span>`}`
+            : `<span class="lbop">Dein Platz <b>–</b></span><span class="lbon">${t === 'week' ? 'Diese Woche noch keine gewertete Runde' : 'Noch keine gewertete Runde'}</span>`;
+        };
         meBtn.addEventListener('click', () => { const m = body.querySelector('#lbpod .me, #lb li.me'); if (m) { m.scrollIntoView({ block: 'center', behavior: reducedMotion(save) ? 'auto' : 'smooth' }); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); } });
         // Freunde (Punkte je Modus) und Zeitrennen (Zeit je Strecke): getrennt sortiert, Server-Funktionen aus der Migration
         const showSocial = async (t, id) => {
           const p = save.profile;
-          if (!p.token || !p.name) { lb.innerHTML = '<li class="empty">Mit Online-Profil siehst du hier deine Freunde und Zeitrennen.</li>'; return; }
+          if (!p.token || !p.name) { lb.innerHTML = '<li class="empty">Gib dir im Fahrerprofil einen Namen, dann siehst du hier deine Freunde und Zeitrennen.</li>'; return; }
           lb.innerHTML = '<li class="empty">Lädt …</li>';
           const auth = { p_player: p.pid, p_secret: p.token };
           let rows;
@@ -1740,8 +1915,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           }
           if (id !== req) return;
           rows = rows.filter((r) => notBlocked({ driver: r.id, driver_id: r.id }));
-          pod.innerHTML = podiumHTML(rows);
-          lb.innerHTML = rows.length ? rows.map((r, i) => i < 3 ? '' : `<li class="lbbn bn-${safeCos(r.cos).b} ${r.me ? 'me' : ''}" data-p="${esc(r.id)}"><span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${esc(carName(r.car))}</small></span><span class="rn">${r.val}</span></li>`).join('')
+          const mit = Math.min(3, rows.filter((r) => r.val !== '–').length); pod.innerHTML = podiumHTML(rows.slice(0, mit));     // ohne Rekord kein Podestplatz
+          lb.innerHTML = rows.length ? rows.map((r, i) => i < mit ? '' : `<li class="lbbn bn-${safeCos(r.cos).b} ${r.me ? 'me' : ''}" data-p="${esc(r.id)}"><span class="rk">${r.val === '–' ? '–' : i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${esc(carName(r.car))}</small></span><span class="rn">${r.val}</span></li>`).join('')
             : `<li class="empty">${t === 'friends' ? 'Noch keine Freunde mit Rekord. Füge Freunde über das Menü hinzu.' : 'Auf dieser Strecke hat noch niemand eine Zeit gemeldet.'}</li>`;
           meBtn.hidden = !rows.some((r) => r.me);
         };
@@ -1752,7 +1927,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         body.querySelector('#lbtt').addEventListener('click', (e) => { const b = e.target.closest('[data-tw],[data-ts]'); if (!b) return; if (b.dataset.tw) lbTw = b.dataset.tw; else lbTs = b.dataset.ts; markAll(); sound.play('tap', { gain: 0.35 }); show('tt'); });
         const show = async (t) => {
           lbTab = t;
-          body.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t)));
+          body.querySelectorAll('.lbseg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t)));   // nur die Hauptreiter: Unterfilter behalten ihre Markierung
           const id = ++req;
           join.innerHTML = save.profile.name ? '' : '<button class="carbtn go wide" id="lbname">Namen wählen, um mitzumachen</button>';
           const jb = join.querySelector('#lbname');
@@ -1760,7 +1935,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           body.querySelector('#lbsub').hidden = t !== 'show';
           body.querySelector('#lbfm').hidden = t !== 'friends';
           body.querySelector('#lbtt').hidden = t !== 'tt';
-          pod.innerHTML = ''; meBtn.hidden = true;
+          pod.innerHTML = ''; meBtn.hidden = own.hidden = true;
           if (t === 'friends' || t === 'tt') { await showSocial(t, id); return; }
           if (t === 'show') {
             lb.innerHTML = '<li class="empty">Lädt …</li>';
@@ -1778,11 +1953,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             lb.innerHTML = save.runs.length
               ? save.runs.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
               : '<li class="empty">Noch keine Runde gefahren</li>';
+            const alt = alteBest().filter((a) => a.m === 'klassisch' && (a.runs || []).length);
+            lb.innerHTML += alt.map((a) => `<li class="lbalt">Nach früheren Regeln${a.bis ? ` · bis ${tagVon(a.bis)}` : ''}</li>${a.runs.map((r, i) => `<li class="alt"><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km ?? '–').replace('.', ',')} km</span></li>`).join('')}`).join('');
             return;
           }
           lb.innerHTML = '<li class="empty">Lädt …</li>';
           try {
-            const list = (await board(t)).filter(notBlocked);
+            const roh = await board(t), list = roh.filter(notBlocked);
             if (id !== req) return;
             const isMe = (r) => (r.driver_id ? r.driver_id === save.profile.driverId : r.player === save.profile.pid);
             pod.innerHTML = podiumHTML(list.map((r) => ({ id: r.driver_id || r.player, name: r.name, avatar: r.avatar, cos: r.cos, car: r.car, val: fmt(r.score) })));
@@ -1790,7 +1967,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
                 <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
                 <span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
               : `<li class="empty">${t === 'week' ? 'Diese Woche ist noch niemand gefahren – sei der Erste!' : 'Noch keine Einträge – sei der Erste!'}</li>`;
-            meBtn.hidden = !list.some(isMe);
+            const ich = list.findIndex(isMe);
+            meBtn.hidden = ich < 0;
+            // eigener Platz: steht er nicht in der geladenen Liste, kennt ihn nur der Server; ohne Antwort bleibt die Zeile weg
+            if (ich >= 0) zeigePlatz({ rank: ich + 1, score: list[ich].score, km: list[ich].km }, t, roh.length);
+            else if (save.profile.name && save.profile.token) eigenerPlatz(save, t, roh.length).then((x) => { if (id === req) zeigePlatz(x, t, roh.length); }).catch(() => {});
           } catch {
             if (id === req) lb.innerHTML = '<li class="empty">Bestenliste gerade nicht erreichbar (offline?)</li>';
           }
@@ -1807,6 +1988,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const q = e.target.querySelector('input').value.trim();
           if (q.replace(/[^0-9a-zäöüß]/gi, '').length < 2) return;
           const id = ++req;
+          own.hidden = true;
           lb.innerHTML = '<li class="empty">Sucht …</li>';
           try {
             const list = (await findDrivers(q)).filter(notBlocked);
@@ -1816,6 +1998,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
               : '<li class="empty">Kein öffentliches Fahrerprofil gefunden.</li>';
           } catch { if (id === req) lb.innerHTML = '<li class="empty">Zum Suchen anderer Fahrerprofile benötigst du eine Internetverbindung.</li>'; }
         });
+        // Einträge auch per Tastatur öffnen
+        new MutationObserver(() => lb.querySelectorAll('li[data-p]:not([tabindex])').forEach((li) => { li.tabIndex = 0; })).observe(lb, { childList: true });
+        lb.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('li[data-p]')) e.target.click(); });
         lb.addEventListener('click', async (e) => {
           const li = e.target.closest('li[data-p]');
           if (!li) return;
@@ -1854,6 +2039,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             ${showcaseHTML()}
             <h3 class="th">Persönliche Bestwerte</h3>
             <div class="pbest">${bestCells()}</div>
+            ${alteBestHTML()}
             <h3 class="th">Titel</h3>
             <div class="prtitles">${titlesHTML()}</div>
             <h3 class="th">Abzeichen im Profil <span class="thsub">– bis zu drei</span></h3>
@@ -1867,10 +2053,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             <h3 class="th">Fahrstatistiken <span class="thsub">– ${showroomOf(save).priv.profile ? 'Fahrten, Kilometer und Rekorde sehen andere Fahrer' : 'dein Profil ist nicht öffentlich'}</span></h3>
             ${row('Gefahrene Kilometer', km(st.meters))}${row('Fahrten', (st.runs || 0).toLocaleString('de-DE'))}
             ${row('Höchstgeschwindigkeit', `${Math.round(st.topSpeed || 0)} km/h`)}${row('Längste Fahrt', km(st.bestMeters))}
-            ${row('Highscore', Math.round(save.best || 0).toLocaleString('de-DE'))}
+            ${row('Rekord', Math.round(save.best || 0).toLocaleString('de-DE'))}
             ${row('Knappe Überholmanöver', ((st.knapp || 0) + (st.haarscharf || 0)).toLocaleString('de-DE'))}
-            ${row('Überholte Fahrzeuge', '–', 'wird bisher nicht erfasst')}
-            ${row('Spielzeit', mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`)}
+            
+            ${row('Spielzeit', mins >= 60 ? `${Math.floor(mins / 60)} Std. ${mins % 60} Min.` : `${mins} Min.`)}
             <h3 class="th">Fahrzeuge</h3>
             ${row('Eigene Fahrzeuge', `${save.cars.owned.length} von ${playable.length}`)}
             <div class="sbar"><i style="width:${Math.round(100 * save.cars.owned.length / Math.max(1, playable.length))}%"></i></div>
@@ -1911,7 +2097,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         }));
         body.querySelector('#psettings').addEventListener('click', () => open('settings'));
         body.querySelector('#pcopy').addEventListener('click', async (e) => {
-          try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = 'Fahrer-ID kopiert ✓'; } catch { e.target.textContent = `Fahrer-ID: ${save.profile.driverId}`; }
+          try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = 'Fahrer-ID kopiert'; } catch { e.target.textContent = `Fahrer-ID: ${save.profile.driverId}`; }
         });
         body.querySelector('#pedit').addEventListener('click', () => editProfile(() => open('profil')));
         body.querySelectorAll('.cosrow').forEach((rowEl) => rowEl.addEventListener('click', (e) => {
@@ -1992,20 +2178,20 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       body() {
         const items = mailItems(save), unread = items.filter((x) => !x.read && !x.claimed).length, W = worldById(save.world), fm = friendMailCached();
         const fmtD = (d) => { const t = d ? new Date(d) : null; return t && !isNaN(t) ? t.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : ''; };
-        const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || k;
-        const giftSum = (g) => [g.coins ? `${fmt(g.coins)} Münzen` : '', g.diamonds ? `${fmt(g.diamonds)} Diamanten` : '', ...(g.cars || []).map(carName), ...(g.items || []).map((x) => (x.startsWith('pass:') ? 'Battle Pass Premium' : x.startsWith('banner:') ? 'Banner' : 'Rahmen'))].filter(Boolean).join(' · ') || 'Belohnung';
+        const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || esc(k);
+        const giftSum = (g) => [g.coins ? `${fmt(g.coins)} Münzen` : '', g.diamonds ? `${fmt(g.diamonds)} Diamanten` : '', ...(g.cars || []).map(carName), ...(g.items || []).map((x) => (x.startsWith('pass:') ? 'Premium-Pass' : x.startsWith('banner:') ? 'Banner' : 'Rahmen'))].filter(Boolean).join(' · ') || 'Belohnung';
         const wName = (key) => worldById(String(key || '').split('|')[0]).title;
         const row = (x) => {
           let ic = svg('info', 22), title = x.title, sub = '', text = x.text || '', act = '';
-          if (x.kind === 'gift') { ic = svg('gift', 22); title = x.claimed ? 'Geschenk abgeholt' : 'Geschenk'; sub = giftSum(x.gift); act = x.claimed ? `<p class="mstate">Abgeholt am ${fmtD(x.date)}</p>` : `<button class="carbtn go mact" data-claim="${esc(x.gift.tx)}">Abholen</button>`; }
+          if (x.kind === 'gift') { ic = svg('gift', 22); title = x.claimed ? 'Geschenk angesehen' : 'Geschenk'; sub = giftSum(x.gift); act = `<p class="mstate">${!x.claimed ? 'Schon gutgeschrieben' : x.gift.seit ? 'Gutgeschrieben' : 'Angesehen'} am ${fmtD(x.date)}</p>${x.claimed ? '' : `<button class="carbtn go mact" data-claim="${esc(x.gift.tx)}">Ansehen</button>`}`; }
           else if (x.kind === 'friend') { ic = svg('profile', 22); title = 'Freundschaftsanfrage'; sub = `${esc(x.friend.name)} möchte mit dir befreundet sein`; act = '<button class="carbtn mact" data-friends>Zur Freundesliste</button>'; }
           else if (x.kind === 'ghost') { ic = svg('flag', 22); title = `${esc(x.ghost.by && x.ghost.by.name || 'Freund')} hat dir eine Fahrt geschickt`; sub = `${wName(x.ghost.key)} · ${fmtTime(x.ghost.time / 1000)}`; act = `<button class="carbtn go mact" data-race="${esc(x.ghost.id)}">Dagegen fahren</button>`; }
-          else { ic = x.kind === 'system' ? svg('info', 22) : svg('star', 22); sub = x.kind === 'system' ? 'Hinweis' : 'Neuigkeit'; if (x.act) act = `<button class="carbtn mact" data-goto="${x.act.screen}">${x.act.label}</button>`; }
+          else { ic = x.kind === 'system' ? svg('info', 22) : svg('star', 22); sub = x.kind === 'system' ? 'Hinweis' : 'Neuigkeit'; title = esc(title); if (x.act && screens[x.act.screen]) act = `<button class="carbtn mact" data-goto="${esc(x.act.screen)}">${esc(x.act.label)}</button>`; }
           return `<li class="mrow${x.read || x.claimed ? '' : ' unread'}" data-id="${esc(x.id)}">
-              <button class="mhead" aria-expanded="false">${ic}<span><b>${title}</b><small>${sub}</small></span><time>${fmtD(x.date)}</time></button>
+              <button class="mhead" aria-expanded="false">${ic}<span><b>${title}</b><small>${sub}</small></span><time>${fmtD(x.kind === 'friend' ? x.friend.at : x.date)}</time></button>
               <div class="mbody" hidden>${text ? `<p>${esc(text)}</p>` : ''}${act}</div></li>`;
         };
-        const note = fm.err === 'profil' ? 'Mit Online-Profil siehst du hier Freundschaftsanfragen und geteilte Fahrten.' : fm.err === 'setup' ? 'Freundesnachrichten sind auf dem Server noch nicht eingerichtet.' : fm.err === 'offline' ? 'Freundesnachrichten gerade nicht erreichbar.' : '';
+        const note = fm.err === 'profil' ? 'Gib dir im Fahrerprofil einen Namen, dann siehst du hier Freundschaftsanfragen und geteilte Fahrten.' : fm.err === 'setup' ? 'Freundesnachrichten sind auf dem Server noch nicht eingerichtet.' : fm.err === 'offline' ? 'Freundesnachrichten gerade nicht erreichbar.' : '';
         return `<div class="scroll">
             <div class="mhero" style="background-image:linear-gradient(180deg,rgba(9,10,15,.1),rgba(9,10,15,.85)),url('assets/menus/welten/${W.id}.webp')"><small>Fahrerpost</small><b>${unread ? `${unread} ungelesen` : 'Alles gelesen'}<i>.</i></b></div>
             <h3 class="th">Nachrichten</h3>
@@ -2026,13 +2212,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             const bd = li.querySelector('.mbody'), on = bd.hidden;
             bd.hidden = !on; head.setAttribute('aria-expanded', String(on));
             sound.play('tap', { gain: 0.3 });
-            if (on && !li.querySelector('[data-claim]') && markRead(save, li.dataset.id)) { li.classList.remove('unread'); writeSave(save); paintMailDot(); }
+            if (on && markRead(save, li.dataset.id)) { li.classList.remove('unread'); writeSave(save); paintMailDot(); const n = mailUnread(save), z = body.querySelector('.mhero b'); if (z) z.firstChild.data = n ? `${n} ungelesen` : 'Alles gelesen'; }
             return;
           }
           const claim = e.target.closest('[data-claim]');
           if (claim) {
             if (claim.disabled) return;
-            claim.disabled = true; claim.textContent = 'Wird abgeholt …';   // doppeltes Tippen: nur eine Abholung
+            claim.disabled = true; claim.textContent = 'Wird geöffnet …';   // gutgeschrieben ist es schon beim Eintreffen; doppeltes Tippen: nur eine Lieferung
             sound.play('tap', { gain: 0.5 });
             close();
             if (onMail) onMail({ kind: 'gift', tx: claim.dataset.claim });
@@ -2061,12 +2247,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const s = save.settings;
         const ac = accState();
         const tabs = [['grafik', 'Grafik'], ['sound', 'Sound'], ['steuerung', 'Steuerung'], ['konto', 'Konto']];
-        const tg = (id, on, label, sub = '') => `<div class="set row"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><button id="${id}" class="toggle" role="switch" aria-checked="${on}"><i></i></button></div>`;
-        const seg = (id, val, opts) => `<div class="setseg" role="radiogroup" id="${id}">${opts.map(([k, n]) => `<button role="radio" data-v="${k}" aria-checked="${k === val}">${n}</button>`).join('')}</div>`;
+        const tg = (id, on, label, sub = '') => `<div class="set row"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><button id="${id}" class="toggle" role="switch" aria-checked="${on}" aria-label="${label}"><i></i></button></div>`;
+        const seg = (id, val, opts) => `<div class="setseg" role="radiogroup" id="${id}" aria-label="${id === 'setgfx' ? 'Grafikdetails' : 'Bedienung während der Fahrt'}">${opts.map(([k, n]) => `<button role="radio" data-v="${k}" aria-checked="${k === val}">${n}</button>`).join('')}</div>`;
         const panes = {
           grafik: `<h3 class="th">Grafik</h3>
-            <div class="set"><span class="setl">Grafikdetails<small>Niedrig: weniger Deko, keine Schatten, geringere Auflösung</small></span>${seg('setgfx', s.gfx, [['auto', 'Automatisch'], ['hoch', 'Hoch'], ['niedrig', 'Niedrig']])}</div>
-            ${tg('setrefl', s.reflect, 'Spiegelungen', 'Lack, Glas und nasse Fahrbahn')}
+            <div class="set"><span class="setl">Grafikdetails<small>Niedrig: weniger Deko, keine Schatten und Spiegelungen, geringere Auflösung</small></span>${seg('setgfx', s.gfx, [['auto', 'Automatisch'], ['hoch', 'Hoch'], ['niedrig', 'Niedrig']])}</div>
+            ${tg('setrefl', s.reflect, 'Spiegelungen', s.gfx === 'niedrig' ? 'bei niedriger Grafik aus' : 'Lack, Glas und nasse Fahrbahn')}
             ${tg('setmotion', reducedMotion(save), 'Bewegung reduzieren', s.motion === null ? 'folgt der Systemeinstellung' : 'ohne Kamerafahrten, Lichtimpulse und Zählanimationen')}`,
           sound: `<h3 class="th">Sound</h3>
             <div class="set"><label for="setsound">Sound <output id="setsoundv">${s.sound} %</output></label><input id="setsound" type="range" min="0" max="100" step="5" value="${s.sound}"></div>
@@ -2076,13 +2262,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             ${tg('setcam', s.camStable, 'Stabilisierte Kamera', 'weniger Wackeln und Neigung')}
             <div class="set"><span class="setl">Bedienung während der Fahrt<small>Seite von Nitro und Hupe, Tacho gegenüber</small></span>${seg('sethud', s.hud, [['rechts', 'Rechtshändig'], ['links', 'Linkshändig']])}</div>
             <h3 class="th">Hilfen</h3>
-            <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>Fahrt-Tutorial wiederholen</span><i aria-hidden="true">▸</i></button>
-            <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>Menü-Tour wiederholen</span><i aria-hidden="true">▸</i></button></div>`,
+            <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>Fahrt-Tutorial wiederholen</span><i aria-hidden="true">${svg('right', 18)}</i></button>
+            <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>Menü-Tour wiederholen</span><i aria-hidden="true">${svg('right', 18)}</i></button></div>`,
           konto: `<h3 class="th">Konto</h3>
-            ${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">▸</i></button>` : ''}<button class="set row giftrow" id="setblocked">${svg('lock', 22)}<span>Blockierte Spieler<small>${(save.blocked || []).length} blockiert</small></span><i aria-hidden="true">▸</i></button>${IOS_APP ? '' : `<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">▸</i></button>`}
+            ${wieder.zeile()}${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">${svg('right', 18)}</i></button>` : ''}<button class="set row giftrow" id="setblocked">${svg('lock', 22)}<span>Blockierte Spieler<small>${(save.blocked || []).length} blockiert</small></span><i aria-hidden="true">${svg('right', 18)}</i></button>${IOS_APP ? '' : `<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">${svg('right', 18)}</i></button>`}
             <h3 class="th">Privatsphäre</h3>
             ${[['profile', 'Öffentliches Profil'], ['showroom', 'Showroom sichtbar'], ['plate', 'Kennzeichen anzeigen'], ['stats', 'Fahrzeugstatistiken anzeigen']].map(([k, n]) => `<div class="set row">
-              <span>${n}</span><button class="toggle" role="switch" data-priv="${k}" aria-checked="${showroomOf(save).priv[k]}"><i></i></button></div>`).join('')}
+              <span>${n}</span><button class="toggle" role="switch" aria-label="${n}" data-priv="${k}" aria-checked="${showroomOf(save).priv[k]}"><i></i></button></div>`).join('')}
             <p class="pnote setnote">Dein Kennzeichen wird nur übertragen, wenn „Kennzeichen anzeigen“ an ist. Sonst sehen andere ein neutrales Schild.</p>`,
         };
         return `<div class="settabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${k === setTab}">${n}</button>`).join('')}</div>
@@ -2095,6 +2281,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           setTab = b.dataset.tab; sound.play('tap', { gain: 0.35 }); open('settings', { back: true });
         }));
         const pref = (k, v) => { save.settings[k] = v; writeSave(save); if (onPrefs) onPrefs(k); };
+        q('#setwied')?.addEventListener('click', () => wieder.zeigen());
         q('#setacc')?.addEventListener('click', () => accountDialog());
         q('#setgift')?.addEventListener('click', () => redeemDialog());
         q('#setblocked')?.addEventListener('click', () => blockedDialog());
@@ -2150,10 +2337,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const b = shopBack; shopBack = null;
     if (!b) return false;
     if (b.kind === 'screen') {
-      if (b.car) focusKey = b.car;                 // Garage: dasselbe Fahrzeug wie vor dem Shop
+      if (b.car) { focusKey = b.car; gRueck = b.gar; }   // Garage: dasselbe Fahrzeug und dieselbe Ansicht wie vor dem Shop
+      tuneRueck = b.tune;                          // Tuning: dasselbe Auto, dieselbe Stufe, derselbe Reiter
       open(b.name, { back: true });
       const sc = b.scroll;
-      putScroll(sc); requestAnimationFrame(() => { putScroll(sc); setTimeout(() => putScroll(sc), 60); });
+      putScroll(sc); requestAnimationFrame(() => { putScroll(sc); setTimeout(() => putScroll(sc), 60); }); if (b.name === 'liste') { const el = $('#screenbody .scroll'); let v = el.scrollTop; for (const ms of [400, 900, 1500]) setTimeout(() => { if (el.isConnected && el.scrollTop === v) { putScroll(sc); v = el.scrollTop; } }, ms); }   // Liste lädt erst nach; wer selbst rollt, bleibt dort
     } else { close(); b.restore(); paintWallets(); }
     return true;
   }
@@ -2177,12 +2365,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   function open(name, opt = {}) {
     if (name === 'diamanten' && openName && openName !== 'diamanten' && !shopBack) {
-      shopBack = { kind: 'screen', name: openName, scroll: grabScroll(), car: openName === 'garage' && VEHICLES[carIndex] ? VEHICLES[carIndex].key : null };
+      shopBack = { kind: 'screen', name: openName, scroll: grabScroll(), car: openName === 'garage' && VEHICLES[carIndex] ? VEHICLES[carIndex].key : null,
+        gar: openName === 'garage' ? { ueber: !$('#gliste').hidden, detail: gDetail } : null, tune: openName === 'tuning' && tuneStand ? tuneStand() : null };
     } else if (name !== 'diamanten' && !opt.back) dropShopBack();
     runLeave();
     if (openName === 'showroom' && name !== 'showroom') leaveShowroom();
     if (openName === 'tuning' || openName === 'garage') syncShowroom(save);
-    const s = screens[name];
+    if (name !== 'aufgaben' && name !== 'tagesbelohnung') verpasstWeg();
+    const s = screens[name], rolle = name === 'profil' && openName === 'profil' ? grabScroll() : null;      // Titel, Abzeichen, Rahmen gewählt: Stelle behalten
     openName = name;
     garage.nitroPreview(false);
     if (name !== 'plate') plateCar = null;
@@ -2195,11 +2385,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     paintWallets(screen);
     // frisches Element je Öffnen: Klick-Handler einer früheren Seite (z. B. Streckenwahl) dürfen nicht in anderen Menüs weiterlaufen
     const old = $('#screenbody'), keepScroll = old.scrollTop, body = old.cloneNode(false);
+    body.classList.remove('gueber');      // Garagen-Übersicht blendet sonst Tafel und Drehfläche der nächsten Seite aus
     old.replaceWith(body);
     body.innerHTML = s.body();
     body.scrollTop = keepScroll;
     if (!opt.quiet) onOpen(name);
-    if (s.bind) s.bind(body);
+    if (s.bind) s.bind(body); if (rolle) putScroll(rolle);
     const tab = name === 'plate' ? (plateCar ? 'garage' : 'profil') : name === 'settings' ? 'profil' : name === 'tuning' ? 'garage' : name === 'showroom' ? 'liste' : name === 'tagesbelohnung' ? 'aufgaben' : name;
     bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.sheet === tab));
   }
@@ -2210,8 +2401,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     if (openName === 'diamanten') dropShopBack();
     if (openName === 'showroom') leaveShowroom();
     if (openName === 'tuning' || openName === 'garage') syncShowroom(save);
+    verpasstWeg();
     openName = null;
-    screen.className = '';
+    screen.className = ''; worldBack = false;      // Streckenwahl ohne Auswahl verlassen: der Rückweg ins Zeitrennen gilt nicht weiter
     stage.classList.remove('menu');
     $('#screenbody').innerHTML = '';
     bar.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
@@ -2227,8 +2419,67 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   });
   screen.querySelector('.x').addEventListener('click', () => { if (openName === 'diamanten' && shopGoBack()) return; close(); });
 
+  // ---------- Fenster, Fokus und „Zurück“ (ebenen.js) ----------
+  let spiel = null;                                 // { state, tut, pauseRun } aus main.js, sobald alles aufgebaut ist
+  const fahrtLaeuft = () => { const g = spiel; return !!(g && g.state && g.state.mode !== 'idle'); };
+  ebenen = createEbenen({
+    stage,
+    schliessen: {
+      '#modal': () => modalAb(),
+      // erst ein Blatt innerhalb der Seite (Pass, Shop), dann die Unterseite, dann das Menü
+      '#screen': () => {
+        const blatt = [...screen.querySelectorAll('.bpov,.shov')].find((o) => !o.hidden), hb = screen.querySelector('.hback');
+        if (blatt) blatt.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+        else if (!hb.hidden) hb.click(); else screen.querySelector('.x').click();
+      },
+      '.hoc': () => crashView.zurueck(),
+    },
+    fahrt: {
+      aktiv: fahrtLaeuft,
+      zurueck() {
+        const g = spiel;
+        if (!fahrtLaeuft()) return false;
+        if (g.state.mode === 'run' && g.pauseRun) g.pauseRun();
+        return true;                                   // Crash-Zeitlupe: kein versehentliches Verlassen
+      },
+    },
+    wechsel: () => meldungen.anstossen(),
+  });
+
+  // Doppeltipp: hat der erste Tipp eine Ebene geöffnet oder geschlossen, löst der zweite an derselben Stelle auf der neuen nichts aus
+  let letzterTipp = null;
+  window.addEventListener('click', (e) => {
+    if (!e.isTrusted || !e.detail) return;                       // Tastatur und Skripte nicht
+    const t = e.timeStamp, lage = `${openName}|${ebenen.oberste()}`, v = letzterTipp;
+    if (v && t - v.t < 400 && lage !== v.lage && Math.hypot(e.clientX - v.x, e.clientY - v.y) < 24) { e.stopPropagation(); e.preventDefault(); return; }
+    letzterTipp = { t, lage, x: e.clientX, y: e.clientY };
+  }, true);
+
+  // ---------- Meldungen im Hauptmenü (meldungen.js): Konto, Wiederherstellung, Einführung, Freischaltung, Rivale, Tagesbonus ----------
+  meldungen.quelle('wiederherstellung', { bereit: wieder.bereit, zeigen: wieder.zeigen });
+  // Speichern mitten im Spiel fehlgeschlagen: einmal je Sitzung Bescheid geben, sobald das Hauptmenü frei ist
+  let vollGemeldet = false;
+  setFehlerHook(() => {
+    if (vollGemeldet) return; vollGemeldet = true;
+    meldungen.melde('wiederherstellung', () => {
+      modal(`<div class="wbox"><h3>Speichern fehlgeschlagen</h3><p class="note">Dein Gerät hat keinen Platz mehr für den Spielstand. Was du ab jetzt verdienst, ist nach dem Schließen weg. Gib Speicher frei${acc.visible() ? ' oder sichere deinen Stand mit einem Konto' : ''}.</p>
+        <button class="carbtn go wide" data-close>Verstanden</button></div>`);
+      return true;
+    });
+  });
+  freischaltungen.anmelden(() => meldungen.anstossen());
+  meldungen.quelle('freischaltung', { bereit: freischaltungen.bereit, zeigen: freischaltungen.zeige });
+  let ab = 0;                                       // die erste Meldung wartet, bis das Spiel steht und alle ihre Meldungen angestellt sind
+  function menueFrei(art) {
+    if (!ab && window.__booted) ab = performance.now() + 2000;
+    const g = spiel, oben = ebenen.oberste();
+    if (!g || !g.state || g.state.mode !== 'idle' || g.state.laedt || document.hidden || openName || crashView.open || (art !== 'wiederherstellung' && art !== 'einladung' && (!ab || performance.now() < ab))) return false;
+    if ((art === 'konto' || art === 'wiederherstellung') && (!oben || oben === '#onboard')) return true;   // vor der Profil-Einrichtung: wer seinen Stand zurückbekommt, braucht kein neues Profil
+    return !oben && save.profile.setup && !(g.tut && (g.tut.active || g.tut.tourOn));
+  }
+
   // ---------- Crash- und Ergebnisansicht (crashview.js, eine Instanz pro Bühne) ----------
-  const crashView = createCrashView(stage);
+  const crashView = createCrashView(stage, { ruhig: () => reducedMotion(save), auto: () => (spiel && spiel.autobild ? autoBild('hinten') : '') });
   /** r: state.result aus main.js (endRun). cont = bisherige Weiter-Aktion (genau einmal). */
   function showResult(r, cont) {
     const { title, score, meters, stats, earned, distPts, coins, credits = [], record, best, missionsDone = [], bestKm = null, labels = null, adDouble = null, rated = null } = r;
@@ -2262,14 +2513,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   function showIdle(on) {
     bar.classList.toggle('show', on);
-    if (!on) close();
+    if (!on) { close(); setTimeout(() => ebenen.fahrt(), 0); } else meldungen.anstossen();
   }
   function refresh() {
     refreshMissions(save);
+    if (spiel && onErfolge) onErfolge();          // Kauf, Aufgabenlohn, Tagesbelohnung …: Erfolge sofort (nur im Hauptmenü, main.js)
+    paintMailDot();
     { const on = claimable(save) > 0 || !dailyState(save).claimed, tb = $('#taskdot'); tb.classList.toggle('on', on); const b = tb.closest('button'); if (on) b.setAttribute('aria-label', aufg.dotLabel); else b.removeAttribute('aria-label'); }
     refreshPass();
     showMode();
-    paintWallets();
     // Wunschauto: verbleibende Strecke und fehlende Münzen
     const w = save.career && save.career.wish && vehicle(save.career.wish);
     const wst = w && carState(save, w.key);
@@ -2286,5 +2538,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   renderChip();
   const showGarage = (key) => { focusKey = key || null; open('garage'); };
-  return { registerExtMenu, accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, maybeDaily: () => aufg.maybeDaily(), get dailyOpen() { return aufg.popOpen; }, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return crashView.open; }, crashView };
+  /** Der Server hat einen Kauf wegen eines veralteten Preises abgelehnt (coins.js): Artikel und Münzen sind zurückgetauscht */
+  const kaufZurueck = (grund = 'preis') => { onCar(); refresh(); modal(`<div class="buyconf"><h3>Kauf zurückgenommen</h3><p class="tuinfo">${grund === 'funds' ? 'Dein bestätigtes Guthaben hat für diesen Kauf nicht gereicht. Der Artikel ist zurückgegeben, dein Guthaben stimmt wieder.' : 'Der Preis hatte sich geändert, bevor der Kauf bestätigt war. Du hast die Münzen zurück. Bitte lade das Spiel neu, damit du die aktuellen Preise siehst.'}</p><button class="carbtn go wide" data-close>OK</button></div>`); };
+  return { verbinde: (g) => { spiel = g; }, kaufZurueck, registerExtMenu, accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, maybeDaily: () => meldungen.melde('tagesbonus', () => aufg.maybeDaily()), melde: meldungen.melde, meldeQuelle: meldungen.quelle, zurueck: ebenen.zurueck, frei: () => menueFrei('einladung'), get ebene() { return ebenen.oberste(); }, get dailyOpen() { return aufg.popOpen; }, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return crashView.open; }, crashView };
 }

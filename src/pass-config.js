@@ -102,3 +102,71 @@ export const WEEKLY = [
   { id: 'W17', txt: 'Hänge die Polizei 3× in einer Runde ab', m: 'abgehaengt', agg: 'max', goal: 3, xp: 650 },
   { id: 'W18', txt: 'Fahre 45 Runden', m: 'runs', goal: 45, xp: 350 },
 ];
+
+// Ab der zweiten Saison: anspruchsvoller und abwechslungsreicher, mit eigenen Kennungen. Bedingungen, damit jede Mission machbar ist:
+// ev = nötiges Event, best = schon einmal so viele km in einer Fahrt geschafft, vmax = schon einmal so schnell gefahren, duell = schon ein 1v1 gespielt
+export const DAILY_2 = [
+  { id: 'D2-01', txt: 'Fahre 35 km', m: 'km', goal: 35, xp: 150 },
+  { id: 'D2-02', txt: 'Fahre 60 km', m: 'km', goal: 60, xp: 210, best: 8 },
+  { id: 'D2-03', txt: 'Überhole 60× knapp', m: 'knapp', goal: 60, xp: 150 },
+  { id: 'D2-04', txt: 'Überhole 25× knapp in einer Runde', m: 'knapp', agg: 'max', goal: 25, xp: 170, best: 5 },
+  { id: 'D2-05', txt: 'Schaffe 12× „Haarscharf“', m: 'haarscharf', goal: 12, xp: 160 },
+  { id: 'D2-06', txt: 'Schaffe 6× „Haarscharf“ in einer Runde', m: 'haarscharf', agg: 'max', goal: 6, xp: 180, best: 5 },
+  { id: 'D2-07', txt: 'Hänge 3× die Polizei ab', m: 'abgehaengt', goal: 3, xp: 170 },
+  { id: 'D2-08', txt: 'Fahre eine Runde über 7 km', m: 'runKm', agg: 'max', goal: 7, xp: 160 },
+  { id: 'D2-09', txt: 'Fahre eine Runde über 12 km', m: 'runKm', agg: 'max', goal: 12, xp: 210, best: 8 },
+  { id: 'D2-10', txt: 'Fahre 3 Runden über 4 km', m: 'runKm', agg: 'count', min: 4, goal: 3, xp: 150 },
+  { id: 'D2-11', txt: 'Erreiche in 3 Runden Multiplikator ×5', m: 'mult', agg: 'count', min: 5, goal: 3, xp: 170 },
+  { id: 'D2-12', txt: 'Nutze 8× Nitro', m: 'nitro', goal: 8, xp: 120 },
+  { id: 'D2-13', txt: 'Fahre an 7 Ausfahrten vorbei (eine Runde)', m: 'exits', agg: 'max', goal: 7, xp: 180, best: 8 },
+  { id: 'D2-14', txt: 'Schließe 5 Events ab', m: 'events', goal: 5, xp: 170 },
+  { id: 'D2-15', txt: 'Bilde 3× eine Rettungsgasse', m: 'rtw', goal: 3, xp: 170, ev: 'rtw' },
+  { id: 'D2-16', txt: 'Fahre durch 3 Tunnel', m: 'tunnel', goal: 3, xp: 130, ev: 'tunnel' },
+  { id: 'D2-17', txt: 'Erreiche in 3 Runden 280 km/h', m: 'topKmh', agg: 'count', min: 280, goal: 3, xp: 150, vmax: 280 },
+  { id: 'D2-18', txt: '45.000 Punkte in einer Runde', m: 'score', agg: 'max', goal: 45000, xp: 190, best: 8 },
+  { id: 'D2-19', txt: 'Sammle 60.000 Punkte', m: 'score', goal: 60000, xp: 150 },
+  { id: 'D2-20', txt: '8× Windschatten', m: 'windschatten', goal: 8, xp: 150 },
+  { id: 'D2-21', txt: 'Weiche 5 Dränglern aus', m: 'draengler', goal: 5, xp: 160 },
+  { id: 'D2-22', txt: 'Fahre 3 km im Geisterfahrer-Modus', m: 'ghostKm', goal: 3, xp: 170 },
+  { id: 'D2-23', txt: 'Spiele 3 1v1-Matches', m: 'duels', goal: 3, xp: 170, duell: true },
+  { id: 'D2-24', txt: '8× „Rechts überholt“', m: 'rechts', goal: 8, xp: 140 },
+  { id: 'D2-25', txt: 'Meistere 3 Baustellen', m: 'baustelle', goal: 3, xp: 140 },
+  { id: 'D2-26', txt: 'Lass dich 3× blitzen', m: 'blitzer', goal: 3, xp: 120 },
+  { id: 'D2-27', txt: 'Sammle 8.000 Münzen in Fahrten', m: 'coins', goal: 8000, xp: 160 },
+  { id: 'D2-28', txt: 'Überstehe 2× Unwetter', m: 'unwetter', goal: 2, xp: 170, ev: 'unwetter' },
+  { id: 'D2-29', txt: 'Passiere 3 Schwertransporte', m: 'schwer', goal: 3, xp: 150, ev: 'schwer' },
+];
+export const WEEKLY_2 = [
+  { id: 'V2-01', txt: 'Fahre 400 km', m: 'km', goal: 400, xp: 700 },
+  { id: 'V2-02', txt: 'Überhole 500× knapp', m: 'knapp', goal: 500, xp: 600 },
+  { id: 'V2-03', txt: 'Schaffe 90× „Haarscharf“', m: 'haarscharf', goal: 90, xp: 600 },
+  { id: 'V2-04', txt: 'Hänge 16× die Polizei ab', m: 'abgehaengt', goal: 16, xp: 700 },
+  { id: 'V2-05', txt: 'Hänge die Polizei 4× in einer Runde ab', m: 'abgehaengt', agg: 'max', goal: 4, xp: 700, best: 8 },
+  { id: 'V2-06', txt: 'Schließe 40 Events ab', m: 'events', goal: 40, xp: 650 },
+  { id: 'V2-07', txt: 'Gewinne 5 1v1-Matches', m: 'duelWins', goal: 5, xp: 650, duell: true },
+  { id: 'V2-08', txt: 'Fahre an 6 verschiedenen Tagen', m: 'days', goal: 6, xp: 500 },
+  { id: 'V2-09', txt: '10 Runden mit Multiplikator ×5', m: 'mult', agg: 'count', min: 5, goal: 10, xp: 600 },
+  { id: 'V2-10', txt: 'Fahre eine Runde über 18 km', m: 'runKm', agg: 'max', goal: 18, xp: 700, best: 8 },
+  { id: 'V2-11', txt: 'Fahre 6 Runden über 8 km', m: 'runKm', agg: 'count', min: 8, goal: 6, xp: 650, best: 8 },
+  { id: 'V2-12', txt: 'Fahre 12 Runden über 4 km', m: 'runKm', agg: 'count', min: 4, goal: 12, xp: 550 },
+  { id: 'V2-13', txt: 'Bilde 11× eine Rettungsgasse', m: 'rtw', goal: 11, xp: 550, ev: 'rtw' },
+  { id: 'V2-14', txt: 'Fahre durch 12 Tunnel', m: 'tunnel', goal: 12, xp: 500, ev: 'tunnel' },
+  { id: 'V2-15', txt: 'Sammle 325.000 Punkte', m: 'score', goal: 325000, xp: 600 },
+  { id: 'V2-16', txt: 'Erledige 18 Tagesmissionen', m: 'dailies', goal: 18, xp: 650 },
+  { id: 'V2-17', txt: '8 Runden über 300 km/h', m: 'topKmh', agg: 'count', min: 300, goal: 8, xp: 500, vmax: 300 },
+  { id: 'V2-18', txt: 'Sammle 55.000 Münzen in Fahrten', m: 'coins', goal: 55000, xp: 500 },
+  { id: 'V2-19', txt: 'Überstehe 7× Unwetter', m: 'unwetter', goal: 7, xp: 550, ev: 'unwetter' },
+  { id: 'V2-20', txt: 'Passiere 20 Schwertransporte', m: 'schwer', goal: 20, xp: 500, ev: 'schwer' },
+  { id: 'V2-21', txt: 'Fahre 15 km im Geisterfahrer-Modus', m: 'ghostKm', goal: 15, xp: 600 },
+  { id: 'V2-22', txt: 'Fahre in 5 Runden an je 5 Ausfahrten vorbei', m: 'exits', agg: 'count', min: 5, goal: 5, xp: 600, best: 5 },
+  { id: 'V2-23', txt: '40× Windschatten', m: 'windschatten', goal: 40, xp: 550 },
+  { id: 'V2-24', txt: 'Nutze 40× Nitro', m: 'nitro', goal: 40, xp: 450 },
+  { id: 'V2-25', txt: 'Fahre 50 Runden', m: 'runs', goal: 50, xp: 450 },
+];
+// Missionen je Saison-ID. S1 läuft und bleibt, wie es ist; jede weitere Saison ohne eigenen Eintrag nutzt default.
+// abwechslung: nie zwei Missionen mit derselben Messgröße zugleich und nie dieselbe Tagesmission wie am Vortag
+export const SAISONS = {
+  S1: { daily: DAILY, weekly: WEEKLY },
+  default: { daily: DAILY_2, weekly: WEEKLY_2, abwechslung: true },
+};
+export const saisonConfig = (id) => (Object.hasOwn(SAISONS, id) ? SAISONS[id] : SAISONS.default);

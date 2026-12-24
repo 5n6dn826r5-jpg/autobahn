@@ -7,19 +7,20 @@ const C = (h) => new THREE.Color(h);
 const MOODS = {
   tag: {
     // warmes Seitenlicht von vorn links, kühle Schatten, heller gut lesbarer Horizont (Referenz HO-Autobahn)
-    zenith: C(0x2c69b6), mid: C(0x7fb0de), horizon: C(0xdde6ea), ground: C(0x4d5249), cloudCol: C(0xfff8ee), cloud: 0.8, stars: 0,
-    sunCol: C(0xffe2b4), sunGlow: 1.1, sunDir: new THREE.Vector3(-0.66, 0.5, -0.56), sunLight: C(0xffdcaa), sunI: 3.0,
-    hemiSky: C(0xb4cbe6), hemiGround: C(0x3d4a2f), hemiI: 0.45, envI: 0.8, fog: C(0xc8d6e0), fogNear: 150, fogFar: 480, exposure: 1.0, night: 0,
+    zenith: C(0x2c69b6), mid: C(0x7fb0de), horizon: C(0xe9e3d6), ground: C(0x4d5249), cloudCol: C(0xfff4e4), cloud: 0.95, stars: 0,
+    sunCol: C(0xffe2b4), sunGlow: 1.1, sunDir: new THREE.Vector3(-0.66, 0.5, -0.56), sunLight: C(0xffd49a), sunI: 3.8,
+    hemiSky: C(0xd2d6da), hemiGround: C(0x6a6a50), hemiI: 1.05, envI: 0.72, fog: C(0xd3d3c8), fogNear: 170, fogFar: 560, exposure: 1.0, night: 0,
   },
   daemmerung: {
     zenith: C(0x26386a), mid: C(0xb07a72), horizon: C(0xf29a5c), ground: C(0x3a3433), cloudCol: C(0xf3b08a), cloud: 0.8, stars: 0.15,
     sunCol: C(0xffa060), sunGlow: 1.4, sunDir: new THREE.Vector3(-0.55, 0.12, -0.83), sunLight: C(0xffa868), sunI: 1.5,
-    hemiSky: C(0xb39ab8), hemiGround: C(0x3a3328), hemiI: 0.3, envI: 0.55, fog: C(0xd89a78), fogNear: 90, fogFar: 380, exposure: 1.0, night: 0.45,
+    hemiSky: C(0xb39ab8), hemiGround: C(0x3a3328), hemiI: 0.3, envI: 0.55, fog: C(0xd89a78), fogNear: 130, fogFar: 600, exposure: 1.0, night: 0.45,
   },
   nacht: {
-    zenith: C(0x03060f), mid: C(0x081227), horizon: C(0x22304f), ground: C(0x141821), cloudCol: C(0x1c2436), cloud: 0.6, stars: 1,
-    sunCol: C(0xcfd8ff), sunGlow: 0.6, sunDir: new THREE.Vector3(0.35, 0.55, -0.75), sunLight: C(0x9fb3ff), sunI: 0.5,
-    hemiSky: C(0x4a5c8c), hemiGround: C(0x161a22), hemiI: 0.32, envI: 0.22, fog: C(0x16203a), fogNear: 70, fogFar: 330, exposure: 1.12, night: 1,
+    zenith: C(0x050a18), mid: C(0x0d1a36), horizon: C(0x2a3a5e), ground: C(0x141821), cloudCol: C(0x1c2436), cloud: 0.6, stars: 1,
+    sunCol: C(0xcfd8ff), sunGlow: 0.6, sunDir: new THREE.Vector3(0.35, 0.55, -0.75), sunLight: C(0x9fb3ff), sunI: 0.75,
+    hemiSky: C(0x7286b8), hemiGround: C(0x2c3344), hemiI: 0.95, envI: 0.85,     // Mondhelle Nacht: Lack und Fahrbahn bleiben lesbar (das Umgebungsbild ist nachts selbst dunkel)
+    fog: C(0x141d35), fogNear: 120, fogFar: 620, exposure: 1.12, night: 1,
   },
 };
 // Regen legt sich über jede Tageszeit
@@ -225,7 +226,7 @@ export class Weather {
     this.spot.intensity = n * 30;   // Grundlicht; die Form zeigen die zwei Lichtkegel auf der Straße
     this.spot.position.set(px + Math.sin(yaw) * -2.2, 0.75, -2.2 * Math.cos(yaw));
     this.spot.target.position.set(px + Math.sin(yaw) * -26, 0, -26 * Math.cos(yaw));
-    this.beam.material.uniforms.opacity.value = n * 0.45;
+    this.beam.material.uniforms.opacity.value = n * (0.45 - 0.31 * this.rain);     // auf nasser Straße spiegelt der Asphalt das Licht nach vorn weg
     this.beam.visible = n > 0.02;
     this.beam.position.set(px + Math.sin(yaw) * -19, 0.06, -2.2 - 17 * Math.cos(yaw));
     this.beam.rotation.y = yaw;            // gleiche Drehung wie das Auto (vorher gespiegelt)
@@ -241,6 +242,7 @@ export class Weather {
 
   apply(m, rain) {
     const a = this.tmpApply || (this.tmpApply = blank());
+    this.tmpRegen ||= new THREE.Color();
     for (const k of KEYS) a[k].copy(m[k]);
     for (const k of NUMS) a[k] = m[k];
     a.sunDir.copy(m.sunDir);
@@ -249,7 +251,7 @@ export class Weather {
       const keep = 1 - rain * 0.85;
       const rs = rain * this.rainSky;          // Tokyo: nasse Fahrbahn, Himmel bleibt weitgehend nächtlich
       for (const k of ['zenith', 'mid', 'horizon', 'cloudCol', 'fog']) {
-        const rc = RAIN[k].clone().multiplyScalar(1 - m.night * 0.85);
+        const rc = this.tmpRegen.copy(RAIN[k]).multiplyScalar(1 - m.night * 0.85);
         a[k].lerp(rc, rs * 0.85);
       }
       a.cloud = m.cloud + (RAIN.cloud - m.cloud) * rs;

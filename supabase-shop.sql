@@ -1,5 +1,6 @@
 -- HIGHWAY OVERDOSE: Shop mit Diamanten (Premiumwährung)
--- VORBEREITET, NOCH NICHT AUSGEFÜHRT. Erst nach Freigabe im Supabase SQL-Editor ausführen, danach supabase-shop-katalog.sql.
+-- Laut docs/SHOP.md seit 19.12.2026 im echten Projekt; die Änderungen vom 22.12.2026 (Stufenprüfung, gesehener Webpreis, Wiederholungen)
+-- sind vorbereitet und noch nicht ausgeführt. Nur nach Freigabe im Supabase SQL-Editor ausführen, danach supabase-shop-katalog.sql.
 -- Kann gefahrlos erneut ausgeführt werden. Setzt supabase.sql, supabase-pass.sql und supabase-account.sql voraus.
 --
 -- Grundsätze
@@ -36,7 +37,7 @@ create table if not exists public.autobahn_shop_skip (
 );
 create table if not exists public.autobahn_shop_settings (key text primary key, value jsonb not null);
 insert into public.autobahn_shop_settings (key, value)
-values ('sales', '{"web": false, "apple": false, "google": false, "test": true}')
+values ('sales', '{"web": false, "apple": false, "google": false, "test": false}')
 on conflict (key) do nothing;
 
 -- ---------------------------------------------------------------- Guthaben, Buchungen, Bestellungen, Gutschriften
@@ -50,13 +51,17 @@ create table if not exists public.autobahn_ledger (
   user_id    uuid not null references auth.users (id) on delete cascade,
   delta      int  not null,                           -- + Kauf, - Ausgabe oder Rückbuchung
   balance    int  not null,                           -- Stand danach
-  kind       text not null check (kind in ('purchase', 'exchange', 'skip', 'premium', 'reversal', 'admin', 'code')),   -- code: supabase-codes-diamanten.sql
+  kind       text not null,                           -- erlaubte Arten: autobahn_ledger_kind_check (unten)
   ref        text,                                    -- Bestellung, Tausch-ID oder Stufen-Paket
   op_id      uuid not null,                           -- Vorgangs-ID (verhindert doppelte Buchungen)
   detail     jsonb not null default '{}',
   created_at timestamptz not null default now(),
   unique (user_id, op_id)
 );
+-- Buchungsarten. Dieselbe Liste steht in supabase-codes-diamanten.sql und supabase-streckenboni.sql, damit die Reihenfolge egal ist.
+alter table public.autobahn_ledger drop constraint if exists autobahn_ledger_kind_check;
+alter table public.autobahn_ledger add constraint autobahn_ledger_kind_check
+  check (kind in ('purchase', 'exchange', 'skip', 'premium', 'reversal', 'admin', 'code', 'track'));
 create table if not exists public.autobahn_orders (
   id           uuid primary key default gen_random_uuid(),
   user_id      uuid references auth.users (id) on delete set null,   -- Bestellungen bleiben für die Buchhaltung erhalten
@@ -100,6 +105,7 @@ revoke all on public.autobahn_shop_items, public.autobahn_shop_exchange, public.
   public.autobahn_wallets, public.autobahn_ledger, public.autobahn_orders, public.autobahn_grants from anon, authenticated;
 grant select, insert, update, delete on public.autobahn_shop_items, public.autobahn_shop_exchange, public.autobahn_shop_skip,
   public.autobahn_shop_settings, public.autobahn_wallets, public.autobahn_ledger, public.autobahn_orders, public.autobahn_grants to service_role;
+revoke all on sequence public.autobahn_ledger_id_seq from anon, authenticated;
 grant usage on sequence public.autobahn_ledger_id_seq to service_role;
 
 -- ---------------------------------------------------------------- Hilfsfunktionen (nicht öffentlich)
@@ -107,6 +113,27 @@ grant usage on sequence public.autobahn_ledger_id_seq to service_role;
 create or replace function public.autobahn_pass_xp_for(lvl int)
 returns int language sql immutable as $$ select case when lvl <= 10 then 800 when lvl <= 30 then 1000 else 1200 end $$;
 create or replace function public.autobahn_pass_tiers() returns int language sql immutable as $$ select 50 $$;
+-- XP für p_tiers Stufen nach Stufe p_level, und die Stufe zu einem XP-Stand (wie src/pass.js: levelOf)
+create or replace function public.autobahn_pass_xp_span(p_level int, p_tiers int)
+returns int language sql immutable set search_path = public as $$
+  select coalesce(sum(autobahn_pass_xp_for(i)), 0)::int from generate_series(p_level + 1, p_level + p_tiers) i
+$$;
+create or replace function public.autobahn_pass_level_of(p_xp bigint)
+returns int language sql immutable set search_path = public as $$
+  select count(*)::int from generate_series(1, autobahn_pass_tiers()) n where autobahn_pass_xp_span(0, n) <= p_xp
+$$;
+
+-- Pass-XP, die der Server für dieses Konto belegen kann. bought: in dieser Saison mit Diamanten gekauft.
+-- known: Stand der letzten Cloud-Sicherung (nur dieselbe Saison) und gekaufte XP, die dort noch nicht übernommen sind.
+create or replace function public.autobahn_pass_known(p_user uuid, p_season text, out bought bigint, out known bigint)
+language plpgsql stable security definer set search_path = public as $$
+declare sv jsonb;
+begin
+  select save into sv from autobahn_accounts where user_id = p_user and split_part(save #>> '{pass,key}', '@', 1) = p_season;
+  select coalesce(sum(amount), 0), coalesce(sum(amount) filter (where not coalesce(sv #> '{shop,applied}' ? id::text, false)), 0)
+    into bought, known from autobahn_grants where user_id = p_user and kind = 'pass_xp' and season = p_season;
+  if sv #>> '{pass,xp}' ~ '^[0-9]{1,9}([.][0-9]+)?$' then known := known + floor((sv #>> '{pass,xp}')::numeric)::bigint; end if;
+end $$;
 
 -- aktuelle Saison mit Angabe, ob sie gerade läuft
 create or replace function public.autobahn_shop_season()
@@ -154,10 +181,23 @@ begin
   return jsonb_build_object('ok', true, 'repeat', false, 'ledger', lid, 'diamonds', bal);
 end $$;
 
+-- Dieselbe Anfrage noch einmal (gleiche Vorgangs-ID, z. B. nach verlorener Antwort): Ergebnis der ersten Buchung, sonst null.
+-- Steht vor allen anderen Prüfungen: Eine gebuchte Ausgabe wird auch nach einem Preis- oder Saisonwechsel als gebucht gemeldet.
+create or replace function public.autobahn_op_done(p_user uuid, p_op uuid)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('ok', true, 'repeat', true, 'ledger', l.id, 'grant', g.id,
+      'diamonds', (select diamonds from autobahn_wallets where user_id = p_user))
+    || case g.kind when 'coins' then jsonb_build_object('coins', g.amount)
+         when 'pass_xp' then jsonb_build_object('xp', g.amount, 'to', (g.detail ->> 'to')::int) else '{}'::jsonb end
+  from autobahn_ledger l left join autobahn_grants g on g.ledger_id = l.id
+  where l.user_id = p_user and l.op_id = p_op limit 1
+$$;
+
 -- ---------------------------------------------------------------- Öffentlich: Katalog
 create or replace function public.autobahn_shop_catalog()
 returns jsonb language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
+    'version', coalesce((select (value ->> 'version')::int from autobahn_shop_settings where key = 'katalog'), 1),
     'currency', 'EUR',
     'sales', coalesce((select value from autobahn_shop_settings where key = 'sales'), '{}'::jsonb),
     'items', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'kind', kind, 'name', name, 'diamonds', diamonds,
@@ -209,6 +249,8 @@ declare uid uuid := auth.uid(); e record; b jsonb; g uuid;
 begin
   if uid is null then raise exception 'auth'; end if;
   if p_op is null then return jsonb_build_object('ok', false, 'err', 'op'); end if;
+  b := autobahn_op_done(uid, p_op);
+  if b is not null then return b; end if;
   select * into e from autobahn_shop_exchange where id = p_id and active;
   if not found then return jsonb_build_object('ok', false, 'err', 'changed'); end if;
   if e.diamonds is distinct from p_cost then
@@ -228,12 +270,18 @@ end $$;
 
 -- Battle-Pass-Stufen überspringen. p_level = aktuelle Stufe laut Spielstand, p_season = Saison laut Gerät.
 -- Gutschrift: XP genau für die Stufen p_level+1 … p_level+p_tiers (Teilfortschritt in der Stufe bleibt erhalten).
+-- Die Stufe wird geprüft, weil höhere Stufen mehr XP kosten: Eine Meldung, die mehr XP brächte als der belegte Stand
+-- (Cloud-Sicherung und bisherige Käufe), oder die unter den schon gekauften XP liegt, wird mit err = 'level' abgelehnt.
+-- Gebucht wird dann nichts; nach dem nächsten Abgleich des Spielstands geht es.
 create or replace function public.autobahn_shop_skip(p_op uuid, p_tiers int, p_cost int, p_season text, p_level int)
 returns jsonb language plpgsql security definer set search_path = public as $$
-declare uid uuid := auth.uid(); s jsonb := autobahn_shop_season(); c int; xp int := 0; i int; b jsonb; g uuid;
+declare uid uuid := auth.uid(); s jsonb := autobahn_shop_season(); c int; xp int; b jsonb; g uuid; k record; lvl int;
 begin
   if uid is null then raise exception 'auth'; end if;
   if p_op is null then return jsonb_build_object('ok', false, 'err', 'op'); end if;
+  perform 1 from autobahn_wallets where user_id = uid for update;         -- zwei Käufe desselben Kontos nacheinander prüfen
+  b := autobahn_op_done(uid, p_op);
+  if b is not null then return b; end if;
   if not coalesce((s ->> 'active')::boolean, false) then return jsonb_build_object('ok', false, 'err', 'season', 'season', s); end if;
   if p_season is distinct from s ->> 'id' then return jsonb_build_object('ok', false, 'err', 'season', 'season', s); end if;
   if p_level is null or p_level < 0 then return jsonb_build_object('ok', false, 'err', 'level'); end if;
@@ -244,7 +292,12 @@ begin
   c := autobahn_skip_cost(p_tiers);
   if c is null then return jsonb_build_object('ok', false, 'err', 'changed'); end if;
   if c is distinct from p_cost then return jsonb_build_object('ok', false, 'err', 'changed', 'cost', c); end if;
-  for i in (p_level + 1)..(p_level + p_tiers) loop xp := xp + autobahn_pass_xp_for(i); end loop;
+  xp := autobahn_pass_xp_span(p_level, p_tiers);
+  select * into k from autobahn_pass_known(uid, s ->> 'id');
+  lvl := autobahn_pass_level_of(k.known);
+  if p_level < autobahn_pass_level_of(k.bought) or (p_level > lvl and xp > autobahn_pass_xp_span(lvl, p_tiers)) then
+    return jsonb_build_object('ok', false, 'err', 'level', 'level', lvl);
+  end if;
   b := autobahn_wallet_book(uid, -c, 'skip', p_tiers::text, p_op,
     jsonb_build_object('from', p_level, 'to', p_level + p_tiers, 'season', s ->> 'id', 'xp', xp), c);
   if not (b ->> 'ok')::boolean then return b; end if;
@@ -266,6 +319,8 @@ declare uid uuid := auth.uid(); s jsonb := autobahn_shop_season(); it record; b 
 begin
   if uid is null then raise exception 'auth'; end if;
   if p_op is null then return jsonb_build_object('ok', false, 'err', 'op'); end if;
+  b := autobahn_op_done(uid, p_op);
+  if b is not null then return b; end if;
   select * into it from autobahn_shop_items where kind = 'premium' and active and dia_price is not null limit 1;
   if not found then return jsonb_build_object('ok', false, 'err', 'off'); end if;
   if not coalesce((s ->> 'active')::boolean, false) or p_season is distinct from s ->> 'id' then
@@ -296,7 +351,10 @@ returns boolean language sql stable security definer set search_path = public as
 $$;
 
 -- Website: Bestellung anlegen (Preis und Menge kommen nur aus dem Katalog)
-create or replace function public.autobahn_order_create_web(p_user uuid, p_item text, p_test boolean)
+-- p_seen: Betrag in Cent, den der Käufer gesehen hat. Weicht er vom Katalog ab, entsteht keine Bestellung (err = 'changed' mit neuem Betrag).
+-- null = ältere Website ohne diese Angabe, wird weiter angenommen; Stripe zeigt den Betrag vor dem Bezahlen in jedem Fall.
+drop function if exists public.autobahn_order_create_web(uuid, text, boolean);      -- frühere Fassung ohne p_seen
+create or replace function public.autobahn_order_create_web(p_user uuid, p_item text, p_test boolean, p_seen int default null)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare it record; oid uuid;
 begin
@@ -304,6 +362,9 @@ begin
   if not exists (select 1 from auth.users where id = p_user) then return jsonb_build_object('ok', false, 'err', 'user'); end if;
   select * into it from autobahn_shop_items where id = p_item and kind = 'diamonds' and active and web_price_cents is not null;
   if not found then return jsonb_build_object('ok', false, 'err', 'item'); end if;
+  if p_seen is not null and p_seen <> it.web_price_cents then
+    return jsonb_build_object('ok', false, 'err', 'changed', 'item', it.id, 'diamonds', it.diamonds, 'amount_cents', it.web_price_cents, 'currency', 'EUR');
+  end if;
   insert into autobahn_orders (user_id, provider, item_id, diamonds, amount_cents, currency, test)
   values (p_user, 'stripe', it.id, it.diamonds, it.web_price_cents, 'EUR', p_test) returning id into oid;
   return jsonb_build_object('ok', true, 'order', oid, 'item', it.id, 'name', it.name, 'diamonds', it.diamonds,
@@ -396,11 +457,13 @@ $$;
 -- ---------------------------------------------------------------- Rechte
 -- Neue Funktionen sind sonst für alle aufrufbar: zuerst sperren, dann gezielt freigeben. Andere Funktionen bleiben unberührt.
 revoke all on function public.autobahn_pass_xp_for(int), public.autobahn_pass_tiers(), public.autobahn_shop_season(),
+  public.autobahn_pass_xp_span(int, int), public.autobahn_pass_level_of(bigint), public.autobahn_pass_known(uuid, text),
+  public.autobahn_op_done(uuid, uuid),
   public.autobahn_skip_cost(int), public.autobahn_wallet_book(uuid, int, text, text, uuid, jsonb, int),
   public.autobahn_shop_catalog(), public.autobahn_shop_state(), public.autobahn_order_status(uuid),
   public.autobahn_shop_exchange(uuid, text, int), public.autobahn_shop_skip(uuid, int, int, text, int),
   public.autobahn_shop_premium(uuid, uuid, text, text, int), public.autobahn_sales_open(text, boolean),
-  public.autobahn_order_create_web(uuid, text, boolean), public.autobahn_order_paid_stripe(uuid, text, text, int, text, boolean),
+  public.autobahn_order_create_web(uuid, text, boolean, int), public.autobahn_order_paid_stripe(uuid, text, text, int, text, boolean),
   public.autobahn_order_paid_store(uuid, text, text, text, boolean, text), public.autobahn_order_reverse(text, text, text, uuid),
   public.autobahn_order_set_ref(uuid, text)
   from public, anon, authenticated;
@@ -410,7 +473,7 @@ grant execute on function public.autobahn_order_status(uuid) to authenticated;
 grant execute on function public.autobahn_shop_exchange(uuid, text, int) to authenticated;
 grant execute on function public.autobahn_shop_skip(uuid, int, int, text, int) to authenticated;
 grant execute on function public.autobahn_shop_premium(uuid, uuid, text, text, int) to authenticated;
-grant execute on function public.autobahn_order_create_web(uuid, text, boolean) to service_role;
+grant execute on function public.autobahn_order_create_web(uuid, text, boolean, int) to service_role;
 grant execute on function public.autobahn_order_paid_stripe(uuid, text, text, int, text, boolean) to service_role;
 grant execute on function public.autobahn_order_paid_store(uuid, text, text, text, boolean, text) to service_role;
 grant execute on function public.autobahn_order_reverse(text, text, text, uuid) to service_role;

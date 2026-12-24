@@ -1,0 +1,10 @@
+HIGHWAY OVERDOSE
+
+NEW PASSWORD.
+
+Set a new password for your HIGHWAY OVERDOSE account.
+
+Set password
+{{ .ConfirmationURL }}
+
+Didn’t request this? You can ignore this email. Your password stays the same.

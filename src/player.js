@@ -1,14 +1,17 @@
 // Dein Auto: folgt dem Finger frei über alle Spuren und den Standstreifen.
 // Es zieht nicht sprunghaft hinterher, sondern wie ein echtes Auto: gedämpft, mit begrenzter
 // Quergeschwindigkeit, schräg in Fahrtrichtung und mit leichter Seitenneigung.
-import { ROAD, STEER } from './config.js?v=20261224004630';
-import { repairCar } from './damage.js?v=20261224004630';
-import { buildCar, setBlinker } from './cars.js?v=20261224004630';
-import { laneX, RAIL_INNER } from './world.js?v=20261224004630';
+import { ROAD, STEER } from './config.js?v=20261224111855';
+import { repairCar } from './damage.js?v=20261224111855';
+import { buildCar, setBlinker, disposeCar } from './cars.js?v=20261224111855';
+import { laneX, RAIL_INNER } from './world.js?v=20261224111855';
+import { montiereRaeder, bremslicht, Bremswaechter, LENK } from './lenkung.js?v=20261224111855';
 
 export class Player {
   constructor(scene) {
     this.car = buildCar('golf', 0x2b5fae); // Golf in Blau
+    montiereRaeder(this.car);
+    this.bremse = new Bremswaechter();
     scene.add(this.car.group);
     this.len = this.car.len;
     this.wid = this.car.wid;
@@ -19,7 +22,11 @@ export class Player {
   setCar(shape, apply) {
     const scene = this.car.group.parent;
     if (scene) scene.remove(this.car.group);
+    repairCar(this.car); disposeCar(this.car);
+    if (this.car.raeder) this.car.raeder.frei();
     this.car = buildCar(shape, 0x2b5fae);
+    montiereRaeder(this.car);              // vor der Optik: Felgenfarbe, Schatten und Tieferlegung gelten für die beweglichen Räder
+    this.bremse.reset();
     apply(this.car);
     if (scene) scene.add(this.car.group);
     this.len = this.car.len;
@@ -44,6 +51,23 @@ export class Player {
     this.car.group.rotation.set(0, 0, 0);
     this.car.body.rotation.set(0, 0, 0);
     setBlinker(this.car, null, false);
+    this.bremse.reset();
+    bremslicht(this.car, false);
+    if (this.car.raeder) this.car.raeder.gerade();
+  }
+
+  /** Räder und Bremslicht: soll = Lenkeinschlag −1 (rechts) … 1 (links), weg = gerollte Meter */
+  fahrwerk(dt, speed, soll, weg, sofort = false) {
+    const vorher = this.bremse.an, an = this.bremse.schritt(dt, speed, sofort);
+    if (an || vorher) bremslicht(this.car, an);
+    const r = this.car.raeder;
+    if (r) { r.lenke(soll, dt); r.rolle(weg); }
+  }
+
+  /** Kontrollverlust: das Ereignis führt das Auto, die Vorderräder lenken gegen */
+  schleudern(dt, speed) {
+    const yaw = this.car.group.rotation.y;
+    this.fahrwerk(dt, speed, -yaw / LENK.max, Math.max(0, Math.cos(yaw)) * speed * dt, true);
   }
 
   /** nächstgelegene Spur (0 = links) */
@@ -67,6 +91,7 @@ export class Player {
       this.vx *= Math.exp(-2.5 * dt);
       this.car.group.position.x = this.x;
       this.car.group.rotation.y = this.yaw;
+      this.fahrwerk(dt, speed, 0, Math.max(0, Math.cos(this.yaw)) * speed * dt);      // quer rutschend rollen die Räder nicht
       return;
     }
     // gedämpft folgen, Quergeschwindigkeit und -beschleunigung begrenzt
@@ -87,6 +112,7 @@ export class Player {
     this.car.group.position.x = this.x;
     this.car.group.rotation.y = this.yaw;
     this.car.body.rotation.z = roll;
+    this.fahrwerk(dt, speed, -(this.vx / LENK.vVoll + this.ax / LENK.aVoll), speed * dt);
 
     // Blinker, solange deutlich seitlich gefahren wird
     if (Math.abs(this.vx) > 2.2) {
@@ -118,6 +144,8 @@ export class Player {
     this.spin = spin;
     this.vx = vx;
     setBlinker(this.car, null, false);
+    bremslicht(this.car, false);             // vor dem Blechschaden: gemerkt wird das normale Rücklicht
+    this.bremse.an = false;
   }
 
   /** halbe Ausdehnung in x und z (gedreht) */

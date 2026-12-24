@@ -24,16 +24,60 @@ def q(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
+def kombi(menge, angebote):
+    """günstigster Preis, um mit den angegebenen (Menge, Preis)-Angeboten mindestens menge zu bekommen"""
+    best = [0] + [None] * menge
+    for i in range(1, menge + 1):
+        best[i] = min(best[max(0, i - m)] + p for m, p in angebote)
+    return best[menge]
+
+
+def staffel(name, angebote):
+    """größere Pakete: höherer Preis, günstiger je Stück und nie teurer als eine Kombination kleinerer Pakete"""
+    a = sorted(angebote)
+    for (m1, p1), (m2, p2) in zip(a, a[1:]):
+        assert p2 > p1 and p2 / m2 < p1 / m1, f'{name}: Staffel {m1}/{m2}'
+    for i, (m, p) in enumerate(a[1:], 1):
+        assert kombi(m, a[:i]) > p, f'{name}: {m} ist über kleinere Pakete günstiger'
+
+
 def check():
+    basis = {x['id']: x for x in json.loads((ROOT / 'docs' / 'remaster' / 'preisbasis.json').read_text(encoding='utf-8'))['positionen']}
+
+    def hoeher(kennung, preis, menge=None):
+        alt = basis[kennung]
+        assert preis > alt['preis'], f"{kennung}: {preis} ist nicht höher als die Basis {alt['preis']}"
+        assert menge is None or menge == alt['menge'], f'{kennung}: Menge geändert'
+
+    assert isinstance(K['version'], int) and K['version'] >= 2, 'version'
     ids = set()
     for p in K['pakete']:
         assert p['id'] not in ids, p['id']
         ids.add(p['id'])
-        assert p['diamanten'] > 0 and p['app_cent'] > 0 and p['web_cent'] > 0, p
+        assert p['web_cent'] < p['app_cent'], f"{p['id']}: Webpreis muss unter dem App-Preis liegen"
+        hoeher(p['id'] + ':web', p['web_cent'] / 100, p['diamanten'])
+        for s in ('apple', 'google'):
+            hoeher(f"{p['id']}:{s}", p['app_cent'] / 100, p['diamanten'])
+    pm = K['premium']
+    hoeher(pm['id'], pm['diamanten_preis'])
+    hoeher(pm['id'] + ':apple', pm['app_cent'] / 100)
     for t in K['tausch']:
-        assert t['diamanten'] > 0 and t['muenzen'] > 0, t
+        hoeher(t['id'], t['diamanten'], t['muenzen'])
     for s in K['stufen']:
-        assert s['stufen'] > 0 and s['diamanten'] > 0, s
+        hoeher(s['id'], s['diamanten'], s['stufen'])
+    st = [(s['stufen'], s['diamanten']) for s in K['stufen']]
+    vorher = 0
+    for n in range(1, 51):                                      # genau n Stufen, wie autobahn_skip_cost
+        best = [0]
+        for i in range(1, n + 1):
+            best.append(min(best[i - m] + p for m, p in st if m <= i))
+        hoeher(f'skip_n:{n}', best[n], n)
+        assert best[n] > vorher, f'{n} Stufen kosten nicht mehr als {n - 1}'
+        vorher = best[n]
+    staffel('Pakete App', [(p['diamanten'], p['app_cent']) for p in K['pakete']])
+    staffel('Pakete Web', [(p['diamanten'], p['web_cent']) for p in K['pakete']])
+    staffel('Tausch', [(t['muenzen'] // 1000, t['diamanten']) for t in K['tausch']])
+    staffel('Stufen', st)
 
 
 def sql():
@@ -66,6 +110,8 @@ def sql():
     out.append("insert into public.autobahn_shop_settings (key, value) values ('sales', "
                f"'{json.dumps({'web': v['web'], 'apple': v['apple'], 'google': v['google'], 'test': v['test']})}') "
                'on conflict (key) do update set value = excluded.value;')
+    out.append("insert into public.autobahn_shop_settings (key, value) values ('katalog', "
+               f"'{json.dumps({'version': K['version'], 'stand': K['stand']})}') on conflict (key) do update set value = excluded.value;")
     out.append('commit;')
     return '\n'.join(out) + '\n'
 
@@ -74,6 +120,7 @@ def catalog_js():
     """Anzeige-Kopie (ohne Server erreichbar). Maßgeblich ist immer der Server-Katalog."""
     pm = K['premium']
     data = {
+        'version': K['version'],
         'currency': K['waehrung'],
         'sales': K['verkauf'],
         'items': [{'id': p['id'], 'kind': 'diamonds', 'name': p['name'], 'diamonds': p['diamanten'], 'app_price_cents': p['app_cent'],
@@ -90,10 +137,10 @@ def catalog_js():
 
 if __name__ == '__main__':
     check()
-    (ROOT / 'supabase-shop-katalog.sql').write_text(sql(), encoding='utf-8')
-    (ROOT / 'src' / 'shop-katalog.js').write_text(catalog_js(), encoding='utf-8')
+    (ROOT / 'supabase-shop-katalog.sql').write_text(sql(), encoding='utf-8', newline='\n')
+    (ROOT / 'src' / 'shop-katalog.js').write_text(catalog_js(), encoding='utf-8', newline='\n')
     print('supabase-shop-katalog.sql und src/shop-katalog.js geschrieben')
     if len(sys.argv) > 1:
         web = pathlib.Path(sys.argv[1])
-        (web / 'shop-katalog.js').write_text(catalog_js(), encoding='utf-8')
+        (web / 'shop-katalog.js').write_text(catalog_js(), encoding='utf-8', newline='\n')
         print('Website:', web / 'shop-katalog.js')

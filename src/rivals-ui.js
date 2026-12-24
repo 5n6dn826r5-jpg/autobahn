@@ -1,9 +1,9 @@
 // HIGHWAY OVERDOSE – Rivalen-Seite (Steckbriefe), Vorstellung des Leihwagens, Sieg-/Niederlage-Karte.
-import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261224004630';
-import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261224004630';
-import { CARS } from './garage.js?v=20261224004630';
-import { countUp, burst, reduced } from './passfx.js?v=20261224004630';
-import { walletHTML, paintWallets } from './wallet.js?v=20261224004630';
+import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261224111855';
+import { rvOf, statusOf, fmtTask, nextRival, isWon } from './rivals.js?v=20261224111855';
+import { CARS } from './garage.js?v=20261224111855';
+import { countUp, burst, reduced } from './passfx.js?v=20261224111855';
+import { walletHTML, paintWallets } from './wallet.js?v=20261224111855';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
@@ -66,10 +66,10 @@ export function createRivalsUI(h) {
     return `<article class="rv-card hidden${r.boss ? ' boss' : ''}">${plc}<div class="rv-pics">${r.boss ? img(r.car, 'sil') : '<span class="rv-q">?</span>'}</div><h3>???</h3></article>`;
   }
   function render() {
-    root.innerHTML = `<div class="rv-page"><div class="rv-top"><header class="rv-head"><h2>Rivalen</h2><button class="rv-x" aria-label="Schließen">✕</button></header>
+    root.innerHTML = `<div class="rv-page"><div class="rv-top"><header class="rv-head"><h2>Rivalen</h2><button class="rv-x" aria-label="Schließen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
       <div class="rv-wal">${walletHTML()}</div></div>
       ${rufBar()}
-      <p class="rv-intro">Sammle Ruf in normalen Fahrten, erfülle die Aufgabe des nächsten Rivalen – dann fordert er dich heraus. Im Rennen fährst du ein Leihauto in Serie.</p>
+      <p class="rv-intro">Sammle Ruf in normalen Fahrten, erfülle die Aufgabe des nächsten Rivalen – dann fordert er dich heraus. Im Rennen fährst du einen Leihwagen in Serie.</p>
       <div class="rv-list">${RIVALS.map(card).join('')}</div></div>`;
     root.querySelector('.rv-x').addEventListener('click', close);
     requestAnimationFrame(() => paintWallets(root));
@@ -107,7 +107,7 @@ export function createRivalsUI(h) {
       <p class="rv-loan">Dein Leihwagen: <b>${esc(c.name)}</b><br><span>${fmt(c.ps)} PS · 0–100 in ${String(c.t100).replace('.', ',')} s · ${fmt(c.vmax)} km/h · Serie, ohne Tuning</span></p>
       <p class="rv-sp">${esc(r.special)}</p>
       <p class="rv-dist">Strecke: <b>${km(raceMeters(r))} km</b>${rev ? ' · etwas stärker als beim ersten Mal' : ''}</p>
-      <div class="rv-btns"><button class="rv-btn big" data-a="go">Los geht's</button><button class="rv-btn ghost" data-a="x">Zurück</button></div>`, (el) => {
+      <div class="rv-btns"><button class="rv-btn big" data-a="go">Los geht’s</button><button class="rv-btn ghost" data-a="x">Zurück</button></div>`, (el) => {
       const go = el.querySelector('[data-a="go"]');
       go.addEventListener('click', () => {
         if (go.disabled) return;

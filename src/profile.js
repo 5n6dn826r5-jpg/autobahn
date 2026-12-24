@@ -1,4 +1,4 @@
-import { offensive } from './wortfilter.js?v=20261224004630';
+import { offensive } from './wortfilter.js?v=20261224111855';
 // HIGHWAY OVERDOSE – Fahrerprofil: Identität, Namensregeln, Avatare, Fahrer-ID, Kennzeichen-Änderungen mit Münzen.
 //
 // save.profile = {
@@ -9,9 +9,11 @@ import { offensive } from './wortfilter.js?v=20261224004630';
 //   avatar     '' = Initialen · 'av:<id>' = vorgefertigter Avatar · 'data:…' = eigenes Bild (bleibt privat auf dem Gerät)
 //   createdAt  Datum der Profilerstellung (ISO) · setup: Einrichtung abgeschlossen · plateChanges: bezahlte Kennzeichenänderungen
 // }
-import { writeSave } from './save.js?v=20261224004630';
-import { normalizePlate, plateKey } from './platecore.js?v=20261224004630';
-import { spend as spendCoins, undoSpend } from './coins.js?v=20261224004630';
+import { writeSave } from './save.js?v=20261224111855';
+import { normalizePlate, plateKey } from './platecore.js?v=20261224111855';
+import { undoSpend } from './coins.js?v=20261224111855';
+import { kennzeichenPreis } from './preise.js?v=20261224111855';
+import { zahle } from './kauf.js?v=20261224111855';
 
 const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const digits8 = () => { const a = crypto.getRandomValues(new Uint32Array(2)); return String(1 + (a[0] % 9)) + String(a[1] % 10000000).padStart(7, '0'); };
@@ -121,7 +123,7 @@ export function cropPhoto(img, cx, cy, zoom, size = 512) {
 }
 
 // ---------------------------------------------------------------- Kennzeichen: Preisstaffel und Änderung als eine Transaktion
-export const nextPlateCost = (n) => Math.min((n + 1) * 5000, 25000);
+export const nextPlateCost = kennzeichenPreis;
 /** Kennzeichen-Identität ohne Darstellungsformat (Groß/klein, Abstände, Bindestriche zählen nicht) */
 export const plateIdentity = (p) => (p ? plateKey(normalizePlate(p)).toUpperCase().replace(/[\s\-·.]/g, '') : '');
 /** gleiche Identität, nur anderes Format (vorn/hinten) → kostenlos */
@@ -132,7 +134,7 @@ let busy = false;
  * Persönliches Kennzeichen ändern. Kosten nur bei neuer Identität; Kennzeichen, Abbuchung und Zähler werden zusammen gespeichert.
  * Gibt { ok, cost, msg } zurück. Mehrfaches Tippen bucht nicht doppelt ab; schlägt das Speichern fehl, bleibt alles wie vorher.
  */
-export function changePersonalPlate(save, next, { setup = false } = {}) {
+export function changePersonalPlate(save, next, { setup = false, gezeigt = null } = {}) {
   if (busy) return { ok: false, cost: 0, msg: 'Wird gerade gespeichert …' };
   busy = true;
   const snap = { coins: save.coins, plate: save.plate, n: save.profile.plateChanges, spent: save.stats.coinsSpent };
@@ -140,9 +142,14 @@ export function changePersonalPlate(save, next, { setup = false } = {}) {
     const np = normalizePlate(next);
     const free = setup || isFormatOnly(save.plate, np);
     const cost = free ? 0 : nextPlateCost(save.profile.plateChanges);
+    if (cost && gezeigt !== null && gezeigt !== cost) return { ok: false, cost, err: 'preis', msg: 'Der Preis hat sich geändert. Bitte prüfe den neuen Betrag.' };
     if (cost > save.coins) return { ok: false, cost, msg: `Für diese Kennzeichenänderung benötigst du ${cost.toLocaleString('de-DE')} Münzen.` };
     save.plate = np;
-    if (cost) { snap.op = spendCoins(save, cost, 'kennzeichen'); snap.cost = cost; save.profile.plateChanges += 1; save.stats.coinsSpent = (save.stats.coinsSpent || 0) + cost; }
+    if (cost) {
+      const r = zahle(save, `plate:${save.profile.plateChanges}`, cost);
+      if (!r.ok) { save.plate = snap.plate; return { ok: false, cost, err: r.err, msg: r.err === 'version' ? 'Es gibt neue Preise. Bitte lade das Spiel neu.' : 'Es wurde nichts abgebucht.' }; }
+      snap.op = r.ops[0]; snap.cost = cost; save.profile.plateChanges += 1;
+    }
     if (!writeSave(save)) throw new Error('Speichern fehlgeschlagen');
     return { ok: true, cost, msg: '' };
   } catch (e) {
@@ -150,12 +157,6 @@ export function changePersonalPlate(save, next, { setup = false } = {}) {
     save.plate = snap.plate; save.profile.plateChanges = snap.n; save.stats.coinsSpent = snap.spent;
     return { ok: false, cost: 0, msg: 'Speichern fehlgeschlagen – nichts wurde abgebucht.' };
   } finally { busy = false; }
-}
-
-/** Münzen ausgeben und mitzählen (für „insgesamt ausgegeben“, ab Einführung des Profils) */
-export function spend(save, amount) {
-  spendCoins(save, amount, 'profil');
-  save.stats.coinsSpent = (save.stats.coinsSpent || 0) + amount;
 }
 
 /** bisherige Kennzeichen (Profil + je Auto), ohne doppelte – zur Auswahl bei der Einrichtung bestehender Spieler */

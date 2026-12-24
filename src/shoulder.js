@@ -2,21 +2,27 @@
 // Alle blockieren den Standstreifen (Kollision wie bei Baustellen), die drei Fahrspuren bleiben frei.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (wie features.js).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261224004630';
-import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261224004630';
-import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261224004630';
-import { damageCar, repairCar } from './damage.js?v=20261224004630';
-import { DECEL_START } from './features.js?v=20261224004630';
-import { buildPoliceCar, policeLights } from './police.js?v=20261224004630';
+import { ROADX } from './world.js?v=20261224111855';
+import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261224111855';
+import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261224111855';
+import { damageCar, repairCar } from './damage.js?v=20261224111855';
+import { DECEL_START } from './features.js?v=20261224111855';
+import { buildPoliceCar, policeLights } from './police.js?v=20261224111855';
 
 const { HALF } = ROADX;
 const CONTROL_BACK = 12;     // m: so weit reicht eine Kontrolle hinter das angehaltene Auto (Streifenwagen), Schätzwert vor dem Aufbau
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const weighted = (obj) => {
-  let x = Math.random() * Object.values(obj).reduce((a, b) => a + b, 0);
+const weighted = (obj, rnd = Math.random) => {
+  let x = rnd() * Object.values(obj).reduce((a, b) => a + b, 0);
   for (const [k, w] of Object.entries(obj)) { x -= w; if (x <= 0) return k; }
   return Object.keys(obj)[0];
 };
+/** Zufallsstrom für die Planung; mit Startwert (Zeitrennen, 1v1) für alle gleich */
+function strom(seed) {
+  if (seed === null || seed === undefined) return Math.random;
+  let s = (Math.floor(seed) * 2654435761 + 977) >>> 0 || 5;
+  return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 1000003) / 1000003; };
+}
 /** eigene Teile eines Standstreifen-Autos freigeben (Kennzeichen-Texturen, Kopien der Form); gemeinsame Formen bleiben */
 function freeCar(car) {
   repairCar(car);
@@ -86,7 +92,8 @@ export class ShoulderEvents {
   startRun(rP) {
     this.clear();
     this.running = true;
-    this.nextR = rP + SE.firstAfter[0] + Math.random() * (SE.firstAfter[1] - SE.firstAfter[0]);
+    this.rnd = strom(this.features.seed);
+    this.nextR = rP + SE.firstAfter[0] + this.rnd() * (SE.firstAfter[1] - SE.firstAfter[0]);
   }
 
   stopRun() { this.running = false; this.clear(); }
@@ -95,7 +102,7 @@ export class ShoulderEvents {
     for (const e of this.list) this.drop(e);
     this.list = [];
     this.nextR = Infinity;
-    this.features.reserved = [];
+    this.features.shoulderRes = [];
   }
 
   drop(e) {
@@ -110,8 +117,9 @@ export class ShoulderEvents {
       e.pol = null;
     }
     if (e.car) { freeCar(e.car); e.car = null; }
-    if (e.fx) { e.fx.flare.material.dispose(); e.fx.pool.material.dispose(); e.fx = null; }
-    e.group = null; e.tri = null; e.parts = null;
+    // Leuchtmaterialien aufheben statt freigeben: mit dem letzten verschwindet das Shaderprogramm, der nächste Blitzer übersetzt es mitten in der Fahrt neu
+    if (e.fx) { (this.fxFrei ||= []).push([e.fx.flare.material, e.fx.pool.material]); e.fx = null; }
+    e.group = null; e.tri = null; e.parts = null; e.danach = null;
   }
 
   /** Kontrollverlust: Blitzer und Pannenautos im Bereich [from, to] (Streckenmeter) entfernen; unbuiltOnly: nur noch nicht sichtbare */
@@ -124,7 +132,7 @@ export class ShoulderEvents {
     }
     const n = this.list.length - keep.length;
     this.list = keep;
-    this.features.reserved = this.list.map((x) => this.span(x));
+    this.features.shoulderRes = this.list.map((x) => this.span(x));
     return n;
   }
 
@@ -136,6 +144,7 @@ export class ShoulderEvents {
     const F = this.features;
     const exits = [...F.exits.map((x) => x.rg), F.nextExitR];
     for (const rg of exits) if (a < rg + SE.exitClear[1] && b > rg - DECEL_START - SE.exitClear[0]) return rg + SE.exitClear[1] + (b - a);
+    for (const [p, q] of F.reserved) if (a < q + 20 && b > p - 20) return q + 20 + (b - a);      // nicht in der Tunnelröhre
     for (const z of F.zones) if (a < z.r1 + SE.zoneClear[1] && b > z.r0 - SE.zoneClear[0]) return z.r1 + SE.zoneClear[1] + (b - a);
     for (const e of this.list) { const [s0, s1] = this.span(e); if (a < s1 + 60 && b > s0 - 60) return s1 + 60 + (b - a); }
     return 0;
@@ -146,17 +155,18 @@ export class ShoulderEvents {
     const e = { kind, r, group: null, tri: null, done: false, t: 0 };
     if (kind === 'panne') {
       e.variant = variant || weighted(SE.variants);
+      e.typ = this.rnd ? this.rnd() : Math.random(); e.lage = this.rnd ? this.rnd() : Math.random();      // Trefferfläche: mit Startwert für alle gleich
       e.triD = Math.min(SE.triangleMax, Math.max(SE.triangle, speed * SE.triangleSec));
     } else if (kind === 'kontrolle') e.triD = CONTROL_BACK;   // Streifenwagen steht hinter dem angehaltenen Auto
     this.list.push(e);
-    this.features.reserved = this.list.map((x) => this.span(x));
+    this.features.shoulderRes = this.list.map((x) => this.span(x));
     return e;
   }
 
   plan(rP, speed) {
     while (this.running && rP + SE.planAhead > this.nextR) {
       let r = Math.max(this.nextR, rP + SE.minAhead);
-      const kind = weighted(SE.share);
+      const kind = weighted(SE.share, this.rnd);
       const back = (kind === 'panne' ? SE.triangleMax : kind === 'kontrolle' ? CONTROL_BACK : 0) + 15;
       for (let i = 0; i < 8; i++) {
         const until = this.blockedUntil(r - back, r + 15);
@@ -164,8 +174,8 @@ export class ShoulderEvents {
         r = until;
       }
       if (this.blockedUntil(r - back, r + 15)) { this.nextR = r + 200; continue; }   // später noch einmal versuchen
-      this.spawn(kind, r, null, speed);
-      this.nextR = r + SE.minGap + Math.random() * SE.extraGap;
+      this.spawn(kind, r, kind === 'panne' ? weighted(SE.variants, this.rnd) : null, speed);
+      this.nextR = r + SE.minGap + this.rnd() * SE.extraGap;
     }
   }
 
@@ -193,10 +203,12 @@ export class ShoulderEvents {
     const st1 = new THREE.Mesh(G.stripe, M.stripe); st1.position.set(0, 0.55, 1.205);
     g.add(body, head, lens, flashWin, w1, w2, bar, st1);
     // Blitz: Leuchten am Gerät, Lichtschein drumherum und auf der Straße (kein Vollbild)
-    const flare = new THREE.Sprite(M.flare.clone());
+    const [leucht, schein] = this.fxFrei?.pop() || [M.flare.clone(), M.pool.clone()];
+    leucht.opacity = M.flare.opacity; schein.opacity = M.pool.opacity;
+    const flare = new THREE.Sprite(leucht);
     flare.position.set(-0.3, 1.6, 1.4);
     flare.scale.set(3.2, 3.2, 1);
-    const pool = new THREE.Mesh(G.pool, M.pool.clone());
+    const pool = new THREE.Mesh(G.pool, schein);
     pool.position.set(-1.6, 0.03, 0.6);
     pool.scale.set(SE.flashRadius * 2, 1, SE.flashRadius * 2);
     pool.renderOrder = 3;
@@ -209,19 +221,20 @@ export class ShoulderEvents {
   }
 
   buildPanne(e) {
-    const type = pick(TRAFFIC_TYPES);
+    const type = TRAFFIC_TYPES[Math.floor((e.typ ?? Math.random()) * TRAFFIC_TYPES.length)];
     const car = buildCar(type, pick(TRAFFIC_COLORS), { code: true });
     car.group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     e.car = car;
-    e.x = HALF + 0.45 + car.wid / 2 + Math.random() * 0.25;
+    e.x = HALF + 0.45 + car.wid / 2 + (e.lage ?? Math.random()) * 0.25;
     e.parts = [{ dr: 0, x: e.x, hw: car.wid / 2, hl: car.len / 2, car }];
     const L = car.len, W = car.wid;
-    if (e.variant === 'reifen') this.flatTire(car, Math.random() < 0.6);
+    // Verformen kommt ein Bild später dran: Auto bauen und verbiegen zusammen war als Ruckler messbar
+    if (e.variant === 'reifen') { const left = Math.random() < 0.6, rear = Math.random() < 0.6; e.danach = () => this.flatTire(car, left, rear); }
     else if (e.variant === 'unfall') {
       // Auffahrunfall hinten oder Anprall vorn: Delle, Stoßstange, kaputte Leuchte (nur diese Instanz)
       const rear = Math.random() < 0.55;
       const side = Math.random() < 0.5 ? -1 : 1;
-      damageCar(car, new THREE.Vector3(side * W * 0.28, 0.55, rear ? L / 2 : -L / 2), new THREE.Vector3(-side * 0.25, 0, rear ? -1 : 1), 0.38, true);
+      e.danach = () => damageCar(car, new THREE.Vector3(side * W * 0.28, 0.55, rear ? L / 2 : -L / 2), new THREE.Vector3(-side * 0.25, 0, rear ? -1 : 1), 0.38, true);
     }
     e.hood = { x: 0, y: 0.95, z: -L / 2 + 0.75 };
     car.group.position.x = e.x;
@@ -230,24 +243,25 @@ export class ShoulderEvents {
   }
 
   /** platter Reifen: Reifen unten abgeflacht, Auto auf dieser Seite abgesenkt (eigene Kopie der Form) */
-  flatTire(car, left) {
+  flatTire(car, left, rear) {
     const m = car.meshes.tire;
     if (!car.orig) { car.orig = {}; car.origMat = {}; }
     car.orig.tire = m.geometry;
     m.geometry = m.geometry.clone();
-    const p = m.geometry.attributes.position;
-    m.geometry.computeBoundingBox();
-    const bb = m.geometry.boundingBox;
+    // nur die flachgedrückten Punkte anfassen (Reifen steht auf: Fläche zeigt nach unten); alle Normalen neu zu rechnen ruckelte
+    const p = m.geometry.attributes.position, n = m.geometry.attributes.normal;
+    if (!car.orig.tire.boundingBox) car.orig.tire.computeBoundingBox();
+    const bb = car.orig.tire.boundingBox;
     const r = (bb.max.y - bb.min.y) / 2, cy = (bb.max.y + bb.min.y) / 2;
-    const rear = Math.random() < 0.6;
     const floor = cy - r * 0.5;
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      if ((left ? x > 0 : x < 0) || (rear ? z < 0 : z > 0)) continue;
-      if (y < floor) { p.setY(i, floor); p.setX(i, x + (left ? -1 : 1) * 0.035 * (floor - y) / (r * 0.5)); }
+    const P = p.array, N = n && n.array;      // direkt in den eigenen Kopien rechnen
+    for (let i = 0; i < P.length; i += 3) {
+      const x = P[i], y = P[i + 1], z = P[i + 2];
+      if (y >= floor || (left ? x > 0 : x < 0) || (rear ? z < 0 : z > 0)) continue;
+      P[i + 1] = floor; P[i] = x + (left ? -1 : 1) * 0.035 * (floor - y) / (r * 0.5);
+      if (N && Math.abs(N[i]) < 0.7) { N[i] = 0; N[i + 1] = -1; N[i + 2] = 0; }
     }
-    p.needsUpdate = true;
-    m.geometry.computeVertexNormals();
+    p.needsUpdate = true; if (n) n.needsUpdate = true;
     const drop = r * 0.5;
     car.body.rotation.z = (left ? 1 : -1) * drop / car.wid;
     car.body.rotation.x = (rear ? 1 : -1) * drop / car.len;
@@ -344,6 +358,7 @@ export class ShoulderEvents {
     for (const e of this.list) {
       const ahead = e.r - rP;
       if (!e.group && ahead < SE.buildAhead && ahead > -30) this.build(e);
+      else if (e.danach) { const f = e.danach; e.danach = null; f(); }
       if (!e.group) continue;
       const z = rP - e.r;
       e.group.position.z = z;
@@ -404,7 +419,7 @@ export class ShoulderEvents {
       if (rP - e.r > 60) { this.drop(e); return false; }
       return true;
     });
-    this.features.reserved = this.list.map((x) => this.span(x));
+    this.features.shoulderRes = this.list.map((x) => this.span(x));
     return out;
   }
 

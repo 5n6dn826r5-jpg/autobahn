@@ -1,4 +1,5 @@
-import { maxMastery } from './mastery.js?v=20261224004630';
+import { maxMastery } from './mastery.js?v=20261224111855';
+import { bestAllerZeiten } from './save.js?v=20261224111855';
 // Banner (Hintergrund der Profilkarte) und Profilrahmen (um das Profilbild).
 // Stil des Logos: Schwarz, Anthrazit, Weiß, Silber, Racing Red. Aussehen in style.css (.bn-… / .fr-…).
 // Freischaltung aus den Profilwerten; „gift“ nur über Geschenkcodes (rewards.items: ["banner:midnight"]).
@@ -55,7 +56,7 @@ function value(save, c) {
   const car = save.career || {}, st = save.stats || {};
   const [k] = c;
   if (k === 'km') return (car.meters || st.meters || 0) / 1000;
-  if (k === 'score') return save.best || 0;
+  if (k === 'score') return bestAllerZeiten(save);          // auch Rekorde früherer Regelversionen zählen
   if (k === 'escapes') return st.escapes || 0;
   if (k === 'mult') return st.bestMult || 0;
   if (k === 'wins') return car.wins1v1 || 0;
@@ -68,7 +69,7 @@ export function condText(c) {
   if (!c) return 'Von Anfang an';
   const [k, n] = c;
   if (k === 'km') return `${de(n)} km gesamt`;
-  if (k === 'score') return `Highscore ${de(n)}`;
+  if (k === 'score') return `Rekord ${de(n)}`;
   if (k === 'escapes') return `${n}× Polizei abgehängt`;
   if (k === 'mult') return `Multiplikator-Rekord ×${n}`;
   if (k === 'wins') return `${n} 1v1-Siege`;

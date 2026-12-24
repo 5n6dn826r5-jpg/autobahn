@@ -51,6 +51,12 @@ export function masteryAfterRun(save, key, carName, gained = null) {
   }
   return out;
 }
+/** freigeschaltete Abzeichen (aus Meisterschaft, Stufe 2 und 7): [{ key, text, car, lvl }], je Abzeichen einmal mit dem besten Auto */
+export function masteryBadges(save, nameOf = (k) => k) {
+  const beste = (save.cars?.owned || []).map((k) => ({ k, lvl: masteryOf(save, k).lvl, km: metersOf(save, k) })).sort((x, y) => y.km - x.km)[0];
+  if (!beste) return [];
+  return [[2, 'badge.first', 'Erste Meter'], [7, 'badge.pro', 'Profi']].filter(([l]) => beste.lvl >= l).map(([lvl, key, text]) => ({ key, text, car: beste.k, name: nameOf(beste.k), lvl }));
+}
 /** freigeschaltete Titel (aus Meisterschaft): [{ text, car, lvl }] */
 export function masteryTitles(save, nameOf) {
   const out = [];

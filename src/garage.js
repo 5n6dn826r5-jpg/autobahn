@@ -1,65 +1,65 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261224004630';
-import { lowerCar } from './tuning.js?v=20261224004630';
+import { fullName } from './marken.js?v=20261224111855';
+import { lowerCar } from './tuning.js?v=20261224111855';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel } from './cars.js?v=20261224004630';
-import { loadModel } from './glbcar.js?v=20261224004630';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261224004630';
-import { applyCustom } from './custom.js?v=20261224004630';
-import { stickerEuler } from './optik.js?v=20261224004630';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel, disposeCar } from './cars.js?v=20261224111855';
+import { loadModel } from './glbcar.js?v=20261224111855';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261224111855';
+import { applyCustom } from './custom.js?v=20261224111855';
+import { stickerEuler } from './optik.js?v=20261224111855';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion
 // (Ausnahmen: Golf als normales Startauto, E60 als M5 mit Werksoption ohne Abregelung).
 // ps = Leistung, t100 = 0–100 km/h in s, vmax = Höchstgeschwindigkeit, tacho = Ende der Tachoskala.
-// Reihenfolge und Preis nach Tempo: wer schneller ist, kostet mehr.
+// Kaufpreise stehen in preise.js, Freischaltungen in career.js.
 export const CARS = [
-  { key: 'golf', name: fullName('golf'), ps: 110, t100: 10.2, vmax: 202, tacho: 240, price: 0, shape: 'golf', model: true, paint: 'blau' },
-  { key: 'mx5', name: fullName('mx5'), ps: 131, t100: 8.7, vmax: 197, tacho: 240, price: 1000, shape: 'mx5', model: true, paint: 'rot' },
-  { key: 'm3', name: fullName('m3'), ps: 530, t100: 3.5, vmax: 250, tacho: 330, price: 2500, shape: 'm3', model: true, paint: 'gruen' },
-  { key: 'rs6', name: fullName('rs6'), ps: 630, t100: 3.4, vmax: 280, tacho: 320, price: 4000, shape: 'rs6', model: true, paint: 'nardo' },
-  { key: 'gt3rs', name: fullName('gt3rs'), ps: 525, t100: 3.2, vmax: 296, tacho: 330, price: 6000, shape: 'gt3rs', model: true, paint: 'weiss' },
-  { key: 'e60', name: fullName('e60'), ps: 507, t100: 4.7, vmax: 305, tacho: 330, price: 8000, shape: 'e60', model: true, paint: 'schwarz' },
-  { key: 'urus', name: fullName('urus'), ps: 812, t100: 3.3, vmax: 312, tacho: 360, price: 10000, shape: 'urus', model: true, paint: 'gelb' },
-  { key: 'gt63', name: fullName('gt63'), ps: 639, t100: 3.2, vmax: 315, tacho: 360, price: 12000, shape: 'gt63', model: true, paint: 'silber' },
-  { key: 'gtr', name: fullName('gtr'), ps: 600, t100: 2.8, vmax: 315, tacho: 340, price: 14000, shape: 'gtr', model: true, paint: 'silber' },
-  { key: 'hellcat', name: fullName('hellcat'), ps: 808, t100: 3.6, vmax: 327, tacho: 360, price: 17000, shape: 'hellcat', model: true, paint: 'violett' },
-  { key: 'aventador', name: fullName('aventador'), ps: 780, t100: 2.8, vmax: 355, tacho: 400, price: 20000, shape: 'aventador', model: true, paint: 'orange' },
+  { key: 'golf', name: fullName('golf'), ps: 110, t100: 10.2, vmax: 202, tacho: 240, shape: 'golf', model: true, paint: 'blau' },
+  { key: 'mx5', name: fullName('mx5'), ps: 131, t100: 8.7, vmax: 197, tacho: 240, shape: 'mx5', model: true, paint: 'rot' },
+  { key: 'm3', name: fullName('m3'), ps: 530, t100: 3.5, vmax: 250, tacho: 330, shape: 'm3', model: true, paint: 'gruen' },
+  { key: 'rs6', name: fullName('rs6'), ps: 630, t100: 3.4, vmax: 280, tacho: 320, shape: 'rs6', model: true, paint: 'nardo' },
+  { key: 'gt3rs', name: fullName('gt3rs'), ps: 525, t100: 3.2, vmax: 296, tacho: 330, shape: 'gt3rs', model: true, paint: 'weiss' },
+  { key: 'e60', name: fullName('e60'), ps: 507, t100: 4.7, vmax: 305, tacho: 330, shape: 'e60', model: true, paint: 'schwarz' },
+  { key: 'urus', name: fullName('urus'), ps: 812, t100: 3.3, vmax: 312, tacho: 360, shape: 'urus', model: true, paint: 'gelb' },
+  { key: 'gt63', name: fullName('gt63'), ps: 639, t100: 3.2, vmax: 315, tacho: 360, shape: 'gt63', model: true, paint: 'silber' },
+  { key: 'gtr', name: fullName('gtr'), ps: 600, t100: 2.8, vmax: 315, tacho: 340, shape: 'gtr', model: true, paint: 'silber' },
+  { key: 'hellcat', name: fullName('hellcat'), ps: 808, t100: 3.6, vmax: 327, tacho: 360, shape: 'hellcat', model: true, paint: 'violett' },
+  { key: 'aventador', name: fullName('aventador'), ps: 780, t100: 2.8, vmax: 355, tacho: 400, shape: 'aventador', model: true, paint: 'orange' },
   // Blender-Modelle (models/cars); Fahrleistungen der stärksten Serienversion
-  { key: 'rs3', name: fullName('rs3'), ps: 400, t100: 3.8, vmax: 290, tacho: 320, price: 12000, shape: 'rs3', model: true, paint: 'gruen' },
-  { key: 'm3e46csl', name: fullName('m3e46csl'), ps: 360, t100: 4.9, vmax: 250, tacho: 300, price: 20000, shape: 'm3e46csl', model: true, paint: 'silber' },
-  { key: 'r34', name: fullName('r34'), ps: 280, t100: 4.9, vmax: 250, tacho: 300, price: 60000, shape: 'r34', model: true, paint: 'blau' },
-  { key: 'cls63', name: fullName('cls63'), ps: 585, t100: 3.6, vmax: 300, tacho: 330, price: 75000, shape: 'cls63', model: true, paint: 'weiss' },
-  { key: 'm4f82', name: fullName('m4f82'), ps: 450, t100: 4.0, vmax: 280, tacho: 330, price: 110000, shape: 'm4f82', model: true, paint: 'gelb' },
-  { key: 'm5f90', name: fullName('m5f90'), ps: 625, t100: 3.3, vmax: 305, tacho: 330, price: 185000, shape: 'm5f90', model: true, paint: 'petrol' },
-  { key: 'r8', name: fullName('r8'), ps: 620, t100: 3.1, vmax: 331, tacho: 360, price: 245000, shape: 'r8', model: true, paint: 'rot' },
-  { key: 'f812', name: fullName('f812'), ps: 800, t100: 2.9, vmax: 340, tacho: 360, price: 330000, shape: 'f812', model: true, paint: 'rot' },
-  { key: 'multipla', name: fullName('multipla'), ps: 120, t100: 12.1, vmax: 178, tacho: 220, price: 0, shape: 'multipla', model: true, paint: 'babyblau' },
-  { key: 'm3e30', name: fullName('m3e30'), ps: 238, t100: 6.5, vmax: 248, tacho: 280, price: 0, shape: 'm3e30', model: true, paint: 'weiss' },
+  { key: 'rs3', name: fullName('rs3'), ps: 400, t100: 3.8, vmax: 290, tacho: 320, shape: 'rs3', model: true, paint: 'gruen' },
+  { key: 'm3e46csl', name: fullName('m3e46csl'), ps: 360, t100: 4.9, vmax: 250, tacho: 300, shape: 'm3e46csl', model: true, paint: 'silber' },
+  { key: 'r34', name: fullName('r34'), ps: 280, t100: 4.9, vmax: 250, tacho: 300, shape: 'r34', model: true, paint: 'blau' },
+  { key: 'cls63', name: fullName('cls63'), ps: 585, t100: 3.6, vmax: 300, tacho: 330, shape: 'cls63', model: true, paint: 'weiss' },
+  { key: 'm4f82', name: fullName('m4f82'), ps: 450, t100: 4.0, vmax: 280, tacho: 330, shape: 'm4f82', model: true, paint: 'gelb' },
+  { key: 'm5f90', name: fullName('m5f90'), ps: 625, t100: 3.3, vmax: 305, tacho: 330, shape: 'm5f90', model: true, paint: 'petrol' },
+  { key: 'r8', name: fullName('r8'), ps: 620, t100: 3.1, vmax: 331, tacho: 360, shape: 'r8', model: true, paint: 'rot' },
+  { key: 'f812', name: fullName('f812'), ps: 800, t100: 2.9, vmax: 340, tacho: 360, shape: 'f812', model: true, paint: 'rot' },
+  { key: 'multipla', name: fullName('multipla'), ps: 120, t100: 12.1, vmax: 178, tacho: 220, shape: 'multipla', model: true, paint: 'babyblau' },
+  { key: 'm3e30', name: fullName('m3e30'), ps: 238, t100: 6.5, vmax: 248, tacho: 280, shape: 'm3e30', model: true, paint: 'weiss' },
   // Blender-Modelle, neu am 16.12.2026 (Preise und Freischaltung: career.js)
-  { key: 'c63w204', name: fullName('c63w204'), ps: 507, t100: 4.2, vmax: 280, tacho: 320, price: 35000, shape: 'c63w204', model: true, paint: 'schwarz' },
-  { key: 'supra', name: fullName('supra'), ps: 330, t100: 4.9, vmax: 250, tacho: 300, price: 45000, shape: 'supra', model: true, paint: 'orange' },
-  { key: 'g63', name: fullName('g63'), ps: 585, t100: 4.5, vmax: 240, tacho: 280, price: 155000, shape: 'g63', model: true, paint: 'nardo' },
-  { key: 'panamera', name: fullName('panamera'), ps: 630, t100: 3.1, vmax: 315, tacho: 340, price: 165000, shape: 'panamera', model: true, paint: 'silber' },
-  { key: 'c8', name: fullName('c8'), ps: 502, t100: 3.5, vmax: 312, tacho: 340, price: 210000, shape: 'c8', model: true, paint: 'rot' },
-  { key: 'chiron', name: fullName('chiron'), ps: 1500, t100: 2.4, vmax: 420, tacho: 500, price: 570000, shape: 'chiron', model: true, paint: 'blau' },
-  { key: 'jesko_od', name: fullName('jesko_od'), ps: 1622, t100: 2.5, vmax: 480, tacho: 500, price: 0, shape: 'jesko', model: true, paint: 'schwarz' },
-  { key: 'jesko', name: fullName('jesko'), ps: 1622, t100: 2.5, vmax: 480, tacho: 500, price: 750000, shape: 'jesko', model: true, paint: 'weiss' },
-  { key: 'manta', name: fullName('manta'), ps: 110, t100: 10.5, vmax: 188, tacho: 220, price: 0, shape: 'manta', model: true, paint: 'gelb' },
-  { key: 'evo2', name: fullName('evo2'), ps: 235, t100: 7.1, vmax: 250, tacho: 280, price: 0, shape: 'evo2', model: true, paint: 'schwarz' },
-  { key: 'quattro', name: fullName('quattro'), ps: 306, t100: 4.8, vmax: 250, tacho: 280, price: 0, shape: 'quattro', model: true, paint: 'weiss' },
-  { key: 'm3gtr', name: fullName('m3gtr'), ps: 350, t100: 4.7, vmax: 295, tacho: 320, price: 0, shape: 'm3gtr', model: true, paint: 'silber' },
-  { key: 'carreragt', name: fullName('carreragt'), ps: 612, t100: 3.9, vmax: 330, tacho: 360, price: 0, shape: 'carreragt', model: true, paint: 'silber' },
-  { key: 'gryaris', name: fullName('gryaris'), ps: 280, t100: 5.5, vmax: 230, tacho: 260, price: 40000, shape: 'gryaris', model: true, paint: 'weiss' },
-  { key: 's15', name: fullName('s15'), ps: 250, t100: 5.5, vmax: 235, tacho: 260, price: 50000, shape: 's15', model: true, paint: 'silber' },
-  { key: 'm1e26', name: fullName('m1e26'), ps: 277, t100: 5.6, vmax: 262, tacho: 280, price: 90000, shape: 'm1e26', model: true, paint: 'weiss' },
-  { key: 'm2g87', name: fullName('m2g87'), ps: 530, t100: 3.8, vmax: 302, tacho: 330, price: 145000, shape: 'm2g87', model: true, paint: 'blau' },
-  { key: 'rsq8', name: fullName('rsq8'), ps: 640, t100: 3.6, vmax: 305, tacho: 330, price: 160000, shape: 'rsq8', model: true, paint: 'nardo' },
-  { key: 'slsblack', name: fullName('slsblack'), ps: 631, t100: 3.6, vmax: 315, tacho: 340, price: 215000, shape: 'slsblack', model: true, paint: 'orange' },
-  { key: 'f40', name: fullName('f40'), ps: 478, t100: 4.1, vmax: 324, tacho: 360, price: 260000, shape: 'f40', model: true, paint: 'rot' },
-  { key: 'mcl750', name: fullName('mcl750'), ps: 750, t100: 2.8, vmax: 332, tacho: 360, price: 300000, shape: 'mcl750', model: true, paint: 'orange' },
-  { key: 'sf90', name: fullName('sf90'), ps: 1000, t100: 2.5, vmax: 340, tacho: 360, price: 360000, shape: 'sf90', model: true, paint: 'rot' },
-  { key: 'revuelto', name: fullName('revuelto'), ps: 1015, t100: 2.5, vmax: 350, tacho: 380, price: 450000, shape: 'revuelto', model: true, paint: 'gelb' },
+  { key: 'c63w204', name: fullName('c63w204'), ps: 507, t100: 4.2, vmax: 280, tacho: 320, shape: 'c63w204', model: true, paint: 'schwarz' },
+  { key: 'supra', name: fullName('supra'), ps: 330, t100: 4.9, vmax: 250, tacho: 300, shape: 'supra', model: true, paint: 'orange' },
+  { key: 'g63', name: fullName('g63'), ps: 585, t100: 4.5, vmax: 240, tacho: 280, shape: 'g63', model: true, paint: 'nardo' },
+  { key: 'panamera', name: fullName('panamera'), ps: 630, t100: 3.1, vmax: 315, tacho: 340, shape: 'panamera', model: true, paint: 'silber' },
+  { key: 'c8', name: fullName('c8'), ps: 502, t100: 3.5, vmax: 312, tacho: 340, shape: 'c8', model: true, paint: 'rot' },
+  { key: 'chiron', name: fullName('chiron'), ps: 1500, t100: 2.4, vmax: 420, tacho: 500, shape: 'chiron', model: true, paint: 'blau' },
+  { key: 'jesko_od', name: fullName('jesko_od'), ps: 1622, t100: 2.5, vmax: 480, tacho: 500, shape: 'jesko', model: true, paint: 'schwarz' },
+  { key: 'jesko', name: fullName('jesko'), ps: 1622, t100: 2.5, vmax: 480, tacho: 500, shape: 'jesko', model: true, paint: 'weiss' },
+  { key: 'manta', name: fullName('manta'), ps: 110, t100: 10.5, vmax: 188, tacho: 220, shape: 'manta', model: true, paint: 'gelb' },
+  { key: 'evo2', name: fullName('evo2'), ps: 235, t100: 7.1, vmax: 250, tacho: 280, shape: 'evo2', model: true, paint: 'schwarz' },
+  { key: 'quattro', name: fullName('quattro'), ps: 306, t100: 4.8, vmax: 250, tacho: 280, shape: 'quattro', model: true, paint: 'weiss' },
+  { key: 'm3gtr', name: fullName('m3gtr'), ps: 350, t100: 4.7, vmax: 295, tacho: 320, shape: 'm3gtr', model: true, paint: 'silber' },
+  { key: 'carreragt', name: fullName('carreragt'), ps: 612, t100: 3.9, vmax: 330, tacho: 360, shape: 'carreragt', model: true, paint: 'silber' },
+  { key: 'gryaris', name: fullName('gryaris'), ps: 280, t100: 5.5, vmax: 230, tacho: 260, shape: 'gryaris', model: true, paint: 'weiss' },
+  { key: 's15', name: fullName('s15'), ps: 250, t100: 5.5, vmax: 235, tacho: 260, shape: 's15', model: true, paint: 'silber' },
+  { key: 'm1e26', name: fullName('m1e26'), ps: 277, t100: 5.6, vmax: 262, tacho: 280, shape: 'm1e26', model: true, paint: 'weiss' },
+  { key: 'm2g87', name: fullName('m2g87'), ps: 530, t100: 3.8, vmax: 302, tacho: 330, shape: 'm2g87', model: true, paint: 'blau' },
+  { key: 'rsq8', name: fullName('rsq8'), ps: 640, t100: 3.6, vmax: 305, tacho: 330, shape: 'rsq8', model: true, paint: 'nardo' },
+  { key: 'slsblack', name: fullName('slsblack'), ps: 631, t100: 3.6, vmax: 315, tacho: 340, shape: 'slsblack', model: true, paint: 'orange' },
+  { key: 'f40', name: fullName('f40'), ps: 478, t100: 4.1, vmax: 324, tacho: 360, shape: 'f40', model: true, paint: 'rot' },
+  { key: 'mcl750', name: fullName('mcl750'), ps: 750, t100: 2.8, vmax: 332, tacho: 360, shape: 'mcl750', model: true, paint: 'orange' },
+  { key: 'sf90', name: fullName('sf90'), ps: 1000, t100: 2.5, vmax: 340, tacho: 360, shape: 'sf90', model: true, paint: 'rot' },
+  { key: 'revuelto', name: fullName('revuelto'), ps: 1015, t100: 2.5, vmax: 350, tacho: 380, shape: 'revuelto', model: true, paint: 'gelb' },
 ];
 export const carByKey = (k) => CARS.find((c) => c.key === k) || CARS[0];
 
@@ -76,14 +76,6 @@ function floorTexture() {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
-}
-
-/** Ressourcen eines nur im Showroom gezeigten Autos freigeben (Kennzeichen-Texturen, Sticker, eigenes Scheinwerfer-Material) */
-function disposeVisitor(car) {
-  for (const sd of [car.plate && car.plate.rear, car.plate && car.plate.front]) if (sd && sd.tex) sd.tex.dispose();
-  for (const m of car.stickerMeshes || []) if (m) m.geometry.dispose();
-  const h = car.meshes && car.meshes.head;
-  if (h && h.userData.ownMat) h.material.dispose();
 }
 
 export class Garage {
@@ -225,7 +217,8 @@ export class Garage {
     const el = THREE.MathUtils.degToRad(this.elev);
     const h = this.h || 800, w = this.w || 400;
     const free = this.fBot - this.fTop;
-    let d = Math.min(this.radius / Math.tan(hh / 2), 22);
+    const links = this.fL || 0, rechts = this.fR || w;                       // freie Breite (Querformat: Bedienfeld rechts)
+    let d = Math.min(this.radius / Math.tan(hh / 2) * w / Math.max(80, rechts - links), 22);
     // Auch in der Höhe einpassen: Das Auto (mit Blickwinkel) darf nie höher sein als die freie Fläche über dem Menü,
     // sonst liegt es auf kurzen Bildschirmen oder bei hohen Menüs (Unterboden) dahinter.
     if (free > 40) d = Math.max(d, Math.min(this.radius * (0.585 + 1.17 * Math.sin(el)) * h / (2 * Math.tan(vh / 2) * free * 0.92), 40));
@@ -236,13 +229,13 @@ export class Garage {
     this.cam.lookAt(0, 0.7, 0);
     // Auto in die freie Fläche zwischen Kopfzeile und Leiste unten schieben (misst die UI, sonst 40 % Bildhöhe)
     const y = free > 40 ? this.fTop + free * 0.46 : h * 0.4;
-    this.cam.setViewOffset(w, h, 0, h / 2 - y, w, h);
+    this.cam.setViewOffset(w, h, w / 2 - (links + rechts) / 2, h / 2 - y, w, h);
   }
 
   /** freie Fläche für das Auto (Bildschirm-Pixel von oben) */
-  focus(top, bottom) {
-    if (Math.abs((this.fTop || 0) - top) < 1 && Math.abs((this.fBot || 0) - bottom) < 1) return;
-    this.fTop = top; this.fBot = bottom;
+  focus(top, bottom, left = 0, right = 0) {
+    if (Math.abs((this.fTop || 0) - top) < 1 && Math.abs((this.fBot || 0) - bottom) < 1 && (this.fL || 0) === left && (this.fR || 0) === right) return;
+    this.fTop = top; this.fBot = bottom; this.fL = left; this.fR = right;
     this.frame();
   }
 
@@ -253,7 +246,7 @@ export class Garage {
     const c = CARS[i];
     this.last = { sel, plate };
     if (this.hl) this.headlights(false);
-    if (this.car) { this.table.remove(this.car.group); if (this.car.visitor) disposeVisitor(this.car); }
+    if (this.car) { this.table.remove(this.car.group); disposeCar(this.car); }     // Kennzeichen, Sticker und eigenen Lack freigeben, sonst wächst der Speicher beim Durchblättern
     // Blender-Modell noch nicht geladen: Drehscheibe kurz leer, dann erscheint das Auto
     if (hasModel(c.shape) && !usesModel(c.shape)) {
       this.car = null;
@@ -261,7 +254,6 @@ export class Garage {
       return;
     }
     const car = buildCar(c.shape, 0x3a3f46);
-    car.visitor = !!this.showroom;          // Showroom-Auto: beim Entfernen Texturen und Sticker freigeben
     if (c.model && sel) applyCustom(car, sel);
     if (plate) setPlate(car, plate);
     car.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
@@ -286,7 +278,7 @@ export class Garage {
   /** kein Auto auf der Drehscheibe (Platzhalter ohne Modell) */
   empty() {
     if (this.hl) this.headlights(false);
-    if (this.car) { this.table.remove(this.car.group); if (this.car.visitor) disposeVisitor(this.car); }
+    if (this.car) { this.table.remove(this.car.group); disposeCar(this.car); }
     this.car = null;
     this.index = -1;
   }
@@ -414,12 +406,12 @@ export class Garage {
     }
     if (!this.dragging) {
       this.spin *= Math.exp(-2.5 * dt);
-      const auto = this.hold ? 0 : 0.25;                     // langsames Drehen von selbst (nicht in der Optik)
+      const auto = this.hold || this.calm ? 0 : 0.25;                     // langsames Drehen von selbst (nicht in der Optik)
       this.angle += (Math.abs(this.spin) > auto ? this.spin : auto) * dt;
     }
     this.table.rotation.y = this.angle;
     if (this.slide > 0) {
-      this.slide = Math.max(0, this.slide - dt * 3.2);
+      this.slide = this.calm ? 0 : Math.max(0, this.slide - dt * 3.2);
       const k = this.slide * this.slide;
       if (this.car) {
         // fährt seitlich auf die Scheibe

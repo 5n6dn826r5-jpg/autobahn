@@ -1,55 +1,56 @@
 // HIGHWAY OVERDOSE – Tuning: Motor, Federung, Handling, Nitro (je 3 Stufen) und Optik, alles je Auto gespeichert.
 // Die Stufen wirken nur über Werte, die die Fahrphysik wirklich kennt: Beschleunigung und Vmax (main.js),
 // Lenkfeder, Grip und Quertempo (player.js), Wanken, Schräglage und Höhe der Karosserie, Nitro-Dauer und -Schub.
-import { NITRO, STEER } from './config.js?v=20261224004630';
-import { writeSave, validPlate } from './save.js?v=20261224004630';
-import { normalizePlate } from './platecore.js?v=20261224004630';
-import { spend } from './coins.js?v=20261224004630';
+import { NITRO, STEER } from './config.js?v=20261224111855';
+import { writeSave, validPlate } from './save.js?v=20261224111855';
+import { normalizePlate } from './platecore.js?v=20261224111855';
+import { tuningPreis } from './preise.js?v=20261224111855';
+import { zahle } from './kauf.js?v=20261224111855';
 
-// Leistungsstufen: Preis in Münzen und Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet)
+// Leistungsstufen: Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet). Preise je Fahrzeugklasse: preise.js
 export const AREAS = [
   {
     key: 'motor', name: 'Motor', icon: 'engine',
     info: 'Mehr Beschleunigung und Höchstgeschwindigkeit',
     stages: [
-      { price: 5000, acc: 0.08, vmax: 0.03 },
-      { price: 10000, acc: 0.16, vmax: 0.06 },
-      { price: 25000, acc: 0.25, vmax: 0.10 },
+      { acc: 0.08, vmax: 0.03 },
+      { acc: 0.16, vmax: 0.06 },
+      { acc: 0.25, vmax: 0.10 },
     ],
   },
   {
     key: 'federung', name: 'Federung', icon: 'spring',
     info: 'Tieferlegung, weniger Wanken, ruhiger beim Spurwechsel',
     stages: [
-      { price: 2000, lower: 0.025, roll: 0.25, yaw: 0.05, grip: 0.04 },
-      { price: 5000, lower: 0.045, roll: 0.45, yaw: 0.10, grip: 0.08 },
-      { price: 12000, lower: 0.065, roll: 0.65, yaw: 0.15, grip: 0.12 },
+      { lower: 0.025, roll: 0.25, yaw: 0.05, grip: 0.04 },
+      { lower: 0.045, roll: 0.45, yaw: 0.10, grip: 0.08 },
+      { lower: 0.065, roll: 0.65, yaw: 0.15, grip: 0.12 },
     ],
   },
   {
     key: 'handling', name: 'Handling', icon: 'wheel',
     info: 'Direktere Lenkung, mehr Grip, schnellerer Spurwechsel',
     stages: [
-      { price: 3000, react: 0.10, grip: 0.08, lat: 0.05 },
-      { price: 7000, react: 0.20, grip: 0.16, lat: 0.10 },
-      { price: 15000, react: 0.30, grip: 0.25, lat: 0.15 },
+      { react: 0.10, grip: 0.08, lat: 0.05 },
+      { react: 0.20, grip: 0.16, lat: 0.10 },
+      { react: 0.30, grip: 0.25, lat: 0.15 },
     ],
   },
   {
     key: 'nitro', name: 'Nitro', icon: 'nitro',
     info: 'Längerer und stärkerer Schub',
     stages: [
-      { price: 4000, time: 0.5, plus: 0, push: 0, over: 0 },
-      { price: 9000, time: 0.5, plus: 15, push: 0.15, over: 0.02 },
-      { price: 20000, time: 1.0, plus: 25, push: 0.25, over: 0.04 },
+      { time: 0.5, plus: 0, push: 0, over: 0 },
+      { time: 0.5, plus: 15, push: 0.15, over: 0.02 },
+      { time: 1.0, plus: 25, push: 0.25, over: 0.04 },
     ],
   },
 ];
 export const areaOf = (key) => AREAS.find((a) => a.key === key);
 export const ROMAN = ['Serie', 'I', 'II', 'III'];
 
-// Optik: Preis je Teil und Auto (Serienteile sind gratis)
-export const OPTIK_PRICE = { plate: 500, tint: 1000, paint: 1500, rims: 3000, glow: 4000 };
+/** Preis der Stufe n (1–3) für dieses Auto */
+export const stagePrice = (key, area, n) => tuningPreis(key, area, n);
 
 /** Tuning eines Autos (lvl = gekauft, on = eingebaut; plate = eigenes Kennzeichen nur für dieses Auto) */
 export function tuneOf(save, key) {
@@ -67,17 +68,17 @@ export function tuneOf(save, key) {
   return t;
 }
 
-/** Stufe kaufen: nur die nächste, nur mit genug Münzen; zieht einmal ab und baut sie ein */
-export function buyStage(save, key, area) {
+/** Stufe n kaufen: nur die nächste, nur zum bestätigten Preis; zieht einmal ab und baut sie ein (Ergebnis wie zahle()) */
+export function buyStage(save, key, area, n, gezeigt) {
   const a = areaOf(area);
   const s = tuneOf(save, key)[area];
-  const st = a && a.stages[s.lvl];
-  if (!st || save.coins < st.price) return false;
-  spend(save, st.price, `tune:${key}:${area}:${s.lvl + 1}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + st.price;
+  if (!a || n !== s.lvl + 1 || !a.stages[s.lvl]) return { ok: false, err: 'gesperrt' };
+  const r = zahle(save, `tune:${key}:${area}:${n}`, gezeigt);
+  if (!r.ok) return r;
   s.lvl += 1;
   s.on = s.lvl;
   writeSave(save);
-  return true;
+  return r;
 }
 
 /** gekaufte Stufe ein- oder ausbauen (0 = Serie) */
@@ -85,16 +86,6 @@ export function installStage(save, key, area, n) {
   const s = tuneOf(save, key)[area];
   if (!(n >= 0 && n <= s.lvl) || s.on === n) return false;
   s.on = n;
-  writeSave(save);
-  return true;
-}
-
-/** eigenes Kennzeichen für dieses Auto freischalten (500 Münzen, einmal je Auto) */
-export function buyPlate(save, key) {
-  const t = tuneOf(save, key);
-  if (t.plateBought || save.coins < OPTIK_PRICE.plate) return false;
-  spend(save, OPTIK_PRICE.plate, `plate:${key}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + OPTIK_PRICE.plate;
-  t.plateBought = true;
   writeSave(save);
   return true;
 }

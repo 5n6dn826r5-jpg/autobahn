@@ -2,32 +2,33 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave } from './save.js?v=20261224004630';
-import { publicAvatar } from './profile.js?v=20261224004630';
-import { CARS } from './garage.js?v=20261224004630';
-import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261224004630';
-import { weekKey } from './missions.js?v=20261224004630';
+import { writeSave, REGELN, bestAllerZeiten } from './save.js?v=20261224111855';
+import { publicAvatar } from './profile.js?v=20261224111855';
+import { CARS } from './garage.js?v=20261224111855';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261224111855';
+import { weekKey } from './missions.js?v=20261224111855';
 
-import { SB_URL, KEY } from './authcore.js?v=20261224004630';
-import * as acc from './account.js?v=20261224004630';
+import { SB_URL, KEY } from './authcore.js?v=20261224111855';
+import * as acc from './account.js?v=20261224111855';
 export { SB_URL, KEY };
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261224004630';
-import { plateKey } from './platecore.js?v=20261224004630';
-import { earn } from './coins.js?v=20261224004630';
+export { plateKey } from './platecore.js?v=20261224111855';
+import { plateKey } from './platecore.js?v=20261224111855';
+import { earn } from './coins.js?v=20261224111855';
+import { sauber } from './fremd.js?v=20261224111855';
 
 export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
   if (!r.ok) { const e = new Error(`${fn} ${r.status}`); e.status = r.status; throw e; }
   const t = await r.text();
-  return t ? JSON.parse(t) : null;
+  return t ? sauber(JSON.parse(t)) : null;
 }
 async function get(query) {
   const r = await fetch(`${SB_URL}/rest/v1/${query}`, { headers: H });
   if (!r.ok) throw new Error(`get ${r.status}`);
-  return r.json();
+  return sauber(await r.json());
 }
 
 /** Statistik, die im Profil für andere sichtbar ist */
@@ -37,7 +38,7 @@ function publicStats(save) {
   return {
     runs: s.runs, km: Math.round(s.meters / 100) / 10, bestKm: Math.round(s.bestMeters / 100) / 10,
     escapes: s.escapes, haarscharf: s.haarscharf, topSpeed: s.topSpeed, cars: save.cars.owned.length,
-    fav: fav ? fav[0] : save.cars.selected, streak: save.daily.best || 0, missions: s.missions || 0, gbest: (save.modes && save.modes.geister && save.modes.geister.best) || 0,
+    fav: fav ? fav[0] : save.cars.selected, streak: save.daily.best || 0, missions: s.missions || 0, gbest: bestAllerZeiten(save, 'geister'),
     cos: { ...cosCurrent(save), t: (save.cosmetics && save.cosmetics.title) || null, bd: (save.cosmetics && Array.isArray(save.cosmetics.badges) ? save.cosmetics.badges.slice(0, 3) : []) }, w1v1: (save.career && save.career.wins1v1) || 0,
   };
 }
@@ -83,18 +84,40 @@ export async function plateFree(save, plate) {
   } catch { return null; }
 }
 
-/** Rekord und Wochenrekord melden, wenn besser als schon gemeldet */
+// Rekorde je Regelversion (supabase-regeln.sql): autobahn_score2 und autobahn_board2. null = noch nicht gefragt, false = Server noch ohne
+let score2 = null, board2 = null;
+/** Runde des klassischen Modus melden, wenn besser als schon gemeldet. week: Woche, in der sie gefahren wurde. Nur Runden der laufenden
+ *  Regelversion; ein Rekord aus einer früheren Woche gilt nie als Wochenrekord dieser Woche. */
+async function melde(save, score, km, week) {
+  const o = save.online, jetzt = weekKey(), dieseWoche = week === jetzt;
+  score = Math.round(score);
+  if (!(score > 0)) return;
+  const besser = score > o.best || (dieseWoche && (o.week !== jetzt || score > o.weekBest));
+  if (!besser && (score2 === false || o.sv === 2)) return;
+  let neu = score2 !== false;
+  if (neu) {
+    try {
+      const r = await rpc('autobahn_score2', { p_player: save.profile.pid, p_secret: save.profile.token, p_mode: 'klassisch', p_rules: REGELN.klassisch, p_score: score, p_km: km, p_week: week });
+      score2 = true;
+      if (!r || r.ok === false) return;
+      o.sv = 2;
+    } catch (e) {
+      if (e.status !== 404) throw e;
+      score2 = neu = false;
+    }
+  }
+  if (!neu) {
+    if (!besser || !dieseWoche) return;                       // der alte Server trägt jede Meldung in die laufende Woche ein
+    await rpc('autobahn_score', { p_player: save.profile.pid, p_score: score, p_km: km });
+  }
+  o.best = Math.max(o.best, score);
+  if (dieseWoche) { o.weekBest = o.week === jetzt ? Math.max(o.weekBest, score) : score; o.week = jetzt; }
+  writeSave(save);
+}
+/** gerade gefahrene Runde melden (Rekord und Wochenrekord) */
 export async function pushScore(save, score, meters) {
   if (!save.profile.name) return;
-  const w = weekKey();
-  const o = save.online;
-  const better = score > o.best || o.week !== w || score > o.weekBest;
-  if (!better) return;
-  await rpc('autobahn_score', { p_player: save.profile.pid, p_score: Math.round(score), p_km: Math.round(meters / 100) / 10 });
-  o.best = Math.max(o.best, score);
-  o.weekBest = o.week === w ? Math.max(o.weekBest, score) : score;
-  o.week = w;
-  writeSave(save);
+  await melde(save, score, Math.round(meters / 100) / 10, weekKey());
 }
 
 let syncing = false;
@@ -105,14 +128,22 @@ export async function sync(save) {
   try {
     await pushProfile(save);
     if (save.plate && save.online.plate !== plateKey(save.plate)) await claimPlate(save, save.plate);
-    const best = save.runs[0];
-    if (best) await pushScore(save, save.best, best.km * 1000);
+    // Wochenrekord nur, wenn er in dieser Woche gefahren wurde; der Gesamtrekord mit der Woche, aus der er stammt
+    const w = save.wochen && save.wochen.klassisch, best = save.runs[0];
+    if (w && w.week === weekKey() && w.r === REGELN.klassisch) await melde(save, w.best, w.km, w.week);
+    if (best && best.r === REGELN.klassisch) await melde(save, best.score, best.km, weekKey(new Date(best.date || 0)));
   } catch { /* offline oder Server weg: nächstes Mal */ } finally { syncing = false; }
 }
 
-/** Bestenliste: kind = 'week' | 'all' */
+/** Bestenliste der laufenden Regelversion: kind = 'week' | 'all'; 'alt' = Rekorde aller Zeiten (auch frühere Regeln) */
 let newCols = null;      // true = Server mit Fahrer-ID (supabase.sql Fahrerprofil), false = alter Stand
 export async function board(kind, limit = 30) {
+  if (kind !== 'alt' && board2 !== false) {
+    try {
+      const rows = await rpc('autobahn_board2', { p_mode: 'klassisch', p_rules: REGELN.klassisch, p_kind: kind === 'week' ? 'week' : 'all', p_limit: limit });
+      if (Array.isArray(rows)) { board2 = true; return rows; }
+    } catch (e) { if (e.status !== 404) throw e; board2 = false; }
+  }
   if (newCols === null) { try { await get('autobahn_players?select=driver_id&limit=1'); newCols = true; } catch { newCols = false; } }
   const sel = `${newCols ? 'driver_id' : 'player'},name,avatar,car,best,best_km,week_best,week_km,cos:stats->cos`;
   if (kind === 'week') {

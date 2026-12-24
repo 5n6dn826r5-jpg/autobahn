@@ -4,7 +4,7 @@
 @font-face{font-family:HoBody;src:url(../../fonts/barlow-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:HoNarrow;src:url(../../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:HoRace;src:url(../../fonts/barlow-condensed-latin-700-italic.woff2) format('woff2');font-weight:700;font-style:italic;font-display:swap}
-#screen .dshop{--rd:#ff2438;--cond:italic 700 20px/1 HoRace,sans-serif;--cut:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 100%);padding:0 12px calc(env(safe-area-inset-bottom) + 96px);color:#fff}
+#screen .dshop{--rd:var(--ho-red);--cond:italic 700 20px/1 HoRace,sans-serif;--cut:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 100%);padding:0 12px calc(env(safe-area-inset-bottom) + 96px);color:#fff}
 #screen .dshop .gem{display:inline-block;vertical-align:-.15em;filter:drop-shadow(0 0 6px #27bfff5e)}
 /* Guthabenleiste */
 #screen .dshop .dwallet{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 -12px;padding:9px 14px;background:#111822;border-bottom:1px solid #364253}
@@ -80,7 +80,7 @@
 #modal .dconf p{font-size:14px;color:#ccd5e5}
 #modal .dconf .tuinfo b{color:#fff}
 #modal .dconf .carbtn.wide{width:100%;margin-top:8px;font:italic 700 18px/1 HoRace,sans-serif;text-transform:uppercase;clip-path:var(--pd-cut);border-radius:0;min-height:48px}
-#modal .dconf .carbtn.buy{background:#ff2438;color:#fff}
+#modal .dconf .carbtn.buy{background:var(--ho-red);color:#fff}
 #modal .dconf .carbtn:not(.buy){background:#252b37;color:#fff}
 #modal .dconf .drw{list-style:none;padding:0;margin:6px 0 10px;font:600 14px HoBody,sans-serif}
 #modal .dconf .drw li{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;border-block:1px solid #ffffff23;padding:6px 3px;margin-top:-1px}
@@ -98,7 +98,7 @@
 @media(prefers-reduced-motion:reduce){#screen .dshop .dsrow{transition:none}#screen .dshop .dsrow:hover{transform:none}}
 /* paddock.css setzt display für Kopf-Währungen: ausgeblendete Werte (Seiten ohne Kontostand, Diamanten-Shop) bleiben unsichtbar */
 #screen header.pd-wallet [hidden]{display:none!important}
-#modal .dconf .carbtn.go{background:#ff2438;color:#fff}
+#modal .dconf .carbtn.go{background:var(--ho-red);color:#fff}
 #modal .dconf .tuinfo{text-align:left;margin:0 0 10px}
 #modal .dconf>p:not([class]){margin:0 0 6px}
 #screen .dshop .coinStack.h1{--height:1}#screen .dshop .coinStack.h2{--height:2}#screen .dshop .coinStack.h3{--height:3}#screen .dshop .coinStack.h4{--height:4}

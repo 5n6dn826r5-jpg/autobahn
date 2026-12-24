@@ -39,9 +39,23 @@ export const DRAFT = {
   maxClosingKmh: 20,             // höchstens so schnell auf den Vordermann zu
   chargeMs: 1200,                // so lange stabil dahinter -> aufgeladen
   releaseMs: 650,                // Schub weich einblenden
+  exitMs: 650,                   // so lange darf die Zielspur nach dem Ausscheren noch frei werden
+  followMs: 1200,                // wechselt der Vordermann die Spur: so lange bleibt die Ladung, wenn du ihm folgst
   durationMs: 1500,              // Schubdauer
   plusKmh: 12,                   // zusätzliches Tempo (begrenzt durch die Höchstgeschwindigkeit)
   cooldownMs: 5000,              // danach Pause; pro Überholvorgang nur einmal
+};
+
+// Schnellfahrer: Vordermann für den Windschatten (schnellfahrer.js)
+export const SCHNELLFAHRER = {
+  first: [1500, 2600], every: [3000, 4600],   // m: erster in der Fahrt, dann wieder alle ... (ergibt rund einen je 5 freie km)
+  minKmh: 150, maxRel: 66,                    // erst ab diesem Tempo; m/s Unterschied zum Verkehr, bis zu dem er es schafft
+  accel: 11,                                  // m/s²
+  slowerKmh: 9, awayKmh: 35, awayAccel: 5,    // km/h langsamer als du, solange er vor dir ist; danach so viel schneller
+  gap: 27, gapMin: 12, stay: 8,               // lässt dich so nah heran (m), unter gapMin oder nach 8 s zieht er davon
+  behindKmh: 25,                              // km/h langsamer als du, wenn du an ihm vorbei bist
+  keep: 9,                                    // zieht erst ab so viel Abstand (m) in deine Spur
+  changeT: 0.5, quickT: 0.4,                  // s je Spurwechsel, zur Not schneller
 };
 
 export const NITRO = {
@@ -50,8 +64,6 @@ export const NITRO = {
   overVmax: 0.12,           // ... höchstens 12 % über der Vmax des Autos
   accelMult: 2.6,           // Beschleunigung während Nitro
   scoreMult: 2,             // Punkte ×2 während Nitro
-  price: 100,               // Münzen pro Kanister
-  pack: 5, packPrice: 400,  // 5er-Pack: einer gratis
   gift: 3,                  // Kanister zum Ausprobieren für jeden Spielstand
 };
 
@@ -80,6 +92,34 @@ export const TRAFFIC = {
   despawnBehind: 30,        // hinter der Kamera entfernen
 };
 
+// Schwierigkeitskurve Klassisch (Regel 2, 22.12.2026): hängt nur von der gefahrenen Strecke ab, nie von Käufen,
+// Guthaben oder Werbung. w steigt von 0 (Einstieg) auf 1 (Obergrenze); dazwischen kurze Erholungsphasen.
+// Paare [a, b]: Wert bei w = 0 (wie Regel 1) und bei w = 1. Messwerte: docs/remaster/BALANCE.md
+export const KURVE = {
+  from: 600, full: 4000, exp: 0.6,         // Einstieg bis 600 m ohne Verschärfung, Obergrenze ab 4 km
+  waveFrom: 1500, waveLen: 1600, calmLen: 240,   // ab 1,5 km alle 1,6 km eine Erholung von 240 m (rund 3–4 s)
+  calmLaneTime: 0.75,                       // Erholung: mehr Zeit je Spurwechsel, keine Spurwechsler, keine Pärchen
+  laneTime: [0.38, 0.24], laneExtra: [6.3, 7.2],   // wandert die freie Spur: mindestens so viele s Fahrweg (gegenüber dem Verkehr) plus m Platz
+  gapEnd: 7.6, twoEnd: 0.85,                 // engste Reihen, meiste Pärchen (wirkt vor allem bei langsamen Autos)
+  speedVar: 9, speedStep: 4,                // Tempo der Reihen: höchstens ± 9 km/h um 85, von Reihe zu Reihe höchstens ± 4
+  change: [65, 28], changeRetry: [35, 9],  // m zwischen zwei spontanen Spurwechseln, m bis zum nächsten Versuch
+  toYou: 0.9, toYouTry: 6,                  // Anteil der Spurwechsel, die in deine Spur zielen; so oft nur sie versuchen
+  weg: { react: [0.4, 0.35], quer: [5, 6], luft: 0.4 },  // Wegprüfung vor jedem Spurwechsel: s Reaktionszeit, m/s zur Seite (Einstieg, Obergrenze), m Luft neben jedem Auto
+  sab: [1100, 420], sabRetry: 12, sabWindow: [1.5, 3.1],   // Drängler: Abstand (m), neuer Versuch (m), Zeitfenster vor dir (s)
+  convoy: { from: 2500, chance: 0.07, rows: [3, 6], pause: 14 },   // LKW-Konvoi: eine Spur ist über mehrere Reihen dicht
+  elephant: [0.16, 0.22],
+  allow: { changer: 600, truck: 1000, sabotage: 1200, elephant: 4000 },   // ab dieser Strecke (m)
+};
+/** Stand der Kurve nach m Metern: { w, base, calm } */
+export const kurve = (m) => {
+  const base = Math.min(1, Math.max(0, (m - KURVE.from) / (KURVE.full - KURVE.from))) ** KURVE.exp;
+  const calm = m > KURVE.waveFrom && (m - KURVE.waveFrom) % KURVE.waveLen > KURVE.waveLen - KURVE.calmLen;
+  return { w: calm ? 0 : base, base, calm };
+};
+const FLACH = { w: 0, base: 0, calm: false };
+/** ohne Kurve (Hauptmenü, Tutorial, Rivalen-Rennen): Verkehr wie bisher */
+export const ohneKurve = () => FLACH;
+
 // Spurlage: kein Auto fährt exakt mittig. Versatz als Anteil des freien Platzes in der Spur ((Spurbreite − Fahrzeugbreite) / 2:
 // Kleinwagen 1,02 m, SUV 0,92 m, LKW 0,58 m). Gemessen: auf der Leitlinie sind es je Seite nur 25–40 cm bis zur Trefferfläche,
 // deshalb reichen die 5–20 cm der meisten Autos allein nicht – einzelne müssen spürbar näher an der Linie fahren.
@@ -99,14 +139,17 @@ export const SPURLAGE = {
 // Anteil Zweiergruppen, Tempo-Streuung (km/h), LKW-Anteil, Anteil besonderer Muster (versetzt, Slalom, Kolonne)
 export const GHOST = {
   curve: [
-    // schwerer (20.12.2026): Abstände ×0,8, Doppel +0,08, Stufen nach 70 % der Zeit (vorher 0/10/25/45/80/150 s, 1,35…0,42)
+    // Regel 2 (22.12.2026): Einstieg unverändert, danach schneller dichter und mehr zusammenhängende Folgen
+    // (Regel 1: Stufen bei 7/18/32/56/105 s, Abstände 0,78/0,59/0,46/0,38/0,34 s)
     [0,   1.08, 0.22, 8,  0.03, 0.12],
-    [7,   0.78, 0.38, 18, 0.06, 0.25],
-    [18,  0.59, 0.5,  28, 0.08, 0.35],
-    [32,  0.46, 0.6,  36, 0.1,  0.4],
-    [56,  0.38, 0.66, 42, 0.12, 0.44],
-    [105, 0.34, 0.7,  44, 0.12, 0.46],   // Obergrenze
+    [6,   0.70, 0.44, 18, 0.06, 0.28],
+    [14,  0.50, 0.58, 28, 0.08, 0.42],
+    [26,  0.385, 0.66, 36, 0.1,  0.5],
+    [46,  0.32, 0.72, 42, 0.12, 0.55],
+    [85,  0.30, 0.75, 44, 0.12, 0.58],   // Obergrenze
   ],
+  relRef: 78, relClamp: [0.92, 1.1],  // Abstände wachsen mit dem Begegnungstempo (m/s): schnelle Autos bekommen etwas mehr Zeit
+  gateStep: [0.85, 0.62],             // Torfolge: s zwischen zwei Toren (Einstieg … Obergrenze), freie Spur rückt je Tor höchstens eine weiter
   calmFrom: 50,             // ab hier ab und zu kurz durchatmen ... (vorher 40)
   calmEvery: [24, 34],      // ... alle 24–34 s ...
   calmLen: 3.5,             // ... für 3,5 s
@@ -119,11 +162,21 @@ export const GHOST = {
   latSpeed: 5.5,            // m/s quer (dein Auto schafft 14; die Tests prüfen mit 6 m/s und 0,35 s nach)
   react: 0.4,               // s, bevor du überhaupt lenkst
   extraKmh: 20,             // Reserve auf dein Tempo (Beschleunigen)
-  nitroKmh: 35,             // zusätzliche Reserve, wenn Nitro bereitliegt
+  nitroKmh: 35,             // zusätzliche Reserve für Nitro – immer gleich, damit der Verkehr nie von gekauften Kanistern abhängt
   marginX: 0.25,            // m Sicherheitsabstand seitlich ...
   marginZ: 0.8,             // ... und längs
   scoreFactor: 1,           // Punkte je Aktion: gemessen bringt der Modus je Minute ~2/3 der klassischen Punkte
                             // (keine Polizei, kein Rechts überholt/Windschatten, Kolonne nur knapp) – daher gleiche Werte
+};
+
+// Verfolgung: der Druck steigt mit der Dauer (Auslöser, Puffer, Punkte und die 30 s bleiben gleich)
+export const POLIZEI = {
+  rampFrom: 6, rampTo: 24,      // s: in dieser Zeit steigt der Druck von 0 auf 1
+  push: [0.85, 1.2],            // m/s schneller als du, wenn er dicht hinter dir ist
+  mid: [5, 5.8],                // ... mittlerer Abstand
+  react: [0.2, 0.16],           // s Reaktionszeit auf Hindernisse
+  secondFrom: 12000,            // m: ab hier von Anfang an zwei Wagen
+  joinAfter: 20, joinFrom: 4000,   // sonst kommt nach 20 s ein zweiter dazu, wenn du schon 4 km gefahren bist
 };
 
 export const CAMERA = {
@@ -197,6 +250,7 @@ export const KONTROLLVERLUST = {
   // Belohnung
   points: 1000, credits: 250, reactBonus: [[1.5, 500], [2.5, 250]],
   // Verkehr
+  grace: 1.1,                                // s Schutz nach dem Abfangen: Zeit für einen Spurwechsel
   freeAfter: 0.3, rebuild: 1,                // freier Fahrraum danach, dann Verkehr schrittweise zurück (s)
   aheadAccel: 5, pullAway: 4,                // weit vorausfahrende Autos: Beschleunigung (m/s²) und Vorsprung (m/s)
   brakeDecel: 5, brakeTo: 0.55,              // nachfolgende Autos: Bremsen (m/s²) bis auf diesen Anteil ihres Tempos

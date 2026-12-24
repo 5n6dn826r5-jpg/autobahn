@@ -9,14 +9,13 @@
 //   Reaktionszeit und Querbewegung noch durch alle Autos kommst, die dir bis dahin begegnen.
 //   Geht das nicht, kommt das Auto in eine andere Spur oder fällt weg.
 // - In derselben Spur holt ein schnelleres Auto nie ein langsameres ein, es gibt keine Spurwechsel.
-import { ROAD, GHOST, kmh } from './config.js?v=20261224004630';
-import { TRAFFIC_TYPES } from './cars.js?v=20261224004630';
-import { laneX } from './world.js?v=20261224004630';
+import { ROAD, GHOST, kmh } from './config.js?v=20261224111855';
+import { TRAFFIC_TYPES } from './cars.js?v=20261224111855';
+import { laneX } from './world.js?v=20261224111855';
 
 /** Geschwindigkeit in deiner Fahrtrichtung (Gegenverkehr negativ) */
 export const vfOf = (e) => (e.dir === -1 ? -e.speed : e.speed);
 
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
 
 // Wegsuche: feste Puffer, keine Speicheranforderungen pro Bild
@@ -46,6 +45,10 @@ export class GhostSpawner {
     this.reset(false);
   }
 
+  /** Zufall des Verkehrs: im 1v1 für beide derselbe Strom */
+  rnd() { return (this.tr.rnd || Math.random)(); }
+  pick(a) { return a[Math.floor(this.rnd() * a.length)]; }
+
   reset(run) {
     this.queue.length = 0;
     this.t = 0;                  // Fahrzeit dieser Runde (bestimmt die Schwierigkeit)
@@ -53,7 +56,7 @@ export class GhostSpawner {
     this.last = null;            // zuletzt gesetztes Auto
     this.carry = 0;              // Zeit von weggefallenen Autos, damit der Takt bleibt
     this.lastLane = -1;
-    this.calmAt = GHOST.calmFrom + lerp(GHOST.calmEvery[0], GHOST.calmEvery[1], Math.random()) * 0.4;
+    this.calmAt = GHOST.calmFrom + lerp(GHOST.calmEvery[0], GHOST.calmEvery[1], this.rnd()) * 0.4;
     this.stats = { spawned: 0, moved: 0, dropped: 0 };
   }
 
@@ -63,7 +66,7 @@ export class GhostSpawner {
     this.t = 0;
     this.run = true;
     this.carry = 0;
-    this.calmAt = GHOST.calmFrom + lerp(GHOST.calmEvery[0], GHOST.calmEvery[1], Math.random()) * 0.4;
+    this.calmAt = GHOST.calmFrom + lerp(GHOST.calmEvery[0], GHOST.calmEvery[1], this.rnd()) * 0.4;
     this.stats = { spawned: 0, moved: 0, dropped: 0 };
   }
 
@@ -81,50 +84,60 @@ export class GhostSpawner {
   get calm() { return this.t >= this.calmAt && this.t < this.calmAt + GHOST.calmLen; }
 
   speedFor(lane, truck, spread) {
-    if (truck) return kmh(GHOST.truckKmh + (Math.random() * 2 - 1) * 4);
-    return kmh(GHOST.laneKmh[lane] + (Math.random() * 2 - 1) * spread / 2);
+    if (truck) return kmh(GHOST.truckKmh + (this.rnd() * 2 - 1) * 4);
+    return kmh(GHOST.laneKmh[lane] + (this.rnd() * 2 - 1) * spread / 2);
   }
 
   /** nächstes Muster in die Warteschlange */
-  plan() {
+  plan(ps = 40) {
     const L = this.level(this.t);
     const calm = this.calm;
-    const gap = L.gap * (calm ? GHOST.calmFactor : 1) * (0.7 + Math.random() * 0.6);   // unregelmäßig, damit es verteilt wirkt
+    const rel = Math.max(GHOST.relClamp[0], Math.min(GHOST.relClamp[1], (ps + kmh(GHOST.laneKmh[1])) / GHOST.relRef));
+    const gap = L.gap * rel * (calm ? GHOST.calmFactor : 1) * (0.7 + this.rnd() * 0.6);   // unregelmäßig, damit es verteilt wirkt
     const lanes = [0, 1, 2];
-    const other = (l) => pick(lanes.filter((x) => x !== l));
+    const other = (l) => this.pick(lanes.filter((x) => x !== l));
     const single = () => {
       const w = lanes.map((l) => (l === this.lastLane ? 0.3 : 1));   // über alle Spuren verteilt
-      let x = Math.random() * w.reduce((s, v) => s + v, 0), l = 0;
+      let x = this.rnd() * w.reduce((s, v) => s + v, 0), l = 0;
       while (l < 2 && x > w[l]) { x -= w[l]; l++; }
       return l;
     };
     const car = (lane, o, truck = false) => ({ lane, o, truck, v: this.speedFor(lane, truck, L.spread) });
-    const r = Math.random();
+    const r = this.rnd();
     let items;
     if (calm) items = [car(single(), gap)];
-    else if (r < L.truck) items = [car(Math.random() < 0.7 ? 0 : 1, gap, true)];
+    else if (r < L.truck) items = [car(this.rnd() < 0.7 ? 0 : 1, gap, true)];
     else if (r < L.truck + L.special) {
-      const kind = Math.random();
-      if (kind < 0.4) {
+      const kind = this.rnd();
+      if (L.special > 0.3 && this.rnd() < 0.34) {
+        // Torfolge: zwei Spuren dicht, die Lücke rückt von Tor zu Tor eine Spur weiter
+        let free = single();
+        const n = 2 + (this.rnd() < L.special ? 1 : 0), k = Math.max(0, Math.min(1, (L.special - 0.3) / 0.28)), step = lerp(GHOST.gateStep[0], GHOST.gateStep[1], k);
+        items = [];
+        for (let g = 0; g < n; g++) {
+          lanes.filter((l) => l !== free).forEach((l, i) => items.push(car(l, i ? 0.17 : g ? step - 0.17 : gap)));
+          free = free === 1 ? (this.rnd() < 0.5 ? 0 : 2) : 1;
+        }
+      } else if (kind < 0.4) {
         // versetzt: zwei Spuren kurz nacheinander
         const a = single(), b = other(a);
-        items = [car(a, gap), car(b, 0.28 + Math.random() * 0.22)];
+        items = [car(a, gap), car(b, 0.28 + this.rnd() * 0.22)];
       } else if (kind < 0.75) {
         // Slalom: abwechselnd außen
-        const s = Math.random() < 0.5 ? 0 : 2;
+        const s = this.rnd() < 0.5 ? 0 : 2;
         const step = Math.max(0.62, L.gap * 0.85);
         items = [car(s, gap), car(2 - s, step), car(s, step)];
-        if (L.special > 0.3 && Math.random() < 0.5) items.push(car(2 - s, step));
+        if (L.special > 0.3 && this.rnd() < 0.5) items.push(car(2 - s, step));
       } else {
         // Kolonne: mehrere in einer Spur
         const l = single(), v = this.speedFor(l, false, L.spread);
-        items = [{ lane: l, o: gap, v, truck: false }, { lane: l, o: 0.42 + Math.random() * 0.15, v, truck: false }];
-        if (Math.random() < 0.5) items.push({ lane: l, o: 0.42 + Math.random() * 0.15, v, truck: false });
+        items = [{ lane: l, o: gap, v, truck: false }, { lane: l, o: 0.42 + this.rnd() * 0.15, v, truck: false }];
+        if (this.rnd() < 0.5) items.push({ lane: l, o: 0.42 + this.rnd() * 0.15, v, truck: false });
       }
-    } else if (Math.random() < L.two) {
+    } else if (this.rnd() < L.two) {
       // zwei nebeneinander: eine Lücke
       const free = single();
-      items = lanes.filter((l) => l !== free).map((l, i) => car(l, i === 0 ? gap : Math.random() * 0.14));   // leicht versetzt statt in Reihe
+      items = lanes.filter((l) => l !== free).map((l, i) => car(l, i === 0 ? gap : this.rnd() * 0.14));   // leicht versetzt statt in Reihe
     } else items = [car(single(), gap)];
     this.queue.push(...items);
   }
@@ -137,11 +150,13 @@ export class GhostSpawner {
 
   update(dt, ctx) {
     if (this.run) this.t += dt;
+    // nach jeder Erholung die nächste planen (vorher gab es je Fahrt nur eine)
+    if (this.t >= this.calmAt + GHOST.calmLen) this.calmAt += GHOST.calmLen + lerp(GHOST.calmEvery[0], GHOST.calmEvery[1], this.rnd());
     if (this.pause) return;
     const ps = ctx.playerSpeed;
     let guard = 0;
     while (guard++ < 6) {
-      if (!this.queue.length) this.plan();
+      if (!this.queue.length) this.plan(ps);
       const it = this.queue[0];
       const T = this.meetOf(this.last, ps) + it.o + this.carry;
       let d = (ps + it.v) * T;
@@ -155,8 +170,8 @@ export class GhostSpawner {
 
   /** Auto setzen, wenn es fair ist – sonst andere Spur probieren oder weglassen */
   place(it, d, ctx) {
-    const order = [it.lane, ...[0, 1, 2].filter((l) => l !== it.lane).sort(() => Math.random() - 0.5)];
-    const type = it.truck ? 'truck' : pick(TRAFFIC_TYPES);
+    const order = [it.lane, ...[0, 1, 2].filter((l) => l !== it.lane).sort(() => this.rnd() - 0.5)];
+    const type = it.truck ? 'truck' : this.pick(TRAFFIC_TYPES);
     const len = it.truck ? 16.6 : 4.9, wid = it.truck ? 2.6 : 1.95;   // größtes Auto dieser Art
     for (let i = 0; i < order.length; i++) {
       // ein LKW bleibt in den beiden linken Spuren, eine Kolonne in ihrer Spur
@@ -210,7 +225,7 @@ export class GhostSpawner {
 
   path(ctx, cand, relaxed) {
     const p = ctx.player;
-    const ps = ctx.playerSpeed + kmh(GHOST.extraKmh + (ctx.nitroReady ? GHOST.nitroKmh : 0));
+    const ps = ctx.playerSpeed + kmh(GHOST.extraKmh + GHOST.nitroKmh);
     const half = ROAD.lanes * ROAD.laneWidth / 2;
     const left = -half + p.wid / 2, right = half - p.wid / 2;
     const n = Math.min(MAX_CELLS, Math.floor((right - left) / CELL) + 1);

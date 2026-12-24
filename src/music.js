@@ -58,6 +58,7 @@ export class Music {
     this.volume = 0.6;
     this.step = 0;
     this.gains = {};
+    this.an = {};            // Spur gerade hörbar?
   }
 
   setVolume(v) { this.volume = v; if (this.out) this.out.gain.setTargetAtTime(v * 1.0, this.ctx.currentTime, 0.1); }
@@ -80,7 +81,7 @@ export class Music {
     this.lp.type = 'lowpass';
     this.lp.frequency.value = 2200;
     this.lp.Q.value = 0.6;
-    this.lp.connect(this.comp).connect(this.out).connect(ctx.destination);
+    this.lp.connect(this.comp).connect(this.out).connect(this.sound.out || ctx.destination);      // gemeinsamer Begrenzer mit den Geräuschen
     // Pumpen: alle Flächen, Bass und Synths laufen über diesen Gain, der bei jeder Bassdrum kurz wegtaucht
     this.duck = ctx.createGain();
     this.duck.connect(this.lp);
@@ -135,7 +136,9 @@ export class Music {
       // im Menü leiser Groove
       const vol = mode === 'menu' ? ({ kick: 0.55, bass: 0.6, hat: 0.5 }[k] || 1) : 1;
       g.gain.setTargetAtTime(on * vol, t, on ? 0.35 : 0.3);
+      this.an[k] = on > 0;
     }
+    this.an.alarm = chase && mode === 'run';
     this.gains.alarm.gain.setTargetAtTime(chase && mode === 'run' ? 1 : 0, t, 0.25);
     const cut = mode === 'crash' ? 450 : mode === 'menu' ? 1700 : 2400 + this.level * 7000 + (chase ? 1500 : 0);
     this.lp.frequency.setTargetAtTime(cut, t, mode === 'crash' ? 0.25 : 0.6);
@@ -149,7 +152,7 @@ export class Music {
     if (!ctx || ctx.state !== 'running') { if (ctx) this.next = ctx.currentTime + 0.1; return; }
     if (this.next < ctx.currentTime - 0.2) this.next = ctx.currentTime + 0.05;   // nach einer Pause nicht nachholen
     while (this.next < ctx.currentTime + 0.12) {
-      this.playStep(this.step, this.next);
+      if (this.volume > 0) this.playStep(this.step, this.next);      // Musik aus: der Takt läuft weiter, aber es entsteht kein Ton
       this.next += 60 / this.bpm() / 4;
       this.step++;
     }
@@ -161,21 +164,23 @@ export class Music {
     const lift = this.level > 0.85 ? 2 : 0;          // ganz spät: einen Ganzton höher
     const sd = 60 / this.bpm() / 4;
     const run = this.mode === 'run';
+    // Spuren, die gerade ausgeblendet sind, gar nicht erst berechnen
+    const an = (k) => this.an[k] !== false;
     // Fläche: zu Taktbeginn den Akkord
-    if (st === 0) for (const n of chord.tones) this.pad(n + lift - 12, t, sd * 16);
+    if (st === 0 && an('pad')) for (const n of chord.tones) this.pad(n + lift - 12, t, sd * 16);
     // Becken am Anfang jedes Abschnitts
     if (st === 0 && bar === 0 && run && this.level >= LAYERS.perc) this.cymbal(t);
     // Bassdrum auf jedem Schlag, dazu Pumpen
-    if (st % 4 === 0) { this.kick(t); this.pump(t, sd); }
+    if (st % 4 === 0 && an('kick')) { this.kick(t); this.pump(t, sd); }
     // Bass: im Menü und am Anfang Achtel zwischen den Schlägen, später rollende 16tel
     const rolling = run && this.level >= 0.3;
-    if (rolling) this.bass(chord.root + lift + ROLL[st], t, sd * 0.9);
+    if (!an('bass')) { /* stumm */ } else if (rolling) this.bass(chord.root + lift + ROLL[st], t, sd * 0.9);
     else if (st % 4 === 2) this.bass(chord.root + lift + 12, t, sd * 1.6);
     // Hi-Hat: offen zwischen den Schlägen, später alle 16tel
-    if (st % 4 === 2) this.hat('hat', t, 0.09, 0.07);
-    if (st % 2 === 1 || st % 4 === 0) this.hat('hat16', t, 0.025, 0.03);
+    if (st % 4 === 2 && an('hat')) this.hat('hat', t, 0.09, 0.07);
+    if ((st % 2 === 1 || st % 4 === 0) && an('hat16')) this.hat('hat16', t, 0.025, 0.03);
     // Klatscher/Snare auf 2 und 4
-    if (st === 4 || st === 12) this.clap(t);
+    if ((st === 4 || st === 12) && an('clap')) this.clap(t);
     // Wirbel und Rauschen im letzten Takt des Abschnitts
     if (bar === 7 && run) {
       if (this.level >= LAYERS.riser) {
@@ -188,18 +193,18 @@ export class Music {
     // Arpeggio: Akkordtöne auf und ab über zwei Oktaven
     const arpNotes = [...chord.tones, chord.tones[0] + 12, chord.tones[1] + 12, chord.tones[2] + 12];
     const n = arpNotes[[0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 2, 3, 4, 5, 4, 3][st]] + lift;
-    this.tone('arp', 'square', mtof(n), t, sd * 0.7, 0.04, 3000);
-    if (st % 2 === 0) this.tone('arpSoft', 'triangle', mtof(n), t, sd * 1.6, 0.05, 1800);
+    if (an('arp')) this.tone('arp', 'square', mtof(n), t, sd * 0.7, 0.04, 3000);
+    if (st % 2 === 0 && an('arpSoft')) this.tone('arpSoft', 'triangle', mtof(n), t, sd * 1.6, 0.05, 1800);
     // Power-Akkorde (Grundton, Quinte, Oktave), verzerrt
-    if (STABS.has(st)) {
+    if (STABS.has(st) && an('stab')) {
       const r = chord.root + 24 + lift;
       for (const m of [r, r + 7, r + 12]) this.tone('stab', 'sawtooth', mtof(m), t, sd * (st === 0 ? 1.8 : 1.2), 0.035, 2600);
     }
     // Melodie
     const m = LEAD[bar][st];
-    if (m >= 0) this.tone('lead', 'sawtooth', mtof(64 + m + lift), t, sd * 1.7, 0.05, 3400, true);
+    if (m >= 0 && an('lead')) this.tone('lead', 'sawtooth', mtof(64 + m + lift), t, sd * 1.7, 0.05, 3400, true);
     // Verfolgung: drängende Halbton-Stöße wie ein Alarm
-    if (st % 4 === 0 || st % 4 === 3) this.tone('alarm', 'square', mtof(chord.root + 36 + (st % 8 < 4 ? 1 : 0)), t, sd * 0.6, 0.045, 2600);
+    if ((st % 4 === 0 || st % 4 === 3) && an('alarm')) this.tone('alarm', 'square', mtof(chord.root + 36 + (st % 8 < 4 ? 1 : 0)), t, sd * 0.6, 0.045, 2600);
   }
 
   // Sidechain: Bass, Flächen und Synths tauchen bei jeder Bassdrum kurz weg

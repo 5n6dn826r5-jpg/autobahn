@@ -24,7 +24,7 @@ create index if not exists autobahn_players_week on public.autobahn_players (wee
 alter table public.autobahn_players enable row level security;
 drop policy if exists "autobahn lesen" on public.autobahn_players;
 create policy "autobahn lesen" on public.autobahn_players for select to anon, authenticated using (true);
-grant select on public.autobahn_players to anon, authenticated;
+-- (welche Spalten lesbar sind, steht unten beim Fahrerprofil)
 
 -- Profil anlegen oder ändern
 create or replace function public.autobahn_profile(p_player uuid, p_name text, p_avatar text, p_car text, p_stats jsonb)
@@ -89,8 +89,14 @@ create unique index if not exists autobahn_players_driver on public.autobahn_pla
 -- (die Funktionen unten prüfen bis 40 Zeichen)
 
 -- öffentlich lesbar bleiben nur unkritische Spalten; die interne Spieler-ID und der Hash nicht mehr
-revoke select on public.autobahn_players from anon, authenticated;
-grant select (name, avatar, plate, car, best, best_km, week, week_best, week_km, stats, updated_at, driver_id) on public.autobahn_players to anon, authenticated;
+revoke all on public.autobahn_players from anon, authenticated;
+grant select (name, avatar, car, best, best_km, week, week_best, week_km, stats, updated_at, driver_id) on public.autobahn_players to anon, authenticated;
+-- Das Kennzeichen ist nur lesbar, solange es autobahn_plate_free (supabase-showroom.sql) nicht gibt. Danach bleibt es privat, auch wenn dieses Skript erneut läuft.
+do $$ begin
+  if to_regprocedure('public.autobahn_plate_free(text,text)') is null then
+    execute 'grant select (plate) on public.autobahn_players to anon, authenticated';
+  end if;
+end $$;
 
 -- Token prüfen: beim ersten Aufruf wird der Token an das Profil gebunden, danach muss er stimmen
 create or replace function public.autobahn_auth(p_player uuid, p_secret text)
@@ -175,10 +181,12 @@ grant select, insert, update on public.autobahn_codes to service_role;
 grant select on public.autobahn_redemptions to service_role;
 
 -- Einlösen: atomar (Zeilensperre), Server entscheidet über die Belohnung. Ergebnis:
---   {ok:true, tx, rewards} · {ok:false, reason: auth|rate|unknown|used|expired|disabled|other|owned}
+--   {ok:true, tx, rewards} · {ok:false, reason: auth|rate|unknown|used|expired|disabled|other|owned|konto|server}
+-- Diese Funktion steht wortgleich in supabase.sql, supabase-unlockall.sql und supabase-codes-diamanten.sql (Prüfung:
+-- tests/server-sql.test.mjs). So ist die Reihenfolge egal, und ein erneut ausgeführtes Skript verbraucht nie einen Code, ohne die Diamanten zu buchen.
 create or replace function public.autobahn_redeem2(p_player uuid, p_secret text, p_code text, p_owned text[])
 returns jsonb language plpgsql security definer set search_path = public as $$
-declare c autobahn_codes; d text; norm text; t uuid; fails int;
+declare c autobahn_codes; d text; norm text; t uuid; fails int; rw jsonb; newcars jsonb; dia int; uid uuid := auth.uid(); b jsonb;
 begin
   if not autobahn_auth(p_player, p_secret) then return jsonb_build_object('ok', false, 'reason', 'auth'); end if;
   select count(*) into fails from autobahn_code_fails where player = p_player and at > now() - interval '10 minutes';
@@ -203,13 +211,36 @@ begin
   if c.per_player and exists (select 1 from autobahn_redemptions where code_id = c.id and player = p_player) then
     return jsonb_build_object('ok', false, 'reason', 'used');
   end if;
-  -- Fahrzeug schon im Besitz: Code bleibt unverbraucht (keine automatische Umwandlung in Credits)
-  if exists (select 1 from jsonb_array_elements_text(coalesce(c.rewards -> 'cars', '[]'::jsonb)) k where k = any(coalesce(p_owned, '{}'))) then
+  rw := c.rewards;
+  if coalesce((c.rewards ->> 'skip_owned')::boolean, false) then
+    -- Unlock all: nur fehlende Fahrzeuge vergeben
+    newcars := coalesce((select jsonb_agg(k) from jsonb_array_elements_text(coalesce(c.rewards -> 'cars', '[]'::jsonb)) k
+                         where not (k = any(coalesce(p_owned, '{}')))), '[]'::jsonb);
+    rw := jsonb_set(c.rewards - 'skip_owned', '{cars}', newcars);
+  elsif exists (select 1 from jsonb_array_elements_text(coalesce(c.rewards -> 'cars', '[]'::jsonb)) k where k = any(coalesce(p_owned, '{}'))) then
+    -- Fahrzeug schon im Besitz: Code bleibt unverbraucht (keine automatische Umwandlung in Credits)
     return jsonb_build_object('ok', false, 'reason', 'owned');
   end if;
-  insert into autobahn_redemptions (code_id, player, rewards) values (c.id, p_player, c.rewards) returning tx into t;
+  -- Diamanten nur mit Anmeldung; je Konto höchstens einmal je Code (sonst ginge es über mehrere Fahrerprofile)
+  dia := greatest(0, coalesce((rw ->> 'diamonds')::int, 0));
+  if dia > 0 then
+    -- Diamanten-Guthaben (supabase-shop.sql) noch nicht eingespielt: nichts verbrauchen, der Code bleibt gültig
+    if to_regprocedure('public.autobahn_wallet_book(uuid,integer,text,text,uuid,jsonb,integer)') is null then
+      return jsonb_build_object('ok', false, 'reason', 'server');
+    end if;
+    if uid is null then return jsonb_build_object('ok', false, 'reason', 'konto'); end if;
+    if c.per_player and exists (select 1 from autobahn_ledger where user_id = uid and kind = 'code' and ref = c.id::text) then
+      return jsonb_build_object('ok', false, 'reason', 'used');
+    end if;
+  end if;
+  t := gen_random_uuid();
+  insert into autobahn_redemptions (tx, code_id, player, rewards) values (t, c.id, p_player, rw);
   update autobahn_codes set redemptions = redemptions + 1 where id = c.id;
-  return jsonb_build_object('ok', true, 'tx', t, 'rewards', c.rewards);
+  if dia > 0 then
+    b := autobahn_wallet_book(uid, dia, 'code', c.id::text, t, jsonb_build_object('player', p_player, 'tx', t));
+    return jsonb_build_object('ok', true, 'tx', t, 'rewards', rw, 'diamonds', (b ->> 'diamonds')::int);
+  end if;
+  return jsonb_build_object('ok', true, 'tx', t, 'rewards', rw);
 end $$;
 
 -- Wiederherstellung: alle Einlösungen dieses Spielers (das Spiel schreibt nur fehlende Transaktionen gut)

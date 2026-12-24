@@ -53,6 +53,8 @@ begin
   end if;
   if target is null then return jsonb_build_object('ok', false, 'err', 'unbekannt'); end if;
   if target = p_player then return jsonb_build_object('ok', false, 'err', 'selbst'); end if;
+  -- beide fragen im selben Moment an: nacheinander abarbeiten, sonst entstehen zwei offene Anfragen
+  perform pg_advisory_xact_lock(hashtext(least(p_player::text, target::text) || greatest(p_player::text, target::text)));
   if exists (select 1 from autobahn_friends where (a = p_player and b = target) or (a = target and b = p_player and status = 'accepted')) then
     return jsonb_build_object('ok', false, 'err', 'schon');
   end if;
@@ -76,6 +78,9 @@ begin
   if o is null then return false; end if;
   if p_action = 'accept' then
     update autobahn_friends set status = 'accepted' where a = o and b = p_player and status = 'pending';
+    if not found then return false; end if;
+    delete from autobahn_friends where a = p_player and b = o;      -- eigene Anfrage an denselben Spieler ist damit erledigt
+    return true;
   elsif p_action in ('decline', 'remove') then
     delete from autobahn_friends where (a = o and b = p_player) or (a = p_player and b = o);
   else return false; end if;

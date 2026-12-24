@@ -45,7 +45,7 @@ zweimal migriert, nichts verloren, fremde Felder bleiben, unlesbarer Stand wird 
   Messung ohne Verkehr mit echter Beschleunigung: 84,10 s (Tokyo Bay), 84,76 s (Alpenpass) bei 30/60/144 Bildern
   gleich. Hinweis: Das Tempo läuft automatisch; Zeiten unterscheiden sich vor allem durch Berührungen.
 - Meisterschaft: Stufen bei 0, 10, 30, 60, 120, 200, 300, 450, 650, 1000 km je Auto.
-- Bodykit-Preise: Lippe 2.500, Schweller 3.000, Flügel 4.000, Widebody 8.000 Münzen.
+- Bodykit-Preise: `KIT_PREIS` in `src/preise.js`.
 - Erfolge: Schwellen aus `Konzept/Erfolge.json` (Version 1).
 
 ## Datenbank (nur Testumgebung)

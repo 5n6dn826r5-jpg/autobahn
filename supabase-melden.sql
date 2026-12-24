@@ -1,4 +1,4 @@
--- HIGHWAY OVERDOSE: Spieler melden (Apple-Regel 1.2). VORBEREITET, NOCH NICHT AUSGEFÜHRT.
+-- HIGHWAY OVERDOSE: Spieler melden (Apple-Regel 1.2). Laut docs/SHOP.md seit 19.12.2026 im echten Projekt.
 -- Kann gefahrlos erneut ausgeführt werden. Setzt supabase.sql voraus (autobahn_players, autobahn_auth).
 -- Blockieren läuft nur auf dem Gerät (Spielstand: save.blocked) und braucht keinen Server.
 -- Meldungen ansehen (SQL-Editor):  select * from autobahn_reports where status = 'offen' order by created_at;
@@ -18,6 +18,8 @@ create table if not exists public.autobahn_reports (
 create index if not exists autobahn_reports_open on public.autobahn_reports (status, created_at);
 alter table public.autobahn_reports enable row level security;
 revoke all on public.autobahn_reports from anon, authenticated;
+revoke all on sequence public.autobahn_reports_id_seq from anon, authenticated;
+grant usage on sequence public.autobahn_reports_id_seq to service_role;
 grant select, insert, update, delete on public.autobahn_reports to service_role;
 
 -- Melden: höchstens 20 Meldungen am Tag je Spieler, dieselbe Person höchstens einmal am Tag

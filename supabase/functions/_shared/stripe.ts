@@ -6,7 +6,10 @@ const WAIVER = {
   en: 'I agree that the diamonds are added to my game account immediately and understand that I thereby lose my right of withdrawal.',
 };
 
-/** POST { item, lang } → { url, order } – legt die Bestellung an und öffnet Stripe Checkout */
+/** POST { item, lang, amount_cents } → { url, order } – legt die Bestellung an und öffnet Stripe Checkout.
+ *  amount_cents = Betrag in Cent, den der Käufer auf der Seite gesehen und bestätigt hat. Hat sich der Preis geändert, kommt
+ *  409 { err: 'changed', amount_cents } zurück: neuen Betrag anzeigen und erneut bestätigen lassen. Ohne Angabe (ältere Website)
+ *  gilt der Katalogpreis wie bisher. Abgerechnet wird in jedem Fall nur der Betrag aus der Datenbank. */
 export async function checkout(req: Request, d: Deps): Promise<Response> {
   const cors = corsHeaders(req, d);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
@@ -19,7 +22,9 @@ export async function checkout(req: Request, d: Deps): Promise<Response> {
   let body: any = {};
   try { body = await req.json(); } catch { /* leer */ }
   const lang = body.lang === 'en' ? 'en' : 'de';
-  const o = await rpc(d, 'autobahn_order_create_web', [user.id, String(body.item ?? ''), test]);
+  const seen = body.amount_cents ?? null;
+  if (seen !== null && !(Number.isInteger(seen) && seen > 0 && seen < 1_000_000)) return json({ ok: false, err: 'input' }, 400, cors);
+  const o = await rpc(d, 'autobahn_order_create_web', [user.id, String(body.item ?? ''), test, seen]);
   if (!o.ok) return json(o, 409, cors);
   const site = (d.env('SHOP_SITE_URL') ?? 'https://highwayoverdose.com').replace(/\/$/, '');
   const page = lang === 'en' ? 'shop-en.html' : 'shop.html';
@@ -87,10 +92,14 @@ export async function webhook(req: Request, d: Deps): Promise<Response> {
     case 'charge.refunded':
       // nur vollständige Erstattung bucht die Diamanten zurück; Teilerstattungen werden von Hand entschieden (Stripe-Dashboard)
       r = o.refunded ? await rpc(d, 'autobahn_order_reverse', ['stripe', o.payment_intent, 'Rückerstattung', null]) : { ok: true, partial: true };
+      // eigene Bestellung, aber die Zahlung ist noch nicht gebucht (Meldungen kommen nicht immer der Reihe nach): Stripe soll es erneut senden
+      if (!r.ok && r.err === 'unknown' && o.metadata?.order) return json(r, 409);
       break;
     case 'charge.dispute.created':
       r = await rpc(d, 'autobahn_order_reverse', ['stripe', o.payment_intent, 'Rückbuchung (Zahlungsanfechtung)', null]);
       break;
   }
+  // bezahlt, aber nicht gebucht (Betrag, Modus oder Bestellung passt nicht): im Funktionsprotokoll sichtbar machen, ohne persönliche Daten
+  if (r && r.ok === false) console.error('Stripe-Ereignis nicht gebucht:', ev.type, r.err, o.metadata?.order ?? o.id);
   return json(r);
 }

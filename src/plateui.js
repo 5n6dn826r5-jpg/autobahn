@@ -2,7 +2,7 @@
 // Live-Vorschau vorn/hinten und am Auto, Zufall, Zurücksetzen, Abbrechen, Übernehmen.
 // Es erscheinen nur die Felder, die das gewählte Land wirklich braucht.
 import { loadIndex, indexSync, countryOf, loadProfile, fieldsOf, optionsOf, validate, randomOf, whenReady,
-  drawPlateSide, normalizePlate, plateKey, fixLegacy, charset } from './platecore.js?v=20261224004630';
+  drawPlateSide, normalizePlate, plateKey, fixLegacy, charset } from './platecore.js?v=20261224111855';
 
 const CT = [['', 'Alle'], ['EU', 'Europa'], ['AS', 'Asien'], ['AF', 'Afrika'], ['NA', 'Nordamerika'], ['SA', 'Südamerika'], ['OC', 'Ozeanien']];
 const UIKEY = 'highway.plates.ui';      // zuletzt verwendet und Favoriten (eigener Schlüssel, alte Spielstände bleiben unberührt)
@@ -16,7 +16,7 @@ export function plateBody(h) {
   return `<div class="scroll plateform pw">
       <div class="pviews"><canvas id="pvcan" width="1024" height="420" aria-label="Vorschau Kennzeichen"></canvas>
         <div class="chips pside"><button data-side="rear" class="on">Heck</button><button data-side="front">Vorne</button></div></div>
-      <button class="pcountry" id="pcountry" aria-label="Land wählen"><img alt="" id="pcflag"><span><b id="pcname">…</b><small id="pcsub"></small></span><i aria-hidden="true">▸</i></button>
+      <button class="pcountry" id="pcountry" aria-label="Land wählen"><img alt="" id="pcflag"><span><b id="pcname">…</b><small id="pcsub"></small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></i></button>
       <div id="pfields"></div>
       <div id="pformats"></div>
       <p class="err" id="perr" role="alert"></p>
@@ -50,7 +50,7 @@ export function bindPlateEditor(h) {
     $('#pcname').textContent = c ? c.de : iso;
     $('#pcsub').textContent = c ? [c.vc && `Kennung ${c.vc}`, `ISO ${c.iso}`].filter(Boolean).join(' · ') + (c.uses ? ` · Kennzeichen von ${countryOf(c.uses)?.de || c.uses}` : '') : '';
     $('#pcflag').src = new URL(`../${flag(iso)}`, import.meta.url).href;
-    try { prof = await loadProfile(real); } catch { $('#perr').textContent = 'Dieses Land ist noch in Arbeit.'; return; }
+    try { prof = await loadProfile(real); } catch { $('#perr').textContent = 'Das Kennzeichen lässt sich gerade nicht laden. Prüfe deine Verbindung.'; return; }
     if (keep) setP(fixLegacy(prof, keep));
     else setP(drafts.get(real) || (saved.iso === real ? fixLegacy(prof, saved) : randomOf(prof)));
     renderFields(); renderFormats(); update();
@@ -182,7 +182,7 @@ export function bindPlateEditor(h) {
       if (id !== freeReq) return;
       const was = taken;
       taken = free === false;
-      $('#pfree').textContent = free === null ? 'Offline: Ob das Kennzeichen frei ist, wird beim Speichern geprüft.' : taken ? 'Dieses Kennzeichen hat schon jemand.' : 'Frei ✓';
+      $('#pfree').textContent = free === null ? 'Offline: Ob das Kennzeichen frei ist, wird beim Speichern geprüft.' : taken ? 'Dieses Kennzeichen hat schon jemand.' : 'Dieses Kennzeichen ist frei.';
       if (was !== taken) update();
     }, 450);
   }
@@ -223,7 +223,7 @@ export function bindPlateEditor(h) {
       const ok = !!(real && real.profile && !c.none);
       return `<li><button class="crow${ok ? '' : ' off'}" data-iso="${c.iso}" ${ok ? '' : 'aria-disabled="true"'}>
         <img loading="lazy" alt="" src="${new URL(`../${flag(c.iso)}`, import.meta.url).href}"><span><b>${c.de}</b><small>${[c.vc, c.iso].filter(Boolean).join(' · ')}${c.none ? ' · keine Pkw-Kennzeichen' : !ok ? ' · in Arbeit' : c.uses ? ` · wie ${real.de}` : ''}</small></span>
-        </button><button class="cfav${st.fav.includes(c.iso) ? ' on' : ''}" data-fav="${c.iso}" aria-label="Favorit">★</button></li>`;
+        </button><button class="cfav${st.fav.includes(c.iso) ? ' on' : ''}" data-fav="${c.iso}" aria-label="Favorit: ${c.de}" aria-pressed="${st.fav.includes(c.iso)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></button></li>`;
     };
     const list = () => {
       const st = uiState();

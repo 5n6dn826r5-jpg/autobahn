@@ -1,14 +1,16 @@
 // HIGHWAY OVERDOSE – Karriere: Münzen (CR), Fahrzeugliste mit Kilometer-Freischaltung, Platzhalter und Sonderaufgaben.
-// Alle Preise und Belohnungen stehen hier an einer Stelle.
+// Belohnungen und Freischaltungen stehen hier, alle Kaufpreise in preise.js.
 //
 // Spielbar ist nur, was in garage.js als Spielerauto mit Modell eingebaut ist (CARS, model: true).
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Münzen
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261224004630';
-import { CARS } from './garage.js?v=20261224004630';
-import { writeSave } from './save.js?v=20261224004630';
-import { spend } from './coins.js?v=20261224004630';
+import { vehicleInfo, fullName } from './marken.js?v=20261224111855';
+import { CARS } from './garage.js?v=20261224111855';
+import { writeSave, alteRekorde } from './save.js?v=20261224111855';
+import { AUTO_PREIS } from './preise.js?v=20261224111855';
+import { zahle } from './kauf.js?v=20261224111855';
+import { merkeFahrt } from './coins.js?v=20261224111855';
 
 /** Belohnungen in Münzen */
 export const CR = {
@@ -28,39 +30,39 @@ export const CR = {
 
 /** Bezeichnungen für die Auswertung */
 export const CR_LABELS = {
-  strecke: 'Strecke', knapp: 'Knapp vorbei', haarscharf: 'Sehr knapp vorbei', luecke: 'Durch die Lücke', slalom: 'Slalom',
+  strecke: 'Strecke', knapp: 'Knapp vorbei', haarscharf: 'Haarscharf vorbei', luecke: 'Durch die Lücke', slalom: 'Slalom',
   serie: 'Serie', nitro: 'Nitro-Manöver', ausfahrt: 'Ausfahrten', geister5km: 'Geisterfahrer 5 km', kontrolle: 'Kontrolle zurückgewonnen',
 };
 
 // Reihenfolge der Garage. Vorhandene Spielerautos behalten ihre IDs (golf, mx5, e60, …).
-// [ID, km, Preis]: km = ab welcher Gesamtstrecke der Kauf freigeschaltet wird, Preis in CR. Namen und Marken: marken.js
+// [ID, km]: km = ab welcher Gesamtstrecke der Kauf freigeschaltet wird. Preise: preise.js, Namen und Marken: marken.js
 const REGULAR = [
-  ['golf', 0, 0],
-  ['mx5', 0, 1000],                         // vorhanden, steht nicht in der neuen Liste: Preis wie bisher
-  ['rs3', 10, 12000],
-  ['m3e46csl', 20, 20000],
-  ['c63w204', 35, 35000],
-  ['supra', 45, 45000],
-  ['r34', 60, 60000],
-  ['cls63', 75, 75000],
-  ['e60', 100, 100000],
-  ['hellcat', 125, 105000],
-  ['m4f82', 150, 110000],
-  ['rs6', 175, 125000],
-  ['gtr', 200, 140000],
-  ['m3', 230, 150000],
-  ['g63', 260, 155000],
-  ['panamera', 300, 165000],
-  ['m5f90', 350, 185000],
-  ['gt63', 400, 205000],
-  ['c8', 450, 210000],
-  ['urus', 500, 225000],
-  ['r8', 575, 245000],
-  ['gt3rs', 650, 280000],
-  ['f812', 750, 330000],
-  ['aventador', 850, 400000],
-  ['chiron', 1000, 570000],
-  ['jesko', 1250, 750000],
+  ['golf', 0],
+  ['mx5', 0],
+  ['rs3', 10],
+  ['m3e46csl', 20],
+  ['c63w204', 35],
+  ['supra', 45],
+  ['r34', 60],
+  ['cls63', 75],
+  ['e60', 100],
+  ['hellcat', 125],
+  ['m4f82', 150],
+  ['rs6', 175],
+  ['gtr', 200],
+  ['m3', 230],
+  ['g63', 260],
+  ['panamera', 300],
+  ['m5f90', 350],
+  ['gt63', 400],
+  ['c8', 450],
+  ['urus', 500],
+  ['r8', 575],
+  ['gt3rs', 650],
+  ['f812', 750],
+  ['aventador', 850],
+  ['chiron', 1000],
+  ['jesko', 1250],
 ];
 
 // Sonderfahrzeuge: dauerhaft, ohne Zeitlimit. value(c) = Fortschritt aus save.career, goal = Ziel.
@@ -84,11 +86,12 @@ const MODEL = new Map(CARS.filter((c) => c.model).map((c) => [c.key, c]));
 export const PASS_CARS = { gryaris: [5, 'f'], s15: [5, 'p'], m1e26: [10, 'p'], m2g87: [18, 'f'], slsblack: [18, 'p'], rsq8: [25, 'f'], f40: [25, 'p'], mcl750: [30, 'p'], sf90: [40, 'p'], revuelto: [50, 'p'] };
 
 export const VEHICLES = [
-  ...REGULAR.map(([key, km, price]) => ({ key, km, price, special: null })),
+  ...REGULAR.map(([key, km]) => ({ key, km, price: AUTO_PREIS[key], special: null })),
   ...Object.entries(PASS_CARS).map(([key, [tier, track]]) => ({ key, km: 0, price: 0, special: null, pass: { tier, track } })),
   ...SPECIAL.map((s) => ({ key: s.key, km: 0, price: 0, special: s })),
 ];
-for (const c of CARS) if (!VEHICLES.some((v) => v.key === c.key)) VEHICLES.push({ key: c.key, km: 0, price: c.price, special: null });
+// ein eingebautes Auto ohne Listenplatz wäre ohne Preis kaufbar: nie anbieten, sondern melden
+for (const c of CARS) if (!VEHICLES.some((v) => v.key === c.key)) console.error(`Auto ohne Listenplatz: ${c.key}`);
 for (const v of VEHICLES) {
   Object.assign(v, vehicleInfo(v.key));      // name, brand, brandName, model, logo, logoSmall, perf, perfLogo, perfName
   v.car = MODEL.get(v.key) || null;          // Spielerauto mit Modell
@@ -100,7 +103,8 @@ export const isPlayable = (key) => !!(vehicle(key) || {}).playable;
 /** leere Karriere (auch für alte Spielstände; Startwerte aus der vorhandenen Statistik) */
 export function freshCareer(save) {
   const st = (save && save.stats) || {};
-  const runs = [...((save && save.runs) || []), ...(((save && save.modes && save.modes.geister) || {}).runs || [])];
+  const runs = [...((save && save.runs) || []), ...(((save && save.modes && save.modes.geister) || {}).runs || []),
+    ...(save && save.rekordeAlt ? [...alteRekorde(save, 'klassisch'), ...alteRekorde(save, 'geister')].flatMap((a) => a.runs || []) : [])];
   return {
     meters: Number(st.meters) || 0,              // Gesamtstrecke beider Modi (zählt die Freischaltungen)
     carMeters: {},                               // Strecke je Auto
@@ -122,7 +126,9 @@ export function migrateCareer(c, save) {
   const f = freshCareer(save);
   if (!c || typeof c !== 'object') return f;
   const num = (v, d) => (Number.isFinite(v) && v >= 0 ? v : d);
+  const fremd = Object.fromEntries(Object.entries(c).filter(([k, v]) => !(k in f) && k !== '__proto__' && v !== undefined));   // Felder neuerer Versionen
   return {
+    ...fremd,
     meters: num(c.meters, f.meters),
     carMeters: c.carMeters && typeof c.carMeters === 'object' ? Object.fromEntries(Object.entries(c.carMeters).filter(([, v]) => Number.isFinite(v))) : {},
     runs1km: num(c.runs1km, 0),
@@ -140,12 +146,14 @@ export function migrateCareer(c, save) {
   };
 }
 
-/** beim Start: Besitz aufräumen (Platzhalter nie im Besitz), Auswahl nur spielbar und im Besitz */
+/** beim Start: nur spielbare Autos in der Garage. Dieser Version unbekannte (Stand einer neueren Version) wandern nach cars.fremd
+ *  und kommen zurück, sobald es sie hier gibt. Auswahl nur spielbar und im Besitz */
 export function initCareer(save) {
-  const owned = [...new Set(save.cars.owned.filter((k) => isPlayable(k)))];
+  const alle = [...new Set([...save.cars.owned, ...(save.cars.fremd || [])])];
+  const owned = alle.filter((k) => isPlayable(k)), fremd = alle.filter((k) => !isPlayable(k));
   if (!owned.includes('golf')) owned.unshift('golf');
-  let changed = owned.length !== save.cars.owned.length;
-  save.cars.owned = owned;
+  let changed = owned.length !== save.cars.owned.length || fremd.length !== (save.cars.fremd || []).length;
+  save.cars.owned = owned; save.cars.fremd = fremd;
   if (!owned.includes(save.cars.selected)) { save.cars.selected = 'golf'; changed = true; }
   if (changed) writeSave(save);
 }
@@ -176,14 +184,16 @@ export function carState(save, key) {
   return { v, owned, selected, kmDone, kmNeed, kmOk, kmLeft: Math.max(0, kmNeed - kmDone), missingCr, prog, status };
 }
 
-/** Kauf (erst nach Bestätigung aufrufen). Platzhalter und nicht freigeschaltete Autos: nichts passiert. */
-export function buyCar(save, key) {
+/** Kauf (erst nach Bestätigung aufrufen; gezeigt = bestätigter Preis). Platzhalter und nicht freigeschaltete Autos: nichts passiert.
+ *  Ergebnis wie zahle() in kauf.js: { ok } oder { ok: false, err } */
+export function buyCar(save, key, gezeigt) {
   const s = carState(save, key);
-  if (!s.v.playable || s.owned || s.v.special || s.v.pass || !s.kmOk || save.coins < s.v.price) return false;
-  spend(save, s.v.price, `car:${key}`); save.stats.coinsSpent = (save.stats.coinsSpent || 0) + s.v.price;
+  if (!s.v.playable || s.owned || s.v.special || s.v.pass || !s.kmOk) return { ok: false, err: 'gesperrt' };
+  const r = zahle(save, `car:${key}`, gezeigt);
+  if (!r.ok) return r;
   save.cars.owned.push(key);
   writeSave(save);
-  return true;
+  return r;
 }
 
 /** Auswählen: nur spielbare Autos im Besitz */
@@ -235,6 +245,9 @@ export class RunCredits {
     this.slalom = [];        // letzte knappe Manöver { t, side }
     this.streak = 0; this.lastT = -99;
     this.nitroN = 0;
+    this.booked = 0;         // schon an den Server gebucht (main.js flushRunCoins)
+    this.boost = false;      // Battle-Pass-Münzboost dieser Fahrt
+    this.runT = 0; this.uhr = 0;
     this.near = 0;           // knappe Manöver dieser Runde (Aufgaben, Sonderfahrzeug)
     this.exits = 0; this.cities = new Set();
     this.dirty = false;
@@ -247,10 +260,15 @@ export class RunCredits {
     this.total += cr;
     this.save.coins += cr;
     this.dirty = true;
+    // noch nicht gebucht: im Spielstand vormerken, damit beim Beenden der App nichts verloren geht (coins.js)
+    merkeFahrt(this.save, this.total - this.booked, { t: this.runT, b: this.boost, x: this.boost ? this.total : 0 });
   }
 
-  /** Strecke dieser Runde (m) */
-  distance(meters) {
+  /** Strecke dieser Runde (m); t: Fahrzeit (s), sonst selbst gemessen */
+  distance(meters, t) {
+    const jetzt = performance.now();
+    this.runT = Number.isFinite(t) ? t : this.runT + (this.uhr ? Math.min(0.25, (jetzt - this.uhr) / 1000) : 0);
+    this.uhr = jetzt;
     const u = Math.floor(meters / 100);
     while (this.units < u) { this.units++; this.pay('strecke', CR.per100m); }
     if (this.ghost) {

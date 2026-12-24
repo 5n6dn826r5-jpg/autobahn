@@ -51,7 +51,21 @@ returns boolean language sql stable security definer set search_path = public as
   select exists (select 1 from autobahn_friends where status = 'accepted' and ((a = p and b = o) or (a = o and b = p)))
 $$;
 
--- Bestzeit melden: plausible Zeit, fünf streng steigende Zwischenzeiten, jedes Tor vor Ablauf der Uhr (40 s + 12 s je Tor)
+-- Freundschaft beendet: gegenseitige Freigaben löschen (sonst leben sie bei einer neuen Freundschaft ungefragt wieder auf)
+create or replace function public.autobahn_share_weg()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if not autobahn_is_friend(old.a, old.b) then
+    delete from autobahn_ghost_share s using autobahn_ghosts g
+      where g.id = s.ghost and ((g.owner = old.a and s.viewer = old.b) or (g.owner = old.b and s.viewer = old.a));
+  end if;
+  return null;
+end $$;
+revoke all on function public.autobahn_share_weg() from public, anon, authenticated;
+drop trigger if exists autobahn_share_weg on public.autobahn_friends;
+create trigger autobahn_share_weg after delete on public.autobahn_friends for each row execute function public.autobahn_share_weg();
+
+-- Bestzeit melden: plausible Zeit, fünf streng steigende Zwischenzeiten, jedes Tor vor Ablauf der Uhr (32 s + 14 s je Tor, Regelversion 1: 40 s + 12 s; wie TT in src/timetrial.js)
 create or replace function public.autobahn_tt_submit(p_player uuid, p_secret text, p_key text, p_time_ms integer, p_splits integer[])
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare i int; prev int := 0; cur int;
@@ -61,7 +75,7 @@ begin
   if p_time_ms is null or p_time_ms < 20000 or p_time_ms > 88000 then return jsonb_build_object('ok', false, 'err', 'zeit'); end if;
   if p_splits is null or array_length(p_splits, 1) <> 5 then return jsonb_build_object('ok', false, 'err', 'splits'); end if;
   for i in 1..5 loop
-    if p_splits[i] is null or p_splits[i] <= prev or p_splits[i] > 40000 + 12000 * (i - 1) then return jsonb_build_object('ok', false, 'err', 'splits'); end if;
+    if p_splits[i] is null or p_splits[i] <= prev or p_splits[i] > (case when p_key like '%|r1' then 40000 + 12000 * (i - 1) else 32000 + 14000 * (i - 1) end) then return jsonb_build_object('ok', false, 'err', 'splits'); end if;
     prev := p_splits[i];
   end loop;
   if abs(p_splits[5] - p_time_ms) > 5 then return jsonb_build_object('ok', false, 'err', 'splits'); end if;

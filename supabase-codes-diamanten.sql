@@ -1,6 +1,6 @@
 -- HIGHWAY OVERDOSE: Geschenkcodes mit Diamanten
 -- Einmal im Supabase SQL-Editor ausführen. Kann gefahrlos erneut ausgeführt werden.
--- Setzt supabase.sql, supabase-unlockall.sql und supabase-shop.sql voraus. Ändert keine Spielstände und keine Codes.
+-- Setzt supabase.sql und supabase-shop.sql voraus. Ändert keine Spielstände und keine Codes.
 --
 -- * Ein Code kann zusätzlich zu Münzen, Fahrzeugen und Designs Diamanten enthalten (rewards.diamonds).
 -- * Diamanten gehören zum Spielkonto: Sie werden beim Einlösen auf das angemeldete Konto gebucht (auth.uid()),
@@ -10,8 +10,10 @@
 
 alter table public.autobahn_ledger drop constraint if exists autobahn_ledger_kind_check;
 alter table public.autobahn_ledger add constraint autobahn_ledger_kind_check
-  check (kind in ('purchase', 'exchange', 'skip', 'premium', 'reversal', 'admin', 'code'));
+  check (kind in ('purchase', 'exchange', 'skip', 'premium', 'reversal', 'admin', 'code', 'track'));   -- gleiche Liste in supabase-shop.sql und supabase-streckenboni.sql
 
+-- Diese Funktion steht wortgleich in supabase.sql, supabase-unlockall.sql und supabase-codes-diamanten.sql (Prüfung:
+-- tests/server-sql.test.mjs). So ist die Reihenfolge egal, und ein erneut ausgeführtes Skript verbraucht nie einen Code, ohne die Diamanten zu buchen.
 create or replace function public.autobahn_redeem2(p_player uuid, p_secret text, p_code text, p_owned text[])
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare c autobahn_codes; d text; norm text; t uuid; fails int; rw jsonb; newcars jsonb; dia int; uid uuid := auth.uid(); b jsonb;
@@ -52,6 +54,10 @@ begin
   -- Diamanten nur mit Anmeldung; je Konto höchstens einmal je Code (sonst ginge es über mehrere Fahrerprofile)
   dia := greatest(0, coalesce((rw ->> 'diamonds')::int, 0));
   if dia > 0 then
+    -- Diamanten-Guthaben (supabase-shop.sql) noch nicht eingespielt: nichts verbrauchen, der Code bleibt gültig
+    if to_regprocedure('public.autobahn_wallet_book(uuid,integer,text,text,uuid,jsonb,integer)') is null then
+      return jsonb_build_object('ok', false, 'reason', 'server');
+    end if;
     if uid is null then return jsonb_build_object('ok', false, 'reason', 'konto'); end if;
     if c.per_player and exists (select 1 from autobahn_ledger where user_id = uid and kind = 'code' and ref = c.id::text) then
       return jsonb_build_object('ok', false, 'reason', 'used');

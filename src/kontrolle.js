@@ -1,8 +1,9 @@
 // HIGHWAY OVERDOSE – Event „Kontrollverlust“: das Heck bricht aus, die Welt läuft in Zeitlupe,
 // der Spieler fängt das Auto durch schnelles Tippen ab. Der Verkehr macht vorher unauffällig Platz
 // (traffic.js reactKv/kvClear), damit nur die Reaktion zählt. Alle Werte: config.js KONTROLLVERLUST.
-import { smokeRgb } from './drivefx.js?v=20261224004630';
-import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261224004630';
+import { smokeRgb } from './drivefx.js?v=20261224111855';
+import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261224111855';
+import { gefahrLaeuft } from './events.js?v=20261224111855';
 
 const HALF = ROAD.lanes * ROAD.laneWidth / 2;
 const RING = 2 * Math.PI * 84;                 // Umfang des Fortschrittskreises (SVG r = 84)
@@ -40,12 +41,18 @@ export class Kontrollverlust {
     this.warnT = 0;
     this.skidSoundT = 0;
     this.nextT = Infinity;
-    this.k = 0;
+    this.k = 0; this.schutz = 0;
     if (this.d.chase) this.d.chase.skidTarget = 0;
     if (this.d.player) this.d.player.locked = false;
-    clearTimeout(this.hideTimer); clearTimeout(this.okTimer);
+    clearTimeout(this.hideTimer); clearTimeout(this.okTimer); this.okBis = 0;
     this.ui(false);
     this.el.ok.classList.remove('show');
+  }
+
+  /** gerettet nach verlorenem Kontrollverlust: alles aus, der nächste kommt erst nach der üblichen Pause */
+  nachRettung() {
+    this.reset();
+    this.nextT = this.d.state.runT + KV.cooldown + rnd(KV.gap[0], KV.gap[1]);
   }
 
   startRun() {
@@ -84,6 +91,7 @@ export class Kontrollverlust {
     const { state, player, features } = this.d;
     if (state.mode !== 'run' || this.d.isBlocked(prep)) return false;
     if (state.speed * 3.6 < KV.minKmh) return false;
+    if (gefahrLaeuft() || this.d.traffic.fast) return false;                 // nie zugleich mit einem Event oder dem Schnellfahrer
     if (Math.abs(player.x) > HALF - 0.7) return false;                       // nicht vom Standstreifen aus
     const rP = state.scroll;
     if (features.zones.some((z) => z.r1 > rP - 60 && z.r0 < rP + KV.zoneClear)) return false;
@@ -152,6 +160,9 @@ export class Kontrollverlust {
   }
 
   // ------------------------------------------------------------------ Ausgang
+  /** Erfolgsmeldung steht gerade groß im Bild: andere Hinweise warten so lange */
+  get meldet() { return performance.now() < (this.okBis || 0); }
+
   success() {
     const { player, score, credits, chase, sound } = this.d;
     if (this.rewarded) return;
@@ -176,6 +187,7 @@ export class Kontrollverlust {
     const ok = this.el.ok;
     ok.classList.remove('show'); void ok.offsetWidth; ok.classList.add('show');
     clearTimeout(this.okTimer);
+    this.okBis = performance.now() + 2700;
     this.okTimer = setTimeout(() => ok.classList.remove('show'), 2600);
     clearTimeout(this.hideTimer);
     this.hideTimer = setTimeout(() => { if (this.phase !== 'active') this.ui(false); }, 650);
@@ -237,6 +249,9 @@ export class Kontrollverlust {
     player.targetX = player.x; player.vx = 0; player.ax = 0;
     player.locked = false;
     this.ui(false);                       // normale Anzeige wieder da
+    // Beim Schleudern fährt der Verkehr weiter: kurz geschützt, damit du nicht in einem Auto landest, dem du nicht ausweichen konntest
+    this.d.state.shieldT = Math.max(this.d.state.shieldT || 0, KV.grace);
+    this.schutz = 3;                      // steckst du am Ende der Schonzeit noch in einem Lastwagen, hält sie an, bis du heraus bist
     this.phase = 'free';
     this.t = 0;
   }
@@ -245,6 +260,10 @@ export class Kontrollverlust {
   step(dt) {
     const { state, traffic, player } = this.d;
     if (state.mode !== 'run' && this.phase !== 'fail') return;
+    if (this.schutz > 0) {
+      this.schutz -= dt;
+      if (state.shieldT > 0 && state.shieldT < 0.1 && traffic.collide(player)) state.shieldT = 0.1;
+    }
     if (this.phase === 'off') {
       if (state.mode === 'run' && state.runT >= this.nextT) {
         if (!this.eligible()) { this.nextT = state.runT + KV.retry; return; }

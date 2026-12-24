@@ -15,7 +15,7 @@ Auftrag vom 16.12.2026 20:49 („Verpflichtende Profilerstellung und persönlich
 - Menü: Hauptmenü mit Leiste (Garage, Tuning, Aufgaben, Bestenliste, Profil); Seite `profil` mit Name, Bild, Kennzeichen, Statistik.
 
 ## Umsetzungsplan
-1. `src/profile.js`: Fahrer-ID (8 Ziffern, öffentlich), geheimer Gerätetoken, Namensregeln, Initialen-Avatar, 12 Avatare, Kennzeichen-Preisstaffel `min((n+1)*5000, 25000)`, Änderung als eine Transaktion, Migration bestehender Spieler.
+1. `src/profile.js`: Fahrer-ID (8 Ziffern, öffentlich), geheimer Gerätetoken, Namensregeln, Initialen-Avatar, 12 Avatare, Kennzeichen-Preisstaffel `min((n+1)*5000, 25000)` (seit Preisliste 2 vom 22.12.2026: `min((n+1)*8000, 40000)`, Quelle `src/preise.js`), Änderung als eine Transaktion, Migration bestehender Spieler.
 2. `src/onboard.js`: Pflicht-Einrichtung in 3 Schritten (Profil, Kennzeichen, Fahrerkarte), Willkommensanimation (überspringbar).
 3. Fahrerkarte (`src/drivercard.js`) mit Neigung bei Berührung.
 4. Hauptmenü oben links: Profil-Chip; Seite `profil` neu (Karte, Statistiken, Bearbeiten, ID kopieren).
@@ -27,7 +27,7 @@ Auftrag vom 16.12.2026 20:49 („Verpflichtende Profilerstellung und persönlich
 Umgesetzt: profile.js, onboard.js (3 Schritte, Avatar-Auswahl mit Ausschnitt, 12 Avatare, Initialen, Fahrerkarte mit Neigung, Willkommensanimation),
 Profil-Chip oben links, Profilseite (Karte, Statistiken, Bearbeiten, ID kopieren, Geschenkcode-Feld), persönliches Kennzeichen für alle Autos,
 Preisstaffel mit Bestätigungsfenster, Migration bestehender Spieler (Kennzeichen-Auswahl), supabase.sql (Token, Fahrer-ID, Geschenkcodes – vom Nutzer auszuführen).
-Getestet (prof1.mjs): T1–T5, T13, T15–T18, T20, Preisstaffel 5/10/15/20/25/25 Tsd., Abbruch/gleiches Kennzeichen/Format kostenlos, zu wenig Credits, Fehler beim Speichern ohne Verlust, Namensregeln.
+Getestet (prof1.mjs): T1–T5, T13, T15–T18, T20, Preisstaffel 5/10/15/20/25/25 Tsd. (damaliger Stand; heute 8/16/24/32/40/40 Tsd., geprüft in `tests/preise.test.mjs`), Abbruch/gleiches Kennzeichen/Format kostenlos, zu wenig Credits, Fehler beim Speichern ohne Verlust, Namensregeln.
 Offen: Geschenkcode-Einlösung wird durch den neuen Auftrag „Geschenkcodesystem / Midnight Delivery“ ersetzt (docs/GESCHENK-FORTSCHRITT.md).
 
 ## Nächster Arbeitsschritt

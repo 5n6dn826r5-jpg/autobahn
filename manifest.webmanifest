@@ -1,6 +1,8 @@
 {
   "name": "Highway Overdose",
   "short_name": "Highway Overdose",
+  "lang": "de",
+  "categories": ["games"],
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

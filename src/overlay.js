@@ -4,6 +4,7 @@ const CONFETTI_COLORS = ['#FFFFFF', '#D9DDE3', '#FF2438', '#F2C230'];   // Palet
 
 export class Overlay {
   constructor(stage) {
+    this.stage = stage;
     this.c = document.createElement('canvas');
     this.c.id = 'fx2d';
     stage.insertBefore(this.c, stage.querySelector('#hud'));
@@ -22,11 +23,15 @@ export class Overlay {
     this.g.setTransform(r, 0, 0, r, 0, 0);
   }
 
+  /** „Bewegung reduzieren“ (Einstellung oder System, main.js setzt .rm): kein Blitz, kein Konfetti, keine Streifen */
+  get ruhig() { return this.stage.classList.contains('rm'); }
+
   /** Lichtblitz (Haarscharf) */
-  doFlash(strength = 0.5, rgb = '255,255,255') { this.flash = Math.max(this.flash, strength); this.flashColor = rgb; }
+  doFlash(strength = 0.5, rgb = '255,255,255') { if (this.ruhig) return; this.flash = Math.max(this.flash, strength); this.flashColor = rgb; }
 
   /** kleiner Konfetti-Knall oben im Himmel (Polizei abgehängt), fällt nicht über die Straße */
   burst(n = 46) {
+    if (this.ruhig) return;
     for (let i = 0; i < n; i++) {
       this.confetti.push({
         x: this.w * (0.2 + Math.random() * 0.6), y: this.h * (0.24 + Math.random() * 0.03),
@@ -43,6 +48,7 @@ export class Overlay {
   /** speed: 0..1 (plus etwas bei Nitro), active: Tempostreifen zeigen */
   update(dt, speed, active) {
     speed = Math.min(1.25, speed);
+    if (this.ruhig) { active = false; if (this.lines.length || this.confetti.length || this.flash) this.clear(); }
     const g = this.g, W = this.w, H = this.h;
     g.clearRect(0, 0, W, H);
     const any = this.lines.length || this.confetti.length || this.flash > 0.001;

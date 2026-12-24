@@ -1,4 +1,4 @@
-import { offensive } from './wortfilter.js?v=20261224004630';
+import { offensive } from './wortfilter.js?v=20261224111855';
 // HIGHWAY OVERDOSE – weltweites Kennzeichensystem: Länderprofile, Eingaberegeln, Zufall, Text, Migration.
 // Eingabe und Zufallsgenerator benutzen dieselben Regeln (validate). Länderprofile liegen in data/plates/<ISO>.json
 // und werden erst geladen, wenn ein Land gebraucht wird. Gezeichnet wird mit platedraw.js.
@@ -6,7 +6,7 @@ import { offensive } from './wortfilter.js?v=20261224004630';
 // Ein Kennzeichen: { iso: 'DE', f: { Feldwerte }, rear: 'Variante', front: 'Variante' | 'none' }
 // Deutsche Kennzeichen behalten zusätzlich die alten Felder { country: 'D', code, letters, number }
 // (gleicher Online-Schlüssel wie früher, reservierte Kennzeichen bleiben gültig).
-import { drawLayout, ready as assetsReady } from './platedraw.js?v=20261224004630';
+import { drawLayout, fertig, ready as assetsReady } from './platedraw.js?v=20261224111855';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '1';
 const BASE = new URL('../', import.meta.url).href;
@@ -108,8 +108,10 @@ export function validate(prof, p) {
   const hook = HOOKS[prof.iso];
   if (hook && hook.validate) { const m = hook.validate(prof, p); if (m) return m; }
   // anstößige Buchstaben- oder Zahlenfolgen (einzeln und zusammen geprüft)
-  const parts = fs.map((f) => String(p.f?.[f.k] ?? ''));
-  if (parts.some((x) => offensive(x)) || offensive(parts.join(' '))) return 'Diese Zeichenfolge ist nicht erlaubt.';
+  const alle = fs.map((f) => String(p.f?.[f.k] ?? ''));
+  const parts = alle.filter((x, i) => !(fs[i].type === 'list' && offensive(x)));       // amtliche Ortskürzel wie HH (Hamburg) sind für sich erlaubt
+  const code = parts.length < alle.length && parts.some((x) => /^(14|18|28|88|1488)$/.test(x));      // aber nicht zusammen mit einschlägigen Zahlen
+  if (code || parts.some((x) => offensive(x)) || offensive(parts.join(' '))) return 'Diese Zeichenfolge ist nicht erlaubt.';
   return '';
 }
 function checkField(prof, p, f, v) {
@@ -254,7 +256,7 @@ export function plateText(p) {
   if (p.iso === 'DE' || (!p.iso && p.code !== undefined)) { const f = p.f || p; return `${f.code}-${f.letters} ${f.number}`.trim(); }
   const prof = profileSync(p.iso);
   if (!prof || !prof.text) return Object.values(p.f || {}).join(' ');
-  return fillText(prof.text, resolver(prof, p)).replace(/\s+/g, ' ').trim();
+  return fillText(prof.text, resolver(prof, fixLegacy(prof, p))).replace(/\s+/g, ' ').trim();   // altes Kennzeichen: Text wie gezeichnet
 }
 const fillText = (s, res) => s.replace(/\{([\w.]+)\}/g, (_, k) => res(k) ?? '');
 
@@ -297,6 +299,14 @@ export async function whenReady(p) {
   return prof;
 }
 
+/** true: Profil, Schriften und Bilder sind schon da, die erste Zeichnung ist also endgültig */
+export function istBereit(p) {
+  const prof = profileSync(p.iso || 'DE');
+  if (!prof) return false;
+  const res = resolver(prof, p);
+  return ['rear', 'front'].every((s) => { const L = layoutOf(prof, p, s); return !L || fertig(L, res); });
+}
+
 /** Kennzeichen zeichnen; gibt { w, h } (mm) zurück oder null (Seite ohne Schild / Profil noch nicht geladen) */
 export function drawPlateSide(canvas, p, side = 'rear', opts = {}) {
   const prof = profileSync(p.iso || 'DE');
@@ -318,12 +328,18 @@ export function sizeOf(p, side = 'rear') {
 const OLD_VC = { D: 'DE', A: 'AT', NL: 'NL', B: 'BE', L: 'LU', F: 'FR', I: 'IT', E: 'ES', P: 'PT', PL: 'PL', CZ: 'CZ', SK: 'SK', H: 'HU', SLO: 'SI', HR: 'HR', DK: 'DK',
   S: 'SE', FIN: 'FI', GR: 'GR', RO: 'RO', BG: 'BG', IRL: 'IE', LT: 'LT', LV: 'LV', EST: 'EE', CY: 'CY', M: 'MT', CH: 'CH', TR: 'TR', GB: 'GB', N: 'NO', UA: 'UA' };
 
+// Länder mit eigenem Profil (data/plates/<ISO>.json); für die übrigen früheren Länder gibt es kein Schild zum Zeichnen
+const MIT_PROFIL = new Set(['AL', 'AT', 'BA', 'BE', 'CH', 'CZ', 'DE', 'ES', 'FR', 'GB', 'GR', 'HR', 'IT', 'LI', 'MK', 'NL', 'PL', 'RS', 'TR', 'XK']);
 /** altes Kennzeichen { country, code, letters, number } → neues Format, ohne Datenverlust */
 export function migratePlate(old) {
   if (!old || typeof old !== 'object') return null;
-  if (old.iso && old.f) return deSync(old);
-  const iso = OLD_VC[old.country || 'D'] || 'DE';
-  if (iso === 'DE') return deSync({ iso: 'DE', f: { code: old.code, letters: old.letters, number: old.number }, rear: 'std', front: 'std' });
+  if (old.iso && old.f) {
+    const l = old.legacy;                                   // schon umgewandelt, aber ohne Profil nicht zeichenbar: wie früher mit den eigenen Zeichen
+    if (l && typeof l.code === 'string' && !Object.keys(old.f).length && !MIT_PROFIL.has(old.iso)) return deSync({ iso: 'DE', f: { code: l.code, letters: l.letters, number: l.number }, rear: 'std', front: 'std', legacy: l });
+    return deSync(old);
+  }
+  const alt = OLD_VC[old.country || 'D'] || 'DE', iso = MIT_PROFIL.has(alt) ? alt : 'DE';
+  if (iso === 'DE') return deSync({ iso: 'DE', f: { code: old.code, letters: old.letters, number: old.number }, rear: 'std', front: 'std', ...(alt === 'DE' ? {} : { legacy: { country: old.country, code: old.code, letters: old.letters, number: old.number } }) });
   // früher: deutsches Schild mit anderer Länderkennung. Die alten Werte bleiben gespeichert (legacy);
   // angezeigt wird ein stabiles, gültiges Kennzeichen des Landes (bis der Spieler es selbst ändert).
   return { iso, f: {}, legacy: { country: old.country, code: old.code, letters: old.letters, number: old.number } };

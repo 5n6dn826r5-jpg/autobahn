@@ -2,13 +2,13 @@
 // Preise und Mengen: shop/katalog.json (zentral) → Server-Katalog. Hier nur Anzeige und Ablauf.
 // Sicherheit: Der Server prüft jeden Kauf beim Zahlungsanbieter und bucht Ausgaben in einer Transaktion.
 // Münzen und Pass-XP kommen als Gutschriften mit fester ID; jede wird genau einmal in den Spielstand übernommen.
-import { SHOP_FALLBACK } from './shop-katalog.js?v=20261224004630';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261224004630';
-import * as acc from './account.js?v=20261224004630';
-import { passOf, seasonInfo, levelOf } from './pass.js?v=20261224004630';
-import { PASS } from './pass-config.js?v=20261224004630';
-import { writeSave } from './save.js?v=20261224004630';
-import { earn } from './coins.js?v=20261224004630';
+import { SHOP_FALLBACK } from './shop-katalog.js?v=20261224111855';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261224111855';
+import * as acc from './account.js?v=20261224111855';
+import { passOf, seasonInfo, levelOf } from './pass.js?v=20261224111855';
+import { PASS } from './pass-config.js?v=20261224111855';
+import { writeSave } from './save.js?v=20261224111855';
+import { earn } from './coins.js?v=20261224111855';
 
 const ua = navigator.userAgent;
 /** In einer Store-App (Capacitor-Hülle)? Dann nie auf die Website oder Webpreise verweisen. */
@@ -22,7 +22,6 @@ let wallet = null;                 // { diamonds, grants, orders, ledger } vom S
 let status = 'idle';               // idle | loading | ok | offline | server | guest
 let storePrices = {};              // Produkt-ID → lokalisierter Preis aus dem Store
 const listeners = new Set();
-const pendingOps = new Map();      // gleiche Aktion nach Verbindungsfehler → gleiche Vorgangs-ID (kein Doppelbuchen)
 
 export const onShop = (f) => { listeners.add(f); return () => listeners.delete(f); };
 const emit = () => listeners.forEach((f) => { try { f(); } catch { /* egal */ } });
@@ -57,6 +56,7 @@ export async function refresh() {
     wallet = await acc.rpcU('autobahn_shop_state', {});
     status = 'ok';
     applyGrants();
+    klaere();
   } catch (e) { status = e.status === 404 ? 'server' : 'offline'; }
   emit();
   return wallet;
@@ -79,7 +79,7 @@ export function applyGrants() {
         continue;                                                   // sonst später, wenn die Saison vom Server bestätigt ist
       }
       const p = passOf(save);
-      if (g.kind === 'pass_xp') p.xp += g.amount; else p.premium = s.id;
+      if (g.kind === 'pass_xp') { p.xp += g.amount; (sh.belege ||= {})[g.id] = ['pass_xp', s.id, g.amount]; } else p.premium = s.id;   // Beleg: beim Zusammenführen zählt jede Gutschrift einmal
     } else if (g.kind === 'coins') {
       earn(save, 'grant', g.amount, g.id);
     }
@@ -119,32 +119,78 @@ export function skipOffers() {
 export function skipXp(lvl, n) { let x = 0; for (let i = lvl + 1; i <= lvl + n; i++) x += PASS.xpFor(i); return x; }
 
 // ---------------------------------------------------------------- Ausgaben (Diamanten)
-async function spend(key, fn, args) {
-  const op = pendingOps.get(key) || uuid();
-  pendingOps.set(key, op);
+// Vorgänge ohne Antwort stehen im Spielstand (save.shop.offen: { Vorgangs-ID: { key, art, cost, at, kopf } }) und überleben einen Neustart.
+// Gleiche Aktion → gleiche Vorgangs-ID (der Server bucht sie höchstens einmal). Ob gebucht wurde, zeigt das Kontobuch des Servers.
+const offene = () => { const sh = (save.shop ||= { applied: [] }); return sh.offen && typeof sh.offen === 'object' ? sh.offen : (sh.offen = {}); };
+const kopf = () => Math.max(0, ...((wallet && wallet.ledger) || []).map((l) => Date.parse(l.at) || 0));
+let geklaert = [];
+/** offene Vorgänge mit dem Kontobuch vergleichen: gebucht → erledigt, nach einer Minute ohne Buchung → nicht gebucht */
+function klaere() {
+  if (!save || !wallet || !Array.isArray(wallet.ledger)) return;
+  const o = offene(), benutzt = new Set();
+  let neu = false;
+  for (const [op, v] of Object.entries(o)) {
+    const i = wallet.ledger.findIndex((l, n) => !benutzt.has(n) && l.kind === v.art && l.delta === -v.cost && (Date.parse(l.at) || 0) > v.kopf);
+    if (i >= 0) { benutzt.add(i); geklaert.push(v.key); }
+    if (i >= 0 || Date.now() - v.at > 60000) { delete o[op]; neu = true; }
+  }
+  if (neu) writeSave(save);
+}
+/** gibt es Vorgänge, deren Ausgang noch unklar ist? */
+export const unklar = () => !!save && Object.keys(offene()).length > 0;
+async function spend(key, art, cost, fn, args) {
+  if (unklar()) {                                             // erst klären, ob der vorige Versuch angekommen ist
+    geklaert = [];
+    if (!(await refresh()) || status !== 'ok') return { ok: false, err: 'offline', unklar: true };
+    if (geklaert.includes(key)) return { ok: true, repeat: true };                    // war doch gebucht: nicht noch einmal
+    if (Object.values(offene()).some((v) => v.art === art && v.key !== key)) return { ok: false, err: 'offline', unklar: true };
+  }
+  const o = offene(), op = Object.keys(o).find((k) => o[k].key === key) || uuid();
+  if (!o[op]) { o[op] = { key, art, cost, at: Date.now(), kopf: kopf() }; writeSave(save); }
+  const fertig = () => { delete offene()[op]; writeSave(save); };
   let r;
   try { r = await acc.rpcU(fn, { p_op: op, ...args }); } catch (e) {
-    return { ok: false, err: e.status === 401 ? 'auth' : e.status === 404 ? 'server' : 'offline' };   // gleiche ID beim nächsten Versuch
+    if (e.status) { fertig(); return { ok: false, err: e.status === 401 ? 'auth' : e.status === 404 ? 'server' : 'offline', http: e.status }; }   // der Server hat abgelehnt
+    setTimeout(() => refresh(), 4000);
+    return { ok: false, err: 'offline', unklar: true };      // nur die Antwort fehlt: Es kann gebucht sein
   }
-  pendingOps.delete(key);
+  fertig();
   if (r && r.ok) await refresh();
   else if (r && typeof r.diamonds === 'number' && wallet) { wallet.diamonds = r.diamonds; emit(); }
   return r || { ok: false, err: 'server' };
 }
-export function exchange(item) { return spend(`ex:${item.id}:${item.diamonds}`, 'autobahn_shop_exchange', { p_id: item.id, p_cost: item.diamonds }); }
+/** Diamanten in Münzen tauschen: genau der gezeigte Betrag. Hat sich Preis oder Münzmenge geändert, wird nichts gebucht ('changed'). */
+let tauschNeu = true;                // false: Server prüft die Münzmenge noch nicht (supabase-regeln.sql)
+export async function exchange(item) {
+  const key = `ex:${item.id}:${item.diamonds}:${item.coins}`, args = { p_id: item.id, p_cost: item.diamonds };
+  if (tauschNeu) {
+    const r = await spend(key, 'exchange', item.diamonds, 'autobahn_shop_exchange', { ...args, p_coins: item.coins });
+    if (r.http !== 404) return r;
+    tauschNeu = false;
+  }
+  await loadCatalog();                // alter Server: vor der Buchung mit dem aktuellen Angebot vergleichen
+  const e = catFromServer && Array.isArray(cat.exchange) ? cat.exchange.find((x) => x.id === item.id) : null;
+  if (catFromServer && (!e || e.coins !== item.coins || e.diamonds !== item.diamonds)) return { ok: false, err: 'changed' };
+  return spend(key, 'exchange', item.diamonds, 'autobahn_shop_exchange', args);
+}
 /** Stufen kaufen. Saison, Stufe und Preis werden auf dem Server erneut geprüft. */
-export function skip(tiers, cost, lvl) {
-  return spend(`skip:${seasonInfo().id}:${lvl}:${tiers}:${cost}`, 'autobahn_shop_skip',
+export async function skip(tiers, cost, lvl) {
+  const kauf = () => spend(`skip:${seasonInfo().id}:${lvl}:${tiers}:${cost}`, 'skip', cost, 'autobahn_shop_skip',
     { p_tiers: tiers, p_cost: cost, p_season: seasonInfo().id, p_level: lvl });
+  const r = await kauf();
+  // 'level': Der Server kennt diesen Pass-Stand noch nicht (nichts gebucht). Einmal sichern und neu versuchen.
+  return r && r.err === 'level' && await acc.saveNow() ? kauf() : r;
 }
 
 /** Premium-Pass der laufenden Saison mit Diamanten (Preis aus dem Katalog) */
 export const premiumItem = () => cat.items.find((i) => i.kind === 'premium' && i.dia_price != null) || null;
-export async function buyPremium() {
+/** gezeigt = bestätigter Preis: Hat sich der Katalog seit der Anzeige geändert, wird nichts gebucht ('changed') */
+export async function buyPremium(gezeigt = null) {
   const it = premiumItem(), p = save.profile || {};
   if (!it) return { ok: false, err: 'off' };
+  if (gezeigt !== null && gezeigt !== it.dia_price) return { ok: false, err: 'changed' };
   if (!p.pid || !p.token) return { ok: false, err: 'player' };
-  const buy = () => spend(`prem:${seasonInfo().id}:${it.dia_price}`, 'autobahn_shop_premium',
+  const buy = () => spend(`prem:${seasonInfo().id}:${it.dia_price}`, 'premium', it.dia_price, 'autobahn_shop_premium',
     { p_player: p.pid, p_secret: p.token, p_season: seasonInfo().id, p_cost: it.dia_price });
   const r = await buy();
   if (!r || r.err !== 'profil') return r;
@@ -165,7 +211,7 @@ const productId = (item) => (PLATFORM === 'apple' ? item.apple : PLATFORM === 'g
 export function buyState() {
   const sales = cat.sales || {};
   if (PLATFORM === 'none') return { ok: false, why: 'platform' };
-  if (PLATFORM === 'web') return sales.web || (sales.test && testMode()) ? { ok: true, via: 'web' } : { ok: false, why: 'closed' };
+  if (PLATFORM === 'web') return sales.web ? { ok: true, via: 'web' } : sales.test && testMode() ? { ok: true, via: 'web', test: true } : { ok: false, why: 'closed' };
   if (!nativePlugin()) return { ok: false, why: 'native' };
   if (!catFromServer) return { ok: false, why: 'server' };
   if (sales[PLATFORM]) return { ok: true, via: PLATFORM };

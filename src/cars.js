@@ -1,10 +1,10 @@
 // Autos aus Seitenprofilen: Karosserie mit runden Kanten und Radläufen, Glaskabine,
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
-import { drawPlateFrame } from './plateframe.js?v=20261224004630';
+import { drawPlateFrame } from './plateframe.js?v=20261224111855';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261224004630';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224004630';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261224111855';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261224111855';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -28,10 +28,10 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261224004630';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261224004630';
-import { randomPlate } from './plates.js?v=20261224004630';
-import { drawPlateSide, whenReady, normalizePlate, profileSync } from './platecore.js?v=20261224004630';
+import { buildBody } from './carbody.js?v=20261224111855';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261224111855';
+import { randomPlate } from './plates.js?v=20261224111855';
+import { drawPlateSide, whenReady, istBereit, normalizePlate, profileSync } from './platecore.js?v=20261224111855';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -52,15 +52,13 @@ let shadowTex = null;
 function shadowMaterial() {
   return mat('shadow', () => {
     if (!shadowTex) {
+      // Kontaktschatten: unter dem ganzen Wagen dicht, rundum weich auslaufend (bleibt auch ohne Schattenkarte und im Baumschatten sichtbar)
       const c = document.createElement('canvas');
-      c.width = c.height = 64;
-      const g = c.getContext('2d');
-      const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grd.addColorStop(0, 'rgba(0,0,0,0.42)');
-      grd.addColorStop(0.6, 'rgba(0,0,0,0.25)');
-      grd.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = grd;
-      g.fillRect(0, 0, 64, 64);
+      c.width = 64; c.height = 128;
+      const g = c.getContext('2d'), im = g.createImageData(64, 128);
+      const aus = (a, v) => { const t = Math.min(1, Math.max(0, (v - a) / (0.5 - a))); return 1 - t * t * (3 - 2 * t); };
+      for (let i = 0; i < 64 * 128; i++) im.data[i * 4 + 3] = 215 * aus(0.28, Math.abs((i % 64 + 0.5) / 64 - 0.5)) * aus(0.4, Math.abs((Math.floor(i / 64) + 0.5) / 128 - 0.5));
+      g.putImageData(im, 0, 0);
       shadowTex = new THREE.CanvasTexture(c);
     }
     return new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
@@ -615,7 +613,7 @@ function attachPopups(car, t, color) {
     lid.castShadow = true;
     const lamp = new THREE.Mesh(popLamp, MATS.head());
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.015, 6, 20).rotateX(Math.PI / 2).translate(0, -0.085, -0.135), MATS.trim());
-    p.add(lid, lamp, rim);
+    p.add(lid, lamp, rim); p.userData.rim = rim.geometry;
     car.body.add(p);
     pivots.push(p);
   }
@@ -657,8 +655,9 @@ function plateSide(car, pos, tilt, front, res) {
   holder.position.z = -0.0014;
   const mesh = new THREE.Mesh(unitPlane, mat);
   inner.add(holder, mesh);
+  mesh.scale.set(0.52, 0.11, 1); holder.scale.set(0.532, 0.122, 1);      // Schildmaß schon vor den Daten, sonst klebt ein 1 × 1 m großer Kasten am Heck
   car.body.add(g);
-  return { canvas, tex, mesh, holder, group: g };
+  return { canvas, tex, mat, mesh, holder, group: g };
 }
 function attachPlate(car, pos) {
   const tpl = car.plateInfo || {};
@@ -691,10 +690,34 @@ export function setPlate(car, p) {
   if (!car.plate) return;
   const q = normalizePlate(p);
   car.plate.value = q;
+  const endgueltig = istBereit(q);
   const ok = drawSide(car.plate.rear, q, 'rear') && drawSide(car.plate.front, q, 'front');
+  if (car.schildFrei) car.schildFrei(car);     // Bodykit: andere Schildgröße, Lage neu prüfen (bodykit.js)
+  if (endgueltig) return ok;                   // alles schon geladen: kein zweites Zeichnen und Hochladen
   // Schriften, Wappen oder Profil laden; danach einmal neu zeichnen
-  whenReady(q).then(() => { if (car.plate.value === q) { drawSide(car.plate.rear, q, 'rear'); drawSide(car.plate.front, q, 'front'); } }).catch(() => {});
+  whenReady(q).then(() => { if (car.plate.value === q) { drawSide(car.plate.rear, q, 'rear'); drawSide(car.plate.front, q, 'front'); if (car.schildFrei) car.schildFrei(car); } }).catch(() => {});
   return ok;
+}
+
+/** Grafikdaten freigeben, die nur diesem Auto gehören (Kennzeichen, Flammen, eigener Lack, Sticker, verformtes Blech, Unterboden).
+ *  Gemeinsame Geometrien und Materialien bleiben erhalten; doppelter Aufruf schadet nicht. */
+export function disposeCar(car) {
+  if (!car || car.disposed) return;
+  car.disposed = true;
+  if (car.plate) {
+    for (const s of [car.plate.rear, car.plate.front]) if (s) { s.tex.dispose(); s.mat.dispose(); }
+    car.plate.value = null;                    // eine noch ladende Schrift zeichnet nicht mehr nach
+  }
+  if (car.nitro) { for (const m of [car.nitro.outer, car.nitro.inner, car.nitro.glowMat, car.nitro.groundMat]) m.dispose(); car.nitro.group.children.at(-1).geometry.dispose(); }
+  for (const p of (car.popups && car.popups.pivots) || []) if (p.userData.rim) p.userData.rim.dispose();
+  for (const m of car.stickerMeshes || []) if (m) m.geometry.dispose();
+  const h = car.meshes && car.meshes.head;
+  if (h && h.userData.ownMat) h.material.dispose();
+  if (car.ownPaint) car.ownPaint.dispose();
+  if (car.ug) for (const m of [car.ug.mul, car.ug.add]) m.material.dispose();
+  // verformte Kopien (Blech und Bodykit); die Originalform gehört allen Autos dieses Modells
+  const teil = (k) => (k.startsWith('kit:') ? car.kitGroup && car.kitGroup.children.find((m) => `kit:${m.userData.kitPart}` === k) : car.meshes[k]);
+  for (const [k, geo] of Object.entries(car.orig || {})) { const m = teil(k); if (m && geo && m.geometry !== geo) m.geometry.dispose(); }
 }
 
 /** gemeinsames Material der Rücklichter (nachts heller) */

@@ -1,0 +1,10 @@
+HIGHWAY OVERDOSE
+
+NEUES PASSWORT.
+
+Lege ein neues Passwort für dein Spielkonto bei HIGHWAY OVERDOSE fest.
+
+Passwort festlegen
+{{ .ConfirmationURL }}
+
+Du hast das nicht angefordert? Dann ignoriere diese E-Mail. Dein Passwort bleibt gleich.

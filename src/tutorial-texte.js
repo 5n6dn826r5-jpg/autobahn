@@ -180,7 +180,7 @@ export const TUT_TEXT = {
     events: {
       title: 'Events',
       goal: 'Vor der Baustelle die Spur wechseln',
-      text: 'Je mehr Kilometer du insgesamt fährst, desto mehr Events schalten sich frei: Baustelle, Stauende, Rettungsgasse, Tunnel … Hier eine Baustelle – eine Spur ist gesperrt.',
+      text: 'Je mehr Kilometer du insgesamt fährst, desto mehr Events schalten sich frei: Tunnel, Rettungsgasse, Unwetter … Hier eine Baustelle – eine Spur ist gesperrt.',
       tip: 'Achte auf die Warnschilder und wechsle rechtzeitig die Spur.',
       ok: 'Baustelle gemeistert!',
     },
@@ -196,7 +196,7 @@ export const TUT_TEXT = {
   done: {
     title: 'Tutorial geschafft!',
     text: 'Du bist bereit für die Autobahn.',
-    modes: 'Neben Klassisch gibt’s noch den Geisterfahrer-Modus (der ganze Verkehr kommt dir entgegen) und 1v1 gegen deine Freunde – auswählbar unter dem Logo.',
+    modes: 'Neben Klassisch gibt’s noch Geisterfahrer (der ganze Verkehr kommt dir entgegen), Zeitrennen (5 km gegen die Uhr) und 1v1 gegen deine Freunde – auswählbar unter dem Logo.',
     reward: 'Deine Belohnung',
     already: 'Die Belohnung hast du schon bekommen.',
     tour: 'Zur Menü-Tour',
@@ -207,13 +207,13 @@ export const TUT_TEXT = {
   tour: [
     { target: '#menubar [data-sheet="garage"]', title: 'Garage', text: 'Hier wählst du dein Auto aus und kaufst neue.' },
     { target: '#tunego', open: 'garage', title: 'Tuning & Optik', text: 'Tuning macht dein Auto schneller (Motor, Nitro …). In der Optik änderst du nur das Aussehen: Lack, Felgen, Sticker, Unterboden.' },
-    { target: '#showrow', open: 'garage', title: 'Showroom', text: 'Dein Showroom ist dein öffentliches Fahrerprofil: Stell hier ein Auto aus. Andere sehen es mit Lack, Tuning und Kennzeichen, dazu deine Fahrerdaten, und können es liken. Was öffentlich ist, legst du in den Einstellungen unter „Privatsphäre“ fest.' },
+    { target: '#showrow', open: 'garage', title: 'Showroom', text: 'Dein Showroom ist dein öffentliches Fahrerprofil: Stell hier ein Auto aus. Andere sehen es mit Lack, Tuning und Kennzeichen, dazu deine Fahrerdaten, und können es liken. Was öffentlich ist, legst du in den Einstellungen unter „Konto“ fest.' },
     { target: '#pplatebtn', open: 'profil', title: 'Kennzeichen', text: 'In deinem Profil (oben links) richtest du dein eigenes Kennzeichen ein.' },
     { target: '#menubar [data-sheet="aufgaben"]', title: 'Aufgaben', text: 'Tägliche und wöchentliche Aufgaben bringen extra Münzen.' },
     { target: '#menubar [data-sheet="pass"]', title: 'Battle Pass', text: 'Mit jeder Fahrt sammelst du XP und steigst Stufen auf. Die Gratis-Reihe bekommt jeder, Premium hat zusätzliche Belohnungen.' },
     { target: '#menubar [data-sheet="liste"]', title: 'Bestenliste & Freunde', text: 'Vergleich dich mit anderen, finde Freunde und fordere sie zum 1v1 heraus.' },
-    { target: '#modetab', title: 'Modus', text: 'Hier wählst du den Modus: Klassisch, Geisterfahrer oder 1v1.' },
-    { target: '#tutrows', open: 'settings', title: 'Einstellungen', text: 'Hier kannst du das Tutorial jederzeit wiederholen.' },
+    { target: '#modetab', title: 'Modus', text: 'Hier wählst du den Modus: Klassisch, Geisterfahrer, Zeitrennen oder 1v1.' },
+    { target: '#tutrows', open: 'settings', tab: 'steuerung', title: 'Einstellungen', text: 'Hier kannst du das Tutorial jederzeit wiederholen.' },
   ],
   tourBar: { step: '{i} / {n}', end: 'Tour beenden', hint: 'Tippen = weiter' },
 

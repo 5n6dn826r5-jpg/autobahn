@@ -2,9 +2,10 @@
 // oder Anzahl eindeutiger IDs); neue Zähler (Windschattenschübe, Baustellen, Tore, Zeitrennen, Geisterfahrer-Meter,
 // Welten) beginnen bei 0. Freigeschaltete Stufen bleiben dauerhaft (auch über Saisonwechsel). Keine Münzen oder Diamanten.
 // save.achv = { v, m: { Zähler }, worldM: { Welt: Meter }, got: { id: Zeit }, lastRun }
-import { ACHV_ROWS, ACHV_VERSION } from './erfolge-data.js?v=20261224004630';
-import { masteryOf } from './mastery.js?v=20261224004630';
-import { WORLD_IDS } from './worlds.js?v=20261224004630';
+import { ACHV_ROWS, ACHV_VERSION } from './erfolge-data.js?v=20261224111855';
+import { masteryOf } from './mastery.js?v=20261224111855';
+import { WORLD_IDS } from './worlds.js?v=20261224111855';
+import { bestAllerZeiten } from './save.js?v=20261224111855';
 
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 export const CATEGORIES = ['Strecke', 'Können', 'Sammlung'];
@@ -30,7 +31,7 @@ export function metricValue(save, metric) {
   const a = save.achv || {}, m = a.m || {}, st = save.stats || {}, C = save.career || {};
   const owned = save.cars?.owned || [], cm = C.carMeters || {};
   switch (metric) {
-    case 'meters': return Number(C.meters) || 0;
+    case 'meters': return Number(st.meters) || 0;      // nur abgerechnete Runden (finishRun): Rivalen-Rennen, Zeitrennen und Tutorial haben keine Wertung
     case 'longest': return Number(C.bestRunMeters) || 0;
     case 'runs': return Number(st.runs) || 0;
     case 'exits': return Number(st.exits) || 0;
@@ -38,7 +39,7 @@ export function metricValue(save, metric) {
     case 'close': return Number(st.haarscharf) || 0;
     case 'draft': return m.draft || 0;
     case 'works': return m.works || 0;
-    case 'best': return Math.max(Number(save.best) || 0, Number(save.modes?.geister?.best) || 0);
+    case 'best': return Math.max(bestAllerZeiten(save), bestAllerZeiten(save, 'geister'));   // alle Regelversionen
     case 'gates': return m.gates || 0;
     case 'finishes': return m.finishes || 0;
     case 'pbs': return m.pbs || 0;
@@ -82,7 +83,7 @@ export function bookRun(save, { runId, world, meters, ghost, replay }) {
   a.lastRun = runId;
   if (world && meters > 0) a.worldM[world] = (a.worldM[world] || 0) + meters;
   if (ghost && meters > 0) a.m.wrongway += meters;
-  if (replay) a.m.ghost += 1;   // gegen einen geteilten oder eigenen Geist beendetes Zeitrennen
+  if (replay) a.m.ghost += 1;   // gegen den Geist eines Freundes beendetes Zeitrennen
   return true;
 }
 export function bump(save, key, n = 1) { const a = initAchv(save); a.m[key] = (a.m[key] || 0) + n; }

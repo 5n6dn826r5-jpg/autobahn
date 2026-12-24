@@ -92,6 +92,9 @@ function emblemSrc(e) {
 }
 export const ready = (L, res) => { const a = assetsOf(L, res); return Promise.all([...a.fonts.map(loadFont), ...a.pics.map(loadImg)]); };
 
+/** dasselbe sofort beantwortet: ist schon alles geladen? */
+export const fertig = (L, res) => { const a = assetsOf(L, res); return a.fonts.every(fontReady) && a.pics.every((s) => !!img(s)); };
+
 /** Platzhalter {feld} ersetzen */
 export function fill(s, res) {
   return String(s).replace(/\{([\w.-]+)\}/g, (_, k) => { const v = res(k); return v == null ? '' : String(v); });

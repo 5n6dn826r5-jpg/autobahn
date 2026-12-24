@@ -3,14 +3,15 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
-import { find as cosFind } from './cosmetics.js?v=20261224004630';
+import { find as cosFind } from './cosmetics.js?v=20261224111855';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261224004630';
-import { loadModel } from './glbcar.js?v=20261224004630';
-import { applyCustom } from './custom.js?v=20261224004630';
-import { customFor, selOf } from './save.js?v=20261224004630';
-import { CARS } from './garage.js?v=20261224004630';
-import { vehicleInfo } from './marken.js?v=20261224004630';
+import { buildCar, setPlate } from './cars.js?v=20261224111855';
+import { loadModel } from './glbcar.js?v=20261224111855';
+import { applyCustom } from './custom.js?v=20261224111855';
+import { customFor, selOf } from './save.js?v=20261224111855';
+import { CARS } from './garage.js?v=20261224111855';
+import { vehicleInfo } from './marken.js?v=20261224111855';
+import { reducedMotion } from './prefs.js?v=20261224111855';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound
@@ -25,7 +26,7 @@ export const DELIVERY_CARS = {
   gryaris: ['sport', 'i3'], s15: ['sport', 'i4'], m1e26: ['sport', 'i6'], m2g87: ['elite', 'i6'], rsq8: ['elite', 'v8'], slsblack: ['elite', 'v8'], f40: ['legendary', 'v8'], mcl750: ['legendary', 'v8'], sf90: ['legendary', 'v8'], revuelto: ['legendary', 'v12'],
 };
 export const creditTier = (n) => (n >= 250000 ? 'legendary' : n >= 50000 ? 'elite' : n >= 10000 ? 'sport' : 'standard');
-// Diamanten (1 Diamant ≈ 100 Münzen im Tausch)
+// Diamanten (Präsentationsstufe nach Menge)
 export const diaTier = (n) => (n >= 2500 ? 'legendary' : n >= 550 ? 'elite' : n >= 100 ? 'sport' : 'standard');
 const TIERS = {
   standard: { name: 'Standard', a: '#d9dde3', b: '#9aa3ad', light: 0xdfe6ee, fog: 0.05, dust: 0.6, bass: 0.6, cam: 0 },
@@ -40,7 +41,6 @@ const ENGINES = {
   v8: { cyl: 8, idle: 700, tone: 0.6, uneven: 0.55 }, v10: { cyl: 10, idle: 900, tone: 0.95, uneven: 0.2 }, v12: { cyl: 12, idle: 950, tone: 1, uneven: 0 },
   w16: { cyl: 16, idle: 800, tone: 0.8, uneven: 0.1 },
 };
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lowEnd = () => (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 3;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmt = (n) => Math.round(n).toLocaleString('de-DE');
@@ -328,7 +328,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
       for (const x of it.items || []) rewards.push({ kind: 'item', id: x, tier: 'legendary', tx: it.tx });   // Banner/Rahmen
     }
     if (!rewards.length) { opts.onDone && opts.onDone({}); return; }
-    const q = { low: lowEnd(), reduce: reduced(), tier: { ...TIERS.standard, key: 'standard' } };
+    const q = { low: lowEnd(), reduce: reducedMotion(save), tier: { ...TIERS.standard, key: 'standard' } };
     const S = buildScene(q);
     st = { S, q, rewards, opts, t: 0, anim: [], phase: 'intro', camT: null, revealed: new Set(), busy: false, timers: [], drag: null, yaw: 0, thumbs: {} };
     const el = st.el = ui(`<div class="dl-dim"></div><div class="dl-streak"></div>

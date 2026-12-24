@@ -6,19 +6,19 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261224004630';
-import { buildCar, usesModel, hasModel } from './cars.js?v=20261224004630';
-import { loadModel } from './glbcar.js?v=20261224004630';
-import { CARS } from './garage.js?v=20261224004630';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261224004630';
-import { selOf } from './save.js?v=20261224004630';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261224004630';
-import { laneX, ROADX } from './world.js?v=20261224004630';
-import { passOf } from './pass.js?v=20261224004630';
-import { TITLES } from './pass-config.js?v=20261224004630';
-import { checkSpecials } from './career.js?v=20261224004630';
-import { burst, reduced } from './passfx.js?v=20261224004630';
-import { earn } from './coins.js?v=20261224004630';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261224111855';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261224111855';
+import { loadModel } from './glbcar.js?v=20261224111855';
+import { CARS } from './garage.js?v=20261224111855';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261224111855';
+import { selOf } from './save.js?v=20261224111855';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261224111855';
+import { laneX, ROADX } from './world.js?v=20261224111855';
+import { passOf } from './pass.js?v=20261224111855';
+import { TITLES } from './pass-config.js?v=20261224111855';
+import { checkSpecials } from './career.js?v=20261224111855';
+import { burst, reduced } from './passfx.js?v=20261224111855';
+import { earn } from './coins.js?v=20261224111855';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) TITLES[`rv_${r.id}`] = r.title;
@@ -72,14 +72,17 @@ function rivalCar(scene, key, paint, shadow) {
     const sel = selOf(normalizeOptik(defaultCustom(info.paint), info.paint));
     sel.fx = { ...paint.fx };
     applyCustom(car, sel);
+    // Punktlicht des Unterbodens weg: Rivalen leuchten nie, aber ein Licht mehr in der Szene lässt three.js alle Materialien neu übersetzen (Hänger bei Begegnung und Rennstart)
+    if (car.ug) car.group.remove(car.ug.light);
   } catch (e) { console.warn('Rivale: Lack', e); }
   if (shadow) {
+    car.schatten = [];
     car.group.traverse((o) => {
       if (!o.isMesh) return;
       o.material = [].concat(o.material).map((m) => {
         const emiss = m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.3;
         if (emiss) return m;                                   // Rücklichter bleiben
-        const c = m.clone(); if (c.color) c.color.setHex(0x050506); if (c.map) c.map = null; c.metalness = 0; c.roughness = 1; if (c.emissive) c.emissive.setHex(0); return c;
+        const c = m.clone(); if (c.color) c.color.setHex(0x050506); if (c.map) c.map = null; c.metalness = 0; c.roughness = 1; if (c.emissive) c.emissive.setHex(0); car.schatten.push(c); return c;
       });
       if (o.material.length === 1) o.material = o.material[0];
     });
@@ -87,6 +90,13 @@ function rivalCar(scene, key, paint, shadow) {
   car.group.visible = false;
   scene.add(car.group);
   return car;
+}
+
+/** Rivalen-Auto aus der Szene nehmen und seine Grafikdaten freigeben */
+function rivalWeg(scene, car) {
+  scene.remove(car.group);
+  for (const m of car.schatten || []) m.dispose();
+  disposeCar(car);
 }
 
 // ---------------------------------------------------------------- Hauptobjekt
@@ -104,6 +114,7 @@ export function createRivals(G) {
   // ---------------------------------------------------------------- normale Fahrten: Ruf + Aufgaben
   function trackTask(r) { const s = S(); if (s.task.id !== r.id) s.task = { id: r.id, n: 0 }; }
   function normalStart() {
+    if (run && run.disc) endDiscovery();                   // letzte Fahrt ohne Abschluss verlassen
     const n = nextRival(save);
     if (n) trackTask(n);
     lastD = G.state.distance;
@@ -137,7 +148,7 @@ export function createRivals(G) {
     if (G.score.mult < 2) run.lastMult = G.score.mult;
     // „Rivale entdeckt“: Bedingungen erfüllt → in dieser Fahrt fährt er an dir vorbei
     const n = nextRival(save);
-    if (!run.disc && n && !S().found.includes(n.id) && condMet(save, n) && run.t > 7 && !G.police.active && G.kv.phase === 'off') startDiscovery(n);
+    if (!run.disc && n && !S().found.includes(n.id) && condMet(save, n) && run.t > 7 && !G.police.active && G.kv.phase === 'off' && !G.evDir.features.zones.some((z) => !z.passed)) startDiscovery(n);      // nicht bei Baustellen: er kennt die Sperrung nicht
     if (run.disc) discoveryTick(dt);
   }
   /** Rundenende normal (Klassik/Geisterfahrer): Zeilen für die Ergebnis-Karte */
@@ -145,6 +156,7 @@ export function createRivals(G) {
     if (!run) return [];
     if (mode === 'klassisch') countTask('runs');
     if (run.disc) endDiscovery(true);
+    dom.leer(); bub = null;                                // nichts davon steht noch über der Crash-Ansicht
     const lines = [];
     const s = S();
     if (run.ruf > 0) lines.push(`Ruf: +${Math.round(run.ruf).toLocaleString('de-DE')} (gesamt ${Math.round(s.ruf).toLocaleString('de-DE')})`);
@@ -221,7 +233,8 @@ export function createRivals(G) {
   function endDiscovery() {
     const d = run && run.disc;
     if (!d) return;
-    G.scene.remove(d.car.group);
+    rivalWeg(G.scene, d.car);
+    if (bub && bub.car === d.car) { dom.bubble(null); bub = null; }
     run.disc = null;
     if (!R) G.traffic.blockers = null;
   }
@@ -263,7 +276,7 @@ export function createRivals(G) {
     const ready = !hasModel(info.shape) || usesModel(info.shape);
     const a = { r, key, info, car, role, lane, tlane: lane, x: LANES[lane], d: 0, v: G.state.speed, crashed: false, spin: 0, brakeT: 0, lateT: 0, decT: 0,
       obsIn: rnd(...RACE.virtualEvery), lastObs: null, slalomT: rnd(1.5, 3), bumpT: 0, nudgeT: 4, finishT: null, ahead0: false };
-    if (!ready) loadModel(info.shape).then(() => { if (R && R.agents.includes(a) && !a.crashed) { const v = a.car.group.visible; G.scene.remove(a.car.group); a.car = rivalCar(G.scene, key, paint, r.boss && !isWon(save, r.id)); a.car.group.visible = v; } });
+    if (!ready) loadModel(info.shape).then(() => { if (R && R.agents.includes(a) && !a.crashed) { const v = a.car.group.visible; rivalWeg(G.scene, a.car); const alt = a.car; a.car = rivalCar(G.scene, key, paint, r.boss && !isWon(save, r.id)); a.car.group.visible = v; if (bub && bub.car === alt) bub.car = a.car; } });
     return a;
   }
   /** wird von main.startRun() im Rennen aufgerufen */
@@ -527,11 +540,11 @@ export function createRivals(G) {
       G.vib([40, 40, 80]);
       dom.victory(R.r.boss);
       setTimeout(() => { if (!reduced()) { const w = innerWidth, h = innerHeight; ['#FF2438', '#ffffff', '#c9ced6', '#f2c230'].forEach((c, i) => setTimeout(() => burst(w * (0.2 + 0.2 * i), h * 0.38, c, 14), i * 90)); } }, 150);
-      setTimeout(() => endRace(), 2600);
+      endeNach(2600);
     } else {
       bubble(sayOf(R.r, 'lose'), R.agents[0].car, nameOf(R.r), 2.4);
       G.sound.play('tap', { gain: 0.7, rate: 0.6 });
-      setTimeout(() => endRace(), 1700);
+      endeNach(1700);
     }
   }
   /** Crash des Spielers im Rennen = Niederlage (kein Rundenende mit Wertung); why: 'crash' | 'polizei' (angehalten) */
@@ -539,16 +552,19 @@ export function createRivals(G) {
     if (!R || R.over) return !!R;
     R.over = 'loss'; R.margin = null; R.crash = true; R.caught = why === 'polizei';
     dom.raceHide();
-    setTimeout(() => endRace(), 1700);
+    endeNach(1700);
     return true;
   }
+  /** Rennende nach der Schlussszene; ein inzwischen neu gestartetes Rennen bleibt unberührt */
+  function endeNach(ms) { const m = R; setTimeout(() => { if (R === m) endRace(); }, ms); }
   function endRace() {
     if (!R) return;
     const res = { r: R.r, rev: R.rev, win: R.over === 'win', margin: R.margin, crash: !!R.crash, caught: !!R.caught };
     window.__rvLast = { margin: R.margin, t: R.t, lost: R.agents.map((a) => +(a.lost || 0).toFixed(2)), d: R.agents.map((a) => Math.round(a.d)), D: R.D };
     if (res.win) res.reward = grant(R.r, R.rev);
-    for (const a of R.agents) G.scene.remove(a.car.group);
+    for (const a of R.agents) rivalWeg(G.scene, a.car);
     G.scene.remove(R.finishGrp);
+    R.finishGrp.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
     G.traffic.blockers = null;
     if (R.r.night) G.weather.force = null;
     R = null;
@@ -578,7 +594,7 @@ export function createRivals(G) {
       if (s.rev[r.id] === wk) out = { coins: 0, xp: 0, ruf: 0, already: true };
       else { s.rev[r.id] = wk; out = { coins: Math.round(r.reward.coins * RACE.revanche.coins), xp: RACE.revanche.xp, ruf: Math.round(r.reward.ruf * RACE.revanche.rufShare) }; }
     }
-    earn(save, 'rival', out.coins, r.id);
+    earn(save, 'rival', out.coins, `rival:${r.id}:${first ? 'sieg' : s.rev[r.id]}`);
     p.xp += out.xp;
     s.ruf += out.ruf;
     G.writeSave(save);
@@ -639,7 +655,7 @@ export function createRivals(G) {
     progressOverride,
     tick(dt) { OBS = obsNow(); if (R) raceTick(dt); else normalTick(dt); bubbleTick(dt); },
     onAction, normalStart, normalEnd, raceBegin, onPlayerEnd, camera, playerDraft, useNitro,
-    stopNormal() { if (run && run.disc) endDiscovery(); run = null; },
+    stopNormal() { if (run && run.disc) endDiscovery(); run = null; if (!R) { dom.leer(); bub = null; } },
     dom,
   };
 }
@@ -648,7 +664,7 @@ export function createRivals(G) {
 function mountDom(stage) {
   const root = document.createElement('div');
   root.id = 'rvhud';
-  root.innerHTML = `<div class="rv-bar" hidden><div class="rv-track"><i class="rv-me"></i><i class="rv-op"></i><i class="rv-op2"></i><b class="rv-flag">🏁</b></div><span class="rv-gap"></span></div>
+  root.innerHTML = `<div class="rv-bar" hidden><div class="rv-track"><i class="rv-me"></i><i class="rv-op"></i><i class="rv-op2"></i><b class="rv-flag"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/></svg></b></div><span class="rv-gap"></span></div>
     <div class="rv-arrow" hidden><span></span></div>
     <div class="rv-bub" hidden><b></b><span></span></div>
     <div class="rv-found" hidden><small>RIVALE ENTDECKT</small><b></b></div>
@@ -676,6 +692,8 @@ function mountDom(stage) {
       f.querySelector('b').textContent = r.boss ? '???' : r.name;
       anim(f, 'go', 3200);
     },
+    /** Einblendungen und ihre Timer beenden (Menü, neue Fahrt) */
+    leer() { this.bubble(null); for (const k of ['.rv-found', '.rv-phase', '.rv-win']) { const e = q(k); clearTimeout(e._t); e.hidden = true; e.classList.remove('go'); } },
     phase(n, text) { const p = q('.rv-phase'); p.textContent = text; anim(p, 'go', 2400); },
     victory(boss) { const w = q('.rv-win'); w.classList.toggle('boss', !!boss); anim(w, 'go', 2500); },
     raceShow(R) {

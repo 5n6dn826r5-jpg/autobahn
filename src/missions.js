@@ -1,22 +1,67 @@
 // Tägliche und wöchentliche Aufgaben, Tagesbelohnung mit Serie und die Profil-Statistik.
-// Aufgaben sind für alle gleich (aus dem Datum gewürfelt), damit man sich mit Freunden vergleichen kann.
+// Aufgaben werden aus dem Datum gewürfelt: Wer dieselbe Könnensstufe hat, bekommt am selben Tag dieselben.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave } from './save.js?v=20261224004630';
-import { earn } from './coins.js?v=20261224004630';
+import { writeSave, weekKey } from './save.js?v=20261224111855';
+import { earn } from './coins.js?v=20261224111855';
+import { postLegen } from './mail.js?v=20261224111855';
 
 
-// Feste Aufgaben (HIGHWAY OVERDOSE): drei Tagesaufgaben zu je 750 Münzen, eine Wochenaufgabe zu 7.500 Münzen.
-// Jede Aufgabe zahlt einmal pro Tag bzw. Woche (abholen). Verpasste Tage kosten nichts.
-// Fortschritt wird am Ende jeder Runde verbucht, beide Spielmodi zählen.
+// Drei Tagesaufgaben (Strecke, Manöver, Fahrt) und eine Wochenaufgabe zu 7.500 Münzen. Jede zahlt einmal pro Tag bzw. Woche (abholen).
+// Fertiges, das beim Wechsel noch nicht abgeholt ist, wird einmal nachgereicht (Postfach). Verpasste Tage kosten nichts, beide Spielmodi zählen. Stufe 0 sind die festen Aufgaben für den Anfang. Ab Stufe 1 richten sich Ziele
+// und Belohnung nach dem Können (weiteste Fahrt und gefahrene Kilometer – nie nach Käufen, Werbung oder Guthaben) und wechseln täglich.
+// Ziel, Text und Belohnung stehen in der Aufgabe selbst: Eine begonnene Aufgabe ändert sich nicht mehr, auch nicht durch ein Update.
+// id bleibt eine der drei bekannten Kennungen (Bild und ältere Spielversionen), m sagt, was gezählt wird; max: bester Wert einer Fahrt.
+const kmText = (g) => (g / 1000).toLocaleString('de-DE');
+const TEXT = {
+  meters: (g) => `Fahre insgesamt ${kmText(g)}\u00a0km`,
+  near: (g) => `Schaffe ${g} knappe oder sehr knappe Manöver`,
+  exits: (g) => `Passiere ${g} Ausfahrten`,
+  woche: (g) => `Fahre in dieser Woche ${kmText(g)}\u00a0km`,
+  lauf: (g) => `Fahre ${kmText(g)}\u00a0km in einer einzigen Fahrt`,
+  geister: (g) => `Fahre ${kmText(g)}\u00a0km im Geisterfahrer-Modus`,
+  haarscharf: (g) => `Fahre ${g}-mal haarscharf vorbei`,
+  meister: (g) => `Erreiche ${g}-mal den Multiplikator ×5`,
+  runden: (g, min) => `Schaffe ${g} Fahrten mit mindestens ${kmText(min)}\u00a0km`,
+};
 const DAILY = [
-  { id: 'meters', goal: 7500, reward: 750, text: (g) => `Fahre insgesamt ${(g / 1000).toLocaleString('de-DE')} km` },
-  { id: 'near', goal: 15, reward: 750, text: (g) => `Schaffe ${g} knappe oder sehr knappe Manöver` },
-  { id: 'exits', goal: 5, reward: 750, text: (g) => `Passiere ${g} Ausfahrten` },
+  { id: 'meters', goal: 7500, reward: 750 },
+  { id: 'near', goal: 15, reward: 750 },
+  { id: 'exits', m: 'runden', goal: 5, min: 500, reward: 750 },   // statt 5 Ausfahrten: die erste liegt bei rund 2 km, so weit kommen Anfänger im Startauto selten
 ];
 const WEEKLY = [
-  { id: 'meters', goal: 150000, reward: 7500, text: (g) => `Fahre in dieser Woche ${(g / 1000).toLocaleString('de-DE')} km` },
+  { id: 'meters', goal: 150000, reward: 7500, text: TEXT.woche },
 ];
+// je Stufe drei Plätze; aus jedem Platz gilt täglich eine Aufgabe
+const KOENNEN = [
+  null,
+  { reward: 1000, plaetze: [
+    [{ id: 'meters', goal: 12000 }, { id: 'meters', m: 'lauf', max: true, goal: 4000 }],
+    [{ id: 'near', goal: 30 }, { id: 'near', m: 'haarscharf', goal: 8 }, { id: 'near', m: 'meister', goal: 2 }],
+    [{ id: 'exits', goal: 8 }, { id: 'exits', m: 'runden', goal: 3, min: 2500 }]] },
+  { reward: 1250, plaetze: [
+    [{ id: 'meters', goal: 18000 }, { id: 'meters', m: 'lauf', max: true, goal: 7000 }, { id: 'meters', m: 'geister', goal: 6000 }],
+    [{ id: 'near', goal: 50 }, { id: 'near', m: 'haarscharf', goal: 15 }, { id: 'near', m: 'meister', goal: 4 }],
+    [{ id: 'exits', goal: 12 }, { id: 'exits', m: 'runden', goal: 3, min: 5000 }]] },
+  { reward: 1500, plaetze: [
+    [{ id: 'meters', goal: 25000 }, { id: 'meters', m: 'lauf', max: true, goal: 12000 }, { id: 'meters', m: 'geister', goal: 10000 }],
+    [{ id: 'near', goal: 75 }, { id: 'near', m: 'haarscharf', goal: 25 }, { id: 'near', m: 'meister', goal: 6 }],
+    [{ id: 'exits', goal: 16 }, { id: 'exits', m: 'runden', goal: 3, min: 8000 }]] },
+];
+/** Könnensstufe 0–3 aus der weitesten Fahrt und den gefahrenen Kilometern */
+export function koennen(save) {
+  const best = Math.max((save.career && save.career.bestRunMeters) || 0, (save.stats && save.stats.bestMeters) || 0);
+  const alle = Math.max((save.career && save.career.meters) || 0, (save.stats && save.stats.meters) || 0);
+  return best >= 15000 && alle >= 750000 ? 3 : best >= 8000 && alle >= 250000 ? 2 : best >= 4000 && alle >= 50000 ? 1 : 0;
+}
+const tagNr = (key) => { const [y, m, d] = key.split('-').map(Number); return Math.floor(Date.UTC(y, m - 1, d) / 86400000); };
+/** Tagesaufgaben eines Tages für eine Könnensstufe */
+export function tagesliste(key, stufe) {
+  const K = KOENNEN[stufe];
+  if (!K) return DAILY;
+  const n = tagNr(key);
+  return K.plaetze.map((p, i) => ({ ...p[(n + i) % p.length], reward: K.reward }));   // versetzt, damit nicht alle Plätze zugleich wechseln
+}
 const SET = 2;   // Version der Aufgabenliste: ältere Listen werden ersetzt
 export const REWARDS = { daily: DAILY.map((d) => ({ coins: d.reward })), weekly: WEEKLY.map((d) => ({ coins: d.reward })) };
 
@@ -29,15 +74,7 @@ export const DAILY_CYCLE = [
 // ---------- Datum ----------
 const pad = (n) => String(n).padStart(2, '0');
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-export function weekKey(d = new Date()) {
-  // ISO-Woche (Montag bis Sonntag)
-  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-  const day = t.getUTCDay() || 7;
-  t.setUTCDate(t.getUTCDate() + 4 - day);
-  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
-  const w = Math.ceil(((t - y0) / 86400000 + 1) / 7);
-  return `${t.getUTCFullYear()}-W${pad(w)}`;
-}
+export { weekKey };
 const yesterdayKey = () => { const d = new Date(); return dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1)); };
 /** Zeit bis Mitternacht bzw. bis Montag 0 Uhr als Text */
 export function timeLeft(kind) {
@@ -48,27 +85,120 @@ export function timeLeft(kind) {
   return h >= 48 ? `noch ${Math.floor(h / 24)} Tage` : h >= 1 ? `noch ${h} Std.` : 'endet bald';
 }
 
-const fresh = (pool) => pool.map((p, tier) => ({ id: p.id, tier, goal: p.goal, prog: 0, done: false, claimed: false }));
+const texten = (p) => (p.text || TEXT[p.m || p.id] || (() => 'Aufgabe'))(p.goal, p.min);
+const fresh = (pool) => pool.map((p, tier) => ({ id: p.id, tier, goal: p.goal, prog: 0, done: false, claimed: false,
+  reward: p.reward, text: texten(p), ...(p.m ? { m: p.m } : {}), ...(p.max ? { max: true } : {}), ...(p.min ? { min: p.min } : {}) }));
+/** ältere Listen ohne eigene Angaben: Ziel, Text und Belohnung aus den festen Aufgaben eintragen (gleicher Inhalt wie bisher) */
+function einfrieren(kind, liste) {
+  let neu = false;
+  for (const t of liste) {
+    if (typeof t.text === 'string' && Number.isFinite(t.reward)) continue;
+    const d = defOf(kind, t.id);
+    if (!Number.isFinite(t.goal)) t.goal = d ? d.goal : 1;
+    if (typeof t.text !== 'string') t.text = d ? texten({ ...d, m: t.m, goal: t.goal, min: t.min }) : 'Aufgabe';   // Text nach dem, was diese Aufgabe zählt
+    if (!Number.isFinite(t.reward)) t.reward = d ? d.reward : (kind === 'weekly' ? WEEKLY : DAILY)[0].reward;
+    neu = true;
+  }
+  return neu;
+}
+
+// ---------- Belege: jede Aufgabe zahlt je Tag bzw. Woche genau einmal (abgeholt oder nachgereicht) ----------
+// save.missions.belege = { 'daily:2026-12-20:near': Zeit } überlebt eine verstellte Uhr und die Zusammenführung zweier Geräte
+const BELEGE_MAX = 160;
+const RAUM = { daily: 'day', weekly: 'week' };
+const RAUM_FORM = { daily: /^\d{4}-\d{2}-\d{2}$/, weekly: /^\d{4}-W\d{2}$/ };
+const belegeVon = (m) => (m.belege && typeof m.belege === 'object' && !Array.isArray(m.belege) ? m.belege : (m.belege = {}));
+const belegVon = (kind, raum, t) => `${kind}:${raum}:${t.id}`;
+/** feste Buchungs-ID (UUID-Form) aus Fahrer und Beleg: Holen zwei Geräte dieselbe Aufgabe, ist es für den Server dieselbe Buchung */
+function festeId(text) {
+  let a = 1779033703, b = 3144134277, c = 1013904242, d = 2773480762;
+  for (let i = 0; i < text.length; i++) {
+    const k = text.charCodeAt(i);
+    a = b ^ Math.imul(a ^ k, 597399067); b = c ^ Math.imul(b ^ k, 2869860233); c = d ^ Math.imul(c ^ k, 951274213); d = a ^ Math.imul(d ^ k, 2716044179);
+  }
+  a = Math.imul(c ^ (a >>> 18), 597399067); b = Math.imul(d ^ (b >>> 22), 2869860233); c = Math.imul(a ^ (c >>> 17), 951274213); d = Math.imul(b ^ (d >>> 19), 2716044179);
+  a ^= b ^ c ^ d; b ^= a; c ^= a; d ^= a;
+  const h = [a, b, c, d].map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-8${h.slice(13, 16)}-${'89ab'[parseInt(h[16], 16) & 3]}${h.slice(17, 20)}-${h.slice(20)}`;
+}
+/** fertige Aufgabe bezahlen; null = für diesen Tag bzw. diese Woche schon bezahlt */
+function bezahle(save, kind, raum, t) {
+  const b = belegeVon(save.missions), ref = belegVon(kind, raum, t), op = festeId(`${(save.profile && save.profile.pid) || ''}|${ref}`);
+  const schon = !!b[ref] || (save.coinQ || []).some((o) => o.op === op || (o.k === 'mission' && o.ref === ref));
+  t.claimed = true;
+  b[ref] ||= Date.now();
+  const alle = Object.keys(b);
+  if (alle.length > BELEGE_MAX) for (const k of alle.sort((x, y) => b[x] - b[y]).slice(0, alle.length - BELEGE_MAX)) delete b[k];
+  if (schon) return null;
+  const r = rewardOf(kind, t), id = earn(save, 'mission', r.coins, ref), o = id && save.coinQ.find((x) => x.op === id);
+  if (o) o.op = op;
+  save.nitro = Math.min(999, (save.nitro || 0) + (r.nitro || 0));
+  if (kind === 'daily') save.stats.missions = (save.stats.missions || 0) + 1;
+  return r;
+}
+
+// ---------- Tages- und Wochenwechsel ----------
+/** alte Liste schließen: Fertiges einmal nachreichen, Unfertiges für die Anzeige „Verpasst“ merken (nicht bei zurückgestellter Uhr) */
+function schliesse(save, kind, raum, liste, erg, vorwaerts = true) {
+  if (!RAUM_FORM[kind].test(raum)) return;         // beschädigter Stand: ohne lesbaren Tag kein Beleg, also auch kein Lohn
+  einfrieren(kind, liste);
+  for (const t of liste) {
+    if (t.claimed) continue;
+    if (t.done) { const r = bezahle(save, kind, raum, t); if (r) erg.lohn.push({ raum, text: textOf(kind, t), coins: r.coins }); }
+    else if (vorwaerts) erg.verpasst.push({ kind, raum, id: t.id, text: textOf(kind, t), prog: Math.max(0, Number(t.prog) || 0), goal: t.goal, coins: rewardOf(kind, t).coins });
+  }
+}
+/** Liste eines Tages, der schon einmal dran war (verstellte Uhr, Zeitzone): Bezahltes gilt weiter als abgeholt */
+function schonBezahlt(m, kind) {
+  const b = belegeVon(m);
+  for (const t of m[kind]) if (b[belegVon(kind, m[RAUM[kind]], t)]) { t.prog = t.goal; t.done = t.claimed = true; }
+}
+/** „22.12.“ oder „Woche 51“ */
+export const tagText = (raum) => { const x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raum); return x ? `${x[3]}.${x[2]}.` : `Woche ${String(raum).split('-W')[1] || ''}`.trim(); };
+/** nachgereichter Lohn: eine Nachricht im Postfach (roter Punkt), je Wechsel genau eine */
+function meldeLohn(save, lohn) {
+  const raeume = [...new Set(lohn.map((x) => x.raum))], summe = lohn.reduce((n, x) => n + x.coins, 0);
+  postLegen(save, {
+    id: `aufg:${raeume.join('+')}`, title: 'Aufgabenlohn nachgereicht',
+    text: `Fertig, aber nicht abgeholt (${raeume.map(tagText).join(', ')}): ${lohn.map((x) => `${x.text} (+${x.coins.toLocaleString('de-DE')})`).join(' · ')}. Die ${summe.toLocaleString('de-DE')} Münzen sind schon gutgeschrieben.`,
+    act: { screen: 'aufgaben', label: 'Zu den Aufgaben' },
+  });
+}
+/** verpasste Aufgaben des letzten Wechsels: { liste: [{ kind, raum, id, text, prog, goal, coins }] } oder null; einmal unter „Aufgaben“ gezeigt */
+export const verpasstVon = (save) => { const v = save.missions && save.missions.verpasst; return v && Array.isArray(v.liste) && v.liste.length ? v : null; };
+export function verpasstGesehen(save) { if (!verpasstVon(save)) return false; save.missions.verpasst = null; writeSave(save); return true; }
 
 /** neue Aufgaben bei neuem Tag/neuer Woche */
 export function refreshMissions(save) {
   const m = save.missions;
   const d = dayKey(), w = weekKey();
   let changed = false;
-  if (m.set !== SET) { m.set = SET; m.day = ''; m.week = ''; }   // alte Aufgabenliste ersetzen (ohne Gutschrift oder Abzug)
-  if (m.day !== d) { m.day = d; m.daily = fresh(DAILY); changed = true; }
-  if (m.week !== w) { m.week = w; m.weekly = fresh(WEEKLY); changed = true; }
+  if (!((m.set || 0) >= SET)) { m.set = SET; m.day = ''; m.week = ''; }   // alte Aufgabenliste ersetzen (ohne Gutschrift oder Abzug)
+  const erg = { lohn: [], verpasst: [] };
+  // von einem zweiten Gerät übernommen (save.js vereinige): dort fertig, nirgends abgeholt
+  if (Array.isArray(m.nachtrag)) { for (const x of m.nachtrag) if (x && RAUM[x.kind] && typeof x.raum === 'string' && Array.isArray(x.liste)) schliesse(save, x.kind, x.raum, x.liste.filter((t) => t && t.done), erg, false); delete m.nachtrag; changed = true; }
+  if (m.day !== d) { const alt = m.day; if (alt) schliesse(save, 'daily', alt, m.daily, erg, d > alt); m.day = d; m.daily = fresh(tagesliste(d, koennen(save))); schonBezahlt(m, 'daily'); changed = true; }
+  if (m.week !== w) { const alt = m.week; if (alt) schliesse(save, 'weekly', alt, m.weekly, erg, w > alt); m.week = w; m.weekly = fresh(WEEKLY); schonBezahlt(m, 'weekly'); changed = true; }
+  if (erg.verpasst.length) {
+    const neu = new Set(erg.verpasst.map((x) => x.kind)), v = verpasstVon(save);
+    m.verpasst = { liste: [...erg.verpasst, ...(v ? v.liste.filter((x) => !neu.has(x.kind)) : [])] };      // je Art nur der letzte Wechsel
+  }
+  if (erg.lohn.length) meldeLohn(save, erg.lohn);
+  if (einfrieren('daily', m.daily)) changed = true;
+  if (einfrieren('weekly', m.weekly)) changed = true;
   if (changed) writeSave(save);
   return m;
 }
 
 export const defOf = (kind, id) => (kind === 'daily' ? DAILY : WEEKLY).find((p) => p.id === id);
-export const textOf = (kind, t) => defOf(kind, t.id).text(t.goal);
-export const rewardOf = (kind, t) => ({ coins: defOf(kind, t.id).reward });
+// Text und Belohnung kommen aus der Aufgabe selbst; eine unbekannte Kennung bringt nie etwas zum Absturz
+export const textOf = (kind, t) => { if (typeof t.text === 'string') return t.text; const d = defOf(kind, t.id); return d ? texten({ ...d, m: t.m, goal: t.goal, min: t.min }) : 'Aufgabe'; };
+export const rewardOf = (kind, t) => ({ coins: Number.isFinite(t.reward) ? t.reward : (defOf(kind, t.id) || (kind === 'weekly' ? WEEKLY : DAILY)[0]).reward });
 export const claimable = (save) => [...save.missions.daily, ...save.missions.weekly].filter((t) => t.done && !t.claimed).length;
 
 /**
  * Runde verbuchen: Statistik und Aufgaben. run = { meters, score, mult, playTime, topSpeed, counts: {haarscharf, ...}, car }
+ * car: null = kein eigenes Auto (Probefahrt). rated: { meters } = gewerteter Stand vor einer Rettung, null = Fahrt ohne Wertung (1v1, Boost)
  * Gibt die neu erfüllten Aufgaben zurück (Text).
  */
 export function finishRun(save, run) {
@@ -85,23 +215,23 @@ export function finishRun(save, run) {
     nitro: run.nitro || 0, crashes: run.crashed ? 1 : 0, coinsEarned: run.coins || 0,
   };
   for (const [k, v] of Object.entries(add)) st[k] = (st[k] || 0) + v;
-  if (!ghost) {
-    st.bestMeters = Math.max(st.bestMeters || 0, run.meters);
+  if (!ghost && run.rated !== null) {
+    st.bestMeters = Math.max(st.bestMeters || 0, run.rated && Number.isFinite(run.rated.meters) ? run.rated.meters : run.meters);
     st.bestMult = Math.max(st.bestMult || 0, run.mult);
     st.topSpeed = Math.max(st.topSpeed || 0, Math.round(run.topSpeed));
   }
-  save.carRuns[run.car] = (save.carRuns[run.car] || 0) + 1;
+  if (run.car) save.carRuns[run.car] = (save.carRuns[run.car] || 0) + 1;
 
-  // Aufgaben (beide Modi): Strecke, knappe Manöver, Ausfahrten
-  const value = { meters: run.meters, near: run.near || 0, exits: run.exitsPassed || 0 };
+  // Aufgaben (beide Modi): Strecke, knappe Manöver, Ausfahrten und die Zähler der Könnensstufen
+  const value = { meters: run.meters, near: run.near || 0, exits: run.exitsPassed || 0,
+    lauf: run.meters, geister: ghost ? run.meters : 0, haarscharf: run.counts.haarscharf || 0, meister: run.counts.meister || 0 };
   const done = [];
   const apply = (kind, list) => {
     for (const t of list) {
       if (t.done) continue;
-      const def = defOf(kind, t.id);
-      if (!def) continue;
-      const v = value[t.id] || 0;
-      t.prog = t.prog + v;
+      const m = t.m || t.id;
+      const v = m === 'runden' ? (run.meters >= (t.min || 0) ? 1 : 0) : value[m] || 0;
+      t.prog = t.max ? Math.max(t.prog || 0, v) : (t.prog || 0) + v;
       if (t.prog >= t.goal) { t.prog = t.goal; t.done = true; done.push(textOf(kind, t));  }
     }
   };
@@ -115,11 +245,7 @@ export function finishRun(save, run) {
 export function claimMission(save, kind, idx) {
   const t = save.missions[kind][idx];
   if (!t || !t.done || t.claimed) return null;
-  const r = rewardOf(kind, t);
-  t.claimed = true;
-  earn(save, 'mission', r.coins, `${kind}:${t.id}`);
-  save.nitro = (save.nitro || 0) + (r.nitro || 0);
-  if (kind === 'daily') save.stats.missions = (save.stats.missions || 0) + 1;
+  const r = bezahle(save, kind, save.missions[RAUM[kind]], t);   // Beleg: je Tag/Woche und Aufgabe einmal
   writeSave(save);
   return r;
 }
@@ -148,7 +274,7 @@ export function claimDaily(save) {
   D.best = Math.max(D.best || 0, D.streak);
   const r = dailyReward(D.streak);
   earn(save, 'daily', r.coins, D.last);
-  save.nitro = (save.nitro || 0) + r.nitro;
+  save.nitro = Math.min(999, (save.nitro || 0) + r.nitro);
   writeSave(save);
   return { ...r, day: D.streak };
 }

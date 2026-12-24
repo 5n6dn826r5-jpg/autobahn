@@ -37,7 +37,7 @@ Schon verschickte alte Bestätigungslinks (Rückweg Spieleinstieg) funktionieren
 | `src/account.js`, `src/online.js` | nutzen `authcore.js`; nur `signUp` bekommt den neuen Rückweg |
 | `sw.js` | Bestätigungsseite wird nie aus dem Speicher geliefert und nie gespeichert |
 | `tools/stamp.py` | versioniert auch die Dateien der Bestätigungsseite |
-| `supabase/mail/` | fertige Mail (Deutsch als Standard, Englisch separat), Betreff, Textfassung |
+| `supabase/mail/` | fertige Mail (Deutsch als Standard, Englisch separat), Betreff, Textfassung; dazu `passwort-*` für „Reset Password“ (gleicher Platzhalter `{{ .ConfirmationURL }}`, Eintragen: `docs/remaster/FREIGABEN.md`) |
 
 ## Noch nötige Einstellungen (von Hand, nicht durch Claude)
 

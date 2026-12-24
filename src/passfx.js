@@ -1,7 +1,11 @@
 // Battle Pass: kurze Effekte (Partikel, Hochzählen, Vollbild-Moment, Stufenaufstieg).
 // Nur transform und opacity, damit es auf Mittelklasse-Handys flüssig bleibt.
 
-export const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+/** reduzierte Bewegung: nach dem Start gilt die Wahl aus den Einstellungen (main.js setzt .rm am #stage), vorher die Systemeinstellung */
+export const reduced = () => {
+  const s = window.__booted && document.getElementById('stage');
+  return s ? s.classList.contains('rm') : !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+};
 
 let layer = null;
 function fxLayer() {

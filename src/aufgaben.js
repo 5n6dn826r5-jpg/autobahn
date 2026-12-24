@@ -2,7 +2,7 @@
 // Alle drei Abholwege nutzen claimDaily / claimMission aus missions.js und denselben Spielstand.
 // Vor jeder Buchung wird das Datum erneut geprüft: hat der Tag gewechselt, wird zuerst die Anzeige aktualisiert.
 
-import { refreshMissions, textOf, rewardOf, claimMission, dailyState, dailyReward, claimDaily, dayKey } from './missions.js?v=20261224004630';
+import { refreshMissions, textOf, rewardOf, claimMission, dailyState, dailyReward, claimDaily, dayKey } from './missions.js?v=20261224111855';
 
 // Texte an einer Stelle (zum Übersetzen)
 const T = {
@@ -11,8 +11,8 @@ const T = {
   days7: '7 Tage', yourStreak: 'Deine Serie', keep: 'Täglich abholen und die Serie halten.', boostOn: (b) => `+${b} % auf deine Münzen`,
   dayN: (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'}`, inRow: (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'} in Serie`, startRow: 'Starte deine Serie', bonus: (b) => `Serienbonus +${b} %`,
   until: 'Bis Mitternacht unter „Aufgaben“ abholbar.', secured: 'Gesichert', got: 'Belohnung erhalten', updated: 'Dein Guthaben wurde aktualisiert.',
-  range: (a, b) => `Tag ${a} bis ${b}`, claimDay: (n) => `Tag ${n} abholen`, gotToday: 'Heute abgeholt', tomorrow: 'Morgen', missed: 'Verpasst du einen Tag, beginnt die Serie von vorn.',
-  rules: 'Fortschritt nach jeder Runde in beiden Spielmodi.', coins: 'Münzen', nitro: 'Nitro', left: (h) => (h >= 48 ? `Noch ${Math.floor(h / 24)} Tage` : h >= 1 ? `Noch ${h} Std.` : 'Endet bald'),
+  range: (a, b) => `Tag ${a} bis ${b}`, claimDay: (n) => `Tag ${n} abholen`, gotToday: 'Heute abgeholt', tomorrow: 'Morgen', peak: 'Nächster Höhepunkt', missed: 'Verpasst du einen Tag, beginnt die Serie von vorn.',
+  rules: 'Zählt in Klassisch, Geisterfahrer und 1v1, nicht im Zeitrennen und gegen Rivalen.', coins: 'Münzen', nitro: 'Nitro', left: (h) => (h >= 48 ? `Noch ${Math.floor(h / 24)} Tage` : h >= 1 ? `Noch ${h} Std.` : 'Endet bald'),
   nextIn: (h) => (h >= 1 ? `Morgen in ${h} Std.` : 'Gleich geht’s weiter'), back: 'Zurück zu Aufgaben', dot: 'Aufgaben, Belohnung verfügbar', newDay: 'Neuer Tag – Anzeige aktualisiert',
 };
 
@@ -43,7 +43,7 @@ const MOTIF = { meters: 0, near: 1, exits: 2 };
 export function createAufgaben(ctx) {
   const { save, sound } = ctx;
   let renderedDay = '';            // Tag, für den die Anzeige gebaut wurde
-  let shownDay = dayKey();         // Meldung höchstens einmal je Tag (der Start zählt; neue Meldung erst nach Tageswechsel)
+  let shownDay = '';               // Tag, an dem die Meldung wirklich zu sehen war (höchstens einmal je Tag)
   let aufScroll = null;            // Scrollstand der Aufgaben beim Wechsel in die 7-Tage-Übersicht
   let busy = false;
   let pop = null, popTimer = 0, popDay = '';
@@ -100,7 +100,7 @@ export function createAufgaben(ctx) {
     let tiles = '';
     for (let i = 0; i < 7; i++) tiles += tile(f + i, i, st);
     return `<div class="aq"><div class="aqpane"><div class="aqdaily"><div class="aqintro"><span class="aqeyebrow">${I('fire')}${T.yourStreak}</span><div class="aqtoday">${T.dayN(st.streak)}</div><p>${r.bonus ? T.boostOn(r.bonus) : T.keep}</p></div>
-      <div class="aqsec"><h3>${T.range(f, f + 6)}</h3>${time(st.claimed ? T.nextIn(hoursLeft('day')) : T.left(hoursLeft('day')))}</div><ol class="aqtiles">${tiles}</ol>
+      <div class="aqsec"><h3>${T.range(f, f + 6)}</h3>${time(st.claimed ? T.nextIn(hoursLeft('day')) : T.left(hoursLeft('day')))}</div><ol class="aqtiles">${tiles}</ol>${peakHTML(day)}
       <div class="aqfoot">${st.claimed ? `<div class="aqgot">${I('check')}${T.gotToday}</div><div class="aqnext">${T.tomorrow} ${pay(day + 1)}</div>`
         : `${goldBtn('data-claim', `${T.claimDay(day)} ${I('double')}`)}<p>${T.missed}</p>`}</div></div></div><div class="aqtoast" role="status" hidden></div></div>`;
   }
@@ -164,6 +164,17 @@ export function createAufgaben(ctx) {
     });
   }
 
+  /** nächster Tag der Serie, der mehr bringt als die Tage davor: Nitro dazu oder ein höherer Serienbonus */
+  function peak(day) {
+    const jetzt = dailyReward(day);
+    for (let d = day + 1; d <= day + 7; d++) { const r = dailyReward(d); if (r.nitro || r.bonus > jetzt.bonus) return { d, r }; }
+    return null;
+  }
+  function peakHTML(day) {
+    const h = peak(day);
+    return h ? `<div class="aqpeak"><small>${T.peak}</small><b>${T.day} ${h.d}</b><span>${num(h.r.coins)} ${T.coins}${h.r.nitro ? ` + ${h.r.nitro} ${T.nitro}` : ''}${h.r.bonus > dailyReward(day).bonus ? ` · ${T.bonus(h.r.bonus)}` : ''}</span></div>` : '';
+  }
+
   // ---------- Meldung am Tagesanfang ----------
   function popHTML(got) {
     const { st, day } = view(), r = dailyReward(day), f = first(day);
@@ -178,7 +189,7 @@ export function createAufgaben(ctx) {
       <div class="dpkicker"><i></i>${I(got ? 'check' : 'gift')}${got ? T.claimed : T.daily}<i></i></div>
       <h2 id="dp-title">${got ? T.secured.toUpperCase() : `${T.day.toUpperCase()} ${day}`}<em>.</em></h2>
       <div class="dpcase"><div class="aqshine"></div></div>${pay(day, true)}
-      <div class="dpseq"><div class="dprow"><b>${I('fire')}${head}</b><small>${T.day} ${((day - 1) % 7) + 1} ${T.of7}</small></div><ol class="dpsteps">${steps}</ol></div>
+      <div class="dpseq"><div class="dprow"><b>${I('fire')}${head}</b><small>${T.day} ${((day - 1) % 7) + 1} ${T.of7}</small></div><ol class="dpsteps">${steps}</ol></div>${peakHTML(day)}
       <p>${got ? T.updated : T.until}</p></div>
       <div class="dpactions">${got ? `<div class="aqgot">${I('check')}${T.got}</div>` : `${goldBtn('data-claim', `${T.claimNow} ${I('double')}`)}<button type="button" class="dplater" data-later>${T.later}</button>`}</div></div>`;
   }
@@ -223,9 +234,8 @@ export function createAufgaben(ctx) {
   }
   /** Meldung zeigen, wenn die Tagesbelohnung offen ist und nichts anderes im Weg ist */
   function showDaily() {
-    shownDay = dayKey();
     if (dailyState(save).claimed || popOpen() || !ctx.canPopup()) return false;
-    popDay = dayKey();
+    popDay = shownDay = dayKey();          // erst merken, wenn sie wirklich erscheint: ist gerade etwas im Weg, kommt sie später
     renderedDay = popDay;
     ensurePop().hidden = false;
     delete pop.dataset.got;
@@ -233,7 +243,7 @@ export function createAufgaben(ctx) {
     return true;
   }
   /** nach Tageswechsel (App kam zurück, Menü wieder frei): Meldung einmal für den neuen Tag */
-  function maybeDaily() { if (dayKey() !== shownDay) showDaily(); }
+  function maybeDaily() { return dayKey() !== shownDay && showDaily(); }
 
   return {
     tasks: { title: T.tasks, body: tasksBody, bind: tasksBind },

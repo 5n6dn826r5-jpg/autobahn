@@ -41,8 +41,8 @@ export const ACHV_ROWS = [
    "10 km insgesamt",
    "50 km insgesamt",
    "250 km insgesamt",
-   "1000 km insgesamt",
-   "5000 km insgesamt"
+   "1.000 km insgesamt",
+   "5.000 km insgesamt"
   ],
   "ids": [
    "ho.meters.1",
@@ -96,7 +96,7 @@ export const ACHV_ROWS = [
    "25 Runden",
    "100 Runden",
    "300 Runden",
-   "1000 Runden"
+   "1.000 Runden"
   ],
   "ids": [
    "ho.runs.1",
@@ -177,7 +177,7 @@ export const ACHV_ROWS = [
    "25 sehr knappe Manöver",
    "100 sehr knappe Manöver",
    "500 sehr knappe Manöver",
-   "2000 sehr knappe Manöver"
+   "2.000 sehr knappe Manöver"
   ],
   "ids": [
    "ho.close.1",
@@ -200,7 +200,7 @@ export const ACHV_ROWS = [
    400
   ],
   "targets": [
-   "1 Windschatten-Schübe",
+   "1 Windschatten-Schub",
    "5 Windschatten-Schübe",
    "25 Windschatten-Schübe",
    "100 Windschatten-Schübe",
@@ -227,7 +227,7 @@ export const ACHV_ROWS = [
    120
   ],
   "targets": [
-   "1 Baustellen ohne Kontakt",
+   "1 Baustelle ohne Kontakt",
    "3 Baustellen ohne Kontakt",
    "10 Baustellen ohne Kontakt",
    "40 Baustellen ohne Kontakt",
@@ -254,11 +254,11 @@ export const ACHV_ROWS = [
    150000
   ],
   "targets": [
-   "1000 Punkte in einer Fahrt",
-   "5000 Punkte in einer Fahrt",
-   "20000 Punkte in einer Fahrt",
-   "50000 Punkte in einer Fahrt",
-   "150000 Punkte in einer Fahrt"
+   "1.000 Punkte in einer Fahrt",
+   "5.000 Punkte in einer Fahrt",
+   "20.000 Punkte in einer Fahrt",
+   "50.000 Punkte in einer Fahrt",
+   "150.000 Punkte in einer Fahrt"
   ],
   "ids": [
    "ho.best.1",
@@ -335,7 +335,7 @@ export const ACHV_ROWS = [
    50
   ],
   "targets": [
-   "1 eigene Bestzeiten verbessert",
+   "1 eigene Bestzeit verbessert",
    "3 eigene Bestzeiten verbessert",
    "8 eigene Bestzeiten verbessert",
    "20 eigene Bestzeiten verbessert",
@@ -420,7 +420,7 @@ export const ACHV_ROWS = [
    "25 km mit einem Auto",
    "100 km mit einem Auto",
    "300 km mit einem Auto",
-   "1000 km mit einem Auto"
+   "1.000 km mit einem Auto"
   ],
   "ids": [
    "ho.favorite.1",
@@ -443,7 +443,7 @@ export const ACHV_ROWS = [
    10
   ],
   "targets": [
-   "1 Autos auf Stufe 10",
+   "1 Auto auf Stufe 10",
    "2 Autos auf Stufe 10",
    "3 Autos auf Stufe 10",
    "5 Autos auf Stufe 10",
@@ -524,7 +524,7 @@ export const ACHV_ROWS = [
    5
   ],
   "targets": [
-   "1 Strecken mit 5 km",
+   "1 Strecke mit 5 km",
    "2 Strecken mit 5 km",
    "3 Strecken mit 5 km",
    "4 Strecken mit 5 km",
@@ -551,7 +551,7 @@ export const ACHV_ROWS = [
    100
   ],
   "targets": [
-   "1 beendete Geisterrennen",
+   "1 beendetes Geisterrennen",
    "3 beendete Geisterrennen",
    "10 beendete Geisterrennen",
    "30 beendete Geisterrennen",
@@ -578,7 +578,7 @@ export const ACHV_ROWS = [
    100
   ],
   "targets": [
-   "1 beendete 1v1-Duelle",
+   "1 beendetes 1v1-Duell",
    "3 beendete 1v1-Duelle",
    "10 beendete 1v1-Duelle",
    "30 beendete 1v1-Duelle",
