@@ -4,8 +4,8 @@
 // bewegt die Räder (Skinning) – kein zusätzlicher Zeichenaufruf. Punkte, Normalen und Dreiecke bleiben die geteilten
 // Originaldaten des Modells, die Zuordnung wird je Modell einmal berechnet.
 import * as THREE from 'three';
-import { modelReady } from './glbcar.js?v=20261224122606';
-import { setBrake } from './cars.js?v=20261224122606';
+import { modelReady } from './glbcar.js?v=20261226051401';
+import { setBrake } from './cars.js?v=20261226051401';
 
 export const LENK = {
   max: 10 * Math.PI / 180,   // größter Einschlag (alle Modelle nachgemessen, auch mit Bodykit: kein Reifen berührt das Radhaus)

@@ -1,11 +1,11 @@
 // Öffentliches Fahrerprofil: eigenes Ausstellungsfahrzeug, Privatsphäre, Hochladen der gespeicherten Konfiguration.
 // Hochgeladen wird nur, was im Spielstand gespeichert ist (keine Optik-Vorschau), und nur bei Änderungen.
-import { CARS } from './garage.js?v=20261224122606';
-import { customFor, selOf, writeSave } from './save.js?v=20261224122606';
-import { tuneOf, AREAS } from './tuning.js?v=20261224122606';
-import { pushShowroom, pushPrivacy } from './online.js?v=20261224122606';
-import { sanitizeStickers } from './optik.js?v=20261224122606';
-import { kitAussehen } from './bodykit.js?v=20261224122606';
+import { CARS } from './garage.js?v=20261226051401';
+import { customFor, selOf, writeSave } from './save.js?v=20261226051401';
+import { tuneOf, AREAS } from './tuning.js?v=20261226051401';
+import { pushShowroom, pushPrivacy } from './online.js?v=20261226051401';
+import { sanitizeStickers } from './optik.js?v=20261226051401';
+import { kitAussehen } from './bodykit.js?v=20261226051401';
 
 export const PRIV_DEFAULT = { profile: true, showroom: true, plate: false, stats: true };
 /** neutrales Kennzeichen, wenn der Besitzer seins nicht freigibt (die echte Kombination wird dann nicht übertragen) */
@@ -32,15 +32,16 @@ export function configOf(save, key) {
   return { v: 1, sel, tune, frame: save.plateFrame || null, km: Math.round(((save.career && save.career.carMeters && save.career.carMeters[key]) || 0) / 100) / 10 };
 }
 
-/** Ausstellungsfahrzeug wählen (null = keins); lädt sofort hoch */
+/** Ausstellungsfahrzeug wählen (null = keins); lädt sofort hoch. true = beim Server angekommen, sonst folgt es beim nächsten Abgleich */
 export async function exhibit(save, key) {
   const s = showroomOf(save);
   if (key && !canExhibit(save, key)) return false;
   s.car = key || null;
   s.sent = '';
   writeSave(save);
+  for (let i = 0; busy && i < 80; i++) await new Promise((r) => setTimeout(r, 100));   // läuft gerade ein Abgleich (noch mit dem alten Auto): abwarten
   await syncShowroom(save);
-  return true;
+  return !!s.sent && JSON.parse(s.sent)[0] === s.car;
 }
 
 let busy = false;

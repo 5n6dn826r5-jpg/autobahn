@@ -4,9 +4,9 @@
 // Nur im Menü und erst, wenn kurz Ruhe ist, nie während einer Fahrt. Gehalten werden höchstens zwei Autos (eigenes und Leihwagen)
 // mit je zwei kleinen Bildern; fehlt eines, zeigt die Oberfläche das Serienbild aus assets/cars.
 import * as THREE from 'three';
-import { usesModel, hasModel, setNitro } from './cars.js?v=20261224122606';
-import { whenReady } from './platecore.js?v=20261224122606';
-import { kitLaden, spaeter } from './bodykit.js?v=20261224122606';
+import { usesModel, hasModel, setNitro } from './cars.js?v=20261226051401';
+import { whenReady } from './platecore.js?v=20261226051401';
+import { kitLaden, spaeter } from './bodykit.js?v=20261226051401';
 
 const BREITE = 640;                                     // größte Bildbreite in Gerätepixeln, Höhe = Hälfte
 const RUHE = 1.1, PAUSE = 0.3;                          // Sekunden nach der letzten Änderung bzw. zwischen zwei Aufnahmen

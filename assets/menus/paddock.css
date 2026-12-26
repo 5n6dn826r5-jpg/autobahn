@@ -117,7 +117,6 @@ body .toggle[aria-checked=false]{background:#090c12;box-shadow:var(--pd-rim)}
 #screen .carspec .cs b{display:block;font:var(--pd-race);font-size:24px;color:white;margin-bottom:3px}
 #screen .unlock .ul{font-size:16px}
 #screen .unlock .us{color:#bdcada}
-#screen .showbtn,#screen .showlink{border-radius:2px;background:#282f3e;color:white;min-height:30px}
 #screen.s-tuning .tunepanel{background:linear-gradient(180deg,#14172130,#10131bf9 23%),linear-gradient(90deg,#0b0e14cc,#0a0d14c9),url('motor.webp') top center / 100% auto no-repeat,#10131b}
 #tucar{color:#fff;text-transform:uppercase;text-shadow:0 1px 6px #000}
 #screen .cats{gap:2px;clip-path:none;background:#070a10;padding:3px}
@@ -475,12 +474,8 @@ body .tt-panel{max-height:calc(100dvh - 36px);overflow:clip auto}
 #screen.s-garage .carspec .cs{padding:5px 0}
 #screen.s-garage .carspec .cs b{display:inline;font-size:18px;margin:0}
 #screen.s-garage .unlock{width:100%;margin:6px 0 8px}
-#screen.s-garage .mst{display:block;width:100%;margin:0;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#screen.s-garage .mst{display:block;width:100%;margin:0;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:center}
 #screen.s-garage .mst .mh b{font-size:14px}
 #screen.s-garage .mst .mh span{display:inline-flex;align-items:center;gap:7px}
-#screen.s-garage .mst .mchev{width:7px;height:7px;border:solid #ff6473;border-width:0 2px 2px 0;transform:rotate(225deg) translate(-2px,-2px);transition:transform .2s}
-#screen.s-garage .mst[aria-expanded=true] .mchev{transform:rotate(45deg)}
 #screen.s-garage .mst .mdots{margin:4px 0 0}
-#screen.s-garage .mst .mn{margin-top:6px;line-height:1.4}
-#screen.s-garage .mst .mn[hidden]{display:none}
-#screen.s-garage .showrow{margin:0 0 8px}
+#screen.s-garage .mst .mn{margin-top:4px;line-height:1.3}

@@ -2,8 +2,8 @@
 // Getrennt vom Geisterfahrer-Modus (ghost.js). Ein Geist ist nur mit derselben Konfiguration (ttKey: Welt, Strecken-,
 // Fahrzeug-, Verkehrs- und Regelversion) und demselben Seed kompatibel. Er hat keine Kollision und beeinflusst nichts.
 import * as THREE from 'three';
-import { TT, ttKey, ttSeed, fmtDelta } from './timetrial.js?v=20261224122606';
-import { disposeCar } from './cars.js?v=20261224122606';
+import { TT, ttKey, ttSeed, fmtDelta } from './timetrial.js?v=20261226051401';
+import { disposeCar } from './cars.js?v=20261226051401';
 
 export const REPLAY = { v: 1, hz: 20, maxSamples: 90 * 20 + 2, maxStep: 6, maxX: 12, maxChars: 60000, maxBytes: 4 + 4096 + (90 * 20 + 2) * 6 };
 /** Bedingungen der Fahrt als einzelne Felder (zusätzlich zum Schlüssel; Wetter, Verkehr und Start folgen aus Seed und Version); ältere Aufzeichnungen ohne diese Angaben bleiben gültig */

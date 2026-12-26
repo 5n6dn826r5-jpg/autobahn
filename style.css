@@ -2076,12 +2076,19 @@ li.lbbn.bn-asphalt { background: none !important; }
 .pass .prow-l { background: linear-gradient(90deg, var(--ho-black) 78%, transparent); width: 26px; }
 
 /* ================================================================ Öffentliches Fahrerprofil / Showroom */
-.showrow { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 0; margin: 2px 0 4px; }
-.showrow:empty { display: none; }
-.showbtn, .showlink { pointer-events: auto; appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border-radius: 15px; font: 700 13px var(--cond); letter-spacing: .06em; text-transform: uppercase; }
-.showbtn { color: var(--ho-white); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(217,221,227,.3); }
-.showlink { color: var(--ho-silver); background: transparent; text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: 0; font-size: 14px; padding: 0 4px; }
-.showtag { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; border-radius: 14px; font: 800 13px var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ho-black); background: var(--ho-gold); }
+/* Showroom: eigenes Auto auswählen */
+.srknopf { width: 100%; margin: 4px 0 8px; height: 46px; font-size: 18px; }
+#lbmysr { margin: 8px 0 10px; }
+#pshow { width: 100%; margin-top: 8px; }
+.srwahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
+.srwahl button { appearance: none; position: relative; min-width: 0; border: 0; padding: 6px 10px 10px; text-align: left; color: #fff; cursor: pointer; border-radius: var(--ho-r-m); background: linear-gradient(150deg, #262d3a, #171b23 62%); }
+.srwahl button.on { box-shadow: inset 0 0 0 2px var(--ho-red); }
+.srwahl button.laedt { opacity: .55; }
+.srwahl button:focus-visible { outline: var(--ho-focus); outline-offset: 2px; }
+.srwahl img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+.srwahl small { display: block; font: 600 12px/1.1 var(--cond); color: var(--ho-text-3); }
+.srwahl b { display: block; margin-top: 2px; font: italic 700 18px/1.05 var(--cond); text-transform: uppercase; overflow-wrap: anywhere; }
+.srwahl i { display: flex; align-items: center; gap: 4px; margin-top: 5px; font: 700 13px var(--cond); color: var(--ho-ok); }
 /* Bestenliste: Showroom-Reiter und Suche */
 .lbseg { grid-template-columns: repeat(4, 1fr) !important; }
 .lbseg button { font-size: 14px !important; }

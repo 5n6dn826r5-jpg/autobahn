@@ -9,7 +9,7 @@
 // Start: mit Netz immer die neueste Fassung vom Server. Antwortet er nicht (Zeitlimit) oder fehlt danach eine Datei der neuen
 // Fassung, startet der letzte vollständige Satz. Andere Seiten und Speicher derselben Adresse bleiben unberührt.
 // <liste> von tools/dateiliste.py erzeugt, nicht von Hand ändern
-const VERSION = '20261224122606';
+const VERSION = '20261226051401';
 const KERN = [
   './', 'manifest.webmanifest?', 'style.css?', 'crash.css?', 'assets/menus/paddock.css?', 'assets/menus/pakete.css?', 'assets/menus/diamanten.css?', 'guthaben.css?',
   'assets/menus/pass.css?', 'assets/menus/shop.css?', 'assets/menus/aufgaben.css?', 'assets/menus/welten.css?', 'assets/menus/garage.css?', 'src/gate.js?', 'src/main.js?',

@@ -1,7 +1,7 @@
 // Rückfall für Autos ohne Tuning-GLB (models/tuning): frühere, aus der abgetasteten Karosserie erzeugte Teile.
 // Unverändert aus bodykit.js übernommen. Hat jedes Auto eigene Teile, entfällt diese Datei samt Import in bodykit.js.
 import * as THREE from 'three';
-import { modelReady, GLB_CARS } from './glbcar.js?v=20261224122606';
+import { modelReady, GLB_CARS } from './glbcar.js?v=20261226051401';
 
 const KIT_PARTS = ['lip', 'skirts', 'wing', 'wide'].map((key) => ({ key }));
 // Modelle, die für Teile eigene, von Hand gebaute Meshes bräuchten (Geländewagen/SUV/Van: Form passt nicht zu den

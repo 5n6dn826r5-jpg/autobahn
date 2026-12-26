@@ -2,10 +2,10 @@
 // Geschenke. Geschenke werden vom Server genau einmal je Transaktion vergeben und beim Eintreffen gutgeschrieben (online.js applyGift).
 // „Ansehen“ zeigt nur noch die Lieferung und markiert sie auf dem Server (giftShown). Gelesen und angesehen sind getrennte Zustände.
 // Eigene Nachrichten zu diesem Spielstand (nachgereichte Belohnungen) liegen in save.mail.post = { id: { at, title, text, act } }.
-import { giftsOf, rpc } from './online.js?v=20261224122606';
-import { TT, ttKey } from './timetrial.js?v=20261224122606';
-import { WORLD_IDS } from './worlds.js?v=20261224122606';
-import { DRAFT } from './config.js?v=20261224122606';
+import { giftsOf, rpc } from './online.js?v=20261226051401';
+import { TT, ttKey } from './timetrial.js?v=20261226051401';
+import { WORLD_IDS } from './worlds.js?v=20261226051401';
+import { DRAFT } from './config.js?v=20261226051401';
 
 // echte Hinweise zu diesem Spielstand (keine Werbung, keine erfundenen Ereignisse)
 export const NEWS = [

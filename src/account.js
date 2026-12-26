@@ -2,8 +2,8 @@
 // Gäste spielen wie bisher nur mit dem Speicher auf dem Gerät. Mit Konto wird der Spielstand automatisch gesichert
 // und lässt sich auf einem neuen Handy oder nach dem Löschen der App wiederholen.
 // Sitzung liegt unter einem eigenen Schlüssel (autobahn.auth); der Spielstand-Schlüssel autobahn.save bleibt wie er ist.
-import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord, resendSignup, resendSperre, resendWait } from './authcore.js?v=20261224122606';
-import { setWriteHook, importData, istStand, gesperrt, sichereStand, vereinige, pruefeStand } from './save.js?v=20261224122606';
+import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord, resendSignup, resendSperre, resendWait } from './authcore.js?v=20261226051401';
+import { setWriteHook, importData, istStand, gesperrt, sichereStand, vereinige, pruefeStand } from './save.js?v=20261226051401';
 
 export { WEB_URL };
 // Anbieter, die im Supabase-Dashboard schon eingerichtet sind (die anderen Knöpfe zeigen „bald“)

@@ -369,8 +369,7 @@
 .ulbtns .carbtn { white-space: normal; line-height: 1.1; padding: 6px 8px; font-size: 15px; }
 
 /* ---------- Trefferflächen: sichtbar kompakte Bedienelemente reagieren unsichtbar auf 44 × 44 px ---------- */
-.toggle::after, .showbtn::after, .showlink::after, .bpstage button::after, .dtile .dsmall::after, .carfilt button::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--ho-hit)); height: var(--ho-hit); transform: translate(-50%, -50%); }
-.showbtn, .showlink { position: relative; margin-block: 7px; }
+.toggle::after, .bpstage button::after, .dtile .dsmall::after, .carfilt button::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--ho-hit)); height: var(--ho-hit); transform: translate(-50%, -50%); }
 .dtile .dbtns { flex-wrap: wrap; justify-content: center; gap: 16px 6px; margin: 8px 0; }                 /* 28 px Knopf + 16 px Abstand = 44 px je Zeile */
 .dtile .dbtns .dsmall { position: relative; min-width: var(--ho-hit); }
 .dtile .dx::after { inset: -4px -4px auto auto; transform: none; }                                        /* in der Kachelecke: Fläche wächst nach innen */

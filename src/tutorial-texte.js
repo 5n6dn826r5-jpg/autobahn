@@ -207,7 +207,7 @@ export const TUT_TEXT = {
   tour: [
     { target: '#menubar [data-sheet="garage"]', title: 'Garage', text: 'Hier wählst du dein Auto aus und kaufst neue.' },
     { target: '#tunego', open: 'garage', title: 'Tuning & Optik', text: 'Tuning macht dein Auto schneller (Motor, Nitro …). In der Optik änderst du nur das Aussehen: Lack, Felgen, Sticker, Unterboden.' },
-    { target: '#showrow', open: 'garage', title: 'Showroom', text: 'Dein Showroom ist dein öffentliches Fahrerprofil: Stell hier ein Auto aus. Andere sehen es mit Lack, Tuning und Kennzeichen, dazu deine Fahrerdaten, und können es liken. Was öffentlich ist, legst du in den Einstellungen unter „Konto“ fest.' },
+    { target: '#pshow', open: 'profil', title: 'Showroom', text: 'Dein Showroom ist dein öffentliches Fahrerprofil: Such dir hier aus deinen Autos eins aus. Andere sehen es mit Lack, Tuning und Kennzeichen, dazu deine Fahrerdaten, und können es liken. Was öffentlich ist, legst du in den Einstellungen unter „Konto“ fest.' },
     { target: '#pplatebtn', open: 'profil', title: 'Kennzeichen', text: 'In deinem Profil (oben links) richtest du dein eigenes Kennzeichen ein.' },
     { target: '#menubar [data-sheet="aufgaben"]', title: 'Aufgaben', text: 'Tägliche und wöchentliche Aufgaben bringen extra Münzen.' },
     { target: '#menubar [data-sheet="pass"]', title: 'Battle Pass', text: 'Mit jeder Fahrt sammelst du XP und steigst Stufen auf. Die Gratis-Reihe bekommt jeder, Premium hat zusätzliche Belohnungen.' },
