@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Werbung: nur belohnte Videos, die der Spieler selbst antippt (Münzen verdoppeln,
 // einmal weiterfahren, Gratis-Belohnung). Läuft über das Capacitor-Plugin @capacitor-community/admob und ist
-// nur aktiv, wenn die App dieses Plugin mitbringt (Android-Test-App). Im Browser, in der normalen App und
-// auf dem iPhone ist alles aus: available() = false, es wird nichts geladen und nichts angezeigt.
+// nur aktiv, wenn die App dieses Plugin mitbringt (Android-Test-App, iPhone-App). Im Browser und in der normalen
+// Android-App ist alles aus: available() = false, es wird nichts geladen und nichts angezeigt.
 import { ADS } from './config.js?v=20261228215810';
 
 const plugin = () => {
@@ -9,18 +9,22 @@ const plugin = () => {
   if (!C || !C.isPluginAvailable || !C.isPluginAvailable('AdMob')) return null;
   return (C.Plugins && C.Plugins.AdMob) || null;
 };
+const ios = () => { const C = window.Capacitor; return !!(C && C.getPlatform && C.getPlatform() === 'ios'); };
 
 export function createAds({ sound, music }) {
   const S = { init: null, loaded: false, loading: null, busy: false, vol: null };
 
   const available = () => !!plugin();
 
-  /** Einwilligung (Google UMP): nur fragen, wenn nötig; Fehler blockieren die Testanzeigen nicht */
+  /** Einwilligung (Google UMP): nur fragen, wenn nötig. true = Werbung darf geladen werden (wertet nur das iPhone aus).
+      Fehler (offline, keine Nachricht im AdMob-Konto) blockieren die Testanzeigen nicht, echte Werbung schon. */
   async function consent(A) {
     try {
-      const info = await A.requestConsentInfo();
-      if (info && !info.canRequestAds && info.isConsentFormAvailable && info.status === 'REQUIRED') await A.showConsentForm();
-    } catch (e) { console.warn('Werbung: Einwilligung', e); }
+      let info = await A.requestConsentInfo();
+      if (info && !info.canRequestAds && !info.isConsentFormAvailable) return !!ADS.test;
+      if (info && !info.canRequestAds && info.status === 'REQUIRED') info = await A.showConsentForm();
+      return !!(info && info.canRequestAds);
+    } catch (e) { console.warn('Werbung: Einwilligung', e); return !!ADS.test; }
   }
 
   function init() {
@@ -28,8 +32,11 @@ export function createAds({ sound, music }) {
     if (!S.init) {
       S.init = (async () => {
         const A = plugin();
+        // iPhone: erst die Einwilligung, dann das Werbe-SDK starten (Vorgabe von Google). Ohne Einwilligung keine Werbung;
+        // beim nächsten Tipp auf ein Video wird wieder gefragt.
+        if (ios() && !(await consent(A))) { S.init = null; return false; }
         try { await A.initialize({ initializeForTesting: !!ADS.test }); } catch (e) { console.warn('Werbung: Start', e); S.init = null; return false; }
-        await consent(A);
+        if (!ios()) await consent(A);
         load();
         return true;
       })();
@@ -39,9 +46,9 @@ export function createAds({ sound, music }) {
 
   /** nächstes Video vorladen (eins auf Vorrat) */
   function load() {
-    if (S.loaded || !available()) return Promise.resolve(S.loaded);
+    if (S.loaded || !available() || !S.init) return Promise.resolve(S.loaded);      // S.init leer: SDK nicht gestartet oder keine Einwilligung
     if (!S.loading) {
-      S.loading = plugin().prepareRewardVideoAd({ adId: ADS.rewardedId, isTesting: !!ADS.test })
+      S.loading = plugin().prepareRewardVideoAd({ adId: ios() ? ADS.rewardedIdIos : ADS.rewardedId, isTesting: !!ADS.test })
         .then(() => { S.loaded = true; return true; })
         .catch((e) => { console.warn('Werbung: laden', e); return false; })
         .finally(() => { S.loading = null; });

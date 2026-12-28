@@ -92,6 +92,14 @@ jobs:
           [ -f "$APP/Assets.car" ] && [ -n "$(wert CFBundleIcons)" ] || fehler "App-Icon fehlt"
           [ -d "$APP/Base.lproj/LaunchScreen.storyboardc" ] || fehler "Startbildschirm fehlt"
           [ -n "$(wert UIApplicationSceneManifest)" ] || fehler "Startart (UIApplicationSceneManifest) fehlt, mit Xcode 27 startet die App dann nicht"
+          [ -z "$(wert NSUserTrackingUsageDescription)" ] || fehler "Tracking-Abfrage (ATT) gefunden, die ist nicht freigegeben"
+          [ "$(wert GADApplicationIdentifier)" = "ca-app-pub-3940256099942544~1458002511" ] || fehler "Werbung: nicht die Test-App-ID von Google"
+          ! grep -rhoE 'ca-app-pub-[0-9]+' "$APP/public/src" | grep -v 3940256099942544 || fehler "Werbung: echte Werbe-ID im Spiel gefunden"
+          grep -q AdMobPlugin "$APP/capacitor.config.json" || fehler "Werbe-Erweiterung fehlt in der App"
+          [ -f "$APP/PrivacyInfo.xcprivacy" ] || fehler "Datenschutz-Manifest fehlt"
+          find "$APP" -name '*.xcprivacy' | while read -r f; do
+            echo "Datenschutz-Manifest ${f#$APP/}: Tracking=$(/usr/libexec/PlistBuddy -c 'Print :NSPrivacyTracking' "$f" 2>/dev/null || echo -) Domains=$(/usr/libexec/PlistBuddy -c 'Print :NSPrivacyTrackingDomains' "$f" 2>/dev/null | tr -d '\n' || true)"
+          done
           python3 -B tools/dateiliste.py --ordner "$APP/public"
           python3 -c 'import json,sys; sys.exit("url" in json.load(open(sys.argv[1])).get("server",{}))' "$APP/capacitor.config.json" \
             || fehler "Die App würde das Spiel live laden"
