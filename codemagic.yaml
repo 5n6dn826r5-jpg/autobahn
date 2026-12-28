@@ -91,6 +91,12 @@ workflows:
           for n in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
             if [ -z "${!n:-}" ]; then echo "Variable $n fehlt in der Gruppe „apple“."; fehlt=1; fi
           done
+          [ $fehlt = 0 ] || exit 1
+          # Form prüfen, bevor Bauminuten verbraucht werden. Werte werden nie ausgegeben.
+          [[ "$(tr -d '[:space:]' <<< "$ASC_KEY_ID")" =~ ^[A-Z0-9]{10}$ ]] || { echo "ASC_KEY_ID sieht falsch aus: 10 Zeichen, nur Großbuchstaben und Zahlen."; fehlt=1; }
+          [[ "$(tr -d '[:space:]' <<< "$ASC_ISSUER_ID")" =~ ^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$ ]] || { echo "ASC_ISSUER_ID sieht falsch aus: Form 8-4-4-4-12 Zeichen mit Bindestrichen."; fehlt=1; }
+          printf '%s' "$ASC_KEY_P8" | python3 tools/p8_ordnen.py | openssl pkey -noout 2>/dev/null \
+            || { echo "ASC_KEY_P8 ist kein vollständiger Schlüssel: ganzen Text der .p8-Datei einfügen, von BEGIN bis END."; fehlt=1; }
           exit $fehlt
       - *spiel
       - *capacitor
@@ -103,7 +109,10 @@ workflows:
           umask 077
           TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
           KEY="$TMP/AuthKey.p8"
-          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          printf '%s' "$ASC_KEY_P8" | python3 tools/p8_ordnen.py > "$KEY"
+          ASC_KEY_ID="$(tr -d '[:space:]' <<< "$ASC_KEY_ID")"
+          ASC_ISSUER_ID="$(tr -d '[:space:]' <<< "$ASC_ISSUER_ID")"
+          APPLE_TEAM_ID="$(tr -d '[:space:]' <<< "$APPLE_TEAM_ID")"
           cat > "$TMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
