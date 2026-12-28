@@ -1,7 +1,7 @@
-// Sprachauswahl: Knopf im Hauptmenü, Eintrag in den Einstellungen, Auswahlseite mit Suche und Vorschau, Hinweis beim ersten Start.
+// Sprachauswahl: Eintrag in den Einstellungen, Auswahlseite mit Suche und Vorschau, Hinweis beim ersten Start.
 // Antippen zeigt nur eine Vorschau; umgestellt und gespeichert wird erst mit „Übernehmen“. Ein Wechsel ändert Texte, Formate und
 // Schreibrichtung, sonst nichts (keine Fahrt, kein Kauf, keine Belohnung).
-import { t, tIn, SPRACHEN, sprachInfo, sprache, wahl, erkannt, geraetesprachen, ladeSprache, waehle, wende, verwirf, beiWechsel, fehltPaket } from './i18n.js?v=20261228050039';
+import { t, tIn, SPRACHEN, sprachInfo, sprache, wahl, erkannt, geraetesprachen, ladeSprache, waehle, wende, verwirf, beiWechsel, fehltPaket } from './i18n.js?v=20261228215810';
 
 const svg = (p, n = 22) => `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const GLOBUS = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/>';
@@ -39,14 +39,6 @@ export function createSprachmenue({ stage, save, speichern, klang = () => {}, of
   // allererster Start auf diesem Gerät (main.js hat die erkannte Sprache schon als „Automatisch“ im Spielstand festgehalten)
   const neu = wahl().m === 'neu';
 
-  // ---------------------------------------------------------------- Knopf im Hauptmenü
-  const pille = bau(`<button id="sprachpille" data-ui aria-haspopup="dialog">${svg(GLOBUS, 19)}<b translate="no"></b><i hidden></i></button>`);
-  function malePille() {
-    pille.querySelector('b').textContent = sprachInfo().z;
-    pille.setAttribute('aria-label', t('language.pill', { name: sprachInfo().n }));
-    pille.querySelector('i').hidden = !!save.settings.sprache || wahl().m !== 'bestand';      // Spielstände von früher: einmal darauf hinweisen
-  }
-  pille.addEventListener('click', (e) => { e.stopPropagation(); if (!pille.closest('#title')?.classList.contains('show')) return; klang(); oeffne(); });
   /** Eintrag für die Einstellungen (HTML), Klick über bindeZeile() */
   const zeileHTML = () => `<button type="button" class="sprachzeile" aria-haspopup="dialog">${svg(GLOBUS, 26)}<span><small>${t('language.setting')}</small><b lang="${sprachInfo().l}" translate="no">${sprachInfo().n}</b></span>${svg(RECHTS, 20)}</button>`;
   const bindeZeile = (wurzel) => wurzel.querySelector('.sprachzeile')?.addEventListener('click', () => { klang(); oeffne(); });
@@ -120,7 +112,7 @@ export function createSprachmenue({ stage, save, speichern, klang = () => {}, of
     if (lauf === nr) lauf = 0;
     if (r === 'ueberholt') return;
     if (r !== 'ok') { vorschau(m, k); return; }
-    speichern(); malePille(); schliesse();
+    speichern(); schliesse();
     if (altK !== sprache()) zeigeRueck(alt, altK);
   }
 
@@ -170,7 +162,7 @@ export function createSprachmenue({ stage, save, speichern, klang = () => {}, of
       if (await wende(altK) !== 'ok') return;
       if (alt) save.settings.sprache = alt; else delete save.settings.sprache;
       wahl().m = alt ? alt.m : 'bestand'; wahl().k = altK;
-      speichern(); malePille();
+      speichern();
     });
     rueckUhr = setTimeout(rueckWeg, 9000);
   }
@@ -196,7 +188,7 @@ export function createSprachmenue({ stage, save, speichern, klang = () => {}, of
     return true;
   }
   /** Beim Start fehlte das gewählte Paket (ohne Netz): sagen, welche Sprache gerade einspringt */
-  addEventListener('online', async () => { const k = fehltPaket(); if (k && await wende(k) === 'ok') { rueckWeg(); malePille(); } });
+  addEventListener('online', async () => { const k = fehltPaket(); if (k && await wende(k) === 'ok') { rueckWeg(); } });
   const paketFehlt = () => (fehltPaket() ? t('language.fallback', { wanted: sprachInfo(fehltPaket()).n, name: sprachInfo().n }) : '');
 
   /** einmal nach dem Start zeigen, mit Knopf zur Sprachauswahl */
@@ -213,9 +205,9 @@ export function createSprachmenue({ stage, save, speichern, klang = () => {}, of
   // Betriebsart „Gerätesprache“: ändert der Spieler die Sprache seines Handys, zieht das Spiel sofort nach
   addEventListener('languagechange', async () => {
     if (save.settings.sprache?.m !== 'auto' || erkannt() === sprache()) return;
-    if (await waehle(save, 'auto') === 'ok') { speichern(); malePille(); }
+    if (await waehle(save, 'auto') === 'ok') { speichern(); }
   });
-  beiWechsel(() => { malePille(); if (!el.hidden) { maleKopf(); maleListe(); } });
-  malePille();
-  return { pille, oeffne, schliesse, offen: () => !el.hidden, zeileHTML, bindeZeile, zeigeHinweis, hinweisWeg, paketFehlt, zeigeFehlt };
+  beiWechsel(() => { if (!el.hidden) { maleKopf(); maleListe(); } });
+ 
+  return { oeffne, schliesse, offen: () => !el.hidden, zeileHTML, bindeZeile, zeigeHinweis, hinweisWeg, paketFehlt, zeigeFehlt };
 }

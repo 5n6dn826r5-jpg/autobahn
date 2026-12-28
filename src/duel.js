@@ -2,22 +2,22 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
-import { walletHTML, paintWallets } from './wallet.js?v=20261228050039';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261228050039';
-import { sauber } from './fremd.js?v=20261228050039';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261228050039';
-import { loadModel } from './glbcar.js?v=20261228050039';
-import { CARS } from './garage.js?v=20261228050039';
-import { applyCustom } from './custom.js?v=20261228050039';
-import { customFor, selOf, writeSave, REGELN } from './save.js?v=20261228050039';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261228050039';
-import { cleanSel } from './showroom.js?v=20261228050039';
-import { kitBereit, kitErsetzen, kitLaden } from './bodykit.js?v=20261228050039';
-import { avatarMarkup } from './profile.js?v=20261228050039';
-import { framed, safeCos } from './cosmetics.js?v=20261228050039';
-import { WORLD_IDS, worldById } from './worlds.js?v=20261228050039';
-import { ttKey, ttBest, fmtTime, fmtDelta, laufend, zahlBild, TT } from './timetrial.js?v=20261228050039';
-import { t, th, zahl, plus, datum, beiWechsel } from './i18n.js?v=20261228050039';
+import { walletHTML, paintWallets } from './wallet.js?v=20261228215810';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261228215810';
+import { sauber } from './fremd.js?v=20261228215810';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261228215810';
+import { loadModel } from './glbcar.js?v=20261228215810';
+import { CARS } from './garage.js?v=20261228215810';
+import { applyCustom } from './custom.js?v=20261228215810';
+import { customFor, selOf, writeSave, REGELN } from './save.js?v=20261228215810';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261228215810';
+import { cleanSel } from './showroom.js?v=20261228215810';
+import { kitBereit, kitErsetzen, kitLaden } from './bodykit.js?v=20261228215810';
+import { avatarMarkup } from './profile.js?v=20261228215810';
+import { framed, safeCos } from './cosmetics.js?v=20261228215810';
+import { WORLD_IDS, worldById } from './worlds.js?v=20261228215810';
+import { ttKey, ttBest, fmtTime, fmtDelta, laufend, zahlBild, TT } from './timetrial.js?v=20261228215810';
+import { t, th, zahl, plus, datum, beiWechsel } from './i18n.js?v=20261228215810';
 /** Kennung der Regeln: Beide im 1v1 brauchen denselben Verkehr und dieselbe Strecke */
 const FAIR = `r${REGELN.klassisch}s${TT.version.track}`;
 
