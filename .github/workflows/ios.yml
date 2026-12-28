@@ -1,61 +1,108 @@
 # Baut die iPhone-App für Highway Overdose. Das Spiel liegt fest in der App (tools/ios_www.sh).
-# Ohne Apple-Schlüssel: nur Testbau für den Simulator (prüft, dass alles kompiliert).
-# Mit Schlüssel und manuellem Start („Run workflow“): signierter Bau, Upload zu App Store Connect / TestFlight.
-# Secrets (in GitHub unter Settings → Secrets → Actions, nie ins Repo):
-#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (Inhalt der .p8-Datei)
+# Jeder Lauf baut zuerst ohne Signatur und prüft das Ergebnis. Dafür sind keine Apple-Schlüssel nötig.
+# Signatur und TestFlight-Upload laufen nur, wenn der Workflow von Hand gestartet wird („Run workflow“)
+# und dabei der Haken „Zu TestFlight hochladen“ gesetzt ist.
+# Secrets (in GitHub unter Settings → Secrets and variables → Actions, nie ins Repo):
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (kompletter Inhalt der .p8-Datei)
+# Der API-Schlüssel braucht die Rolle „Admin“: Apple verwaltet das Verteilungszertifikat, das darf nur diese Rolle nutzen.
 name: iPhone-App
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'App-Version im App Store (z. B. 1.0.0)'
+        description: 'App-Version (z. B. 1.0.0)'
         default: '1.0.0'
+      testflight:
+        description: 'Zu TestFlight hochladen'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['ios-app/**', 'tools/ios_www.sh', 'tools/dateiliste.py', '.github/workflows/ios.yml']
 permissions:
   contents: read
+env:
+  BUNDLE_ID: com.highwayoverdose.game
+  HOCHLADEN: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight }}
 jobs:
   ios:
-    runs-on: macos-latest
+    # Fest auf macOS 26 mit Xcode 26: Mit Xcode 27 gebaute Apps starten ohne „Scene Lifecycle“ nicht,
+    # und den gibt es erst ab Capacitor 8.5 (hier läuft Capacitor 7, wie bei Android).
+    runs-on: macos-26
+    timeout-minutes: 60
     steps:
+      - name: Secrets prüfen
+        if: env.HOCHLADEN == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          fehlt=0
+          for n in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!n}" ]; then echo "::error::Secret $n fehlt."; fehlt=1; fi
+          done
+          exit $fehlt
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
-      - name: Neuestes Xcode wählen
+      - name: Xcode 26 wählen
         run: |
-          X=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          X=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
           sudo xcode-select -s "$X"; xcodebuild -version
       - name: Spiel in die App kopieren
         run: sh tools/ios_www.sh
       - name: Capacitor
         working-directory: ios-app
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx cap sync ios
-      - name: Bauen
+      - name: Bauen (ohne Signatur)
         working-directory: ios-app/ios/App
+        env:
+          VERSION: ${{ inputs.version || '1.0.0' }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "::error::Ungültige Version: nur Zahlen und Punkte, z. B. 1.0.0"; exit 1; }
+          # Build-Nummer steigt mit jedem Lauf und mit jeder Wiederholung (TestFlight nimmt keine doppelt).
+          BUILD="$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
+          LOG="$RUNNER_TEMP/bau.log"
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" archive \
+            CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" > "$LOG" 2>&1 \
+            || { grep -E 'error:' "$LOG" | sort -u | head -30; tail -40 "$LOG"; exit 1; }
+          grep -E 'warning:.*(AppDelegate|Info\.plist|Assets)' "$LOG" | sort -u | head -10 || true
+          tail -3 "$LOG"
+          echo "Version $VERSION, Build $BUILD"
+      - name: Ergebnis prüfen
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          wert() { /usr/libexec/PlistBuddy -c "Print :$1" "$APP/Info.plist" 2>/dev/null || true; }
+          fehler() { echo "::error::$1"; exit 1; }
+          echo "App-ID: $(wert CFBundleIdentifier) · Version: $(wert CFBundleShortVersionString) ($(wert CFBundleVersion)) · SDK: $(wert DTSDKName) · Größe: $(du -sh "$APP" | cut -f1)"
+          [ "$(wert CFBundleIdentifier)" = "$BUNDLE_ID" ] || fehler "Falsche App-ID"
+          [ -z "$(wert NSCameraUsageDescription)$(wert NSMicrophoneUsageDescription)" ] || fehler "Kamera- oder Mikrofon-Berechtigung gefunden"
+          [ -f "$APP/Assets.car" ] && [ -n "$(wert CFBundleIcons)" ] || fehler "App-Icon fehlt"
+          [ -d "$APP/Base.lproj/LaunchScreen.storyboardc" ] || fehler "Startbildschirm fehlt"
+          python3 -B tools/dateiliste.py --ordner "$APP/public"
+          python3 -c 'import json,sys; sys.exit("url" in json.load(open(sys.argv[1])).get("server",{}))' "$APP/capacitor.config.json" \
+            || fehler "Die App würde das Spiel live laden"
+          echo "Alles in Ordnung: Das Spiel steckt fest in der App."
+      - name: Signieren und zu TestFlight hochladen
+        if: env.HOCHLADEN == 'true'
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
           KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          VERSION: ${{ github.event.inputs.version || '1.0.0' }}
         run: |
           set -euo pipefail
-          if [ -z "$KEY_ID" ] || [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
-            echo "Testbau für den Simulator (kein Upload)."
-            xcodebuild -project App.xcodeproj -scheme App -configuration Release \
-              -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -25
-            exit 0
-          fi
-          mkdir -p "$RUNNER_TEMP/keys"; KEY="$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
+          umask 077
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$KEY"' EXIT
           printf '%s\n' "$KEY_P8" > "$KEY"
-          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
-          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" archive "${AUTH[@]}" \
-            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
-            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" | tail -25
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -67,7 +114,11 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
+          LOG="$RUNNER_TEMP/upload.log"
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}" | tail -25
-          rm -f "$KEY"
-          echo "Hochgeladen: Version $VERSION, Build $GITHUB_RUN_NUMBER. In App Store Connect unter TestFlight erscheint er nach der Verarbeitung."
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" \
+            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" > "$LOG" 2>&1 \
+            || { grep -E 'error:' "$LOG" | sort -u | head -30; tail -40 "$LOG"; exit 1; }
+          tail -5 "$LOG"
+          echo "Hochgeladen. Nach der Verarbeitung bei Apple erscheint der Build in App Store Connect unter TestFlight."

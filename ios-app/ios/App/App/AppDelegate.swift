@@ -7,7 +7,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        UIImagePickerController.kameraAusblenden()
         return true
     }
 
@@ -46,4 +46,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+// Die App greift nie auf die Kamera zu. iOS bietet bei der Bildauswahl (Profilfoto) trotzdem von sich aus
+// „Foto aufnehmen“ an und beendet die App beim Antippen, weil die Kamera-Berechtigung absichtlich fehlt.
+// Deshalb meldet die App „keine Kamera vorhanden“: Es bleiben Fotomediathek und Dateien.
+extension UIImagePickerController {
+    static func kameraAusblenden() {
+        guard let original = class_getClassMethod(self, #selector(isSourceTypeAvailable(_:))),
+              let ersatz = class_getClassMethod(self, #selector(ho_isSourceTypeAvailable(_:))) else { return }
+        method_exchangeImplementations(original, ersatz)
+    }
+
+    @objc dynamic class func ho_isSourceTypeAvailable(_ sourceType: UIImagePickerController.SourceType) -> Bool {
+        // Nach dem Tausch ruft dieser Name die ursprüngliche Prüfung von iOS auf.
+        return sourceType == .camera ? false : ho_isSourceTypeAvailable(sourceType)
+    }
 }
