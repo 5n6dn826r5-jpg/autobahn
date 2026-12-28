@@ -1,0 +1,260 @@
+1827|Maksimum hız
+1828|Alçaltma
+1829|Yalpalama
+1830|Şerit değiştirme dengesi
+1831|Direksiyon tepkisi
+1832|Tutunma
+1833|Şerit değiştirme hızı
+1834|Hızlanma süresi
+1835|Ekstra hız
+1836|İtiş gücü
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Arka spoyler
+1841|Arka difüzör
+1842|Ön lip
+1843|Marşpiyel
+1844|Kaput
+1845|Widebody
+1846|Sade
+1847|Spor
+1848|Yarış
+1849|Performans
+1850|Geniş
+1851|Araç rengi
+1852|Parlak siyah
+1853|Mat siyah
+1854|Karbon
+1855|Spor
+1856|Performans
+1857|Widebody
+1858|Alt neon açık
+1859|Önizleme
+1860|Gündüz
+1861|Gece
+1862|Mod
+1863|Sabit
+1864|Nefes
+1865|Gökkuşağı
+1866|Dalga
+1867|Çift renk
+1868|Hız
+1869|Nabız
+1870|Renk geçişi
+1871|Kor
+1872|Polis çakarı
+1873|Gece mavisi
+1875|Rengi düzenle
+1876|Renk 1
+1877|Renk 2
+1878|Ön
+1879|Arka
+1880|Neon renkler
+1881|Yoğunluk
+1882|kapalı
+1883|Bu araç için bir kez {price}, sonra tüm renkler ve modlar ücretsiz.
+1884|Alt neon · {price} eksik
+1885|Alt neon al · {price}
+1886|Alt neon
+1887|Yüzey
+1888|Parlak
+1889|Net, keskin yansımalar
+1890|Mat
+1891|Geniş, yumuşak ışık yansımaları
+1892|Saten
+1893|Hafif ipeksi parlaklık
+1894|Metalik
+1895|Metalik ışıltı
+1896|Sedefli
+1897|İkinci renk, bakış açısına göre değişir
+1898|Sedef rengi
+1899|Sedef doygunluğu
+1900|Etki gücü
+1901|Fabrika boyası
+1902|Fabrika · {hex}
+1903|Bu araç için serbest boya seçimi açıldı. Tüm renkler ve yüzeyler ücretsiz.
+1904|Serbest boya seçimi: Bu araç için bir kez {price}, sonra tüm renkler ve yüzeyler ücretsiz. Fabrika boyası her zaman ücretsizdir. Bakiye: {balance}
+1905|Serbest boya · {price} eksik
+1906|Boya al · {price}
+1907|Serbest boya seçimi
+1908|Pass boyaları
+1909|Özel boyalar
+1910|Battle Pass'ten pass boyası, tüm araçların için ücretsiz.
+1911|Sedefli kutup beyazı
+1912|Karbon siyahı
+1913|Endüstriyel pas
+1914|Bukalemun
+1915|Krom Racing Red
+1916|Neon parıltı
+1917|Midnight Run
+1918|Krom gümüş
+1919|Saten grafit
+1920|Ustalık boyası
+1921|Renk çarkı: jant rengi
+1922|Orijinal jant
+1923|Bu araç için jant rengi açıldı. Tüm renkler ücretsiz.
+1924|Jant rengi: Bu araç için bir kez {price}, sonra tüm renkler ücretsiz. Orijinal jant her zaman ücretsizdir. Bakiye: {balance}
+1925|Jant rengi · {price} eksik
+1926|Jant rengi al · {price}
+1927|Jant rengi
+1928|Boost renkleri
+1929|Orijinal
+1930|Renk çarkı: boost rengi
+1931|Bu araç için boost rengi açıldı. Tüm renkler ücretsiz. Yalnızca görünüm, boost aynı güçte kalır.
+1932|Boost rengi: Bu araç için bir kez {price}, sonra tüm renkler ücretsiz. Orijinal her zaman ücretsizdir. Yalnızca görünüm, performans artışı yok. Bakiye: {balance}
+1933|Boost rengi · {price} eksik
+1934|Boost rengi al · {price}
+1935|Boost rengi
+1936|Numaralar
+1937|Şeritler
+1938|Şekiller
+1939|Alevler
+1940|Sponsorlar
+1941|Grafiti
+1942|Rakipler
+1943|Mod
+1944|Döndür
+1945|Yerleştir
+1946|Geri al
+1947|Yinele
+1948|{index} / {total}
+1949|+ Yeni çıkartma
+1950|Açı
+1951|Boyut
+1952|Çoğalt
+1953|Öne getir
+1954|Arkaya gönder
+1955|Sürüklemek aracı döndürür, yukarı/aşağı bakış açısını değiştirir, iki parmak yakınlaştırır. Yapıştırmak için “{place}” seç.
+1956|“{name}” çıkartmasını yapıştırmak için boyalı bir yere dokun.
+1957|Çıkartmayı taşımak için sürükle veya başka bir yere dokun. Bir çıkartmaya dokunmak onu seçer.
+1958|Yukarıdan bir çıkartma seç veya araçtaki bir çıkartmaya dokun.
+1959|{count, plural, one {Araç başına en fazla # çıkartma.} other {Araç başına en fazla # çıkartma.}}
+1960|Buraya çıkartma olmaz: Camlar, farlar, lastikler ve plaka korunuyor.
+1961|No {n}
+1962|Çift şerit
+1963|Siyah çift şerit
+1964|Yan şerit
+1965|Üç şerit
+1966|Hız çizgileri
+1967|Ok deseni
+1968|Damalı bayrak
+1969|Petek
+1970|Hedef tahtası
+1971|Eğik çizgiler
+1972|Hot rod alevleri
+1973|Mavi alevler
+1974|Tribal alevler
+1975|Çelik & Ateş
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|{place}. SIRA
+1979|Klasik
+1980|Kavis
+1981|Neon
+1982|YOLA VE PİSTE MOTOR YAĞI
+1983|HER YOLDA TUTUNMA
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Highway Overdose'a hoş geldin
+1988|Kısa bir sürüş dersine ne dersin? Birkaç dakikada tüm manevraları, nitroyu, polisi ve yol olaylarını öğrenirsin. Sonunda ödül de var.
+1989|Ödül: {coins, plural, one {# jeton} other {# jeton}} + {nitro} nitro
+1990|Eğitimi başlat
+1991|Daha önce oynadım
+1992|Eğitime devam edilsin mi?
+1993|En son {n}. derste kalmıştın. Oradan devam etmek ister misin?
+1994|Devam et
+1995|Ders {i} / {n}
+1996|Atla
+1997|Dersi atla
+1998|Ders ▸▸
+1999|İpucu: {text}
+2000|Eğitim atlansın mı?
+2001|Daha sonra ayarlardan tekrar yapabilirsin. Ödül yalnızca eğitimin tamamı için verilir.
+2002|Evet, atla
+2003|Alıştırmaya devam
+2004|Kaza! Sorun değil, eğitimde hemen yeniden başlarsın.
+2005|Az kaldı, hemen tekrar!
+2006|Yola çık
+2007|Puan
+2008|Manevralar
+2009|Nitro
+2010|Savrulma
+2011|Yolda
+2012|Polis
+2013|Yol olayları
+2014|Sürüş sonu
+2015|Yola çık
+2016|Aracın zaten hareket ediyor. Ekranda bir kez kaydır, sürüş başlar ve menü çubuğu kaybolur.
+2017|Haydi başlayalım!
+2018|Direksiyon
+2019|En sola, sonra en sağa
+2020|Aracın parmağını takip eder. Onu önce en sola, sonra en sağa çek.
+2021|Parmağını ekranda tut ve yana kaydır, kaldırıp tekrar çekmene gerek yok.
+2022|Temiz sürüş!
+2023|Emniyet şeridi
+2024|Kısaca emniyet şeridine gir ve çık
+2025|Sağda emniyet şeridi var. Kısaca gir ve hemen çık. 3 saniyeden uzun kalırsan polis gelir. Bariyere değmek = kaza.
+2026|En sağa çek, kısa süre kal, şeridine geri dön.
+2027|Girdin ve çıktın!
+2028|Puan ve çarpan
+2029|Her manevra puan getirir. 4 saniye içinde birkaç tane yaparsan çarpan ×5'e kadar çıkar (o zaman “{combo}” gelir). Gittiğin her metre de sayılır.
+2030|Anladım!
+2031|Kıl payı
+2032|Kıl payı geç – 90 cm'den az
+2033|Önündeki aracı 90 cm'den az mesafeyle solla.
+2034|Yan şeritte kal ama onun tarafındaki çizgiye yaklaş.
+2035|Kıl payı!
+2036|Milimetrik
+2037|Milimetrik geç – 25 cm'den az
+2038|Şimdi daha da yakın: 25 cm'den az, neredeyse boya boyaya.
+2039|Geçerken aracın hemen yanına yanaş. Biraz cesaret!
+2040|Milimetrik!
+2041|Aradan geçiş
+2042|Aranın tam ortasından geç
+2043|Yan yana iki araç var. İkisinin ortasından geç.
+2044|Orta şeritte kal.
+2045|Aradan geçiş!
+2046|Çift şerit değişimi
+2047|Tek hamlede iki şerit
+2048|Tek hamlede iki şerit değiştir: en soldan en sağa ya da tersi.
+2049|Parmağınla durmadan, hızlı ve uzun bir hamle yap.
+2050|Çift şerit değişimi!
+2051|Slalom
+2052|Sol – sağ – sol, hızlıca
+2053|Sol, sağ, sol: art arda üç hızlı şerit değişimi.
+2054|Sağa sola kısa, hızlı hamleler. Hepsi {sec, plural, one {# saniye} other {# saniye}} içinde.
+2055|Slalom!
+2056|Sağdan sollama
+2057|Sağdan kıl payı geç
+2058|Aracı sağ tarafından kıl payı geç.
+2059|Aracın sağında kal ve çizgiye yaklaş.
+2060|Sağdan sollama!
+2061|Hava koridoru
+2062|Kamyona iyice yaklaş, sonra yana çık
+2063|Kamyonun arkasına iyice yaklaş ({gap} altı), sonra yana çık.
+2064|İyice yaklaş, sonra çarpmadan önce yana çık.
+2065|Hava koridoru!
+2066|Konvoy
+2067|3 saniyede 5 araç
+2068|3 saniyede beş araç solla. Önündeki konvoy bunun için ideal, yanındaki şeritte kalman yeterli.
+2069|Konvoyun içine girme, yandaki şeritten hızla geç.
+2070|Konvoy!
+2071|Tır yarışı
+2072|İki tırı da geç (sol şerit boş)
+2073|İki tır birbirini solluyor ve iki şeridi kapatıyor. İkisini de geç.
+2074|Boş şerit en solda.
+2075|Tır yarışı sollandı!
+2076|Trafik magandası
+2077|Magandadan kaç ve geç
+2078|Birazdan biri hiç bakmadan şeridine girecek. Kaç ve yanından geç.
+2079|Sinyale dikkat et, sonra hemen onun çıktığı şeride geç.
+2080|Magandadan kaçtın!
+2081|Son saniye
+2082|Ancak “{now}” çıkınca kaç
+2083|Yavaş araca doğru sür ve ancak en son anda şerit değiştir.
+2084|“{now}” yazısını bekle. Oyun bunun için kısaca yavaşlar.
+2085|Şimdi!
+2086|Son saniye!
+2087|Nitro

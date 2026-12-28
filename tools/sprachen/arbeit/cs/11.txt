@@ -1,0 +1,78 @@
+2608|Herní režim
+2609|Nejvyšší skóre
+2610|Předjížděj, uhýbej a udrž si sérii.
+2611|Provoz v protisměru
+2612|Najdi mezeru v protijedoucím provozu.
+2613|{distance} · {gates, plural, one {# brána} few {# brány} many {# brány} other {# bran}}
+2614|Dojeď do cíle, než vyprší čas.
+2615|Živě · 3 kola
+2616|Jedete současně ve stejném provozu.
+2617|Rekord {points}
+2618|Nejlepší čas {time}
+2619|Nitro, diamanty, balíčky
+2620|1v1, porovnání, sdílené jízdy
+2621|{count, plural, one {# odznak a tituly} few {# odznaky a tituly} many {# odznaku a tituly} other {# odznaků a tituly}}
+2622|Banner, rámeček, SPZ
+2623|Novinky a dárky
+2624|Grafika, zvuk, ovládání, účet
+2625|Zadat dárkový kód
+2626|Pošta pro řidiče
+2627|{count, plural, one {# nepřečtená} few {# nepřečtené} many {# nepřečtené} other {# nepřečtených}}
+2628|Vše přečteno
+2629|Zprávy
+2630|Dárek
+2631|Prohlédnutý dárek
+2632|Připsáno už {date}
+2633|Připsáno {date}
+2634|Prohlédnuto {date}
+2635|Prohlédnout
+2636|Otevírá se…
+2637|Žádost o přátelství
+2638|{name} tě chce mít mezi přáteli
+2639|Na seznam přátel
+2640|{name} ti posílá jízdu
+2641|{track} · {time}
+2642|Jet proti ní
+2643|Upozornění
+2644|Novinka
+2645|Zvol si v profilu řidiče přezdívku a uvidíš tady žádosti o přátelství a sdílené jízdy.
+2646|Zprávy od přátel na serveru zatím nejsou nastavené.
+2647|Zprávy od přátel teď nejsou dostupné.
+2648|Grafika
+2649|Zvuk
+2650|Ovládání
+2651|Kvalita grafiky
+2652|Nízká: méně dekorací, žádné stíny a odrazy, nižší rozlišení
+2653|Automaticky
+2654|Vysoká
+2655|Nízká
+2656|Odrazy
+2657|Lak, sklo a mokrá vozovka
+2658|při nízké grafice vypnuto
+2659|Omezit pohyb
+2660|bez pohybů kamery, světelných pulzů a animací počítadel
+2661|podle nastavení systému
+2662|Stabilizovaná kamera
+2663|méně otřesů a naklánění
+2664|Ovládání během jízdy
+2665|Strana pro nitro a klakson, tachometr naproti
+2666|Pro praváky
+2667|Pro leváky
+2668|Nápověda
+2669|Zopakovat tutoriál jízdy
+2670|Zopakovat prohlídku nabídek
+2671|{count, plural, one {# zablokovaný} few {# zablokovaní} many {# zablokovaného} other {# zablokovaných}}
+2672|Soukromí
+2673|Veřejný profil
+2674|Viditelný showroom
+2675|Zobrazovat SPZ
+2676|Zobrazovat statistiky vozidel
+2677|Tvoje SPZ se přenáší, jen když je zapnuto „{option}“. Jinak ostatní vidí neutrální značku.
+2678|Uložení se nezdařilo
+2679|V zařízení už není místo pro uloženou hru. Co odteď získáš, bude po zavření pryč. Uvolni úložiště.
+2680|V zařízení už není místo pro uloženou hru. Co odteď získáš, bude po zavření pryč. Uvolni úložiště nebo si hru zálohuj pomocí účtu.
+2681|Vzdálenost
+2682|{points} · {distance}
+2683|Nákup vrácen
+2684|Tvůj potvrzený zůstatek na tento nákup nestačil. Položka je vrácená a tvůj zůstatek zase souhlasí.
+2685|Cena se změnila dřív, než se nákup potvrdil. Mince máš zpátky. Načti prosím hru znovu, ať vidíš aktuální ceny.

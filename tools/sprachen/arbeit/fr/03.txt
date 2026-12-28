@@ -1,0 +1,260 @@
+521|Jantes
+522|Teinte vitres
+523|Néons
+524|Aucune
+525|Légère
+526|Moyenne
+527|Limousine
+528|Éteints
+529|Standard
+530|Double klaxon rétro
+531|Sirène d’usine
+532|Fanfare italienne
+533|Corne de brume
+534|Bleu
+535|Rouge
+536|Vert
+537|Jaune
+538|Orange
+539|Violet
+540|Mauve
+541|Blanc
+542|Noir
+543|Argent
+544|Or
+545|Bronze
+546|Chrome
+547|Rose
+548|Cyan
+549|Magenta
+550|Turquoise
+551|Bleu bébé
+552|Bleu pétrole
+553|Bleu autoroute
+554|Blanc polaire
+555|Gris Nardo
+556|Bleu néon
+557|Bleu glacier
+558|Vert toxique
+559|Jaune d’or
+560|Rouge néon
+561|Electric Blue
+562|Lime Green
+563|Rose néon
+564|Blanc pur
+565|Blanc chaud
+566|Racing Red
+567|Choisir la langue
+568|Rechercher une langue
+569|Effacer la recherche
+570|Utiliser la langue de l’appareil
+571|Actuelle
+572|Suggestions pour ton appareil
+573|Toutes les langues
+574|Aucune langue correspondante.
+575|Aperçu
+576|Encore une course ?
+577|Appliquer
+578|Cette langue doit d’abord être téléchargée, mais il n’y a pas de connexion pour le moment. Langue conservée : {name}.
+579|Impossible de charger {wanted} sans connexion. Langue du jeu en attendant : {name}.
+580|Langue modifiée
+581|Annuler : retour à {name}
+582|Langue
+583|Changer de langue
+584|Langue : {name}. Choisir la langue
+585|Anglais
+586|Allemand
+587|Allemand (Suisse)
+588|Suisse allemand (Argovie)
+589|Français
+590|Italien
+591|Espagnol (Espagne)
+592|Espagnol (Amérique latine)
+593|Portugais (Brésil)
+594|Portugais (Portugal)
+595|Néerlandais
+596|Polonais
+597|Turc
+598|Russe
+599|Ukrainien
+600|Arabe
+601|Japonais
+602|Coréen
+603|Chinois (simplifié)
+604|Chinois (traditionnel)
+605|Indonésien
+606|Thaï
+607|Vietnamien
+608|Hindi
+609|Malais
+610|Suédois
+611|Danois
+612|Norvégien
+613|Finnois
+614|Tchèque
+615|Roumain
+616|Grec
+617|Hongrois
+618|Albanais
+619|Croate
+620|Serbe (alphabet latin)
+621|Nouveau mode : Contre-la-montre
+622|5 km contre la montre : tu pars avec {start} s et chacune des quatre portes t’offre {bonus} s. Roule en solo, contre ton meilleur temps ou contre la course partagée par un ami.
+623|Cinq parcours
+624|En plus de l’Autobahn, tu roules maintenant sur le Col des Alpes, dans Tokyo Bay, sur l’Anneau des dunes et à travers Red Canyon.
+625|105 succès
+626|21 séries de cinq paliers chacune. Le palier V donne un titre de profil. Tes courses précédentes comptent aussi.
+627|Aspiration et chantiers
+628|Reste entre {min} et {max} m derrière une voiture jusqu’à ce que la jauge bleue soit pleine, puis déboîte vers une voie libre : tu gagnes brièvement jusqu’à {plus} km/h. Les chantiers sont annoncés {distance} à l’avance.
+629|Aller au Contre-la-montre
+630|Choisir un parcours
+631|Voir les succès
+632|Défis
+633|Défis, récompense disponible
+634|Aujourd’hui
+635|Auj.
+636|Cette semaine
+637|Jour {n}
+638|Semaine {n}
+639|Récupérer
+640|Récupéré
+641|Compte en Classique, Contresens et 1v1, mais pas en Contre-la-montre ni contre les rivaux.
+642|{count, plural, one {Encore # jour} many {Encore # de jours} other {Encore # jours}}
+643|{count, plural, one {Encore # h} many {Encore # h} other {Encore # h}}
+644|Bientôt fini
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Roule {km} km au total
+649|Roule {km} km cette semaine
+650|Roule {km} km en une seule course
+651|Roule {km} km en mode Contresens
+652|{count, plural, one {Réussis # frôlement ou passage à un cheveu} many {Réussis # de frôlements ou passages à un cheveu} other {Réussis # frôlements ou passages à un cheveu}}
+653|{count, plural, one {Réussis # passage à un cheveu} many {Réussis # de passages à un cheveu} other {Réussis # passages à un cheveu}}
+654|{count, plural, one {Passe # sortie} many {Passe # de sorties} other {Passe # sorties}}
+655|{count, plural, one {Atteins # fois le multiplicateur ×5} many {Atteins # de fois le multiplicateur ×5} other {Atteins # fois le multiplicateur ×5}}
+656|{count, plural, one {Termine # course d’au moins {km} km} many {Termine # de courses d’au moins {km} km} other {Termine # courses d’au moins {km} km}}
+657|Défi
+658|Récompenses de défis versées
+659|{coins, plural, one {Terminé, mais pas récupéré ({days}) : {tasks}. # pièce a déjà été ajoutée à ton solde.} many {Terminé, mais pas récupéré ({days}) : {tasks}. # de pièces ont déjà été ajoutées à ton solde.} other {Terminé, mais pas récupéré ({days}) : {tasks}. # pièces ont déjà été ajoutées à ton solde.}}
+660|{task} (+{coins})
+661|Voir les défis
+662|{count, plural, one {pièce} many {de pièces} other {pièces}}
+663|{count, plural, one {+ # nitro} many {+ # de nitro} other {+ # nitro}}
+664|{count, plural, one {+# pièce} many {+# de pièces} other {+# pièces}}
+665|{coins, plural, one {+# pièce · +{nitro} nitro} many {+# de pièces · +{nitro} nitro} other {+# pièces · +{nitro} nitro}}
+666|Nouveau jour, liste actualisée
+667|Récompense du jour
+668|7 jours
+669|Jours {from} à {to}
+670|Récupérer jour {n}
+671|Récupéré aujourd’hui
+672|Demain
+673|La suite demain
+674|{count, plural, one {Demain, dans # h} many {Demain, dans # h} other {Demain, dans # h}}
+675|La suite très bientôt
+676|Retour aux défis
+677|Ta série
+678|{count, plural, one {# jour} many {# de jours} other {# jours}}
+679|{count, plural, one {Série de # jour} many {Série de # de jours} other {Série de # jours}}
+680|Commence ta série
+681|Récupère chaque jour pour garder ta série.
+682|+{percent} % sur tes pièces
+683|Bonus de série +{percent} %
+684|Si tu rates un jour, ta série repart de zéro.
+685|Prochain temps fort
+686|{coins, plural, one {# pièce + {nitro} nitro} many {# de pièces + {nitro} nitro} other {# pièces + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Jour {n}, récupéré
+689|Jour {n}, aujourd’hui
+690|JOUR {n}
+691|VALIDÉ
+692|Jour {n} sur 7
+693|À récupérer dans « Défis » jusqu’à minuit.
+694|Ton solde a été mis à jour.
+695|Récompense reçue
+696|Récupérer
+697|Frôlement
+698|À un cheveu
+699|Double déboîtement
+700|Slalom
+701|Entre deux voitures
+702|Convoi doublé
+703|Duel de camions doublé
+704|In extremis
+705|Aspiration
+706|Dépassement à droite
+707|Chantier maîtrisé
+708|Couloir de secours formé
+709|Coup de barre évité
+710|Sortie
+711|Sortie sous adrénaline
+712|Combo de maître
+713|Chauffard esquivé
+714|Police semée
+715|Police crashée
+716|Police bernée
+717|Flash du radar
+718|Contrôle repris
+719|{action} {count}×
+720|Nitro
+721|Police
+722|Boost
+723|Configuration
+724|Étape {step} sur {total}
+725|Profil
+726|Plaque
+727|Carte pilote
+728|BIENVENUE DANS<br><span>HIGHWAY OVERDOSE</span>
+729|Crée ton profil pilote. Ça prend moins d’une minute.
+730|Nom de pilote
+731|3 à 16 caractères
+732|Ta voiture
+733|Ta première voiture
+734|Déjà dans ton garage
+735|TA PLAQUE
+736|La première est gratuite. Les modifications suivantes coûtent des pièces.
+737|Tes plaques actuelles : laquelle sera ta plaque personnelle ?
+738|Profil
+739|Profil, {cars}
+740|Chaque plaque est unique.
+741|TA CARTE PILOTE
+742|Tout est bon ? Tu pourras la modifier plus tard dans ton profil.
+743|Modifier
+744|Démarrer
+745|BIENVENUE, {name}
+746|TON VOYAGE COMMENCE MAINTENANT.
+747|Passer
+748|Ta carte pilote
+749|DRIVER CARD
+750|DRIVER ID
+751|Pilote
+752|Ta plaque
+753|<i>MEMBRE DEPUIS</i>{date}
+754|<i>DISTANCE PARCOURUE</i>{n} KM
+755|Photo de profil
+756|Choisir une photo de profil
+757|Choisir une image de la galerie
+758|Tes propres images restent privées sur cet appareil.
+759|Utiliser les initiales
+760|Recadrer l’image
+761|Zoom
+762|Appliquer
+763|Ce n’est pas un fichier image.
+764|L’image est trop volumineuse (25 Mo maximum).
+765|L’image est trop petite.
+766|Ce navigateur ne peut pas ouvrir le format HEIC. Choisis un JPG.
+767|Impossible de lire l’image.
+768|Casque de course noir
+769|Casque de course blanc
+770|Casque de course rouge
+771|Casque de course doré
+772|Pilote de course
+773|Turbocompresseur
+774|Compte-tours
+775|Voiture de sport, avant
+776|Voiture de sport, arrière
+777|Drapeau à damier
+778|Autoroute de nuit
+779|Le nom contient des caractères de contrôle invisibles.
+780|Saisis un nom de joueur.

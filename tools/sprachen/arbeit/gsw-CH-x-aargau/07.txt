@@ -1,0 +1,255 @@
+1560|Dis Fahrerprofil isch online no ned aagmeldet. Es isch nüt abzoge worde. Start s Spiel mit Internet neu und probiers nomol.
+1561|Mach zerscht es Fahrerprofil mit Name. De Premium-Pass ghört zu dim Profil. Es isch nüt abzoge worde.
+1562|De Premium-Pass isch grad ned im Shop.
+1563|De Chauf isch no ned bestätigt. Er wird bim nächschte Start nomol prüeft.
+1564|Das het ned funktioniert. Es isch nüt abzoge worde.
+1565|Diamante tusche
+1566|Webshop
+1567|Store
+1568|Boost
+1569|Dis Nitro gilt für alli Autos
+1570|Saison {no}
+1571|Gratis
+1572|Gratis: {coins, plural, one {# Münze} other {# Münze}} + {nitro} Nitro
+1573|Video luege · hüt no {left}×
+1574|Für hüt ufbruucht – morn wider
+1575|Doppelti Battle-Pass-XP
+1576|Aktiv für dini nächscht Fahrt
+1577|Für di nächscht Fahrt · hüt no {left}×
+1578|Täglichs Glücksrad
+1579|Münze, Nitro oder XP-Boost gwünne
+1580|Hüt scho dreht – morn wider
+1581|+{coins, plural, one {# Münze} other {# Münze}} und {nitro} Nitro becho.
+1582|Doppelti Battle-Pass-XP sind für dini nächscht Fahrt aktiv.
+1583|Video lauft …
+1584|Keis Video verfüegbar oder abbroche – drum hets nüt gäh. Probiers grad nomol.
+1585|Keis Video verfüegbar oder abbroche. Probiers grad nomol.
+1586|Glücksrad
+1587|1× am Tag drehe – vorhär lauft es churzes Video.
+1588|Hüt scho dreht – morn wider.
+1589|Drehe · Video
+1590|S Rad dreht …
+1591|Gwunne: <b>{prize}</b>
+1592|Gwunne: <b>{prize}</b> – im Battle Pass under Boosts aktiviere.
+1593|XP-Boost (3 Fahrte)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Diamante i Münze tusche
+1597|Im Moment gits nüt zum Tusche.
+1598|Aagebot uswähle
+1599|{coins, plural, one {# Münze} other {# Münze}} für {diamonds, plural, one {# Diamant} other {# Diamante}}
+1600|{coins, plural, one {# Münze} other {# Münze}} für {diamonds, plural, one {# Diamant} other {# Diamante}} – z wenig Diamante
+1601|{percent}% meh Münze pro Diamant
+1602|Du zahlsch mit Diamante us dim Guethabe, ned mit echtem Gäld. Zruggtusche goht ned.
+1603|Zahlt wird us dim Guethabe. Zruggtusche goht ned.
+1604|{count, plural, one {# Diamant} other {# Diamante}} tusche
+1605|{count, plural, one {# Münze} other {# Münze}} guetgschribe.
+1606|Du bechunsch
+1607|Choschte
+1608|Dis Guethabe
+1609|Diamante nochhär
+1610|Münze nochhär
+1611|Saison
+1612|Dir {count, plural, one {fählt no #{open} Diamant{close}} other {fähled no #{open} Diamante{close}}}.
+1613|Zu de Diamantpaket
+1614|Am Bueche …
+1615|Neui Vorschau nötig
+1616|{count, plural, one {# Diamant} other {# Diamante}} usgäh
+1617|Im Moment gits kei Diamantpaket.
+1618|Paket
+1619|Diamantpaket {name}, {count, plural, one {# Diamant} other {# Diamante}}, {price} – {status}
+1620|Priis ned verfüegbar
+1621|No ned freigschaltet
+1622|Ned verfüegbar
+1623|Im Webshop chaufe
+1624|Chaufe
+1625|Priis ladt …
+1626|Paket {name}
+1627|Paket {name} · {unit} pro 100
+1628|Paket {name} · beschte Stückpriis
+1629|Paket {name} · {unit} pro 100 · beschte Stückpriis
+1630|Das chaufsch mit echtem Gäld im Webshop uf highwayoverdose.com. D Diamante chömed denn automatisch is Spiel.
+1631|Das chaufsch mit echtem Gäld über din Store. Es gilt de Priis, wo det aazeigt wird.
+1632|Diamante verfalled ned, au ned bim Saisonwächsel. Uszahle, zruggtusche oder mit andere Spieler handle goht ned.
+1633|Diamantpaket
+1634|Fahrer
+1635|Gascht
+1636|Gsamtpriis
+1637|Chauf mit echtem Gäld
+1638|Chauf mit echtem Gäld · {price}
+1639|De Chauf lauft über de Webshop. Meld dich det mit em gliiche Spielkonto aa.
+1640|De Store zeigt dir de endgültig Priis, und du muesch det no bestätige.
+1641|Webshop ufmache
+1642|Wiiter zum Store
+1643|De Webshop isch offe. Sobald du gchauft hesch, gsehsch d Diamante do.
+1644|{count, plural, one {# Diamant} other {# Diamante}} guetgschribe.
+1645|Testmodus
+1646|Es wird keis echts Gäld abzoge.
+1647|Stufe überspringe
+1648|Mit Diamante · ab {n}
+1649|Im Moment lauft kei Saison. Stufe chasch drum grad ned chaufe.
+1650|Du hesch di letscht Stufe erreicht.
+1651|Bis zum Schluss
+1652|{count, plural, one {# Stufe} other {# Stufe}}
+1653|Stufe {from} uf {to}
+1654|Stufe {from} uf {to} · pro Stufe {percent}% günschtiger
+1655|Du bisch uf Stufe {level} vo {tiers}. Stufe schalted d Belohnige frei, und du holsch si denn ab wie immer. Premium-Belohnige gits nur mit em Premium-Pass – und de isch ned derbii, wenn du Stufe chaufsch.
+1656|Die Belohnige chasch denn abhole:
+1657|Die Belohnige chasch denn abhole (Premium nur mit Premium-Pass):
+1658|Stufe
+1659|Gratis
+1660|Premium
+1661|Aktuelli Stufe
+1662|Neui Stufe
+1663|Din Fortschritt i de Stufe bliibt. Am Fahrerlevel und a de Ranglischte änderet sich nüt.
+1664|Stufe {level} erreicht. Hol dir dini Belohnige im Battle Pass.
+1665|Premium-Pass
+1666|Scho freigschaltet
+1667|Für die Saison
+1668|Premium freischalte
+1669|Schaltet d Premium-Reihe vo dere Saison frei, au für Stufe, wo du scho erreicht hesch. Gilt nur für die Saison, wo grad lauft.
+1670|Premium-Pass freigschaltet. Hol dir dini Premium-Belohnige im Battle Pass.
+1671|Banner «{name}»
+1672|Banner
+1673|Rahme «{name}»
+1674|Rahme
+1675|Belohnig
+1676|{coins, plural, one {# Münze} other {# Münze}} us em Shop übernoh.
+1677|{tiers, plural, one {# Battle-Pass-Stufe} other {# Battle-Pass-Stufe}} us em Shop übernoh.
+1678|{coins, plural, one {# Münze} other {# Münze}} und {tiers, plural, one {# Battle-Pass-Stufe} other {# Battle-Pass-Stufe}} us em Shop übernoh.
+1679|Kanischter uswähle
+1680|{count, plural, one {# Kanischter} other {# Kanischter}}
+1681|+{count, plural, one {# Kanischter} other {# Kanischter}}
+1682|{count, plural, one {# Münze} other {# Münze}} pro Stück
+1683|{count, plural, one {# Kanischter} other {# Kanischter}} Nitro für {price, plural, one {# Münze} other {# Münze}}, {each, plural, one {# Münze} other {# Münze}} pro Stück
+1684|{percent}% günschtiger
+1685|Doppelti Pünkt
+1686|{n}-fachi Pünkt
+1687|Solang Nitro aktiv isch, zähled dini Pünkt doppelt. D Kanischter gälted für alli dini Autos.
+1688|Solang Nitro aktiv isch, zähled dini Pünkt ×{n}. D Kanischter gälted für alli dini Autos.
+1689|Nitro chaufe
+1690|Für {price} chaufe
+1691|+{count, plural, one {# Nitro-Kanischter} other {# Nitro-Kanischter}}
+1692|Ned gnueg Platz
+1693|Du chasch höchschtens {max} Kanischter ha, und du hesch scho {have}. S ganz Paket het ned Platz – drum isch de Chauf gsperrt.
+1694|Du chasch höchschtens {max} Kanischter ha. Du hesch scho {have}, es {free, plural, one {het nur no # Platz} other {händ nur no # Platz}}. S ganz Paket het ned Platz – drum isch de Chauf gsperrt.
+1695|Z wenig Münze
+1696|Choschte: {cost, plural, one {# Münze} other {# Münze}}. Das fählt dir no: <b>{missing, plural, one {# Münze} other {# Münze}}</b>. Du chasch Diamante gäge Münze tusche – vo sälber passiert nüt.
+1697|Priis
+1698|Guethabe
+1699|Nochhär
+1700|Dir fähled
+1701|Chaufe
+1702|{action} · {price}
+1703|Ned gchauft
+1704|Dini Münze langed nümm. Es isch nüt abzoge worde.
+1705|Das ghört dir scho. Es isch nüt abzoge worde.
+1706|Din Spielstand loht sich grad ned speichere. Es isch nüt abzoge worde.
+1707|Das chasch im Moment ned chaufe. Es isch nüt abzoge worde.
+1708|De Priis het sich gänderet. Es isch nüt abzoge worde. Bitte lueg de neu Betrag aa.
+1709|Neui Priis
+1710|Es git e neui Version vom Spiel mit andere Priis. Es isch nüt abzoge worde. Bitte lad s Spiel neu.
+1711|Es git neui Priis. Bitte lad s Spiel neu.
+1712|Neu lade
+1713|Münze: {n}
+1714|Münze: {n}. Diamante i Münze tusche
+1715|Diamante: {n}
+1716|Diamante: {n}. Diamante chaufe
+1717|Nitro-Kanischter: {n}
+1718|Nitro-Kanischter: {n}. Nitro chaufe
+1719|ned verfüegbar
+1720|{n} Mio.
+1721|{n} Mrd.
+1722|S Spiel wird glade
+1723|Fahrtipp · Zum d Spur wächsle ziehsch uf links oder rechts.
+1724|Fahrtipp · Bliib hinder emene Auto, bis di blau Aazeig voll isch, und zieh denn use: Windschatte.
+1725|Fahrtipp · Baustelle werded {distance} vorhär aakündiget. Wächsle früeh uf e Spur, wo offe isch.
+1726|Fahrtipp · Im Ziitrenne schänkt dir jedes vo de vier Tor 14 Sekunde.
+1727|Fahrtipp · Knapp überhole git Extrapünkt, e Berüehrig choschtet d Serie.
+1728|Zum Losfahre zieh
+1729|Pause
+1730|Wiiterfahre
+1731|Rundi beände
+1732|Au wenn du beändsch, zählt d Rundi: Pünkt, Kilometer und Münze bliibed.
+1733|Sound
+1734|Motor
+1735|Musig
+1736|Vibration
+1737|Polizei
+1738|Kontrolle verlore
+1739|Schnäll tippe!
+1740|Wider under Kontrolle
+1741|Hupe
+1742|Nitro zünde
+1743|Pannestreife
+1744|Crash
+1745|Version {version}
+1746|Motor und Uspuff
+1747|Turbo und Mechanik
+1748|Wind und Stross
+1749|Nitro und Super Boost
+1750|Fählzündige
+1751|Verkehr und Umgebig
+1752|Menü und Meldige
+1753|Rival
+1754|Iifüehrig
+1755|Menü-Tour
+1757|Installation
+1758|Belohnig
+1759|Lieferig
+1760|Fahrerprofil iirichte
+1763|Neu freigschaltet
+1766|Leitstell
+1767|Menü
+1768|{time}
+1769|ZIEL
+1770|TOR {gate}  +{bonus} S
+1771|Restziit
+1772|Nächschts Tor
+1773|Ziel
+1774|{n} M
+1775|{km} / {total} KM
+1776|Tor {gate} / {total}
+1777|Tor {gate}  +{bonus} s
+1778|Abschnitt {time}
+1779|{delta} zur Beschtziit
+1780|{world} / Ziitrenne
+1781|Ziel
+1782|Ziit abgloffe
+1783|Crash
+1784|Du hesch ufgäh
+1785|Z lang uf em Pannestreife
+1786|Ned fertig gfahre
+1787|{from} – {to} km
+1788|{from} – {to} km · Ziel
+1789|Abschnitt
+1790|Neui Beschtziit · {delta}
+1791|Erschti Beschtziit uf dere Strecki
+1792|{delta} zur Beschtziit {time}
+1793|Beschtziit {time}
+1794|Keis Tor erreicht
+1795|Leihwage ab Werk · ohni Nitro, Rettig und Extras
+1796|Nomol fahre
+1797|Als Geischt a Fründe schicke
+1798|{name} isch im Ziel
+1799|Dini Beschtziit isch im Ziel
+1800|gliichuf mit {name}
+1801|gliichuf mit dinere Beschtziit
+1802|{delta} hinder {name}
+1803|{delta} hinder dinere Beschtziit
+1804|{delta} vor {name}
+1805|{delta} vor dinere Beschtziit
+1806|Anders Ufzeichnigsformat.
+1807|Ghört zu enere andere Strecki oder Regelversion.
+1808|D Ufzeichnig isch ned vollständig.
+1809|Die Ziit isch gar ned möglich.
+1810|D Ziit passt ned zu de Ufzeichnig.
+1811|D Ziit passt ned zu de Beschtziit, wo gmeldet worde isch.
+1812|D Zwüscheziite fähled.
+1813|D Ufzeichnig isch ned plausibel.
+1814|D Fahrt hört vor em Ziel uf.
+1815|D Zwüscheziite passed ned zu de Uhr.
+1816|D Zwüscheziite passed ned zu de Fahrt.
+1817|Serie
+1818|Motor
+1819|Meh Beschleunigig und Höchschttempo

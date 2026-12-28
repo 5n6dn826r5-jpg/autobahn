@@ -1,0 +1,260 @@
+2088|Sağ alttaki nitroya dokun
+2089|Sağ alttaki nitroya dokun: {sec, plural, one {# saniye} other {# saniye}} boyunca daha fazla hız ve çift puan. Burada sana 2 tüp bedava. Yenilerini mağazada ve günlük ödülde bulursun.
+2090|En sağ altta, üzerinde tüp olan yuvarlak düğme. Yanındaki korna, o sadece eğlence için.
+2091|Nitro ateşlendi!
+2092|Savrulma
+2093|Hızlı hızlı dokun!
+2094|Birazdan arka taraf kayacak! Zaman yavaşlar, daire dolana kadar olabildiğince hızlı dokun.
+2095|En hızlısı, iki parmakla sırayla dokunmak.
+2096|Çok yavaş, araç savruldu. Gerçek oyunda sürüş biterdi. Tekrar dene!
+2097|Kontrol geri kazanıldı!
+2098|Radarlar ve arızalı araçlar
+2099|Arızalı araçtan kaç, radara yakalan
+2100|Emniyet şeridinde bazen arızalı araçlar durur, onlara çarpma! Radar ise puan getirir: Ne kadar hızlıysan o kadar çok (en az {speed}).
+2101|Üç şeridin içinde kal, gerisi kendiliğinden olur.
+2102|Radara yakalandın!
+2103|Çıkışlar
+2104|Çıkışın önünden geç
+2105|Önünden geçtiğin her çıkış bonus puan verir. Çarpan ×3 ve üzerindeyse bu bir “{bonus}” olur, yani iki katı puan!
+2106|Çıkış!
+2107|Polis
+2108|Polis vazgeçene kadar dayan
+2109|3× çok yakından mı solladın ya da emniyet şeridinde çok mu kaldın? O zaman polis gelir. Vazgeçene kadar dayan (normalde 30 saniye, burada yalnızca 12) veya onu trafiğe çarptır. Kovalamaca sırasında puanlar iki kat sayılır.
+2110|Araçların hemen yanından geç. Polis kaçmak zorunda kalır (“{bonus}”) ve belki kaza yapar.
+2111|Polisi atlattın!
+2112|Yol olayları
+2113|Yol çalışmasından önce şerit değiştir
+2114|Toplamda ne kadar çok kilometre yaparsan o kadar çok yol olayı açılır: tünel, yaşam koridoru, fırtına… Burada bir yol çalışması var, bir şerit kapalı.
+2115|Uyarı levhalarına dikkat et ve zamanında şerit değiştir.
+2116|Yol çalışması geçildi!
+2117|Kaza
+2118|Soldaki bariyere çarp
+2119|Kaza sürüşü bitirir. Dene: Soldaki bariyere çarp!
+2120|Kazadan sonra puanlarını, jetonlarını ve Battle Pass için XP'ni görürsün. Eğitimde elbette hiçbir şey sayılmaz.
+2121|Sürüş bitti!
+2122|Puan
+2123|XP
+2124|Eğitim tamamlandı!
+2125|Otobana hazırsın.
+2126|Klasik dışında üç mod daha var: Ters yön (tüm trafik üstüne gelir), Zamana karşı ({distance}, saate karşı) ve arkadaşlarına karşı 1v1. Logonun altından seçebilirsin.
+2127|Ödülün
+2128|Bu ödülü zaten aldın.
+2129|Menü turuna geç
+2130|Bitti
+2131|Garaj
+2132|Aracını burada seçer, yenilerini burada satın alırsın.
+2133|Modifiye ve görünüm
+2134|Modifiye aracını hızlandırır (motor, nitro…). Görünüm bölümünde yalnızca dış görünüşü değiştirirsin: boya, jant, çıkartma, alt neon.
+2135|Showroom
+2136|Showroom senin herkese açık sürücü profilin: Araçlarından birini burada seç. Diğerleri onu boyası, modifiyesi ve plakasıyla, ayrıca sürücü bilgilerinle görür ve beğenebilir. Neyin herkese açık olduğunu ayarlarda “Hesap” altından belirlersin.
+2137|Plaka
+2138|Kendi plakanı profilinde (sol üstte) ayarlarsın.
+2139|Görevler
+2140|Günlük ve haftalık görevler ekstra jeton kazandırır.
+2141|Battle Pass
+2142|Her sürüşte XP toplar ve kademe atlarsın. Ücretsiz sıra herkese açıktır, Premium ise ek ödüller getirir.
+2143|Sıralama ve arkadaşlar
+2144|Kendini başkalarıyla karşılaştır, arkadaş bul ve onlara 1v1 için meydan oku.
+2145|Mod
+2146|Modu burada seçersin: Klasik, Ters yön, Zamana karşı veya 1v1.
+2147|Ayarlar
+2148|Eğitimi buradan istediğin zaman tekrarlayabilirsin.
+2149|Turu bitir
+2150|Devam etmek için dokun
+2151|Mod
+2152|Rekor
+2153|En iyi süre
+2154|{mode} rekoru: {points}
+2155|Zamana karşı en iyi süre, {track}: {time}
+2156|Zamana karşı en iyi süre, {track}: henüz yok
+2157|Mağazayı aç
+2158|{count, plural, one {Gelen kutusu, # okunmamış} other {Gelen kutusu, # okunmamış}}
+2159|Parkur: {track}, {region}. Parkur seç
+2160|Sürücü profilini aç
+2161|Garaj
+2162|Görevler
+2163|Pass
+2164|Sıralama
+2165|Rakipler
+2166|Gelen kutusu
+2167|Menü
+2168|Ayarlar
+2169|Klasik
+2170|Normal trafik, polis ve yol olayları
+2171|Ters yön
+2172|Herkes üstüne geliyor. Ne kadar dayanabilirsin?
+2173|Zamana karşı
+2174|5 km, 5 kapı: Süre dolmadan bitişe ulaş
+2175|Arkadaşlarla 1v1
+2176|Bir arkadaşına karşı canlı, 3 raunt
+2177|{count, plural, one {jeton} other {jeton}}
+2178|{name} (kilitli)
+2179|Profili düzenle
+2180|Profil resmi seç
+2181|Profil resmini kaldır
+2182|Oyuncu adın
+2183|{count, plural, one {#× tamamlandı} other {#× tamamlandı}}
+2184|{km} km'den sonra
+2185|Kaçırıldı
+2186|Kaçırıldı · {done} / {goal}
+2187|Kaçırıldı · {done} / {goal} km
+2188|{count, plural, one {# jeton alınmadı} other {# jeton alınmadı}}
+2189|Rekor
+2190|Sürüş
+2191|Kilometre
+2192|En uzun sürüş
+2193|Maksimum hız
+2194|Milimetrik
+2195|Polisi atlatma
+2196|Polis kazası
+2197|Magandadan kaçış
+2198|Nitro kullanımı
+2199|En yüksek çarpan
+2200|Sürüş süresi
+2201|En uzun seri
+2202|Tamamlanan görev
+2203|Araç
+2204|Favori araç
+2205|Plaka değiştirilsin mi?
+2206|Yeterli jeton yok
+2207|Şimdiki plaka
+2208|Yeni plaka
+2209|Güncel bakiye
+2210|Değişiklik ücreti
+2211|Kalan bakiye
+2212|Sonraki değişiklik
+2213|Bu plaka değişikliği için gereken: {cost}.<br>Bakiyen: {balance}.<br>Eksiğin: {missing}.
+2214|{count, plural, one {# jetona değiştir} other {# jetona değiştir}}
+2215|Bu plaka başkasında.
+2216|Bu plaka başkasında. Başka bir plaka seç.
+2217|Fiyat değişti. Hiçbir ücret alınmadı. Yeni tutarı kontrol et.
+2218|“{name}” banner'ı
+2219|“{name}” çerçevesi
+2220|Geçen sezonun ödülleri
+2221|Kazandın ama almadın. Hesabına çoktan eklendi: {items}.
+2222|Battle Pass'e git
+2223|Battle Pass · Kademe {level}, sonradan eklendi
+2224|{count}× {item}
+2225|{d} g {h} sa kaldı
+2226|{h} sa {m} dk kaldı
+2227|{m} dk kaldı
+2228|Showroom
+2229|Başkaları aracını görebilsin diye önce bir sürücü profili oluştur.
+2230|Araç sergile
+2231|Garajından bir araca dokun. Başkaları onu senin boyan ve modifiyenle görür.
+2232|Sergileniyor
+2233|Kaydedildi ama henüz yüklenmedi. Sunucuya yeniden ulaşılınca otomatik olarak yüklenir.
+2234|Şikâyet et: {name}
+2235|Bu oyuncuyu neden şikâyet ediyorsun? Her şikâyeti inceliyoruz.
+2236|Uygunsuz ad
+2237|Uygunsuz plaka veya araç
+2238|Dolandırıcılık veya hile
+2239|Başka bir şey
+2240|İsteğe bağlı: tam olarak ne? (en fazla 300 karakter)
+2241|Oyuncuyu ayrıca engelle
+2242|Şikâyeti gönder
+2243|Çevrimiçi profilin henüz yok.
+2244|Şu anda şikâyet gönderilemiyor. Daha sonra tekrar dene.
+2245|Şikâyetin için teşekkürler
+2246|Şikâyetini inceleyeceğiz.
+2247|Şikâyetini inceleyeceğiz. Bu oyuncuyu engelledin.
+2248|Engellenen oyuncular
+2249|Oyuncu
+2250|Kaldır
+2251|Kimseyi engellemedin.
+2252|Engellediğin oyuncuları sıralamalarda ve showroom'da görmezsin, 1v1 davetleri de gösterilmez.
+2253|Bitti
+2254|Kod kullan
+2255|Özel ödüller almak için hediye kodunu gir.
+2256|Hediye kodu
+2257|Yapıştır
+2258|Panodan yapıştır
+2259|Yapıştırmaya izin yok. Basılı tut ve “Yapıştır” seçeneğini seç.
+2260|Kullan
+2261|Kontrol ediliyor…
+2262|Hesap
+2263|Misafir – yedeklenmiyor
+2264|Çevrimdışı – sonra yedeklenecek
+2265|Giriş yapıldı · yedekleme bekliyor
+2266|Giriş yapıldı · yedeklendi
+2267|{date} {time}
+2268|henüz yok
+2269|Son yedek: <b>{at}</b>
+2270|Son yedek: <b>{at}</b> · yeni ilerleme bekliyor
+2271|Highway Overdose hesabı
+2272|e-posta yok
+2273|Hesabın
+2274|{provider} ile giriş yapıldı
+2275|Çıkış yap
+2276|Şimdi yedekle
+2277|Yedekleniyor…
+2278|Yedeklendi.
+2279|Bağlantı yok. Çevrimiçi olduğunda otomatik olarak yedeklenir.
+2280|Yedeklenemedi.
+2281|Çıkış yapıldı. Oyun kaydın bu cihazda kalır.
+2282|Hesabı sil
+2283|Şifremi unuttum
+2284|Hesap oluştur
+2285|Giriş yap
+2286|E-posta adresini gir. Yeni bir şifre belirlemen için sana bir bağlantı göndereceğiz.
+2287|Hesabın varsa oyun kaydın yedeklenir. Onu yeni bir telefona taşıyabilirsin ve uygulamayı silsen bile hiçbir şey kaybetmezsin.
+2288|Misafir olarak oynarsan ilerleme yalnızca bu cihazda saklanır. Uygulama silinirse ilerleme de gider.
+2289|{provider} ile giriş yap
+2290|veya Highway Overdose hesabıyla
+2291|E-posta
+2292|Şifre
+2293|Şifre (en az 8 karakter)
+2294|Şifreyi tekrarla
+2295|Bağlantı gönder
+2296|E-postayı tekrar gönder
+2297|{seconds} sn sonra tekrar gönder
+2298|Giriş ekranına dön
+2299|Hesabın var mı? Giriş yap
+2300|Yeni hesap oluştur
+2301|Şifreni mi unuttun?
+2302|Geçerli bir e-posta adresi gir.
+2303|Şifre en az 8 karakter olmalı.
+2304|Şifreyi gir.
+2305|Şifreler aynı değil.
+2306|<b>{email}</b> adresiyle bir hesap varsa bağlantı yolda. Spam klasörüne de bak.
+2307|Az kaldı: <b>{email}</b> adresine bir e-posta gönderdik. İçindeki bağlantıya dokun, sonra burada giriş yap.
+2308|Giriş yapıldı. Oyun kaydın bundan sonra otomatik olarak yedeklenir.
+2309|E-posta onaylandı, giriş yaptın.
+2310|Hesap silinsin mi?
+2311|Girişin, buluttaki oyun kaydın ve çevrimiçi profilin (sıralama, arkadaşlar, showroom) silinir. Bu işlem <b>geri alınamaz</b>.<br><br>Bu cihazdaki oyun kaydı misafir olarak kalır.
+2312|SİL
+2313|Onaylamak için {word} yaz
+2314|Onay
+2315|Kalıcı olarak sil
+2316|Siliniyor…
+2317|Silinemedi.
+2318|Hesabın silindi.
+2319|Hangi oyun kaydı kalsın?
+2320|Bu cihazda ve hesabında farklı oyun kayıtları var. Seçmediğin kaydın yerini diğeri alır. Önce cihaza bir yedek kaydederiz.
+2321|Bu cihaz
+2322|Hesap (bulut)
+2323|{km} km · {runs, plural, one {# sürüş} other {# sürüş}}
+2324|{cars, plural, one {# araç} other {# araç}} · {coins}
+2325|İkisini birleştir
+2326|İkisindeki araçlar, parçalar ve rekorlar. Ad ve jetonlar hesaptan alınır.
+2327|Yeni şifre
+2328|Yeni şifre (en az 8 karakter)
+2329|Tekrarla
+2330|En az 8 karakter.
+2331|Şifre değiştirildi. Giriş yaptın.
+2332|Otoban
+2333|Almanya
+2334|Orman köprüleri ve rüzgâr türbinleri
+2335|Alp Geçidi
+2336|İsviçre
+2337|Dağ gölü ve viyadükler
+2338|Tokyo Bay
+2339|Japonya
+2340|Neon ışıkları altında viyadükler
+2341|Kumul Halkası
+2342|BAE
+2343|Akşam ışığında kum sırtları
+2344|Red Canyon
+2345|ABD
+2346|Kumtaşı ve çelik köprüler
+2347|{item}: {detail}

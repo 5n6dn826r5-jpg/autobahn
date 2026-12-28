@@ -1,0 +1,49 @@
+207|{count, plural, one {Despista # vez a la policía} many {Despista # de veces a la policía} other {Despista # veces a la policía}}
+211|{count, plural, one {# pasillo de emergencia} many {# de pasillos de emergencia} other {# pasillos de emergencia}}
+372|Ruta
+387|Ver lista de amigos
+706|Por la derecha
+758|Tus imágenes son privadas y se quedan en este dispositivo.
+799|Jugar en el navegador de todos modos
+878|Pintura de temporada
+934|Sigue conduciendo 1 vez tras un choque ({count, plural, one {# carrera} many {# de carreras} other {# carreras}})
+992|{count, plural, one {Consigue # vez «Por los pelos»} many {Consigue # de veces «Por los pelos»} other {Consigue # veces «Por los pelos»}}
+993|{count, plural, one {Consigue # vez «Por los pelos» en una carrera} many {Consigue # de veces «Por los pelos» en una carrera} other {Consigue # veces «Por los pelos» en una carrera}}
+994|{count, plural, one {Despista # vez a la policía} many {Despista # de veces a la policía} other {Despista # veces a la policía}}
+995|{count, plural, one {Despista # vez a la policía en una carrera} many {Despista # de veces a la policía en una carrera} other {Despista # veces a la policía en una carrera}}
+1001|{count, plural, one {Usa # vez el nitro} many {Usa # de veces el nitro} other {Usa # veces el nitro}}
+1006|{count, plural, one {Forma # pasillo de emergencia} many {Forma # de pasillos de emergencia} other {Forma # pasillos de emergencia}}
+1013|{count, plural, one {Aprovecha # vez el rebufo} many {Aprovecha # de veces el rebufo} other {Aprovecha # veces el rebufo}}
+1018|{count, plural, one {Consigue # vez «Por la derecha»} many {Consigue # de veces «Por la derecha»} other {Consigue # veces «Por la derecha»}}
+1020|{count, plural, one {Haz que te pille # vez el radar} many {Haz que te pille # de veces el radar} other {Haz que te pille # veces el radar}}
+1039|Humo de rueda de color en los dobles cambios de carril, los eslálones y al perder el control. Tuning → Estética → Extras → Humo.
+1042|Tres petardazos con llamas y chispas cuando se acaba el nitro. Tuning → Estética → Extras → Escape.
+1170|Ya está en uso
+1199|Formato 1-ABC-123: cifra del 1 al 9, tres letras, tres cifras.
+1272|¡Por solo {n} s!
+1426|Prueba de {car}: una carrera
+1432|Sin nitro: cómpralo en la tienda
+1534|Diamantes: abrir la tienda
+1573|Ver vídeo · {left, plural, one {queda # hoy} many {quedan # hoy} other {quedan # hoy}}
+1575|XP doble del Battle Pass
+1576|Activa para tu próxima carrera
+1577|Para la próxima carrera · {left, plural, one {queda # hoy} many {quedan # hoy} other {quedan # hoy}}
+1582|XP doble del Battle Pass activa para tu próxima carrera.
+1632|Los diamantes no caducan, tampoco al cambiar de temporada. No se pueden convertir en dinero ni intercambiar entre jugadores, y los cambios por monedas no se pueden deshacer.
+1882|apagado
+1921|Círculo cromático: color de las llantas
+1930|Círculo cromático: color del impulso
+2056|Por la derecha
+2060|¡Por la derecha!
+2089|Toca Nitro abajo a la derecha: {sec, plural, one {# segundo} many {# de segundos} other {# segundos}} de velocidad extra y puntos dobles. Aquí te damos 2 botellas gratis; consigue más en la tienda y con la recompensa diaria.
+2094|¡El coche se te va a ir de atrás! El tiempo se ralentiza: toca tan rápido como puedas hasta llenar el círculo.
+2128|Ya has recibido la recompensa.
+2243|Aún no tienes un perfil online.
+2311|Se eliminarán tu inicio de sesión, la partida guardada en la nube y tu perfil online (clasificación, amigos, showroom). Esto <b>no se puede deshacer</b>.<br><br>La partida guardada en este dispositivo se conserva en modo invitado.
+2355|Maestría: nivel {level}
+2395|No se vende en la tienda: consíguelo jugando en el pase.
+2407|{count, plural, one {una carrera · queda # hoy} many {una carrera · quedan # hoy} other {una carrera · quedan # hoy}}
+2436|Nivel {level} del pase
+2449|requiere motor nivel {level}
+2465|Una sola compra desbloquea todas las variantes y todos los acabados de la pieza. Es solo estético: la conducción y la zona de colisión no cambian.
+2597|Estadísticas

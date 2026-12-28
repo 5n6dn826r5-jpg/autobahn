@@ -1,0 +1,260 @@
+260|DIAMANTER
+261|BANNER
+262|PROFILRAM
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> mynt</small>} other {+#<small> mynt</small>}}
+266|{count, plural, one {+#<small> diamant</small>} other {+#<small> diamanter</small>}}
+267|MYNT MOTTAGNA
+268|DIAMANTER MOTTAGNA
+269|{count, plural, one {+ {n} <small> mynt</small>} other {+ {n} <small> mynt</small>}}
+270|{count, plural, one {+ {n} <small> diamant</small>} other {+ {n} <small> diamanter</small>}}
+271|{count, plural, one {SALDO {n} mynt} other {SALDO {n} mynt}}
+272|{count, plural, one {SALDO {n} diamant} other {SALDO {n} diamanter}}
+273|Effekt
+274|Toppfart
+275|Svep för att rotera
+276|LEVERANSEN ÄR KLAR
+277|{count, plural, one {+ # MYNT} other {+ # MYNT}}
+278|{count, plural, one {+ # DIAMANT} other {+ # DIAMANTER}}
+279|Kör nu
+280|Till garaget
+281|{kind} · <span>{rarity}</span>
+282|Fordon
+283|Lack
+284|Titel
+285|Profilram
+286|Banner
+287|Emblem
+288|Belöning
+289|Vanlig
+290|Sällsynt
+291|Episk
+292|Legendarisk
+293|Visa i garaget
+294|Visa i profilen
+295|Klar
+296|Hoppa över alla
+297|Skapa först en förarprofil med namn.
+298|Flera spelare heter så. Använd förar-ID:t.
+299|Ingen spelare hittades.
+300|Det är du själv.
+301|Ni är redan vänner eller så finns det en förfrågan.
+302|För många obesvarade förfrågningar.
+303|Du kan bara bjuda in vänner.
+304|Inbjudan har gått ut.
+305|Din onlineprofil är inte inloggad på den här enheten.
+306|Servern har en annan bästa tid. Kör in tiden en gång till och dela sedan.
+307|Inspelningen är skadad eller för stor.
+308|Det här är inte tillgängligt just nu. Försök igen senare.
+309|Ingen anslutning just nu. Försök en gång till.
+310|Det fungerade inte.
+311|Försök igen
+312|Skickar …
+313|Säker?
+314|Klar
+315|Bil
+316|1v1
+317|1v1 mot vänner
+318|{rounds, plural, one {# rond} other {# ronder}} · båda kör samtidigt i samma trafik · den som kraschar först förlorar ronden · ingen polis och inga sladdar
+319|Ditt förar-ID
+320|Kopiera
+321|Kopierat ✓
+322|Spelarnamn eller förar-ID
+323|Lägg till
+324|Ange ett spelarnamn eller förar-ID.
+325|Du har blockerat den här spelaren.
+326|Nu är ni vänner!
+327|Förfrågan har skickats.
+328|Vänner
+329|– tryck för att bjuda in
+330|Inga vänner än. Lägg till någon via namn eller förar-ID.
+331|{count, plural, one {# 1v1-seger} other {# 1v1-segrar}}
+332|Blockera
+333|Blockera {name}
+334|Ta bort {name}
+335|Blockerade
+336|blockerad
+337|Spelaren är blockerad.
+338|Vännen har lagts till.
+339|Vännen har tagits bort. Delade spöken syns inte längre för någon av er.
+340|Förfrågningar
+341|Skickade
+342|Förfrågan från {date}
+343|Skickad den {date}
+344|Godkänn
+345|Nej
+346|väntar på svar
+347|Ångra
+348|Ångra förfrågan till {name}
+349|Förfrågan har dragits tillbaka.
+350|Förfrågan har avböjts.
+351|Förfrågan finns inte längre.
+352|Jämför
+353|Jämför med {name}
+354|Jämförelse
+355|Du mot {name}
+356|Du
+357|Skillnad
+358|Favoritbil
+359|Rekord per läge
+360|Tidslopp per bana
+361|Tider räknas bara med samma version av bana, fordon och regler. Ett streck betyder att ingen tid har rapporterats än.
+362|Det går inte att jämföra.
+363|Spöke
+364|Spöke
+365|Visa spöket från {name} på {world}
+366|Körning delad av
+367|Lånebil
+368|Samma bil för båda, i originalskick
+369|Tid
+370|{delta} mot din bästa tid
+371|Du har ingen bästa tid här än
+372|Värld
+373|Sträcka
+374|{count, plural, one {# mellanport} other {# mellanportar}}, mål vid {km} km
+375|Regler
+376|{start} s starttid, +{bonus} s per port
+377|Samma starttrafik för båda, den reagerar på hur du kör. Utan nitro, räddning och extrasaker. Spöket kan inte ramma dig.
+378|Starta tidslopp
+379|Delade tidslopp
+380|– bara utvalda vänner ser dem
+381|{time} · till {count, plural, one {# vän} other {# vänner}}
+382|Sluta dela
+383|Radera?
+384|Spöket är raderat. Ingen kan ladda det längre.
+385|Dela spöke
+386|Du har inga vänner än. Lägg först till någon via namn eller förar-ID.
+387|Öppna vänlistan
+388|Utvalda vänner kan tävla mot din körning. De ser bara tid och körlinje. Du kan sluta dela när som helst; vänner som inte är valda förlorar åtkomsten.
+389|Skicka
+390|Tiden godkändes inte.
+391|Delningen fungerade inte.
+392|{count, plural, one {Delat med # vän.} other {Delat med # vänner.}}
+393|Delningen är avslutad för alla vänner.
+394|Bjud in till 1v1
+395|Bjud in {name}
+396|Inbjudan kunde inte skickas.
+397|Väntar på {name} …
+398|Inbjudan har skickats. {name} måste tacka ja. Den gäller i 2 minuter.
+399|Du har bett om revansch. {name} måste tacka ja. Förfrågan gäller i 2 minuter.
+400|Inget svar. Inbjudan har gått ut.
+401|{name} tackade nej.
+402|Inbjudan har gått ut
+403|Inbjudan från {name} gäller inte längre.
+404|{name} utmanar dig
+405|Inbjudan öppnas så snart du är klar här.
+406|{name} utmanar dig!
+407|{name} vill ha revansch!
+408|1v1 · {rounds, plural, one {# rond} other {# ronder}}
+409|Acceptera
+410|Avböj
+411|Inbjudan gäller inte längre.
+412|Ansluter till {name} …
+413|Det börjar strax.
+414|Rond {round} av {total}
+415|KÖR!
+416|Du vann ronden!
+417|Du förlorade ronden
+418|Nästa rond börjar strax …
+419|Matchen är slut
+420|Du vinner matchen!
+421|{name} vinner
+422|1v1-segrar totalt: {count}
+423|Revansch?
+424|Kräv revansch
+425|Nej, jag är klar
+426|Det gick inte att starta en revansch. Bjud in via vänlistan.
+427|Matchen avbröts
+428|Matchen avbröts.
+429|Anslutningen bröts. Matchen avbröts och räknas inte.
+430|Det gick inte att ansluta. Matchen avbröts och räknas inte.
+431|{name} anslöt inte. Matchen avbröts.
+432|{name} lämnade matchen. Den räknas inte.
+433|{name} har en annan version av spelet. Ladda om spelet båda två, så fungerar matchen.
+434|{distance} m · {score} p
+435|Alla bilar
+436|Alla
+437|Ägda
+438|Ej ägda
+439|Enskild vy i 3D
+440|Rutnät
+441|Lista
+442|Sortera
+443|Vänd ordningen
+444|Upplåsning
+445|Pris
+446|Effekt (hk)
+447|Toppfart
+448|Namn
+449|Kategori
+450|Alla kategorier
+451|Bilar till salu
+452|Kan köpas nu
+454|Specialuppgifter
+455|Märke
+456|Alla märken
+457|Bil eller märke
+458|Sök efter bil eller märke
+459|Filter
+460|Filter och sortering
+461|{count, plural, one {Filter och sortering, # aktivt} other {Filter och sortering, # aktiva}}
+462|Favoriter
+463|”{text}”
+464|Återställ
+465|{count, plural, one {# bil} other {# bilar}}
+466|{count, plural, one {# bil} other {# bilar}} · {filter}
+467|Återställ filter
+468|Du äger redan alla tillgängliga fordon.
+469|Byt till ”{tab}” för att se dem.
+470|Visa alla bilar
+471|Favoriter är alltid dina egna bilar.
+472|Vill du ha en bil du inte äger än? Markera den som drömbil med stjärnan.
+473|Du har inga favoriter än.
+474|Tryck på hjärtat på en bil du äger, så hamnar den här och längst fram i garaget.
+475|Bilar som kan köpas äger du inte än.
+476|Byt till ”{tab}”.
+477|Visa ej ägda
+478|Det finns ingen bil du kan köpa just nu.
+479|Kör vidare: kilometer låser upp nya bilar, mynt betalar dem.
+480|Ingen bil hittades.
+481|{filter} – under ”{tab}”
+482|Vald
+483|Från {distance}
+484|Passnivå {tier}
+485|Kommer snart
+486|Specialuppgift
+487|Favorit
+488|Drömbil
+489|{n} hk
+490|Sträcka
+491|Nära ögat
+492|Hårfint
+493|Genom luckan
+494|Slalom
+495|Manöversvit
+496|Nitromanöver
+497|Avfarter
+498|Mot trafiken 5 km
+499|Kontrollen återtagen
+500|Avsluta 100 körningar på minst 1 km vardera
+501|körningar
+502|Passera 9 avfarter i en körning
+503|avfarter
+504|Kör totalt 100 km med en och samma bil
+505|Gör 500 tajta eller hårfina omkörningar
+506|manövrer
+507|Kör 25 km i en enda körning
+508|Samla totalt {points} poäng över alla körningar
+509|poäng
+510|Besegra OVERDOSE i rivalläget (kan inte köpas)
+511|seger
+512|Håll ut i fem minuter i en körning i läget Mot trafiken
+513|sekunder
+514|Använd
+515|Används
+516|Köp
+517|Mättnad
+518|Ljusstyrka
+519|Färghjul: nyans och mättnad
+520|Lack

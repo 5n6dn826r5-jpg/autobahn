@@ -1,0 +1,260 @@
+2348|Premium jest obecnie dostępne za pomocą kodu podarunkowego.
+2349|Miejsce {place}: {name}, {value}
+2350|Odznaki w profilu
+2351|Nie masz jeszcze odznak. Osiągnięcia odblokowujesz podczas jazdy.
+2352|Tytuły zdobywasz w Battle Passie, za pokonanych rywali, od 5. poziomu mistrzostwa i na V poziomie osiągnięć.
+2353|Bez tytułu
+2354|Wybrany pojazd
+2355|Mistrzostwo: poziom {level}
+2356|Dystans
+2357|Seria
+2358|Według dawnych zasad
+2359|Punktacja została zmieniona. Zachowujesz te rekordy, a nowe przejazdy liczą się osobno.
+2360|do {date}
+2361|z dnia {date}
+2362|Próba czasowa: {track}
+2363|Tablice
+2364|Następna zmiana tablic: <b>{price}</b>. Wypróbowywanie, losowanie i inny format tablic są za darmo.
+2365|Każde tablice istnieją tylko raz: zajęte są zablokowane.
+2366|Garaż
+2367|Dostępne wkrótce
+2368|Filtruj pojazdy
+2369|{tab}, {count, plural, one {# pojazd} few {# pojazdy} many {# pojazdów} other {# pojazdu}}
+2370|Poprzednie auto
+2371|Następne auto
+2372|Tuninguj to auto
+2373|Oznacz jako wymarzone auto
+2374|Wymarzone auto
+2375|jeszcze {km} km
+2376|brakuje {price}
+2377|Dodaj do ulubionych
+2378|Usuń z ulubionych
+2379|Widok
+2380|Wróć do przeglądu
+2381|Kupiono i wybrano.
+2382|Pokaż posiadane
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mistrzostwo · poziom {level}
+2386|Najwyższy poziom
+2387|Następna nagroda: <em>{reward}</em>
+2388|{n} s do 100
+2389|Zadanie specjalne: {task}
+2390|{progress} · zadanie wykonane
+2391|{progress} · zadanie wykonane – zapisano
+2392|{progress} · potem za darmo
+2393|Tylko w Battle Passie · poziom {level} (Premium)
+2394|Tylko w Battle Passie · poziom {level} (za darmo)
+2395|Nie do kupienia w sklepie – odblokuj w Battle Passie.
+2396|Od {km} km · {price}
+2397|Od razu · {price}
+2398|Przejechane: {done} / {goal} km · jeszcze {left} km
+2399|Przejechane: {done} / {goal} km · dystans osiągnięty
+2400|Do ceny brakuje {price}
+2401|Jedź
+2402|Kup · {price}
+2403|Battle Pass · poziom {level}
+2404|Zablokowane · jeszcze {km} km
+2405|Zablokowane · brakuje {price}
+2406|Jazda próbna · wideo
+2407|{count, plural, one {1 przejazd · dziś jeszcze #×} few {1 przejazd · dziś jeszcze #×} many {1 przejazd · dziś jeszcze #×} other {1 przejazd · dziś jeszcze #×}}
+2408|Na dziś wykorzystane
+2409|Wideo trwa…
+2410|Potwierdź zakup
+2411|Tuning
+2412|Wygląd
+2413|niewybrane
+2414|Zamontowane
+2415|Kupione
+2416|Stan seryjny: lepsze przyspieszenie i wyższa prędkość maksymalna są dostępne od Stage I.
+2417|Stan seryjny: obniżenie, mniejsze przechyły i więcej spokoju przy zmianie pasa są dostępne od Stage I.
+2418|Stan seryjny: bardziej bezpośredni układ kierowniczy, lepsza przyczepność i szybsza zmiana pasa są dostępne od Stage I.
+2419|Stan seryjny: dłuższy i mocniejszy boost jest dostępny od Stage I.
+2420|Najwyższy stage osiągnięty. Wszystkie kupione stage zostają twoje i możesz je w każdej chwili zmieniać.
+2421|Stage {level} zamontowany
+2422|Seryjne zamontowane
+2423|Zamontuj Stage {level}
+2424|Zamontuj seryjne
+2425|Najpierw kup Stage {level}
+2426|Kup Stage {level} · {price}
+2427|{area}: Stage {level}
+2428|Wróć do: silnik, zawieszenie, prowadzenie, nitro
+2429|Boost
+2430|Naklejki
+2431|Bodykit
+2432|Dodatki
+2433|Klakson
+2434|Dym
+2435|Wydech
+2436|Pass: poziom {level}
+2437|Battle Pass
+2438|Podgląd
+2439|W użyciu
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Wybierz
+2443|Dźwięk wydechu
+2444|Oryginalny dźwięk
+2445|Sport
+2446|Niższy pod gazem
+2447|Race
+2448|Ostry i surowy
+2449|silnik od Stage {level}
+2450|Posłuchaj
+2451|Efekt
+2452|Płomienie przy odpaleniu i na końcu nitro · Strzały z wydechu słychać na końcu nitro, a w Race po odpuszczeniu gazu
+2453|Burnout na starcie
+2454|Kolorowy dym przy podwójnej zmianie pasa, slalomie i utracie kontroli
+2455|Dotknij, aby posłuchać · podczas jazdy użyj przycisku klaksonu
+2456|Twoje własne tablice rejestracyjne
+2457|Twoje własne tablice rejestracyjne – dla wszystkich twoich aut
+2458|Zmień tablice
+2459|Szybki wybór
+2460|Wykończenie: {part}
+2461|Wczytywanie części…
+2462|Części są teraz nieosiągalne. Pojawią się, gdy tylko wrócisz do sieci.
+2463|Dla tego pojazdu nie ma części bodykitu.
+2464|Niedostępne dla tego modelu: {parts}.
+2465|Jeden zakup odblokowuje wszystkie warianty i wykończenia części. Tylko wygląd: prowadzenie i obszar kolizji się nie zmieniają.
+2466|Za mało monet · {price}
+2467|Zastosuj · {price}
+2468|Wczytywanie showroomu…
+2469|Wróć do rankingu
+2470|Wybierz auto
+2471|Zablokuj
+2472|Odblokuj
+2473|Zgłoś
+2474|Aby oglądać profile innych kierowców, potrzebujesz połączenia z internetem.
+2475|Nie znaleziono publicznego profilu kierowcy.
+2476|Ten profil kierowcy jest prywatny.
+2477|Ten showroom nie jest publiczny.
+2478|Nie masz jeszcze wystawionego pojazdu. Wybierz jedno ze swoich aut.
+2479|Ten gracz nie ma jeszcze wystawionego pojazdu.
+2480|Ten pojazd nie jest jeszcze dostępny w twojej obecnej wersji gry.
+2481|Nie udało się wczytać pojazdu.
+2482|Miejsce {rank}
+2483|Polubienia wszystkich pojazdów
+2484|Lubię to
+2485|Nie możesz polubić własnych pojazdów
+2486|Aby dawać polubienia, najpierw utwórz profil kierowcy.
+2487|Nie udało się zapisać polubienia. Spróbuj ponownie.
+2488|Dane pojazdu
+2489|Moc
+2490|→ {value}
+2491|Przejechane tym autem
+2492|Stage {level}
+2493|Statystyki kierowcy
+2494|Prędkość maksymalna
+2495|Przejechane kilometry
+2496|Pojazdy
+2497|Najczęściej używane
+2498|Ukończone zadania
+2499|Otrzymane polubienia
+2500|Światło: dzień/noc z reflektorami
+2501|Uruchom silnik
+2502|Klakson
+2503|Boost
+2504|Zresetuj kamerę
+2505|Wybierz trasę
+2506|Trasa
+2507|Osiągnięcia
+2508|z {total} osiągnięć
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Poziom {stage}: {goal}
+2512|Wszystkie poziomy osiągnięte · tytuł odblokowany
+2513|Nagroda za każdy poziom: odznaka {stages} · na poziomie V dodatkowo tytuł „{title}”
+2514|{region} / {distance}
+2515|Czas na start
+2516|Cztery bramki pośrednie dają po {bonus} s
+2517|Przebieg trasy: bramki od 1. do 4. km, meta na 5. km
+2518|Ustawienie na starcie
+2519|To samo auto dla wszystkich · seryjne
+2520|Twój najlepszy czas
+2521|Bez nitro, ratunku i dodatków
+2522|Zmień trasę
+2523|Przeciwnik
+2524|Przeciwnik w próbie czasowej
+2525|Bez ducha
+2526|Tylko ty i zegar
+2527|Jedzie z tobą jako duch
+2528|Wczytywanie przejazdów udostępnionych przez znajomych…
+2529|Ustaw nick w profilu kierowcy, a znajomi będą mogli wysyłać ci przejazdy jako duchy.
+2530|Na tej trasie nie ma jeszcze przejazdu udostępnionego przez znajomych.
+2531|Udostępnione przejazdy nie są jeszcze skonfigurowane na serwerze.
+2532|Udostępnione przejazdy są teraz nieosiągalne. Mimo to możesz jechać.
+2533|Udostępniony przejazd
+2534|Wyślij najlepszy czas znajomym
+2535|Ty wybierasz, kto może go zobaczyć
+2536|Wczytywanie auta…
+2537|Wczytywanie auta i ducha…
+2538|Ranking
+2539|Tydzień
+2540|Ogółem
+2541|Znajomi
+2542|Na czas
+2543|Showroom
+2544|Moje
+2545|Ten tydzień
+2546|W tym tygodniu nikt jeszcze nie dostał polubień.
+2547|Nie ma jeszcze wystawionych pojazdów.
+2548|Lista showroomów jest teraz nieosiągalna (offline?)
+2549|Klasyczny · Punkty
+2550|Pod prąd · Punkty
+2551|Nie ma jeszcze znajomych z rekordem. Dodaj znajomych w menu.
+2552|Ogółem · Czas
+2553|Znajomi · Czas
+2554|Na tej trasie nikt jeszcze nie zgłosił czasu.
+2555|Pokaż moją pozycję
+2556|Szukaj kierowcy: #12345678 lub nick
+2557|Szukaj kierowcy
+2558|Szukaj
+2559|Szukanie…
+2560|Aby szukać profili innych kierowców, potrzebujesz połączenia z internetem.
+2561|Twoje miejsce: {rank}
+2562|poza top {count}
+2563|Brak przejazdów do rankingu w tym tygodniu
+2564|Brak przejazdów do rankingu
+2565|Ustaw nick w profilu kierowcy, a zobaczysz tutaj znajomych i próby czasowe.
+2566|Wybierz nick, aby dołączyć
+2567|Nie masz jeszcze żadnego przejazdu
+2568|Według dawnych zasad · do {date}
+2569|W tym tygodniu nikt jeszcze nie jechał – zajmij pierwsze miejsce!
+2570|Nie ma jeszcze wpisów – zajmij pierwsze miejsce!
+2571|Ta lista nie jest jeszcze skonfigurowana na serwerze.
+2572|Lista jest teraz nieosiągalna (offline?)
+2573|Ranking jest teraz nieosiągalny (offline?)
+2574|jeździ autem {car}
+2575|Profil jest teraz nieosiągalny.
+2576|Mój showroom
+2577|Wybierz auto i obejrzyj je
+2578|Profil kierowcy
+2579|od: {date}
+2580|od teraz
+2581|Ramka tablic
+2582|Bez ramki
+2583|{count} z {total}
+2584|1v1 i porównanie
+2585|Kopiuj ID kierowcy #{id}
+2586|Skopiowano ID kierowcy
+2587|ID kierowcy: {id}
+2588|Rekordy osobiste
+2589|Tytuł
+2590|– do trzech
+2591|Baner i ramka
+2592|Dotknij banera lub ramki.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|Wybrano: {name} – widać to też w rankingu, na liście znajomych i w 1v1.
+2596|Wydarzenia
+2597|Statystyki jazdy
+2598|– przejazdy, kilometry i rekordy widzą inni kierowcy
+2599|– twój profil nie jest publiczny
+2600|Wyprzedzania na styk
+2601|Czas gry
+2602|Posiadane pojazdy
+2603|Wybrane
+2604|– tylko dla ciebie
+2605|Łącznie zarobione
+2606|Łącznie wydane
+2607|Wybierz tryb

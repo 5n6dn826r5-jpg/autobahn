@@ -4,13 +4,15 @@
 // moods: Abweichungen von den Grundstimmungen in weather.js; cycle: Tageszeitverlauf über die Strecke (Meter).
 // Gespeichert wird nur die ID (save.world); unbekannte IDs fallen auf „autobahn“ zurück.
 
+import { t } from './i18n.js?v=20261228050039';
+
 export const WORLD_IDS = ['autobahn', 'alpenpass', 'tokyo_bay', 'duenenring', 'red_canyon'];
 
 const DAY_CYCLE = [[0, 'tag'], [2800, 'tag'], [3600, 'daemmerung'], [4400, 'nacht'], [7600, 'nacht'], [8400, 'daemmerung'], [9200, 'tag'], [12000, 'tag']];
 
 export const WORLDS = {
   autobahn: {
-    id: 'autobahn', title: 'Autobahn', region: 'Deutschland', landmarks: 'Waldbrücken und Windräder', seed: 101,
+    id: 'autobahn', get title() { return t('world.autobahn.title'); }, get region() { return t('world.autobahn.region'); }, get landmarks() { return t('world.autobahn.landmarks'); }, seed: 101,
     terrain: { type: 'rolling', sectionM: 520, cutH: 7.5, fillH: 2.2, hillH: 26 },
     groundTex: 'grass',
     ground: [0.92, 1.0, 0.9],
@@ -26,7 +28,7 @@ export const WORLDS = {
   },
 
   alpenpass: {
-    id: 'alpenpass', title: 'Alpenpass', region: 'Schweiz', landmarks: 'Bergsee und Viadukte', seed: 211,
+    id: 'alpenpass', get title() { return t('world.alpenpass.title'); }, get region() { return t('world.alpenpass.region'); }, get landmarks() { return t('world.alpenpass.landmarks'); }, seed: 211,
     terrain: { type: 'alpine', fein: true, cutH: 20, hillH: 70 },
     groundTex: 'grass',
     ground: [0.95, 1.06, 0.82],
@@ -50,7 +52,7 @@ export const WORLDS = {
   },
 
   tokyo_bay: {
-    id: 'tokyo_bay', title: 'Tokyo Bay', region: 'Japan', landmarks: 'Hochstraßen im Neonlicht', seed: 307,
+    id: 'tokyo_bay', get title() { return t('world.tokyo_bay.title'); }, get region() { return t('world.tokyo_bay.region'); }, get landmarks() { return t('world.tokyo_bay.landmarks'); }, seed: 307,
     terrain: { type: 'city', groundY: -14, bayM: 900 },
     groundTex: 'plain',
     ground: [0.32, 0.33, 0.36],
@@ -73,7 +75,7 @@ export const WORLDS = {
   },
 
   duenenring: {
-    id: 'duenenring', title: 'Dünenring', region: 'Emirate', landmarks: 'Sandrücken im Abendlicht', seed: 401,
+    id: 'duenenring', get title() { return t('world.duenenring.title'); }, get region() { return t('world.duenenring.region'); }, get landmarks() { return t('world.duenenring.landmarks'); }, seed: 401,
     terrain: { type: 'dunes', duneH: 16, sectionM: 600 },
     groundTex: 'plain',
     ground: [0.98, 0.72, 0.46],
@@ -98,7 +100,7 @@ export const WORLDS = {
   },
 
   red_canyon: {
-    id: 'red_canyon', title: 'Red Canyon', region: 'USA', landmarks: 'Sandstein und Stahlbrücken', seed: 503,
+    id: 'red_canyon', get title() { return t('world.red_canyon.title'); }, get region() { return t('world.red_canyon.region'); }, get landmarks() { return t('world.red_canyon.landmarks'); }, seed: 503,
     terrain: { type: 'canyon', fein: true, sectionM: 700, wallH: 30, dropM: 1100 },
     groundTex: 'plain',
     ground: [0.95, 0.44, 0.26],

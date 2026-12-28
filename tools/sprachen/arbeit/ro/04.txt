@@ -1,0 +1,260 @@
+781|Folosește doar spații simple.
+782|Sunt permise litere, cifre, spații, _ . și -.
+783|Minimum 3 caractere.
+784|Maximum 16 caractere.
+785|Numele are nevoie de cel puțin o literă sau o cifră.
+786|Acest nume nu este permis. Alege altul.
+787|Acest nume este rezervat jocului.
+788|Se salvează…
+789|Prețul s-a schimbat. Verifică noua sumă.
+790|Pentru această schimbare a numărului de înmatriculare ai nevoie de {count, plural, one {# monedă} few {# monede} other {# de monede}}.
+791|Există prețuri noi. Reîncarcă jocul.
+792|Nu ți s-a luat nimic din sold.
+793|Salvarea a eșuat. Nu ți s-a luat nimic din sold.
+794|Ia-ți Highway Overdose
+795|Adaugă jocul pe ecranul principal și pornește ca o aplicație adevărată: pe tot ecranul, cu sunet și chiar fără internet.
+796|Versiunea {date} {time}
+797|Copiază linkul
+798|Link copiat ✓
+799|Joacă totuși aici, în browser
+800|Highway Overdose este făcut pentru telefon. Deschide acest link pe iPhone sau pe telefonul Android și adaugă jocul pe ecranul principal.
+801|Gata!
+802|Highway Overdose este acum pe ecranul tău principal. Deschide-l de acolo ca să joci.
+803|Atinge jos <b>•••</b> sau simbolul <b>Partajează</b>
+804|Alege <b>Partajează</b> și apoi <b>Adaugă pe ecranul principal</b> (eventual derulează în jos)
+805|Atinge <b>Adaugă</b> în dreapta sus
+806|Pornește <b>Highway Overdose</b> de pe ecranul principal
+807|<b>Ai deschis linkul în WhatsApp, Instagram sau altă aplicație?</b> Acolo nu merge. Copiază linkul și deschide-l în <b>Safari</b>.
+808|Instalează aplicația
+809|În Chrome, atinge <b>⋮</b> în dreapta sus
+810|Alege <b>Instalează aplicația</b> sau <b>Adaugă pe ecranul de pornire</b>
+811|Confirmă cu <b>Instalează</b>
+812|Pornește <b>Highway Overdose</b> de pe ecranul de pornire
+813|Ești într-o aplicație precum Instagram sau WhatsApp. Deschide mai întâi linkul în <b>Chrome</b>.
+814|Battle Pass
+815|Recompense
+816|Misiuni
+817|Boosturi
+818|Titluri
+819|{d} z {h} h
+820|{h} h {m} min
+821|{m} min
+822|Sezonul {n}
+823|Încă {time}
+824|Premium
+825|Gratuit
+826|Nivelul {n}
+827|NIVEL
+828|Arată nivelul {n}
+829|Alege nivelul
+830|Niveluri
+831|Nivel max.
+832|Nivelurile anterioare
+833|Nivelurile următoare
+834|Încă <b>{xp} XP</b> până la {reward}
+835|Ajungi la nivelul {n} și o deblochezi.
+836|Recompensă nouă de revendicat
+837|Sari peste niveluri
+838|Sari peste
+839|Progres
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Mai lipsesc {xp} XP
+843|XP
+844|Vezi marele premiu: {prize}
+845|Marele premiu · Nivelul {n}
+846|Revendică
+847|Deja revendicat
+848|{count, plural, one {# recompensă de revendicat} few {# recompense de revendicat} other {# de recompense de revendicat}}
+849|Mergi acolo
+850|recompense nerevendicate
+851|revendicat
+852|de revendicat
+853|disponibil
+854|necesită Premium
+855|blocat
+856|Nivelul {n}, {track}, {reward}, {state}
+857|Nivelul {n} · {track}
+858|Nivelul {n} · {track} · de revendicat acum
+859|De la nivelul {n}
+860|Premium · de la nivelul {n}
+861|Ladă bonus
+862|Vezi lada bonus
+863|<b>{coins, plural, one {+# monedă} few {+# monede} other {+# de monede}}</b> la fiecare {xp} XP
+864|<b>{coins, plural, one {+# monedă} few {+# monede} other {+# de monede}}</b> la fiecare {xp} XP · <b>{count, plural, one {# ladă gata} few {# lăzi gata} other {# de lăzi gata}}</b>
+865|{count, plural, one {Revendică lada bonus} few {Revendică # lăzi bonus} other {Revendică # de lăzi bonus}}
+866|{count, plural, one {Revendică lada bonus} few {Revendică # lăzi bonus} other {Revendică # de lăzi bonus}} · +{coins}
+867|Ai atins nivelul {n}. Pentru fiecare {xp} XP în plus primești o ladă bonus.
+868|De la nivelul {n} primești o ladă bonus pentru fiecare {xp} XP în plus.
+869|La misiuni
+870|{count, plural, one {+# monedă} few {+# monede} other {+# de monede}}
+871|{a} + {b}
+872|+ {extra}
+873|Titlu
+874|Banner
+875|Ramă
+876|Claxon
+877|Vopsea
+878|Vopsea de sezon
+879|Număr
+880|Neoane
+881|Animație de start
+882|Extra
+883|Titlul „{name}”
+884|Claxonul „{name}”
+885|Vopseaua „{name}”
+886|Vopseaua de sezon „{name}”
+887|Numărul de înmatriculare „{name}”
+888|Neoanele „{name}”
+889|Animația de start „{name}”
+890|Claxon dublu retro
+891|Sirenă de fabrică
+892|Fanfară italiană
+893|Sirenă de vapor
+894|Alb polar perlat
+895|Negru carbon
+896|Rugină industrială
+897|Cameleon
+898|Crom Racing Red
+899|Strălucire neon
+900|Crom argintiu
+901|Midnight Run
+902|Retro negru
+903|Ramă cromată
+904|Ramă de sezon
+905|Pulsație
+906|Schimb de culori
+907|Jar
+908|Girofar
+909|Albastru nocturn
+910|Fum alb-argintiu din roți
+911|Fum mov din roți
+912|Fum roșu din roți
+913|Flăcări din evacuare
+914|Rateuri din evacuare
+915|Burnout
+916|Vitezoman de autostradă
+917|Șobolan de tunel
+918|Spaima poliției
+919|Șoim de noapte
+920|Regele benzii de urgență
+921|Highway Legend
+922|Meșter la mașini
+923|Tura de noapte
+924|Regele asfaltului
+925|Boost de XP
+926|2× XP pentru {count, plural, one {# cursă} few {# curse} other {# de curse}}
+927|Boost de monede
+928|2× monede pentru {count, plural, one {# cursă} few {# curse} other {# de curse}}
+929|Răgaz de poliție
+930|Poliția apare abia după 5 depășiri la limită, nu 3 ({count, plural, one {# cursă} few {# curse} other {# de curse}})
+931|Multiplicator de start
+932|Toate acțiunile ×{factor} ({count, plural, one {# cursă} few {# curse} other {# de curse}})
+933|A doua șansă
+934|Continui 1× după un accident ({count, plural, one {# cursă} few {# curse} other {# de curse}})
+935|×{n}
+936|{count, plural, one {# cursă} few {# curse} other {# de curse}}
+937|{name} · {info}
+938|Activ · încă {count, plural, one {# cursă} few {# curse} other {# de curse}}
+939|Activ
+940|Activează
+941|Activează oricum
+942|Unde găsești
+943|Nu este în pass în acest sezon.
+944|{ready} gata · {active} active
+945|Boost din pass · nu este inima de pe traseu
+946|A doua șansă este un boost din pass. Inima pe care o aduni pe traseu nu are legătură cu el.
+947|{count, plural, one {# cursă} few {# curse} other {# de curse}} fără clasament
+948|{count, plural, one {Cu acest boost, următoarea cursă nu contează pentru clasament.} few {Cu acest boost, niciuna dintre următoarele # curse nu contează pentru clasament.} other {Cu acest boost, niciuna dintre următoarele # de curse nu contează pentru clasament.}}
+949|Echipat
+950|Alege titlul
+951|{count, plural, one {# deblocat} few {# deblocate} other {# deblocate}}
+952|Titlul tău apare pe cardul de pilot. Ia-l pe primul din pass.
+953|Renunță la titlu
+954|În acest sezon
+955|Ia Premium
+956|Vezi Premium
+957|Premium pentru {price}
+958|Premium activ
+959|Pass Premium
+960|Seria Premium este deblocată pentru acest sezon.
+961|Primești acces la recompensele Premium ale acestui sezon. Deblocarea nu sare peste niveluri.
+962|Cod cadou
+963|Premium nu este disponibil momentan.
+964|Ascultă din nou
+965|La garaj
+966|Nivelul {n} · acum în garajul tău
+967|Revendicat · {reward}
+968|Ladă bonus · {count, plural, one {+# monedă} few {+# monede} other {+# de monede}}
+969|Misiune zilnică nouă
+970|{boost} – activat
+971|{title} – echipat
+972|Niciun titlu echipat
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (Boost de XP ×2)
+975|Battle Pass: +{xp} XP (din care {bonus} din XP dublu)
+976|Ai atins nivelul {n} din pass!
+977|Misiune îndeplinită: {mission} (+{xp} XP)
+978|Îndeplinită
+979|Schimbă
+980|Zilnice
+981|Săptămânale
+982|Misiuni noi în
+983|Misiunile săptămânale sunt independente de cele zilnice.
+984|Ai folosit schimbul de azi.
+985|Poți schimba o misiune neterminată pe zi.
+986|Schimbă misiunea
+987|Schimbi „{mission}” cu o nouă misiune zilnică? Progresul de până acum al acestei misiuni se pierde. Un schimb pe zi.
+988|Misiunea nu mai este disponibilă
+989|Condu {count} km
+990|{count, plural, one {Fă # depășire la limită} few {Fă # depășiri la limită} other {Fă # de depășiri la limită}}
+991|{count, plural, one {Fă # depășire la limită într-o cursă} few {Fă # depășiri la limită într-o cursă} other {Fă # de depășiri la limită într-o cursă}}
+992|Obține {count}× „La milimetru”
+993|Obține {count}× „La milimetru” într-o cursă
+994|Scapă de poliție de {count}×
+995|Scapă de poliție de {count}× într-o cursă
+996|Fă o cursă de peste {count} km
+997|{count, plural, one {Fă # cursă de peste {min} km} few {Fă # curse de peste {min} km} other {Fă # de curse de peste {min} km}}
+998|Atinge multiplicatorul ×{count}
+999|{count, plural, one {# cursă cu multiplicator ×{min}} few {# curse cu multiplicator ×{min}} other {# de curse cu multiplicator ×{min}}}
+1000|Atinge multiplicatorul ×{min} în {count, plural, one {# cursă} few {# curse} other {# de curse}}
+1001|Folosește nitro de {count}×
+1002|Condu {count} km la rând fără accident
+1003|Treci de {count, plural, one {# ieșire} few {# ieșiri} other {# de ieșiri}} (o cursă)
+1004|Treci de {min, plural, one {# ieșire} few {# ieșiri} other {# de ieșiri}} în {count, plural, one {# cursă} few {câte # curse} other {câte # de curse}}
+1005|Încheie {count, plural, one {# eveniment} few {# evenimente} other {# de evenimente}}
+1006|Formează un culoar de urgență de {count}×
+1007|Treci prin {count, plural, one {# tunel} few {# tuneluri} other {# de tuneluri}}
+1008|Atinge {count} km/h
+1009|{count, plural, one {# cursă} few {# curse} other {# de curse}} cu peste {min} km/h
+1010|Atinge {min} km/h în {count, plural, one {# cursă} few {# curse} other {# de curse}}
+1011|{count, plural, one {# punct} few {# puncte} other {# de puncte}} într-o cursă
+1012|Strânge {count, plural, one {# punct} few {# puncte} other {# de puncte}}
+1013|Folosește siajul de {count}×
+1014|Evită {count, plural, one {# șofer agresiv} few {# șoferi agresivi} other {# de șoferi agresivi}}
+1015|Condu {count} km în modul Contrasens
+1016|Joacă {count, plural, one {# meci 1v1} few {# meciuri 1v1} other {# de meciuri 1v1}}
+1017|Câștigă {count, plural, one {# meci 1v1} few {# meciuri 1v1} other {# de meciuri 1v1}}
+1018|{count}× „Depășire pe dreapta”
+1019|Treci cu bine de {count, plural, one {# zonă de lucrări} few {# zone de lucrări} other {# de zone de lucrări}}
+1020|Lasă-te prins de radar de {count}×
+1021|Strânge {count, plural, one {# monedă} few {# monede} other {# de monede}}
+1022|Strânge {count, plural, one {# monedă} few {# monede} other {# de monede}} în curse
+1023|Condu în {count, plural, one {# zi} few {# zile diferite} other {# de zile diferite}}
+1024|Îndeplinește {count, plural, one {# misiune zilnică} few {# misiuni zilnice} other {# de misiuni zilnice}}
+1025|Rezistă la furtună de {count}×
+1026|Treci de {count, plural, one {# transport agabaritic} few {# transporturi agabaritice} other {# de transporturi agabaritice}}
+1027|Fă {count, plural, one {# cursă} few {# curse} other {# de curse}}
+1028|{a} {b}
+1029|{info} Vine cu o actualizare.
+1030|{info}. Se activează în pass, la „{tab}”.
+1031|{info}. Cursele cu boost nu contează pentru clasament. Se activează în pass, la „{tab}”.
+1032|{count, plural, one {# monedă direct în sold.} few {# monede direct în sold.} other {# de monede direct în sold.}}
+1033|Mașina ajunge direct în garajul tău, cu tot cu tuning și aspect.
+1034|Apare pe cardul tău de pilot, sub nume. Se alege în pass, la „{tab}”.
+1035|Fundalul cardului tău de pilot și al locului tău din clasament.
+1036|Rama din jurul pozei tale de profil, în profil și în clasament.
+1037|Ramă pentru numărul tău de înmatriculare, la toate mașinile tale. Se alege în profil, la „Ramă pentru număr”.
+1038|Mod nou pentru neoane. Tuning → Aspect → Extra → Neoane (mașina trebuie să aibă neoane).
+1039|Fum colorat din roți la schimb dublu de bandă, la slalom și la pierderea controlului. Tuning → Aspect → Extra → Fum.
+1040|La plecare, roțile patinează scurt, cu fum în culoarea aleasă de tine.

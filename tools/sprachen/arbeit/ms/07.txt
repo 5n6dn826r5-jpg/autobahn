@@ -1,0 +1,260 @@
+1562|Pas Premium tiada di kedai sekarang.
+1563|Pembelian belum dapat disahkan. Ia akan disemak semula apabila permainan dimulakan lagi.
+1564|Tidak berjaya. Tiada apa-apa ditolak.
+1565|Tukar berlian
+1566|Kedai web
+1567|Kedai apl
+1568|Boost
+1569|Satu bekalan untuk semua kereta
+1570|Musim {no}
+1571|Percuma
+1572|Percuma: {coins, plural, other {# syiling}} + {nitro} nitro
+1573|Tonton video · tinggal {left}× hari ini
+1574|Sudah habis hari ini – esok ada lagi
+1575|XP Battle Pass berganda
+1576|Aktif untuk perjalanan seterusnya
+1577|Perjalanan seterusnya · tinggal {left}× hari ini
+1578|Roda tuah harian
+1579|Menangi syiling, nitro atau boost XP
+1580|Sudah diputar hari ini – esok lagi
+1581|+{coins, plural, other {# syiling}} dan {nitro} nitro diterima.
+1582|XP Battle Pass berganda aktif untuk perjalanan seterusnya.
+1583|Video dimainkan…
+1584|Tiada video atau video dibatalkan – tiada ganjaran kali ini. Cuba lagi sebentar nanti.
+1585|Tiada video atau video dibatalkan. Cuba lagi sebentar nanti.
+1586|Roda tuah
+1587|Putar 1× sehari – selepas video pendek.
+1588|Sudah diputar hari ini – esok lagi.
+1589|Putar · Video
+1590|Roda sedang berputar…
+1591|Anda menang: <b>{prize}</b>
+1592|Anda menang: <b>{prize}</b> – aktifkan dalam Battle Pass di bawah Boost.
+1593|Boost XP (3 perjalanan)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Tukar kepada syiling
+1597|Tiada tawaran pertukaran sekarang.
+1598|Pilih pertukaran
+1599|{coins, plural, other {# syiling}} untuk {diamonds, plural, other {# berlian}}
+1600|{coins, plural, other {# syiling}} untuk {diamonds, plural, other {# berlian}} – berlian tidak cukup
+1601|{percent}% lebih syiling setiap berlian
+1602|Anda membayar dengan berlian daripada baki anda – tanpa wang sebenar, dan tidak boleh ditukar balik.
+1603|Dibayar daripada baki anda. Tidak boleh ditukar balik.
+1604|Tukar {count, plural, other {# berlian}}
+1605|{count, plural, other {# syiling}} dikreditkan.
+1606|Anda dapat
+1607|Kos
+1608|Baki anda
+1609|Berlian selepas ini
+1610|Syiling selepas ini
+1611|Musim
+1612|<b>Anda kekurangan {count, plural, other {#{open} berlian{close}}}.</b>
+1613|Lihat pakej berlian
+1614|Sedang diproses…
+1615|Perlu pratonton baharu
+1616|Belanjakan {count, plural, other {# berlian}}
+1617|Tiada pakej berlian sekarang.
+1618|Pakej
+1619|Pakej berlian {name}, {count, plural, other {# berlian}}, {price} – {status}
+1620|Harga tidak tersedia
+1621|Belum dibuka
+1622|Tidak tersedia
+1623|Beli di kedai web
+1624|Beli
+1625|Memuatkan harga…
+1626|Pakej {name}
+1627|Pakej {name} · {unit} setiap 100
+1628|Pakej {name} · harga seunit terbaik
+1629|Pakej {name} · {unit} setiap 100 · harga seunit terbaik
+1630|Pembelian dengan wang sebenar di kedai web pada highwayoverdose.com. Selepas itu berlian muncul secara automatik dalam permainan.
+1631|Pembelian dengan wang sebenar melalui kedai apl anda. Harga yang dipaparkan di sana terpakai.
+1632|Berlian tidak luput, termasuk apabila musim bertukar. Tiada pengeluaran wang tunai, tiada pertukaran balik, tiada jual beli antara pemain.
+1633|Pakej berlian
+1634|Pemandu
+1635|Tetamu
+1636|Jumlah harga
+1637|Pembelian dengan wang sebenar
+1638|Pembelian dengan wang sebenar · {price}
+1639|Pembelian dibuat di kedai web. Log masuk di sana dengan akaun permainan yang sama.
+1640|Kedai apl akan menunjukkan harga akhir dan meminta pengesahan anda.
+1641|Buka kedai web
+1642|Terus ke kedai apl
+1643|Kedai web dibuka. Selepas pembelian, berlian akan muncul di sini.
+1644|{count, plural, other {# berlian}} dikreditkan.
+1645|Mod ujian
+1646|Tiada wang sebenar akan ditolak.
+1647|Langkau tahap
+1648|Dengan berlian · dari {n}
+1649|Tiada musim yang berjalan sekarang. Tahap tidak boleh dibeli.
+1650|Anda sudah mencapai tahap terakhir.
+1651|Hingga akhir
+1652|{count, plural, other {# tahap}}
+1653|Tahap {from} ke {to}
+1654|Tahap {from} ke {to} · {percent}% lebih murah setiap tahap
+1655|Anda berada di tahap {level} daripada {tiers}. Tahap membuka ganjaran, yang kemudian anda tuntut seperti biasa. Ganjaran Premium hanya boleh didapati dengan Pas Premium – membeli tahap tidak membukanya.
+1656|Ganjaran ini akan boleh dituntut:
+1657|Ganjaran ini akan boleh dituntut (Premium hanya dengan Pas Premium):
+1658|Tahap
+1659|Percuma
+1660|Premium
+1661|Tahap semasa
+1662|Tahap sasaran
+1663|Kemajuan anda dalam tahap ini kekal. Tahap pemandu dan papan skor tidak berubah.
+1664|Tahap {level} dicapai. Tuntut ganjaran anda dalam Battle Pass.
+1665|Pas Premium
+1666|Sudah dibuka kunci
+1667|Musim ini
+1668|Buka kunci Premium
+1669|Membuka barisan ganjaran Premium musim ini, termasuk untuk tahap yang sudah dicapai. Hanya sah untuk musim semasa.
+1670|Pas Premium dibuka kunci. Tuntut ganjaran Premium anda dalam Battle Pass.
+1671|Sepanduk “{name}”
+1672|Sepanduk
+1673|Bingkai “{name}”
+1674|Bingkai
+1675|Ganjaran
+1676|{coins, plural, other {# syiling}} daripada kedai sudah ditambah.
+1677|{tiers, plural, other {# tahap Battle Pass}} daripada kedai sudah ditambah.
+1678|{coins, plural, other {# syiling}} dan {tiers, plural, other {# tahap Battle Pass}} daripada kedai sudah ditambah.
+1679|Pilih tabung nitro
+1680|{count, plural, other {# tabung}}
+1681|+{count, plural, other {# tabung}}
+1682|{count, plural, other {# syiling}} setiap satu
+1683|{count, plural, other {# tabung}} nitro untuk {price, plural, other {# syiling}}, {each, plural, other {# syiling}} setiap satu
+1684|Jimat {percent}%
+1685|Mata berganda
+1686|Mata ×{n}
+1687|Selagi nitro aktif, mata anda dikira dua kali ganda. Tabung nitro boleh digunakan untuk semua kereta anda.
+1688|Selagi nitro aktif, mata anda dikira ×{n}. Tabung nitro boleh digunakan untuk semua kereta anda.
+1689|Beli nitro
+1690|Beli dengan {price}
+1691|+{count, plural, other {# tabung nitro}}
+1692|Ruang tidak cukup
+1693|Bekalan anda memuatkan paling banyak {max} tabung. Anda sudah ada {have}. Seluruh pakej tidak muat – sebab itu pembelian disekat.
+1694|Bekalan anda memuatkan paling banyak {max} tabung. Anda sudah ada {have}, jadi {free, plural, other {hanya # lagi yang muat}}. Seluruh pakej tidak muat – sebab itu pembelian disekat.
+1695|Syiling tidak cukup
+1696|Kos: {cost, plural, other {# syiling}}. Anda kekurangan <b>{missing, plural, other {# syiling}}</b>. Anda boleh menukar berlian kepada syiling – tiada apa-apa berlaku secara automatik.
+1697|Harga
+1698|Baki
+1699|Selepas ini
+1700|Masih kurang
+1701|Beli
+1702|{action} · {price}
+1703|Tidak dibeli
+1704|Syiling anda tidak lagi mencukupi. Tiada apa-apa ditolak.
+1705|Anda sudah memilikinya. Tiada apa-apa ditolak.
+1706|Permainan anda tidak dapat disimpan sekarang. Tiada apa-apa ditolak.
+1707|Pembelian tidak dapat dibuat sekarang. Tiada apa-apa ditolak.
+1708|Harga telah berubah. Tiada apa-apa ditolak. Sila semak jumlah baharu.
+1709|Harga baharu
+1710|Ada versi baharu permainan dengan harga yang berubah. Tiada apa-apa ditolak. Sila muat semula permainan.
+1711|Ada harga baharu. Sila muat semula permainan.
+1712|Muat semula
+1713|Syiling: {n}
+1714|Syiling: {n}. Tukar kepada syiling
+1715|Berlian: {n}
+1716|Berlian: {n}. Beli berlian
+1717|Tabung nitro: {n}
+1718|Tabung nitro: {n}. Beli nitro
+1719|tidak tersedia
+1720|{n}M
+1721|{n}B
+1722|Permainan sedang dimuatkan
+1723|Petua · Seret ke kiri atau kanan untuk menukar lorong.
+1724|Petua · Kekal di belakang kereta sehingga tolok biru penuh, kemudian keluar ke tepi: cucuk angin.
+1725|Petua · Kerja jalan diberitahu {distance} lebih awal. Tukar awal ke lorong yang terbuka.
+1726|Petua · Dalam Lumba masa, setiap satu daripada empat gerbang memberi 14 saat.
+1727|Petua · Aksi nyaris memberi mata tambahan, tetapi sentuhan menghilangkan pengganda anda.
+1728|Seret untuk mula
+1729|Jeda
+1730|Teruskan
+1731|Tamatkan perjalanan
+1732|Jika ditamatkan, perjalanan tetap dikira: mata, kilometer dan syiling kekal.
+1733|Bunyi
+1734|Enjin
+1735|Muzik
+1736|Getaran
+1737|Polis
+1738|Hilang kawalan
+1739|Ketik cepat!
+1740|Kawalan diperoleh semula
+1741|Bunyikan hon
+1742|Guna nitro
+1743|Lorong kecemasan
+1744|Kemalangan
+1745|Versi {version}
+1746|Enjin dan ekzos
+1747|Turbo dan mekanikal
+1748|Angin dan jalan
+1749|Nitro dan boost super
+1750|Letupan ekzos
+1751|Trafik dan persekitaran
+1752|Menu dan pemberitahuan
+1753|Pesaing
+1754|Pengenalan
+1755|Jelajah menu
+1757|Pemasangan
+1758|Ganjaran
+1759|Hantaran
+1760|Sediakan profil pemandu
+1763|Kunci dibuka
+1766|Bilik kawalan
+1767|Menu
+1768|{time}
+1769|PENAMAT
+1770|GERBANG {gate}  +{bonus} S
+1771|Baki masa
+1772|Gerbang depan
+1773|Penamat
+1774|{n} M
+1775|{km} / {total} KM
+1776|Gerbang {gate} / {total}
+1777|Gerbang {gate}  +{bonus} s
+1778|Bahagian {time}
+1779|{delta} dari masa terbaik
+1780|{world} / Lumba masa
+1781|Tamat
+1782|Masa tamat
+1783|Kemalangan
+1784|Anda mengalah
+1785|Terlalu lama di lorong kecemasan
+1786|Tidak tamat
+1787|{from} – {to} km
+1788|{from} – {to} km · Penamat
+1789|Bahagian
+1790|Masa terbaik baharu · {delta}
+1791|Masa terbaik pertama di laluan ini
+1792|{delta} berbanding masa terbaik {time}
+1793|Masa terbaik {time}
+1794|Tiada gerbang dicapai
+1795|Kereta pinjam standard kilang · tanpa nitro, penyelamatan dan ekstra
+1796|Pandu lagi
+1797|Hantar kepada kawan sebagai hantu
+1798|{name} sudah tamat
+1799|Hantu anda sudah tamat
+1800|seiring dengan {name}
+1801|seiring dengan masa terbaik anda
+1802|{delta} di belakang {name}
+1803|{delta} di belakang masa terbaik
+1804|{delta} di depan {name}
+1805|{delta} di depan masa terbaik
+1806|Format rakaman berbeza.
+1807|Rakaman ini untuk laluan atau versi peraturan yang lain.
+1808|Rakaman tidak lengkap.
+1809|Masa yang mustahil.
+1810|Masa tidak sepadan dengan rakaman.
+1811|Masa tidak sepadan dengan masa terbaik yang dilaporkan.
+1812|Masa perantaraan tiada.
+1813|Rakaman tidak munasabah.
+1814|Perjalanan berakhir sebelum penamat.
+1815|Masa perantaraan tidak sepadan dengan jam.
+1816|Masa perantaraan tidak sepadan dengan perjalanan.
+1817|Standard
+1818|Enjin
+1819|Lebih pecutan dan kelajuan maksimum
+1820|Suspensi
+1821|Lebih rendah, kurang olengan, lebih stabil semasa tukar lorong
+1822|Kawalan
+1823|Stereng lebih tepat, lebih cengkaman, tukar lorong lebih pantas
+1824|Nitro
+1825|Pecutan lebih lama dan lebih kuat
+1826|0–100 km/j

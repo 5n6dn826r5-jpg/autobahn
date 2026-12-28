@@ -1,0 +1,260 @@
+0|Nieprawidłowy e-mail lub hasło.
+1|Najpierw dotknij linku w mailu z potwierdzeniem.
+2|Dla tego adresu e-mail istnieje już konto. Zaloguj się.
+3|Hasło jest za słabe (co najmniej 8 znaków, nie za proste).
+4|Zbyt wiele prób. Spróbuj ponownie za kilka minut.
+5|Ten adres e-mail jest nieprawidłowy.
+6|Rejestracja jest teraz niedostępna.
+7|Nowe hasło musi się różnić od starego.
+8|Nie udało się. Spróbuj ponownie później.
+9|Brak połączenia z internetem.
+10|Link wygasł. Użyj ponownie opcji „Nie pamiętam hasła”.
+11|Link wygasł lub został już użyty.
+12|Logowanie nie powiodło się.
+13|Na tym urządzeniu jest już zalogowane inne konto. Najpierw się z niego wyloguj, a potem otwórz link jeszcze raz.
+14|Nie można teraz usunąć konta. Spróbuj ponownie później.
+15|Jeśli ten adres nie jest jeszcze potwierdzony, nowy mail jest już w drodze. Sprawdź też folder ze spamem.
+16|Ostatni mail został wysłany dopiero przed chwilą. Poczekaj jeszcze moment.
+17|Bez nicku
+18|Ten kod jest nieprawidłowy. Sprawdź, co zostało wpisane.
+19|Ten kod został już zrealizowany.
+20|Niestety ten kod już wygasł.
+21|Ten kod nie jest już dostępny.
+22|Masz już ten pojazd.
+23|Zbyt wiele nieudanych prób. Poczekaj chwilę.
+24|Nie udało się potwierdzić twojego profilu kierowcy.
+25|Aby zrealizować kod, potrzebujesz połączenia z internetem.
+26|Nie udało się połączyć z serwerem. Spróbuj ponownie później.
+27|Ten kod zawiera diamenty. Są one przypisane do konta w grze: zaloguj się, a potem zrealizuj kod. Kod pozostaje ważny.
+28|Kody podarunkowe nie są jeszcze skonfigurowane na serwerze.
+29|Kopia dzienna
+30|przed synchronizacją
+31|przed aktualizacją
+32|bez daty
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# przejazd} few {# przejazdy} many {# przejazdów} other {# przejazdu}} · {cars, plural, one {# auto} few {# auta} many {# aut} other {# auta}} · {coins, plural, one {# moneta} few {# monety} many {# monet} other {# monety}}
+35|Wczytaj kopię
+36|Wybierz zapis, od którego chcesz grać dalej. Obecny zostanie zachowany jako kopia zapasowa.
+37|Na tym urządzeniu nie ma czytelnej kopii zapasowej.
+38|Nie udało się wczytać tej kopii. Nic nie zostało zmienione.
+39|Na pewno zacząć od nowa?
+40|Zaczniesz bez aut, monet i rekordów. Kopia starego zapisu gry pozostanie na tym urządzeniu.
+41|Zacznij od nowa
+42|Nie udało się: pamięć urządzenia jest pełna lub zablokowana.
+43|Zapis jest zablokowany
+44|Twoja przeglądarka nie pozwala grze zapisywać danych. Możesz jeździć, ale po zamknięciu wszystko przepadnie. Zezwól tej stronie na dane witryn albo wyjdź z trybu prywatnego.
+45|Rozumiem
+46|Otwarte drugie okno
+47|Gra działa w innym oknie z innym profilem. Aby nic nie zostało nadpisane, to okno już nie zapisuje.
+48|Odśwież
+49|Zapis gry przywrócony
+50|Ostatni zapis gry był uszkodzony. Grasz teraz na kopii zapasowej z <b>{time}</b>. Brakuje wszystkiego, co było przejechane lub kupione później. Uszkodzony plik został zachowany.
+51|Wybierz inną kopię
+52|Graj dalej
+53|Nie można odczytać zapisu
+54|Zapis gry na tym urządzeniu jest uszkodzony. Nic nie zostało nadpisane. Dopóki nie zdecydujesz, gra nie będzie zapisywana.
+55|Wczytaj kopię ({count})
+56|Zaloguj się na konto
+57|Zapis gry
+58|To okno nie zapisuje
+59|Nie można odczytać, gra się nie zapisuje
+60|Wczytano kopię z {time}
+61|Dystans
+62|Umiejętności
+63|Kolekcja
+64|Łowca kilometrów
+65|{km} km łącznie
+66|Wytrwałość
+67|{km} km w jednym przejeździe
+68|Na starcie
+69|{count, plural, one {# przejazd} few {# przejazdy} many {# przejazdów} other {# przejazdu}}
+70|Następny zjazd
+71|{count, plural, one {# minięty zjazd} few {# minięte zjazdy} many {# miniętych zjazdów} other {# miniętego zjazdu}}
+72|Pod prąd
+73|{km} km pod prąd
+74|Co do milimetra
+75|{count, plural, one {# manewr o włos} few {# manewry o włos} many {# manewrów o włos} other {# manewru o włos}}
+76|Na ogonie
+77|{count, plural, one {# boost z cienia aero} few {# boosty z cienia aero} many {# boostów z cienia aero} other {# boosta z cienia aero}}
+78|Spec od robót
+79|{count, plural, one {# strefa robót bez kontaktu} few {# strefy robót bez kontaktu} many {# stref robót bez kontaktu} other {# strefy robót bez kontaktu}}
+80|Lewy pas
+81|{count, plural, one {# punkt w jednym przejeździe} few {# punkty w jednym przejeździe} many {# punktów w jednym przejeździe} other {# punktu w jednym przejeździe}}
+82|Bez pudła
+83|{count, plural, one {# bramka w próbie czasowej} few {# bramki w próbie czasowej} many {# bramek w próbie czasowej} other {# bramki w próbie czasowej}}
+84|Co do sekundy
+85|{count, plural, one {# ukończona próba czasowa} few {# ukończone próby czasowe} many {# ukończonych prób czasowych} other {# ukończonej próby czasowej}}
+86|Życiowa forma
+87|{count, plural, one {# pobity własny rekord czasu} few {# pobite własne rekordy czasu} many {# pobitych własnych rekordów czasu} other {# pobitego własnego rekordu czasu}}
+88|Moja kolekcja
+89|{count, plural, one {# posiadane auto} few {# posiadane auta} many {# posiadanych aut} other {# posiadanego auta}}
+90|Wszechstronność
+91|{count, plural, one {# wypróbowane auto} few {# różne wypróbowane auta} many {# różnych wypróbowanych aut} other {# wypróbowanego auta}}
+92|Ulubione auto
+93|{km} km jednym autem
+94|Majstersztyk
+95|{count, plural, one {# auto na poziomie 10} few {# auta na poziomie 10} many {# aut na poziomie 10} other {# auta na poziomie 10}}
+96|Dzień po dniu
+97|{count, plural, one {# dzień z rzędu} few {# dni z rzędu} many {# dni z rzędu} other {# dnia z rzędu}}
+98|Nie odpuszczam
+99|{count, plural, one {# odebrane zadanie dzienne} few {# odebrane zadania dzienne} many {# odebranych zadań dziennych} other {# odebranego zadania dziennego}}
+100|Odkrywca
+101|{count, plural, one {# trasa z dystansem 5 km} few {# trasy z dystansem 5 km} many {# tras z dystansem 5 km} other {# trasy z dystansem 5 km}}
+102|Na tropie
+103|{count, plural, one {# ukończony wyścig z duchem} few {# ukończone wyścigi z duchem} many {# ukończonych wyścigów z duchem} other {# ukończonego wyścigu z duchem}}
+104|Oko w oko
+105|{count, plural, one {# ukończony pojedynek 1v1} few {# ukończone pojedynki 1v1} many {# ukończonych pojedynków 1v1} other {# ukończonego pojedynku 1v1}}
+106|{count, plural, one {Osiągnięcie: {list}} few {Osiągnięcia: {list}} many {Osiągnięcia: {list}} other {Osiągnięcia: {list}}}
+107|{name} {tier}
+108|{name} {tier} (tytuł)
+109|Pierwsze metry
+110|Zawodowiec
+111|Odznaka „{name}”
+112|Tytuł „{title}”
+113|Ramka profilu „Stal”
+114|Ramka profilu „Mistrzowskie złoto”
+115|Baner „Apex”
+116|Lakier „Satynowy grafit”
+117|Ekskluzywny lakier mistrzowski
+118|Mistrzostwo {car}: poziom {level} · {reward}
+119|Za kółkiem: {car}
+120|Ekspert: {car}
+121|Battle Pass
+122|Mistrzostwo
+123|Osiągnięcie
+124|OK
+125|Dalej
+126|Wstecz
+127|Zamknij
+128|Anuluj
+129|Potwierdź
+130|Zapisz
+131|Usuń
+132|Później
+133|Spróbuj ponownie
+134|Tak
+135|Nie
+136|Za darmo
+137|Zablokowane
+138|Posiadane
+139|Wczytywanie…
+140|Informacja
+141|Brak połączenia.
+142|Nie udało się. Spróbuj ponownie później.
+143|Monety
+144|Diamenty
+145|Nitro
+146|{count, plural, one {# moneta} few {# monety} many {# monet} other {# monety}}
+147|{count, plural, one {# diament} few {# diamenty} many {# diamentów} other {# diamentu}}
+148|{count, plural, one {# nitro} few {# nitro} many {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}
+151|{n} pkt
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}
+157|{count, plural, one {# godz.} few {# godz.} many {# godz.} other {# godz.}}
+158|{count, plural, one {# min} few {# min} many {# min} other {# min}}
+159|{count, plural, one {# s} few {# s} many {# s} other {# s}}
+160|{d, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} {h} godz.
+161|{h} godz. {m} min
+162|Standardowe
+163|Rzadkie
+164|Epickie
+165|Legendarne
+166|Asfalt
+167|Bariera ochronna
+168|Pas zieleni
+169|Nocna jazda
+170|Na sygnale
+171|Korytarz życia
+172|Mnożnik
+173|Widzenie tunelowe
+174|Carbon Red
+175|Pojedynkowicz
+176|Phantom
+177|Łowca wydarzeń
+178|Overdose
+179|Czerwone pole
+180|Czempion
+181|Midnight
+182|Srebrna strzała
+183|Panorama nocą
+184|Pełnia nad miastem
+185|Łuna ognia
+186|Apex
+187|Prosta
+188|Srebrna krawędź
+189|Chrom
+190|Światła awaryjne
+191|Syrena
+192|Racing Red
+193|Podwójne pasy
+194|Bryzgi spod kół
+195|Platyna
+196|Korona
+197|Code Black
+198|Światło latarni
+199|Midnight Run
+200|Żar
+201|Gorączka złota
+202|Stal
+203|Mistrzowskie złoto
+204|Od początku
+205|{km} km łącznie
+206|Rekord: {points}
+207|Policja zgubiona {count}×
+208|Rekord mnożnika ×{n}
+209|{count, plural, one {# wygrana 1v1} few {# wygrane 1v1} many {# wygranych 1v1} other {# wygranej 1v1}}
+210|{count, plural, one {# ukończone wydarzenie} few {# ukończone wydarzenia} many {# ukończonych wydarzeń} other {# ukończonego wydarzenia}}
+211|Korytarz życia utworzony {count}×
+212|Nawałnica przetrwana {count}×
+213|Tylko z kodem podarunkowym
+214|Battle Pass, sezon {n}
+215|Mistrzostwo: poziom {n} z jednym autem
+216|Wynik przejazdu
+217|Punkty
+218|Punkty łącznie
+219|Dystans
+220|Rekord
+221|Nowy rekord
+222|Ranking
+223|Do momentu ratunku
+224|Do rankingu liczy się przejazd do momentu ratunku po {distance}. Późniejsze punkty wliczają się tylko do wyniku przejazdu.
+225|Nagrody
+226|{count, plural, one {Diament} few {Diamenty} many {Diamentów} other {Diamentu}}
+227|Zadania
+228|Podwój monety
+229|Wideo
+230|Monety podwojone
+231|Brak wideo – ponów
+232|Podwojenie za wideo
+233|Szczegóły przejazdu
+234|Zamknij szczegóły przejazdu
+235|Wracasz na trasę?
+236|Jedź dalej z {points, plural, one {# punktem} few {# punktami} many {# punktami} other {# punktu}}. {note}
+237|Użyj dodatkowego życia
+238|Jeśli zakończysz przejazd, dodatkowe życie przepadnie.
+239|Jedziesz dalej?
+240|Obejrzyj reklamę do końca i jedź dalej z <strong>{points, plural, one {# punktem} few {# punktami} many {# punktami} other {# punktu}}</strong>.
+241|Obejrzyj reklamę i jedź dalej
+242|REKLAMA
+243|Obejrzyj wideo i jedź dalej
+244|Bez nagrody, przejazd się liczy
+245|Zakończ przejazd
+246|DOSTAWA DOTARŁA
+247|{count, plural, one {# NAGRODA OTRZYMANA} few {# NAGRODY OTRZYMANE} many {# NAGRÓD OTRZYMANYCH} other {# NAGRODY OTRZYMANEJ}}
+248|DOTKNIJ, ABY ODKRYĆ
+249|{done}/{total} ODKRYTE
+250|Odkryj wszystkie
+251|Odkryj nagrodę {n}
+252|Pomiń
+253|Standard
+254|Sport
+255|Elita
+256|Legenda
+257|POJAZD
+258|NOWY POJAZD
+259|MONETY

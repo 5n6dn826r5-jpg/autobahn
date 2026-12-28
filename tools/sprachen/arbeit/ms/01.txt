@@ -1,0 +1,260 @@
+0|E-mel atau kata laluan salah.
+1|Sila ketik pautan dalam e-mel pengesahan dahulu.
+2|E-mel ini sudah mempunyai akaun. Log masuk sahaja.
+3|Kata laluan terlalu lemah (sekurang-kurangnya 8 aksara, jangan terlalu mudah).
+4|Terlalu banyak percubaan. Sila cuba lagi dalam beberapa minit.
+5|Alamat e-mel ini tidak sah.
+6|Pendaftaran tidak dapat dibuat sekarang.
+7|Kata laluan baharu mesti berbeza daripada yang lama.
+8|Tidak berjaya. Sila cuba lagi nanti.
+9|Tiada sambungan internet.
+10|Pautan sudah tamat tempoh. Sila guna “Lupa kata laluan” sekali lagi.
+11|Pautan sudah tamat tempoh atau sudah digunakan.
+12|Log masuk tidak berjaya.
+13|Anda sudah log masuk dengan akaun lain. Log keluar dari akaun itu dahulu, kemudian buka pautan sekali lagi.
+14|Akaun tidak dapat dipadam sekarang. Sila cuba lagi nanti.
+15|Jika alamat ini belum disahkan, e-mel baharu sedang dihantar. Semak folder spam juga.
+16|E-mel terakhir baru sahaja dihantar. Sila tunggu sebentar.
+17|Tanpa nama
+18|Kod ini tidak sah. Semak apa yang anda taip.
+19|Kod ini sudah ditebus.
+20|Maaf, kod ini sudah tamat tempoh.
+21|Kod ini tidak lagi tersedia.
+22|Anda sudah memiliki kenderaan ini.
+23|Terlalu banyak percubaan tidak sah. Sila tunggu sebentar.
+24|Profil pemandu anda tidak dapat disahkan.
+25|Anda memerlukan sambungan internet untuk menebus kod.
+26|Tidak dapat menyambung ke pelayan. Cuba lagi nanti.
+27|Kod ini mengandungi berlian. Berlian terikat pada akaun permainan anda: log masuk, kemudian tebus kod. Kod ini kekal sah.
+28|Kod hadiah belum disediakan pada pelayan.
+29|Sandaran harian
+30|sebelum penyegerakan
+31|sebelum kemas kini
+32|tiada tarikh
+33|{backup} · {driver}
+34|{km} km · {runs, plural, other {# perjalanan}} · {cars, plural, other {# kereta}} · {coins, plural, other {# syiling}}
+35|Muatkan sandaran
+36|Pilih simpanan yang anda mahu teruskan. Simpanan sekarang kekal sebagai sandaran.
+37|Tiada sandaran yang boleh dibaca pada peranti ini.
+38|Sandaran ini tidak dapat dimuatkan. Tiada apa-apa yang diubah.
+39|Betul mahu mula semula?
+40|Anda bermula tanpa kereta, syiling dan rekod. Salinan simpanan lama anda kekal pada peranti ini.
+41|Mula semula
+42|Tidak berjaya: storan peranti penuh atau dikunci.
+43|Simpanan disekat
+44|Pelayar anda tidak membenarkan permainan menyimpan data. Anda boleh memandu, tetapi semuanya hilang selepas permainan ditutup. Benarkan data laman untuk halaman ini atau keluar daripada mod peribadi.
+45|Faham
+46|Tetingkap kedua terbuka
+47|Permainan sedang berjalan di tetingkap lain dengan profil lain. Supaya tiada apa-apa ditulis ganti, tetingkap ini tidak lagi menyimpan.
+48|Muat semula
+49|Simpanan dipulihkan
+50|Simpanan terakhir anda rosak. Anda kini bermain dengan sandaran dari <b>{time}</b>. Apa-apa yang anda pandu atau beli selepas itu tiada. Fail yang rosak telah kami simpan.
+51|Pilih sandaran lain
+52|Terus main
+53|Simpanan tidak dapat dibaca
+54|Simpanan anda pada peranti ini rosak. Kami tidak menulis ganti apa-apa. Tiada apa-apa disimpan sehingga anda membuat keputusan.
+55|Muatkan sandaran ({count})
+56|Log masuk ke akaun
+57|Simpanan
+58|Tetingkap ini tidak menyimpan
+59|Tidak dapat dibaca, tiada apa-apa disimpan
+60|Sandaran dari {time} dimuatkan
+61|Jarak
+62|Kemahiran
+63|Koleksi
+64|Pemburu kilometer
+65|{km} km secara keseluruhan
+66|Daya tahan
+67|{km} km dalam satu perjalanan
+68|Di garisan mula
+69|{count, plural, other {# perjalanan}}
+70|Simpang susur
+71|{count, plural, other {# susur keluar dilalui}}
+72|Menongkah arus
+73|{km} km melawan arus
+74|Ketepatan milimeter
+75|{count, plural, other {# aksi sipi-sipi}}
+76|Kaki cucuk angin
+77|{count, plural, other {# pecutan cucuk angin}}
+78|Pro kerja jalan
+79|{count, plural, other {# kerja jalan tanpa sentuhan}}
+80|Lorong laju
+81|{count, plural, other {# mata dalam satu perjalanan}}
+82|Tepat sasaran
+83|{count, plural, other {# gerbang dalam lumba masa}}
+84|Tepat pada saatnya
+85|{count, plural, other {# lumba masa ditamatkan}}
+86|Prestasi puncak
+87|{count, plural, other {# masa terbaik diperbaiki}}
+88|Koleksi saya
+89|{count, plural, other {# kereta dimiliki}}
+90|Serba boleh
+91|{count, plural, other {# kereta berbeza dipandu}}
+92|Kereta kegemaran
+93|{km} km dengan satu kereta
+94|Karya agung
+95|{count, plural, other {# kereta di tahap 10}}
+96|Jaguh rentetan
+97|{count, plural, other {# hari berturut-turut}}
+98|Terus berusaha
+99|{count, plural, other {# tugasan harian dituntut}}
+100|Peneroka
+101|{count, plural, other {5 km di # laluan}}
+102|Ikut jejak
+103|{count, plural, other {# lumba hantu ditamatkan}}
+104|Satu lawan satu
+105|{count, plural, other {# duel 1v1 ditamatkan}}
+106|{count, plural, other {Pencapaian: {list}}}
+107|{name} {tier}
+108|{name} {tier} (gelaran)
+109|Meter pertama
+110|Pro
+111|Lencana “{name}”
+112|Gelaran “{title}”
+113|Bingkai profil “Keluli”
+114|Bingkai “Emas penguasaan”
+115|Sepanduk “Apex”
+116|Cat “Grafit satin”
+117|Cat penguasaan eksklusif
+118|Penguasaan {car}: tahap {level} · {reward}
+119|Pemandu {car}
+120|Pakar {car}
+121|Battle Pass
+122|Penguasaan
+123|Pencapaian
+124|OK
+125|Seterusnya
+126|Kembali
+127|Tutup
+128|Batal
+129|Sahkan
+130|Simpan
+131|Padam
+132|Nanti
+133|Cuba lagi
+134|Ya
+135|Tidak
+136|Percuma
+137|Berkunci
+138|Dimiliki
+139|Memuatkan…
+140|Makluman
+141|Tiada sambungan sekarang.
+142|Tidak berjaya. Cuba lagi nanti.
+143|Syiling
+144|Berlian
+145|Nitro
+146|{count, plural, other {# syiling}}
+147|{count, plural, other {# berlian}}
+148|{count, plural, other {# nitro}}
+149|{n} XP
+150|{count, plural, other {# mata}}
+151|{n} mata
+152|{n} km
+153|{n} m
+154|{n} km/j
+155|{n} s
+156|{count, plural, other {# hari}}
+157|{count, plural, other {# jam}}
+158|{count, plural, other {# min}}
+159|{count, plural, other {# saat}}
+160|{d, plural, other {# hari}} {h} jam
+161|{h} jam {m} min
+162|Standard
+163|Nadir
+164|Epik
+165|Legenda
+166|Asfalt
+167|Penghadang jalan
+168|Pembahagi jalan
+169|Pandu malam
+170|Lampu polis
+171|Laluan penyelamat
+172|Pengganda
+173|Pandangan terowong
+174|Carbon Red
+175|Pejuang duel
+176|Phantom
+177|Pemburu acara
+178|Overdose
+179|Garisan merah
+180|Juara
+181|Midnight
+182|Anak panah perak
+183|Kota waktu malam
+184|Purnama di atas kota
+185|Cahaya api
+186|Apex
+187|Ringkas
+188|Tepi perak
+189|Krom
+190|Lampu kecemasan
+191|Siren
+192|Racing Red
+193|Jalur berkembar
+194|Percikan hujan
+195|Platinum
+196|Mahkota
+197|Code Black
+198|Cahaya tanglung
+199|Midnight Run
+200|Bara
+201|Demam emas
+202|Keluli
+203|Emas penguasaan
+204|Dari mula
+205|{km} km keseluruhan
+206|Rekod {points}
+207|Lepas daripada polis {count}×
+208|Rekod pengganda ×{n}
+209|{count, plural, other {# kemenangan 1v1}}
+210|{count, plural, other {# acara diselesaikan}}
+211|Beri laluan penyelamat {count}×
+212|Harungi ribut {count}×
+213|Dengan kod hadiah sahaja
+214|Battle Pass musim {n}
+215|Penguasaan tahap {n} dengan satu kereta
+216|Keputusan perjalanan
+217|Mata
+218|Jumlah mata
+219|Jarak
+220|Rekod
+221|Rekod baharu
+222|Papan skor
+223|Hingga penyelamatan
+224|Untuk papan skor, perjalanan dikira hingga penyelamatan pada {distance}. Mata selepas itu hanya dikira untuk keputusan perjalanan.
+225|Ganjaran
+226|{count, plural, other {berlian}}
+227|Tugasan
+228|Gandakan syiling
+229|Video
+230|Syiling digandakan
+231|Tiada video, cuba lagi
+232|Digandakan dengan video
+233|Butiran perjalanan
+234|Tutup butiran perjalanan
+235|Kembali berlumba?
+236|Teruskan dengan {points, plural, other {# mata}}. {note}
+237|Guna nyawa tambahan
+238|Jika anda tamatkan, nyawa tambahan anda hangus.
+239|Terus memandu?
+240|Tonton video iklan hingga habis dan teruskan dengan <strong>{points, plural, other {# mata}}</strong>.
+241|Tonton iklan dan terus memandu
+242|IKLAN
+243|Tonton video & terus memandu
+244|Tiada ganjaran, perjalanan tetap dikira
+245|Tamatkan perjalanan
+246|HANTARAN SUDAH TIBA
+247|{count, plural, other {# GANJARAN DITERIMA}}
+248|KETIK UNTUK DEDAHKAN
+249|{done}/{total} DIDEDAHKAN
+250|Dedahkan semua
+251|Dedahkan ganjaran {n}
+252|Langkau
+253|Standard
+254|Sport
+255|Elit
+256|Legenda
+257|KENDERAAN
+258|KENDERAAN BAHARU
+259|SYILING

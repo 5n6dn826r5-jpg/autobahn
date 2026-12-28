@@ -1,0 +1,260 @@
+1301|{goal}× Irányítás visszaszerezve
+1302|{n} / {goal} × Kombómester
+1303|{goal}× Kombómester
+1304|Tacho-Tim
+1305|Tim lime-zöldje
+1306|Kezdő, sokat hibázik – bemelegítésnek tökéletes.
+1307|Tacho-szelídítő
+1308|Szóval te vagy az új? Még találkozunk.
+1309|Remélem, ráérsz egész nap!
+1310|Hehe, elmentem!
+1311|Hú, ez meleg volt!
+1312|Várj már meg!
+1313|Látod a hátsó lámpáimat?
+1314|Oké… jó vagy.
+1315|Talán majd legközelebb, kezdő.
+1316|A családi verda
+1317|Családi babakék
+1318|Vicces rivális, meglepően gyors, szívesen használja a leállósávot.
+1319|A család réme
+1320|Anya azt mondta, ma mehetek gyorsan!
+1321|Öveket becsatolni, gyerekek!
+1322|Félre, jön a család!
+1323|Hoppá! Alszanak a gyerekek!
+1324|Pihenőt tartottunk, oké?
+1325|Aki fékez, veszít!
+1326|Oké… jó vagy. A gyerekek le vannak nyűgözve.
+1327|Lehagyott egy családi autó. Ez fájt.
+1328|Retro-Ralle
+1329|Ralle retró narancsa
+1330|Folyton szlalomozik, és közben sávokat blokkol.
+1331|Ralle-söprő
+1332|Régen minden jobb volt – még az autók is.
+1333|Old school, baby!
+1334|A retró veri a modernt!
+1335|Hoppá, szép kígyózás!
+1336|A karburátoromnak kell egy perc…
+1337|Bal, jobb, bal – te is tudod ezt?
+1338|Oké… jó vagy. Majdnem, mint a 80-as években.
+1339|A klasszikusok mindig nyernek.
+1340|A Tolakodó
+1341|Tolakodó mattfekete
+1342|A lökhárítódra tapad, tolakszik, és a forgalom felé taszít.
+1343|Tolakodók réme
+1344|A belső sáv az én sávom.
+1345|Húzódj félre, vagy majd én lökök rajtad!
+1346|Jobbra van hely, csiga!
+1347|Félre!
+1348|A nyakadban lihegek…
+1349|Villogjak egyet?
+1350|Oké… jó vagy. Tisztelet.
+1351|Megmondtam: félre az útból!
+1352|Éjjeli sólyom
+1353|Éjjeli sólyom ibolya
+1354|Éjszakai verseny. A riválisod kicsit gyorsabb – csak szélárnyékkal éred utol.
+1355|Sólyomvadász
+1356|Az éjszaka az enyém.
+1357|Kapaszkodj a hátsó lámpáimba.
+1358|Túl lassú vagy az éjszakához.
+1359|Szoros volt. De elegáns.
+1360|Használd a szélárnyékom, amíg tudod.
+1361|A sötétben nem is látszol.
+1362|Oké… jó vagy. Az éjszaka mostantól a tiéd.
+1363|A sötétben elvesztél.
+1364|Az ikrek
+1365|Iker-türkiz
+1366|Iker-magenta
+1367|Két ellenfél egyszerre: mindkettő előtt kell célba érned. Az egyik blokkol, a másik elhúz.
+1368|Ikertörő
+1369|Mi ketten vagyunk. Te egyedül.
+1370|Ketten jobb, mint egyedül!
+1371|Egyikünk mindig elöl van.
+1372|Hoppá – vigyázz, tesó!
+1373|A tesóm elintézi.
+1374|Gyere, előzz meg… ha tudsz.
+1375|Oké… jó vagy. Még kettőnk ellen is.
+1376|Kettő egy ellen – várható volt.
+1377|Outlaw
+1378|Outlaw vérvörös
+1379|Brutálisan gyorsul, nagy tempónál gyengébb. A rendőrség mindkettőtöket üldözi.
+1380|A törvény őre
+1381|Szabályok? Sosem hallottam róluk.
+1382|Hallod a szirénákat? Értünk jönnek.
+1383|A V8 búcsút int!
+1384|Ha! Majdnem!
+1385|Nagy tempónál elfogy a szufla…
+1386|A zsaruk téged kapnak el előbb!
+1387|Oké… jó vagy. Egy törvénytisztelőhöz képest.
+1388|Az outlaw mindig nyer.
+1389|A professzor
+1390|Professzorezüst
+1391|Tökéletes íveken, hiba nélkül vezet. Csak jól időzített nitróval győzhető le (3 nitrót kapsz a versenyre).
+1392|A professzor legyőzője
+1393|Érdekes. Számoljuk ki.
+1394|Az ideális ív sosem hazudik.
+1395|A fizika az én oldalamon áll.
+1396|Precíz, mint mindig.
+1397|Apró eltérés. Korrigálás folyamatban.
+1398|Az íved… nem hatékony.
+1399|Oké… jó vagy. Ezt nem számoltam ki.
+1400|Ahogy előre megmondtam.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|A verseny közepén vihar és egy alagút is jön.
+1404|Ördögűző
+1405|Üdv a pokolban.
+1406|Mindjárt kellemetlen lesz.
+1407|Égj!
+1408|Forró, mi?
+1409|A vihar az én oldalamon áll.
+1410|Érzed a hőséget?
+1411|Oké… jó vagy. Ördögien jó.
+1412|Pokolba veled.
+1413|OVERDOSE Black
+1414|Verseny 3 fázisban: sűrű forgalom → rendőrség → vihar. 3 nitrót kapsz a versenyre.
+1415|OVERDOSE legyőzője
+1416|Fogalmad sincs, mibe vágsz bele.
+1417|Túl lassú.
+1418|Ez nem változtat semmin.
+1419|Csak egy árnyék vagy.
+1420|Oké… jó vagy. Mostantól te vagy az Overdose.
+1421|Gyere vissza, ha készen állsz.
+1422|km/h
+1423|Szélárnyék
+1424|kész
+1425|húzódj ki
+1426|Próbaút: {car} – egy futam
+1427|Autó
+1428|Ajándék a postaládádban
+1429|Szoros elhaladás
+1430|Nincs nitró
+1431|Elfogyott a nitró
+1432|Nincs nitró – vegyél a boltban
+1433|Rendőrség!
+1434|Erősítés!
+1435|Rendőrautó összetörve!
+1436|A rendőrség feladja
+1437|Lerázva!
+1438|Rendőrség kikapcsolva
+1439|Traffipax · {speed}
+1440|Második esély!
+1441|Folytatás!
+1442|{sec, plural, one {{n} másodperc} other {{n} másodperc}}
+1443|+{count, plural, one {# pont} other {# pont}}
+1444|+{count, plural, one {# érme} other {# érme}}
+1445|Extra élet begyűjtve
+1446|Szuperboost
+1447|Dupla XP
+1448|+1 gyémánt
+1449|A kölcsönautó előkészítése…
+1450|Cél!
+1451|Lejárt az idő
+1452|Szellem: {name}
+1453|Szellem: a legjobb időd
+1454|Barát
+1455|A mentett futam sérült.
+1456|A szellem nem töltődött be: {reason} Indulás szellem nélkül.
+1457|A megosztást visszavonták.
+1458|A szellemet törölték.
+1459|Nem vagy bejelentkezve az online profilba.
+1460|Időtúllépés.
+1461|Nincs online profil.
+1462|A szerver elutasította a kérést.
+1463|Nincs felvétel.
+1464|A felvétel sérült.
+1465|A szellemek még nincsenek beállítva a szerveren.
+1466|1v1-ben nincs szünet
+1467|Ha befejezed, feladod: a versenyt elveszíted.
+1468|Ha befejezed, feladod: nem számít az időd.
+1469|Az oktatásban semmi sem számít. Később folytathatod.
+1470|Pálya
+1471|Mód
+1472|Táv
+1473|Sebesség
+1474|Idő
+1475|Pont
+1476|Riválisok
+1477|1v1
+1478|Elkaptak!
+1479|Megállítottak!
+1480|Feladtad
+1481|Futam befejezve
+1482|Megnyert kör
+1483|{points, plural, one {# pont} other {# pont}} · {distance}
+1484|Ki
+1485|Fehér-ezüst
+1486|Lila
+1487|Piros
+1489|Lángok
+1490|Durrogás
+1491|Dugó vége
+1492|Útépítés
+1493|Elhagyott rakomány
+1494|Alagút
+1495|Mentőfolyosó
+1496|Túlméretes szállítmány
+1497|Vihar
+1498|Sportautó-konvoj
+1499|Elalvás a volánnál
+1500|Új esemény feloldva: {event}
+1501|DUGÓ ELŐTTED
+1502|Vészvillogók elöl
+1503|Útépítés következik
+1504|ELHAGYOTT RAKOMÁNY
+1505|Az úttest bal oldalán
+1506|Az úttest közepén
+1507|Az úttest jobb oldalán
+1508|Sziréna! Nyiss mentőfolyosót
+1509|MENTŐFOLYOSÓ
+1510|Adj helyet – válts sávot
+1511|Mentőfolyosó nyitva!
+1512|TÚLMÉRETES SZÁLLÍTMÁNY
+1513|Széles rakomány – előzz balról
+1514|Sportautó-konvoj!
+1515|VIHARRIASZTÁS
+1516|Heves eső – rossz látási viszonyok
+1517|Ébren!
+1518|Nyisd ki a szemed!
+1519|Koppints, hogy ébren maradj
+1520|Boosttal megtett futam – nem számít a ranglistán
+1521|1v1 kör – nem számít a ranglistán
+1522|Ez a futam nem számít a ranglistán.
+1523|A ranglistán csak a futam eddigi része számít.
+1524|Érmeboost: +{count, plural, one {# érme} other {# érme}}
+1525|Különleges feladat: {car} – feloldva
+1526|Különleges feladat: {car} – teljesítve (az autó hamarosan elérhető)
+1527|Különleges feladat · {task}
+1528|{car} mesterszint · {level}. szint
+1529|„{title}” cím
+1530|{name} {tier}
+1531|Trófea · {goal}
+1532|Bolt
+1533|Battle Pass
+1534|Gyémántok: bolt megnyitása
+1535|{count, plural, one {#{open} gyémánt{close}} other {#{open} gyémánt{close}}}
+1536|A gyémántokhoz játékfiók kell
+1537|Jelentkezz be, ha venni vagy elkölteni szeretnéd őket.
+1538|Bejelentkezés
+1539|Jelentkezz be, hogy a gyémántok a játékfiókodhoz tartozzanak.
+1540|A bolt nem elérhető
+1541|Egyenleg betöltése…
+1542|Fizetés ellenőrzése ({count}). A gyémántok a megerősítés után jelennek meg.
+1543|Jelentkezz be a játékfiókoddal.
+1544|Nincs kapcsolat a bolttal. Semmit sem könyveltünk el.
+1545|Nem jött válasz a bolttól. Ellenőrizzük, megtörtént-e a könyvelés. Kétszer sosem vonjuk le.
+1546|A bolt még nincs beállítva a szerveren.
+1547|Még {count, plural, one {# gyémánt} other {# gyémánt}} hiányzik.
+1548|Az ár vagy az ajánlat megváltozott. Semmit sem vontunk le – ellenőrizd újra.
+1549|A szezon váltott vagy véget ért. Semmit sem vontunk le.
+1550|Már elérted az utolsó szintet.
+1551|Már nincs hátra ennyi szint. Semmit sem vontunk le.
+1552|A Passod állása még nincs szinkronizálva. Semmit sem vontunk le. Várj egy kicsit, és próbáld újra.
+1553|Vásárlás megszakítva. Semmit sem vontunk le.
+1554|A fizetést még ellenőrizzük. A gyémántok a megerősítés után azonnal megérkeznek.
+1555|A vásárlás még nem elérhető.
+1556|Vásárolni csak az App Store-ból vagy a Google Playről letöltött alkalmazásban lehet.
+1557|Itt nem lehet vásárolni.
+1558|Az áruház nem fejezte be a vásárlást.
+1559|Már megvan a Premium Passod.
+1560|A sofőrprofilod még nincs online bejelentkezve. Semmit sem vontunk le. Indítsd újra a játékot internetkapcsolattal, és próbáld újra.
+1561|Előbb hozz létre egy sofőrprofilt névvel. A Premium Pass a profilodhoz tartozik. Semmit sem vontunk le.

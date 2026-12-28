@@ -1,0 +1,260 @@
+521|Velg
+522|Kaca film
+523|Lampu kolong
+524|Tanpa
+525|Tipis
+526|Sedang
+527|Limusin
+528|Mati
+529|Standar
+530|Klakson ganda retro
+531|Sirene pabrik
+532|Fanfare Italia
+533|Klakson kapal
+534|Biru
+535|Merah
+536|Hijau
+537|Kuning
+538|Oranye
+539|Violet
+540|Ungu
+541|Putih
+542|Hitam
+543|Perak
+544|Emas
+545|Perunggu
+546|Krom
+547|Pink
+548|Sian
+549|Magenta
+550|Toska
+551|Biru muda
+552|Biru petrol
+553|Biru Autobahn
+554|Putih kutub
+555|Abu-abu Nardo
+556|Biru neon
+557|Biru es
+558|Hijau racun
+559|Kuning emas
+560|Merah neon
+561|Electric Blue
+562|Lime Green
+563|Pink neon
+564|Putih murni
+565|Putih hangat
+566|Racing Red
+567|Pilih bahasa
+568|Cari bahasa
+569|Hapus pencarian
+570|Pakai bahasa perangkat
+571|Saat ini
+572|Cocok untuk perangkatmu
+573|Semua bahasa
+574|Bahasa tidak ditemukan.
+575|Pratinjau
+576|Sekali lagi?
+577|Terapkan
+578|Bahasa ini harus diunduh dulu, tapi sedang tidak ada koneksi. Game tetap memakai {name}.
+579|{wanted} tidak bisa dimuat tanpa koneksi. Untuk sementara game memakai {name}.
+580|Bahasa diganti
+581|Urungkan: kembali ke {name}
+582|Bahasa
+583|Ganti bahasa
+584|Bahasa: {name}. Pilih bahasa
+585|Inggris
+586|Jerman
+587|Jerman (Swiss)
+588|Jerman Swiss (Aargau)
+589|Prancis
+590|Italia
+591|Spanyol (Spanyol)
+592|Spanyol (Amerika Latin)
+593|Portugis (Brasil)
+594|Portugis (Portugal)
+595|Belanda
+596|Polandia
+597|Turki
+598|Rusia
+599|Ukraina
+600|Arab
+601|Jepang
+602|Korea
+603|Tionghoa (Sederhana)
+604|Tionghoa (Tradisional)
+605|Indonesia
+606|Thai
+607|Vietnam
+608|Hindi
+609|Melayu
+610|Swedia
+611|Denmark
+612|Norwegia
+613|Finlandia
+614|Ceko
+615|Rumania
+616|Yunani
+617|Hungaria
+618|Albania
+619|Kroasia
+620|Serbia (aksara Latin)
+621|Mode baru: Adu waktu
+622|5 km melawan waktu: kamu mulai dengan {start} dtk, dan masing-masing dari empat gate memberi {bonus} dtk. Main sendiri, lawan waktu terbaikmu, atau lawan perjalanan yang dibagikan teman.
+623|Lima rute
+624|Selain Autobahn, sekarang kamu bisa melewati Jalur Alpen, menembus Tokyo Bay, mengitari Lingkar Gurun, dan menyusuri Red Canyon.
+625|105 pencapaian
+626|21 seri dengan masing-masing lima level. Level V memberi gelar profil. Perjalananmu sebelumnya ikut dihitung.
+627|Slipstream dan perbaikan jalan
+628|Tetap {min} sampai {max} m di belakang mobil sampai indikator biru penuh, lalu pindah ke jalur kosong: sesaat kamu melaju sampai {plus} km/jam lebih cepat. Perbaikan jalan diumumkan {distance} sebelumnya.
+629|Ke Adu waktu
+630|Pilih rute
+631|Lihat pencapaian
+632|Tugas
+633|Tugas, ada hadiah
+634|Hari ini
+635|Kini
+636|Minggu ini
+637|Hari {n}
+638|Minggu {n}
+639|Klaim
+640|Diklaim
+641|Dihitung di Klasik, Lawan arah, dan 1v1, tidak di Adu waktu dan saat melawan rival.
+642|{count, plural, other {Sisa # hari}}
+643|{count, plural, other {Sisa # jam}}
+644|Segera berakhir
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Tempuh total {km} km
+649|Tempuh {km} km minggu ini
+650|Tempuh {km} km dalam satu perjalanan
+651|Tempuh {km} km di mode Lawan arah
+652|{count, plural, other {Lakukan # Nyaris kena atau Setipis rambut}}
+653|{count, plural, other {Lewat Setipis rambut # kali}}
+654|{count, plural, other {Lewati # pintu keluar}}
+655|{count, plural, other {Capai multiplier ×5 # kali}}
+656|{count, plural, other {Selesaikan # perjalanan minimal {km} km}}
+657|Tugas
+658|Hadiah tugas yang terlewat
+659|{coins, plural, other {Selesai tapi belum diklaim ({days}): {tasks}. # koin sudah masuk ke saldomu.}}
+660|{task} (+{coins})
+661|Ke tugas
+662|{count, plural, other {koin}}
+663|{count, plural, other {+ # nitro}}
+664|{count, plural, other {+# koin}}
+665|{coins, plural, other {+# koin · +{nitro} nitro}}
+666|Hari baru – daftar diperbarui
+667|Hadiah harian
+668|7 hari
+669|Hari {from} sampai {to}
+670|Klaim hari {n}
+671|Sudah diklaim hari ini
+672|Besok
+673|Lanjut besok
+674|{count, plural, other {Lanjut # jam lagi}}
+675|Sebentar lagi lanjut
+676|Kembali ke tugas
+677|Streak kamu
+678|{count, plural, other {# hari}}
+679|{count, plural, other {Streak # hari}}
+680|Mulai streak kamu
+681|Klaim tiap hari dan jaga streak kamu.
+682|+{percent}% untuk koinmu
+683|Bonus streak +{percent}%
+684|Kalau kamu melewatkan satu hari, streak mulai dari awal.
+685|Puncak berikutnya
+686|{coins, plural, other {# koin + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Hari {n}, diklaim
+689|Hari {n}, hari ini
+690|HARI {n}
+691|AMAN
+692|Hari {n} dari 7
+693|Bisa diklaim di “Tugas” sampai tengah malam.
+694|Saldo kamu sudah diperbarui.
+695|Hadiah diterima
+696|Klaim sekarang
+697|Nyaris kena
+698|Setipis rambut
+699|Pindah dua jalur
+700|Slalom
+701|Lewat celah
+702|Iring-iringan
+703|Balap truk disalip
+704|Detik terakhir
+705|Slipstream
+706|Salip kanan
+707|Perbaikan jalan lolos
+708|Jalur ambulans dibuka
+709|Tetap terjaga
+710|Pintu keluar
+711|Pintu keluar adrenalin
+712|Master kombo
+713|Tukang mepet dihindari
+714|Lolos dari polisi
+715|Polisi crash
+716|Polisi terkecoh
+717|Kena kamera tilang
+718|Kendali pulih
+719|{action} {count}×
+720|Nitro
+721|Polisi
+722|Boost
+723|Penyiapan
+724|Langkah {step} dari {total}
+725|Profil
+726|Pelat nomor
+727|Kartu driver
+728|SELAMAT DATANG DI<br><span>HIGHWAY OVERDOSE</span>
+729|Buat profil driver kamu. Tidak sampai satu menit.
+730|Nama driver
+731|3 sampai 16 karakter
+732|Mobilmu
+733|Mobil pertamamu
+734|Sudah ada di garasimu
+735|PELAT NOMORMU
+736|Yang pertama gratis. Perubahan berikutnya butuh koin.
+737|Ini pelat nomormu selama ini – mana yang jadi pelat pribadimu?
+738|Profil
+739|Profil, {cars}
+740|Setiap pelat nomor hanya ada satu.
+741|KARTU DRIVER KAMU
+742|Sudah benar semua? Kamu bisa mengubahnya nanti di profil.
+743|Ubah
+744|Mulai jalan
+745|SELAMAT DATANG, {name}
+746|PERJALANANMU DIMULAI SEKARANG.
+747|Lewati
+748|Kartu driver kamu
+749|DRIVER CARD
+750|DRIVER ID
+751|Driver
+752|Pelat nomormu
+753|<i>ANGGOTA SEJAK</i>{date}
+754|<i>JARAK TEMPUH</i>{n} KM
+755|Foto profil
+756|Pilih foto profil
+757|Pilih gambar dari galeri
+758|Gambarmu sendiri tetap privat di perangkat ini.
+759|Pakai inisial
+760|Potong gambar
+761|Zoom
+762|Terapkan
+763|Ini bukan file gambar.
+764|Gambar terlalu besar (maksimal 25 MB).
+765|Gambar terlalu kecil.
+766|Browser ini tidak bisa membuka HEIC. Pilih gambar JPG.
+767|Gambar tidak bisa dibaca.
+768|Helm balap hitam
+769|Helm balap putih
+770|Helm balap merah
+771|Helm balap emas
+772|Pembalap
+773|Turbo
+774|Takometer
+775|Mobil sport dari depan
+776|Mobil sport dari belakang
+777|Bendera finis
+778|Jalan tol di malam hari
+779|Nama berisi karakter kontrol yang tidak terlihat.
+780|Masukkan nama pemain.

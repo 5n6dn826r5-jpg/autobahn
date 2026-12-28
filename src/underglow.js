@@ -7,18 +7,21 @@
 // Abstand zu jeder Leiste → drei Gauß-Schichten (Kern, Hauptlicht, Außenschein), weich vereinigt, mit Dithering.
 // Dazu ein schwaches Punktlicht unter dem Auto für den Farbschimmer an Schwellern, Stoßfängern und Reifen.
 import * as THREE from 'three';
+import { t } from './i18n.js?v=20261228050039';
 
+/** Tabellenzeile [Kennung, Name, …]: Der Name wird erst beim Lesen übersetzt und stimmt so auch nach einem Sprachwechsel */
+const zeile = (k, key, ...rest) => Object.defineProperty([k, '', ...rest], 1, { get: () => t(key), enumerable: true });
 // ---------------------------------------------------------------- Einstellungen (zentral)
 export const UG = {
   presets: [
-    ['neonrot', 'Neonrot', 0xff1a2e], ['eisblau', 'Eisblau', 0x9fe6ff], ['electric', 'Electric Blue', 0x1f5bff], ['cyan', 'Cyan', 0x00e5ff],
-    ['tuerkis', 'Türkis', 0x00d9b0], ['giftgruen', 'Giftgrün', 0x2bff3c], ['lime', 'Lime Green', 0xa8ff1f], ['neonpink', 'Neonpink', 0xff2bd6],
-    ['magenta', 'Magenta', 0xff00a8], ['violett', 'Violett', 0x8a2bff], ['orange', 'Orange', 0xff6a00], ['gold', 'Goldgelb', 0xffc21a],
-    ['weiss', 'Reinweiß', 0xf4f8ff], ['warmweiss', 'Warmweiß', 0xffd9a0],
+    zeile('neonrot', 'custom.color.neonRed', 0xff1a2e), zeile('eisblau', 'custom.color.iceBlue', 0x9fe6ff), zeile('electric', 'custom.color.electricBlue', 0x1f5bff), zeile('cyan', 'custom.color.cyan', 0x00e5ff),
+    zeile('tuerkis', 'custom.color.turquoise', 0x00d9b0), zeile('giftgruen', 'custom.color.toxicGreen', 0x2bff3c), zeile('lime', 'custom.color.limeGreen', 0xa8ff1f), zeile('neonpink', 'custom.color.neonPink', 0xff2bd6),
+    zeile('magenta', 'custom.color.magenta', 0xff00a8), zeile('violett', 'custom.color.violet', 0x8a2bff), zeile('orange', 'custom.color.orange', 0xff6a00), zeile('gold', 'custom.color.goldenYellow', 0xffc21a),
+    zeile('weiss', 'custom.color.pureWhite', 0xf4f8ff), zeile('warmweiss', 'custom.color.warmWhite', 0xffd9a0),
   ],
-  modes: [['static', 'Static'], ['breath', 'Breathing'], ['rainbow', 'Rainbow'], ['wave', 'Wave'], ['dual', 'Dual Color'], ['speed', 'Speed']],
+  modes: [zeile('static', 'glow.mode.static'), zeile('breath', 'glow.mode.breathing'), zeile('rainbow', 'glow.mode.rainbow'), zeile('wave', 'glow.mode.wave'), zeile('dual', 'glow.mode.dualColor'), zeile('speed', 'glow.mode.speed')],
   // Battle-Pass-Modi: [Modus, Name, Pass-Belohnung, feste Farbe (true) oder eigene Farben]
-  passModes: [['pulse', 'Pulsieren', 'ug_pulse', false], ['cycle', 'Farbwechsel', 'ug_cycle', false], ['glut', 'Glut', 'ug_glut', true], ['police', 'Polizei-Blitz', 'ug_police', true], ['nightblue', 'Nachtblau', 'ug_nightblue', true]],
+  passModes: [zeile('pulse', 'glow.mode.pulse', 'ug_pulse', false), zeile('cycle', 'glow.mode.colorCycle', 'ug_cycle', false), zeile('glut', 'glow.mode.ember', 'ug_glut', true), zeile('police', 'glow.mode.policeFlash', 'ug_police', true), zeile('nightblue', 'glow.mode.nightBlue', 'ug_nightblue', true)],
   defaultInt: 75,
   // Licht auf dem Belag (Faktor, Nacht/Tag) und Leuchten in der Luft
   mulNight: 1.0, mulDay: 0.45, addNight: 0.55, addDay: 0.09,

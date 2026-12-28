@@ -1,0 +1,34 @@
+87|{count, plural, one {# slaget personbästa} other {# slagna personbästan}}
+89|{count, plural, one {Äger # bil} other {Äger # bilar}}
+138|Du äger
+301|Ni är redan vänner eller har en obesvarad förfrågan.
+475|Bilarna du kan köpa äger du inte än.
+499|Återfick kontrollen
+530|Dubbelt retrohorn
+658|Uppgiftsbelöning i efterhand
+706|Omkörning till höger
+718|Återfick kontrollen
+890|Dubbelt retrohorn
+1018|{count}× ”Omkörning till höger”
+1300|{n} / {goal} × Återfick kontrollen
+1301|{goal}× Återfick kontrollen
+1396|Full precision, som alltid.
+1412|Till helvetet med dig.
+1581|Du fick {coins, plural, one {# mynt} other {# mynt}} och {nitro} nitro.
+1692|För lite plats
+1740|Återfick kontrollen
+2025|Till höger ligger vägrenen – kör ut på den en kort stund och sedan tillbaka. Stannar du längre än 3 sekunder kommer polisen. Nuddar du vägräcket kraschar du.
+2056|Omkörning till höger
+2060|Omkörning till höger!
+2097|Återfick kontrollen!
+2098|Fartkameror & havererade bilar
+2099|Undvik stillastående bil, ta fartkameran
+2198|Nitro aktiverad
+2199|Högsta multiplikator
+2277|Säkerhetskopierar …
+2361|kördes {date}
+2458|Byt regskylt
+2531|Delade körningar är inte aktiverade på servern än.
+2571|Den här listan är inte aktiverad på servern än.
+2646|Meddelanden från vänner är inte aktiverade på servern än.
+2683|Köpet har hävts

@@ -1,0 +1,260 @@
+1301|{goal}× Kontrollen gjenvunnet
+1302|{n} / {goal} × Kombomester
+1303|{goal}× Kombomester
+1304|Tacho-Tim
+1305|Tims lime
+1306|Nybegynner som gjør mange feil. Fin å starte med.
+1307|Tim-temmer
+1308|Så det er du som er ny her? Vi ses.
+1309|Håper du har god tid!
+1310|Hehe, forbi!
+1311|Uff, det var nære på!
+1312|Vent på meg, da!
+1313|Ser du baklysene mine?
+1314|Ok … du er god.
+1315|Kanskje neste gang, nybegynner.
+1316|Familiekjerra
+1317|Familiens babyblå
+1318|En morsom rival, overraskende rask, tar gjerne veiskulderen.
+1319|Familieskrekk
+1320|Mamma sa at jeg får kjøre fort i dag!
+1321|På med beltet, unger!
+1322|Gi plass, her kommer familien!
+1323|Oi! Ungene sover!
+1324|Vi tok en pause, ok?
+1325|Den som bremser, taper!
+1326|Ok … du er god. Ungene er imponert.
+1327|Frakjørt av en familiebil. Au.
+1328|Retro-Ralle
+1329|Ralles retrooransje
+1330|Kjører slalåm hele tiden og blokkerer filer på veien.
+1331|Ralle-rydder
+1332|Alt var bedre før, bilene også.
+1333|Old school, baby!
+1334|Retro slår moderne!
+1335|Hoppla, fin slalåm!
+1336|Forgasseren min trenger litt tid …
+1337|Venstre, høyre, venstre – klarer du det?
+1338|Ok … du er god. Nesten som på 80-tallet.
+1339|Klassikere vinner, vet du.
+1340|Halehenget
+1341|Haleheng mattsvart
+1342|Klistrer seg til støtfangeren din, presser på og dytter deg mot trafikken.
+1343|Halehengets skrekk
+1344|Venstre fil er min fil.
+1345|Flytt deg, ellers flytter jeg deg!
+1346|Det er ledig til høyre, din snegle!
+1347|Unna vei!
+1348|Jeg puster deg i nakken …
+1349|Lyst på litt fjernlys?
+1350|Ok … du er god. Respekt.
+1351|Jeg sa jo: Unna vei!
+1352|Natteravn
+1353|Natteravn fiolett
+1354|Løp om natten. Natteravn er litt raskere, så du tar bare igjen forspranget med dragsug.
+1355|Ravnejeger
+1356|Natten er min.
+1357|Hold deg fast i baklysene mine.
+1358|For treg for natten.
+1359|Tett. Men elegant.
+1360|Bruk dragsuget mitt så lenge du kan.
+1361|Man ser deg jo ikke i mørket.
+1362|Ok … du er god. Natten er din nå.
+1363|I mørket er du fortapt.
+1364|Tvillingene
+1365|Tvilling turkis
+1366|Tvilling magenta
+1367|To motstandere samtidig: Du må i mål foran begge. Den ene blokkerer, den andre stikker av.
+1368|Tvillingknuser
+1369|Vi er to. Det er ikke du.
+1370|Dobbelt opp er best!
+1371|En av oss er alltid foran.
+1372|Oi – pass på, brors!
+1373|Broren min ordner dette.
+1374|Kom deg forbi … hvis du klarer det.
+1375|Ok … du er god. Til og med mot oss begge.
+1376|To mot én – det var gitt.
+1377|Outlaw
+1378|Outlaw blodrød
+1379|Brutal akselerasjon, svakere i høy fart. Politiet jager dere begge.
+1380|Lovens vokter
+1381|Regler? Aldri hørt om.
+1382|Hører du sirenene? De er for oss.
+1383|V8-en sier ha det!
+1384|Ha! Nesten!
+1385|Jeg går tom for pust i toppen …
+1386|Purken tar deg først!
+1387|Ok … du er god. Til å være så lovlydig.
+1388|Outlaws vinner alltid.
+1389|Professoren
+1390|Professorsølv
+1391|Kjører perfekte linjer uten feil. Kan bare slås med god nitrotiming (du får 3 nitro til løpet).
+1392|Professorens overmann
+1393|Interessant. La oss beregne dette.
+1394|Ideallinjen lyver aldri.
+1395|Fysikken er på min side.
+1396|Presist som alltid.
+1397|Et lite avvik. Korrigeres.
+1398|Linjen din er … ineffektiv.
+1399|Ok … du er god. Det var ikke beregnet.
+1400|Som forutsagt.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Midt i løpet kommer det uvær og en tunnel.
+1404|Djevleutdriver
+1405|Velkommen til helvete.
+1406|Snart blir det ubehagelig.
+1407|Brenn!
+1408|Hett, ikke sant?
+1409|Stormen er på min side.
+1410|Kjenner du heten?
+1411|Ok … du er god. Djevelsk god.
+1412|Dra til helvete.
+1413|OVERDOSE Black
+1414|Løp i 3 faser: tett trafikk → politi → uvær. Du får 3 nitro til løpet.
+1415|OVERDOSE-knuser
+1416|Du aner ikke hva du gir deg ut på.
+1417|For treg.
+1418|Det endrer ingenting.
+1419|Du er bare en skygge.
+1420|Ok … du er god. Nå er det du som er Overdose.
+1421|Kom tilbake når du er klar.
+1422|km/t
+1423|Dragsug
+1424|klart
+1425|sving ut
+1426|Prøvekjøring: {car} – én tur
+1427|Bil
+1428|Gave i innboksen
+1429|Nære på
+1430|Ingen nitro
+1431|Tom for nitro
+1432|Ingen nitro – kjøp i butikken
+1433|Politi!
+1434|Forsterkninger!
+1435|Politiet krasjet!
+1436|Politiet gir opp
+1437|Ristet av!
+1438|Politi av
+1439|Fotoboks · {speed}
+1440|Ny sjanse!
+1441|Videre!
+1442|{sec, plural, one {{n} sekund} other {{n} sekunder}}
+1443|+{count, plural, one {# poeng} other {# poeng}}
+1444|+{count, plural, one {# mynt} other {# mynter}}
+1445|Ekstraliv plukket opp
+1446|Superboost
+1447|Dobbel XP
+1448|+1 diamant
+1449|Lånebilen gjøres klar …
+1450|Mål!
+1451|Tiden er ute
+1452|Spøkelse: {name}
+1453|Spøkelse: bestetiden din
+1454|Venn
+1455|Den lagrede turen er skadet.
+1456|Spøkelset ble ikke lastet: {reason} Du kjører uten spøkelse.
+1457|Delingen er trukket tilbake.
+1458|Spøkelset er slettet.
+1459|Nettprofilen er ikke logget inn.
+1460|Tidsavbrudd.
+1461|Ingen nettprofil.
+1462|Serveren avviste forespørselen.
+1463|Det finnes ikke noe opptak.
+1464|Opptaket er skadet.
+1465|Spøkelser er ikke satt opp på serveren ennå.
+1466|Du kan ikke ta pause i 1v1
+1467|Å avslutte er å gi opp: Da er løpet tapt.
+1468|Å avslutte er å gi opp: Da teller ingen tid.
+1469|Ingenting teller i opplæringen. Du kan fortsette senere.
+1470|Bane
+1471|Modus
+1472|Distanse
+1473|Fart
+1474|Tid
+1475|Poeng
+1476|Rivaler
+1477|1v1
+1478|Tatt!
+1479|Stoppet!
+1480|Du ga opp
+1481|Turen er ferdig
+1482|Runden er vunnet
+1483|{points, plural, one {# poeng} other {# poeng}} · {distance}
+1484|Av
+1485|Hvit-sølv
+1486|Lilla
+1487|Rød
+1489|Flammer
+1490|Eksossmell
+1491|Enden av køen
+1492|Veiarbeid
+1493|Mistet last
+1494|Tunnel
+1495|Redningskorridor
+1496|Spesialtransport
+1497|Uvær
+1498|Sportsbilkonvoi
+1499|Mikrosøvn
+1500|Ny event låst opp: {event}
+1501|KØ FORAN
+1502|Nødblink foran
+1503|Veiarbeid foran
+1504|MISTET LAST
+1505|I venstre fil
+1506|I midtfilen
+1507|I høyre fil
+1508|Sirener! Dann redningskorridor
+1509|REDNINGSKORRIDOR
+1510|Gi plass – skift fil
+1511|Redningskorridor dannet!
+1512|SPESIALTRANSPORT
+1513|Ekstra bred – kjør til venstre
+1514|Sportsbilkonvoi!
+1515|UVÆRSVARSEL
+1516|Kraftig regn – dårlig sikt
+1517|Våken!
+1518|Øynene opp!
+1519|Trykk for å holde deg våken
+1520|Tur med boost – teller ikke på topplisten
+1521|1v1-runde – teller ikke på topplisten
+1522|Denne turen teller ikke på topplisten.
+1523|Bare turen frem til hit teller på topplisten.
+1524|Myntboost: +{count, plural, one {# mynt} other {# mynter}}
+1525|Spesialoppgave {car} – låst opp
+1526|Spesialoppgave {car} – fullført (bilen kommer snart)
+1527|Spesialoppgave · {task}
+1528|Mestring {car} · Nivå {level}
+1529|Tittelen «{title}»
+1530|{name} {tier}
+1531|Prestasjon · {goal}
+1532|Butikk
+1533|Battle Pass
+1534|Diamanter: åpne butikken
+1535|{count, plural, one {#{open} diamant{close}} other {#{open} diamanter{close}}}
+1536|Diamanter krever en spillkonto
+1537|Logg inn for å kjøpe eller bruke dem.
+1538|Logg inn
+1539|Logg inn, slik at diamantene tilhører spillkontoen din.
+1540|Får ikke kontakt med butikken
+1541|Laster saldo …
+1542|Betalingen sjekkes ({count}). Diamantene vises etter bekreftelsen.
+1543|Logg inn med spillkontoen din.
+1544|Ingen forbindelse til butikken. Ingenting er trukket eller satt inn.
+1545|Svaret fra butikken mangler. Vi sjekker om kjøpet er registrert. Du blir aldri trukket to ganger.
+1546|Butikken er ikke satt opp på serveren ennå.
+1547|Du mangler {count, plural, one {# diamant} other {# diamanter}}.
+1548|Prisen eller tilbudet er endret. Ingenting er trukket. Sjekk på nytt.
+1549|Sesongen er byttet eller avsluttet. Ingenting er trukket.
+1550|Du har allerede nådd det siste nivået.
+1551|Det er ikke så mange nivåer igjen. Ingenting er trukket.
+1552|Passfremgangen din er ikke synkronisert ennå. Ingenting er trukket. Vent litt og prøv igjen.
+1553|Kjøpet er avbrutt. Ingenting er trukket.
+1554|Betalingen sjekkes fortsatt. Diamantene kommer så snart den er bekreftet.
+1555|Kjøp er ikke åpnet ennå.
+1556|Du kan bare kjøpe i appen fra App Store eller Google Play.
+1557|Kjøp er ikke mulig her.
+1558|Appbutikken fullførte ikke kjøpet.
+1559|Du har allerede Premium-passet.
+1560|Førerprofilen din er ikke logget inn på nett ennå. Ingenting er trukket. Start spillet på nytt med internett og prøv igjen.
+1561|Opprett en førerprofil med navn først. Premium-passet hører til profilen din. Ingenting er trukket.

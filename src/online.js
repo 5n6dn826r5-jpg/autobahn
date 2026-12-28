@@ -2,28 +2,29 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave, REGELN, bestAllerZeiten } from './save.js?v=20261226051401';
-import { publicAvatar } from './profile.js?v=20261226051401';
-import { CARS } from './garage.js?v=20261226051401';
-import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261226051401';
-import { weekKey } from './missions.js?v=20261226051401';
+import { writeSave, REGELN, bestAllerZeiten } from './save.js?v=20261228050039';
+import { publicAvatar } from './profile.js?v=20261228050039';
+import { CARS } from './garage.js?v=20261228050039';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261228050039';
+import { weekKey } from './missions.js?v=20261228050039';
 
-import { SB_URL, KEY } from './authcore.js?v=20261226051401';
-import * as acc from './account.js?v=20261226051401';
+import { t } from './i18n.js?v=20261228050039';
+import { SB_URL, KEY } from './authcore.js?v=20261228050039';
+import * as acc from './account.js?v=20261228050039';
 export { SB_URL, KEY };
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261226051401';
-import { plateKey } from './platecore.js?v=20261226051401';
-import { earn } from './coins.js?v=20261226051401';
-import { sauber } from './fremd.js?v=20261226051401';
+export { plateKey } from './platecore.js?v=20261228050039';
+import { plateKey } from './platecore.js?v=20261228050039';
+import { earn } from './coins.js?v=20261228050039';
+import { sauber } from './fremd.js?v=20261228050039';
 
 export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
   if (!r.ok) { const e = new Error(`${fn} ${r.status}`); e.status = r.status; throw e; }
-  const t = await r.text();
-  return t ? sauber(JSON.parse(t)) : null;
+  const x = await r.text();
+  return x ? sauber(JSON.parse(x)) : null;
 }
 async function get(query) {
   const r = await fetch(`${SB_URL}/rest/v1/${query}`, { headers: H });
@@ -183,13 +184,14 @@ export function shrinkImage(file) {
   });
 }
 
+// Antwortcodes des Servers (und eigene: offline, server) → Schlüssel im Sprachkatalog
 const GIFT_MSG = {
-  unknown: 'Dieser Code ist ungültig. Überprüfe deine Eingabe.', other: 'Dieser Code ist ungültig. Überprüfe deine Eingabe.',
-  used: 'Dieser Code wurde bereits eingelöst.', expired: 'Dieser Code ist leider abgelaufen.', disabled: 'Dieser Code ist nicht mehr verfügbar.',
-  owned: 'Du besitzt dieses Fahrzeug bereits.', rate: 'Zu viele ungültige Versuche. Bitte warte einen Moment.',
-  auth: 'Dein Fahrerprofil konnte nicht bestätigt werden.', offline: 'Zum Einlösen eines Codes benötigst du eine Internetverbindung.',
-  server: 'Die Verbindung zum Server konnte nicht hergestellt werden. Versuche es später erneut.',
-  konto: 'Dieser Code enthält Diamanten. Die gehören zu deinem Spielkonto: Melde dich an und löse ihn dann ein. Der Code bleibt gültig.',
+  unknown: 'online.gift.error.unknown', other: 'online.gift.error.unknown',
+  used: 'online.gift.error.used', expired: 'online.gift.error.expired', disabled: 'online.gift.error.disabled',
+  owned: 'online.gift.error.owned', rate: 'online.gift.error.rate',
+  auth: 'online.gift.error.auth', offline: 'online.gift.error.offline',
+  server: 'online.gift.error.server',
+  konto: 'online.gift.error.account',
 };
 export const giftsOf = (save) => (save.gifts ||= { applied: [], pending: [] });
 /** Belohnung einer Server-Transaktion genau einmal gutschreiben (vor jeder Animation gespeichert) */
@@ -239,8 +241,8 @@ export async function recoverGifts(save) {
  */
 export async function redeemGift(save, code) {
   const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (c.length < 12) return { ok: false, msg: GIFT_MSG.unknown };
-  if (!navigator.onLine) return { ok: false, msg: GIFT_MSG.offline };
+  if (c.length < 12) return { ok: false, msg: t(GIFT_MSG.unknown) };
+  if (!navigator.onLine) return { ok: false, msg: t(GIFT_MSG.offline) };
   let r;
   const args = { p_player: save.profile.pid, p_secret: save.profile.token, p_code: c, p_owned: save.cars.owned };
   try {
@@ -251,11 +253,11 @@ export async function redeemGift(save, code) {
     // Antwort verloren? Ein schon verbuchter Code wird über die Wiederherstellung gutgeschrieben.
     const got = await recoverGifts(save);
     if (got.length) return { ok: true, item: got[got.length - 1], items: got };
-    return { ok: false, msg: e.status === 404 ? 'Geschenkcodes sind auf dem Server noch nicht eingerichtet.' : GIFT_MSG.server };
+    return { ok: false, msg: t(e.status === 404 ? 'online.gift.error.notReady' : GIFT_MSG.server) };
   }
-  if (!r || !r.ok) return { ok: false, msg: GIFT_MSG[r && r.reason] || GIFT_MSG.unknown, reason: r && r.reason };
+  if (!r || !r.ok) return { ok: false, msg: t(GIFT_MSG[r && r.reason] || GIFT_MSG.unknown), reason: r && r.reason };
   const item = applyGift(save, r.tx, r.rewards, Number(r.diamonds));
-  return item ? { ok: true, item, items: [item] } : { ok: false, msg: GIFT_MSG.used };
+  return item ? { ok: true, item, items: [item] } : { ok: false, msg: t(GIFT_MSG.used) };
 }
 
 // ---------------------------------------------------------------- Öffentliche Fahrerprofile und Showroom

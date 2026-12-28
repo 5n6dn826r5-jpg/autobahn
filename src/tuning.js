@@ -1,17 +1,18 @@
 // HIGHWAY OVERDOSE – Tuning: Motor, Federung, Handling, Nitro (je 3 Stufen) und Optik, alles je Auto gespeichert.
 // Die Stufen wirken nur über Werte, die die Fahrphysik wirklich kennt: Beschleunigung und Vmax (main.js),
 // Lenkfeder, Grip und Quertempo (player.js), Wanken, Schräglage und Höhe der Karosserie, Nitro-Dauer und -Schub.
-import { NITRO, STEER } from './config.js?v=20261226051401';
-import { writeSave, validPlate } from './save.js?v=20261226051401';
-import { normalizePlate } from './platecore.js?v=20261226051401';
-import { tuningPreis } from './preise.js?v=20261226051401';
-import { zahle } from './kauf.js?v=20261226051401';
+import { NITRO, STEER } from './config.js?v=20261228050039';
+import { writeSave, validPlate } from './save.js?v=20261228050039';
+import { normalizePlate } from './platecore.js?v=20261228050039';
+import { tuningPreis } from './preise.js?v=20261228050039';
+import { zahle } from './kauf.js?v=20261228050039';
+import { t, dez, kmh, prozent } from './i18n.js?v=20261228050039';
 
 // Leistungsstufen: Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet). Preise je Fahrzeugklasse: preise.js
 export const AREAS = [
   {
-    key: 'motor', name: 'Motor', icon: 'engine',
-    info: 'Mehr Beschleunigung und Höchstgeschwindigkeit',
+    key: 'motor', get name() { return t('tuning.area.engine.name'); }, icon: 'engine',
+    get info() { return t('tuning.area.engine.info'); },
     stages: [
       { acc: 0.08, vmax: 0.03 },
       { acc: 0.16, vmax: 0.06 },
@@ -19,8 +20,8 @@ export const AREAS = [
     ],
   },
   {
-    key: 'federung', name: 'Federung', icon: 'spring',
-    info: 'Tieferlegung, weniger Wanken, ruhiger beim Spurwechsel',
+    key: 'federung', get name() { return t('tuning.area.suspension.name'); }, icon: 'spring',
+    get info() { return t('tuning.area.suspension.info'); },
     stages: [
       { lower: 0.025, roll: 0.25, yaw: 0.05, grip: 0.04 },
       { lower: 0.045, roll: 0.45, yaw: 0.10, grip: 0.08 },
@@ -28,8 +29,8 @@ export const AREAS = [
     ],
   },
   {
-    key: 'handling', name: 'Handling', icon: 'wheel',
-    info: 'Direktere Lenkung, mehr Grip, schnellerer Spurwechsel',
+    key: 'handling', get name() { return t('tuning.area.handling.name'); }, icon: 'wheel',
+    get info() { return t('tuning.area.handling.info'); },
     stages: [
       { react: 0.10, grip: 0.08, lat: 0.05 },
       { react: 0.20, grip: 0.16, lat: 0.10 },
@@ -37,8 +38,8 @@ export const AREAS = [
     ],
   },
   {
-    key: 'nitro', name: 'Nitro', icon: 'nitro',
-    info: 'Längerer und stärkerer Schub',
+    key: 'nitro', get name() { return t('tuning.area.nitro.name'); }, icon: 'nitro',
+    get info() { return t('tuning.area.nitro.info'); },
     stages: [
       { time: 0.5, plus: 0, push: 0, over: 0 },
       { time: 0.5, plus: 15, push: 0.15, over: 0.02 },
@@ -47,7 +48,8 @@ export const AREAS = [
   },
 ];
 export const areaOf = (key) => AREAS.find((a) => a.key === key);
-export const ROMAN = ['Serie', 'I', 'II', 'III'];
+/** Stufen 0–3; „Serie“ wird erst beim Lesen übersetzt */
+export const ROMAN = Object.defineProperty(['', 'I', 'II', 'III'], 0, { get: () => t('tuning.stock'), enumerable: true });
 
 /** Preis der Stufe n (1–3) für dieses Auto */
 export const stagePrice = (key, area, n) => tuningPreis(key, area, n);
@@ -140,25 +142,28 @@ export function lowerCar(car, m) {
   }
 }
 
-const dec = (n, d = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
-const pct = (x) => `${x > 0 ? '+' : ''}${Math.round(x * 100)} %`;
+const plus = (value) => t('tuning.value.plus', { value });
+const sek = (n) => t('common.unit.seconds', { n: () => dez(n) }), mm = (n) => t('tuning.value.mm', { n });
+const pct = (x) => { const p = () => prozent(Math.round(x * 100)); return x > 0 ? plus(p) : p(); };
+const r1 = (x) => Math.round(x * 10) / 10, anteil = (a, b) => Math.abs(b - a) / a;
 
-/** konkrete Wirkung einer Stufe gegenüber Serie, für die Anzeige vor dem Kauf */
+/** konkrete Wirkung einer Stufe gegenüber Serie, für die Anzeige vor dem Kauf: [Name, vorher, nachher, Änderung als Zahl (0,4 = 40 %) für den Balken] */
 export function effectRows(area, car, n) {
+  const serie = t('tuning.stock');
   if (area === 'motor') {
-    const t = tunedCar(car, null, n);
-    return [['0–100 km/h', `${dec(car.t100)} s`, `${dec(t.t100)} s`], ['Höchstgeschwindigkeit', `${car.vmax} km/h`, `${t.vmax} km/h`]];
+    const c = tunedCar(car, null, n);
+    return [[t('tuning.effect.acceleration'), sek(car.t100), sek(c.t100), anteil(r1(car.t100), r1(c.t100))], [t('tuning.effect.topSpeed'), kmh(car.vmax), kmh(c.vmax), anteil(car.vmax, c.vmax)]];
   }
   if (area === 'federung') {
-    const s = stageOf('federung', n);
-    return [['Tieferlegung', '0 mm', `−${Math.round(s.lower * 1000)} mm`], ['Wanken', '100 %', `${Math.round((1 - s.roll) * 100)} %`],
-      ['Stabilität beim Spurwechsel', 'Serie', pct(s.grip)]];
+    const s = stageOf('federung', n), tief = Math.round(s.lower * 1000), wank = Math.round((1 - s.roll) * 100);
+    return [[t('tuning.effect.lowering'), mm(0), t('tuning.value.minus', { value: () => mm(tief) }), tief / 60], [t('tuning.effect.bodyRoll'), prozent(100), prozent(wank), anteil(100, wank)],
+      [t('tuning.effect.laneChangeStability'), serie, pct(s.grip), s.grip]];
   }
   if (area === 'handling') {
     const s = stageOf('handling', n);
-    return [['Lenkreaktion', 'Serie', pct(s.react)], ['Grip', 'Serie', pct(s.grip)], ['Spurwechsel-Tempo', 'Serie', pct(s.lat)]];
+    return [[t('tuning.effect.steeringResponse'), serie, pct(s.react), s.react], [t('tuning.effect.grip'), serie, pct(s.grip), s.grip], [t('tuning.effect.laneChangeSpeed'), serie, pct(s.lat), s.lat]];
   }
-  const a = nitroOf(null, 0), b = nitroOf(null, n);
-  return [['Schub-Dauer', `${dec(a.time)} s`, `${dec(b.time)} s`], ['Extra-Tempo', `+${a.plusKmh} km/h`, `+${b.plusKmh} km/h`],
-    ['Schubkraft', '100 %', `${Math.round((b.accelMult / a.accelMult) * 100)} %`]];
+  const a = nitroOf(null, 0), b = nitroOf(null, n), schub = Math.round((b.accelMult / a.accelMult) * 100);
+  return [[t('tuning.effect.boostDuration'), sek(a.time), sek(b.time), anteil(r1(a.time), r1(b.time))], [t('tuning.effect.extraSpeed'), plus(() => kmh(a.plusKmh)), plus(() => kmh(b.plusKmh)), anteil(a.plusKmh, b.plusKmh)],
+    [t('tuning.effect.boostForce'), prozent(100), prozent(schub), anteil(100, schub)]];
 }

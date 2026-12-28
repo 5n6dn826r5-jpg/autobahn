@@ -1,0 +1,260 @@
+0||E-Mail oder Passwort falsch.|Wrong email or password.|account.error.credentials: Konto, Rückmeldung unter dem Anmeldeformular
+1||Bitte zuerst den Link in der Bestätigungs-Mail antippen.|Please tap the link in the confirmation email first.|account.error.unconfirmed: Konto, Rückmeldung unter dem Anmeldeformular: Die E-Mail-Adresse ist noch nicht bestätigt
+2||Für diese E-Mail gibt es schon ein Konto. Melde dich an.|There’s already an account for this email. Sign in instead.|account.error.exists: Konto, Rückmeldung unter dem Anmeldeformular beim Registrieren
+3||Das Passwort ist zu schwach (mindestens 8 Zeichen, nicht zu einfach).|The password is too weak (at least 8 characters, not too simple).|account.error.weakPassword: Konto, Rückmeldung unter dem Anmeldeformular beim Registrieren oder neuen Passwort
+4||Zu viele Versuche. Bitte in ein paar Minuten nochmal.|Too many attempts. Please try again in a few minutes.|account.error.tooMany: Konto, Rückmeldung unter dem Anmeldeformular
+5||Diese E-Mail-Adresse ist ungültig.|This email address isn’t valid.|account.error.invalidEmail: Konto, Rückmeldung unter dem Anmeldeformular
+6||Registrieren ist gerade nicht möglich.|Sign-up isn’t available right now.|account.error.signupClosed: Konto, Rückmeldung unter dem Anmeldeformular
+7||Das neue Passwort muss anders sein als das alte.|The new password must be different from the old one.|account.error.samePassword: Konto, Rückmeldung beim Ändern des Passworts
+8||Das hat nicht geklappt. Bitte später nochmal versuchen.|That didn’t work. Please try again later.|account.error.failed: Konto, Rückmeldung unter dem Anmeldeformular: unbekannter Fehler
+9||Keine Internetverbindung.|No internet connection.|account.error.noInternet: Konto, Rückmeldung unter dem Anmeldeformular
+10||Der Link ist abgelaufen. Bitte „Passwort vergessen“ nochmal anfordern.|The link has expired. Please use “Forgot password” again.|account.error.recoverExpired: Konto, neues Passwort setzen: Der Link aus der E-Mail gilt nicht mehr. „Passwort vergessen“ heisst wie der Knopf im Anmeldeformular
+11||Der Link ist abgelaufen oder wurde schon benutzt.|The link has expired or has already been used.|account.error.linkUsed: Konto, Meldung nach dem Öffnen eines Links aus einer E-Mail
+12||Die Anmeldung hat nicht geklappt.|Sign-in didn’t work.|account.error.signInFailed: Konto, Meldung nach der Anmeldung über Google, Apple oder einen E-Mail-Link
+13||Du bist schon mit einem anderen Konto angemeldet. Melde dich dort zuerst ab und öffne den Link dann noch einmal.|You’re already signed in to a different account. Sign out there first, then open the link again.|account.error.otherAccount: Konto, Meldung nach dem Öffnen eines Links aus einer E-Mail
+14||Das Konto lässt sich gerade nicht löschen. Bitte versuche es später noch einmal.|The account can’t be deleted right now. Please try again later.|account.error.deleteUnavailable: Konto löschen, Fehlermeldung. Es wurde nichts gelöscht
+15||Wenn diese Adresse noch nicht bestätigt ist, ist eine neue Mail unterwegs. Schau auch im Spam-Ordner nach.|If this address hasn’t been confirmed yet, a new email is on its way. Check your spam folder too.|account.resend.sent: Konto, nach „Mail erneut senden“. Absichtlich offen formuliert: darf nicht verraten, ob es das Konto gibt
+16||Die letzte Mail ist gerade erst raus. Bitte warte noch kurz.|The last email was only just sent. Please wait a moment.|account.resend.wait: Konto, nach „Mail erneut senden“, wenn zu früh getippt
+17|20|Ohne Namen|No name|account.save.unnamed: Auswahl „Welcher Spielstand?“: Fahrer, der noch keinen Namen eingegeben hat
+18||Dieser Code ist ungültig. Überprüfe deine Eingabe.|This code isn’t valid. Check what you entered.|online.gift.error.unknown: Geschenkcode einlösen, Rückmeldung
+19||Dieser Code wurde bereits eingelöst.|This code has already been redeemed.|online.gift.error.used: Geschenkcode einlösen, Rückmeldung
+20||Dieser Code ist leider abgelaufen.|Sorry, this code has expired.|online.gift.error.expired: Geschenkcode einlösen, Rückmeldung
+21||Dieser Code ist nicht mehr verfügbar.|This code is no longer available.|online.gift.error.disabled: Geschenkcode einlösen, Rückmeldung
+22||Du besitzt dieses Fahrzeug bereits.|You already own this vehicle.|online.gift.error.owned: Geschenkcode einlösen, Rückmeldung: Das Auto aus dem Code gehört dem Spieler schon
+23||Zu viele ungültige Versuche. Bitte warte einen Moment.|Too many invalid attempts. Please wait a moment.|online.gift.error.rate: Geschenkcode einlösen, Rückmeldung
+24||Dein Fahrerprofil konnte nicht bestätigt werden.|Your driver profile couldn’t be verified.|online.gift.error.auth: Geschenkcode einlösen, Rückmeldung: Der Server erkennt den Spieler nicht
+25||Zum Einlösen eines Codes benötigst du eine Internetverbindung.|You need an internet connection to redeem a code.|online.gift.error.offline: Geschenkcode einlösen, Rückmeldung
+26||Die Verbindung zum Server konnte nicht hergestellt werden. Versuche es später erneut.|Couldn’t connect to the server. Try again later.|online.gift.error.server: Geschenkcode einlösen, Rückmeldung
+27||Dieser Code enthält Diamanten. Die gehören zu deinem Spielkonto: Melde dich an und löse ihn dann ein. Der Code bleibt gültig.|This code contains diamonds. They’re tied to your game account: sign in, then redeem it. The code stays valid.|online.gift.error.account: Geschenkcode einlösen, Rückmeldung: Diamanten (Währung) gibt es nur mit Anmeldung
+28||Geschenkcodes sind auf dem Server noch nicht eingerichtet.|Gift codes aren’t set up on the server yet.|online.gift.error.notReady: Geschenkcode einlösen, Rückmeldung
+29|26|Tagessicherung|Daily backup|save.backup.daily: Liste der Sicherungen: täglich automatisch angelegte Kopie des Spielstands
+30|26|vor dem Abgleich|before sync|save.backup.beforeSync: Liste der Sicherungen: Kopie, bevor Gerät und Konto zusammengeführt wurden
+31|26|vor einem Update|before an update|save.backup.beforeUpdate: Liste der Sicherungen: Kopie, bevor eine neue Spielversion den Spielstand umgestellt hat
+32|20|ohne Datum|no date|restore.noDate: Liste der Sicherungen: Zeitpunkt unbekannt (steht an der Stelle von „24.12.2026, 14:05“)
+33||{backup} · {driver}|{backup} · {driver}|restore.backup.withDriver: Liste der Sicherungen, zweite Zeile: Art der Sicherung und Fahrername [darf gleich bleiben]
+34|60|{km} km · {runs, plural, one {# Fahrt} other {# Fahrten}} · {cars, plural, one {# Auto} other {# Autos}} · {coins, plural, other {# Münzen}}|{km} km · {runs, plural, one {# run} other {# runs}} · {cars, plural, one {# car} other {# cars}} · {coins, plural, one {# coin} other {# coins}}|restore.backup.stats: Liste der Sicherungen, dritte Zeile: gefahrene Kilometer, Anzahl Fahrten (gespielte Runden), Autos, Münzen (Spielwährung)
+35|26|Sicherung laden|Load backup|restore.pick.title: Fenster: Sicherung des Spielstands auswählen, Überschrift
+36||Wähle den Stand, mit dem du weiterspielen willst. Der jetzige bleibt als Sicherung liegen.|Choose the save you want to continue with. Your current one is kept as a backup.|restore.pick.text: Fenster „Sicherung laden“. Stand = Spielstand
+37||Auf diesem Gerät liegt keine lesbare Sicherung.|There’s no readable backup on this device.|restore.pick.empty: Fenster „Sicherung laden“, leere Liste
+38||Diese Sicherung ließ sich nicht laden. Es wurde nichts verändert.|This backup couldn’t be loaded. Nothing was changed.|restore.pick.failed: Fenster „Sicherung laden“, Fehlermeldung
+39|30|Wirklich neu beginnen?|Really start over?|restore.startOver.title: Sicherheitsfrage: ganz von vorne anfangen, ohne den alten Spielstand
+40||Du startest ohne Autos, Münzen und Rekorde. Die Kopie deines alten Spielstands bleibt auf diesem Gerät liegen.|You’ll start without cars, coins, or records. The copy of your old save stays on this device.|restore.startOver.text: Sicherheitsfrage „Wirklich neu beginnen?“. Muss eindeutig sein
+41|24|Neu beginnen|Start over|restore.startOver.button: Knopf: ohne den alten Spielstand von vorne anfangen (endgültige Entscheidung)
+42||Das hat nicht geklappt: Der Gerätespeicher ist voll oder gesperrt.|That didn’t work: the device storage is full or locked.|restore.startOver.failed: Fehlermeldung nach „Neu beginnen“
+43|32|Speichern ist blockiert|Saving is blocked|restore.blocked.title: Fenster nach einem Lesefehler des Spielstands, Überschrift, und Hinweis in den Einstellungen: Der Browser erlaubt dem Spiel keinen Speicher
+44||Dein Browser erlaubt dem Spiel keinen Speicher. Du kannst fahren, aber nach dem Schließen ist alles weg. Erlaube Websitedaten für diese Seite oder verlasse den privaten Modus.|Your browser doesn’t let the game store data. You can drive, but everything is gone once you close the game. Allow site data for this page or leave private mode.|restore.blocked.text: Fenster nach einem Lesefehler des Spielstands: „Speichern ist blockiert“. Websitedaten und privater Modus: Begriffe aus den Browser-Einstellungen
+45|20|Verstanden|Got it|restore.blocked.ok: Knopf: Hinweis gelesen, Fenster schließen
+46|32|Zweites Fenster offen|Second window open|restore.window.title: Fenster nach einem Lesefehler des Spielstands, Überschrift: Das Spiel läuft zweimal gleichzeitig (Browserfenster oder Tab)
+47||Das Spiel läuft in einem anderen Fenster mit einem anderen Profil. Damit nichts überschrieben wird, speichert dieses Fenster nicht mehr.|The game is running in another window with a different profile. To keep anything from being overwritten, this window no longer saves.|restore.window.text: Fenster nach einem Lesefehler des Spielstands: „Zweites Fenster offen“. Fenster = Browserfenster oder Tab, Profil = Fahrerprofil
+48|20|Neu laden|Reload|restore.window.reload: Knopf: Seite neu laden
+49|34|Spielstand wiederhergestellt|Save restored|restore.recovered.title: Fenster nach einem Lesefehler des Spielstands, Überschrift: Eine Sicherung wurde geladen
+50||Dein letzter Spielstand war beschädigt. Du spielst jetzt mit der Sicherung vom <b>{time}</b>. Was du danach gefahren oder gekauft hast, fehlt. Die beschädigte Datei haben wir aufgehoben.|Your last save was damaged. You’re now playing with the backup from <b>{time}</b>. Anything you drove or bought after that is missing. We’ve kept the damaged file.|restore.recovered.text: Fenster nach einem Lesefehler des Spielstands: „Spielstand wiederhergestellt“. time = Datum und Uhrzeit, z. B. „24.12.2026, 14:05“
+51|32|Andere Sicherung wählen|Choose another backup|restore.recovered.other: Fenster nach einem Lesefehler des Spielstands, Knopf: Liste der Sicherungen öffnen
+52|22|Weiterspielen|Keep playing|restore.recovered.continue: Fenster nach einem Lesefehler des Spielstands, Hauptknopf: Fenster schließen und weiterspielen
+53|34|Spielstand nicht lesbar|Save can’t be read|restore.unreadable.title: Fenster nach einem Lesefehler des Spielstands, Überschrift: Datei beschädigt, noch nichts geladen
+54||Dein Spielstand auf diesem Gerät ist beschädigt. Wir haben nichts überschrieben. Bis du dich entscheidest, wird nicht gespeichert.|Your save on this device is damaged. We haven’t overwritten anything. Nothing will be saved until you decide.|restore.unreadable.text: Fenster nach einem Lesefehler des Spielstands: „Spielstand nicht lesbar“
+55|32|Sicherung laden ({count})|Load backup ({count})|restore.unreadable.load: Fenster nach einem Lesefehler des Spielstands, Knopf: Liste der Sicherungen öffnen. count = Anzahl vorhandener Sicherungen
+56|30|Mit Konto anmelden|Sign in to your account|restore.unreadable.signIn: Fenster nach einem Lesefehler des Spielstands, Knopf: Anmeldung öffnen, um den Spielstand aus dem Konto zu holen
+57|20|Spielstand|Save|restore.row.title: Einstellungen, Zeile nach einem Lesefehler: gespeicherter Fortschritt des Spiels
+58|44|Dieses Fenster speichert nicht|This window isn’t saving|restore.row.window: Einstellungen, kleine Zeile unter „Spielstand“: Das Spiel läuft in einem zweiten Browserfenster
+59|50|Nicht lesbar, es wird nicht gespeichert|Can’t be read, nothing is being saved|restore.row.unreadable: Einstellungen, kleine Zeile unter „Spielstand“
+60|50|Sicherung vom {time} geladen|Backup from {time} loaded|restore.row.recovered: Einstellungen, kleine Zeile unter „Spielstand“. time = Datum und Uhrzeit
+61|18|Strecke|Distance|achievements.category.distance: Überschrift einer Gruppe im Menü „Erfolge“: alles rund um gefahrene Strecke, Fahrten und Ausfahrten
+62|18|Können|Skill|achievements.category.skill: Überschrift einer Gruppe im Menü „Erfolge“: Fahrkönnen (knappe Manöver, Windschatten, Zeitrennen). Hauptwort, nicht das Verb
+63|18|Sammlung|Collection|achievements.category.collection: Überschrift einer Gruppe im Menü „Erfolge“: gesammelte Autos, Serien, Strecken, Duelle
+64|22|Kilometerjäger|Kilometer hunter|achievements.meters.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Kilometerjäger“ unter dem Namen. Jemand, der möglichst viele Kilometer sammelt.
+65|38|{km} km insgesamt|{km} km in total|achievements.meters.target: Erfolge: Ziel einer Stufe der Reihe „Kilometerjäger“, steht hinter „Stufe II:“ und in der Stufenliste. km = Kilometer als Zahl. Summe über alle Fahrten
+66|22|Ausdauer|Endurance|achievements.longest.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Ausdauer“ unter dem Namen. Langes Durchhalten in einer Fahrt.
+67|38|{km} km in einer Fahrt|{km} km in one run|achievements.longest.target: Erfolge: Ziel einer Stufe der Reihe „Ausdauer“, steht hinter „Stufe II:“ und in der Stufenliste. km = Kilometer als Zahl. Ohne Unterbrechung in einer einzigen Fahrt
+68|22|Am Start|On the grid|achievements.runs.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Am Start“ unter dem Namen. Gemeint: immer wieder an den Start gehen, viele Fahrten machen.
+69|38|{count, plural, one {# Runde} other {# Runden}}|{count, plural, one {# run} other {# runs}}|achievements.runs.target: Erfolge: Ziel einer Stufe der Reihe „Am Start“, steht hinter „Stufe II:“ und in der Stufenliste. „Runde“ = eine gespielte Fahrt, keine Runde auf einer Rennstrecke
+70|22|Abzweigung|Next exit|achievements.exits.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Abzweigung“ unter dem Namen. Autobahn-Abzweigung, dreht sich um Ausfahrten.
+71|38|{count, plural, one {# Ausfahrt passiert} other {# Ausfahrten passiert}}|{count, plural, one {# exit passed} other {# exits passed}}|achievements.exits.target: Erfolge: Ziel einer Stufe der Reihe „Abzweigung“, steht hinter „Stufe II:“ und in der Stufenliste. „Ausfahrt“ = Autobahnausfahrt, an der man vorbeifährt
+72|22|Gegen den Strom|Against the flow|achievements.wrongway.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Gegen den Strom“ unter dem Namen. Redewendung, passt zum Fahren in falscher Richtung (Modus Geisterfahrer).
+73|38|{km} km als Geisterfahrer|{km} km going the wrong way|achievements.wrongway.target: Erfolge: Ziel einer Stufe der Reihe „Gegen den Strom“, steht hinter „Stufe II:“ und in der Stufenliste. km = Kilometer als Zahl. „Geisterfahrer“ = Fahren entgegen der Fahrtrichtung (Spielmodus), kein Gespenst
+74|22|Millimeterarbeit|Millimeter precision|achievements.close.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Millimeterarbeit“ unter dem Namen. Redewendung: äußerst genau vorbeifahren.
+75|38|{count, plural, one {# sehr knappes Manöver} other {# sehr knappe Manöver}}|{count, plural, one {# razor-close pass} other {# razor-close passes}}|achievements.close.target: Erfolge: Ziel einer Stufe der Reihe „Millimeterarbeit“, steht hinter „Stufe II:“ und in der Stufenliste. Vorbeifahren mit ganz wenig Abstand
+76|22|Sogwirkung|Slipstreamer|achievements.draft.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Sogwirkung“ unter dem Namen. Sog hinter einem Auto (Windschatten).
+77|38|{count, plural, one {# Windschatten-Schub} other {# Windschatten-Schübe}}|{count, plural, one {# slipstream boost} other {# slipstream boosts}}|achievements.draft.target: Erfolge: Ziel einer Stufe der Reihe „Sogwirkung“, steht hinter „Stufe II:“ und in der Stufenliste. Schub = kurzer Geschwindigkeitsschub nach dem Fahren im Windschatten
+78|22|Baustellenprofi|Roadworks pro|achievements.works.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Baustellenprofi“ unter dem Namen. Fährt sicher durch Baustellen.
+79|38|{count, plural, one {# Baustelle ohne Kontakt} other {# Baustellen ohne Kontakt}}|{count, plural, one {# roadworks zone without contact} other {# roadworks zones without contact}}|achievements.works.target: Erfolge: Ziel einer Stufe der Reihe „Baustellenprofi“, steht hinter „Stufe II:“ und in der Stufenliste. Baustelle auf der Autobahn, ohne etwas zu berühren
+80|22|Schnelle Spur|Fast lane|achievements.best.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Schnelle Spur“ unter dem Namen. Die linke, schnelle Spur der Autobahn; Reihe für hohe Punktzahlen.
+81|38|{count, plural, one {# Punkt in einer Fahrt} other {# Punkte in einer Fahrt}}|{count, plural, one {# point in one run} other {# points in one run}}|achievements.best.target: Erfolge: Ziel einer Stufe der Reihe „Schnelle Spur“, steht hinter „Stufe II:“ und in der Stufenliste. Punktzahl einer einzigen Fahrt
+82|22|Zielsicher|On target|achievements.gates.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Zielsicher“ unter dem Namen. Trifft jedes Tor im Zeitrennen.
+83|38|{count, plural, one {# Tor im Zeitrennen} other {# Tore im Zeitrennen}}|{count, plural, one {# gate in time trials} other {# gates in time trials}}|achievements.gates.target: Erfolge: Ziel einer Stufe der Reihe „Zielsicher“, steht hinter „Stufe II:“ und in der Stufenliste. „Tor“ = Durchfahrts-Tor (Checkpoint), kein Fussballtor
+84|22|Auf die Sekunde|Down to the second|achievements.finishes.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Auf die Sekunde“ unter dem Namen. Redewendung: genau rechtzeitig. Reihe für beendete Zeitrennen.
+85|38|{count, plural, one {# Zeitrennen im Ziel} other {# Zeitrennen im Ziel}}|{count, plural, one {# time trial finished} other {# time trials finished}}|achievements.finishes.target: Erfolge: Ziel einer Stufe der Reihe „Auf die Sekunde“, steht hinter „Stufe II:“ und in der Stufenliste. Zeitrennen (Spielmodus gegen die Uhr) rechtzeitig beendet
+86|22|Persönliche Bestform|Peak form|achievements.pbs.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Persönliche Bestform“ unter dem Namen. Reihe für verbesserte eigene Bestzeiten.
+87|38|{count, plural, one {# eigene Bestzeit verbessert} other {# eigene Bestzeiten verbessert}}|{count, plural, one {# personal best beaten} other {# personal bests beaten}}|achievements.pbs.target: Erfolge: Ziel einer Stufe der Reihe „Persönliche Bestform“, steht hinter „Stufe II:“ und in der Stufenliste. Eigener Rekord im Zeitrennen unterboten
+88|22|Meine Sammlung|My collection|achievements.cars.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Meine Sammlung“ unter dem Namen. Reihe für Autos im eigenen Besitz.
+89|38|{count, plural, one {# Auto im Besitz} other {# Autos im Besitz}}|{count, plural, one {# car owned} other {# cars owned}}|achievements.cars.target: Erfolge: Ziel einer Stufe der Reihe „Meine Sammlung“, steht hinter „Stufe II:“ und in der Stufenliste. Autos, die dem Spieler gehören
+90|22|Vielseitig|Versatile|achievements.driven.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Vielseitig“ unter dem Namen. Fährt viele verschiedene Autos.
+91|38|{count, plural, one {# verschiedenes Auto gefahren} other {# verschiedene Autos gefahren}}|{count, plural, one {# different car driven} other {# different cars driven}}|achievements.driven.target: Erfolge: Ziel einer Stufe der Reihe „Vielseitig“, steht hinter „Stufe II:“ und in der Stufenliste. Eigene Autos, mit denen man mindestens einmal gefahren ist
+92|22|Lieblingsauto|Favorite car|achievements.favorite.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Lieblingsauto“ unter dem Namen. Reihe für viele Kilometer mit demselben Auto.
+93|38|{km} km mit einem Auto|{km} km with one car|achievements.favorite.target: Erfolge: Ziel einer Stufe der Reihe „Lieblingsauto“, steht hinter „Stufe II:“ und in der Stufenliste. km = Kilometer als Zahl. Alle mit demselben Auto gefahren
+94|22|Meisterstück|Masterpiece|achievements.master.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Meisterstück“ unter dem Namen. Reihe für Autos, die die höchste Meisterschaftsstufe haben.
+95|38|{count, plural, one {# Auto auf Stufe 10} other {# Autos auf Stufe 10}}|{count, plural, one {# car at mastery level 10} other {# cars at mastery level 10}}|achievements.master.target: Erfolge: Ziel einer Stufe der Reihe „Meisterstück“, steht hinter „Stufe II:“ und in der Stufenliste. Stufe 10 = höchste Meisterschaftsstufe eines Autos
+96|22|Seriensieger|Streak keeper|achievements.streak.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Seriensieger“ unter dem Namen. Reihe für Tage hintereinander mit abgeholter Tagesbelohnung.
+97|38|{count, plural, one {# Tag in Folge} other {# Tage in Folge}}|{count, plural, one {# day in a row} other {# days in a row}}|achievements.streak.target: Erfolge: Ziel einer Stufe der Reihe „Seriensieger“, steht hinter „Stufe II:“ und in der Stufenliste. Tagesbelohnung an so vielen Tagen hintereinander abgeholt
+98|22|Dranbleiben|Keep at it|achievements.quests.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Dranbleiben“ unter dem Namen. Aufforderung/Haltung: nicht nachlassen. Reihe für Tagesaufgaben.
+99|38|{count, plural, one {# abgeholte Tagesaufgabe} other {# abgeholte Tagesaufgaben}}|{count, plural, one {# daily task claimed} other {# daily tasks claimed}}|achievements.quests.target: Erfolge: Ziel einer Stufe der Reihe „Dranbleiben“, steht hinter „Stufe II:“ und in der Stufenliste. Tagesaufgaben, deren Belohnung abgeholt wurde
+100|22|Entdecker|Explorer|achievements.worlds.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Entdecker“ unter dem Namen. Reihe für verschiedene Strecken (Welten).
+101|38|{count, plural, one {# Strecke mit 5 km} other {# Strecken mit 5 km}}|{count, plural, one {5 km on # route} other {5 km each on # routes}}|achievements.worlds.target: Erfolge: Ziel einer Stufe der Reihe „Entdecker“, steht hinter „Stufe II:“ und in der Stufenliste. Auf so vielen verschiedenen Strecken (Autobahn, Alpenpass …) je mindestens 5 km gefahren
+102|22|Spurensuche|On the trail|achievements.ghost.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Spurensuche“ unter dem Namen. Reihe für Rennen gegen den Geist eines Freundes: man folgt seiner Spur.
+103|38|{count, plural, one {# beendetes Geisterrennen} other {# beendete Geisterrennen}}|{count, plural, one {# ghost race finished} other {# ghost races finished}}|achievements.ghost.target: Erfolge: Ziel einer Stufe der Reihe „Spurensuche“, steht hinter „Stufe II:“ und in der Stufenliste. „Geist“ = aufgezeichnete Fahrt eines Freundes, gegen die man fährt. Nicht der Modus Geisterfahrer
+104|22|Zweikampf|Head-to-head|achievements.duel.name: Name einer Erfolgsreihe (Liste „Erfolge“, Abzeichen im Profil, Ergebnis) und zugleich Profiltitel des Fahrers auf Stufe V, z. B. „Zweikampf“ unter dem Namen. Reihe für Duelle 1 gegen 1.
+105|38|{count, plural, one {# beendetes 1v1-Duell} other {# beendete 1v1-Duelle}}|{count, plural, one {# 1v1 duel finished} other {# 1v1 duels finished}}|achievements.duel.target: Erfolge: Ziel einer Stufe der Reihe „Zweikampf“, steht hinter „Stufe II:“ und in der Stufenliste. 1v1 = eins gegen eins gegen einen anderen Spieler
+106||{count, plural, one {Erfolg: {list}} other {Erfolge: {list}}}|{count, plural, one {Achievement: {list}} other {Achievements: {list}}}|achievements.result.list: Ergebnis nach einer Fahrt und Einblendung: neu erreichte Erfolge. count = Anzahl, list = fertige Aufzählung, z. B. „Kilometerjäger II, Am Start V (Titel)“
+107||{name} {tier}|{name} {tier}|achievements.result.item: Ein erreichter Erfolg in der Aufzählung: name = Name der Reihe, tier = Stufe als römische Zahl I bis IV [darf gleich bleiben]
+108||{name} {tier} (Titel)|{name} {tier} (title)|achievements.result.itemTitle: Wie zuvor, letzte Stufe V: dazu gibt es einen Profiltitel für den Fahrer („Titel“ = Beiname unter dem Namen, nicht Überschrift)
+109|16|Erste Meter|First meters|mastery.badge.first: Name eines Abzeichens im Fahrerprofil (Meisterschaft Stufe 2 mit einem Auto): die ersten gefahrenen Meter
+110|16|Profi|Pro|mastery.badge.pro: Name eines Abzeichens im Fahrerprofil (Meisterschaft Stufe 7 mit einem Auto)
+111|34|Abzeichen „{name}“|“{name}” badge|mastery.reward.badge: Belohnung einer Meisterschaftsstufe (Garage, Freischaltung, Ergebnis). name = Name des Abzeichens. Anführungszeichen wie in der Sprache üblich
+112|40|Titel „{title}“|“{title}” title|mastery.reward.title: Belohnung einer Meisterschaftsstufe: Beiname fürs Fahrerprofil. title = z. B. „Supra-Fahrer“
+113|34|Profilrahmen „Stahl“|“Steel” profile frame|mastery.reward.frameSteel: Belohnung einer Meisterschaftsstufe: Rahmen um das Profilbild. „Stahl“ genauso übersetzen wie cosmetics.frame.stahl
+114|34|Profilrahmen „Meistergold“|“Mastery gold” profile frame|mastery.reward.frameGold: Belohnung einer Meisterschaftsstufe: Rahmen um das Profilbild. „Meistergold“ genauso übersetzen wie cosmetics.frame.meistergold
+115|34|Banner „Apex“|“Apex” banner|mastery.reward.bannerApex: Belohnung einer Meisterschaftsstufe: Hintergrundbild fürs Profil. „Apex“ genauso wie cosmetics.banner.apex
+116|34|Lack „Graphit Satin“|“Graphite satin” paint|mastery.reward.paintGraphite: Belohnung einer Meisterschaftsstufe: Autolack, dunkelgrau und seidenmatt. „Graphit Satin“ genauso übersetzen wie optic.masteryPaint.graphite
+117|34|Exklusiver Meisterlack|Exclusive mastery paint|mastery.reward.paintMaster: Belohnung der höchsten Meisterschaftsstufe 10: besonderer Autolack, den es nur dort gibt
+118||Meisterschaft {car}: Stufe {level} · {reward}|{car} mastery: level {level} · {reward}|mastery.result.levelUp: Ergebnis nach einer Fahrt: neue Meisterschaftsstufe mit einem Auto. car = Modellname, level = Stufe 2 bis 10, reward = Belohnung, z. B. „Abzeichen „Erste Meter““
+119|28|{car}-Fahrer|{car} driver|titles.car.driver: Titel (Beiname) im Fahrerprofil für viele Kilometer mit einem Auto. car = Modellname, z. B. „Supra-Fahrer“. Bitte geschlechtsneutral, wenn die Sprache es leicht erlaubt
+120|28|{car}-Experte|{car} expert|titles.car.expert: Wie zuvor, höhere Stufe: Experte für dieses Auto. car = Modellname
+121|16|Battle Pass|Battle Pass|titles.source.pass: Profil, Titelauswahl: klein unter dem Titel, woher er stammt. Name der Saisonbelohnungen, „Battle Pass“ bleibt meist [darf gleich bleiben]
+122|16|Meisterschaft|Mastery|titles.source.mastery: Profil, Titelauswahl: klein unter dem Titel, woher er stammt: aus der Meisterschaft mit einem Auto (Stufen durch gefahrene Kilometer)
+123|16|Erfolg|Achievement|titles.source.achievement: Profil, Titelauswahl: klein unter dem Titel, woher er stammt: aus einem Erfolg (Achievement)
+124||OK|OK|common.ok: Bestätigen, überall
+125|14|Weiter|Next|common.next: Knopf: nächster Schritt / fortfahren
+126|14|Zurück|Back|common.back: Knopf und aria-label: eine Ebene zurück
+127|14|Schließen|Close|common.close: Knopf und aria-label: Fenster schließen
+128|16|Abbrechen|Cancel|common.cancel: Knopf: Vorgang abbrechen, nichts passiert
+129|16|Bestätigen|Confirm|common.confirm: Knopf: Entscheidung bestätigen
+130|14|Speichern|Save|common.save: Knopf
+131|14|Löschen|Delete|common.delete: Knopf: endgültig entfernen
+132|14|Später|Later|common.later: Knopf: jetzt nicht, Meldung kommt wieder
+133|20|Erneut versuchen|Try again|common.retry: Knopf nach einem Fehler
+134|10|Ja|Yes|common.yes: Antwortknopf
+135|10|Nein|No|common.no: Antwortknopf
+136|10|Gratis|Free|common.free: Preis: kostet nichts
+137|14|Gesperrt|Locked|common.locked: Zustand: noch nicht freigeschaltet
+138|14|Im Besitz|Owned|common.owned: Zustand: gehört dem Spieler schon
+139|18|Lädt …|Loading…|common.loading: Statuszeile während des Ladens
+140||Hinweis|Notice|common.notice: Name eines Fensters ohne Überschrift (aria-label)
+141||Gerade keine Verbindung.|No connection right now.|common.error.offline: Meldung: Netz oder Server nicht erreichbar
+142||Das hat nicht geklappt. Versuch es später noch einmal.|That didn’t work. Try again later.|common.error.unknown: Rückmeldung bei unbekannter Servermeldung
+143|12|Münzen|Coins|common.currency.coins: Name der Spielwährung, allein stehend (Überschrift, Etikett)
+144|12|Diamanten|Diamonds|common.currency.diamonds: Name der zweiten Währung, allein stehend
+145|10|Nitro|Nitro|common.currency.nitro: Nitro-Vorrat, allein stehend. Bleibt in fast allen Sprachen Nitro
+146||{count, plural, one {# Münze} other {# Münzen}}|{count, plural, one {# coin} other {# coins}}|common.amount.coins: Betrag mit Währung
+147||{count, plural, one {# Diamant} other {# Diamanten}}|{count, plural, one {# diamond} other {# diamonds}}|common.amount.diamonds: Betrag mit Währung
+148||{count, plural, one {# Nitro} other {# Nitro}}|{count, plural, one {# nitro} other {# nitro}}|common.amount.nitro: Anzahl Nitro-Kanister
+149||{n} XP|{n} XP|common.amount.xp: Erfahrungspunkte im Battle Pass; XP bleibt
+150||{count, plural, one {# Punkt} other {# Punkte}}|{count, plural, one {# point} other {# points}}|common.amount.points: Punktzahl einer Fahrt
+151|14|{n} Pkt.|{n} pts|common.amount.pointsShort: Punktzahl, Kurzform in Tabellen
+152|10|{n} km|{n} km|common.unit.km: Strecke; Zahl ist fertig formatiert. Einheit nur in der eigenen Schrift schreiben, nie umrechnen
+153|10|{n} m|{n} m|common.unit.m: Strecke in Metern
+154|10|{n} km/h|{n} km/h|common.unit.kmh: Geschwindigkeit, nie umrechnen
+155|8|{n} s|{n} s|common.unit.seconds: Sekunden, Kurzform
+156|12|{count, plural, one {# Tag} other {# Tage}}|{count, plural, one {# day} other {# days}}|common.time.days: Restzeit
+157|10|{count, plural, other {# Std.}}|{count, plural, one {# h} other {# h}}|common.time.hours: Restzeit, Kurzform Stunden
+158|10|{count, plural, other {# Min.}}|{count, plural, one {# min} other {# min}}|common.time.minutes: Restzeit, Kurzform Minuten
+159|10|{count, plural, other {# Sek.}}|{count, plural, one {# s} other {# s}}|common.time.seconds: Restzeit, Kurzform Sekunden
+160|18|{d, plural, one {# Tag} other {# Tage}} {h} Std.|{d, plural, one {# day} other {# days}} {h} h|common.time.daysHours: Restzeit: Tage und Stunden
+161|16|{h} Std. {m} Min.|{h} h {m} min|common.time.hoursMinutes: Restzeit: Stunden und Minuten
+162|12|Standard|Standard|cosmetics.rarity.standard: Seltenheit eines Banners oder Rahmens (1 von 4, gewöhnlich)
+163|12|Selten|Rare|cosmetics.rarity.rare: Seltenheit eines Banners oder Rahmens (2 von 4)
+164|12|Episch|Epic|cosmetics.rarity.epic: Seltenheit eines Banners oder Rahmens (3 von 4)
+165|12|Legendär|Legendary|cosmetics.rarity.legendary: Seltenheit eines Banners oder Rahmens (4 von 4, höchste)
+166|22|Asphalt|Asphalt|cosmetics.banner.asphalt: Name eines Banners (Hintergrund der Fahrerkarte): Straßenbelag
+167|22|Leitplanke|Guardrail|cosmetics.banner.leitplanke: Name eines Banners (Hintergrund der Fahrerkarte): Schutzplanke am Rand der Autobahn
+168|22|Mittelstreifen|Median|cosmetics.banner.mittelstreifen: Name eines Banners (Hintergrund der Fahrerkarte): Grünstreifen bzw. Linie in der Mitte der Autobahn
+169|22|Nachtfahrt|Night drive|cosmetics.banner.nachtfahrt: Name eines Banners (Hintergrund der Fahrerkarte): Fahrt durch die Nacht
+170|22|Blaulicht|Police lights|cosmetics.banner.blaulicht: Name eines Banners (Hintergrund der Fahrerkarte): Lichter der Polizei; gibt es fürs Abhängen der Polizei
+171|22|Rettungsgasse|Emergency corridor|cosmetics.banner.rettungsgasse: Name eines Banners (Hintergrund der Fahrerkarte): freie Gasse für Rettungswagen im Stau
+172|22|Multiplikator|Multiplier|cosmetics.banner.multiplikator: Name eines Banners (Hintergrund der Fahrerkarte): Punkte-Multiplikator
+173|22|Tunnelblick|Tunnel vision|cosmetics.banner.tunnelblick: Name eines Banners (Hintergrund der Fahrerkarte): Wortspiel: Tunnelblick bei hohem Tempo
+174|22|Carbon Red|Carbon Red|cosmetics.banner.carbonred: Name eines Banners (Hintergrund der Fahrerkarte): Farbname, bleibt [darf gleich bleiben]
+175|22|Duellant|Duelist|cosmetics.banner.duellant: Name eines Banners (Hintergrund der Fahrerkarte): gibt es für 1v1-Siege
+176|22|Phantom|Phantom|cosmetics.banner.phantom: Name eines Banners (Hintergrund der Fahrerkarte): jemand, den die Polizei nie erwischt [darf gleich bleiben]
+177|22|Eventjäger|Event hunter|cosmetics.banner.eventjaeger: Name eines Banners (Hintergrund der Fahrerkarte): gibt es für viele geschaffte Ereignisse
+178|22|Overdose|Overdose|cosmetics.banner.overdose: Name eines Banners (Hintergrund der Fahrerkarte): aus dem Spielnamen „Highway Overdose“, bleibt [darf gleich bleiben]
+179|22|Rote Linie|Redline|cosmetics.banner.rotelinie: Name eines Banners (Hintergrund der Fahrerkarte): roter Bereich des Drehzahlmessers
+180|22|Champion|Champion|cosmetics.banner.champion: Name eines Banners (Hintergrund der Fahrerkarte): gibt es für 50 Siege [darf gleich bleiben]
+181|22|Midnight|Midnight|cosmetics.banner.midnight: Name eines Banners (Hintergrund der Fahrerkarte): Eigenname, bleibt [darf gleich bleiben]
+182|22|Silberpfeil|Silver arrow|cosmetics.banner.silberpfeil: Name eines Banners (Hintergrund der Fahrerkarte): legendäre silberne Rennwagen (Silver Arrow)
+183|22|Skyline bei Nacht|Skyline at night|cosmetics.banner.skyline: Name eines Banners (Hintergrund der Fahrerkarte): Stadtsilhouette bei Nacht
+184|22|Vollmond über der Stadt|Full moon over the city|cosmetics.banner.foerderturm: Name eines Banners (Hintergrund der Fahrerkarte): Bild: Vollmond über einer Stadt
+185|22|Feuerschein|Fire glow|cosmetics.banner.kokerei: Name eines Banners (Hintergrund der Fahrerkarte): Bild: Feuerschein am Nachthimmel
+186|22|Apex|Apex|cosmetics.banner.apex: Name eines Banners (Hintergrund der Fahrerkarte): Scheitelpunkt einer Kurve, Fachwort, bleibt [darf gleich bleiben]
+187|22|Schlicht|Plain|cosmetics.frame.schlicht: Name eines Profilrahmens (um das Profilbild): einfacher Rahmen ohne Verzierung
+188|22|Silberrand|Silver edge|cosmetics.frame.silberrand: Name eines Profilrahmens (um das Profilbild): silberner Rand
+189|22|Chrom|Chrome|cosmetics.frame.chrom: Name eines Profilrahmens (um das Profilbild): Chrom, glänzendes Metall
+190|22|Warnblinker|Hazard lights|cosmetics.frame.warnblinker: Name eines Profilrahmens (um das Profilbild): blinkende Warnlichter am Auto
+191|22|Sirene|Siren|cosmetics.frame.sirene: Name eines Profilrahmens (um das Profilbild): Polizeisirene
+192|22|Racing Red|Racing Red|cosmetics.frame.racingred: Name eines Profilrahmens (um das Profilbild): Name des Rots im Logo, bleibt [darf gleich bleiben]
+193|22|Doppelstreifen|Twin stripes|cosmetics.frame.doppelstreifen: Name eines Profilrahmens (um das Profilbild): zwei Rennstreifen
+194|22|Gischt|Road spray|cosmetics.frame.gischt: Name eines Profilrahmens (um das Profilbild): aufspritzendes Regenwasser hinter Autos; gibt es für Fahrten im Unwetter
+195|22|Platin|Platinum|cosmetics.frame.platin: Name eines Profilrahmens (um das Profilbild): Edelmetall
+196|22|Krone|Crown|cosmetics.frame.krone: Name eines Profilrahmens (um das Profilbild): gibt es für 25 Siege
+197|22|Code Black|Code Black|cosmetics.frame.codeblack: Name eines Profilrahmens (um das Profilbild): Eigenname, bleibt [darf gleich bleiben]
+198|22|Laternenlicht|Lantern light|cosmetics.frame.grubenlampe: Name eines Profilrahmens (um das Profilbild): warmes Licht einer Laterne
+199|22|Midnight Run|Midnight Run|cosmetics.frame.ruhrnights: Name eines Profilrahmens (um das Profilbild): Eigenname der Saison, bleibt [darf gleich bleiben]
+200|22|Glut|Embers|cosmetics.frame.hochofen: Name eines Profilrahmens (um das Profilbild): glühendes Metall
+201|22|Goldrausch|Gold rush|cosmetics.frame.goldzeche: Name eines Profilrahmens (um das Profilbild): goldener Rahmen; Goldrausch = Goldfieber, Jagd nach Gold
+202|22|Stahl|Steel|cosmetics.frame.stahl: Name eines Profilrahmens (um das Profilbild): Metall
+203|22|Meistergold|Mastery gold|cosmetics.frame.meistergold: Name eines Profilrahmens (um das Profilbild): Gold für Meisterschaft mit einem Auto
+204|26|Von Anfang an|From the start|cosmetics.cond.start: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: hat jeder
+205|26|{km} km gesamt|{km} km in total|cosmetics.cond.km: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: so viele Kilometer insgesamt gefahren
+206|26|Rekord {points}|Record {points}|cosmetics.cond.score: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: beste Punktzahl einer Fahrt
+207|28|{count}× Polizei abgehängt|Escape the police {count}×|cosmetics.cond.escapes: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: so oft der Polizei entkommen
+208|28|Multiplikator-Rekord ×{n}|Multiplier record ×{n}|cosmetics.cond.multiplier: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: höchster erreichter Punkte-Multiplikator
+209|26|{count, plural, one {# 1v1-Sieg} other {# 1v1-Siege}}|{count, plural, one {# 1v1 win} other {# 1v1 wins}}|cosmetics.cond.wins: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: gewonnene Duelle gegen andere Spieler; „1v1“ bleibt
+210|28|{count, plural, one {# Event abgeschlossen} other {# Events abgeschlossen}}|{count, plural, one {# event completed} other {# events completed}}|cosmetics.cond.events: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: geschaffte Ereignisse auf der Strecke
+211|30|{count}× Rettungsgasse gebildet|Form an emergency corridor {count}×|cosmetics.cond.rescueLane: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: so oft Platz für den Rettungswagen gemacht
+212|30|{count}× Unwetter überstanden|Survive a storm {count}×|cosmetics.cond.storm: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: so oft ein Ereignis mit starkem Regen geschafft
+213|28|Nur über Geschenkcode|Gift code only|cosmetics.cond.giftCode: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: gibt es nur mit einem Code
+214|28|Battle Pass Saison {n}|Battle Pass season {n}|cosmetics.cond.pass: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: gab es im Battle Pass dieser Saison
+215|40|Meisterschaft Stufe {n} mit einem Auto|Mastery level {n} with one car|cosmetics.cond.mastery: Bedingung unter einem gesperrten Banner oder Rahmen, sehr klein: Meisterschaft = Erfahrung mit einem bestimmten Auto, eigene Stufen
+216||Rundenergebnis|Run result|crash.aria.result: Vorlesetext: Name der Ergebnisansicht nach einer Fahrt. Runde = eine Fahrt
+217|16|Punkte|Points|crash.points.label: Ergebnisansicht: Wort unter der großen Punktzahl und Überschrift in den Rundendetails
+218|18|Punkte gesamt|Total points|crash.points.total: Ergebnisansicht: Wort unter der großen Punktzahl am Ende der Fahrt
+219|14|Distanz|Distance|crash.stat.distance: Ergebnisansicht, kleines Etikett: gefahrene Strecke (darunter z. B. 3,4 km)
+220|14|Rekord|Record|crash.stat.record: Ergebnisansicht, kleines Etikett: bisher beste Punktzahl
+221|16|Neuer Rekord|New record|crash.stat.newRecord: Ergebnisansicht, kleines Etikett: Rekord in dieser Fahrt gebrochen
+222|18|Bestenliste|Leaderboard|crash.leaderboard.title: Ergebnisansicht: Online-Rangliste (Punktzahl, die dort zählt)
+223|26|Bis zur Rettung|Before the rescue|crash.leaderboard.untilRescue: Ergebnisansicht, unter „Bestenliste“: es zählt nur die Fahrt, bevor ein Extraleben oder Werbevideo den Spieler gerettet hat
+224||Gewertet wird die Fahrt bis zur Rettung bei {distance}. Die Punkte danach zählen nur zum Rundenergebnis.|For the leaderboard, your run counts up to the rescue at {distance}. Points after that only count toward your run result.|crash.leaderboard.explain: Rundendetails, Erklärung zur Bestenliste. distance = Strecke mit Einheit, z. B. 3,4 km. Rettung = Weiterfahren nach einem Unfall
+225|22|Belohnungen|Rewards|crash.rewards.title: Ergebnisansicht: Überschrift über Münzen, XP und Diamanten der Fahrt
+226|12|{count, plural, one {Diamant} other {Diamanten}}|{count, plural, one {Diamond} other {Diamonds}}|crash.rewards.diamonds: Wort unter einer großen Diamantzahl: Ergebnisansicht (gefundene Diamanten) und Kauffenster im Shop (Größe des Pakets, z. B. 550). Die Zahl steht getrennt darüber und gehört nicht in den Text, count bestimmt nur die Mehrzahlform
+227|20|Aufgaben|Tasks|crash.tasks.title: Rundendetails: Überschrift über erledigten Aufgaben (Missionen)
+228|24|Münzen verdoppeln|Double coins|crash.double.action: Ergebnisansicht, Knopf: Werbevideo ansehen und die Münzen der Fahrt doppelt bekommen
+229|12|Video|Video|crash.double.badge: Ergebnisansicht, kleines Etikett im selben Knopf: dafür läuft ein Werbevideo
+230|24|Münzen verdoppelt|Coins doubled|crash.double.done: Derselbe Knopf nach dem Video: erledigt
+231|22|Kein Video – nochmal|No video – try again|crash.double.noVideo: Kleines Etikett im selben Knopf: kein Werbevideo oder abgebrochen, erneut tippen
+232|28|Mit Video verdoppelt|Doubled with video|crash.double.row: Rundendetails, Zeile in der Münzliste: zusätzliche Münzen aus der Verdopplung
+233|24|Rundendetails|Run details|crash.details.title: Ergebnisansicht: Knopf und Titel des Fensters mit der Aufstellung der Fahrt
+234||Rundendetails schließen|Close run details|crash.details.close: Vorlesetext des Schließen-Knopfs
+235|28|Zurück ins Rennen?|Get back in the race?|crash.heart.title: Nach einem Unfall mit Extraleben (Herz): Frage, ob es eingesetzt werden soll
+236||Fahre mit {points, plural, other {# Punkten}} weiter. {note}|Keep driving with {points, plural, one {# point} other {# points}}. {note}|crash.heart.text: Text darunter. points = bisherige Punktzahl, note = ganzer Satz zur Bestenliste. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen.
+237|26|Extraleben einsetzen|Use extra life|crash.heart.use: Hauptknopf: Extraleben (Herz) verbrauchen und weiterfahren
+238||Beim Beenden verfällt dein Extraleben.|If you end the run, you lose your extra life.|crash.heart.warning: Kleiner Hinweis unter den Knöpfen: wer die Runde beendet, verliert das Herz
+239|24|Weiterfahren?|Keep driving?|crash.video.title: Nach einem Unfall: Frage, ob man für ein Werbevideo weiterfahren will
+240||Sieh dir ein Werbevideo vollständig an und fahre mit <strong>{points, plural, other {# Punkten}}</strong> weiter.|Watch a video ad to the end and keep driving with <strong>{points, plural, one {# point} other {# points}}</strong>.|crash.video.text: Text darunter. points = bisherige Punktzahl. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen.
+241||Werbung ansehen und weiterfahren|Watch ad and keep driving|crash.video.aria: Vorlesetext des Hauptknopfs
+242|14|WERBUNG|AD|crash.video.badge: Kleine Kennzeichnung im Hauptknopf (Pflichtangabe: es ist Werbung). GROSSBUCHSTABEN, wo die Schrift das kennt
+243|32|Video ansehen & weiterfahren|Watch video & keep driving|crash.video.action: Hauptknopf: Werbevideo ansehen, danach geht die Fahrt weiter
+244|40|Keine Belohnung, Fahrt wird gewertet|No reward, your run still counts|crash.video.noReward: Im selben Knopf für kurze Zeit: Video nicht fertig angesehen, die Fahrt endet und zählt
+245|24|Runde beenden|End run|crash.action.finish: Zweiter Knopf: nicht weiterfahren, Fahrt abrechnen
+246|28|LIEFERUNG EINGETROFFEN|DELIVERY ARRIVED|delivery.intro.arrived: Szene „Belohnung wird geliefert“: Geschenke aus Codes, dargestellt als Lieferung in eine nächtliche Garage. Grosser Titel zu Beginn. GROSSBUCHSTABEN, wo die Schrift das kennt
+247|32|{count, plural, one {# BELOHNUNG ERHALTEN} other {# BELOHNUNGEN ERHALTEN}}|{count, plural, one {# REWARD RECEIVED} other {# REWARDS RECEIVED}}|delivery.cards.received: Szene „Belohnung wird geliefert“: Geschenke aus Codes, dargestellt als Lieferung in eine nächtliche Garage. Überschrift über verdeckten Karten. count = Zahl der Karten. GROSSBUCHSTABEN, wo die Schrift das kennt
+248|34|ZUM AUFDECKEN TIPPEN|TAP TO REVEAL|delivery.cards.tapToReveal: Hinweis unter den verdeckten Karten: auf eine Karte tippen dreht sie um. GROSSBUCHSTABEN, wo die Schrift das kennt
+249|24|{done}/{total} AUFGEDECKT|{done}/{total} REVEALED|delivery.cards.progress: Unter den Karten: so viele sind schon umgedreht. GROSSBUCHSTABEN, wo die Schrift das kennt
+250|22|Alle aufdecken|Reveal all|delivery.cards.revealAll: Knopf: alle übrigen Karten umdrehen
+251||Belohnung {n} aufdecken|Reveal reward {n}|delivery.cards.revealOne: Vorgelesen (aria-label) für eine verdeckte Karte. n = Nummer der Karte
+252|16|Überspringen|Skip|delivery.skip: Knopf: Szene überspringen, direkt zur Übersicht
+253|12|Standard|Standard|delivery.tier.standard: Seltenheit/Rang einer gelieferten Belohnung, niedrigste von vier Stufen: Standard, Sport, Elite, Legendär [darf gleich bleiben]
+254|12|Sport|Sport|delivery.tier.sport: Rang einer gelieferten Belohnung, zweite von vier Stufen [darf gleich bleiben]
+255|12|Elite|Elite|delivery.tier.elite: Rang einer gelieferten Belohnung, dritte von vier Stufen [darf gleich bleiben]
+256|12|Legendär|Legendary|delivery.tier.legendary: Rang einer gelieferten Belohnung, höchste von vier Stufen
+257|16|FAHRZEUG|VEHICLE|delivery.category.vehicle: Kopfzeile der umgedrehten Karte: Art der Belohnung. GROSSBUCHSTABEN, wo die Schrift das kennt
+258|20|NEUES FAHRZEUG|NEW VEHICLE|delivery.category.newVehicle: Kopfzeile über Marke und Modell des gelieferten Autos. GROSSBUCHSTABEN, wo die Schrift das kennt
+259|16|MÜNZEN|COINS|delivery.category.coins: Kopfzeile der umgedrehten Karte: Spielwährung Münzen. GROSSBUCHSTABEN, wo die Schrift das kennt

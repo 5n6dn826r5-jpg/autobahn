@@ -1,0 +1,260 @@
+1562|Premium Pass şu anda mağazada yok.
+1563|Satın alma henüz onaylanamadı. Oyunu bir sonraki açışında tekrar kontrol edilecek.
+1564|Olmadı. Hiçbir işlem yapılmadı.
+1565|Elmaslarını dönüştür
+1566|Web mağazası
+1567|Uygulama mağazası
+1568|Boost
+1569|Tüm araçlar için ortak stok
+1570|Sezon {no}
+1571|Ücretsiz
+1572|Ücretsiz: {coins, plural, one {# jeton} other {# jeton}} + {nitro} nitro
+1573|Video izle · bugün {left}× kaldı
+1574|Bugünlük bitti – yarın yine gel
+1575|Çift Battle Pass XP
+1576|Sonraki sürüşün için aktif
+1577|Sonraki sürüş için · bugün {left}× kaldı
+1578|Günlük şans çarkı
+1579|Jeton, nitro veya XP boostu kazan
+1580|Bugün çevrildi – yarın yine gel
+1581|+{coins, plural, one {# jeton} other {# jeton}} ve {nitro} nitro aldın.
+1582|Çift Battle Pass XP sonraki sürüşün için aktif.
+1583|Video oynuyor…
+1584|Video yok veya yarıda kesildi, bu yüzden ödül verilmedi. Birazdan tekrar dene.
+1585|Video yok veya yarıda kesildi. Birazdan tekrar dene.
+1586|Şans çarkı
+1587|Günde 1× çevir, önce kısa bir video izle.
+1588|Bugün zaten çevirdin. Yarın yine gel.
+1589|Çevir · Video
+1590|Çark dönüyor…
+1591|Kazandın: <b>{prize}</b>
+1592|Kazandın: <b>{prize}</b>. Battle Pass'te Boostlar bölümünden aktif et.
+1593|XP boostu (3 sürüş)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Elmasları jetona çevir
+1597|Şu anda jeton teklifi yok.
+1598|Teklif seç
+1599|{diamonds, plural, one {# elmas} other {# elmas}} karşılığında {coins, plural, one {# jeton} other {# jeton}}
+1600|{diamonds, plural, one {# elmas} other {# elmas}} karşılığında {coins, plural, one {# jeton} other {# jeton}} – yeterli elmas yok
+1601|Elmas başına %{percent} daha fazla jeton
+1602|Bakiyendeki elmaslarla ödersin: gerçek para yok, jetonlar elmasa geri çevrilemez.
+1603|Bakiyenden ödenir. Geri çevrilemez.
+1604|{count, plural, one {# elması çevir} other {# elması çevir}}
+1605|{count, plural, one {# jeton bakiyene eklendi.} other {# jeton bakiyene eklendi.}}
+1606|Alacağın
+1607|Ücret
+1608|Bakiyen
+1609|Kalacak elmas
+1610|Toplam jeton olacak
+1611|Sezon
+1612|<b>{count, plural, one {#{open} elmas{close}} other {#{open} elmas{close}}} eksiğin var.</b>
+1613|Elmas paketlerine git
+1614|İşleniyor…
+1615|Yeni önizleme gerekli
+1616|{count, plural, one {# elmas} other {# elmas}} harca
+1617|Şu anda elmas paketi yok.
+1618|Paketler
+1619|Elmas paketi {name}, {count, plural, one {# elmas} other {# elmas}}, {price} – {status}
+1620|Fiyat mevcut değil
+1621|Henüz açılmadı
+1622|Mevcut değil
+1623|Web mağazasından satın al
+1624|Satın al
+1625|Fiyat yükleniyor…
+1626|{name} paketi
+1627|{name} paketi · 100 elmas {unit}
+1628|{name} paketi · en iyi birim fiyat
+1629|{name} paketi · 100 elmas {unit} · en iyi birim fiyat
+1630|highwayoverdose.com web mağazasında gerçek parayla satın alma. Elmaslar ardından oyunda otomatik görünür.
+1631|Uygulama mağazan üzerinden gerçek parayla satın alma. Orada gösterilen fiyat geçerlidir.
+1632|Elmasların süresi dolmaz, sezon değişince de silinmez. Paraya çevrilemez, iade edilip geri değiştirilemez, oyuncular arasında alınıp satılamaz.
+1633|Elmas paketi
+1634|Sürücü
+1635|Misafir
+1636|Toplam fiyat
+1637|Gerçek parayla satın alma
+1638|Gerçek parayla satın alma · {price}
+1639|Satın alma web mağazasında yapılır. Orada aynı oyun hesabıyla giriş yap.
+1640|Uygulama mağazası sana kesin fiyatı gösterir ve onayını ister.
+1641|Web mağazasını aç
+1642|Mağazaya devam et
+1643|Web mağazası açıldı. Satın aldıktan sonra elmaslar burada görünür.
+1644|{count, plural, one {# elmas bakiyene eklendi.} other {# elmas bakiyene eklendi.}}
+1645|Test modu
+1646|Gerçek para çekilmez.
+1647|Kademeleri atla
+1648|Elmasla · en az {n}
+1649|Şu anda devam eden bir sezon yok. Kademe satın alınamaz.
+1650|Son kademeye ulaştın.
+1651|Sona kadar
+1652|{count, plural, one {# kademe} other {# kademe}}
+1653|Kademe {from} → {to}
+1654|Kademe {from} → {to} · kademe başına %{percent} daha ucuz
+1655|{tiers} kademeden {level}. kademedesin. Kademeler ödüllerin kilidini açar, sonra ödülleri her zamanki gibi alırsın. Premium ödüller yalnızca Premium Pass ile alınır; kademe satın almak Premium Pass'i açmaz.
+1656|Şu ödüller alınabilir olacak:
+1657|Şu ödüller alınabilir olacak (Premium yalnızca Premium Pass ile):
+1658|Kademe
+1659|Ücretsiz
+1660|Premium
+1661|Şu anki kademe
+1662|Hedef kademe
+1663|Kademe içindeki ilerlemen korunur. Sürücü seviyesi ve sıralama değişmez.
+1664|Kademe {level} tamam. Ödüllerini Battle Pass'ten al.
+1665|Premium Pass
+1666|Kilidi zaten açık
+1667|Bu sezon
+1668|Premium kilidini aç
+1669|Bu sezonun Premium ödüllerinin kilidini açar, ulaştığın kademeler de dahil. Yalnızca bu sezon için geçerlidir.
+1670|Premium Pass açıldı. Premium ödüllerini Battle Pass'ten al.
+1671|“{name}” banner'ı
+1672|Banner
+1673|“{name}” çerçevesi
+1674|Çerçeve
+1675|Ödül
+1676|Mağazadan {coins, plural, one {# jeton} other {# jeton}} aktarıldı.
+1677|Mağazadan {tiers, plural, one {# Battle Pass kademesi} other {# Battle Pass kademesi}} aktarıldı.
+1678|Mağazadan {coins, plural, one {# jeton} other {# jeton}} ve {tiers, plural, one {# Battle Pass kademesi} other {# Battle Pass kademesi}} aktarıldı.
+1679|Tüp seç
+1680|{count, plural, one {# tüp} other {# tüp}}
+1681|+{count, plural, one {# tüp} other {# tüp}}
+1682|Tanesi {count, plural, one {# jeton} other {# jeton}}
+1683|{count, plural, one {# nitro tüpü} other {# nitro tüpü}} {price, plural, one {# jeton} other {# jeton}}, tanesi {each, plural, one {# jeton} other {# jeton}}
+1684|%{percent} indirim
+1685|Çift puan
+1686|{n} kat puan
+1687|Nitro aktifken puanların iki kat sayılır. Tüpler tüm araçların için geçerlidir.
+1688|Nitro aktifken puanların ×{n} sayılır. Tüpler tüm araçların için geçerlidir.
+1689|Nitro satın al
+1690|Satın al: {price}
+1691|+{count, plural, one {# nitro tüpü} other {# nitro tüpü}}
+1692|Yeterli yer yok
+1693|Stoğun en fazla {max} tüp alır. Şu an {have} tüpün var. Paketin tamamı sığmıyor, bu yüzden satın alma kapalı.
+1694|Stoğun en fazla {max} tüp alır. Şu an {have} tüpün var, {free, plural, one {yalnızca # tüplük yer kaldı} other {yalnızca # tüplük yer kaldı}}. Paketin tamamı sığmıyor, bu yüzden satın alma kapalı.
+1695|Yeterli jeton yok
+1696|Ücret: {cost, plural, one {# jeton} other {# jeton}}. Eksiğin: <b>{missing, plural, one {# jeton} other {# jeton}}</b>. Elmaslarını jetona çevirebilirsin, hiçbir şey kendiliğinden olmaz.
+1697|Fiyat
+1698|Bakiye
+1699|Sonra kalan
+1700|Eksiğin
+1701|Satın al
+1702|{action} · {price}
+1703|Satın alınamadı
+1704|Jetonların artık yetmiyor. Hiçbir ücret alınmadı.
+1705|Bu zaten senin. Hiçbir ücret alınmadı.
+1706|Oyun kaydın şu anda kaydedilemiyor. Hiçbir ücret alınmadı.
+1707|Şu anda satın alınamıyor. Hiçbir ücret alınmadı.
+1708|Fiyat değişti. Hiçbir ücret alınmadı. Yeni tutarı kontrol et.
+1709|Yeni fiyatlar
+1710|Oyunun fiyatları değişmiş yeni bir sürümü var. Hiçbir ücret alınmadı. Oyunu yeniden yükle.
+1711|Yeni fiyatlar var. Oyunu yeniden yükle.
+1712|Yeniden yükle
+1713|Jeton: {n}
+1714|Jeton: {n}. Elmasları jetona çevir
+1715|Elmas: {n}
+1716|Elmas: {n}. Elmas satın al
+1717|Nitro tüpü: {n}
+1718|Nitro tüpü: {n}. Nitro satın al
+1719|mevcut değil
+1720|{n} Mn
+1721|{n} Mr
+1722|Oyun yükleniyor
+1723|Sürüş ipucu · Şerit değiştirmek için sola veya sağa sürükle.
+1724|Sürüş ipucu · Mavi gösterge dolana kadar bir aracın arkasında kal, sonra yana çık: hava koridoru.
+1725|Sürüş ipucu · Yol çalışmaları {distance} önceden haber verilir. Açık bir şeride erken geç.
+1726|Sürüş ipucu · Zamana karşı modunda dört kapının her biri 14 saniye kazandırır.
+1727|Sürüş ipucu · Kıl payı geçişler ekstra puan getirir, temas çarpanını sıfırlar.
+1728|Başlamak için sürükle
+1729|Duraklatıldı
+1730|Devam et
+1731|Sürüşü bitir
+1732|Bitirsen de sürüş sayılır: Puanlar, kilometreler ve jetonlar kalır.
+1733|Ses
+1734|Motor
+1735|Müzik
+1736|Titreşim
+1737|Polis
+1738|Kontrol kaybı
+1739|Hızlı hızlı dokun!
+1740|Kontrol geri kazanıldı
+1741|Korna çal
+1742|Nitroyu ateşle
+1743|Emniyet şeridi
+1744|Kaza
+1745|Sürüm {version}
+1746|Motor ve egzoz
+1747|Turbo ve mekanik
+1748|Rüzgâr ve yol
+1749|Nitro ve süper boost
+1750|Egzoz patlamaları
+1751|Trafik ve çevre
+1752|Menü ve bildirimler
+1753|Rakip
+1754|Tanıtım
+1755|Menü turu
+1757|Kurulum
+1758|Ödül
+1759|Teslimat
+1760|Sürücü profilini oluştur
+1763|Kilit açıldı
+1766|Kontrol merkezi
+1767|Menü
+1768|{time}
+1769|BİTİŞ
+1770|KAPI {gate}  +{bonus} SN
+1771|Kalan süre
+1772|Sıradaki kapı
+1773|Bitiş
+1774|{n} M
+1775|{km} / {total} KM
+1776|Kapı {gate} / {total}
+1777|Kapı {gate}  +{bonus} sn
+1778|Sektör {time}
+1779|En iyi süreye {delta}
+1780|{world} / Zamana karşı
+1781|Tamamlandı
+1782|Süre doldu
+1783|Kaza
+1784|Pes ettin
+1785|Emniyet şeridinde çok uzun kaldın
+1786|Tamamlanmadı
+1787|{from} – {to} km
+1788|{from} – {to} km · Bitiş
+1789|Sektörler
+1790|Yeni en iyi süre · {delta}
+1791|Bu parkurdaki ilk en iyi süren
+1792|En iyi süreye göre {delta} ({time})
+1793|En iyi süre {time}
+1794|Hiçbir kapıya ulaşılmadı
+1795|Orijinal ödünç araç · nitro, kurtarma ve ekstralar yok
+1796|Tekrar sür
+1797|Hayalet olarak arkadaşlara gönder
+1798|{name} bitişe ulaştı
+1799|En iyi süren bitişe ulaştı
+1800|{name} ile başa baş
+1801|en iyi sürenle başa baş
+1802|{name} önde · {delta}
+1803|en iyi sürenin gerisinde · {delta}
+1804|{name} geride · {delta}
+1805|en iyi sürenin önünde · {delta}
+1806|Kayıt biçimi farklı.
+1807|Başka bir parkura veya kural sürümüne ait.
+1808|Kayıt eksik.
+1809|İmkânsız süre.
+1810|Süre kayıtla uyuşmuyor.
+1811|Süre, bildirilen en iyi süreyle uyuşmuyor.
+1812|Ara süreler eksik.
+1813|Kayıt inandırıcı değil.
+1814|Sürüş bitişten önce sona eriyor.
+1815|Ara süreler saatle uyuşmuyor.
+1816|Ara süreler sürüşle uyuşmuyor.
+1817|Orijinal
+1818|Motor
+1819|Daha fazla hızlanma ve maksimum hız
+1820|Süspansiyon
+1821|Daha alçak araç, az yalpalama, sakin şerit değişimi
+1822|Yol tutuş
+1823|Daha direkt direksiyon, çok tutunma, hızlı şerit değişimi
+1824|Nitro
+1825|Daha uzun ve daha güçlü hızlanma
+1826|0–100 km/sa

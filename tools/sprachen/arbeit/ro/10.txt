@@ -1,0 +1,260 @@
+2348|Premium este disponibil momentan printr-un cod cadou.
+2349|Locul {place}: {name}, {value}
+2350|Insigne în profil
+2351|Încă nicio insignă. Deblochezi realizări conducând.
+2352|Primești titluri în Battle Pass, pentru rivali învinși, de la nivelul 5 de măiestrie și la nivelul V al realizărilor.
+2353|Fără titlu
+2354|Vehicul selectat
+2355|Măiestrie nivelul {level}
+2356|Distanță
+2357|Serie
+2358|După regulile vechi
+2359|Punctajul a fost refăcut. Păstrezi aceste recorduri, iar cursele noi se numără separat.
+2360|până la {date}
+2361|din {date}
+2362|Contratimp {track}
+2363|Nr. înmatriculare
+2364|Următoarea schimbare a numărului: <b>{price}</b>. Probele, numerele aleatorii și alt format de plăcuță sunt gratuite.
+2365|Fiecare număr de înmatriculare există o singură dată: cele ocupate sunt blocate.
+2366|Garaj
+2367|În curând
+2368|Filtrează vehiculele
+2369|{tab}, {count, plural, one {# vehicul} few {# vehicule} other {# de vehicule}}
+2370|Mașina anterioară
+2371|Mașina următoare
+2372|Tunează această mașină
+2373|Marchează ca mașina visată
+2374|Mașina visată
+2375|încă {km} km
+2376|lipsesc {price}
+2377|Marchează ca favorită
+2378|Elimină de la favorite
+2379|Vizualizare
+2380|Înapoi la prezentare
+2381|Cumpărată și selectată.
+2382|Vezi mașinile tale
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Măiestrie · Nivelul {level}
+2386|Nivel maxim
+2387|Următoarea recompensă: <em>{reward}</em>
+2388|{n} s până la 100
+2389|Obiectiv special: {task}
+2390|{progress} · Obiectiv îndeplinit
+2391|{progress} · Obiectiv îndeplinit – salvat
+2392|{progress} · apoi e gratuită
+2393|Doar în Battle Pass · Nivelul {level} (Premium)
+2394|Doar în Battle Pass · Nivelul {level} (gratuit)
+2395|Nu se vinde în magazin – deblocheaz-o în pass.
+2396|De la {km} km · {price}
+2397|Imediat · {price}
+2398|Parcurși: {done} / {goal} km · încă {left} km
+2399|Parcurși: {done} / {goal} km · distanță atinsă
+2400|Îți mai lipsesc {price}
+2401|Condu
+2402|Cumpără · {price}
+2403|Battle Pass · Nivelul {level}
+2404|Blocată · încă {km} km
+2405|Blocat · lipsesc {price}
+2406|Test drive · Video
+2407|{count, plural, one {o cursă · încă #× azi} few {o cursă · încă #× azi} other {o cursă · încă #× azi}}
+2408|Epuizat pentru azi
+2409|Rulează video…
+2410|Confirmă cumpărarea
+2411|Tuning
+2412|Aspect
+2413|neselectată
+2414|Montat
+2415|Cumpărat
+2416|De serie: accelerație și viteză maximă mai mari primești de la nivelul I.
+2417|De serie: mașină coborâtă, mai puțin ruliu și schimbări de bandă mai stabile primești de la nivelul I.
+2418|De serie: direcție mai precisă, aderență mai bună și schimbări de bandă mai rapide primești de la nivelul I.
+2419|De serie: impuls mai lung și mai puternic primești de la nivelul I.
+2420|Nivel maxim atins. Toate nivelurile cumpărate rămân ale tale și le poți schimba oricând.
+2421|Nivelul {level} montat
+2422|De serie, montat
+2423|Montează nivelul {level}
+2424|Montează de serie
+2425|Întâi nivelul {level}
+2426|Cumpără nivelul {level} · {price}
+2427|{area}, nivelul {level}
+2428|Înapoi la motor, suspensie, manevrare, nitro
+2429|Boost
+2430|Stickere
+2431|Bodykit
+2432|Extra
+2433|Claxon
+2434|Fum
+2435|Evacuare
+2436|Pass, nivelul {level}
+2437|Battle Pass
+2438|Previzualizare
+2439|Echipat
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Echipează
+2443|Sunet evacuare
+2444|Sunet original
+2445|Sport
+2446|Mai grav în sarcină
+2447|Race
+2448|Direct și brut
+2449|motor nivelul {level}
+2450|Ascultă
+2451|Efect
+2452|Flăcări la pornirea și la sfârșitul nitroului · Rateurile pocnesc la sfârșit, iar la Race și când ridici piciorul de pe accelerație
+2453|Burnout la start
+2454|Fum colorat la schimb dublu de bandă, la slalom și la pierderea controlului
+2455|Atinge ca să asculți · în cursă, cu butonul de claxon
+2456|Numărul tău personal de înmatriculare
+2457|Numărul tău personal de înmatriculare – valabil pentru toate mașinile tale
+2458|Schimbă numărul
+2459|Selecție rapidă
+2460|Finisaj {part}
+2461|Se încarcă piesele…
+2462|Piesele nu pot fi accesate momentan. Apar imediat ce ești din nou online.
+2463|Pentru acest vehicul nu există piese de bodykit.
+2464|Indisponibil pentru acest model: {parts}.
+2465|O singură cumpărare deblochează toate variantele și finisajele piesei. Doar aspect: comportamentul și zona de coliziune rămân neschimbate.
+2466|Prea puține monede · {price}
+2467|Aplică · {price}
+2468|Se încarcă showroomul…
+2469|Înapoi la clasament
+2470|Alege mașina
+2471|Blochează
+2472|Deblochează
+2473|Raportează
+2474|Ca să vezi profilurile altor piloți ai nevoie de o conexiune la internet.
+2475|Nu s-a găsit niciun profil public de pilot.
+2476|Acest profil de pilot este privat.
+2477|Acest showroom nu este public.
+2478|Încă nu ai expus niciun vehicul. Alege una dintre mașinile tale.
+2479|Acest jucător nu a expus încă niciun vehicul.
+2480|Acest vehicul nu este încă disponibil în versiunea ta actuală de joc.
+2481|Vehiculul nu a putut fi încărcat.
+2482|Locul {rank}
+2483|Like-uri pentru toate vehiculele
+2484|Îmi place
+2485|Nu poți da like propriilor vehicule
+2486|Creează mai întâi un profil de pilot ca să dai like-uri.
+2487|Like-ul tău nu a putut fi salvat. Încearcă din nou.
+2488|Datele vehiculului
+2489|Putere
+2490|→ {value}
+2491|Parcurși cu această mașină
+2492|Nivelul {level}
+2493|Statistici de pilot
+2494|Viteză maximă
+2495|Kilometri parcurși
+2496|Vehicule
+2497|Cea mai condusă
+2498|Misiuni finalizate
+2499|Like-uri primite
+2500|Lumină: zi/noapte cu faruri
+2501|Pornește motorul
+2502|Claxon
+2503|Boost
+2504|Resetează camera
+2505|Alege traseul
+2506|Traseu
+2507|Realizări
+2508|din {total} realizări
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Nivelul {stage}: {goal}
+2512|Toate nivelurile atinse · Titlu deblocat
+2513|Recompensă pe nivel: insignă {stages} · La nivelul V și titlul „{title}”
+2514|{region} / {distance}
+2515|Timp de start
+2516|Patru porți intermediare dau câte {bonus} s
+2517|Desfășurarea traseului: porți la 1–4 km, sosire la 5 km
+2518|Grila de start
+2519|Aceeași mașină · de serie
+2520|Cel mai bun timp al tău
+2521|Fără nitro, salvare și extra
+2522|Schimbă traseul
+2523|Adversar
+2524|Adversar la Contratimp
+2525|Fără fantomă
+2526|Doar tu contra cronometru
+2527|Merge cu tine ca fantomă
+2528|Se încarcă cursele trimise de prieteni…
+2529|Alege-ți un nume în profilul de pilot, apoi prietenii îți pot trimite curse ca fantomă.
+2530|Încă nicio cursă trimisă de un prieten pe acest traseu.
+2531|Cursele partajate nu sunt încă activate pe server.
+2532|Cursele partajate nu pot fi accesate momentan. Poți concura oricum.
+2533|Cursă partajată
+2534|Trimite recordul prietenilor
+2535|Tu alegi cine îl poate vedea
+2536|Se încarcă mașina…
+2537|Se încarcă mașina și fantoma…
+2538|Clasament
+2539|Săptămâna
+2540|Total
+2541|Prieteni
+2542|Contratimp
+2543|Showroom
+2544|Ale mele
+2545|Săptămâna aceasta
+2546|Săptămâna aceasta nimeni nu a primit încă like-uri.
+2547|Încă nu există vehicule expuse.
+2548|Lista Showroom nu poate fi accesată momentan (offline?)
+2549|Clasic · Puncte
+2550|Contrasens · Puncte
+2551|Încă niciun prieten cu record. Adaugă prieteni din meniu.
+2552|Total · Timp
+2553|Prieteni · Timp
+2554|Pe acest traseu nimeni nu a înregistrat încă un timp.
+2555|Arată poziția mea
+2556|Caută pilot: #12345678 sau nume
+2557|Caută pilot
+2558|Caută
+2559|Se caută…
+2560|Ca să cauți profilurile altor piloți ai nevoie de o conexiune la internet.
+2561|Locul tău: {rank}
+2562|peste {count}
+2563|Nicio cursă punctată săptămâna aceasta
+2564|Încă nicio cursă punctată
+2565|Alege-ți un nume în profilul de pilot, apoi îți vezi aici prietenii și cursele contratimp.
+2566|Alege un nume ca să participi
+2567|Încă nicio cursă
+2568|După regulile vechi · până la {date}
+2569|Săptămâna aceasta nu a condus încă nimeni – fii pe primul loc!
+2570|Încă nicio înregistrare – fii pe primul loc!
+2571|Această listă nu este încă activată pe server.
+2572|Lista nu poate fi accesată momentan (offline?)
+2573|Clasamentul nu poate fi accesat momentan (offline?)
+2574|conduce {car}
+2575|Profilul nu poate fi accesat momentan.
+2576|Showroomul meu
+2577|Alege o mașină și privește-o
+2578|Profil de pilot
+2579|din {date}
+2580|de acum
+2581|Ramă pentru număr
+2582|Fără ramă
+2583|{count} din {total}
+2584|1v1 și comparație
+2585|Copiază ID-ul pilot #{id}
+2586|ID pilot copiat
+2587|ID pilot: {id}
+2588|Recorduri personale
+2589|Titlu
+2590|– cel mult trei
+2591|Banner și ramă
+2592|Atinge un banner sau o ramă.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name}: selecție salvată – vizibilă și în clasament, în lista de prieteni și la 1v1.
+2596|Evenimente
+2597|Statistici de condus
+2598|– cursele, kilometrii și recordurile sunt vizibile altor piloți
+2599|– profilul tău nu este public
+2600|Depășiri la limită
+2601|Timp de joc
+2602|Vehicule proprii
+2603|Selectat
+2604|– doar pentru tine
+2605|Total câștigat
+2606|Total cheltuit
+2607|Alege modul

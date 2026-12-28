@@ -1,0 +1,955 @@
+{
+  "rivals.page.title": {
+    "de": "Rivalen",
+    "wo": "Überschrift der Rivalen-Seite. Rivalen = 10 computergesteuerte Gegner mit eigener Figur, die man nacheinander im Rennen schlägt. Gleich benennen wie in der Leiste unten (home.nav.rivals)",
+    "max": 14
+  },
+  "rivals.page.intro": {
+    "de": "Sammle Ruf in normalen Fahrten, erfülle die Aufgabe des nächsten Rivalen – dann fordert er dich heraus. Im Rennen fährst du einen Leihwagen in Serie.",
+    "wo": "Rivalen-Seite, Erklärung oben. „Ruf“ = Ansehen/Respekt des Fahrers (Sammelwert, nie ausgeben), nicht Telefonanruf. „in Serie“ = im Serienzustand, ohne Tuning (nicht „nacheinander“)"
+  },
+  "rivals.place": {
+    "de": "Platz {place}",
+    "wo": "Rang des Rivalen auf seiner Karte, 10 = leichtester, 1 = Endgegner. „Platz“ = Rang, nicht Ort",
+    "max": 10
+  },
+  "rivals.quote": {
+    "de": "„{text}“",
+    "wo": "Zitat des Rivalen in Anführungszeichen; die in der Sprache üblichen Anführungszeichen setzen. text = ganzer Spruch",
+    "gleich": true
+  },
+  "rivals.loaner": {
+    "de": "Dein Leihwagen",
+    "wo": "Etikett: das Auto, das der Spieler für dieses Rennen geliehen bekommt (gehört ihm nicht)",
+    "max": 18
+  },
+  "rivals.stamp.defeated": {
+    "de": "BESIEGT",
+    "wo": "Roter, schräger Stempel auf der Karte eines geschlagenen Rivalen. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 10
+  },
+  "rivals.ruf.yours": {
+    "de": "Dein Ruf",
+    "wo": "Rivalen-Seite, Balken oben, dahinter die Zahl. „Ruf“ = Ansehen/Respekt des Fahrers (Sammelwert, nie ausgeben), nicht Telefonanruf",
+    "max": 14
+  },
+  "rivals.ruf.nextStep": {
+    "de": "nächste Stufe {n}",
+    "wo": "Rivalen-Seite, rechts neben dem eigenen Ruf: so viel Ruf braucht man für den nächsten Rivalen. n = Zahl",
+    "max": 24
+  },
+  "rivals.amount.coins": {
+    "de": "{count, plural, other {{n} Münzen}}",
+    "wo": "Belohnung in einer Liste, Spielwährung. n = Zahl, fett und fertig formatiert (zählt sichtbar hoch); count = dieselbe Zahl, nur für die Mehrzahlform",
+    "max": 16
+  },
+  "rivals.amount.passXp": {
+    "de": "{n} Pass-XP",
+    "wo": "Belohnung in einer Liste: Erfahrungspunkte für den Battle Pass. n = Zahl, fett",
+    "max": 16
+  },
+  "rivals.amount.ruf": {
+    "de": "{n} Ruf",
+    "wo": "Belohnung in einer Liste. „Ruf“ = Ansehen/Respekt des Fahrers (Sammelwert, nie ausgeben), nicht Telefonanruf. n = Zahl, fett",
+    "max": 16
+  },
+  "rivals.card.rewardTitle": {
+    "de": "Titel „{title}“",
+    "wo": "Belohnung in einer Liste: Fahrertitel für das Profil. title = Name des Titels",
+    "max": 36
+  },
+  "rivals.card.rewardPaint": {
+    "de": "Lack + Sticker",
+    "wo": "Belohnung in einer Liste: Autolack und Aufkleber dieses Rivalen",
+    "max": 22
+  },
+  "rivals.card.rematch": {
+    "de": "Revanche",
+    "wo": "Knopf auf der Karte eines geschlagenen Rivalen: noch einmal gegen ihn fahren",
+    "max": 14
+  },
+  "rivals.card.rematchReward": {
+    "de": "Revanche · Belohnung bereit",
+    "wo": "Derselbe Knopf, wenn die wöchentliche Belohnung für die Revanche noch offen ist",
+    "max": 32
+  },
+  "rivals.card.challenge": {
+    "de": "Herausfordern",
+    "wo": "Knopf auf der Karte des nächsten Rivalen: Rennen gegen ihn beginnen",
+    "max": 18
+  },
+  "rivals.card.distance": {
+    "de": "Strecke",
+    "wo": "Karte des Rivalen, Etikett: Länge des Rennens (Entfernung, nicht die Spielwelt); daneben „3 km“",
+    "max": 14
+  },
+  "rivals.card.lockedBoth": {
+    "de": "Noch gesperrt – erfülle beides:",
+    "wo": "Karte des nächsten Rivalen; darunter zwei Bedingungen mit Balken (Ruf und Aufgabe)",
+    "max": 40
+  },
+  "rivals.card.rufProgress": {
+    "de": "Ruf {n} / {goal}",
+    "wo": "Bedingung mit Balken: gesammelter Ruf von benötigtem Ruf. „Ruf“ = Ansehen/Respekt des Fahrers (Sammelwert, nie ausgeben), nicht Telefonanruf",
+    "max": 24
+  },
+  "rivals.card.appearsNext": {
+    "de": "Fahr los – er taucht in deiner nächsten Fahrt auf.",
+    "wo": "Karte des nächsten Rivalen, beide Bedingungen erfüllt: man muss eine normale Fahrt starten, dort erscheint er",
+    "max": 70
+  },
+  "rivals.head.challenge": {
+    "de": "Herausforderung · Platz {place}",
+    "wo": "Kleine Zeile über dem Fenster vor dem ersten Rennen gegen einen Rivalen. place = sein Rang",
+    "max": 34
+  },
+  "rivals.head.rematch": {
+    "de": "Revanche · Platz {place}",
+    "wo": "Kleine Zeile über dem Fenster vor oder nach einem erneuten Rennen gegen einen schon geschlagenen Rivalen. place = sein Rang",
+    "max": 34
+  },
+  "rivals.head.won": {
+    "de": "Rennen gewonnen · Platz {place}",
+    "wo": "Kleine Zeile über dem Ergebnis: der Spieler hat gewonnen. place = Rang des geschlagenen Rivalen, nicht die eigene Platzierung",
+    "max": 34
+  },
+  "rivals.head.lost": {
+    "de": "Rennen verloren · Platz {place}",
+    "wo": "Kleine Zeile über dem Ergebnis: der Spieler hat verloren. place = Rang des Rivalen, nicht die eigene Platzierung",
+    "max": 34
+  },
+  "rivals.head.lostCrash": {
+    "de": "Crash – Rennen verloren · Platz {place}",
+    "wo": "Wie „Rennen verloren“, Grund: der Spieler hatte einen Unfall. place = Rang des Rivalen",
+    "max": 44
+  },
+  "rivals.head.lostCaught": {
+    "de": "Angehalten – Rennen verloren · Platz {place}",
+    "wo": "Wie „Rennen verloren“, Grund: die Polizei hat den Spieler angehalten. place = Rang des Rivalen",
+    "max": 48
+  },
+  "rivals.intro.versus": {
+    "de": "VS",
+    "wo": "Zwischen dem Auto des Rivalen und dem Leihwagen, „gegen“",
+    "max": 4,
+    "gleich": true
+  },
+  "rivals.intro.loaner": {
+    "de": "Dein Leihwagen: <b>{car}</b><br><span>{specs}</span>",
+    "wo": "Fenster vor dem Rennen. car = Automodell, specs = zweite Zeile mit den Fahrzeugdaten (eigener Text)"
+  },
+  "rivals.intro.specs": {
+    "de": "{ps} PS · 0–100 in {time} s · {speed} km/h · Serie, ohne Tuning",
+    "wo": "Fahrzeugdaten des Leihwagens. ps = metrische Pferdestärken (Einheit wie in der Sprache üblich, nicht umrechnen), time = Sekunden von 0 auf 100 km/h, speed = Höchstgeschwindigkeit. „Serie“ = unverändertes Serienauto",
+    "max": 64
+  },
+  "rivals.intro.distance": {
+    "de": "Strecke: <b>{distance}</b>",
+    "wo": "Fenster vor dem Rennen: Länge des Rennens. distance = „3 km“",
+    "max": 24
+  },
+  "rivals.intro.distanceRematch": {
+    "de": "Strecke: <b>{distance}</b> · etwas stärker als beim ersten Mal",
+    "wo": "Wie oben, bei einer Revanche: der Rivale fährt etwas schneller als beim ersten Rennen",
+    "max": 64
+  },
+  "rivals.intro.go": {
+    "de": "Los geht’s",
+    "wo": "Knopf: Rennen jetzt starten",
+    "max": 14
+  },
+  "rivals.intro.loading": {
+    "de": "Leihwagen lädt …",
+    "wo": "Derselbe Knopf, solange das Automodell geladen wird",
+    "max": 20
+  },
+  "rivals.result.rematchAlready": {
+    "de": "Revanche gewonnen – die Wochen-Belohnung hast du schon.",
+    "wo": "Ergebnis: Revanche gewonnen, Belohnung gibt es nur einmal pro Woche und Rivale",
+    "max": 80
+  },
+  "rivals.result.paint": {
+    "de": "Lack „{paint}“ für deinen {car}",
+    "wo": "Teil einer Aufzählung neuer Belohnungen. paint = Name des Lacks, car = Automodell",
+    "max": 60
+  },
+  "rivals.result.unlocked": {
+    "de": "Neu: Titel „{title}“ · {paints} · Sticker „{sticker}“",
+    "wo": "Ergebnis nach dem ersten Sieg: Aufzählung der Belohnungen. title = Fahrertitel, paints = ein oder zwei Teile „Lack … für deinen …“, sticker = Name des Rivalen"
+  },
+  "rivals.result.unlockedWithCar": {
+    "de": "Neu: Titel „{title}“ · {paints} · Sticker „{sticker}“ · <b>{special}</b> in deiner Garage",
+    "wo": "Wie oben, zusätzlich ein Sonderauto nach dem Sieg gegen den Endgegner. special = Name des Autos"
+  },
+  "rivals.result.nextRival": {
+    "de": "Nächster Rivale · Platz {place}",
+    "wo": "Ergebnis nach dem Sieg, Vorschau auf den nächsten Gegner. place = sein Rang",
+    "max": 34
+  },
+  "rivals.result.nextCondition": {
+    "de": "{ruf} Ruf + {task}",
+    "wo": "Bedingungen, um den nächsten Rivalen freizuschalten. „Ruf“ = Ansehen/Respekt des Fahrers (Sammelwert, nie ausgeben), nicht Telefonanruf. ruf = Zahl, task = Aufgabe, z. B. „15× Slalom“"
+  },
+  "rivals.result.champion": {
+    "de": "Du hast alle 10 Rivalen besiegt. Du bist jetzt die Nummer 1.",
+    "wo": "Ergebnis nach dem Sieg gegen den letzten Gegner",
+    "max": 90
+  },
+  "rivals.result.close": {
+    "de": "Nur {n} s!",
+    "wo": "Ergebnis nach knapper Niederlage: so wenige Sekunden haben gefehlt. n = Zahl wie 0,4",
+    "max": 14
+  },
+  "rivals.result.again": {
+    "de": "Nochmal",
+    "wo": "Knopf: dasselbe Rennen sofort wiederholen",
+    "max": 14
+  },
+  "rivals.end.ruf": {
+    "de": "Ruf: +{n} (gesamt {total})",
+    "wo": "Zeile im Ergebnis einer normalen Fahrt. „Ruf“ = Ansehen/Respekt des Fahrers (Sammelwert, nie ausgeben), nicht Telefonanruf. n = Ruf dieser Fahrt, total = Ruf insgesamt",
+    "max": 40
+  },
+  "rivals.end.taskProgress": {
+    "de": "Rivale {name}: {task}",
+    "wo": "Zeile im Ergebnis einer normalen Fahrt: Fortschritt der Aufgabe. name = nächster Rivale, task = z. B. „3 / 15 × Slalom“",
+    "max": 70
+  },
+  "rivals.end.waiting": {
+    "de": "Ein Rivale wartet auf dich – fahr los!",
+    "wo": "Zeile im Ergebnis einer normalen Fahrt: Bedingungen erfüllt, in der nächsten Fahrt erscheint der Rivale",
+    "max": 56
+  },
+  "rivals.race.rivalCrashed": {
+    "de": "{name} ist gecrasht!",
+    "wo": "Grosse Meldung im Rennen: der Gegner hatte einen Unfall. name = Name des Rivalen, auch Mehrzahl möglich („Die Zwillinge“) oder „???“",
+    "max": 36
+  },
+  "rivals.race.policeChase": {
+    "de": "Die Polizei jagt euch beide!",
+    "wo": "Grosse Meldung im Rennen gegen Outlaw: Verfolgung von Spieler und Rivale beginnt",
+    "max": 36
+  },
+  "rivals.phase.traffic": {
+    "de": "Phase 1: Dichter Verkehr",
+    "wo": "Grosse Einblendung im Rennen gegen den Endgegner: Abschnitt 1 von 3",
+    "max": 28
+  },
+  "rivals.phase.police": {
+    "de": "Phase 2: Polizei",
+    "wo": "Grosse Einblendung im Rennen gegen den Endgegner: Abschnitt 2 von 3, die Polizei greift ein",
+    "max": 28
+  },
+  "rivals.phase.storm": {
+    "de": "Phase 3: Unwetter",
+    "wo": "Grosse Einblendung im Rennen gegen den Endgegner: Abschnitt 3 von 3, Sturm und Regen",
+    "max": 28
+  },
+  "rivals.hud.discovered": {
+    "de": "RIVALE ENTDECKT",
+    "wo": "Einblendung während der Fahrt über dem Namen des Rivalen. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 24
+  },
+  "rivals.hud.victory": {
+    "de": "SIEG",
+    "wo": "Riesige Einblendung beim Zieleinlauf: Rennen gewonnen. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 8
+  },
+  "rivals.task.runs.progress": {
+    "de": "{n} / {goal, plural, one {# Fahrt im Klassik-Modus beenden} other {# Fahrten im Klassik-Modus beenden}}",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. goal ist zurzeit 2. Klassik-Modus = der Spielmodus „Klassisch“, gleich benennen wie in der Modusauswahl (mode.classic.name); „Fahrt“ = eine Spielrunde",
+    "max": 50
+  },
+  "rivals.task.runs.goal": {
+    "de": "{goal, plural, one {# Fahrt im Klassik-Modus beenden} other {# Fahrten im Klassik-Modus beenden}}",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. goal ist zurzeit 2. Klassik-Modus = der Spielmodus „Klassisch“, gleich benennen wie in der Modusauswahl (mode.classic.name); „Fahrt“ = eine Spielrunde",
+    "max": 46
+  },
+  "rivals.task.shoulderM.progress": {
+    "de": "{n} / {goal} km auf dem Standstreifen fahren",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel (Kilometer, eine Nachkommastelle). goal ist 4,5. Standstreifen = Pannenstreifen der Autobahn",
+    "max": 50
+  },
+  "rivals.task.shoulderM.goal": {
+    "de": "{goal} km auf dem Standstreifen fahren",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. goal ist 4,5. Standstreifen = Pannenstreifen der Autobahn",
+    "max": 46
+  },
+  "rivals.task.slalom.progress": {
+    "de": "{n} / {goal} × Slalom",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.slalom)",
+    "max": 50
+  },
+  "rivals.task.slalom.goal": {
+    "de": "{goal}× Slalom",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.slalom)",
+    "max": 46
+  },
+  "rivals.task.draengler.progress": {
+    "de": "{n} / {goal} × Drängler ausgewichen",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. Man hat einem dicht auffahrenden Auto von hinten Platz gemacht. Gleich benennen wie in der Punkteliste (score.action.tailgaterDodged)",
+    "max": 50
+  },
+  "rivals.task.draengler.goal": {
+    "de": "{goal}× Drängler ausgewichen",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. Man hat einem dicht auffahrenden Auto von hinten Platz gemacht. Gleich benennen wie in der Punkteliste (score.action.tailgaterDodged)",
+    "max": 46
+  },
+  "rivals.task.windschatten.progress": {
+    "de": "{n} / {goal} × Windschatten",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.slipstream): dicht hinter einem Auto im Sog fahren",
+    "max": 50
+  },
+  "rivals.task.windschatten.goal": {
+    "de": "{goal}× Windschatten",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.slipstream): dicht hinter einem Auto im Sog fahren",
+    "max": 46
+  },
+  "rivals.task.doppel.progress": {
+    "de": "{n} / {goal} × Doppelter Spurwechsel",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.doubleLaneChange): zwei Spuren auf einmal wechseln",
+    "max": 50
+  },
+  "rivals.task.doppel.goal": {
+    "de": "{goal}× Doppelter Spurwechsel",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.doubleLaneChange): zwei Spuren auf einmal wechseln",
+    "max": 46
+  },
+  "rivals.task.abgehaengt.progress": {
+    "de": "{n} / {goal} × Polizei abgehängt",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. Man ist der Polizei entkommen. Gleich benennen wie in der Punkteliste (score.action.policeEscaped)",
+    "max": 50
+  },
+  "rivals.task.abgehaengt.goal": {
+    "de": "{goal}× Polizei abgehängt",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. Man ist der Polizei entkommen. Gleich benennen wie in der Punkteliste (score.action.policeEscaped)",
+    "max": 46
+  },
+  "rivals.task.haarscharf.progress": {
+    "de": "{n} / {goal} × Haarscharf",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.veryClosePass): mit winzigem Abstand an einem Auto vorbei",
+    "max": 50
+  },
+  "rivals.task.haarscharf.goal": {
+    "de": "{goal}× Haarscharf",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.veryClosePass): mit winzigem Abstand an einem Auto vorbei",
+    "max": 46
+  },
+  "rivals.task.kontrolle.progress": {
+    "de": "{n} / {goal} × Ausbrechen abgefangen",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. Das eigene Auto kommt ins Schleudern und der Spieler fängt es wieder ab (nicht: aus dem Gefängnis ausbrechen). Dasselbe Manöver heißt in der Punkteliste „Kontrolle zurückgewonnen“ (score.action.controlRegained)",
+    "max": 50
+  },
+  "rivals.task.kontrolle.goal": {
+    "de": "{goal}× Ausbrechen abgefangen",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. Das eigene Auto kommt ins Schleudern und der Spieler fängt es wieder ab (nicht: aus dem Gefängnis ausbrechen). Dasselbe Manöver heißt in der Punkteliste „Kontrolle zurückgewonnen“ (score.action.controlRegained)",
+    "max": 46
+  },
+  "rivals.task.meister.progress": {
+    "de": "{n} / {goal} × Combo-Meister",
+    "wo": "Aufgabe eines Rivalen mit Stand. n = geschafft, goal = Ziel. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.comboMaster): höchste Combo-Stufe ×5 erreicht",
+    "max": 50
+  },
+  "rivals.task.meister.goal": {
+    "de": "{goal}× Combo-Meister",
+    "wo": "Dieselbe Aufgabe ohne Stand, nur das Ziel, z. B. auf der Karte „Nächster Rivale“. Fahrmanöver, gleich benennen wie in der Punkteliste (score.action.comboMaster): höchste Combo-Stufe ×5 erreicht",
+    "max": 46
+  },
+  "rivals.tim.name": {
+    "de": "Tacho-Tim",
+    "wo": "Name des Rivalen auf Platz 10 (Karte, Rennen, Aufkleber). Tim = Name, Tacho = Tachometer; Stabreim. Figur: jung, vorlaut, gibt gern an, aber harmlos",
+    "max": 22,
+    "gleich": true
+  },
+  "rivals.tim.paint": {
+    "de": "Tim Limette",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Tacho-Tim (Rivale Platz 10, der leichteste) bekommt. Lack hellgrün metallic",
+    "max": 24
+  },
+  "rivals.tim.special": {
+    "de": "Einsteiger, macht oft Fehler – gut zum Reinkommen.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Tacho-Tim (Rivale Platz 10, der leichteste)",
+    "max": 130
+  },
+  "rivals.tim.title": {
+    "de": "Tacho-Tamer",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Tacho-Tim (Rivale Platz 10, der leichteste). Der Spieler hat Tacho-Tim gezähmt (Wortspiel mit „Tamer“)",
+    "max": 24
+  },
+  "rivals.tim.say.discover": {
+    "de": "Du bist also der Neue? Wir sehen uns.",
+    "wo": "Tacho-Tim (Rivale Platz 10, der leichteste), jung, vorlaut, gibt gern an, aber harmlos. Sprechblase, wenn er in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.tim.say.start": {
+    "de": "Hoffentlich hast du Zeit mitgebracht!",
+    "wo": "Tacho-Tim (Rivale Platz 10, der leichteste), jung, vorlaut, gibt gern an, aber harmlos. Sprechblase beim Start des Rennens. Er unterstellt, der Spieler sei langsam",
+    "max": 60
+  },
+  "rivals.tim.say.overtake": {
+    "de": "Hehe, vorbei!",
+    "wo": "Tacho-Tim (Rivale Platz 10, der leichteste), jung, vorlaut, gibt gern an, aber harmlos. Sprechblase im Rennen, er hat den Spieler gerade überholt",
+    "max": 60
+  },
+  "rivals.tim.say.close": {
+    "de": "Uff, das war knapp!",
+    "wo": "Tacho-Tim (Rivale Platz 10, der leichteste), jung, vorlaut, gibt gern an, aber harmlos. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt",
+    "max": 60
+  },
+  "rivals.tim.say.behind": {
+    "de": "Warte doch mal!",
+    "wo": "Tacho-Tim (Rivale Platz 10, der leichteste), jung, vorlaut, gibt gern an, aber harmlos. Sprechblase im Rennen, er liegt hinter dem Spieler",
+    "max": 60
+  },
+  "rivals.tim.say.ahead": {
+    "de": "Siehst du meine Rücklichter?",
+    "wo": "Tacho-Tim (Rivale Platz 10, der leichteste), jung, vorlaut, gibt gern an, aber harmlos. Sprechblase im Rennen, er liegt vor dem Spieler",
+    "max": 60
+  },
+  "rivals.tim.say.win": {
+    "de": "Okay … du bist gut.",
+    "wo": "Tacho-Tim (Rivale Platz 10, der leichteste), jung, vorlaut, gibt gern an, aber harmlos. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“",
+    "max": 70
+  },
+  "rivals.tim.say.lose": {
+    "de": "Vielleicht beim nächsten Mal, Anfänger.",
+    "wo": "Tacho-Tim (Rivale Platz 10, der leichteste), jung, vorlaut, gibt gern an, aber harmlos. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert. „Anfänger“ meint den Spieler",
+    "max": 60
+  },
+  "rivals.familie.name": {
+    "de": "Die Familienkutsche",
+    "wo": "Name des Rivalen auf Platz 9 (Karte, Rennen, Aufkleber). Kutsche = liebevoll-spöttisch für das Familienauto. Figur: eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank",
+    "max": 22
+  },
+  "rivals.familie.paint": {
+    "de": "Familien-Babyblau",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Die Familienkutsche (Rivale Platz 9) bekommt. Lack hellblau, Perleffekt",
+    "max": 24
+  },
+  "rivals.familie.special": {
+    "de": "Spaß-Rivale, überraschend schnell, nimmt gern den Standstreifen.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Die Familienkutsche (Rivale Platz 9). Standstreifen = Pannenstreifen der Autobahn",
+    "max": 130
+  },
+  "rivals.familie.title": {
+    "de": "Familienschreck",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Die Familienkutsche (Rivale Platz 9). Der Spieler ist der Schreck der Familie; scherzhaft",
+    "max": 24
+  },
+  "rivals.familie.say.discover": {
+    "de": "Mama hat gesagt, ich darf heute schnell fahren!",
+    "wo": "Die Familienkutsche (Rivale Platz 9), eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank. Sprechblase, wenn sie in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.familie.say.start": {
+    "de": "Anschnallen, Kinder!",
+    "wo": "Die Familienkutsche (Rivale Platz 9), eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank. Sprechblase beim Start des Rennens",
+    "max": 60
+  },
+  "rivals.familie.say.overtake": {
+    "de": "Platz da, Familie kommt!",
+    "wo": "Die Familienkutsche (Rivale Platz 9), eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank. Sprechblase im Rennen, sie hat den Spieler gerade überholt. „Familie“ ohne Artikel wie ein Ausruf",
+    "max": 60
+  },
+  "rivals.familie.say.close": {
+    "de": "Huch! Die Kinder schlafen!",
+    "wo": "Die Familienkutsche (Rivale Platz 9), eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt",
+    "max": 60
+  },
+  "rivals.familie.say.behind": {
+    "de": "Wir haben Pause gemacht, okay?",
+    "wo": "Die Familienkutsche (Rivale Platz 9), eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank. Sprechblase im Rennen, sie liegt hinter dem Spieler. Ausrede: Pause wie auf einer Familienreise",
+    "max": 60
+  },
+  "rivals.familie.say.ahead": {
+    "de": "Wer bremst, verliert!",
+    "wo": "Die Familienkutsche (Rivale Platz 9), eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank. Sprechblase im Rennen, sie liegt vor dem Spieler",
+    "max": 60
+  },
+  "rivals.familie.say.win": {
+    "de": "Okay … du bist gut. Die Kinder sind beeindruckt.",
+    "wo": "Die Familienkutsche (Rivale Platz 9), eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“",
+    "max": 70
+  },
+  "rivals.familie.say.lose": {
+    "de": "Von einem Familienwagen abgehängt. Autsch.",
+    "wo": "Die Familienkutsche (Rivale Platz 9), eine ganze Familie im Familienvan, fröhlich und chaotisch, Kinder auf der Rückbank. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert",
+    "max": 60
+  },
+  "rivals.ralle.name": {
+    "de": "Retro-Ralle",
+    "wo": "Name des Rivalen auf Platz 8 (Karte, Rennen, Aufkleber). Ralle = Kurzform von Ralf; Stabreim. Figur: Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom",
+    "max": 22,
+    "gleich": true
+  },
+  "rivals.ralle.paint": {
+    "de": "Ralles Retro-Orange",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Retro-Ralle (Rivale Platz 8) bekommt. Lack orange",
+    "max": 24
+  },
+  "rivals.ralle.special": {
+    "de": "Fährt ständig Slalom und blockiert dabei Spuren.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Retro-Ralle (Rivale Platz 8). Spuren = Fahrspuren",
+    "max": 130
+  },
+  "rivals.ralle.title": {
+    "de": "Ralle-Räumer",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Retro-Ralle (Rivale Platz 8). Der Spieler hat Ralle aus dem Weg geräumt; Stabreim",
+    "max": 24
+  },
+  "rivals.ralle.say.discover": {
+    "de": "Früher war alles besser – auch die Autos.",
+    "wo": "Retro-Ralle (Rivale Platz 8), Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom. Sprechblase, wenn er in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.ralle.say.start": {
+    "de": "Old School, Baby!",
+    "wo": "Retro-Ralle (Rivale Platz 8), Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom. Sprechblase beim Start des Rennens. Englisch, darf so bleiben",
+    "max": 60,
+    "gleich": true
+  },
+  "rivals.ralle.say.overtake": {
+    "de": "Retro schlägt Modern!",
+    "wo": "Retro-Ralle (Rivale Platz 8), Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom. Sprechblase im Rennen, er hat den Spieler gerade überholt",
+    "max": 60
+  },
+  "rivals.ralle.say.close": {
+    "de": "Hoppla, schön geschlängelt!",
+    "wo": "Retro-Ralle (Rivale Platz 8), Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt. geschlängelt = Slalom gefahren",
+    "max": 60
+  },
+  "rivals.ralle.say.behind": {
+    "de": "Mein Vergaser braucht kurz …",
+    "wo": "Retro-Ralle (Rivale Platz 8), Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom. Sprechblase im Rennen, er liegt hinter dem Spieler. Vergaser = Bauteil alter Motoren",
+    "max": 60
+  },
+  "rivals.ralle.say.ahead": {
+    "de": "Links, rechts, links – kannst du das?",
+    "wo": "Retro-Ralle (Rivale Platz 8), Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom. Sprechblase im Rennen, er liegt vor dem Spieler",
+    "max": 60
+  },
+  "rivals.ralle.say.win": {
+    "de": "Okay … du bist gut. Fast wie in den 80ern.",
+    "wo": "Retro-Ralle (Rivale Platz 8), Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“",
+    "max": 70
+  },
+  "rivals.ralle.say.lose": {
+    "de": "Klassiker gewinnen eben.",
+    "wo": "Retro-Ralle (Rivale Platz 8), Nostalgiker im Auto aus den 80ern, kumpelhaft, schwärmt von früher, fährt ständig Slalom. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert",
+    "max": 60
+  },
+  "rivals.draengler.name": {
+    "de": "Der Drängler",
+    "wo": "Name des Rivalen auf Platz 7 (Karte, Rennen, Aufkleber). Drängler = jemand, der dicht auffährt und drängelt. Figur: ungeduldig, aggressiv, grob, klebt an der Stoßstange",
+    "max": 22
+  },
+  "rivals.draengler.paint": {
+    "de": "Drängler-Mattschwarz",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Der Drängler (Rivale Platz 7) bekommt. Lack mattschwarz",
+    "max": 24
+  },
+  "rivals.draengler.special": {
+    "de": "Klebt an deiner Stoßstange, drängelt und schiebt dich Richtung Verkehr.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Der Drängler (Rivale Platz 7)",
+    "max": 130
+  },
+  "rivals.draengler.title": {
+    "de": "Drängler-Schreck",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Der Drängler (Rivale Platz 7). Der Schreck aller Drängler",
+    "max": 24
+  },
+  "rivals.draengler.say.discover": {
+    "de": "Linke Spur ist meine Spur.",
+    "wo": "Der Drängler (Rivale Platz 7), ungeduldig, aggressiv, grob, klebt an der Stoßstange. Sprechblase, wenn er in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.draengler.say.start": {
+    "de": "Mach Platz oder ich mach ihn mir!",
+    "wo": "Der Drängler (Rivale Platz 7), ungeduldig, aggressiv, grob, klebt an der Stoßstange. Sprechblase beim Start des Rennens",
+    "max": 60
+  },
+  "rivals.draengler.say.overtake": {
+    "de": "Rechts ist frei, Schnecke!",
+    "wo": "Der Drängler (Rivale Platz 7), ungeduldig, aggressiv, grob, klebt an der Stoßstange. Sprechblase im Rennen, er hat den Spieler gerade überholt. „Schnecke“ = langsamer Fahrer",
+    "max": 60
+  },
+  "rivals.draengler.say.close": {
+    "de": "Weg da!",
+    "wo": "Der Drängler (Rivale Platz 7), ungeduldig, aggressiv, grob, klebt an der Stoßstange. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt",
+    "max": 60
+  },
+  "rivals.draengler.say.behind": {
+    "de": "Ich sitz dir im Nacken …",
+    "wo": "Der Drängler (Rivale Platz 7), ungeduldig, aggressiv, grob, klebt an der Stoßstange. Sprechblase im Rennen, er liegt hinter dem Spieler. jemandem im Nacken sitzen = dicht hinter ihm sein",
+    "max": 60
+  },
+  "rivals.draengler.say.ahead": {
+    "de": "Lichthupe gefällig?",
+    "wo": "Der Drängler (Rivale Platz 7), ungeduldig, aggressiv, grob, klebt an der Stoßstange. Sprechblase im Rennen, er liegt vor dem Spieler. Lichthupe = kurzes Aufblenden, damit andere Platz machen; spöttisches Angebot",
+    "max": 60
+  },
+  "rivals.draengler.say.win": {
+    "de": "Okay … du bist gut. Respekt.",
+    "wo": "Der Drängler (Rivale Platz 7), ungeduldig, aggressiv, grob, klebt an der Stoßstange. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“",
+    "max": 70
+  },
+  "rivals.draengler.say.lose": {
+    "de": "Hab doch gesagt: Platz da!",
+    "wo": "Der Drängler (Rivale Platz 7), ungeduldig, aggressiv, grob, klebt an der Stoßstange. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert",
+    "max": 60
+  },
+  "rivals.nachtfalke.name": {
+    "de": "Nachtfalke",
+    "wo": "Name des Rivalen auf Platz 6 (Karte, Rennen, Aufkleber). Vogel als Deckname. Figur: kühl, geheimnisvoll, wenige Worte, fährt nur nachts",
+    "max": 22
+  },
+  "rivals.nachtfalke.paint": {
+    "de": "Nachtfalke Violett",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Nachtfalke (Rivale Platz 6) bekommt. Lack dunkelviolett mit Perleffekt",
+    "max": 24
+  },
+  "rivals.nachtfalke.special": {
+    "de": "Rennen bei Nacht. Er ist etwas schneller – nur mit Windschatten holst du ihn ein.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Nachtfalke (Rivale Platz 6). Windschatten = Sog hinter einem Auto, macht schneller",
+    "max": 130
+  },
+  "rivals.nachtfalke.title": {
+    "de": "Falkenjäger",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Nachtfalke (Rivale Platz 6). Der Spieler hat den Nachtfalken erlegt",
+    "max": 24
+  },
+  "rivals.nachtfalke.say.discover": {
+    "de": "Die Nacht gehört mir.",
+    "wo": "Nachtfalke (Rivale Platz 6), kühl, geheimnisvoll, wenige Worte, fährt nur nachts. Sprechblase, wenn er in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.nachtfalke.say.start": {
+    "de": "Halt dich an meinen Rücklichtern fest.",
+    "wo": "Nachtfalke (Rivale Platz 6), kühl, geheimnisvoll, wenige Worte, fährt nur nachts. Sprechblase beim Start des Rennens",
+    "max": 60
+  },
+  "rivals.nachtfalke.say.overtake": {
+    "de": "Zu langsam für die Nacht.",
+    "wo": "Nachtfalke (Rivale Platz 6), kühl, geheimnisvoll, wenige Worte, fährt nur nachts. Sprechblase im Rennen, er hat den Spieler gerade überholt",
+    "max": 60
+  },
+  "rivals.nachtfalke.say.close": {
+    "de": "Knapp. Aber elegant.",
+    "wo": "Nachtfalke (Rivale Platz 6), kühl, geheimnisvoll, wenige Worte, fährt nur nachts. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt",
+    "max": 60
+  },
+  "rivals.nachtfalke.say.behind": {
+    "de": "Nutz meinen Windschatten, solange du kannst.",
+    "wo": "Nachtfalke (Rivale Platz 6), kühl, geheimnisvoll, wenige Worte, fährt nur nachts. Sprechblase im Rennen, er liegt hinter dem Spieler. Windschatten = Sog hinter einem Auto, macht schneller",
+    "max": 60
+  },
+  "rivals.nachtfalke.say.ahead": {
+    "de": "Im Dunkeln sieht man dich gar nicht.",
+    "wo": "Nachtfalke (Rivale Platz 6), kühl, geheimnisvoll, wenige Worte, fährt nur nachts. Sprechblase im Rennen, er liegt vor dem Spieler",
+    "max": 60
+  },
+  "rivals.nachtfalke.say.win": {
+    "de": "Okay … du bist gut. Die Nacht gehört jetzt dir.",
+    "wo": "Nachtfalke (Rivale Platz 6), kühl, geheimnisvoll, wenige Worte, fährt nur nachts. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“",
+    "max": 70
+  },
+  "rivals.nachtfalke.say.lose": {
+    "de": "Im Dunkeln bist du verloren.",
+    "wo": "Nachtfalke (Rivale Platz 6), kühl, geheimnisvoll, wenige Worte, fährt nur nachts. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert",
+    "max": 60
+  },
+  "rivals.zwillinge.name": {
+    "de": "Die Zwillinge",
+    "wo": "Name des Rivalen auf Platz 5 (Karte, Rennen, Aufkleber). zwei Brüder. Figur: zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler",
+    "max": 22
+  },
+  "rivals.zwillinge.paint": {
+    "de": "Zwilling Türkis",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Die Zwillinge (Rivalen Platz 5) bekommt. Lack des ersten Zwillings, türkis",
+    "max": 24
+  },
+  "rivals.zwillinge.paint2": {
+    "de": "Zwilling Magenta",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Die Zwillinge (Rivalen Platz 5) bekommt. Lack des zweiten Zwillings, magenta",
+    "max": 24
+  },
+  "rivals.zwillinge.special": {
+    "de": "Zwei Gegner gleichzeitig: Du musst vor beiden ins Ziel. Einer blockt, einer zieht davon.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Die Zwillinge (Rivalen Platz 5). einer blockiert die Spur des Spielers, der andere fährt voraus",
+    "max": 130
+  },
+  "rivals.zwillinge.title": {
+    "de": "Zwillingsbrecher",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Die Zwillinge (Rivalen Platz 5). Der Spieler hat die Zwillinge besiegt",
+    "max": 24
+  },
+  "rivals.zwillinge.say.discover": {
+    "de": "Wir sind zu zweit. Du nicht.",
+    "wo": "Die Zwillinge (Rivalen Platz 5), zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler. Sprechblase, wenn einer von beiden in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.zwillinge.say.start": {
+    "de": "Doppelt hält besser!",
+    "wo": "Die Zwillinge (Rivalen Platz 5), zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler. Sprechblase beim Start des Rennens. Abwandlung der Redensart „Doppelt genäht hält besser“",
+    "max": 60
+  },
+  "rivals.zwillinge.say.overtake": {
+    "de": "Einer von uns ist immer vorn.",
+    "wo": "Die Zwillinge (Rivalen Platz 5), zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler. Sprechblase im Rennen, einer von beiden hat den Spieler gerade überholt",
+    "max": 60
+  },
+  "rivals.zwillinge.say.close": {
+    "de": "Huch – Bruder, pass auf!",
+    "wo": "Die Zwillinge (Rivalen Platz 5), zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt. ein Zwilling warnt den anderen",
+    "max": 60
+  },
+  "rivals.zwillinge.say.behind": {
+    "de": "Mein Bruder regelt das.",
+    "wo": "Die Zwillinge (Rivalen Platz 5), zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler. Sprechblase im Rennen, beide liegen hinter dem Spieler. Einer verlässt sich darauf, dass sein Bruder den Spieler noch einholt",
+    "max": 60
+  },
+  "rivals.zwillinge.say.ahead": {
+    "de": "Komm doch vorbei … wenn du kannst.",
+    "wo": "Die Zwillinge (Rivalen Platz 5), zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler. Sprechblase im Rennen, mindestens einer von beiden liegt vor dem Spieler",
+    "max": 60
+  },
+  "rivals.zwillinge.say.win": {
+    "de": "Okay … du bist gut. Sogar gegen uns beide.",
+    "wo": "Die Zwillinge (Rivalen Platz 5), zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“",
+    "max": 70
+  },
+  "rivals.zwillinge.say.lose": {
+    "de": "Zwei gegen einen – war klar.",
+    "wo": "Die Zwillinge (Rivalen Platz 5), zwei Brüder in zwei Autos, sprechen als „wir“, necken den Spieler. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert",
+    "max": 60
+  },
+  "rivals.outlaw.name": {
+    "de": "Outlaw",
+    "wo": "Name des Rivalen auf Platz 4 (Karte, Rennen, Aufkleber). Englisch für Gesetzloser, darf bleiben. Figur: Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei",
+    "max": 22,
+    "gleich": true
+  },
+  "rivals.outlaw.paint": {
+    "de": "Outlaw Blutrot",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Outlaw (Rivale Platz 4) bekommt. Lack dunkles Blutrot",
+    "max": 24
+  },
+  "rivals.outlaw.special": {
+    "de": "Brutal beim Beschleunigen, schwächer bei hohem Tempo. Die Polizei jagt euch beide.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Outlaw (Rivale Platz 4). „euch beide“ = ihn und den Spieler",
+    "max": 130
+  },
+  "rivals.outlaw.title": {
+    "de": "Gesetzeshüter",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Outlaw (Rivale Platz 4). Jemand, der dem Gesetz Geltung verschafft: Gegenstück zum Outlaw",
+    "max": 24
+  },
+  "rivals.outlaw.say.discover": {
+    "de": "Regeln? Nie gehört.",
+    "wo": "Outlaw (Rivale Platz 4), Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei. Sprechblase, wenn er in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.outlaw.say.start": {
+    "de": "Hörst du die Sirenen? Die sind für uns.",
+    "wo": "Outlaw (Rivale Platz 4), Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei. Sprechblase beim Start des Rennens",
+    "max": 60
+  },
+  "rivals.outlaw.say.overtake": {
+    "de": "V8 sagt Tschüss!",
+    "wo": "Outlaw (Rivale Platz 4), Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei. Sprechblase im Rennen, er hat den Spieler gerade überholt. V8 = Achtzylinder-Motor, bleibt",
+    "max": 60
+  },
+  "rivals.outlaw.say.close": {
+    "de": "Ha! Fast!",
+    "wo": "Outlaw (Rivale Platz 4), Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt",
+    "max": 60
+  },
+  "rivals.outlaw.say.behind": {
+    "de": "Oben raus fehlt mir die Luft …",
+    "wo": "Outlaw (Rivale Platz 4), Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei. Sprechblase im Rennen, er liegt hinter dem Spieler. „oben raus“ = bei hohem Tempo; ihm fehlt dort die Kraft",
+    "max": 60
+  },
+  "rivals.outlaw.say.ahead": {
+    "de": "Die Cops kriegen dich zuerst!",
+    "wo": "Outlaw (Rivale Platz 4), Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei. Sprechblase im Rennen, er liegt vor dem Spieler",
+    "max": 60
+  },
+  "rivals.outlaw.say.win": {
+    "de": "Okay … du bist gut. Für einen Gesetzestreuen.",
+    "wo": "Outlaw (Rivale Platz 4), Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“. Gesetzestreuer = jemand, der sich an Gesetze hält (der Spieler), spöttisch",
+    "max": 70
+  },
+  "rivals.outlaw.say.lose": {
+    "de": "Outlaws gewinnen immer.",
+    "wo": "Outlaw (Rivale Platz 4), Gesetzloser mit V8-Muskelauto, rau und lässig, pfeift auf die Polizei. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert",
+    "max": 60
+  },
+  "rivals.professor.name": {
+    "de": "Der Professor",
+    "wo": "Name des Rivalen auf Platz 3 (Karte, Rennen, Aufkleber). Spitzname. Figur: gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen",
+    "max": 22
+  },
+  "rivals.professor.paint": {
+    "de": "Professor Silber",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Der Professor (Rivale Platz 3) bekommt. Lack silber",
+    "max": 24
+  },
+  "rivals.professor.special": {
+    "de": "Fährt perfekte Linien ohne Fehler. Nur mit gutem Nitro-Timing zu schlagen (3 Nitro für das Rennen gestellt).",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Der Professor (Rivale Platz 3). Nitro = Beschleunigungs-Schub; „gestellt“ = der Spieler bekommt 3 Stück für dieses Rennen geschenkt",
+    "max": 130
+  },
+  "rivals.professor.title": {
+    "de": "Professor-Bezwinger",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Der Professor (Rivale Platz 3). Der Spieler hat den Professor bezwungen",
+    "max": 24
+  },
+  "rivals.professor.say.discover": {
+    "de": "Interessant. Lass uns das berechnen.",
+    "wo": "Der Professor (Rivale Platz 3), gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen. Sprechblase, wenn er in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.professor.say.start": {
+    "de": "Die Ideallinie lügt nie.",
+    "wo": "Der Professor (Rivale Platz 3), gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen. Sprechblase beim Start des Rennens. Ideallinie = schnellster Weg um die Kurve",
+    "max": 60
+  },
+  "rivals.professor.say.overtake": {
+    "de": "Physik ist auf meiner Seite.",
+    "wo": "Der Professor (Rivale Platz 3), gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen. Sprechblase im Rennen, er hat den Spieler gerade überholt",
+    "max": 60
+  },
+  "rivals.professor.say.close": {
+    "de": "Präzise wie immer.",
+    "wo": "Der Professor (Rivale Platz 3), gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt",
+    "max": 60
+  },
+  "rivals.professor.say.behind": {
+    "de": "Eine kleine Abweichung. Wird korrigiert.",
+    "wo": "Der Professor (Rivale Platz 3), gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen. Sprechblase im Rennen, er liegt hinter dem Spieler. Er spricht über sich selbst wie über eine Messung",
+    "max": 60
+  },
+  "rivals.professor.say.ahead": {
+    "de": "Deine Linie ist … ineffizient.",
+    "wo": "Der Professor (Rivale Platz 3), gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen. Sprechblase im Rennen, er liegt vor dem Spieler. Linie = Fahrlinie",
+    "max": 60
+  },
+  "rivals.professor.say.win": {
+    "de": "Okay … du bist gut. Das war nicht berechnet.",
+    "wo": "Der Professor (Rivale Platz 3), gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“",
+    "max": 70
+  },
+  "rivals.professor.say.lose": {
+    "de": "Wie vorhergesagt.",
+    "wo": "Der Professor (Rivale Platz 3), gebildet, überheblich, kühl, spricht wie in einer Vorlesung über Berechnungen. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert",
+    "max": 60
+  },
+  "rivals.diavolo.name": {
+    "de": "Diavolo",
+    "wo": "Name des Rivalen auf Platz 2 (Karte, Rennen, Aufkleber). Italienisch für Teufel, darf bleiben. Figur: teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze",
+    "max": 22,
+    "gleich": true
+  },
+  "rivals.diavolo.paint": {
+    "de": "Diavolo Inferno",
+    "wo": "Name des Autolacks, den man für den Sieg gegen Diavolo (Rivale Platz 2) bekommt. Lack feuerrot, wechselt die Farbe",
+    "max": 24,
+    "gleich": true
+  },
+  "rivals.diavolo.special": {
+    "de": "Mitten im Rennen kommen Unwetter und ein Tunnel dazu.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von Diavolo (Rivale Platz 2). Unwetter = Sturm und Regen",
+    "max": 130
+  },
+  "rivals.diavolo.title": {
+    "de": "Teufelsaustreiber",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen Diavolo (Rivale Platz 2). Exorzist; der Spieler hat Diavolo ausgetrieben",
+    "max": 24
+  },
+  "rivals.diavolo.say.discover": {
+    "de": "Willkommen in der Hölle.",
+    "wo": "Diavolo (Rivale Platz 2), teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze. Sprechblase, wenn er in einer normalen Fahrt zum ersten Mal auftaucht und den Spieler überholt",
+    "max": 60
+  },
+  "rivals.diavolo.say.start": {
+    "de": "Es wird gleich ungemütlich.",
+    "wo": "Diavolo (Rivale Platz 2), teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze. Sprechblase beim Start des Rennens",
+    "max": 60
+  },
+  "rivals.diavolo.say.overtake": {
+    "de": "Brenn!",
+    "wo": "Diavolo (Rivale Platz 2), teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze. Sprechblase im Rennen, er hat den Spieler gerade überholt. Ausruf an den Spieler",
+    "max": 60
+  },
+  "rivals.diavolo.say.close": {
+    "de": "Heiß, oder?",
+    "wo": "Diavolo (Rivale Platz 2), teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze. Sprechblase im Rennen, die beiden Autos haben sich gerade berührt",
+    "max": 60
+  },
+  "rivals.diavolo.say.behind": {
+    "de": "Der Sturm ist auf meiner Seite.",
+    "wo": "Diavolo (Rivale Platz 2), teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze. Sprechblase im Rennen, er liegt hinter dem Spieler",
+    "max": 60
+  },
+  "rivals.diavolo.say.ahead": {
+    "de": "Spürst du die Hitze?",
+    "wo": "Diavolo (Rivale Platz 2), teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze. Sprechblase im Rennen, er liegt vor dem Spieler",
+    "max": 60
+  },
+  "rivals.diavolo.say.win": {
+    "de": "Okay … du bist gut. Teuflisch gut.",
+    "wo": "Diavolo (Rivale Platz 2), teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“",
+    "max": 70
+  },
+  "rivals.diavolo.say.lose": {
+    "de": "Zur Hölle mit dir.",
+    "wo": "Diavolo (Rivale Platz 2), teuflisch, theatralisch, spricht von Hölle, Feuer und Hitze. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert. Verwünschung, spielerisch",
+    "max": 60
+  },
+  "rivals.overdose.paint": {
+    "de": "OVERDOSE Black",
+    "wo": "Name des Autolacks, den man für den Sieg gegen OVERDOSE (Endgegner, Platz 1) bekommt. Lack schwarz, Name wie der des Spiels",
+    "max": 24,
+    "gleich": true
+  },
+  "rivals.overdose.special": {
+    "de": "Rennen in 3 Phasen: dichter Verkehr → Polizei → Unwetter. 3 Nitro für das Rennen gestellt.",
+    "wo": "Rivalen-Karte: Hinweis zur Fahrweise von OVERDOSE (Endgegner, Platz 1). „gestellt“ = der Spieler bekommt 3 Nitro für dieses Rennen geschenkt",
+    "max": 130
+  },
+  "rivals.overdose.title": {
+    "de": "OVERDOSE-Bezwinger",
+    "wo": "Fahrertitel im Profil, Belohnung für den Sieg gegen OVERDOSE (Endgegner, Platz 1). OVERDOSE bleibt; der Spieler hat ihn bezwungen",
+    "max": 24
+  },
+  "rivals.overdose.say.start": {
+    "de": "Du hast keine Ahnung, worauf du dich einlässt.",
+    "wo": "OVERDOSE (Endgegner, Platz 1), maskiert, wortkarg, bedrohlich, völlig ruhig. Sprechblase beim Start des Rennens",
+    "max": 60
+  },
+  "rivals.overdose.say.overtake": {
+    "de": "Zu langsam.",
+    "wo": "OVERDOSE (Endgegner, Platz 1), maskiert, wortkarg, bedrohlich, völlig ruhig. Sprechblase im Rennen, er hat den Spieler gerade überholt",
+    "max": 60
+  },
+  "rivals.overdose.say.behind": {
+    "de": "Das ändert nichts.",
+    "wo": "OVERDOSE (Endgegner, Platz 1), maskiert, wortkarg, bedrohlich, völlig ruhig. Sprechblase im Rennen, er liegt hinter dem Spieler",
+    "max": 60
+  },
+  "rivals.overdose.say.ahead": {
+    "de": "Du bist nur ein Schatten.",
+    "wo": "OVERDOSE (Endgegner, Platz 1), maskiert, wortkarg, bedrohlich, völlig ruhig. Sprechblase im Rennen, er liegt vor dem Spieler",
+    "max": 60
+  },
+  "rivals.overdose.say.win": {
+    "de": "Okay … du bist gut. Du bist jetzt die Overdose.",
+    "wo": "OVERDOSE (Endgegner, Platz 1), maskiert, wortkarg, bedrohlich, völlig ruhig. Zitat nach dem Sieg des Spielers (und später auf seiner Karte): der Rivale hat verloren und erkennt den Spieler an. Alle Rivalen beginnen mit demselben Satz „Okay … du bist gut.“. „die Overdose“ = der Spieler ist jetzt selbst die Legende (Name des Spiels)",
+    "max": 70
+  },
+  "rivals.overdose.say.lose": {
+    "de": "Komm wieder, wenn du bereit bist.",
+    "wo": "OVERDOSE (Endgegner, Platz 1), maskiert, wortkarg, bedrohlich, völlig ruhig. Sprechblase und Zitat, wenn der Spieler verloren hat: der Rivale triumphiert",
+    "max": 60
+  }
+}

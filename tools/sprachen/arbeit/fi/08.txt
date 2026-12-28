@@ -1,0 +1,260 @@
+1827|Huippunopeus
+1828|Madallus
+1829|Kallistelu
+1830|Vakaus kaistanvaihdossa
+1831|Ohjausvaste
+1832|Pito
+1833|Kaistanvaihdon nopeus
+1834|Boostin kesto
+1835|Lisänopeus
+1836|Boostin voima
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Takasiipi
+1841|Takadiffuusori
+1842|Etuhuuli
+1843|Sivuhelmat
+1844|Konepelti
+1845|Widebody
+1846|Hillitty
+1847|Sport
+1848|Race
+1849|Performance
+1850|Leveä
+1851|Auton väri
+1852|Kiiltävä musta
+1853|Mattamusta
+1854|Hiilikuitu
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Pohjavalot päällä
+1859|Esikatselu
+1860|Päivä
+1861|Yö
+1862|Tila
+1863|Tasainen
+1864|Hengitys
+1865|Sateenkaari
+1866|Aalto
+1867|Kaksi väriä
+1868|Vauhti
+1869|Syke
+1870|Värinvaihto
+1871|Hehku
+1872|Poliisivilkku
+1873|Yönsininen
+1875|Muokkaa väriä
+1876|Väri 1
+1877|Väri 2
+1878|Edessä
+1879|Takana
+1880|Neonvärit
+1881|Voimakkuus
+1882|pois
+1883|Kertamaksu {price} tälle autolle, sitten kaikki värit ja tilat ilmaiseksi.
+1884|Pohjavalot · puuttuu {price}
+1885|Osta pohjavalot · {price}
+1886|Pohjavalot
+1887|Pinta
+1888|Kiilto
+1889|Kirkkaat, terävät heijastukset
+1890|Matta
+1891|Leveät, pehmeät valoheijastukset
+1892|Satiini
+1893|Kevyt silkkinen kiilto
+1894|Metalliväri
+1895|Metallinen hohto
+1896|Helmiäinen
+1897|Toinen väri, vaihtuu katselukulman mukaan
+1898|Helmiäisväri
+1899|Helmen kylläisyys
+1900|Vahvuus
+1901|Tehdasmaalaus
+1902|Tehdas · {hex}
+1903|Vapaa maalaus avattu tälle autolle – kaikki värit ja pinnat ilmaiseksi.
+1904|Vapaa maalaus: kertamaksu {price} tälle autolle, sen jälkeen kaikki värit ja pinnat ilmaiseksi. Tehdasmaalaus on aina ilmainen. Saldo: {balance}
+1905|Vapaa maalaus · puuttuu {price}
+1906|Osta maalaus · {price}
+1907|Vapaa maalaus
+1908|Pass-maalaukset
+1909|Erikoismaalaukset
+1910|Pass-maalaus Battle Passista – ilmainen kaikkiin autoihisi.
+1911|Polaarihelmiäinen
+1912|Hiilikuitumusta
+1913|Teollisuusruoste
+1914|Kameleontti
+1915|Kromi Racing Red
+1916|Neonhehku
+1917|Midnight Run
+1918|Kromihopea
+1919|Grafiittisatiini
+1920|Mestarimaalaus
+1921|Väriympyrä: vanteiden väri
+1922|Vakiovanne
+1923|Vanteiden väri avattu tälle autolle – kaikki värit ilmaiseksi.
+1924|Vanteiden väri: kertamaksu {price} tälle autolle, sen jälkeen kaikki värit ilmaiseksi. Vakiovanne on aina ilmainen. Saldo: {balance}
+1925|Vanteiden väri · puuttuu {price}
+1926|Osta vanteiden väri · {price}
+1927|Vanteiden väri
+1928|Boostivärit
+1929|Alkuperäinen
+1930|Väriympyrä: boostiväri
+1931|Boostiväri avattu tälle autolle – kaikki värit ilmaiseksi. Vain ulkonäkö, boosti pysyy yhtä voimakkaana.
+1932|Boostiväri: kertamaksu {price} tälle autolle, sen jälkeen kaikki värit ilmaiseksi. Alkuperäinen on aina ilmainen. Vain ulkonäkö, ei lisää tehoa. Saldo: {balance}
+1933|Boostiväri · puuttuu {price}
+1934|Osta boostiväri · {price}
+1935|Boostiväri
+1936|Numerot
+1937|Raidat
+1938|Muodot
+1939|Liekit
+1940|Sponsorit
+1941|Tagit
+1942|Rivaalit
+1943|Tila
+1944|Pyöritä
+1945|Sijoita
+1946|Kumoa
+1947|Tee uudelleen
+1948|{index}/{total}
+1949|+ Uusi tarra
+1950|Kierto
+1951|Koko
+1952|Monista
+1953|Siirrä eteen
+1954|Siirrä taakse
+1955|Vetäminen pyörittää autoa, ylös tai alas vetäminen muuttaa katselukulmaa, kahdella sormella zoomaat. Kun haluat liimata tarran, valitse ”{place}”.
+1956|Napauta maalattua kohtaa, niin tarra ”{name}” kiinnittyy siihen.
+1957|Siirrä tarraa vetämällä tai napauta toista kohtaa. Tarran napauttaminen valitsee sen.
+1958|Valitse tarra ylhäältä tai napauta jo liimattua.
+1959|{count, plural, one {Enintään # tarra autoa kohti.} other {Enintään # tarraa autoa kohti.}}
+1960|Tähän ei voi liimata tarraa: ikkunat, valot, renkaat ja rekisterikilpi on suojattu.
+1961|Nro {n}
+1962|Tuplaraidat
+1963|Mustat tuplaraidat
+1964|Kylkiraita
+1965|Kolme raitaa
+1966|Vauhtiviivat
+1967|Nuolikuvio
+1968|Ruutulippu
+1969|Hunajakenno
+1970|Maalitaulu
+1971|Vinoviivat
+1972|Hot rod -liekit
+1973|Siniset liekit
+1974|Tribaaliliekit
+1975|Stahl & Feuer
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|SIJA {place}
+1979|Classic
+1980|Kaari
+1981|Neon
+1982|MOOTTORIÖLJY TIELLE JA RADALLE
+1983|PITOA JOKA RADALLE
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Tervetuloa Highway Overdoseen
+1988|Maistuisiko lyhyt ajotunti? Muutamassa minuutissa tunnet kaikki temput, nitron, poliisin ja tapahtumat – ja lopuksi saat palkinnon.
+1989|Palkinto: {coins, plural, one {# kolikko} other {# kolikkoa}} + {nitro} nitro
+1990|Aloita opastus
+1991|Olen pelannut ennenkin
+1992|Jatketaanko opastusta?
+1993|Viimeksi pääsit oppitunnille {n}. Haluatko jatkaa siitä?
+1994|Jatka
+1995|Oppitunti {i} / {n}
+1996|Ohita
+1997|Ohita oppitunti
+1998|Tunti ▸▸
+1999|Vinkki: {text}
+2000|Ohitetaanko opastus?
+2001|Voit käydä sen myöhemmin uudelleen asetuksista. Palkinnon saat vain koko opastuksesta.
+2002|Kyllä, ohita
+2003|Jatka harjoittelua
+2004|Kolari – ei hätää, opastuksessa aloitat vain uudelleen.
+2005|Melkein – heti uudestaan!
+2006|Liikkeelle
+2007|Pisteet
+2008|Temput
+2009|Nitro
+2010|Luisu
+2011|Tien päällä
+2012|Poliisi
+2013|Tapahtumat
+2014|Ajon loppu
+2015|Liikkeelle
+2016|Autosi rullaa jo. Pyyhkäise kerran näyttöä – silloin matka alkaa ja valikkopalkki katoaa.
+2017|Menoksi!
+2018|Ohjaus
+2019|Aivan vasemmalle, sitten oikealle
+2020|Autosi seuraa sormeasi. Vedä se aivan vasemmalle ja sitten aivan oikealle.
+2021|Pidä sormi näytöllä ja liu’uta sitä sivulle – pyyhkäistä ei tarvitse.
+2022|Siistiä ohjausta!
+2023|Piennar
+2024|Käy pientareella ja palaa
+2025|Oikealla on piennar – aja sille hetkeksi ja takaisin. Jos viivyt yli 3 sekuntia, poliisi tulee. Osuma kaiteeseen = kolari.
+2026|Vedä aivan oikealle, viivy hetki ja palaa kaistalle.
+2027|Nopeasti käyty!
+2028|Pisteet ja kerroin
+2029|Jokaisesta tempusta saat pisteitä. Jos teet useita 4 sekunnin sisällä, kerroin nousee jopa arvoon ×5 (silloin saat bonuksen ”{combo}”). Myös jokainen ajettu metri lasketaan.
+2030|Selvä!
+2031|Tiukka ohitus
+2032|Tiukka ohitus – alle 90 cm
+2033|Ohita edessäsi oleva auto alle 90 cm:n etäisyydeltä.
+2034|Pysy viereisellä kaistalla, mutta vedä lähelle auton puoleista viivaa.
+2035|Tiukka ohitus!
+2036|Hiuksenhieno ohitus
+2037|Hiuksenhieno ohitus – alle 25 cm
+2038|Nyt vielä tiukemmin: alle 25 cm – melkein kylki kylkeen.
+2039|Vedä aivan auton viereen, kun ajat ohi. Rohkeasti vain!
+2040|Hiuksenhieno ohitus!
+2041|Välistä läpi
+2042|Suoraan keskeltä välistä
+2043|Kaksi autoa rinnakkain – aja niiden välistä keskeltä läpi.
+2044|Pysy keskikaistalla.
+2045|Välistä läpi!
+2046|Tuplakaistanvaihto
+2047|Kaksi kaistaa yhdellä vedolla
+2048|Vaihda yhdellä vedolla kahden kaistan yli – vasemmasta reunasta oikeaan tai päinvastoin.
+2049|Yksi nopea, pitkä veto sormella pysähtymättä.
+2050|Tuplakaistanvaihto!
+2051|Pujottelu
+2052|Vasen – oikea – vasen, nopeasti
+2053|Vasen, oikea, vasen: kolme kaistanvaihtoa nopeasti peräkkäin.
+2054|Lyhyitä, nopeita vetoja edestakaisin – aikaa kaikkiaan {sec, plural, one {# sekunti} other {# sekuntia}}.
+2055|Pujottelu!
+2056|Ohitus oikealta
+2057|Tiukka ohitus oikealta
+2058|Ohita auto tiukasti oikealta puolelta.
+2059|Pysy auton oikealla puolella ja vedä lähelle viivaa.
+2060|Ohitus oikealta!
+2061|Peesi
+2062|Rekan perään, sitten sivulle
+2063|Aja aivan rekan perään (alle {gap}) ja vaihda sitten kaistaa.
+2064|Mene aivan lähelle, sitten sivulle – ennen kuin osut rekan perään.
+2065|Peesi!
+2066|Letka
+2067|5 autoa 3 sekunnissa
+2068|Ohita viisi autoa 3 sekunnissa. Edessäsi oleva letka sopii siihen täydellisesti – pysy vain sen vieressä.
+2069|Älä vedä letkaan, vaan viiletä ohi viereistä kaistaa pitkin.
+2070|Letka ohitettu!
+2071|Rekkakisa
+2072|Ohi molemmista rekoista (vasen vapaa)
+2073|Kaksi rekkaa ohittaa toisiaan ja tukkii kaksi kaistaa. Aja molempien ohi.
+2074|Vapaa kaista on aivan vasemmalla.
+2075|Rekkakisa ohitettu!
+2076|Perässäroikkuja
+2077|Väistä perässäroikkujaa ja aja ohi
+2078|Kohta joku kiilaa piittaamatta kaistallesi. Väistä ja aja ohi.
+2079|Tarkkaile vilkkua – väistä heti kaistalle, jolta auto tulee.
+2080|Perässäroikkuja väistetty!
+2081|Viime hetkellä
+2082|Väistä vasta, kun näet ”{now}”
+2083|Aja kohti hidasta autoa ja vaihda kaistaa vasta aivan viime hetkellä.
+2084|Odota tekstiä ”{now}” – peli hidastuu sitä varten hetkeksi.
+2085|Nyt!
+2086|Viime hetkellä!
+2087|Nitro

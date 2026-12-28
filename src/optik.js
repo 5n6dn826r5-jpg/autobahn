@@ -4,17 +4,20 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { RIVALS } from './rivals-config.js?v=20261226051401';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261226051401';
-import { TAGS } from './tags.js?v=20261226051401';
+import { RIVALS } from './rivals-config.js?v=20261228050039';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261228050039';
+import { TAGS } from './tags.js?v=20261228050039';
+import { t, gross, schrift, beiWechsel } from './i18n.js?v=20261228050039';
 
 // ------------------------------------------------------------------ Lack
+/** Tabellenzeile [Kennung, Text, …]: Die Texte werden erst beim Lesen übersetzt und stimmen so auch nach einem Sprachwechsel */
+const zeile = (k, ...keys) => keys.reduce((z, key, i) => Object.defineProperty(z, i + 1, { get: () => t(key), enumerable: true }), [k]);
 export const FINISHES = [
-  ['glanz', 'Glanz', 'Klare, scharfe Spiegelungen'],
-  ['matt', 'Matt', 'Breite, weiche Lichtreflexe'],
-  ['satin', 'Satin', 'Leichter Seidenglanz'],
-  ['metallic', 'Metallic', 'Metallischer Schimmer'],
-  ['perl', 'Perleffekt', 'Zweite Farbe, wechselt mit dem Blickwinkel'],
+  zeile('glanz', 'optic.finish.gloss.name', 'optic.finish.gloss.info'),
+  zeile('matt', 'optic.finish.matte.name', 'optic.finish.matte.info'),
+  zeile('satin', 'optic.finish.satin.name', 'optic.finish.satin.info'),
+  zeile('metallic', 'optic.finish.metallic.name', 'optic.finish.metallic.info'),
+  zeile('perl', 'optic.finish.pearl.name', 'optic.finish.pearl.info'),
 ];
 // Sonder-Oberflächen nur über Pass-Lacke (nicht frei wählbar)
 const SPECIAL = ['chrom', 'chamaeleon', 'neon'];
@@ -22,20 +25,20 @@ const FIN = new Set([...FINISHES.map((f) => f[0]), ...SPECIAL]);
 
 /** Battle-Pass-Lacke: feste Farbe + Oberfläche, gratis für jedes eigene Auto, sobald im Pass abgeholt */
 export const PASS_PAINTS = {
-  paint_pearl: { name: 'Polarweiß Perleffekt', fx: { hex: 0xf1f2ef, finish: 'perl', pearl: 0x9fd0ff, amt: 0.85 } },
-  paint_kohle: { name: 'Carbon-Schwarz', fx: { hex: 0x1c1d21, finish: 'metallic', pearl: 0x6fa8ff, amt: 0.6 } },
-  paint_rost: { name: 'Industrie-Rost', fx: { hex: 0x8b3a1a, finish: 'satin', pearl: 0x6fa8ff, amt: 0.6 } },
-  paint_chamaeleon: { name: 'Chamäleon', fx: { hex: 0x3b1d72, finish: 'chamaeleon', pearl: 0x12d0a8, amt: 1 } },
-  paint_chrome_red: { name: 'Chrom Racing Red', fx: { hex: 0xd0142e, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
-  paint_neon: { name: 'Neon-Glow', fx: { hex: 0x12e05a, finish: 'neon', pearl: 0x6fa8ff, amt: 0.6 } },
-  paint_season: { name: 'Midnight Run', fx: { hex: 0x13203f, finish: 'perl', pearl: 0xff2438, amt: 0.95 } },
-  paint_chrome: { name: 'Chrom Silber', fx: { hex: 0xdfe3e8, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_pearl: { get name() { return t('optic.passPaint.pearl'); }, fx: { hex: 0xf1f2ef, finish: 'perl', pearl: 0x9fd0ff, amt: 0.85 } },
+  paint_kohle: { get name() { return t('optic.passPaint.carbonBlack'); }, fx: { hex: 0x1c1d21, finish: 'metallic', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_rost: { get name() { return t('optic.passPaint.industrialRust'); }, fx: { hex: 0x8b3a1a, finish: 'satin', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_chamaeleon: { get name() { return t('optic.passPaint.chameleon'); }, fx: { hex: 0x3b1d72, finish: 'chamaeleon', pearl: 0x12d0a8, amt: 1 } },
+  paint_chrome_red: { get name() { return t('optic.passPaint.chromeRed'); }, fx: { hex: 0xd0142e, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_neon: { get name() { return t('optic.passPaint.neonGlow'); }, fx: { hex: 0x12e05a, finish: 'neon', pearl: 0x6fa8ff, amt: 0.6 } },
+  paint_season: { get name() { return t('optic.passPaint.midnightRun'); }, fx: { hex: 0x13203f, finish: 'perl', pearl: 0xff2438, amt: 0.95 } },
+  paint_chrome: { get name() { return t('optic.passPaint.chromeSilver'); }, fx: { hex: 0xdfe3e8, finish: 'chrom', pearl: 0x6fa8ff, amt: 0.6 } },
 };
 // Meisterschafts-Lacke: für das Auto, das die Stufe erreicht hat (mastery: Stufe)
-PASS_PAINTS.paint_ms_graphit = { name: 'Graphit Satin', fx: { hex: 0x3b3e44, finish: 'satin', pearl: 0x6fa8ff, amt: 0.5 }, mastery: 4 };
-PASS_PAINTS.paint_ms_meister = { name: 'Meisterlack', fx: { hex: 0x15171c, finish: 'perl', pearl: 0xffcc4a, amt: 1 }, mastery: 10 };
+PASS_PAINTS.paint_ms_graphit = { get name() { return t('optic.masteryPaint.graphite'); }, fx: { hex: 0x3b3e44, finish: 'satin', pearl: 0x6fa8ff, amt: 0.5 }, mastery: 4 };
+PASS_PAINTS.paint_ms_meister = { get name() { return t('optic.masteryPaint.champion'); }, fx: { hex: 0x15171c, finish: 'perl', pearl: 0xffcc4a, amt: 1 }, mastery: 10 };
 // Rivalen-Lacke: nur für dasselbe Auto, nach dem Sieg (rival: id, car: Fahrzeug)
-for (const r of RIVALS) for (const [car, p] of [[r.car, r.paint], [r.car2, r.paint2]]) if (car && p) PASS_PAINTS[`paint_rv_${r.id}_${car}`] = { name: p.name, fx: p.fx, rival: r.id, car };
+for (const r of RIVALS) for (const [car, p] of [[r.car, r.paint], [r.car2, r.paint2]]) if (car && p) PASS_PAINTS[`paint_rv_${r.id}_${car}`] = { get name() { return p.name; }, fx: p.fx, rival: r.id, car };
 
 
 /** alte Lack-Logik (vor der freien Lackwahl): helle/dunkle Töne glänzend, mittlere metallic */
@@ -102,12 +105,13 @@ const num = (n, bg, fg) => ({ aspect: 1, draw(g, w, h) {
   g.lineWidth = w * 0.035; g.strokeStyle = fg; g.beginPath(); g.arc(w / 2, h / 2, w * 0.41, 0, Math.PI * 2); g.stroke();
   g.fillStyle = fg; g.font = `italic 800 ${w * 0.56}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), w / 2, h * 0.53);
 } });
+/** Werbeaufkleber: txt und sub liefern den Text erst beim Zeichnen */
 const sponsor = (txt, sub, bg, fg, acc) => ({ aspect: 3, draw(g, w, h) {
   g.fillStyle = bg; rr(g, 4, 4, w - 8, h - 8, h * 0.18); g.fill();
   g.fillStyle = acc; g.beginPath(); g.moveTo(w * 0.04, h * 0.82); g.lineTo(w * 0.16, h * 0.18); g.lineTo(w * 0.22, h * 0.18); g.lineTo(w * 0.1, h * 0.82); g.fill();
   g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `italic 800 ${h * 0.46}px ${FONT}`; g.fillText(txt, w * 0.58, sub ? h * 0.42 : h * 0.52, w * 0.74);
-  if (sub) { g.font = `600 ${h * 0.17}px ${FONT}`; g.fillText(sub, w * 0.58, h * 0.76, w * 0.74); }
+  g.font = `italic 800 ${h * 0.46}px ${schrift()}`; g.fillText(txt(), w * 0.58, sub ? h * 0.42 : h * 0.52, w * 0.74);
+  if (sub) { g.font = `600 ${h * 0.17}px ${schrift()}`; g.fillText(sub(), w * 0.58, h * 0.76, w * 0.74); }
 } });
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function flames(g, w, h, cols) {
@@ -120,41 +124,43 @@ function flames(g, w, h, cols) {
     g.quadraticCurveTo(w * 0.2 * s, h * 0.78, 0, h * 0.5 + h * 0.34 * s); g.closePath(); g.fill();
   }
 }
-export const STICKER_CATS = [['nummer', 'Nummern'], ['streifen', 'Streifen'], ['form', 'Formen'], ['flamme', 'Flammen'], ['sponsor', 'Sponsoren'], ['tag', 'Tags'], ['rival', 'Rivalen']];
+export const STICKER_CATS = [zeile('nummer', 'optic.stickerCategory.numbers'), zeile('streifen', 'optic.stickerCategory.stripes'), zeile('form', 'optic.stickerCategory.shapes'), zeile('flamme', 'optic.stickerCategory.flames'),
+  zeile('sponsor', 'optic.stickerCategory.sponsors'), zeile('tag', 'optic.stickerCategory.tags'), zeile('rival', 'optic.stickerCategory.rivals')];
 
 // HAYAT-Tags (Merts Graffiti, Vektor): Pfade per Path2D, scharf in jeder Größe
 const tagPaths = new Map();
 const tagPath = (d) => { if (!tagPaths.has(d)) tagPaths.set(d, new Path2D(d)); return tagPaths.get(d); };
 function drawTag(g, w, h, key, color, soft) {
-  const t = TAGS[key];
+  const T = TAGS[key];
   g.save();
-  g.scale(w / t.w, h / t.h);
+  g.scale(w / T.w, h / T.h);
   let fill = color;
   if (color === 'chrom') {                   // Chrom/Silber: harter Metallverlauf mit Lichtkante
-    const gr = g.createLinearGradient(0, 0, t.w * 0.25, t.h);
+    const gr = g.createLinearGradient(0, 0, T.w * 0.25, T.h);
     [[0, '#f7f9fb'], [0.28, '#9aa3ad'], [0.46, '#eef1f4'], [0.5, '#ffffff'], [0.62, '#7d858f'], [0.85, '#d9dee4'], [1, '#8e969f']].forEach(([o, c]) => gr.addColorStop(o, c));
     fill = gr;
   }
-  for (const [c, d] of t.s) {
+  for (const [c, d] of T.s) {
     g.fillStyle = fill || c;
     if (soft) { g.shadowColor = typeof fill === 'string' ? fill : c; g.shadowBlur = Math.max(1, w * 0.006); }   // weiche Sprühkante
     g.fill(tagPath(d));
   }
   g.restore();
 }
-const TAG_VARIANTS = [['classic', 'Classic'], ['bogen', 'Bogen'], ['pink', 'Pink', true], ['neon', 'Neon']];
-const TAG_COLORS = [['w', 'Weiß', '#f4f6f9'], ['b', 'Schwarz', '#121316'], ['r', 'Racing Red', '#d0142c'], ['c', 'Chrom', 'chrom']];
+// Kennung, Textschlüssel des Namens, weiche Sprühkante bzw. Farbe
+const TAG_VARIANTS = [['classic', 'optic.tag.classic'], ['bogen', 'optic.tag.arc'], ['pink', 'custom.color.pink', true], ['neon', 'optic.tag.neon']];
+const TAG_COLORS = [['w', 'custom.color.white', '#f4f6f9'], ['b', 'custom.color.black', '#121316'], ['r', 'custom.color.racingRed', '#d0142c'], ['c', 'custom.color.chrome', 'chrom']];
 function tagStickers() {
   const o = {};
   for (const [k, n, soft] of TAG_VARIANTS) {
-    const t = TAGS[k]; if (!t) continue;
-    const aspect = t.w / t.h;
-    const darkOriginal = t.s.every(([c]) => c === '#111317');
-    o[`tag_${k}`] = { cat: 'tag', name: `HAYAT ${n}`, aspect, thumbBg: darkOriginal ? '#d9dde3' : null, draw(g, w, h) { drawTag(g, w, h, k, null, soft); } };
-    const blackOriginal = t.s.every(([c]) => c === '#111317');   // Classic/Bogen sind schon schwarz
+    const T = TAGS[k]; if (!T) continue;
+    const aspect = T.w / T.h, variant = () => t(n);
+    const darkOriginal = T.s.every(([c]) => c === '#111317');
+    o[`tag_${k}`] = { cat: 'tag', get name() { return t('optic.sticker.tag', { variant }); }, aspect, thumbBg: darkOriginal ? '#d9dde3' : null, draw(g, w, h) { drawTag(g, w, h, k, null, soft); } };
+    const blackOriginal = T.s.every(([c]) => c === '#111317');   // Classic/Bogen sind schon schwarz
     for (const [ck, cn, col] of TAG_COLORS) {
       if (ck === 'b' && blackOriginal) continue;
-      o[`tag_${k}_${ck}`] = { cat: 'tag', name: `HAYAT ${n} ${cn}`, aspect, thumbBg: ck === 'b' || ck === 'r' ? '#d9dde3' : null, draw(g, w, h) { drawTag(g, w, h, k, col, soft); } };
+      o[`tag_${k}_${ck}`] = { cat: 'tag', get name() { return t('optic.sticker.tagColor', { variant, color: () => t(cn) }); }, aspect, thumbBg: ck === 'b' || ck === 'r' ? '#d9dde3' : null, draw(g, w, h) { drawTag(g, w, h, k, col, soft); } };
     }
   }
   return o;
@@ -164,45 +170,47 @@ function rivalStickers() {
   const o = {};
   for (const r of RIVALS) {
     const e = r.emblem;
-    o[`rv_${r.id}`] = { cat: 'rival', rival: r.id, name: r.name, aspect: 1, draw(g, w, h) {
+    o[`rv_${r.id}`] = { cat: 'rival', rival: r.id, get name() { return r.name; }, aspect: 1, draw(g, w, h) {
       const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.46;
       g.beginPath(); g.moveTo(cx, cy - R); g.lineTo(cx + R * 0.88, cy - R * 0.55); g.lineTo(cx + R * 0.75, cy + R * 0.45); g.lineTo(cx, cy + R); g.lineTo(cx - R * 0.75, cy + R * 0.45); g.lineTo(cx - R * 0.88, cy - R * 0.55); g.closePath();
       g.fillStyle = e.c1; g.fill(); g.lineWidth = R * 0.12; g.strokeStyle = e.c2; g.stroke();
       g.fillStyle = e.c2; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.font = `italic 800 ${R * (e.glyph.length > 1 ? 0.78 : 1.05)}px "Barlow Condensed", sans-serif`;
       g.fillText(e.glyph, cx, cy + R * 0.04);
-      g.font = `700 ${R * 0.2}px "Barlow Condensed", sans-serif`;
-      g.fillText(`PLATZ ${r.place}`, cx, cy + R * 0.66);
+      g.font = `700 ${R * 0.2}px ${schrift()}`;
+      g.fillText(t('optic.sticker.rivalPlace', { place: r.place }), cx, cy + R * 0.66, R * 0.95);
     } };
   }
   return o;
 }
+const nr = (n) => t('optic.sticker.number', { n: String(n) });
 export const STICKERS = {
-  n7: { cat: 'nummer', name: 'Nr. 7', ...num(7, '#ffffff', '#111317') },
-  n13: { cat: 'nummer', name: 'Nr. 13', ...num(13, '#111317', '#ffffff') },
-  n23: { cat: 'nummer', name: 'Nr. 23', ...num(23, '#ffffff', '#c8102e') },
-  n44: { cat: 'nummer', name: 'Nr. 44', ...num(44, '#f2c230', '#111317') },
-  n77: { cat: 'nummer', name: 'Nr. 77', ...num(77, '#ffffff', '#1e63ff') },
-  n99: { cat: 'nummer', name: 'Nr. 99', ...num(99, '#ff2438', '#ffffff') },
-  twin: { cat: 'streifen', name: 'Doppelstreifen', aspect: 0.5, draw(g, w, h) { g.fillStyle = '#f4f6f9'; g.fillRect(w * 0.08, 0, w * 0.34, h); g.fillRect(w * 0.58, 0, w * 0.34, h); } },
-  twinB: { cat: 'streifen', name: 'Doppelstreifen schwarz', aspect: 0.5, draw(g, w, h) { g.fillStyle = '#121316'; g.fillRect(w * 0.08, 0, w * 0.34, h); g.fillRect(w * 0.58, 0, w * 0.34, h); } },
-  side: { cat: 'streifen', name: 'Seitenstreifen', aspect: 5, draw(g, w, h) { g.fillStyle = '#ff2438'; g.beginPath(); g.moveTo(0, h * 0.2); g.lineTo(w, h * 0.42); g.lineTo(w, h * 0.62); g.lineTo(0, h * 0.8); g.fill(); g.fillStyle = '#f4f6f9'; g.fillRect(0, h * 0.86, w * 0.85, h * 0.08); } },
-  tri: { cat: 'streifen', name: 'Drei Streifen', aspect: 2, draw(g, w, h) { ['#8fd6f6', '#0e2a5c', '#ff2438'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); const x = w * (0.1 + i * 0.27); g.moveTo(x + w * 0.12, 0); g.lineTo(x + w * 0.3, 0); g.lineTo(x + w * 0.18, h); g.lineTo(x, h); g.fill(); }); } },
-  speed: { cat: 'streifen', name: 'Speedlines', aspect: 4, draw(g, w, h) { g.fillStyle = '#f4f6f9'; [0.18, 0.42, 0.66].forEach((y, i) => { g.beginPath(); g.moveTo(w * 0.05 * i, h * y); g.lineTo(w, h * (y + 0.04)); g.lineTo(w, h * (y + 0.1)); g.lineTo(w * 0.05 * i, h * (y + 0.16)); g.fill(); }); } },
-  chevron: { cat: 'form', name: 'Chevrons', aspect: 2, draw(g, w, h) { g.fillStyle = '#f2c230'; for (let i = 0; i < 3; i++) { const x = w * (0.08 + i * 0.3); g.beginPath(); g.moveTo(x, 0); g.lineTo(x + w * 0.14, 0); g.lineTo(x + w * 0.3, h / 2); g.lineTo(x + w * 0.14, h); g.lineTo(x, h); g.lineTo(x + w * 0.16, h / 2); g.fill(); } } },
-  checker: { cat: 'form', name: 'Zielflagge', aspect: 1.6, draw(g, w, h) { const n = 8, m = 5, cw = w / n, ch = h / m; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { g.fillStyle = (i + j) % 2 ? '#111317' : '#f4f6f9'; g.fillRect(i * cw, j * ch, cw + 0.5, ch + 0.5); } } },
-  hex: { cat: 'form', name: 'Waben', aspect: 1.4, draw(g, w, h) { const r = h / 7; g.lineWidth = r * 0.28; for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) { const x = i * r * 1.75 + (j % 2) * r * 0.87, y = j * r * 1.5; const a = Math.max(0, 1 - x / w); if (a <= 0.05) continue; g.strokeStyle = `rgba(30,32,36,${a})`; g.beginPath(); for (let k = 0; k < 6; k++) { const t = Math.PI / 3 * k + Math.PI / 6; g[k ? 'lineTo' : 'moveTo'](x + r * 0.8 * Math.cos(t), y + r * 0.8 * Math.sin(t)); } g.closePath(); g.stroke(); } } },
-  ring: { cat: 'form', name: 'Zielscheibe', aspect: 1, draw(g, w, h) { [['#f4f6f9', 0.47], ['#ff2438', 0.38], ['#f4f6f9', 0.27], ['#ff2438', 0.15]].forEach(([c, r]) => { g.fillStyle = c; g.beginPath(); g.arc(w / 2, h / 2, w * r, 0, Math.PI * 2); g.fill(); }); } },
-  slash: { cat: 'form', name: 'Schrägen', aspect: 2.5, draw(g, w, h) { ['#ff2438', '#f4f6f9', '#111317'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); const x = w * (0.06 + i * 0.26); g.moveTo(x + w * 0.18, 0); g.lineTo(x + w * 0.3, 0); g.lineTo(x + w * 0.12, h); g.lineTo(x, h); g.fill(); }); } },
-  flame: { cat: 'flamme', name: 'Hot-Rod-Flammen', aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#c8102e', '#ff7a1a', '#ffd23f']); } },
-  flameB: { cat: 'flamme', name: 'Blaue Flammen', aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#0d2a8a', '#1e63ff', '#8fd6f6']); } },
-  flameT: { cat: 'flamme', name: 'Tribal-Flammen', aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#111317']); } },
-  revier: { cat: 'sponsor', name: 'Redzone Oil', ...sponsor('REDZONE OIL', 'MOTORENÖL FÜR DIE BAHN', '#111317', '#f4f6f9', '#f2c230') },
-  poett: { cat: 'sponsor', name: 'Pitbox Tyres', ...sponsor('PITBOX TYRES', 'GRIP FÜR JEDE BAHN', '#f2c230', '#111317', '#111317') },
-  kohle: { cat: 'sponsor', name: 'Stahl & Feuer', ...sponsor('STAHL & FEUER', 'RACING TEAM', '#2a2d33', '#f4f6f9', '#ff2438') },
-  turbo: { cat: 'sponsor', name: 'Boostline Turbo', ...sponsor('BOOSTLINE TURBO', null, '#1e63ff', '#ffffff', '#ffffff') },
-  energy: { cat: 'sponsor', name: 'Overdose Energy', ...sponsor('OVERDOSE', 'ENERGY DRINK', '#ff2438', '#ffffff', '#111317') },
-  nitrox: { cat: 'sponsor', name: 'Nitrox Labs', ...sponsor('NITROX LABS', 'PERFORMANCE PARTS', '#0e1013', '#8fd6f6', '#8fd6f6') },
+  n7: { cat: 'nummer', get name() { return nr(7); }, ...num(7, '#ffffff', '#111317') },
+  n13: { cat: 'nummer', get name() { return nr(13); }, ...num(13, '#111317', '#ffffff') },
+  n23: { cat: 'nummer', get name() { return nr(23); }, ...num(23, '#ffffff', '#c8102e') },
+  n44: { cat: 'nummer', get name() { return nr(44); }, ...num(44, '#f2c230', '#111317') },
+  n77: { cat: 'nummer', get name() { return nr(77); }, ...num(77, '#ffffff', '#1e63ff') },
+  n99: { cat: 'nummer', get name() { return nr(99); }, ...num(99, '#ff2438', '#ffffff') },
+  twin: { cat: 'streifen', get name() { return t('optic.sticker.twinStripes'); }, aspect: 0.5, draw(g, w, h) { g.fillStyle = '#f4f6f9'; g.fillRect(w * 0.08, 0, w * 0.34, h); g.fillRect(w * 0.58, 0, w * 0.34, h); } },
+  twinB: { cat: 'streifen', get name() { return t('optic.sticker.twinStripesBlack'); }, aspect: 0.5, draw(g, w, h) { g.fillStyle = '#121316'; g.fillRect(w * 0.08, 0, w * 0.34, h); g.fillRect(w * 0.58, 0, w * 0.34, h); } },
+  side: { cat: 'streifen', get name() { return t('optic.sticker.sideStripe'); }, aspect: 5, draw(g, w, h) { g.fillStyle = '#ff2438'; g.beginPath(); g.moveTo(0, h * 0.2); g.lineTo(w, h * 0.42); g.lineTo(w, h * 0.62); g.lineTo(0, h * 0.8); g.fill(); g.fillStyle = '#f4f6f9'; g.fillRect(0, h * 0.86, w * 0.85, h * 0.08); } },
+  tri: { cat: 'streifen', get name() { return t('optic.sticker.threeStripes'); }, aspect: 2, draw(g, w, h) { ['#8fd6f6', '#0e2a5c', '#ff2438'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); const x = w * (0.1 + i * 0.27); g.moveTo(x + w * 0.12, 0); g.lineTo(x + w * 0.3, 0); g.lineTo(x + w * 0.18, h); g.lineTo(x, h); g.fill(); }); } },
+  speed: { cat: 'streifen', get name() { return t('optic.sticker.speedlines'); }, aspect: 4, draw(g, w, h) { g.fillStyle = '#f4f6f9'; [0.18, 0.42, 0.66].forEach((y, i) => { g.beginPath(); g.moveTo(w * 0.05 * i, h * y); g.lineTo(w, h * (y + 0.04)); g.lineTo(w, h * (y + 0.1)); g.lineTo(w * 0.05 * i, h * (y + 0.16)); g.fill(); }); } },
+  chevron: { cat: 'form', get name() { return t('optic.sticker.chevrons'); }, aspect: 2, draw(g, w, h) { g.fillStyle = '#f2c230'; for (let i = 0; i < 3; i++) { const x = w * (0.08 + i * 0.3); g.beginPath(); g.moveTo(x, 0); g.lineTo(x + w * 0.14, 0); g.lineTo(x + w * 0.3, h / 2); g.lineTo(x + w * 0.14, h); g.lineTo(x, h); g.lineTo(x + w * 0.16, h / 2); g.fill(); } } },
+  checker: { cat: 'form', get name() { return t('optic.sticker.checkeredFlag'); }, aspect: 1.6, draw(g, w, h) { const n = 8, m = 5, cw = w / n, ch = h / m; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { g.fillStyle = (i + j) % 2 ? '#111317' : '#f4f6f9'; g.fillRect(i * cw, j * ch, cw + 0.5, ch + 0.5); } } },
+  hex: { cat: 'form', get name() { return t('optic.sticker.honeycomb'); }, aspect: 1.4, draw(g, w, h) { const r = h / 7; g.lineWidth = r * 0.28; for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) { const x = i * r * 1.75 + (j % 2) * r * 0.87, y = j * r * 1.5; const a = Math.max(0, 1 - x / w); if (a <= 0.05) continue; g.strokeStyle = `rgba(30,32,36,${a})`; g.beginPath(); for (let k = 0; k < 6; k++) { const b = Math.PI / 3 * k + Math.PI / 6; g[k ? 'lineTo' : 'moveTo'](x + r * 0.8 * Math.cos(b), y + r * 0.8 * Math.sin(b)); } g.closePath(); g.stroke(); } } },
+  ring: { cat: 'form', get name() { return t('optic.sticker.target'); }, aspect: 1, draw(g, w, h) { [['#f4f6f9', 0.47], ['#ff2438', 0.38], ['#f4f6f9', 0.27], ['#ff2438', 0.15]].forEach(([c, r]) => { g.fillStyle = c; g.beginPath(); g.arc(w / 2, h / 2, w * r, 0, Math.PI * 2); g.fill(); }); } },
+  slash: { cat: 'form', get name() { return t('optic.sticker.slashes'); }, aspect: 2.5, draw(g, w, h) { ['#ff2438', '#f4f6f9', '#111317'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); const x = w * (0.06 + i * 0.26); g.moveTo(x + w * 0.18, 0); g.lineTo(x + w * 0.3, 0); g.lineTo(x + w * 0.12, h); g.lineTo(x, h); g.fill(); }); } },
+  flame: { cat: 'flamme', get name() { return t('optic.sticker.hotRodFlames'); }, aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#c8102e', '#ff7a1a', '#ffd23f']); } },
+  flameB: { cat: 'flamme', get name() { return t('optic.sticker.blueFlames'); }, aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#0d2a8a', '#1e63ff', '#8fd6f6']); } },
+  flameT: { cat: 'flamme', get name() { return t('optic.sticker.tribalFlames'); }, aspect: 2.6, draw(g, w, h) { flames(g, w, h, ['#111317']); } },
+  // Namen der erfundenen Marken bleiben in jeder Sprache gleich
+  revier: { cat: 'sponsor', name: 'Redzone Oil', ...sponsor(() => 'REDZONE OIL', () => t('optic.sponsorLine.oil'), '#111317', '#f4f6f9', '#f2c230') },
+  poett: { cat: 'sponsor', name: 'Pitbox Tyres', ...sponsor(() => 'PITBOX TYRES', () => t('optic.sponsorLine.tyres'), '#f2c230', '#111317', '#111317') },
+  kohle: { cat: 'sponsor', get name() { return t('optic.sticker.steelAndFire'); }, ...sponsor(() => gross(t('optic.sticker.steelAndFire')), () => t('optic.sponsorLine.racingTeam'), '#2a2d33', '#f4f6f9', '#ff2438') },
+  turbo: { cat: 'sponsor', name: 'Boostline Turbo', ...sponsor(() => 'BOOSTLINE TURBO', null, '#1e63ff', '#ffffff', '#ffffff') },
+  energy: { cat: 'sponsor', name: 'Overdose Energy', ...sponsor(() => 'OVERDOSE', () => t('optic.sponsorLine.energyDrink'), '#ff2438', '#ffffff', '#111317') },
+  nitrox: { cat: 'sponsor', name: 'Nitrox Labs', ...sponsor(() => 'NITROX LABS', () => t('optic.sponsorLine.performanceParts'), '#0e1013', '#8fd6f6', '#8fd6f6') },
   ho: { cat: 'sponsor', name: 'Highway Overdose', aspect: 3, draw(g, w, h) {
     g.fillStyle = '#ff2438'; g.beginPath(); g.moveTo(w * 0.02, h * 0.86); g.lineTo(w * 0.09, h * 0.14); g.lineTo(w * 0.15, h * 0.14); g.lineTo(w * 0.08, h * 0.86); g.fill();
     g.fillStyle = '#ffffff'; g.font = `italic 800 ${h * 0.36}px ${FONT}`; g.textBaseline = 'middle'; g.fillText('HIGHWAY', w * 0.19, h * 0.33, w * 0.78); g.fillText('OVERDOSE', w * 0.19, h * 0.7, w * 0.78);
@@ -212,10 +220,10 @@ export const STICKERS = {
 };
 export const MAX_STICKERS = 24;
 
-const texCache = new Map();
-export function stickerTexture(t) {
-  if (texCache.has(t)) return texCache.get(t);
-  const d = STICKERS[t];
+const texCache = new Map(), texMalen = [];
+export function stickerTexture(st) {
+  if (texCache.has(st)) return texCache.get(st);
+  const d = STICKERS[st];
   const c = document.createElement('canvas');
   const W = 512; c.width = d.aspect >= 1 ? W : Math.round(W * d.aspect); c.height = d.aspect >= 1 ? Math.round(W / d.aspect) : W;
   const tex = new THREE.CanvasTexture(c);
@@ -224,33 +232,39 @@ export function stickerTexture(t) {
   paint();
   // Spielschrift kann später geladen sein als der erste Aufkleber
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(paint);
-  texCache.set(t, tex);
+  texCache.set(st, tex); texMalen.push(paint);
   return tex;
 }
 /** kleine Vorschau fürs Menü (Daten-URL) */
 const thumbCache = new Map();
-export function stickerThumb(t) {
-  if (!thumbCache.has(t)) {
-    const d = STICKERS[t];
+export function stickerThumb(st) {
+  if (!thumbCache.has(st)) {
+    const d = STICKERS[st];
     const S = d.cat === 'tag' ? 192 : 96, I = S * 0.92;   // Tags: feine Striche -> doppelte Auflösung
     const c = document.createElement('canvas'); c.width = S; c.height = S;
     const g = c.getContext('2d');
     const w = d.aspect >= 1 ? I : I * d.aspect, h = d.aspect >= 1 ? I / d.aspect : I;
     g.translate((S - w) / 2, (S - h) / 2); d.draw(g, w, h);
-    thumbCache.set(t, c.toDataURL());
+    thumbCache.set(st, c.toDataURL());
   }
-  return thumbCache.get(t);
+  return thumbCache.get(st);
 }
+// Sprachwechsel: Aufkleber mit Wörtern (Werbung, Platz der Rivalen) neu zeichnen, noch einmal, sobald die Schrift der Sprache geladen ist
+beiWechsel(() => {
+  const neu = () => { thumbCache.clear(); for (const f of texMalen) f(); };
+  neu();
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(neu);
+});
 
 const matCache = new Map();
-function stickerMaterial(t) {
-  if (!matCache.has(t)) {
-    matCache.set(t, new THREE.MeshStandardMaterial({
-      map: stickerTexture(t), transparent: true, depthWrite: false, roughness: 0.42, metalness: 0,
+function stickerMaterial(st) {
+  if (!matCache.has(st)) {
+    matCache.set(st, new THREE.MeshStandardMaterial({
+      map: stickerTexture(st), transparent: true, depthWrite: false, roughness: 0.42, metalness: 0,
       polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
     }));
   }
-  return matCache.get(t);
+  return matCache.get(st);
 }
 
 export function sanitizeStickers(list) {

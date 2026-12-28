@@ -1,0 +1,260 @@
+781|Use só um espaço por vez.
+782|Pode usar letras, números, espaços, _ . e -.
+783|Mínimo de 3 caracteres.
+784|Máximo de 16 caracteres.
+785|O nome precisa ter pelo menos uma letra ou um número.
+786|Este nome não é permitido. Escolha outro.
+787|Este nome é reservado para o jogo.
+788|Salvando…
+789|O preço mudou. Confira o novo valor.
+790|Para mudar a placa, você precisa de {count, plural, one {# moeda} many {# de moedas} other {# moedas}}.
+791|Há novos preços. Recarregue o jogo.
+792|Nada foi cobrado.
+793|Falha ao salvar. Nada foi cobrado.
+794|Instale Highway Overdose
+795|Adicione o jogo à tela inicial: ele abre como um app de verdade, em tela cheia, com som e até sem internet.
+796|Versão {date} {time}
+797|Copiar link
+798|Link copiado ✓
+799|Jogar no navegador mesmo assim
+800|Highway Overdose foi feito para celular. Abra este link no seu iPhone ou Android e adicione o jogo à tela inicial.
+801|Tudo pronto!
+802|Highway Overdose já está na sua tela inicial. Abra por lá para jogar.
+803|Toque em <b>•••</b> ou no ícone <b>Compartilhar</b>, na parte de baixo
+804|Escolha <b>Compartilhar</b> e depois <b>Adicionar à Tela de Início</b> (talvez seja preciso rolar para baixo)
+805|Toque em <b>Adicionar</b> no canto superior direito
+806|Abra <b>Highway Overdose</b> pela Tela de Início
+807|<b>Abriu o link no WhatsApp, no Instagram ou em outro app?</b> Ali não funciona. Copie o link e abra no <b>Safari</b>.
+808|Instalar app
+809|No Chrome, toque em <b>⋮</b> no canto superior direito
+810|Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>
+811|Confirme em <b>Instalar</b>
+812|Abra <b>Highway Overdose</b> pela tela inicial
+813|Você está em um app como Instagram ou WhatsApp. Primeiro abra o link no <b>Chrome</b>.
+814|Battle Pass
+815|Recompensas
+816|Missões
+817|Boosts
+818|Títulos
+819|{d} d {h} h
+820|{h} h {m} min
+821|{m} min
+822|Temporada {n}
+823|Faltam {time}
+824|Premium
+825|Grátis
+826|Nível {n}
+827|NÍVEL
+828|Mostrar nível {n}
+829|Escolher nível
+830|Níveis
+831|Nível máx.
+832|Níveis anteriores
+833|Próximos níveis
+834|Faltam <b>{xp} XP</b> para {reward}
+835|Chegue ao nível {n} para desbloquear.
+836|Nova recompensa para resgatar
+837|Pular níveis
+838|Pular
+839|Progresso
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Faltam {xp} XP
+843|XP
+844|Ver grande prêmio: {prize}
+845|Grande prêmio · Nível {n}
+846|Resgatar
+847|Já resgatada
+848|{count, plural, one {# recompensa para resgatar} many {# de recompensas para resgatar} other {# recompensas para resgatar}}
+849|Ir até lá
+850|recompensas para resgatar
+851|resgatada
+852|resgatar
+853|disponível
+854|requer Premium
+855|bloqueada
+856|Nível {n}, {track}, {reward}, {state}
+857|Nível {n} · {track}
+858|Nível {n} · {track} · resgate agora
+859|A partir do nível {n}
+860|Premium · desde o nível {n}
+861|Baú bônus
+862|Ver baú bônus
+863|A cada {xp} XP <b>{coins, plural, one {+# moeda} many {+# de moedas} other {+# moedas}}</b>
+864|A cada {xp} XP <b>{coins, plural, one {+# moeda} many {+# de moedas} other {+# moedas}}</b> · <b>{count, plural, one {# baú pronto} many {# de baús prontos} other {# baús prontos}}</b>
+865|{count, plural, one {Resgatar baú bônus} many {Resgatar # de baús bônus} other {Resgatar # baús bônus}}
+866|{count, plural, one {Resgatar baú bônus} many {Resgatar # de baús bônus} other {Resgatar # baús bônus}} · +{coins}
+867|Você chegou ao nível {n}. A cada {xp} XP a mais, você ganha um baú bônus.
+868|A partir do nível {n}, a cada {xp} XP a mais você ganha um baú bônus.
+869|Ir para as missões
+870|{count, plural, one {+# moeda} many {+# de moedas} other {+# moedas}}
+871|{a} + {b}
+872|+ {extra}
+873|Título
+874|Banner
+875|Moldura
+876|Buzina
+877|Pintura
+878|Pintura sazonal
+879|Placa
+880|Neon
+881|Arrancada
+882|Extra
+883|Título “{name}”
+884|Buzina “{name}”
+885|Pintura “{name}”
+886|Pintura sazonal “{name}”
+887|Placa “{name}”
+888|Neon “{name}”
+889|Arrancada “{name}”
+890|Dupla retrô
+891|Sirene de fábrica
+892|Fanfarra italiana
+893|Apito de navio
+894|Branco polar perolado
+895|Preto carbono
+896|Ferrugem industrial
+897|Camaleão
+898|Cromado Racing Red
+899|Brilho neon
+900|Cromado prata
+901|Midnight Run
+902|Preto retrô
+903|Moldura cromada
+904|Moldura da temporada
+905|Pulsante
+906|Troca de cores
+907|Brasa
+908|Flash policial
+909|Azul noturno
+910|Fumaça de pneu branco-prata
+911|Fumaça de pneu roxa
+912|Fumaça de pneu vermelha
+913|Chamas no escapamento
+914|Pipocos no escapamento
+915|Burnout
+916|Pé de chumbo
+917|Rato de túnel
+918|Terror da polícia
+919|Falcão noturno
+920|Realeza do acostamento
+921|Lenda da estrada
+922|Mão na graxa
+923|Turno da noite
+924|Realeza do asfalto
+925|Boost de XP
+926|2× XP por {count, plural, one {# corrida} many {# de corridas} other {# corridas}}
+927|Boost de moedas
+928|2× moedas por {count, plural, one {# corrida} many {# de corridas} other {# corridas}}
+929|Trégua policial
+930|Polícia só após 5 ultrapassagens raspando, em vez de 3 ({count, plural, one {# corrida} many {# de corridas} other {# corridas}})
+931|Multiplicador inicial
+932|Todas as ações ×{factor} ({count, plural, one {# corrida} many {# de corridas} other {# corridas}})
+933|Segunda chance
+934|Continue 1× depois de bater ({count, plural, one {# corrida} many {# de corridas} other {# corridas}})
+935|×{n}
+936|{count, plural, one {# corrida} many {# de corridas} other {# corridas}}
+937|{name} · {info}
+938|Ativo · {count, plural, one {falta # corrida} many {faltam # de corridas} other {faltam # corridas}}
+939|Ativo
+940|Ativar
+941|Ativar mesmo assim
+942|Onde achar
+943|Não está no passe desta temporada.
+944|Disponíveis: {ready} · Ativos: {active}
+945|Boost do passe · não é o coração da pista
+946|A Segunda chance é um boost do passe. Ela não tem relação com o coração que você pega na pista.
+947|{count, plural, one {# corrida fora do ranking} many {# de corridas fora do ranking} other {# corridas fora do ranking}}
+948|{count, plural, one {Com este boost, a próxima corrida não conta para o ranking.} many {Com este boost, nenhuma das próximas # de corridas conta para o ranking.} other {Com este boost, nenhuma das próximas # corridas conta para o ranking.}}
+949|Equipado
+950|Escolher título
+951|{count, plural, one {# desbloqueado} many {# desbloqueados} other {# desbloqueados}}
+952|Seu título aparece na sua carteira de piloto. Pegue o primeiro no passe.
+953|Tirar título
+954|Nesta temporada
+955|Obter Premium
+956|Ver Premium
+957|Premium por {price}
+958|Premium ativo
+959|Passe Premium
+960|A trilha Premium está desbloqueada nesta temporada.
+961|Tenha acesso às recompensas Premium desta temporada. O desbloqueio não pula níveis.
+962|Código de presente
+963|O Premium não está disponível agora.
+964|Ouvir de novo
+965|Ir para a garagem
+966|Nível {n} · já está na sua garagem
+967|Você resgatou: {reward}
+968|Baú bônus · {count, plural, one {+# moeda} many {+# de moedas} other {+# moedas}}
+969|Nova missão diária
+970|Ativado: {boost}
+971|Título equipado: {title}
+972|Título removido
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (Boost de XP ×2)
+975|Battle Pass: +{xp} XP ({bonus} vieram do XP em dobro)
+976|Nível {n} do passe alcançado!
+977|Missão concluída: {mission} (+{xp} XP)
+978|Concluída
+979|Trocar
+980|Diárias
+981|Semanais
+982|Novas missões em
+983|As missões semanais não dependem das diárias.
+984|Você já usou a troca de hoje.
+985|Você pode trocar uma missão não concluída por dia.
+986|Trocar missão
+987|Trocar “{mission}” por uma nova missão diária? O progresso feito nesta missão será perdido. Uma troca por dia.
+988|Esta missão não está mais disponível
+989|Corra {count} km
+990|Ultrapasse raspando {count}×
+991|Ultrapasse raspando {count}× em uma corrida
+992|Faça “Por um triz” {count}×
+993|Faça “Por um triz” {count}× em uma corrida
+994|Despiste a polícia {count}×
+995|Despiste a polícia {count}× em uma corrida
+996|Faça uma corrida de mais de {count} km
+997|{count, plural, one {Faça # corrida de mais de {min} km} many {Faça # de corridas de mais de {min} km} other {Faça # corridas de mais de {min} km}}
+998|Chegue ao multiplicador ×{count}
+999|{count, plural, one {# corrida com multiplicador ×{min}} many {# de corridas com multiplicador ×{min}} other {# corridas com multiplicador ×{min}}}
+1000|Chegue ao multiplicador ×{min} em {count, plural, one {# corrida} many {# de corridas} other {# corridas}}
+1001|Use nitro {count}×
+1002|Corra {count} km direto sem bater
+1003|Passe por {count, plural, one {# saída} many {# de saídas} other {# saídas}} em uma corrida
+1004|Passe por {min, plural, one {# saída} many {# de saídas} other {# saídas}} em {count, plural, one {# corrida} many {cada uma de # de corridas} other {cada uma de # corridas}}
+1005|Conclua {count, plural, one {# evento} many {# de eventos} other {# eventos}}
+1006|Abra um corredor de emergência {count}×
+1007|Passe por {count, plural, one {# túnel} many {# de túneis} other {# túneis}}
+1008|Chegue a {count} km/h
+1009|{count, plural, one {# corrida} many {# de corridas} other {# corridas}} acima de {min} km/h
+1010|Chegue a {min} km/h em {count, plural, one {# corrida} many {# de corridas} other {# corridas}}
+1011|{count, plural, one {# ponto} many {# de pontos} other {# pontos}} em uma corrida
+1012|Marque {count, plural, one {# ponto} many {# de pontos} other {# pontos}}
+1013|Pegue o vácuo {count}×
+1014|Desvie de {count, plural, one {# apressadinho} many {# de apressadinhos} other {# apressadinhos}}
+1015|Corra {count} km no modo Contramão
+1016|Jogue {count, plural, one {# partida 1v1} many {# de partidas 1v1} other {# partidas 1v1}}
+1017|Vença {count, plural, one {# partida 1v1} many {# de partidas 1v1} other {# partidas 1v1}}
+1018|“Ultrapassou pela direita” {count}×
+1019|Passe sem bater por {count, plural, one {# trecho em obras} many {# de trechos em obras} other {# trechos em obras}}
+1020|Caia no radar {count}×
+1021|Junte {count, plural, one {# moeda} many {# de moedas} other {# moedas}}
+1022|Junte {count, plural, one {# moeda} many {# de moedas} other {# moedas}} em corridas
+1023|Corra em {count, plural, one {# dia} many {# de dias diferentes} other {# dias diferentes}}
+1024|Conclua {count, plural, one {# missão diária} many {# de missões diárias} other {# missões diárias}}
+1025|Supere um temporal {count}×
+1026|Passe por {count, plural, one {# carga especial} many {# de cargas especiais} other {# cargas especiais}}
+1027|Faça {count, plural, one {# corrida} many {# de corridas} other {# corridas}}
+1028|{a} {b}
+1029|{info} Chega em uma atualização.
+1030|{info}. Ative no passe, na aba “{tab}”.
+1031|{info}. Corridas com boost não contam para o ranking. Ative no passe, na aba “{tab}”.
+1032|{count, plural, one {# moeda direto no seu saldo.} many {# de moedas direto no seu saldo.} other {# moedas direto no seu saldo.}}
+1033|O carro vai direto para a sua garagem, com tuning e visual inclusos.
+1034|Aparece na sua carteira de piloto, abaixo do seu nome. Escolha no passe, na aba “{tab}”.
+1035|Fundo da sua carteira de piloto e da sua linha no ranking.
+1036|Moldura em volta da sua foto de perfil, no perfil e no ranking.
+1037|Moldura para a sua placa, em todos os seus carros. Escolha no perfil, em “Moldura da placa”.
+1038|Novo modo de neon. Tuning → Visual → Extras → Neon (o carro precisa ter neon).
+1039|Fumaça de pneu colorida em trocas duplas de faixa, slaloms e perda de controle. Tuning → Visual → Extras → Fumaça.
+1040|Na arrancada, as rodas patinam por um instante, com fumaça na sua cor.

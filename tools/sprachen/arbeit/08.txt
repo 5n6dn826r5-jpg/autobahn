@@ -1,0 +1,260 @@
+1827|30|Höchstgeschwindigkeit|Top speed|tuning.effect.topSpeed: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname
+1828|30|Tieferlegung|Lowering|tuning.effect.lowering: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: um wie viel das Auto tiefer liegt
+1829|30|Wanken|Body roll|tuning.effect.bodyRoll: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: seitliches Neigen der Karosserie in Kurven
+1830|30|Stabilität beim Spurwechsel|Lane change stability|tuning.effect.laneChangeStability: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname
+1831|30|Lenkreaktion|Steering response|tuning.effect.steeringResponse: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: wie schnell das Auto auf die Lenkung reagiert
+1832|30|Grip|Grip|tuning.effect.grip: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: Haftung der Reifen
+1833|30|Spurwechsel-Tempo|Lane change speed|tuning.effect.laneChangeSpeed: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: wie schnell das Auto die Spur wechselt
+1834|30|Schub-Dauer|Boost duration|tuning.effect.boostDuration: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: wie lange der Nitro-Schub hält
+1835|30|Extra-Tempo|Extra speed|tuning.effect.extraSpeed: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: zusätzliche Geschwindigkeit beim Nitro-Schub
+1836|30|Schubkraft|Boost strength|tuning.effect.boostForce: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: Stärke des Nitro-Schubs
+1837|12|+{value}|+{value}|tuning.value.plus: Tuning, Tabelle vorher/nachher: Zunahme. value = fertige Zahl mit Einheit, z. B. „15 km/h“ oder „8 %“ [darf gleich bleiben]
+1838|12|−{value}|−{value}|tuning.value.minus: Tuning, Tabelle vorher/nachher: Abnahme. value = fertige Zahl mit Einheit, z. B. „25 mm“ [darf gleich bleiben]
+1839|10|{n} mm|{n} mm|tuning.value.mm: Tuning, Tabelle vorher/nachher: Millimeter [darf gleich bleiben]
+1840|20|Heckspoiler|Rear wing|bodykit.part.wing: Optik → Bodykit, Anbauteil: Flügel am Heck
+1841|20|Heckdiffusor|Rear diffuser|bodykit.part.diffuser: Optik → Bodykit, Anbauteil: Diffusor unter der hinteren Stoßstange
+1842|20|Frontlippe|Front lip|bodykit.part.frontLip: Optik → Bodykit, Anbauteil: schmaler Spoiler unter der vorderen Stoßstange
+1843|20|Seitenschweller|Side skirts|bodykit.part.sideSkirts: Optik → Bodykit, Anbauteil: Leisten unten an den Seiten
+1844|20|Motorhaube|Hood|bodykit.part.hood: Optik → Bodykit, Anbauteil
+1845|20|Widebody|Widebody|bodykit.part.widebody: Optik → Bodykit, Anbauteil: verbreiterte Radläufe [darf gleich bleiben]
+1846|14|Dezent|Subtle|bodykit.variant.subtle: Optik → Bodykit, Ausführung eines Teils: unauffällig, klein
+1847|14|Sport|Sport|bodykit.variant.sport: Optik → Bodykit, Ausführung eines Teils: sportlich [darf gleich bleiben]
+1848|14|Race|Race|bodykit.variant.race: Optik → Bodykit, Ausführung eines Teils: wie im Rennsport, groß [darf gleich bleiben]
+1849|14|Performance|Performance|bodykit.variant.performance: Optik → Bodykit, Ausführung eines Teils: schärfer als „Sport“ [darf gleich bleiben]
+1850|14|Breit|Wide|bodykit.variant.wide: Optik → Bodykit, Ausführung der verbreiterten Radläufe
+1851|16|Wagenfarbe|Car color|bodykit.finish.carColor: Optik → Bodykit, Oberfläche eines Teils: lackiert wie das Auto
+1852|16|Glanzschwarz|Gloss black|bodykit.finish.glossBlack: Optik → Bodykit, Oberfläche eines Teils
+1853|16|Mattschwarz|Matte black|bodykit.finish.matteBlack: Optik → Bodykit, Oberfläche eines Teils
+1854|16|Carbon|Carbon|bodykit.finish.carbon: Optik → Bodykit, Oberfläche eines Teils: Kohlefaser [darf gleich bleiben]
+1855|14|Sport|Sport|bodykit.set.sport: Optik → Bodykit, Schnellauswahl: fertiges Paket aus mehreren Teilen [darf gleich bleiben]
+1856|14|Performance|Performance|bodykit.set.performance: Optik → Bodykit, Schnellauswahl: fertiges Paket aus mehreren Teilen [darf gleich bleiben]
+1857|14|Widebody|Widebody|bodykit.set.widebody: Optik → Bodykit, Schnellauswahl: Paket mit verbreiterten Radläufen [darf gleich bleiben]
+1858||Unterbodenbeleuchtung ein|Underglow on|glow.toggle: Optik → Unterboden, vorgelesener Name des Ein/Aus-Schalters
+1859||Vorschau|Preview|glow.preview.label: Optik → Unterboden, vorgelesener Name des Umschalters Tag/Nacht (Licht in der Garage, nur zum Ansehen)
+1860|9|Tag|Day|glow.preview.day: Optik → Unterboden, Vorschau bei Tageslicht (Gegenteil von Nacht)
+1861|9|Nacht|Night|glow.preview.night: Optik → Unterboden, Vorschau bei Nacht
+1862||Modus|Mode|glow.mode.label: Optik → Unterboden, vorgelesener Name der Leuchtmodi
+1863|14|Static|Static|glow.mode.static: Leuchtmodus: leuchtet gleichmäßig (im Deutschen englischer Name) [darf gleich bleiben]
+1864|14|Breathing|Breathing|glow.mode.breathing: Leuchtmodus: wird langsam heller und dunkler, „atmet“ (im Deutschen englischer Name) [darf gleich bleiben]
+1865|14|Rainbow|Rainbow|glow.mode.rainbow: Leuchtmodus: läuft durch alle Farben (im Deutschen englischer Name) [darf gleich bleiben]
+1866|14|Wave|Wave|glow.mode.wave: Leuchtmodus: Lichtwelle von vorn nach hinten (im Deutschen englischer Name) [darf gleich bleiben]
+1867|14|Dual Color|Dual color|glow.mode.dualColor: Leuchtmodus: vorn und hinten verschiedene Farben (im Deutschen englischer Name) [darf gleich bleiben]
+1868|14|Speed|Speed|glow.mode.speed: Leuchtmodus: Licht reagiert auf das Tempo (im Deutschen englischer Name) [darf gleich bleiben]
+1869|16|Pulsieren|Pulse|glow.mode.pulse: Leuchtmodus aus dem Battle Pass: pulsiert im Takt. Gleich wie pass.extra.ug_pulse
+1870|16|Farbwechsel|Color cycle|glow.mode.colorCycle: Leuchtmodus aus dem Battle Pass: wechselt zwischen zwei Farben. Gleich wie pass.extra.ug_cycle
+1871|16|Glut|Embers|glow.mode.ember: Leuchtmodus aus dem Battle Pass: rot-orange wie glühende Kohle. Gleich wie pass.extra.ug_glut
+1872|16|Polizei-Blitz|Police strobe|glow.mode.policeFlash: Leuchtmodus aus dem Battle Pass: blitzt blau und rot. Gleich wie pass.extra.ug_police
+1873|16|Nachtblau|Night blue|glow.mode.nightBlue: Leuchtmodus aus dem Battle Pass: tiefes Blau. Gleich wie pass.extra.ug_nightblue
+1875||Farbe bearbeiten|Edit color|glow.color.edit: Optik → Unterboden, vorgelesener Name der Auswahl, welche der zwei Farben geändert wird
+1876|12|Farbe 1|Color 1|glow.color.first: Optik → Unterboden, Modus Farbwechsel: erste Farbe
+1877|12|Farbe 2|Color 2|glow.color.second: Optik → Unterboden, Modus Farbwechsel: zweite Farbe
+1878|12|Vorne|Front|glow.color.front: Optik → Unterboden, Modus Dual Color: Farbe vorn am Auto
+1879|12|Hinten|Rear|glow.color.rear: Optik → Unterboden, Modus Dual Color: Farbe hinten am Auto
+1880||Neonfarben|Neon colors|glow.presets: Optik → Unterboden, vorgelesener Name der fertigen Farben
+1881|14|Intensität|Intensity|glow.intensity: Optik → Unterboden, Schieberegler: Leuchtkraft; dahinter steht der Wert in Prozent
+1882|8|aus|off|glow.intensity.off: Optik → Unterboden, steht hinter „Intensität“ statt der Prozentzahl: Licht ist aus
+1883||Einmalig {price} für dieses Auto, dann alle Farben und Modi gratis.|One-time {price} for this car, then all colors and modes are free.|glow.offer: Optik → Unterboden, Hinweis vor dem Kauf. price = Betrag samt „Münzen“
+1884|34|Unterboden · noch {price}|Underglow · {price} short|glow.button.missing: Tuning, Hauptknopf (gesperrt): so viele Münzen fehlen noch für die Unterbodenbeleuchtung. price = Betrag samt „Münzen“
+1885|34|Unterboden kaufen · {price}|Buy underglow · {price}|glow.button.buy: Tuning, Hauptknopf: Unterbodenbeleuchtung kaufen. price = Betrag samt „Münzen“
+1886|30|Unterbodenbeleuchtung|Underglow|glow.purchase: Kaufbestätigung, Titel: was gekauft wird
+1887||Oberfläche|Finish|optic.finish.label: Optik → Lack, vorgelesener Name der Auswahl des Lackfinishs
+1888|12|Glanz|Gloss|optic.finish.gloss.name: Lackfinish: glänzend
+1889|44|Klare, scharfe Spiegelungen|Clear, sharp reflections|optic.finish.gloss.info: Beschreibung des Lackfinishs „Glanz“ (Lack-Oberfläche in der Garage; wird derzeit nirgends angezeigt)
+1890|12|Matt|Matte|optic.finish.matte.name: Lackfinish: matt
+1891|44|Breite, weiche Lichtreflexe|Broad, soft light reflections|optic.finish.matte.info: Beschreibung des Lackfinishs „Matt“ (Lack-Oberfläche in der Garage; wird derzeit nirgends angezeigt)
+1892|12|Satin|Satin|optic.finish.satin.name: Lackfinish: seidenmatt
+1893|44|Leichter Seidenglanz|Subtle silky sheen|optic.finish.satin.info: Beschreibung des Lackfinishs „Satin“ (Lack-Oberfläche in der Garage; wird derzeit nirgends angezeigt)
+1894|12|Metallic|Metallic|optic.finish.metallic.name: Lackfinish: mit Metallpartikeln
+1895|44|Metallischer Schimmer|Metallic shimmer|optic.finish.metallic.info: Beschreibung des Lackfinishs „Metallic“ (Lack-Oberfläche in der Garage; wird derzeit nirgends angezeigt)
+1896|12|Perleffekt|Pearl|optic.finish.pearl.name: Lackfinish: Perlglanz mit zweiter Farbe
+1897|44|Zweite Farbe, wechselt mit dem Blickwinkel|Second color, shifts with the viewing angle|optic.finish.pearl.info: Beschreibung des Lackfinishs „Perleffekt“ (Lack-Oberfläche in der Garage; wird derzeit nirgends angezeigt)
+1898|16|Perlfarbe|Pearl color|optic.pearl.color: Optik → Lack, Schieberegler: zweite Farbe des Perleffekts
+1899|16|Perl-Sättigung|Pearl saturation|optic.pearl.saturation: Optik → Lack, Schieberegler: Sättigung der zweiten Farbe
+1900|16|Stärke|Strength|optic.pearl.strength: Optik → Lack, Schieberegler: wie stark der Perleffekt ist
+1901|14|Werkslack|Factory paint|optic.paint.factory: Optik → Lack, Knopf: zurück zum Originallack des Autos (immer kostenlos)
+1902|18|Werk · {hex}|Factory · {hex}|optic.paint.factoryHex: Optik → Lack, unter dem Farbfeld: Originallack ab Werk mit Farbcode. hex = z. B. #2B5FAE
+1903||Freie Lackwahl für dieses Auto freigeschaltet – alle Farben und Oberflächen gratis.|Custom paint unlocked for this car – all colors and finishes are free.|optic.paint.unlocked: Optik → Lack, Hinweis nach dem Kauf
+1904||Freie Lackwahl: einmalig {price} für dieses Auto, danach alle Farben und Oberflächen gratis. Werkslack ist immer kostenlos. Guthaben: {balance}|Custom paint: one-time {price} for this car, then all colors and finishes are free. Factory paint is always free. Balance: {balance}|optic.paint.offer: Optik → Lack, Hinweis vor dem Kauf. price und balance = Beträge samt „Münzen“
+1905|34|Freie Lackwahl · noch {price}|Custom paint · {price} short|optic.paint.button.missing: Tuning, Hauptknopf (gesperrt): so viele Münzen fehlen noch. price = Betrag samt „Münzen“
+1906|34|Lack kaufen · {price}|Buy paint · {price}|optic.paint.button.buy: Tuning, Hauptknopf. price = Betrag samt „Münzen“
+1907|30|Freie Lackwahl|Custom paint|optic.paint.purchase: Kaufbestätigung, Titel. Einmal kaufen, danach ist jede Farbe kostenlos
+1908||Pass-Lacke|Pass paints|optic.passPaint.group: Optik → Lack, vorgelesener Name der Reihe mit fertigen Lacken aus Battle Pass, Meisterschaft und Rivalen
+1909|18|Sonder-Lacke|Special paints|optic.passPaint.title: Optik → Lack, Überschrift der Reihe mit fertigen Lacken; dahinter „ · Name“
+1910||Pass-Lack aus dem Battle Pass – für alle deine Autos gratis.|Pass paint from the Battle Pass – free for all your cars.|optic.passPaint.info: Optik → Lack, Hinweis bei gewähltem Sonderlack
+1911|26|Polarweiß Perleffekt|Polar white pearl|optic.passPaint.pearl: Name eines fertigen Sonderlacks aus dem Battle Pass (Optik → Lack, vorgelesen und hinter „Sonder-Lacke ·“). Gleich wie pass.extra.paint_pearl
+1912|26|Carbon-Schwarz|Carbon black|optic.passPaint.carbonBlack: Name eines fertigen Sonderlacks aus dem Battle Pass (Optik → Lack, vorgelesen und hinter „Sonder-Lacke ·“). Gleich wie pass.extra.paint_kohle
+1913|26|Industrie-Rost|Industrial rust|optic.passPaint.industrialRust: Name eines fertigen Sonderlacks aus dem Battle Pass (Optik → Lack, vorgelesen und hinter „Sonder-Lacke ·“): rostbraun. Gleich wie pass.extra.paint_rost
+1914|26|Chamäleon|Chameleon|optic.passPaint.chameleon: Name eines fertigen Sonderlacks aus dem Battle Pass (Optik → Lack, vorgelesen und hinter „Sonder-Lacke ·“): Farbe wechselt mit dem Blickwinkel. Gleich wie pass.extra.paint_chamaeleon
+1915|26|Chrom Racing Red|Chrome Racing Red|optic.passPaint.chromeRed: Name eines fertigen Sonderlacks aus dem Battle Pass (Optik → Lack, vorgelesen und hinter „Sonder-Lacke ·“): verchromtes Rennrot. Gleich wie pass.extra.paint_chrome_red
+1916|26|Neon-Glow|Neon glow|optic.passPaint.neonGlow: Name eines fertigen Sonderlacks aus dem Battle Pass (Optik → Lack, vorgelesen und hinter „Sonder-Lacke ·“): leuchtet neongrün. Gleich wie pass.extra.paint_neon [darf gleich bleiben]
+1917|26|Midnight Run|Midnight Run|optic.passPaint.midnightRun: Name eines fertigen Sonderlacks aus dem Battle Pass (Optik → Lack, vorgelesen und hinter „Sonder-Lacke ·“): Eigenname der Saison. Gleich wie pass.extra.paint_season [darf gleich bleiben]
+1918|26|Chrom Silber|Chrome silver|optic.passPaint.chromeSilver: Name eines fertigen Sonderlacks aus dem Battle Pass (Optik → Lack, vorgelesen und hinter „Sonder-Lacke ·“). Gleich wie pass.extra.paint_chrome
+1919|26|Graphit Satin|Graphite satin|optic.masteryPaint.graphite: Name eines Sonderlacks für Fahrzeug-Meisterschaft Stufe 4: seidenmattes Dunkelgrau
+1920|26|Meisterlack|Mastery paint|optic.masteryPaint.champion: Name eines Sonderlacks für Fahrzeug-Meisterschaft Stufe 10: Schwarz mit Gold, Lack für Meister
+1921||Farbkreis: Felgenfarbe|Color wheel: rim color|optic.rims.wheel: Optik → Felgen, vorgelesener Name des Farbkreises
+1922|18|Serienfelge|Stock rim|optic.rims.stock: Optik → Felgen, unter dem Farbfeld: Originalfelge ohne eigene Farbe
+1923||Felgenfarbe für dieses Auto freigeschaltet – alle Farben gratis.|Rim color unlocked for this car – all colors are free.|optic.rims.unlocked: Optik → Felgen, Hinweis nach dem Kauf
+1924||Felgenfarbe: einmalig {price} für dieses Auto, danach alle Farben gratis. Serienfelge ist immer kostenlos. Guthaben: {balance}|Rim color: one-time {price} for this car, then all colors are free. The stock rim is always free. Balance: {balance}|optic.rims.offer: Optik → Felgen, Hinweis vor dem Kauf. price und balance = Beträge samt „Münzen“
+1925|34|Felgenfarbe · noch {price}|Rim color · {price} short|optic.rims.button.missing: Tuning, Hauptknopf (gesperrt): so viele Münzen fehlen noch. price = Betrag samt „Münzen“
+1926|34|Felgen kaufen · {price}|Buy rim color · {price}|optic.rims.button.buy: Tuning, Hauptknopf. price = Betrag samt „Münzen“
+1927|30|Felgenfarbe|Rim color|optic.rims.purchase: Kaufbestätigung, Titel. Einmal kaufen, danach ist jede Farbe kostenlos
+1928||Boost-Farben|Boost colors|optic.boost.presets: Optik → Boost, vorgelesener Name der fertigen Farben. Boost = Flamme und Licht beim Nitro-Schub
+1929|14|Original|Original|optic.boost.original: Optik → Boost, Knopf und Anzeige: ursprüngliche Farbe der Nitro-Flamme (kostenlos)
+1930||Farbkreis: Boost-Farbe|Color wheel: boost color|optic.boost.wheel: Optik → Boost, vorgelesener Name des Farbkreises
+1931||Boost-Farbe für dieses Auto freigeschaltet – alle Farben gratis. Nur Optik, der Boost bleibt gleich stark.|Boost color unlocked for this car – all colors are free. Looks only, the boost stays just as strong.|optic.boost.unlocked: Optik → Boost, Hinweis nach dem Kauf. Nur Optik = rein kosmetisch
+1932||Boost-Farbe: einmalig {price} für dieses Auto, danach alle Farben gratis. Original ist immer kostenlos. Nur Optik, kein Leistungsplus. Guthaben: {balance}|Boost color: one-time {price} for this car, then all colors are free. The original is always free. Looks only, no extra performance. Balance: {balance}|optic.boost.offer: Optik → Boost, Hinweis vor dem Kauf. price und balance = Beträge samt „Münzen“. Nur Optik = rein kosmetisch
+1933|34|Boost-Farbe · noch {price}|Boost color · {price} short|optic.boost.button.missing: Tuning, Hauptknopf (gesperrt): so viele Münzen fehlen noch. price = Betrag samt „Münzen“
+1934|34|Boost kaufen · {price}|Buy boost color · {price}|optic.boost.button.buy: Tuning, Hauptknopf: Boost-Farbe kaufen. price = Betrag samt „Münzen“
+1935|30|Boost-Farbe|Boost color|optic.boost.purchase: Kaufbestätigung, Titel. Einmal kaufen, danach ist jede Farbe kostenlos
+1936|12|Nummern|Numbers|optic.stickerCategory.numbers: Optik → Sticker, Gruppe: Startnummern
+1937|12|Streifen|Stripes|optic.stickerCategory.stripes: Optik → Sticker, Gruppe: Rennstreifen
+1938|12|Formen|Shapes|optic.stickerCategory.shapes: Optik → Sticker, Gruppe: geometrische Formen
+1939|12|Flammen|Flames|optic.stickerCategory.flames: Optik → Sticker, Gruppe
+1940|12|Sponsoren|Sponsors|optic.stickerCategory.sponsors: Optik → Sticker, Gruppe: Werbeaufkleber
+1941|12|Tags|Tags|optic.stickerCategory.tags: Optik → Sticker, Gruppe: Graffiti-Schriftzüge (Tags) [darf gleich bleiben]
+1942|12|Rivalen|Rivals|optic.stickerCategory.rivals: Optik → Sticker, Gruppe: Embleme besiegter Gegner
+1943||Modus|Mode|optic.stickerTool.mode: Optik → Sticker, vorgelesener Name des Umschalters „Drehen“/„Platzieren“
+1944|12|Drehen|Rotate|optic.stickerTool.rotateCar: Optik → Sticker, Umschalter: Fingerbewegung dreht das Auto
+1945|12|Platzieren|Place|optic.stickerTool.place: Optik → Sticker, Umschalter: Fingerbewegung setzt oder verschiebt Sticker. Wird im Hinweis in Anführungszeichen genannt
+1946||Rückgängig|Undo|optic.stickerTool.undo: Optik → Sticker, Symbolknopf (vorgelesen): letzten Schritt zurücknehmen
+1947||Wiederholen|Redo|optic.stickerTool.redo: Optik → Sticker, Symbolknopf (vorgelesen): zurückgenommenen Schritt wiederherstellen
+1948|12|{index} von {total}|{index} of {total}|optic.stickerTool.position: Optik → Sticker: der wievielte Sticker des Autos gewählt ist
+1949|20|+ Neuer Sticker|+ New sticker|optic.stickerTool.new: Optik → Sticker, Knopf: weiteren Sticker aussuchen
+1950|14|Drehung|Rotation|optic.stickerTool.rotation: Optik → Sticker, Schieberegler: Drehwinkel des Stickers
+1951|14|Größe|Size|optic.stickerTool.size: Optik → Sticker, Schieberegler: Größe des Stickers
+1952||Duplizieren|Duplicate|optic.stickerTool.duplicate: Optik → Sticker, Symbolknopf (vorgelesen): Sticker kopieren
+1953||Nach vorn|Bring forward|optic.stickerTool.forward: Optik → Sticker, Symbolknopf (vorgelesen): Sticker über die anderen legen
+1954||Nach hinten|Send backward|optic.stickerTool.backward: Optik → Sticker, Symbolknopf (vorgelesen): Sticker unter die anderen legen
+1955||Ziehen dreht das Auto, nach oben/unten ändert den Blickwinkel, zwei Finger zoomen. Zum Aufkleben „{place}“ wählen.|Drag to rotate the car, drag up/down to change the viewing angle, use two fingers to zoom. To apply a sticker, choose “{place}”.|optic.stickerHint.rotate: Optik → Sticker, Bedienhinweis. place = Name des Umschalters optic.stickerTool.place
+1956||Tippe auf eine lackierte Stelle, um „{name}“ aufzukleben.|Tap a painted area to apply “{name}”.|optic.stickerHint.armed: Optik → Sticker, Bedienhinweis. name = Name des gewählten Stickers
+1957||Sticker ziehen zum Verschieben oder auf eine andere Stelle tippen. Antippen eines Stickers wählt ihn aus.|Drag the sticker to move it, or tap another spot. Tap a sticker to select it.|optic.stickerHint.selected: Optik → Sticker, Bedienhinweis bei gewähltem Sticker
+1958||Wähle oben einen Sticker oder tippe einen aufgeklebten an.|Choose a sticker above or tap one that’s already on the car.|optic.stickerHint.choose: Optik → Sticker, Bedienhinweis ohne Auswahl
+1959||{count, plural, other {Maximal # Sticker pro Auto.}}|{count, plural, one {Maximum of # sticker per car.} other {Maximum of # stickers per car.}}|optic.stickerHint.max: Optik → Sticker, Hinweis: Obergrenze erreicht. count = 24
+1960||Hier geht kein Sticker: Scheiben, Leuchten, Reifen und Kennzeichen sind geschützt.|Stickers can’t go here: windows, lights, tires, and license plates are protected.|optic.stickerHint.protected: Optik → Sticker, kurze Warnung nach Tippen auf eine nicht lackierte Stelle
+1961|24|Nr. {n}|No. {n}|optic.sticker.number: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): Startnummer. n = 7, 13, 23, 44, 77 oder 99
+1962|24|Doppelstreifen|Twin stripes|optic.sticker.twinStripes: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen)
+1963|24|Doppelstreifen schwarz|Black twin stripes|optic.sticker.twinStripesBlack: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen)
+1964|24|Seitenstreifen|Side stripe|optic.sticker.sideStripe: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): Zierstreifen für die Autoseite, nicht der Standstreifen
+1965|24|Drei Streifen|Three stripes|optic.sticker.threeStripes: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen)
+1966|24|Speedlines|Speed lines|optic.sticker.speedlines: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): Geschwindigkeitslinien [darf gleich bleiben]
+1967|24|Chevrons|Chevrons|optic.sticker.chevrons: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): Winkel-/Pfeilmuster [darf gleich bleiben]
+1968|24|Zielflagge|Checkered flag|optic.sticker.checkeredFlag: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): schwarz-weiß karierte Flagge
+1969|24|Waben|Honeycomb|optic.sticker.honeycomb: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): Wabenmuster
+1970|24|Zielscheibe|Bullseye|optic.sticker.target: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): rot-weiße Ringe
+1971|24|Schrägen|Slashes|optic.sticker.slashes: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): drei schräge Balken
+1972|24|Hot-Rod-Flammen|Hot rod flames|optic.sticker.hotRodFlames: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen)
+1973|24|Blaue Flammen|Blue flames|optic.sticker.blueFlames: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen)
+1974|24|Tribal-Flammen|Tribal flames|optic.sticker.tribalFlames: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): schwarze Flammen im Tribal-Stil
+1975|20|Stahl & Feuer|Steel & Fire|optic.sticker.steelAndFire: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): erfundenes Rennteam. Steht auch in GROSSBUCHSTABEN auf dem Aufkleber; darf deutsch bleiben [darf gleich bleiben]
+1976|24|HAYAT {variant}|HAYAT {variant}|optic.sticker.tag: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): Graffiti-Schriftzug. HAYAT bleibt immer so. variant = Ausführung (Classic, Bogen, Pink, Neon) [darf gleich bleiben]
+1977|30|HAYAT {variant} {color}|HAYAT {variant} {color}|optic.sticker.tagColor: Optik → Sticker, Name eines Aufklebers (über den Reglern, in Hinweisen, vorgelesen): Graffiti-Schriftzug in einer Farbe. HAYAT bleibt immer so. variant = Ausführung, color = Farbname [darf gleich bleiben]
+1978|10|PLATZ {place}|PLACE {place}|optic.sticker.rivalPlace: Schrift auf dem Emblem-Aufkleber eines besiegten Gegners: Rang in der Rivalenliste (1–10), GROSSBUCHSTABEN, wo die Schrift das kennt
+1979|12|Classic|Classic|optic.tag.classic: Ausführung des Graffiti-Schriftzugs HAYAT: klassisch [darf gleich bleiben]
+1980|12|Bogen|Arc|optic.tag.arc: Ausführung des Graffiti-Schriftzugs HAYAT: gebogen geschrieben
+1981|12|Neon|Neon|optic.tag.neon: Ausführung des Graffiti-Schriftzugs HAYAT: Neonfarben [darf gleich bleiben]
+1982|30|MOTORENÖL FÜR DIE BAHN|MOTOR OIL FOR ROAD & TRACK|optic.sponsorLine.oil: Kleiner Werbespruch auf einem Autoaufkleber, GROSSBUCHSTABEN, wo die Schrift das kennt. Erfundene Ölmarke; Bahn = Autobahn und Rennbahn
+1983|30|GRIP FÜR JEDE BAHN|GRIP FOR EVERY TRACK|optic.sponsorLine.tyres: Kleiner Werbespruch auf einem Autoaufkleber, GROSSBUCHSTABEN, wo die Schrift das kennt. Erfundene Reifenmarke; Bahn = Autobahn und Rennbahn
+1984|30|RACING TEAM|RACING TEAM|optic.sponsorLine.racingTeam: Kleiner Werbespruch auf einem Autoaufkleber, GROSSBUCHSTABEN, wo die Schrift das kennt. Unter dem Namen eines erfundenen Rennteams [darf gleich bleiben]
+1985|30|ENERGY DRINK|ENERGY DRINK|optic.sponsorLine.energyDrink: Kleiner Werbespruch auf einem Autoaufkleber, GROSSBUCHSTABEN, wo die Schrift das kennt. Erfundenes Getränk [darf gleich bleiben]
+1986|30|PERFORMANCE PARTS|PERFORMANCE PARTS|optic.sponsorLine.performanceParts: Kleiner Werbespruch auf einem Autoaufkleber, GROSSBUCHSTABEN, wo die Schrift das kennt. Erfundener Hersteller von Tuningteilen [darf gleich bleiben]
+1987||Willkommen bei Highway Overdose|Welcome to Highway Overdose|tutorial.welcome.title: Erstes Fenster nach der Einrichtung, Überschrift. „Highway Overdose“ bleibt
+1988||Kurze Fahrstunde gefällig? In ein paar Minuten kennst du alle Manöver, Nitro, Polizei und Events – und am Ende gibt’s eine Belohnung.|Up for a quick driving lesson? In a few minutes you’ll know all the maneuvers, nitro, police, and events – and there’s a reward at the end.|tutorial.welcome.text: Willkommensfenster: lockere Einladung zum spielbaren Tutorial. Du-Form
+1989|40|Belohnung: {coins, plural, one {# Münze} other {# Münzen}} + {nitro} Nitro|Reward: {coins, plural, one {# coin} other {# coins}} + {nitro} nitro|tutorial.welcome.reward: Willkommensfenster, goldene Zeile: was es für das Tutorial gibt. coins = 2500, nitro = Anzahl Nitro-Kanister (5)
+1990|24|Tutorial starten|Start tutorial|tutorial.welcome.start: Willkommensfenster, grosser roter Knopf
+1991|28|Wiederkehrender Spieler|Returning player|tutorial.welcome.skip: Willkommensfenster, zweiter Knopf: „Ich habe schon gespielt“, überspringt das Tutorial
+1992|30|Tutorial fortsetzen?|Continue tutorial?|tutorial.resume.title: Fenster beim Start, wenn das Tutorial mittendrin abgebrochen wurde
+1993||Du warst zuletzt bei Station {n}. Willst du dort weitermachen?|Last time you got to lesson {n}. Do you want to continue there?|tutorial.resume.text: Tutorial fortsetzen: n = Nummer der Station (1–22). Station = Lektion der Fahrstunde
+1994|16|Weitermachen|Continue|tutorial.resume.yes: Tutorial fortsetzen: Knopf Ja
+1995|16|Station {i} / {n}|Lesson {i} / {n}|tutorial.bar.station: Tutorial-Karte, oben links: Lektion i von n
+1996|14|Überspringen|Skip|tutorial.bar.skip: Tutorial, kleiner Knopf: ganzes Tutorial überspringen
+1997|26|Station überspringen|Skip lesson|tutorial.bar.skipStation: Tutorial-Karte, unterstrichener Knopf: nur diese eine Lektion überspringen
+1998|12|Station ▸▸|Lesson ▸▸|tutorial.bar.skipStationShort: Schmale Leiste oben während der Übung: diese Lektion überspringen. ▸▸ = vorspulen, in Schriften von rechts nach links ◂◂
+1999||Tipp: {text}|Tip: {text}|tutorial.bar.tip: Tutorial-Karte, goldene Zeile nach mehreren Fehlversuchen. text = einer der Texte tutorial.station.….tip
+2000|32|Tutorial überspringen?|Skip tutorial?|tutorial.confirm.title: Rückfrage, Überschrift
+2001||Du kannst es später in den Einstellungen wiederholen. Die Belohnung gibt’s nur für das komplette Tutorial.|You can replay it later in the settings. You only get the reward for completing the whole tutorial.|tutorial.confirm.text: Rückfrage beim Überspringen des Tutorials
+2002|18|Ja, überspringen|Yes, skip|tutorial.confirm.yes: Rückfrage, roter Knopf
+2003|18|Weiter üben|Keep practicing|tutorial.confirm.no: Rückfrage, Knopf: im Tutorial bleiben
+2004||Crash – kein Problem, im Tutorial geht’s einfach nochmal los.|Crash – no problem, in the tutorial you simply start again.|tutorial.fail.crash: Tutorial-Karte, rote Zeile nach einem Unfall: die Lektion beginnt neu
+2005|60|Knapp daneben – gleich nochmal!|So close – try again!|tutorial.fail.missed: Tutorial-Karte, rote Zeile: Aufgabe nicht geschafft, die Lektion beginnt neu. „Knapp daneben“ = fast geschafft
+2006|18|Losfahren|Start driving|tutorial.section.start: Tutorial, grosse kurze Einblendung zu Beginn eines Abschnitts: Grundlagen des Fahrens
+2007|18|Punkte|Points|tutorial.section.points: Tutorial, grosse kurze Einblendung: Abschnitt über Punkte
+2008|18|Manöver|Maneuvers|tutorial.section.maneuvers: Tutorial, grosse kurze Einblendung: Abschnitt über Fahrmanöver
+2009|18|Nitro|Nitro|tutorial.section.nitro: Tutorial, grosse kurze Einblendung: Abschnitt über Nitro [darf gleich bleiben]
+2010|18|Ausbrechen|Skidding|tutorial.section.spinout: Tutorial, grosse kurze Einblendung: Abschnitt über das ausbrechende Heck (Auto gerät ins Schleudern)
+2011|20|Auf der Strecke|On the road|tutorial.section.road: Tutorial, grosse kurze Einblendung: Abschnitt über Dinge am Strassenrand (Blitzer, Ausfahrten)
+2012|18|Polizei|Police|tutorial.section.police: Tutorial, grosse kurze Einblendung: Abschnitt über die Verfolgung durch die Polizei
+2013|18|Events|Events|tutorial.section.events: Tutorial, grosse kurze Einblendung: Abschnitt über Ereignisse auf der Strecke (Baustelle, Tunnel, Unwetter)
+2014|18|Rundenende|End of run|tutorial.section.runEnd: Tutorial, grosse kurze Einblendung: Abschnitt über das Ende einer Fahrt (Runde = eine Fahrt)
+2015|30|Losfahren|Start driving|tutorial.station.setOff.title: Tutorial, Titel der Lektion: Fahrt beginnen
+2016|170|Dein Auto rollt schon. Wisch einmal übers Display – dann geht’s los und die Menüleiste verschwindet.|Your car is already rolling. Swipe once across the screen – then you’re off and the menu bar disappears.|tutorial.station.setOff.text: Tutorial, Anleitung
+2017|26|Los geht’s!|Let’s go!|tutorial.station.setOff.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2018|30|Lenken|Steering|tutorial.station.steer.title: Tutorial, Titel der Lektion
+2019|38|Ganz links, dann ganz rechts|Far left, then far right|tutorial.station.steer.goal: Tutorial, Kurzziel in der schmalen Leiste. Richtungen aus Sicht des Fahrers
+2020|170|Dein Auto folgt deinem Finger. Zieh es nach ganz links und dann nach ganz rechts.|Your car follows your finger. Drag it all the way to the left, then all the way to the right.|tutorial.station.steer.text: Tutorial, Anleitung. links/rechts = auf der Strasse
+2021|120|Finger einfach liegen lassen und seitlich schieben – du musst nicht wischen.|Just keep your finger on the screen and slide it sideways – you don’t need to swipe.|tutorial.station.steer.tip: Tutorial, Tipp nach einer Weile
+2022|26|Sauber gelenkt!|Clean steering!|tutorial.station.steer.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2023|30|Standstreifen|Hard shoulder|tutorial.station.shoulder.title: Tutorial, Titel der Lektion. Standstreifen = Pannenstreifen rechts neben den Fahrspuren
+2024|40|Kurz auf den Standstreifen und zurück|Briefly onto the hard shoulder and back|tutorial.station.shoulder.goal: Tutorial, Kurzziel in der schmalen Leiste
+2025|190|Rechts ist der Standstreifen – fahr kurz drauf und wieder runter. Bleibst du länger als 3 Sekunden, kommt die Polizei. Leitplanke berühren = Crash.|The hard shoulder is on the right – drive onto it briefly, then get back off. Stay longer than 3 seconds and the police come after you. Touching the guardrail = crash.|tutorial.station.shoulder.text: Tutorial, Anleitung. Wer länger als 3 Sekunden auf dem Standstreifen bleibt, wird von der Polizei verfolgt. Rechts = rechter Rand der Strasse. Crash = Unfall, beendet die Fahrt
+2026|120|Ganz nach rechts ziehen, kurz bleiben, zurück in die Spur.|Drag all the way to the right, stay there briefly, then return to your lane.|tutorial.station.shoulder.tip: Tutorial, Tipp
+2027|28|Kurz drauf, wieder runter!|Quickly on and off again!|tutorial.station.shoulder.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2028|30|Punkte & Multiplikator|Points & multiplier|tutorial.station.points.title: Tutorial, Titel der Lektion
+2029|230|Jedes Manöver bringt Punkte. Schaffst du mehrere innerhalb von 4 Sekunden, steigt der Multiplikator bis ×5 (dann gibt’s den „{combo}“). Jeder gefahrene Meter zählt auch.|Every maneuver earns points. Do several within 4 seconds and the multiplier climbs up to ×5 (that’s when you get the “{combo}” bonus). Every meter you drive counts too.|tutorial.station.points.text: Tutorial, Anleitung. combo = Name der Bonusmeldung bei ×5, schon übersetzt (score.action.comboMaster, deutsch „Combo-Meister“), in den Anführungszeichen der Sprache
+2030|26|Verstanden!|Got it!|tutorial.station.points.ok: Tutorial, Erfolgsstempel (gross, eine Zeile): der Spieler hat die Erklärung gelesen
+2031|30|Knapp überholt|Near miss|tutorial.station.closePass.title: Tutorial, Titel der Lektion: ein Auto mit wenig seitlichem Abstand überholen. Name des Manövers wie score.action.closePass
+2032|38|Knapp vorbei – unter 90 cm|Near miss – under 90 cm|tutorial.station.closePass.goal: Tutorial, Kurzziel in der schmalen Leiste. cm = Zentimeter seitlicher Abstand
+2033|170|Überhol das Auto vor dir mit weniger als 90 cm Abstand.|Overtake the car ahead of you with less than 90 cm between you.|tutorial.station.closePass.text: Tutorial, Anleitung
+2034|120|Bleib in der Spur daneben, aber zieh nah an die Linie zu ihm ran.|Stay in the lane next to it, but drag close to the line on its side.|tutorial.station.closePass.tip: Tutorial, Tipp. ihm = das andere Auto, Linie = Fahrbahnmarkierung
+2035|26|Knapp überholt!|Near miss!|tutorial.station.closePass.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2036|30|Haarscharf|Razor-close|tutorial.station.hairline.title: Tutorial, Titel der Lektion: noch viel knapper überholen als „Knapp überholt“. Name des Manövers wie score.action.veryClosePass
+2037|38|Haarscharf vorbei – unter 25 cm|Razor-close – under 25 cm|tutorial.station.hairline.goal: Tutorial, Kurzziel in der schmalen Leiste
+2038|170|Jetzt noch enger: unter 25 cm – fast Lack an Lack.|Now even tighter: under 25 cm – almost paint to paint.|tutorial.station.hairline.text: Tutorial, Anleitung. Lack an Lack = die Autos berühren sich fast
+2039|120|Zieh direkt neben ihn, während du vorbeifährst. Ein bisschen Mut!|Drag right up beside the car as you drive past. Be brave!|tutorial.station.hairline.tip: Tutorial, Tipp. ihn = das andere Auto
+2040|26|Haarscharf!|Razor-close!|tutorial.station.hairline.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2041|30|Durch die Lücke|Through the gap|tutorial.station.gap.title: Tutorial, Titel der Lektion: zwischen zwei nebeneinander fahrenden Autos hindurch. Name des Manövers wie score.action.throughGap
+2042|38|Mitten durch die Lücke|Right through the middle of the gap|tutorial.station.gap.goal: Tutorial, Kurzziel in der schmalen Leiste
+2043|170|Zwei Autos nebeneinander – fahr in der Mitte zwischen beiden durch.|Two cars side by side – drive through the middle between them.|tutorial.station.gap.text: Tutorial, Anleitung
+2044|120|Halte dich in der mittleren Spur.|Stay in the middle lane.|tutorial.station.gap.tip: Tutorial, Tipp
+2045|26|Durch die Lücke!|Through the gap!|tutorial.station.gap.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2046|30|Doppelter Spurwechsel|Double lane change|tutorial.station.doubleLane.title: Tutorial, Titel der Lektion: zwei Fahrspuren auf einmal wechseln. Name des Manövers wie score.action.doubleLaneChange
+2047|38|Zwei Spuren in einem Zug|Two lanes in one move|tutorial.station.doubleLane.goal: Tutorial, Kurzziel. Zug = eine Bewegung mit dem Finger
+2048|170|Wechsle in einem Zug über zwei Spuren – von ganz links nach ganz rechts oder andersrum.|Cross two lanes in one move – from far left to far right or the other way around.|tutorial.station.doubleLane.text: Tutorial, Anleitung. Zug = eine Bewegung mit dem Finger
+2049|120|Ein schneller, langer Zug mit dem Finger, ohne anzuhalten.|One long, quick drag with your finger, without stopping.|tutorial.station.doubleLane.tip: Tutorial, Tipp
+2050|26|Doppelter Spurwechsel!|Double lane change!|tutorial.station.doubleLane.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2051|30|Slalom|Slalom|tutorial.station.slalom.title: Tutorial, Titel der Lektion [darf gleich bleiben]
+2052|38|Links – rechts – links, schnell|Left – right – left, fast|tutorial.station.slalom.goal: Tutorial, Kurzziel in der schmalen Leiste
+2053|170|Links, rechts, links: drei Spurwechsel schnell hintereinander.|Left, right, left: three lane changes in quick succession.|tutorial.station.slalom.text: Tutorial, Anleitung
+2054|120|Kurze, schnelle Züge hin und her – alles innerhalb von {sec, plural, one {# Sekunde} other {# Sekunden}}.|Short, quick drags back and forth – all within {sec, plural, one {# second} other {# seconds}}.|tutorial.station.slalom.tip: Tutorial, Tipp. Züge = Bewegungen mit dem Finger; sec = 2,5 (Dezimalzahl, schon im Format der Sprache)
+2055|26|Slalom!|Slalom!|tutorial.station.slalom.ok: Tutorial, Erfolgsstempel (gross, eine Zeile) [darf gleich bleiben]
+2056|30|Rechts überholt|Overtook on the right|tutorial.station.rightPass.title: Tutorial, Titel der Lektion: ein Auto auf der rechten Seite überholen (in Deutschland eigentlich verboten, gibt hier Punkte). Name des Manövers wie score.action.passedOnRight
+2057|38|Rechts knapp vorbei|Near miss on the right|tutorial.station.rightPass.goal: Tutorial, Kurzziel in der schmalen Leiste
+2058|170|Überhol das Auto knapp auf der rechten Seite.|Overtake the car closely on its right side.|tutorial.station.rightPass.text: Tutorial, Anleitung
+2059|120|Rechts daneben bleiben und nah an die Linie ziehen.|Stay to the right of the car and drag close to the line.|tutorial.station.rightPass.tip: Tutorial, Tipp. Linie = Fahrbahnmarkierung
+2060|26|Rechts überholt!|Overtook on the right!|tutorial.station.rightPass.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2061|30|Windschatten|Slipstream|tutorial.station.slipstream.title: Tutorial, Titel der Lektion: dicht hinter einem Fahrzeug fahren gibt danach Tempo. Name des Manövers wie score.action.slipstream
+2062|38|Dicht hinter den LKW, dann raus|Close behind the truck, then pull out|tutorial.station.slipstream.goal: Tutorial, Kurzziel. raus = zur Seite ausscheren
+2063|170|Fahr dicht hinter den LKW (unter {gap}) und schwenk dann aus.|Drive close behind the truck (under {gap}), then pull out.|tutorial.station.slipstream.text: Tutorial, Anleitung. gap = „10 m“ mit Einheit; ausschwenken = die Spur wechseln
+2064|120|Ganz nah ran, dann zur Seite raus – bevor du auffährst.|Get really close, then pull out to the side – before you hit the truck.|tutorial.station.slipstream.tip: Tutorial, Tipp. auffahren = hinten in den LKW fahren
+2065|26|Windschatten!|Slipstream!|tutorial.station.slipstream.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2066|30|Kolonne|Convoy|tutorial.station.convoy.title: Tutorial, Titel der Lektion: Kolonne = viele Autos dicht hintereinander, sie werden schnell überholt. Name des Manövers wie score.action.convoy
+2067|38|5 Autos in 3 Sekunden|5 cars in 3 seconds|tutorial.station.convoy.goal: Tutorial, Kurzziel in der schmalen Leiste: überholen
+2068|170|Überhol fünf Autos in 3 Sekunden. Die Kolonne vor dir ist perfekt dafür – bleib einfach daneben.|Overtake five cars in 3 seconds. The convoy ahead is perfect for that – just stay in the lane next to it.|tutorial.station.convoy.text: Tutorial, Anleitung. daneben = in der Spur neben der Kolonne
+2069|120|Nicht in die Kolonne ziehen, einfach in der Spur daneben vorbeirauschen.|Don’t drag into the convoy, just rush past it in the next lane.|tutorial.station.convoy.tip: Tutorial, Tipp
+2070|26|Kolonne!|Convoy!|tutorial.station.convoy.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2071|30|Elefantenrennen|Truck race|tutorial.station.truckRace.title: Tutorial, Titel der Lektion. Deutsche Redensart: ein LKW überholt einen anderen ganz langsam und blockiert beide Spuren. Sinngemäss übersetzen (LKW-Rennen), nicht „Elefanten“, wenn das niemand versteht. Gleiches Wort wie in score.action.truckRace
+2072|38|An beiden LKW vorbei (links frei)|Past both trucks (left lane is free)|tutorial.station.truckRace.goal: Tutorial, Kurzziel. links frei = die linke Spur ist nicht blockiert
+2073|170|Zwei LKW überholen sich und blockieren zwei Spuren. Zieh an beiden vorbei.|One truck is overtaking another and they’re blocking two lanes. Get past both of them.|tutorial.station.truckRace.text: Tutorial, Anleitung
+2074|120|Die freie Spur ist ganz links.|The free lane is on the far left.|tutorial.station.truckRace.tip: Tutorial, Tipp. frei = ohne Fahrzeuge
+2075|28|Elefantenrennen überholt!|Truck race overtaken!|tutorial.station.truckRace.ok: Tutorial, Erfolgsstempel (gross, eine Zeile): an den beiden LKW vorbei
+2076|30|Drängler|Tailgater|tutorial.station.cutIn.title: Tutorial, Titel der Lektion: rücksichtsloser Fahrer, der plötzlich in deine Spur zieht. Gleiches Wort wie in score.action.tailgaterDodged
+2077|38|Drängler ausweichen und vorbei|Dodge the tailgater and get past|tutorial.station.cutIn.goal: Tutorial, Kurzziel in der schmalen Leiste
+2078|170|Gleich zieht jemand ohne Rücksicht in deine Spur. Weich aus und fahr an ihm vorbei.|Someone is about to pull recklessly into your lane. Dodge them and drive past.|tutorial.station.cutIn.text: Tutorial, Anleitung
+2079|120|Achte auf den Blinker – dann sofort in seine alte Spur ausweichen.|Watch for the turn signal – then immediately dodge into the lane they came from.|tutorial.station.cutIn.tip: Tutorial, Tipp. seine alte Spur = die Spur, aus der der Drängler kommt
+2080|26|Drängler ausgewichen!|Tailgater dodged!|tutorial.station.cutIn.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2081|30|Last Second|Last second|tutorial.station.lastSecond.title: Tutorial, Titel der Lektion: erst im letzten Moment ausweichen. Name des Manövers wie score.action.lastSecond [darf gleich bleiben]
+2082|38|Erst bei „{now}“ ausweichen|Don’t dodge until “{now}”|tutorial.station.lastSecond.goal: Tutorial, Kurzziel. now = die Einblendung „Jetzt!“, schon übersetzt (tutorial.station.lastSecond.now)
+2083|170|Fahr auf das langsame Auto zu und wechsle erst im allerletzten Moment die Spur.|Drive toward the slow car and only change lanes at the very last moment.|tutorial.station.lastSecond.text: Tutorial, Anleitung
+2084|120|Warte auf „{now}“ – das Spiel wird dafür kurz langsamer.|Wait for “{now}” – the game slows down briefly for it.|tutorial.station.lastSecond.tip: Tutorial, Tipp. now = die Einblendung „Jetzt!“, schon übersetzt (tutorial.station.lastSecond.now)
+2085|12|Jetzt!|Now!|tutorial.station.lastSecond.now: Tutorial, riesige Einblendung im richtigen Moment zum Ausweichen
+2086|26|Last Second!|Last second!|tutorial.station.lastSecond.ok: Tutorial, Erfolgsstempel (gross, eine Zeile) [darf gleich bleiben]
+2087|30|Nitro|Nitro|tutorial.station.nitro.title: Tutorial, Titel der Lektion [darf gleich bleiben]

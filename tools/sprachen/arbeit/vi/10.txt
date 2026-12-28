@@ -1,0 +1,260 @@
+2348|Hiện tại bạn có thể nhận Premium bằng mã quà tặng.
+2349|Hạng {place}: {name}, {value}
+2350|Huy hiệu trên hồ sơ
+2351|Chưa có huy hiệu nào. Bạn mở khóa thành tựu khi lái xe.
+2352|Bạn nhận danh hiệu trong Battle Pass, khi đánh bại đối thủ, từ cấp thông thạo 5 và ở cấp thành tựu V.
+2353|Không danh hiệu
+2354|Xe đang chọn
+2355|Thông thạo cấp {level}
+2356|Quãng đường
+2357|Chuỗi ngày
+2358|Theo luật tính điểm cũ
+2359|Cách tính điểm đã được làm mới. Bạn vẫn giữ các kỷ lục này, còn lượt chạy mới được tính riêng.
+2360|đến {date}
+2361|ngày {date}
+2362|Đua thời gian {track}
+2363|Biển số
+2364|Lần đổi biển số tiếp theo: <b>{price}</b>. Thử nghiệm, chọn ngẫu nhiên và đổi kiểu biển đều miễn phí.
+2365|Mỗi biển số chỉ có một: biển đã có người dùng sẽ bị khóa.
+2366|Gara
+2367|Sắp ra mắt
+2368|Lọc xe
+2369|{tab}, {count, plural, other {# xe}}
+2370|Xe trước
+2371|Xe tiếp theo
+2372|Độ xe này
+2373|Đánh dấu là xe mơ ước
+2374|Xe mơ ước
+2375|còn {km} km
+2376|còn thiếu {price}
+2377|Đánh dấu yêu thích
+2378|Bỏ yêu thích
+2379|Kiểu xem
+2380|Quay lại danh sách
+2381|Đã mua và chọn xe.
+2382|Xem xe đã sở hữu
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Thông thạo · Cấp {level}
+2386|Cấp cao nhất
+2387|Phần thưởng tiếp theo: <em>{reward}</em>
+2388|{n} s lên 100
+2389|Nhiệm vụ đặc biệt: {task}
+2390|{progress} · Đã hoàn thành nhiệm vụ
+2391|{progress} · Đã hoàn thành nhiệm vụ – đã lưu
+2392|{progress} · sau đó miễn phí
+2393|Chỉ có trong Battle Pass · Cấp {level} (Premium)
+2394|Chỉ có trong Battle Pass · Cấp {level} (Miễn phí)
+2395|Không bán trong cửa hàng – hãy mở khóa trong Pass.
+2396|Từ {km} km · {price}
+2397|Mua được ngay · {price}
+2398|Đã chạy: {done} / {goal} km · còn {left} km
+2399|Đã chạy: {done} / {goal} km · đủ quãng đường
+2400|Còn thiếu {price} để mua
+2401|Lái
+2402|Mua · {price}
+2403|Battle Pass · Cấp {level}
+2404|Đã khóa · còn {km} km
+2405|Đã khóa · thiếu {price}
+2406|Lái thử · Video
+2407|{count, plural, other {một lượt · hôm nay còn # lần}}
+2408|Hôm nay đã hết lượt
+2409|Đang phát video…
+2410|Xác nhận mua
+2411|Độ xe
+2412|Ngoại hình
+2413|chưa chọn
+2414|Đã lắp
+2415|Đã mua
+2416|Nguyên bản: từ cấp I, xe tăng tốc nhanh hơn và có tốc độ tối đa cao hơn.
+2417|Nguyên bản: từ cấp I, xe được hạ gầm, ít nghiêng hơn và êm hơn khi đổi làn.
+2418|Nguyên bản: từ cấp I, xe lái nhạy hơn, bám đường hơn và đổi làn nhanh hơn.
+2419|Nguyên bản: từ cấp I, lực đẩy kéo dài hơn và mạnh hơn.
+2420|Đã đạt cấp cao nhất. Mọi cấp đã mua vẫn là của bạn và có thể đổi bất cứ lúc nào.
+2421|Đã lắp cấp {level}
+2422|Đang dùng nguyên bản
+2423|Lắp cấp {level}
+2424|Lắp nguyên bản
+2425|Mua cấp {level} trước
+2426|Mua cấp {level} · {price}
+2427|{area} cấp {level}
+2428|Quay lại động cơ, hệ thống treo, điều khiển, nitro
+2429|Boost
+2430|Nhãn dán
+2431|Bodykit
+2432|Phụ kiện
+2433|Còi
+2434|Khói
+2435|Ống xả
+2436|Pass cấp {level}
+2437|Battle Pass
+2438|Xem trước
+2439|Đã trang bị
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Trang bị
+2443|Âm thanh ống xả
+2444|Âm thanh gốc
+2445|Sport
+2446|Trầm hơn khi tăng ga
+2447|Race
+2448|Trực diện, gai góc
+2449|cần động cơ cấp {level}
+2450|Nghe thử
+2451|Hiệu ứng
+2452|Lửa phụt ra khi nitro bật và khi kết thúc · Tiếng nổ ống xả vang lên khi nitro kết thúc, còn với Race là cả khi nhả ga
+2453|Burnout khi xuất phát
+2454|Khói màu khi chuyển hai làn, lạng lách và khi mất lái
+2455|Nhấn để nghe thử · khi lái thì dùng nút còi
+2456|Biển số riêng của bạn
+2457|Biển số riêng của bạn – dùng cho tất cả xe của bạn
+2458|Đổi biển số
+2459|Chọn nhanh
+2460|Bề mặt {part}
+2461|Đang tải phụ tùng…
+2462|Hiện không tải được phụ tùng. Chúng sẽ xuất hiện ngay khi bạn có mạng trở lại.
+2463|Xe này không có phụ tùng bodykit.
+2464|Không có cho mẫu xe này: {parts}.
+2465|Mua một lần là mở khóa mọi biến thể và bề mặt của phụ tùng đó. Chỉ là ngoại hình: cảm giác lái và vùng va chạm không thay đổi.
+2466|Không đủ xu · {price}
+2467|Áp dụng · {price}
+2468|Đang tải showroom…
+2469|Quay lại bảng xếp hạng
+2470|Chọn xe
+2471|Chặn
+2472|Bỏ chặn
+2473|Báo cáo
+2474|Bạn cần có kết nối internet để xem hồ sơ của tay đua khác.
+2475|Không tìm thấy hồ sơ tay đua công khai nào.
+2476|Hồ sơ tay đua này ở chế độ riêng tư.
+2477|Showroom này không công khai.
+2478|Bạn chưa trưng bày xe nào. Hãy chọn một trong số xe của bạn.
+2479|Người chơi này chưa trưng bày xe nào.
+2480|Xe này chưa có trong phiên bản game hiện tại của bạn.
+2481|Không tải được xe.
+2482|Hạng {rank}
+2483|Lượt thích cho tất cả xe
+2484|Thích
+2485|Bạn không thể thích xe của chính mình
+2486|Trước tiên hãy tạo hồ sơ tay đua để thích xe của người khác.
+2487|Không lưu được lượt thích của bạn. Hãy thử lại.
+2488|Thông số xe
+2489|Công suất
+2490|→ {value}
+2491|Đã chạy bằng xe này
+2492|Cấp {level}
+2493|Thống kê tay đua
+2494|Tốc độ tối đa
+2495|Số kilômét đã chạy
+2496|Xe
+2497|Chạy nhiều nhất
+2498|Nhiệm vụ đã hoàn thành
+2499|Lượt thích nhận được
+2500|Ánh sáng: ngày/đêm có đèn pha
+2501|Nổ máy
+2502|Còi
+2503|Boost
+2504|Đặt lại camera
+2505|Chọn cung đường
+2506|Cung đường
+2507|Thành tựu
+2508|trên {total} thành tựu
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Cấp {stage}: {goal}
+2512|Đã đạt mọi cấp · Đã mở khóa danh hiệu
+2513|Phần thưởng mỗi cấp: huy hiệu {stages} · Cấp V có thêm danh hiệu “{title}”
+2514|{region} / {distance}
+2515|Thời gian ban đầu
+2516|Bốn cổng trung gian, mỗi cổng +{bonus} s
+2517|Lộ trình: các cổng ở km 1 đến 4, đích ở km 5
+2518|Vạch xuất phát
+2519|Chung một loại xe · Nguyên bản
+2520|Thời gian tốt nhất của bạn
+2521|Không nitro, cứu và vật phẩm phụ
+2522|Đổi cung đường
+2523|Đối thủ
+2524|Đối thủ trong Đua thời gian
+2525|Không có bóng ma
+2526|Một mình chạy đua với đồng hồ
+2527|Chạy cùng bạn dưới dạng bóng ma
+2528|Đang tải lượt chạy bạn bè chia sẻ…
+2529|Hãy đặt tên trong hồ sơ tay đua để bạn bè có thể gửi lượt chạy cho bạn dưới dạng bóng ma.
+2530|Chưa có bạn bè nào chia sẻ lượt chạy trên cung đường này.
+2531|Máy chủ chưa thiết lập lượt chạy chia sẻ.
+2532|Hiện không tải được lượt chạy chia sẻ. Bạn vẫn có thể chạy.
+2533|Lượt chạy đã chia sẻ
+2534|Gửi thời gian tốt nhất cho bạn bè
+2535|Bạn chọn ai được xem
+2536|Đang tải xe mượn…
+2537|Đang tải xe mượn và bóng ma…
+2538|Bảng xếp hạng
+2539|Tuần
+2540|Tất cả
+2541|Bạn bè
+2542|Thời gian
+2543|Showroom
+2544|Của tôi
+2545|Tuần này
+2546|Tuần này chưa ai nhận được lượt thích.
+2547|Chưa có xe nào được trưng bày.
+2548|Hiện không truy cập được danh sách showroom (ngoại tuyến?)
+2549|Cổ điển · Điểm
+2550|Ngược chiều · Điểm
+2551|Chưa có bạn bè nào có kỷ lục. Hãy thêm bạn bè qua menu.
+2552|Tất cả · Thời gian
+2553|Bạn bè · Thời gian
+2554|Chưa ai ghi thời gian trên cung đường này.
+2555|Hiện vị trí của tôi
+2556|Tìm tay đua: #12345678 hoặc tên
+2557|Tìm tay đua
+2558|Tìm
+2559|Đang tìm…
+2560|Bạn cần có kết nối internet để tìm hồ sơ của tay đua khác.
+2561|Hạng của bạn {rank}
+2562|ngoài {count}
+2563|Tuần này chưa có lượt chạy được tính
+2564|Chưa có lượt chạy được tính
+2565|Hãy đặt tên trong hồ sơ tay đua để xem bạn bè và Đua thời gian tại đây.
+2566|Chọn tên để tham gia
+2567|Chưa có lượt chạy nào
+2568|Theo luật tính điểm cũ · đến {date}
+2569|Tuần này chưa ai chạy – hãy là người đầu tiên!
+2570|Chưa có ai trong danh sách – hãy là người đầu tiên!
+2571|Máy chủ chưa thiết lập danh sách này.
+2572|Hiện không truy cập được danh sách (ngoại tuyến?)
+2573|Hiện không truy cập được bảng xếp hạng (ngoại tuyến?)
+2574|lái {car}
+2575|Hiện không truy cập được hồ sơ.
+2576|Showroom của tôi
+2577|Chọn và xem xe
+2578|Hồ sơ tay đua
+2579|từ {date}
+2580|từ bây giờ
+2581|Khung biển số
+2582|Không khung
+2583|{count} trên {total}
+2584|1v1 và so sánh
+2585|Sao chép ID tay đua #{id}
+2586|Đã sao chép ID tay đua
+2587|ID tay đua: {id}
+2588|Kỷ lục cá nhân
+2589|Danh hiệu
+2590|– tối đa ba
+2591|Banner & khung
+2592|Nhấn vào một banner hoặc khung.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|Đã chọn {name} – cũng hiển thị trên bảng xếp hạng, trong danh sách bạn bè và trong 1v1.
+2596|Sự kiện
+2597|Thống kê lái xe
+2598|– tay đua khác xem được số lượt chạy, kilômét và kỷ lục
+2599|– hồ sơ của bạn không công khai
+2600|Vượt sát
+2601|Thời gian chơi
+2602|Xe đã sở hữu
+2603|Đang chọn
+2604|– chỉ mình bạn thấy
+2605|Tổng số đã kiếm
+2606|Tổng số đã tiêu
+2607|Chọn chế độ

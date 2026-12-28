@@ -1,18 +1,22 @@
 // Postfach (Punkt 49): Spielneuigkeiten, Systemhinweise, Freundesnachrichten (Anfragen, geteilte Fahrten) und echte
 // Geschenke. Geschenke werden vom Server genau einmal je Transaktion vergeben und beim Eintreffen gutgeschrieben (online.js applyGift).
 // „Ansehen“ zeigt nur noch die Lieferung und markiert sie auf dem Server (giftShown). Gelesen und angesehen sind getrennte Zustände.
-// Eigene Nachrichten zu diesem Spielstand (nachgereichte Belohnungen) liegen in save.mail.post = { id: { at, title, text, act } }.
-import { giftsOf, rpc } from './online.js?v=20261226051401';
-import { TT, ttKey } from './timetrial.js?v=20261226051401';
-import { WORLD_IDS } from './worlds.js?v=20261226051401';
-import { DRAFT } from './config.js?v=20261226051401';
+// Eigene Nachrichten zu diesem Spielstand (nachgereichte Belohnungen) liegen in save.mail.post = { id: { at, title, text, act, msg } }.
+// msg = { title, text, label } mit Schlüssel und Werten für den Sprachkatalog; title/text/act.label daneben sind der Fertigtext von damals
+// (ältere Nachrichten haben nur ihn, ältere Spielversionen lesen nur ihn). lohn = nachgereichter Aufgabenlohn, Text macht missions.js (lohnPost).
+import { giftsOf, rpc } from './online.js?v=20261228050039';
+import { TT, ttKey } from './timetrial.js?v=20261228050039';
+import { WORLD_IDS } from './worlds.js?v=20261228050039';
+import { DRAFT } from './config.js?v=20261228050039';
+import { lohnPost } from './missions.js?v=20261228050039';
+import { t, gibts, dez, zahl } from './i18n.js?v=20261228050039';
 
 // echte Hinweise zu diesem Spielstand (keine Werbung, keine erfundenen Ereignisse)
 export const NEWS = [
-  { id: 'n-zeitrennen-1', date: '2026-12-21', kind: 'news', title: 'Neuer Modus: Zeitrennen', text: `5 km gegen die Uhr: Du startest mit ${TT.startS} s, jedes der vier Tore schenkt ${TT.bonusS} s. Fahre allein, gegen deine Bestzeit oder gegen die geteilte Fahrt eines Freundes.`, act: { screen: 'zeitrennen', label: 'Zum Zeitrennen' } },
-  { id: 'n-welten-1', date: '2026-12-21', kind: 'news', title: 'Fünf Strecken', text: 'Neben der Autobahn fährst du jetzt über den Alpenpass, durch Tokyo Bay, um den Dünenring und durch den Red Canyon.', act: { screen: 'welten', label: 'Strecke wählen' } },
-  { id: 'n-erfolge-1', date: '2026-12-21', kind: 'news', title: '105 Erfolge', text: '21 Reihen mit je fünf Stufen. Auf Stufe V gibt es einen Profiltitel. Bisherige Fahrten zählen mit.', act: { screen: 'erfolge', label: 'Erfolge ansehen' } },
-  { id: 's-windschatten-1', date: '2026-12-21', kind: 'system', title: 'Windschatten und Baustellen', text: `Bleib ${DRAFT.gapMin} bis ${DRAFT.gapMax} m hinter einem Auto, bis die blaue Anzeige voll ist, und schere dann in eine freie Spur aus: kurz bis zu ${DRAFT.plusKmh} km/h mehr. Baustellen kündigen sich 1.200 m vorher an.` },
+  { id: 'n-zeitrennen-1', date: '2026-12-21', kind: 'news', get title() { return t('mail.news.timeTrial.title'); }, get text() { return t('mail.news.timeTrial.text', { start: TT.startS, bonus: TT.bonusS }); }, act: { screen: 'zeitrennen', get label() { return t('mail.action.timeTrial'); } } },
+  { id: 'n-welten-1', date: '2026-12-21', kind: 'news', get title() { return t('mail.news.worlds.title'); }, get text() { return t('mail.news.worlds.text'); }, act: { screen: 'welten', get label() { return t('mail.action.worlds'); } } },
+  { id: 'n-erfolge-1', date: '2026-12-21', kind: 'news', get title() { return t('mail.news.achievements.title'); }, get text() { return t('mail.news.achievements.text'); }, act: { screen: 'erfolge', get label() { return t('mail.action.achievements'); } } },
+  { id: 's-windschatten-1', date: '2026-12-21', kind: 'system', get title() { return t('mail.news.slipstream.title'); }, get text() { return t('mail.news.slipstream.text', { min: DRAFT.gapMin, max: DRAFT.gapMax, plus: DRAFT.plusKmh, distance: () => t('common.unit.m', { n: zahl(1200) }) }); } },
 ];
 
 export const mailOf = (save) => {
@@ -24,12 +28,28 @@ export const mailOf = (save) => {
 const postVon = (save) => { const p = mailOf(save).post; return p && typeof p === 'object' && !Array.isArray(p) ? p : {}; };
 const POST_MAX = 20;
 export const hatPost = (save, id) => !!postVon(save)[id];
-/** Nachricht zu diesem Spielstand ablegen, je id genau einmal. act: { screen, label } oder leer. Speichern macht der Aufrufer */
-export function postLegen(save, { id, title, text, act = null }) {
+/** Text einer Nachricht aus { key, werte }. Werte: Zahl, Zeichenkette, wieder { key, werte } oder eine Aufzählung { liste: […], mit: ' · ' }.
+ *  Unbekannter Schlüssel (Stand aus einer anderen Spielversion) oder keiner: der Fertigtext alt. */
+function textVon(x, alt = '') {
+  if (!x || typeof x !== 'object' || typeof x.key !== 'string' || !gibts(x.key)) return alt;
+  return t(x.key, Object.fromEntries(Object.entries(x.werte && typeof x.werte === 'object' ? x.werte : {}).map(([k, v]) => [k, wertVon(v)])));
+}
+function wertVon(v) {
+  if (typeof v === 'number' || typeof v === 'string') return v;
+  if (!v || typeof v !== 'object') return '';
+  if (Array.isArray(v.liste)) return () => v.liste.map((y) => { const w = wertVon(y); return typeof w === 'function' ? w() : typeof w === 'number' ? dez(w, 0, 2) : w; }).join(typeof v.mit === 'string' ? v.mit : ', ');
+  return () => textVon(v);
+}
+const istObj = (x) => !!x && typeof x === 'object';
+/** Nachricht zu diesem Spielstand ablegen, je id genau einmal. title, text und act.label: { key, werte } (siehe textVon) oder Fertigtext.
+ *  act: { screen, label } oder leer. lohn: Liste für lohnPost. Speichern macht der Aufrufer */
+export function postLegen(save, { id, title, text, act = null, lohn = null }) {
   const p = postVon(save);
   if (!id || p[id]) return false;
   mailOf(save).post = p;
-  p[id] = { at: Date.now(), title: String(title), text: String(text), ...(act ? { act } : {}) };
+  const fest = (x) => (istObj(x) ? textVon(x) : String(x)), msg = {};
+  for (const [k, x] of [['title', title], ['text', text], ['label', act && act.label]]) if (istObj(x)) msg[k] = x;
+  p[id] = { at: Date.now(), title: fest(title), text: fest(text), ...(act ? { act: msg.label ? { ...act, label: fest(act.label) } : act } : {}), ...(Object.keys(msg).length ? { msg } : {}), ...(Array.isArray(lohn) && lohn.length ? { lohn } : {}) };
   for (const k of Object.keys(p).sort((a, b) => (p[b].at || 0) - (p[a].at || 0)).slice(POST_MAX)) delete p[k];
   return true;
 }
@@ -72,7 +92,11 @@ export function mailItems(save) {
   for (const f of friendCache.requests) list.push({ id: `fr:${f.id}`, kind: 'friend', date: f.at || null, friend: f });
   for (const g of friendCache.ghosts) list.push({ id: `gh:${g.id}`, kind: 'ghost', date: g.at, ghost: g });
   for (const n of NEWS) list.push({ ...n, id: n.id, news: true });
-  for (const [id, x] of Object.entries(postVon(save))) if (x && x.title) list.push({ id, kind: 'system', date: new Date(Number(x.at) || 0).toISOString(), title: x.title, text: x.text || '', act: x.act || null });
+  for (const [id, x] of Object.entries(postVon(save))) if (x && (x.title || x.msg)) {
+    const m = x.msg && typeof x.msg === 'object' ? x.msg : {}, l = Array.isArray(x.lohn) ? lohnPost(x.lohn.filter(istObj)) : null;
+    const title = l ? l.title : textVon(m.title, x.title), text = l ? l.text : textVon(m.text, x.text || ''), label = l ? l.label : textVon(m.label, x.act && x.act.label);
+    list.push({ id, kind: 'system', date: new Date(Number(x.at) || 0).toISOString(), title, text, act: x.act ? (label === x.act.label ? x.act : { ...x.act, label }) : null });
+  }
   for (const l of mailOf(save).log) list.push({ id: `gift:${l.tx}`, kind: 'gift', date: l.seit || new Date(l.at).toISOString(), gift: l, claimed: true });
   const rang = (x) => (x.claimable || x.kind === 'friend' ? Infinity : Date.parse(x.date) || 0);      // Offenes zuerst, danach das Neueste
   list.sort((a, b) => (rang(a) === rang(b) ? 0 : rang(b) - rang(a)));

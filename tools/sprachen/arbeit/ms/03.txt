@@ -1,0 +1,260 @@
+521|Rim
+522|Tint
+523|Neon bawah
+524|Tiada
+525|Cerah
+526|Sederhana
+527|Limo
+528|Tutup
+529|Standard
+530|Hon berkembar retro
+531|Siren kilang
+532|Fanfara Itali
+533|Hon kapal
+534|Biru
+535|Merah
+536|Hijau
+537|Kuning
+538|Jingga
+539|Violet
+540|Ungu
+541|Putih
+542|Hitam
+543|Perak
+544|Emas
+545|Gangsa
+546|Krom
+547|Merah jambu
+548|Sian
+549|Magenta
+550|Firus
+551|Biru muda
+552|Biru petrol
+553|Biru Autobahn
+554|Putih kutub
+555|Kelabu Nardo
+556|Biru neon
+557|Biru ais
+558|Hijau racun
+559|Kuning emas
+560|Merah neon
+561|Electric Blue
+562|Lime Green
+563|Pink neon
+564|Putih tulen
+565|Putih hangat
+566|Racing Red
+567|Pilih bahasa
+568|Cari bahasa
+569|Kosongkan carian
+570|Guna bahasa peranti
+571|Semasa
+572|Sesuai dengan peranti anda
+573|Semua bahasa
+574|Tiada bahasa yang sepadan.
+575|Pratonton
+576|Sekali lagi?
+577|Guna
+578|Bahasa ini perlu dimuatkan dahulu, tetapi tiada sambungan sekarang. Bahasa kekal {name}.
+579|{wanted} tidak dapat dimuatkan tanpa sambungan. Buat sementara, permainan menggunakan {name}.
+580|Bahasa ditukar
+581|Buat asal: kembali ke {name}
+582|Bahasa
+583|Tukar bahasa
+584|Bahasa: {name}. Pilih bahasa
+585|Inggeris
+586|Jerman
+587|Jerman (Switzerland)
+588|Jerman Switzerland (Aargau)
+589|Perancis
+590|Itali
+591|Sepanyol (Sepanyol)
+592|Sepanyol (Amerika Latin)
+593|Portugis (Brazil)
+594|Portugis (Portugal)
+595|Belanda
+596|Poland
+597|Turki
+598|Rusia
+599|Ukraine
+600|Arab
+601|Jepun
+602|Korea
+603|Cina (Ringkas)
+604|Cina (Tradisional)
+605|Indonesia
+606|Thai
+607|Vietnam
+608|Hindi
+609|Melayu
+610|Sweden
+611|Denmark
+612|Norway
+613|Finland
+614|Czech
+615|Romania
+616|Greek
+617|Hungary
+618|Albania
+619|Croatia
+620|Serbia (tulisan Latin)
+621|Mod baharu: Lumba masa
+622|5 km melawan masa: anda bermula dengan {start} s, dan setiap satu daripada empat gerbang memberi {bonus} s. Pandu sendirian, lawan masa terbaik anda atau lawan perjalanan yang dikongsi kawan.
+623|Lima laluan
+624|Selain Autobahn, kini anda boleh memandu merentasi Laluan Alps, melalui Tokyo Bay, mengelilingi Litar Gumuk dan melalui Red Canyon.
+625|105 pencapaian
+626|21 siri dengan lima tahap setiap satu. Tahap V memberi gelaran profil. Perjalanan sebelum ini turut dikira.
+627|Cucuk angin dan kerja jalan
+628|Kekal {min} hingga {max} m di belakang sebuah kereta sehingga tolok biru penuh, kemudian keluar ke lorong kosong: seketika anda lebih laju hingga {plus} km/j. Kerja jalan diberitahu {distance} lebih awal.
+629|Ke Lumba masa
+630|Pilih laluan
+631|Lihat pencapaian
+632|Tugasan
+633|Tugasan, ganjaran tersedia
+634|Hari ini
+635|Kini
+636|Minggu ini
+637|Hari {n}
+638|Minggu {n}
+639|Tuntut
+640|Dituntut
+641|Dikira dalam Klasik, Lawan arus dan 1v1, tetapi tidak dalam Lumba masa dan semasa menentang pesaing.
+642|{count, plural, other {Tinggal # hari}}
+643|{count, plural, other {Tinggal # jam}}
+644|Hampir tamat
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Pandu sejumlah {km} km
+649|Pandu {km} km minggu ini
+650|Pandu {km} km dalam satu perjalanan
+651|Pandu {km} km dalam mod Lawan arus
+652|{count, plural, other {Buat # aksi nyaris atau sipi-sipi}}
+653|{count, plural, other {Buat # aksi sipi-sipi}}
+654|{count, plural, other {Lalui # susur keluar}}
+655|{count, plural, other {Capai pengganda ×5 sebanyak # kali}}
+656|{count, plural, other {Buat # perjalanan sekurang-kurangnya {km} km}}
+657|Tugasan
+658|Ganjaran tugasan sudah dikreditkan
+659|{coins, plural, other {Siap tetapi belum dituntut ({days}): {tasks}. Sebanyak # syiling sudah dikreditkan.}}
+660|{task} (+{coins})
+661|Ke tugasan
+662|{count, plural, other {syiling}}
+663|{count, plural, other {+ # nitro}}
+664|{count, plural, other {+# syiling}}
+665|{coins, plural, other {+# syiling · +{nitro} nitro}}
+666|Hari baharu – paparan dikemas kini
+667|Ganjaran harian
+668|7 hari
+669|Hari {from} hingga {to}
+670|Tuntut hari {n}
+671|Dituntut hari ini
+672|Esok
+673|Sambung lagi esok
+674|{count, plural, other {Esok, # jam lagi}}
+675|Sebentar lagi
+676|Kembali ke tugasan
+677|Rentetan anda
+678|{count, plural, other {# hari}}
+679|{count, plural, other {# hari berturut-turut}}
+680|Mulakan rentetan anda
+681|Tuntut setiap hari dan kekalkan rentetan.
+682|+{percent}% pada syiling anda
+683|Bonus rentetan +{percent}%
+684|Jika anda terlepas sehari, rentetan bermula semula.
+685|Kemuncak seterusnya
+686|{coins, plural, other {# syiling + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Hari {n}, dituntut
+689|Hari {n}, hari ini
+690|HARI {n}
+691|SELAMAT
+692|Hari {n} dari 7
+693|Boleh dituntut di “Tugasan” hingga tengah malam.
+694|Baki anda sudah dikemas kini.
+695|Ganjaran diterima
+696|Tuntut sekarang
+697|Nyaris
+698|Sipi-sipi
+699|Tukar dua lorong
+700|Slalom
+701|Celah dua kereta
+702|Konvoi
+703|Lumba lori dipotong
+704|Saat terakhir
+705|Cucuk angin
+706|Potong di kanan
+707|Lepas kerja jalan
+708|Laluan penyelamat dibuka
+709|Kekal berjaga
+710|Susur keluar
+711|Susur keluar adrenalin
+712|Raja kombo
+713|Pengekor dielak
+714|Lepas daripada polis
+715|Polis terlanggar
+716|Polis ditipu
+717|Kena kamera laju
+718|Kawalan diperoleh semula
+719|{action} {count}×
+720|Nitro
+721|Polis
+722|Boost
+723|Persediaan
+724|Langkah {step} daripada {total}
+725|Profil
+726|Nombor plat
+727|Kad pemandu
+728|SELAMAT DATANG KE<br><span>HIGHWAY OVERDOSE</span>
+729|Buat profil pemandu anda. Tidak sampai seminit pun.
+730|Nama pemandu
+731|3 hingga 16 aksara
+732|Kereta anda
+733|Kereta pertama anda
+734|Sudah ada dalam garaj anda
+735|NOMBOR PLAT ANDA
+736|Yang pertama percuma. Pertukaran seterusnya memerlukan syiling.
+737|Nombor plat anda setakat ini. Yang mana satu jadi plat peribadi anda?
+738|Profil
+739|Profil, {cars}
+740|Setiap nombor plat hanya ada satu.
+741|KAD PEMANDU ANDA
+742|Semuanya betul? Anda boleh mengubahnya kemudian dalam profil.
+743|Ubah
+744|Mula memandu
+745|SELAMAT DATANG, {name}
+746|PERJALANAN ANDA BERMULA SEKARANG.
+747|Langkau
+748|Kad pemandu anda
+749|DRIVER CARD
+750|DRIVER ID
+751|Pemandu
+752|Nombor plat anda
+753|<i>AHLI SEJAK</i>{date}
+754|<i>JARAK DIPANDU</i>{n} KM
+755|Gambar profil
+756|Pilih gambar profil
+757|Pilih gambar dari galeri
+758|Gambar anda sendiri kekal peribadi pada peranti ini.
+759|Guna huruf awal nama
+760|Pangkas gambar
+761|Zum
+762|Guna
+763|Itu bukan fail gambar.
+764|Gambar terlalu besar (maksimum 25 MB).
+765|Gambar terlalu kecil.
+766|Pelayar ini tidak dapat membuka HEIC. Sila pilih JPG.
+767|Gambar tidak dapat dibaca.
+768|Topi keledar lumba hitam
+769|Topi keledar lumba putih
+770|Topi keledar lumba merah
+771|Topi keledar lumba emas
+772|Pelumba kereta
+773|Pengecas turbo
+774|Meter rpm
+775|Kereta sport, depan
+776|Kereta sport, belakang
+777|Bendera berkotak
+778|Lebuh raya waktu malam
+779|Nama mengandungi aksara kawalan yang tidak kelihatan.
+780|Sila masukkan nama pemain.

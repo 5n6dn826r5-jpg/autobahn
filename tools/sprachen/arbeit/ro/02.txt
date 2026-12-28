@@ -1,0 +1,260 @@
+260|DIAMANTE
+261|BANNER
+262|RAMĂ DE PROFIL
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> monedă</small>} few {+#<small> monede</small>} other {+#<small> de monede</small>}}
+266|{count, plural, one {+#<small> diamant</small>} few {+#<small> diamante</small>} other {+#<small> de diamante</small>}}
+267|MONEDE PRIMITE
+268|DIAMANTE PRIMITE
+269|{count, plural, one {+ {n} <small> monedă</small>} few {+ {n} <small> monede</small>} other {+ {n} <small> de monede</small>}}
+270|{count, plural, one {+ {n} <small> diamant</small>} few {+ {n} <small> diamante</small>} other {+ {n} <small> de diamante</small>}}
+271|{count, plural, one {SOLD {n} monedă} few {SOLD {n} monede} other {SOLD {n} de monede}}
+272|{count, plural, one {SOLD {n} diamant} few {SOLD {n} diamante} other {SOLD {n} de diamante}}
+273|Putere
+274|Vit. maximă
+275|Glisează pentru a roti
+276|LIVRARE ÎNCHEIATĂ
+277|{count, plural, one {+ # MONEDĂ} few {+ # MONEDE} other {+ # DE MONEDE}}
+278|{count, plural, one {+ # DIAMANT} few {+ # DIAMANTE} other {+ # DE DIAMANTE}}
+279|Condu acum
+280|La garaj
+281|{kind} · <span>{rarity}</span>
+282|Vehicul
+283|Vopsea
+284|Titlu
+285|Ramă de profil
+286|Banner
+287|Insignă
+288|Recompensă
+289|Comun
+290|Rar
+291|Epic
+292|Legendar
+293|Vezi în garaj
+294|Vezi în profil
+295|Gata
+296|Sari peste toate
+297|Creează mai întâi un profil de pilot cu nume.
+298|Mai mulți jucători au acest nume. Folosește ID-ul de pilot.
+299|Niciun jucător găsit.
+300|Acesta ești chiar tu.
+301|Sunteți deja prieteni sau cererea e trimisă.
+302|Prea multe cereri în așteptare.
+303|Doar prietenii pot fi invitați.
+304|Invitația a expirat.
+305|Profilul tău online nu este conectat pe acest dispozitiv.
+306|Pe server este salvat alt cel mai bun timp. Mai fă o dată timpul, apoi distribuie-l.
+307|Înregistrarea este deteriorată sau prea mare.
+308|Momentan nu este disponibil. Încearcă din nou mai târziu.
+309|Momentan nu există conexiune. Încearcă din nou.
+310|Nu a mers.
+311|Încearcă din nou
+312|Se trimite…
+313|Sigur?
+314|Gata
+315|Mașină
+316|1v1
+317|1v1 cu prietenii
+318|{rounds, plural, one {# rundă} few {# runde} other {# de runde}} · conduceți amândoi în același timp, în același trafic · cine face primul accident pierde runda · fără poliție și fără pierderea controlului
+319|ID-ul tău de pilot
+320|Copiază
+321|Copiat ✓
+322|Nume de jucător sau ID pilot
+323|Adaugă
+324|Introdu un nume de jucător sau un ID de pilot.
+325|Ai blocat acest jucător.
+326|Acum sunteți prieteni!
+327|Cerere trimisă.
+328|Prieteni
+329|– atinge pentru a invita
+330|Încă nu ai prieteni. Adaugă pe cineva după nume sau ID de pilot.
+331|{count, plural, one {# victorie 1v1} few {# victorii 1v1} other {# de victorii 1v1}}
+332|Blochează
+333|Blochează: {name}
+334|Elimină: {name}
+335|Blocați
+336|blocat
+337|Jucător blocat.
+338|Prieten adăugat.
+339|Prieten eliminat. Fantomele distribuite nu mai sunt vizibile pentru niciunul dintre voi.
+340|Cereri
+341|Trimise
+342|Cerere din {date}
+343|Trimisă pe {date}
+344|Acceptă
+345|Nu
+346|așteaptă răspuns
+347|Retrage
+348|Retrage cererea către {name}
+349|Cerere retrasă.
+350|Cerere refuzată.
+351|Această cerere nu mai există.
+352|Compară
+353|Compară cu {name}
+354|Comparație
+355|Tu contra {name}
+356|Tu
+357|Diferență
+358|Mașina preferată
+359|Recorduri pe moduri
+360|Contratimp pe trasee
+361|Timpii contează doar cu aceeași versiune de traseu, vehicul și reguli. O liniuță înseamnă: încă niciun timp trimis.
+362|Comparația nu este posibilă.
+363|Fantomă
+364|Fantomă
+365|Vezi fantoma lui {name} pe {world}
+366|Cursă distribuită de
+367|Mașină împrumutată
+368|Aceeași mașină pentru amândoi, de serie
+369|Timp
+370|{delta} față de cel mai bun timp al tău
+371|Încă nu ai un cel mai bun timp aici
+372|Lume
+373|Traseu
+374|{count, plural, one {# poartă intermediară} few {# porți intermediare} other {# de porți intermediare}}, sosire la {km} km
+375|Reguli
+376|{start} s la start, plus {bonus} s la fiecare poartă
+377|Același trafic la start pentru amândoi, care reacționează la stilul tău de condus. Fără nitro, salvare și extra. Fantoma nu te poate lovi.
+378|Pornește Contratimp
+379|Contratimpuri distribuite
+380|– le văd doar prietenii selectați
+381|{time} · cu {count, plural, one {# prieten} few {# prieteni} other {# de prieteni}}
+382|Retrage
+383|Ștergi?
+384|Fantomă ștearsă. Nimeni nu o mai poate încărca.
+385|Distribuie fantoma
+386|Încă nu ai prieteni. Adaugă mai întâi pe cineva după nume sau ID de pilot.
+387|Deschide prietenii
+388|Prietenii selectați pot concura cu cursa ta. Văd doar timpul și linia de rulare. Poți retrage accesul oricând; prietenii neselectați pierd accesul.
+389|Trimite
+390|Timpul nu a fost acceptat.
+391|Distribuirea nu a reușit.
+392|{count, plural, one {Distribuit unui prieten.} few {Distribuit la # prieteni.} other {Distribuit la # de prieteni.}}
+393|Acces retras pentru toți prietenii.
+394|Invită la 1v1
+395|Invită: {name}
+396|Invitația nu a putut fi trimisă.
+397|Se așteaptă: {name}…
+398|Invitație trimisă. {name} trebuie să accepte. Cererea e valabilă 2 minute.
+399|Revanșă cerută. {name} trebuie să accepte. Cererea e valabilă 2 minute.
+400|Niciun răspuns. Invitația a expirat.
+401|{name} a refuzat.
+402|Invitație expirată
+403|Invitația de la {name} nu mai este valabilă.
+404|{name} te provoacă
+405|Invitația se deschide imediat ce termini aici.
+406|{name} te provoacă!
+407|{name} vrea revanșa!
+408|1v1 · {rounds, plural, one {# rundă} few {# runde} other {# de runde}}
+409|Acceptă
+410|Refuză
+411|Invitația nu mai este valabilă.
+412|Se conectează cu {name}…
+413|Începe imediat.
+414|Runda {round} din {total}
+415|START!
+416|Rundă câștigată!
+417|Rundă pierdută
+418|Urmează runda următoare…
+419|Meci încheiat
+420|Câștigi meciul!
+421|{name} câștigă
+422|Total victorii 1v1: {count}
+423|Revanșă?
+424|Cere revanșa
+425|Nu, am terminat
+426|Revanșa nu a mers. Trimite o invitație din lista de prieteni.
+427|Meci anulat
+428|Meci anulat.
+429|Conexiune pierdută. Meciul a fost anulat și nu se punctează.
+430|Conexiunea nu este posibilă. Meciul a fost anulat și nu se punctează.
+431|{name} nu a intrat în meci. Meci anulat.
+432|{name} a părăsit meciul. Nu se punctează.
+433|{name} are altă versiune a jocului. Reîncărcați amândoi jocul și meciul va merge.
+434|{distance} m · {score} pct.
+435|Toate mașinile
+436|Toate
+437|Deținute
+438|Nedeținute
+439|O singură mașină în 3D
+440|Grilă
+441|Listă
+442|Sortare
+443|Inversează ordinea
+444|Deblocare
+445|Preț
+446|Putere (CP)
+447|Viteză maximă
+448|Nume
+449|Categorie
+450|Toate categoriile
+451|Mașini de cumpărat
+452|De cumpărat acum
+454|Obiective speciale
+455|Marcă
+456|Toate mărcile
+457|Mașină sau marcă
+458|Caută mașină sau marcă
+459|Filtre
+460|Filtre și sortare
+461|{count, plural, one {Filtre și sortare, # activ} few {Filtre și sortare, # active} other {Filtre și sortare, # active}}
+462|Favorite
+463|„{text}”
+464|Resetează
+465|{count, plural, one {# mașină} few {# mașini} other {# de mașini}}
+466|{count, plural, one {# mașină} few {# mașini} other {# de mașini}} · {filter}
+467|Resetează filtrele
+468|Ai deja toate vehiculele disponibile.
+469|Treci la „{tab}” ca să le vezi.
+470|Arată toate mașinile
+471|Favoritele sunt mereu mașinile tale.
+472|O mașină pe care încă ți-o dorești o marchezi cu steaua ca mașina visată.
+473|Încă nu ai favorite.
+474|Atinge inima la o mașină a ta: va apărea aici și prima în garaj.
+475|Mașinile de cumpărat nu sunt încă ale tale.
+476|Treci la „{tab}”.
+477|Arată cele nedeținute
+478|Acum nu poți cumpăra nicio mașină.
+479|Condu mai departe: kilometrii deblochează mașini noi, monedele le plătesc.
+480|Nicio mașină găsită.
+481|{filter} – în „{tab}”
+482|Selectată
+483|De la {distance}
+484|Pass nivelul {tier}
+485|În curând
+486|Obiectiv special
+487|Favorită
+488|Mașina visată
+489|{n} CP
+490|Distanță
+491|La limită
+492|La milimetru
+493|Printre mașini
+494|Slalom
+495|Serie de manevre
+496|Manevră cu nitro
+497|Ieșiri
+498|Contrasens 5 km
+499|Control recăpătat
+500|Termină 100 de curse de cel puțin 1 km fiecare
+501|curse
+502|Treci de 9 ieșiri într-o singură cursă
+503|ieșiri
+504|Condu în total 100 km cu una și aceeași mașină
+505|Treci de 500 de ori la limită sau la milimetru
+506|manevre
+507|Parcurge 25 km într-o singură cursă
+508|Strânge în total {points} de puncte din toate cursele
+509|puncte
+510|Învinge OVERDOSE în modul Rivali (nu se poate cumpăra)
+511|victorie
+512|Rezistă cinci minute într-o singură cursă în modul Contrasens
+513|secunde
+514|Aplică
+515|Aplicat
+516|Cumpără
+517|Saturație
+518|Luminozitate
+519|Cerc cromatic: nuanță și saturație
+520|Vopsea

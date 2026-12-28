@@ -1,0 +1,260 @@
+1301|{goal}× Kendali pulih
+1302|{n} / {goal} × Master kombo
+1303|{goal}× Master kombo
+1304|Tacho-Tim
+1305|Hijau limau Tim
+1306|Pemula, sering bikin kesalahan – cocok buat pemanasan.
+1307|Penjinak Tacho
+1308|Jadi kamu anak barunya? Sampai ketemu.
+1309|Semoga waktumu banyak!
+1310|Hehe, duluan ya!
+1311|Fiuh, nyaris banget!
+1312|Eh, tunggu dong!
+1313|Lampu belakangku kelihatan, nggak?
+1314|Oke … kamu jago.
+1315|Mungkin lain kali, pemula.
+1316|Mobil Keluarga
+1317|Biru muda keluarga
+1318|Rival kocak, ternyata cepat, suka lewat bahu jalan.
+1319|Momok keluarga
+1320|Kata Mama, hari ini aku boleh ngebut!
+1321|Pakai sabuk, anak-anak!
+1322|Minggir, keluarga mau lewat!
+1323|Ups! Anak-anak lagi tidur!
+1324|Kami tadi istirahat dulu, oke?
+1325|Yang ngerem, kalah!
+1326|Oke … kamu jago. Anak-anak sampai kagum.
+1327|Disalip mobil keluarga. Aduh.
+1328|Retro-Ralle
+1329|Oranye retro Ralle
+1330|Terus-terusan slalom dan menghalangi jalur.
+1331|Penyingkir Ralle
+1332|Dulu semuanya lebih bagus – mobilnya juga.
+1333|Old school, baby!
+1334|Retro mengalahkan modern!
+1335|Ups, liukan yang cantik!
+1336|Karburatorku butuh waktu sebentar …
+1337|Kiri, kanan, kiri – kamu bisa?
+1338|Oke … kamu jago. Hampir seperti tahun 80-an.
+1339|Yang klasik memang selalu menang.
+1340|Si Tukang Mepet
+1341|Hitam doff mepet
+1342|Menempel di bempermu, mepet terus, dan mendorongmu ke arah lalu lintas.
+1343|Momok tukang mepet
+1344|Jalur kiri itu jalurku.
+1345|Minggir, atau kubikin minggir!
+1346|Jalur kanan kosong, siput!
+1347|Awas, minggir!
+1348|Aku tepat di belakangmu …
+1349|Mau kukasih lampu dim?
+1350|Oke … kamu jago. Salut.
+1351|Kan sudah kubilang: minggir!
+1352|Elang Malam
+1353|Violet Elang Malam
+1354|Balapan malam hari. Dia sedikit lebih cepat – hanya dengan slipstream kamu bisa mengejarnya.
+1355|Pemburu elang
+1356|Malam ini milikku.
+1357|Ikuti saja lampu belakangku.
+1358|Terlalu lambat untuk malam ini.
+1359|Tipis. Tapi elegan.
+1360|Pakai slipstream-ku selagi bisa.
+1361|Dalam gelap, kamu tidak kelihatan.
+1362|Oke … kamu jago. Malam sekarang milikmu.
+1363|Dalam gelap, kamu tersesat.
+1364|Si Kembar
+1365|Toska Si Kembar
+1366|Magenta Si Kembar
+1367|Dua lawan sekaligus: kamu harus finis di depan keduanya. Satu menghalangi, satu lagi melesat.
+1368|Penakluk si kembar
+1369|Kami berdua. Kamu sendirian.
+1370|Berdua lebih baik!
+1371|Salah satu dari kami selalu di depan.
+1372|Ups – awas, bro!
+1373|Tenang, saudaraku yang urus.
+1374|Ayo salip … kalau bisa.
+1375|Oke … kamu jago. Bahkan melawan kami berdua.
+1376|Dua lawan satu – sudah jelas.
+1377|Outlaw
+1378|Merah darah Outlaw
+1379|Akselerasinya brutal, lebih lemah di kecepatan tinggi. Polisi mengejar kalian berdua.
+1380|Penegak hukum
+1381|Aturan? Nggak pernah dengar.
+1382|Dengar sirenenya? Itu buat kita.
+1383|V8 bilang dadah!
+1384|Ha! Hampir!
+1385|Di kecepatan tinggi napasku habis …
+1386|Polisi bakal menangkapmu duluan!
+1387|Oke … kamu jago. Untuk ukuran warga taat hukum.
+1388|Outlaw selalu menang.
+1389|Sang Profesor
+1390|Perak Profesor
+1391|Melaju di garis sempurna tanpa salah. Hanya bisa dikalahkan dengan timing nitro yang pas (3 nitro disediakan untuk balapan).
+1392|Penakluk Profesor
+1393|Menarik. Mari kita hitung.
+1394|Garis ideal tak pernah bohong.
+1395|Fisika ada di pihakku.
+1396|Presisi, seperti biasa.
+1397|Penyimpangan kecil. Akan dikoreksi.
+1398|Garismu … tidak efisien.
+1399|Oke … kamu jago. Itu di luar perhitungan.
+1400|Sesuai prediksi.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Di tengah balapan datang badai dan terowongan.
+1404|Pengusir setan
+1405|Selamat datang di neraka.
+1406|Sebentar lagi bakal ganas.
+1407|Terbakarlah!
+1408|Panas, ya?
+1409|Badai ada di pihakku.
+1410|Kamu rasakan panasnya?
+1411|Oke … kamu jago. Jago seperti iblis.
+1412|Enyah ke neraka.
+1413|OVERDOSE Black
+1414|Balapan dalam 3 fase: lalu lintas padat → polisi → badai. 3 nitro disediakan untuk balapan.
+1415|Penakluk OVERDOSE
+1416|Kamu tidak tahu apa yang menantimu.
+1417|Terlalu lambat.
+1418|Itu tidak mengubah apa pun.
+1419|Kamu cuma bayangan.
+1420|Oke … kamu jago. Sekarang kamulah sang Overdose.
+1421|Kembalilah kalau kamu sudah siap.
+1422|km/jam
+1423|Slipstream
+1424|siap
+1425|pindah jalur
+1426|Test drive: {car} – satu perjalanan
+1427|Mobil
+1428|Ada hadiah di kotak masuk
+1429|Nyaris kena
+1430|Tidak ada nitro
+1431|Nitro habis
+1432|Nitro habis – beli di toko
+1433|Polisi!
+1434|Bala bantuan!
+1435|Polisi crash!
+1436|Polisi menyerah
+1437|Lolos!
+1438|Polisi nonaktif
+1439|Kena kamera · {speed}
+1440|Kesempatan kedua!
+1441|Lanjut lagi!
+1442|{sec, plural, other {{n} detik}}
+1443|+{count, plural, other {# poin}}
+1444|+{count, plural, other {# koin}}
+1445|Nyawa ekstra didapat
+1446|Super boost
+1447|XP ganda
+1448|+1 diamond
+1449|Menyiapkan mobil pinjaman …
+1450|Finis!
+1451|Waktu habis
+1452|Ghost: {name}
+1453|Ghost: waktu terbaikmu
+1454|Teman
+1455|Perjalanan yang tersimpan rusak.
+1456|Ghost tidak dimuat: {reason} Jalan tanpa ghost.
+1457|Ghost ini tidak dibagikan lagi.
+1458|Ghost sudah dihapus.
+1459|Profil online belum masuk.
+1460|Waktu permintaan habis.
+1461|Tidak ada profil online.
+1462|Server menolak permintaan.
+1463|Tidak ada rekaman.
+1464|Rekamannya rusak.
+1465|Ghost belum disiapkan di server.
+1466|Tidak bisa jeda di 1v1
+1467|Berhenti berarti menyerah: kamu kalah di balapan ini.
+1468|Berhenti berarti menyerah: tidak ada waktu yang dihitung.
+1469|Di tutorial tidak ada yang dihitung. Kamu bisa melanjutkannya nanti.
+1470|Rute
+1471|Mode
+1472|Jarak
+1473|Kecepatan
+1474|Waktu
+1475|Poin
+1476|Rival
+1477|1v1
+1478|Tertangkap!
+1479|Dihentikan!
+1480|Menyerah
+1481|Perjalanan selesai
+1482|Menang ronde
+1483|{points, plural, other {# poin}} · {distance}
+1484|Mati
+1485|Putih-perak
+1486|Ungu
+1487|Merah
+1489|Api
+1490|Letupan
+1491|Ujung kemacetan
+1492|Perbaikan jalan
+1493|Muatan jatuh
+1494|Terowongan
+1495|Jalur ambulans
+1496|Muatan lebar
+1497|Badai
+1498|Konvoi mobil sport
+1499|Microsleep
+1500|Event baru terbuka: {event}
+1501|UJUNG KEMACETAN
+1502|Lampu hazard di depan
+1503|Perbaikan jalan di depan
+1504|MUATAN JATUH
+1505|Di jalur kiri
+1506|Di jalur tengah
+1507|Di jalur kanan
+1508|Sirene! Beri jalur ambulans
+1509|JALUR AMBULANS
+1510|Beri jalan – pindah jalur
+1511|Jalur ambulans dibuka!
+1512|MUATAN LEBAR
+1513|Kelewat lebar – salip dari kiri
+1514|Konvoi mobil sport!
+1515|PERINGATAN BADAI
+1516|Hujan lebat – jarak pandang buruk
+1517|Bangun!
+1518|Buka matamu!
+1519|Ketuk agar tetap terjaga
+1520|Perjalanan dengan boost – tidak dihitung untuk papan peringkat
+1521|Ronde 1v1 – tidak dihitung untuk papan peringkat
+1522|Perjalanan ini tidak dihitung untuk papan peringkat.
+1523|Untuk papan peringkat, hanya perjalanan sampai titik ini yang dihitung.
+1524|Boost koin: +{count, plural, other {# koin}}
+1525|Tugas khusus {car} – terbuka
+1526|Tugas khusus {car} – selesai (mobil segera hadir)
+1527|Tugas khusus · {task}
+1528|Mastery {car} · Level {level}
+1529|Gelar “{title}”
+1530|{name} {tier}
+1531|Pencapaian · {goal}
+1532|Toko
+1533|Battle Pass
+1534|Diamond: buka toko
+1535|{count, plural, other {#{open} diamond{close}}}
+1536|Diamond butuh akun game
+1537|Masuk untuk membeli atau memakainya.
+1538|Masuk
+1539|Masuk supaya diamond menjadi milik akun game kamu.
+1540|Toko tidak bisa dijangkau
+1541|Memuat saldo …
+1542|Pembayaran sedang diperiksa ({count}). Diamond muncul setelah dikonfirmasi.
+1543|Silakan masuk dengan akun game kamu.
+1544|Tidak ada koneksi ke toko. Tidak ada yang dipotong atau ditambahkan.
+1545|Tidak ada jawaban dari toko. Kami memeriksa apakah transaksinya berhasil. Kamu tidak akan pernah ditagih dua kali.
+1546|Toko belum disiapkan di server.
+1547|Kamu kurang {count, plural, other {# diamond}}.
+1548|Harga atau penawaran berubah. Tidak ada yang dipotong – silakan periksa lagi.
+1549|Season sudah berganti atau berakhir. Tidak ada yang dipotong.
+1550|Kamu sudah mencapai tier terakhir.
+1551|Tier yang tersisa tidak sebanyak itu. Tidak ada yang dipotong.
+1552|Progres pass kamu belum disinkronkan. Tidak ada yang dipotong. Tunggu sebentar dan coba lagi.
+1553|Pembelian dibatalkan. Tidak ada yang dipotong.
+1554|Pembayaran masih diperiksa. Diamond masuk begitu pembayaran dikonfirmasi.
+1555|Pembelian belum tersedia.
+1556|Pembelian hanya bisa di aplikasi dari App Store atau Google Play.
+1557|Pembelian tidak bisa dilakukan di sini.
+1558|Store tidak menyelesaikan pembelian.
+1559|Kamu sudah punya Premium Pass.
+1560|Profil driver kamu belum masuk secara online. Tidak ada yang dipotong. Buka ulang game dengan koneksi internet, lalu coba lagi.
+1561|Buat dulu profil driver dengan nama. Premium Pass terikat ke profilmu. Tidak ada yang dipotong.

@@ -1,8 +1,9 @@
 // Sound über Web Audio. Motor, Lader, Wind, Strasse, Fehlzündungen, Nitro und Vorbeifahrten rechnet motorsound.js live;
 // die übrigen Geräusche kommen aus sounds/ (Liste in sounds/manifest.json). Fehlt die Liste, fehlen nur diese.
-import { Motorsound, raumantwort } from './motorsound.js?v=20261226051401';
-import { motorprofil } from './motorprofile.js?v=20261226051401';
-import { KLANG_VORGABE } from './prefs.js?v=20261226051401';
+import { Motorsound, raumantwort } from './motorsound.js?v=20261228050039';
+import { motorprofil } from './motorprofile.js?v=20261228050039';
+import { KLANG_VORGABE } from './prefs.js?v=20261228050039';
+import { t } from './i18n.js?v=20261228050039';
 
 // Klänge ohne eigene Datei entstehen aus vorhandenen: [Klang, Dauer in s, Tempo von → über → bis]
 const ERSATZ = {
@@ -11,8 +12,8 @@ const ERSATZ = {
 
 /** Lautstärkegruppen (Einstellungen → Ton): Vorgabe in Prozent; Gesamtlautstärke und Musik bleiben eigene Regler */
 export const KLANGGRUPPEN = Object.fromEntries(Object.entries({
-  motor: 'Motor und Auspuff', lader: 'Turbo und Mechanik', fahrt: 'Wind und Straße', boost: 'Nitro und Super Boost', knall: 'Fehlzündungen', umgebung: 'Verkehr und Umgebung', menue: 'Menü und Meldungen',
-}).map(([k, name]) => [k, { name, wert: KLANG_VORGABE[k] }]));
+  motor: 'audio.group.engine', lader: 'audio.group.turbo', fahrt: 'audio.group.wind', boost: 'audio.group.boost', knall: 'audio.group.backfire', umgebung: 'audio.group.traffic', menue: 'audio.group.menu',
+}).map(([k, text]) => [k, { get name() { return t(text); }, wert: KLANG_VORGABE[k] }]));
 /** Reglerstellung → Verstärkung: 80 ergibt genau 1 (Vorgaben in prefs.js: 75 bis 85) */
 const reglerGain = (p) => (Math.max(0, Math.min(100, p)) / 80) ** 1.6;
 const MENUE = new Set(['tap', 'coins', 'combo', 'record', 'win', 'exit', 'kv_tap', 'kv_ok', 'kv_warn']);

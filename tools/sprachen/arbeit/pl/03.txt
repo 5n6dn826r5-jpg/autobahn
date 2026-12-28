@@ -1,0 +1,260 @@
+521|Felgi
+522|Przyciemnienie
+523|Neony
+524|Brak
+525|Lekkie
+526|Średnie
+527|Limuzyna
+528|Wyłączone
+529|Standardowy
+530|Podwójny klakson retro
+531|Syrena fabryczna
+532|Włoska fanfara
+533|Syrena okrętowa
+534|Niebieski
+535|Czerwony
+536|Zielony
+537|Żółty
+538|Pomarańczowy
+539|Fioletowy
+540|Purpurowy
+541|Biały
+542|Czarny
+543|Srebrny
+544|Złoty
+545|Brąz
+546|Chrom
+547|Różowy
+548|Cyjan
+549|Magenta
+550|Turkusowy
+551|Jasnobłękitny
+552|Petrolowy
+553|Błękit autostrad
+554|Polarna biel
+555|Szary Nardo
+556|Neonowy błękit
+557|Lodowy błękit
+558|Toksyczna zieleń
+559|Złotożółty
+560|Neonowa czerwień
+561|Electric Blue
+562|Lime Green
+563|Neonowy róż
+564|Czysta biel
+565|Ciepła biel
+566|Racing Red
+567|Wybierz język
+568|Szukaj języka
+569|Wyczyść wyszukiwanie
+570|Użyj języka urządzenia
+571|Obecny
+572|Pasujące do urządzenia
+573|Wszystkie języki
+574|Nie znaleziono pasującego języka.
+575|Podgląd
+576|Jeszcze jeden przejazd?
+577|Zastosuj
+578|Ten język trzeba najpierw pobrać, a teraz nie ma połączenia. Zostaje {name}.
+579|Bez połączenia nie udało się wczytać języka: {wanted}. Na razie gra działa w języku: {name}.
+580|Język zmieniony
+581|Cofnij: z powrotem na {name}
+582|Język
+583|Zmień język
+584|Język: {name}. Wybierz język
+585|Angielski
+586|Niemiecki
+587|Niemiecki (Szwajcaria)
+588|Szwajcarski niemiecki (Aargau)
+589|Francuski
+590|Włoski
+591|Hiszpański (Hiszpania)
+592|Hiszpański (Ameryka Łacińska)
+593|Portugalski (Brazylia)
+594|Portugalski (Portugalia)
+595|Niderlandzki
+596|Polski
+597|Turecki
+598|Rosyjski
+599|Ukraiński
+600|Arabski
+601|Japoński
+602|Koreański
+603|Chiński (uproszczony)
+604|Chiński (tradycyjny)
+605|Indonezyjski
+606|Tajski
+607|Wietnamski
+608|Hindi
+609|Malajski
+610|Szwedzki
+611|Duński
+612|Norweski
+613|Fiński
+614|Czeski
+615|Rumuński
+616|Grecki
+617|Węgierski
+618|Albański
+619|Chorwacki
+620|Serbski (alfabet łaciński)
+621|Nowy tryb: Próba czasowa
+622|5 km na czas: zaczynasz z {start} s, a każda z czterech bramek daje ci {bonus} s. Jedź w pojedynkę, przeciw swojemu najlepszemu czasowi albo przeciw przejazdowi udostępnionemu przez kogoś ze znajomych.
+623|Pięć tras
+624|Oprócz Autobahn jeździsz teraz także przez Przełęcz Alpejską, Tokyo Bay, Pętlę Wydm i Red Canyon.
+625|105 osiągnięć
+626|21 serii po pięć poziomów. Za poziom V dostajesz tytuł do profilu. Dotychczasowe przejazdy też się liczą.
+627|Cień aerodynamiczny i roboty drogowe
+628|Trzymaj się od {min} do {max} m za autem, aż niebieski wskaźnik się wypełni, a potem zjedź w bok na wolny pas: przez chwilę jedziesz nawet o {plus} km/h szybciej. Roboty drogowe są zapowiadane {distance} wcześniej.
+629|Do próby czasowej
+630|Wybierz trasę
+631|Zobacz osiągnięcia
+632|Zadania
+633|Zadania, nagroda do odebrania
+634|Dziś
+635|Dziś
+636|Ten tydzień
+637|Dzień {n}
+638|Tydzień {n}
+639|Odbierz
+640|Odebrane
+641|Liczy się w trybach Klasyczny, Pod prąd i 1v1, ale nie w próbie czasowej ani przeciw rywalom.
+642|{count, plural, one {Jeszcze # dzień} few {Jeszcze # dni} many {Jeszcze # dni} other {Jeszcze # dnia}}
+643|{count, plural, one {Jeszcze # godz.} few {Jeszcze # godz.} many {Jeszcze # godz.} other {Jeszcze # godz.}}
+644|Zaraz koniec
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Przejedź łącznie {km} km
+649|Przejedź w tym tygodniu {km} km
+650|Przejedź {km} km w jednym przejeździe
+651|Przejedź {km} km w trybie Pod prąd
+652|{count, plural, one {Wykonaj # manewr na styk lub o włos} few {Wykonaj # manewry na styk lub o włos} many {Wykonaj # manewrów na styk lub o włos} other {Wykonaj # manewru na styk lub o włos}}
+653|{count, plural, one {Miń inne auto o włos # raz} few {Miń inne auto o włos # razy} many {Miń inne auto o włos # razy} other {Miń inne auto o włos # raza}}
+654|{count, plural, one {Miń # zjazd} few {Miń # zjazdy} many {Miń # zjazdów} other {Miń # zjazdu}}
+655|{count, plural, one {Osiągnij mnożnik ×5 # raz} few {Osiągnij mnożnik ×5 # razy} many {Osiągnij mnożnik ×5 # razy} other {Osiągnij mnożnik ×5 # raza}}
+656|{count, plural, one {Ukończ # przejazd na co najmniej {km} km} few {Ukończ # przejazdy po co najmniej {km} km} many {Ukończ # przejazdów po co najmniej {km} km} other {Ukończ # przejazdu po co najmniej {km} km}}
+657|Zadanie
+658|Zaległe nagrody za zadania
+659|{coins, plural, one {Ukończone, ale nieodebrane ({days}): {tasks}. # moneta jest już na twoim koncie.} few {Ukończone, ale nieodebrane ({days}): {tasks}. # monety są już na twoim koncie.} many {Ukończone, ale nieodebrane ({days}): {tasks}. # monet jest już na twoim koncie.} other {Ukończone, ale nieodebrane ({days}): {tasks}. # monety jest już na twoim koncie.}}
+660|{task} (+{coins})
+661|Do zadań
+662|{count, plural, one {moneta} few {monety} many {monet} other {monety}}
+663|{count, plural, one {+ # nitro} few {+ # nitro} many {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# moneta} few {+# monety} many {+# monet} other {+# monety}}
+665|{coins, plural, one {+# moneta · +{nitro} nitro} few {+# monety · +{nitro} nitro} many {+# monet · +{nitro} nitro} other {+# monety · +{nitro} nitro}}
+666|Nowy dzień – lista odświeżona
+667|Nagroda dzienna
+668|7 dni
+669|Dni od {from} do {to}
+670|Odbierz dzień {n}
+671|Odebrano dziś
+672|Jutro
+673|Ciąg dalszy jutro
+674|{count, plural, one {Kolejna za # godz.} few {Kolejna za # godz.} many {Kolejna za # godz.} other {Kolejna za # godz.}}
+675|Kolejna już za chwilę
+676|Wróć do zadań
+677|Twoja seria
+678|{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}
+679|{count, plural, one {Seria: # dzień} few {Seria: # dni} many {Seria: # dni} other {Seria: # dnia}}
+680|Zacznij swoją serię
+681|Odbieraj codziennie i utrzymaj serię.
+682|+{percent}% do twoich monet
+683|Bonus za serię +{percent}%
+684|Jeśli opuścisz dzień, seria zacznie się od nowa.
+685|Następna duża nagroda
+686|{coins, plural, one {# moneta + {nitro} nitro} few {# monety + {nitro} nitro} many {# monet + {nitro} nitro} other {# monety + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Dzień {n}, odebrane
+689|Dzień {n}, dziś
+690|DZIEŃ {n}
+691|W KIESZENI
+692|Dzień {n} z 7
+693|Możesz ją odebrać do północy w menu „Zadania”.
+694|Stan twojego konta został zaktualizowany.
+695|Nagroda odebrana
+696|Odbierz teraz
+697|Wyprzedzanie na styk
+698|O włos
+699|Podwójna zmiana pasa
+700|Slalom
+701|Przez lukę
+702|Kolumna
+703|Wyścig słoni wyprzedzony
+704|W ostatniej chwili
+705|Cień aerodynamiczny
+706|Wyprzedzanie z prawej
+707|Strefa robót zaliczona
+708|Korytarz życia utworzony
+709|Mikrosen pokonany
+710|Zjazd
+711|Zjazd na adrenalinie
+712|Mistrz combo
+713|Unik przed poganiaczem
+714|Policja zgubiona
+715|Policja rozbita
+716|Policja wykiwana
+717|Fotka z fotoradaru
+718|Kontrola odzyskana
+719|{action} {count}×
+720|Nitro
+721|Policja
+722|Boost
+723|Konfiguracja
+724|Krok {step} z {total}
+725|Profil
+726|Tablice
+727|Karta kierowcy
+728|WITAJ W<br><span>HIGHWAY OVERDOSE</span>
+729|Utwórz swój profil kierowcy. Zajmie to mniej niż minutę.
+730|Nick kierowcy
+731|Od 3 do 16 znaków
+732|Twoje auto
+733|Twoje pierwsze auto
+734|Już stoi w twoim garażu
+735|TWOJE TABLICE
+736|Pierwsze są za darmo. Późniejsze zmiany kosztują monety.
+737|Twoje dotychczasowe tablice – które zostaną twoimi osobistymi?
+738|Profil
+739|Profil, {cars}
+740|Każdy numer tablic istnieje tylko raz.
+741|TWOJA KARTA KIEROWCY
+742|Wszystko się zgadza? Później możesz ją zmienić w profilu.
+743|Zmień
+744|Ruszaj
+745|WITAJ, {name}
+746|TWOJA PODRÓŻ ZACZYNA SIĘ TERAZ.
+747|Pomiń
+748|Twoja karta kierowcy
+749|DRIVER CARD
+750|DRIVER ID
+751|Kierowca
+752|Twoje tablice rejestracyjne
+753|<i>W GRZE OD</i>{date}
+754|<i>PRZEJECHANY DYSTANS</i>{n} KM
+755|Zdjęcie profilowe
+756|Wybierz zdjęcie profilowe
+757|Wybierz obraz z galerii
+758|Twoje własne obrazy pozostają prywatne na tym urządzeniu.
+759|Użyj inicjałów
+760|Wykadruj obraz
+761|Zoom
+762|Zastosuj
+763|To nie jest plik obrazu.
+764|Obraz jest za duży (maksymalnie 25 MB).
+765|Obraz jest za mały.
+766|Ta przeglądarka nie otwiera plików HEIC. Wybierz plik JPG.
+767|Nie udało się odczytać obrazu.
+768|Czarny kask wyścigowy
+769|Biały kask wyścigowy
+770|Czerwony kask wyścigowy
+771|Złoty kask wyścigowy
+772|Kierowca wyścigowy
+773|Turbosprężarka
+774|Obrotomierz
+775|Sportowe auto z przodu
+776|Sportowe auto z tyłu
+777|Flaga w szachownicę
+778|Autostrada nocą
+779|Nick zawiera niewidoczne znaki sterujące.
+780|Wpisz nick.

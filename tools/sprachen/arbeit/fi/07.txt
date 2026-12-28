@@ -1,0 +1,260 @@
+1562|Premium-pass ei ole juuri nyt kaupassa.
+1563|Ostoa ei voitu vielä vahvistaa. Se tarkistetaan uudelleen pelin seuraavassa käynnistyksessä.
+1564|Se ei onnistunut. Mitään ei veloitettu.
+1565|Vaihda timantteja
+1566|Verkkokauppa
+1567|Sovelluskauppa
+1568|Boosti
+1569|Yksi varasto kaikille autoille
+1570|Kausi {no}
+1571|Ilmaiseksi
+1572|Ilmaiseksi: {coins, plural, one {# kolikko} other {# kolikkoa}} + {nitro} nitro
+1573|Katso video · vielä {left}× tänään
+1574|Käytetty tältä päivältä – huomenna taas
+1575|Tupla-XP Battle Passiin
+1576|Käytössä seuraavalla ajollasi
+1577|Seuraavalle ajolle · vielä {left}× tänään
+1578|Päivittäinen onnenpyörä
+1579|Voita kolikoita, nitroa tai XP-boosti
+1580|Pyöräytetty jo tänään – huomenna taas
+1581|Sait +{coins, plural, one {# kolikon} other {# kolikkoa}} ja nitroa: {nitro}.
+1582|Battle Passin tupla-XP on käytössä seuraavalla ajollasi.
+1583|Video käynnissä…
+1584|Videota ei ollut saatavilla tai se keskeytettiin – palkintoa ei tullut. Yritä hetken päästä uudelleen.
+1585|Videota ei ollut saatavilla tai se keskeytettiin. Yritä hetken päästä uudelleen.
+1586|Onnenpyörä
+1587|Pyöräytä 1× päivässä – lyhyen videon jälkeen.
+1588|Pyöräytetty jo tänään – huomenna taas.
+1589|Pyöräytä · Video
+1590|Pyörä pyörii…
+1591|Voitit: <b>{prize}</b>
+1592|Voitit: <b>{prize}</b> – ota käyttöön Battle Passin kohdassa Boostit.
+1593|XP-boosti (3 ajoa)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Vaihda kolikoihin
+1597|Vaihtotarjouksia ei juuri nyt ole.
+1598|Valitse vaihto
+1599|{coins, plural, one {# kolikko} other {# kolikkoa}}, hinta {diamonds, plural, one {# timantti} other {# timanttia}}
+1600|{coins, plural, one {# kolikko} other {# kolikkoa}}, hinta {diamonds, plural, one {# timantti} other {# timanttia}} – liian vähän timantteja
+1601|{percent} % enemmän kolikoita / timantti
+1602|Maksat saldosi timanteilla – ei oikealla rahalla, eikä kolikoita voi vaihtaa takaisin.
+1603|Maksetaan saldostasi. Kolikoita ei voi vaihtaa takaisin.
+1604|Vaihda {count, plural, one {# timantti} other {# timanttia}}
+1605|{count, plural, one {# kolikko lisätty} other {# kolikkoa lisätty}}.
+1606|Saat
+1607|Hinta
+1608|Saldosi
+1609|Timantit tämän jälkeen
+1610|Kolikot tämän jälkeen
+1611|Kausi
+1612|<b>Sinulta puuttuu {count, plural, one {#{open} timantti{close}} other {#{open} timanttia{close}}}.</b>
+1613|Timanttipaketteihin
+1614|Käsitellään…
+1615|Uusi esikatselu tarvitaan
+1616|Käytä {count, plural, one {# timantti} other {# timanttia}}
+1617|Timanttipaketteja ei juuri nyt ole.
+1618|Paketit
+1619|Timanttipaketti {name}, {count, plural, one {# timantti} other {# timanttia}}, {price} – {status}
+1620|Hinta ei ole saatavilla
+1621|Ei vielä käytössä
+1622|Ei saatavilla
+1623|Osta verkkokaupasta
+1624|Osta
+1625|Hintaa ladataan…
+1626|Paketti {name}
+1627|Paketti {name} · {unit} / 100
+1628|Paketti {name} · paras yksikköhinta
+1629|Paketti {name} · {unit} / 100 · paras yksikköhinta
+1630|Osto oikealla rahalla verkkokaupassa osoitteessa highwayoverdose.com. Timantit ilmestyvät sen jälkeen peliin automaattisesti.
+1631|Osto oikealla rahalla sovelluskauppasi kautta. Siellä näkyvä hinta on voimassa.
+1632|Timantit eivät vanhene, eivät edes kauden vaihtuessa. Niitä ei voi muuttaa rahaksi, vaihtaa takaisin eikä siirtää pelaajalta toiselle.
+1633|Timanttipaketti
+1634|Kuski
+1635|Vieras
+1636|Kokonaishinta
+1637|Osto oikealla rahalla
+1638|Osto oikealla rahalla · {price}
+1639|Osto tehdään verkkokaupassa. Kirjaudu siellä samalla pelitilillä.
+1640|Sovelluskauppa näyttää lopullisen hinnan ja pyytää vahvistuksesi.
+1641|Avaa verkkokauppa
+1642|Sovelluskauppaan
+1643|Verkkokauppa avattu. Oston jälkeen timantit ilmestyvät tänne.
+1644|{count, plural, one {# timantti lisätty} other {# timanttia lisätty}}.
+1645|Testitila
+1646|Oikeaa rahaa ei veloiteta.
+1647|Ohita tasoja
+1648|Timanteilla · alkaen {n}
+1649|Mikään kausi ei ole juuri nyt käynnissä. Tasoja ei voi ostaa.
+1650|Olet saavuttanut viimeisen tason.
+1651|Loppuun asti
+1652|{count, plural, one {# taso} other {# tasoa}}
+1653|Taso {from} → {to}
+1654|Taso {from} → {to} · {percent} % halvempi / taso
+1655|Olet tasolla {level}/{tiers}. Tasot avaavat palkinnot, jotka sitten lunastat tavalliseen tapaan. Premium-palkinnot saat vain Premium-passilla – tasojen ostaminen ei avaa sitä.
+1656|Nämä palkinnot tulevat lunastettaviksi:
+1657|Nämä palkinnot tulevat lunastettaviksi (Premium vain Premium-passilla):
+1658|Taso
+1659|Ilmainen
+1660|Premium
+1661|Nykyinen taso
+1662|Tavoitetaso
+1663|Edistymisesi tason sisällä säilyy. Kuskitaso ja tulostaulu eivät muutu.
+1664|Taso {level} saavutettu. Lunasta palkintosi Battle Passissa.
+1665|Premium-pass
+1666|Jo avattu
+1667|Tämä kausi
+1668|Avaa Premium
+1669|Avaa tämän kauden Premium-palkintosarjan, myös jo saavutettujen tasojen osalta. Voimassa vain kuluvan kauden.
+1670|Premium-pass avattu. Lunasta Premium-palkintosi Battle Passissa.
+1671|Banneri ”{name}”
+1672|Banneri
+1673|Kehys ”{name}”
+1674|Kehys
+1675|Palkinto
+1676|{coins, plural, one {# kolikko siirretty} other {# kolikkoa siirretty}} kaupasta peliin.
+1677|{tiers, plural, one {# Battle Pass -taso siirretty} other {# Battle Pass -tasoa siirretty}} kaupasta peliin.
+1678|{coins, plural, one {# kolikko} other {# kolikkoa}} ja {tiers, plural, one {# Battle Pass -taso} other {# Battle Pass -tasoa}} siirretty kaupasta peliin.
+1679|Valitse säiliöt
+1680|{count, plural, one {# säiliö} other {# säiliötä}}
+1681|+{count, plural, one {# säiliö} other {# säiliötä}}
+1682|{count, plural, one {# kolikko} other {# kolikkoa}} / kpl
+1683|{count, plural, one {# nitrosäiliö} other {# nitrosäiliötä}}, hinta {price, plural, one {# kolikko} other {# kolikkoa}}, {each, plural, one {# kolikko} other {# kolikkoa}} kappaleelta
+1684|{percent} % halvempi
+1685|Tuplapisteet
+1686|{n}-kertaiset pisteet
+1687|Kun nitro on käytössä, pisteesi lasketaan kaksinkertaisina. Säiliöt käyvät kaikkiin autoihisi.
+1688|Kun nitro on käytössä, pisteesi lasketaan kertoimella ×{n}. Säiliöt käyvät kaikkiin autoihisi.
+1689|Osta nitroa
+1690|Osta hintaan {price}
+1691|+{count, plural, one {# nitrosäiliö} other {# nitrosäiliötä}}
+1692|Tila ei riitä
+1693|Varastosi enimmäismäärä on {max} säiliötä. Sinulla on jo {have}. Koko paketti ei mahdu – siksi osto on estetty.
+1694|Varastosi enimmäismäärä on {max} säiliötä. Sinulla on jo {have}, joten {free, plural, one {vain # mahtuu lisää} other {vain # mahtuu lisää}}. Koko paketti ei mahdu – siksi osto on estetty.
+1695|Liian vähän kolikoita
+1696|Hinta: {cost, plural, one {# kolikko} other {# kolikkoa}}. Sinulta puuttuu <b>{missing, plural, one {# kolikko} other {# kolikkoa}}</b>. Voit vaihtaa timantteja kolikoihin – mitään ei tapahdu automaattisesti.
+1697|Hinta
+1698|Saldo
+1699|Oston jälkeen
+1700|Puuttuu
+1701|Osta
+1702|{action} · {price}
+1703|Osto ei onnistunut
+1704|Kolikkosi eivät enää riitä. Mitään ei veloitettu.
+1705|Omistat tämän jo. Mitään ei veloitettu.
+1706|Pelitilannettasi ei voi juuri nyt tallentaa. Mitään ei veloitettu.
+1707|Osto ei ole juuri nyt mahdollinen. Mitään ei veloitettu.
+1708|Hinta on muuttunut. Mitään ei veloitettu. Tarkista uusi summa.
+1709|Uudet hinnat
+1710|Pelistä on uusi versio, jossa hinnat ovat muuttuneet. Mitään ei veloitettu. Lataa peli uudelleen.
+1711|Hinnat ovat muuttuneet. Lataa peli uudelleen.
+1712|Lataa uudelleen
+1713|Kolikot: {n}
+1714|Kolikot: {n}. Vaihda kolikoihin
+1715|Timantit: {n}
+1716|Timantit: {n}. Osta timantteja
+1717|Nitrosäiliöt: {n}
+1718|Nitrosäiliöt: {n}. Osta nitroa
+1719|ei saatavilla
+1720|{n} milj.
+1721|{n} mrd.
+1722|Peliä ladataan
+1723|Ajovinkki · Vaihda kaistaa vetämällä vasemmalle tai oikealle.
+1724|Ajovinkki · Pysy auton takana, kunnes sininen mittari on täynnä, ja vaihda sitten kaistaa: se on peesi.
+1725|Ajovinkki · Tietyömaista varoitetaan etukäteen ({distance}). Vaihda ajoissa avoimelle kaistalle.
+1726|Ajovinkki · Aika-ajossa jokainen neljästä portista antaa 14 sekuntia lisää.
+1727|Ajovinkki · Tiukoista ohituksista saat lisäpisteitä, osumasta menetät kertoimesi.
+1728|Lähde vetämällä
+1729|Tauko
+1730|Jatka ajoa
+1731|Lopeta ajo
+1732|Kun lopetat, ajo lasketaan: pisteet, kilometrit ja kolikot säilyvät.
+1733|Ääni
+1734|Moottori
+1735|Musiikki
+1736|Värinä
+1737|Poliisi
+1738|Hallinta menetetty
+1739|Napauta nopeasti!
+1740|Auto taas hallinnassa
+1741|Tööttää
+1742|Käytä nitroa
+1743|Piennar
+1744|Kolari
+1745|Versio {version}
+1746|Moottori ja pakoputki
+1747|Turbo ja mekaniikka
+1748|Tuuli ja tie
+1749|Nitro ja superboosti
+1750|Pakoputken paukkeet
+1751|Liikenne ja ympäristö
+1752|Valikot ja ilmoitukset
+1753|Rivaali
+1754|Johdanto
+1755|Valikkokierros
+1757|Asennus
+1758|Palkinto
+1759|Toimitus
+1760|Luo kuskiprofiili
+1763|Uutta avattu
+1766|Valvomo
+1767|Valikko
+1768|{time}
+1769|MAALI
+1770|PORTTI {gate}  +{bonus} S
+1771|Aikaa jäljellä
+1772|Seuraava portti
+1773|Maali
+1774|{n} M
+1775|{km} / {total} KM
+1776|Portti {gate} / {total}
+1777|Portti {gate}  +{bonus} s
+1778|Osuus {time}
+1779|{delta} parhaaseen aikaan
+1780|{world} / Aika-ajo
+1781|Maalissa
+1782|Aika loppui
+1783|Kolari
+1784|Luovutit
+1785|Liian kauan pientareella
+1786|Ei maaliin
+1787|{from} – {to} km
+1788|{from} – {to} km · Maali
+1789|Osuudet
+1790|Uusi paras aika · {delta}
+1791|Ensimmäinen paras aika tällä reitillä
+1792|{delta} parhaaseen aikaan {time}
+1793|Paras aika {time}
+1794|Yhtään porttia ei saavutettu
+1795|Vakiokuntoinen laina-auto · ei nitroa, pelastusta eikä ekstroja
+1796|Aja uudelleen
+1797|Lähetä haamuna kavereille
+1798|{name} on maalissa
+1799|Paras aikasi on jo maalissa
+1800|tasoissa: {name}
+1801|tasoissa parhaan aikasi kanssa
+1802|{delta} perässä, edellä {name}
+1803|{delta} parasta aikaasi jäljessä
+1804|{delta} edellä, takana {name}
+1805|{delta} parasta aikaasi edellä
+1806|Tallennemuoto on eri.
+1807|Kuuluu toiseen reittiin tai sääntöversioon.
+1808|Tallenne on puutteellinen.
+1809|Mahdoton aika.
+1810|Aika ei vastaa tallennetta.
+1811|Aika ei vastaa ilmoitettua parasta aikaa.
+1812|Väliajat puuttuvat.
+1813|Tallenne ei ole uskottava.
+1814|Ajo päättyy ennen maalia.
+1815|Väliajat eivät täsmää kellon kanssa.
+1816|Väliajat eivät täsmää ajon kanssa.
+1817|Vakio
+1818|Moottori
+1819|Lisää kiihtyvyyttä ja huippunopeutta
+1820|Jousitus
+1821|Matalampi alusta, vähemmän kallistelua, vakaampi kaistanvaihto
+1822|Ohjattavuus
+1823|Tarkempi ohjaus, enemmän pitoa, nopeampi kaistanvaihto
+1824|Nitro
+1825|Pidempi ja voimakkaampi työntö
+1826|0–100 km/h

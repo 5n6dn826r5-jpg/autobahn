@@ -1,0 +1,260 @@
+521|Fellnet
+522|Xhamat e errët
+523|Neoni
+524|Asnjë
+525|Lehtë
+526|Mesatar
+527|Limuzinë
+528|Fikur
+529|Standard
+530|Bori retro dyshe
+531|Sirenë fabrike
+532|Fanfarë italiane
+533|Bori anijeje
+534|Blu
+535|E kuqe
+536|E gjelbër
+537|E verdhë
+538|Portokalli
+539|Vjollcë
+540|Lejla
+541|E bardhë
+542|E zezë
+543|Argjend
+544|Ar
+545|Bronz
+546|Krom
+547|Rozë
+548|Cian
+549|Magenta
+550|Bruz
+551|Blu bebe
+552|Blu petrol
+553|Blu autostrade
+554|E bardhë polare
+555|Gri Nardo
+556|Blu neoni
+557|Blu akulli
+558|E gjelbër toksike
+559|E verdhë ari
+560|E kuqe neoni
+561|Electric Blue
+562|Lime Green
+563|Rozë neoni
+564|E bardhë e pastër
+565|E bardhë e ngrohtë
+566|Racing Red
+567|Zgjidh gjuhën
+568|Kërko gjuhën
+569|Pastro kërkimin
+570|Përdor gjuhën e pajisjes
+571|Tani
+572|Sipas pajisjes sate
+573|Të gjitha gjuhët
+574|Nuk u gjet asnjë gjuhë e tillë.
+575|Pamja
+576|Edhe një xhiro?
+577|Apliko
+578|Kjo gjuhë duhet shkarkuar së pari, por tani s’ka lidhje. Loja mbetet në gjuhën {name}.
+579|Gjuha {wanted} nuk u ngarkua dot pa lidhje. Deri atëherë loja punon në gjuhën {name}.
+580|Gjuha u ndryshua
+581|Zhbëj: kthehu te {name}
+582|Gjuha
+583|Ndrysho gjuhën
+584|Gjuha: {name}. Zgjidh gjuhën
+585|Anglisht
+586|Gjermanisht
+587|Gjermanisht (Zvicër)
+588|Gjermanisht zviceran (Aargau)
+589|Frëngjisht
+590|Italisht
+591|Spanjisht (Spanjë)
+592|Spanjisht (Amerika Latine)
+593|Portugalisht (Brazil)
+594|Portugalisht (Portugali)
+595|Holandisht
+596|Polonisht
+597|Turqisht
+598|Rusisht
+599|Ukrainisht
+600|Arabisht
+601|Japonisht
+602|Koreanisht
+603|Kinezisht (e thjeshtuar)
+604|Kinezisht (tradicionale)
+605|Indonezisht
+606|Tajlandisht
+607|Vietnamisht
+608|Hindi
+609|Malajisht
+610|Suedisht
+611|Danisht
+612|Norvegjisht
+613|Finlandisht
+614|Çekisht
+615|Rumanisht
+616|Greqisht
+617|Hungarisht
+618|Shqip
+619|Kroatisht
+620|Serbisht (alfabeti latin)
+621|Modalitet i ri: Garë me kohën
+622|5 km kundër orës: nis me {start} s dhe secila nga katër portat të jep {bonus} s. Ngit vetëm, kundër kohës sate më të mirë ose kundër xhiros që ka ndarë një mik.
+623|Pesë rrugë
+624|Përveç autostradës, tani mund të ngasësh edhe në Qafën e Alpeve, në Tokyo Bay, në Unazën e Dunave dhe në Red Canyon.
+625|105 arritje
+626|21 grupe me nga pesë nivele. Në nivelin V fiton një titull profili. Llogariten edhe xhirot e deritanishme.
+627|Slipstream dhe punime në rrugë
+628|Qëndro {min} deri {max} m pas një makine derisa treguesi blu të mbushet, pastaj dil anash në një korsi të lirë: për pak kohë ke deri në {plus} km/h më shumë. Punimet në rrugë lajmërohen {distance} përpara.
+629|Te gara me kohën
+630|Zgjidh rrugën
+631|Shiko arritjet
+632|Detyrat
+633|Detyrat, ka shpërblim për të marrë
+634|Sot
+635|Sot
+636|Këtë javë
+637|Dita {n}
+638|Java {n}
+639|Merr
+640|U mor
+641|Vlen në Klasik, Kundër trafikut dhe 1v1, por jo në Garë me kohën dhe kundër rivalëve.
+642|{count, plural, one {Edhe # ditë} other {Edhe # ditë}}
+643|{count, plural, one {Edhe # orë} other {Edhe # orë}}
+644|Mbaron së shpejti
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Bëj gjithsej {km} km
+649|Bëj {km} km këtë javë
+650|Bëj {km} km në një xhiro të vetme
+651|Bëj {km} km në modalitetin Kundër trafikut
+652|{count, plural, one {Bëj # kalim të ngushtë ose për një fije} other {Bëj # kalime të ngushta ose për një fije}}
+653|{count, plural, one {Bëj # kalim për një fije} other {Bëj # kalime për një fije}}
+654|{count, plural, one {Kalo # dalje} other {Kalo # dalje}}
+655|{count, plural, one {Arri # herë shumëzuesin ×5} other {Arri # herë shumëzuesin ×5}}
+656|{count, plural, one {Bëj # xhiro me së paku {km} km} other {Bëj # xhiro me nga së paku {km} km}}
+657|Detyrë
+658|Shpërblimet e detyrave u shtuan
+659|{coins, plural, one {Të kryera, por të pamarra ({days}): {tasks}. # monedhë të është shtuar tashmë.} other {Të kryera, por të pamarra ({days}): {tasks}. # monedha të janë shtuar tashmë.}}
+660|{task} (+{coins})
+661|Te detyrat
+662|{count, plural, one {monedhë} other {monedha}}
+663|{count, plural, one {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# monedhë} other {+# monedha}}
+665|{coins, plural, one {+# monedhë · +{nitro} nitro} other {+# monedha · +{nitro} nitro}}
+666|Ditë e re – lista u përditësua
+667|Shpërblimi ditor
+668|7 ditë
+669|Dita {from} deri {to}
+670|Merr ditën {n}
+671|U mor sot
+672|Nesër
+673|Vazhdon nesër
+674|{count, plural, one {Nesër pas # ore} other {Nesër pas # orësh}}
+675|Vazhdon për pak
+676|Kthehu te detyrat
+677|Seria jote
+678|{count, plural, one {# ditë} other {# ditë}}
+679|{count, plural, one {# ditë rresht} other {# ditë rresht}}
+680|Nis serinë tënde
+681|Merre çdo ditë dhe mbaje serinë.
+682|+{percent}% në monedhat e tua
+683|Bonus serie +{percent}%
+684|Nëse humb një ditë, seria fillon nga e para.
+685|Kulmi tjetër
+686|{coins, plural, one {# monedhë + {nitro} nitro} other {# monedha + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Dita {n}, u mor
+689|Dita {n}, sot
+690|DITA {n}
+691|U SIGURUA
+692|Dita {n} nga 7
+693|Mund ta marrësh deri në mesnatë te “Detyrat”.
+694|Gjendja jote u përditësua.
+695|Shpërblimi u mor
+696|Merre tani
+697|Kalim i ngushtë
+698|Për një fije
+699|Dy korsi njëherësh
+700|Slallom
+701|Mes dy makinave
+702|Kolonë e parakaluar
+703|Parakalove dy kamionë
+704|Në çastin e fundit
+705|Slipstream
+706|Parakalim djathtas
+707|I kalove punimet
+708|Korridori i shpëtimit u hap
+709|Mbete zgjuar
+710|Dalje
+711|Dalje me adrenalinë
+712|Mjeshtër kombosh
+713|Iu shmange të paduruarit
+714|I ike policisë
+715|Policia u përplas
+716|Ia hodhe policisë
+717|Të kapi radari
+718|E rimore kontrollin
+719|{action} {count}×
+720|Nitro
+721|Policia
+722|Boost
+723|Përgatitja
+724|Hapi {step} nga {total}
+725|Profili
+726|Targa
+727|Karta jote
+728|MIRË SE VJEN NË<br><span>HIGHWAY OVERDOSE</span>
+729|Krijo profilin tënd të shoferit. S’zgjat as një minutë.
+730|Emri i shoferit
+731|3 deri 16 karaktere
+732|Makina jote
+733|Makina jote e parë
+734|Të pret tashmë në garazhin tënd
+735|TARGA JOTE
+736|E para është falas. Ndryshimet e mëvonshme kushtojnë monedha.
+737|Targat e tua deri tani – cila do të jetë targa jote personale?
+738|Profili
+739|Profili, {cars}
+740|Çdo targë ekziston vetëm një herë.
+741|KARTA JOTE E SHOFERIT
+742|Gjithçka në rregull? Mund ta ndryshosh më vonë te profili.
+743|Ndrysho
+744|Nisu
+745|MIRË SE VJEN, {name}
+746|UDHËTIMI YT NIS TANI.
+747|Kapërce
+748|Karta jote e shoferit
+749|DRIVER CARD
+750|DRIVER ID
+751|Shofer
+752|Targa jote
+753|<i>ANËTAR QË NGA</i>{date}
+754|<i>DISTANCA E PËRSHKUAR</i>{n} KM
+755|Fotoja e profilit
+756|Zgjidh foton e profilit
+757|Zgjidh foto nga galeria
+758|Fotot e tua mbeten private në këtë pajisje.
+759|Përdor inicialet
+760|Zgjidh pjesën e fotos
+761|Zoom
+762|Apliko
+763|Ky nuk është skedar fotoje.
+764|Fotoja është shumë e madhe (më së shumti 25 MB).
+765|Fotoja është shumë e vogël.
+766|Ky shfletues nuk mund ta hapë HEIC. Zgjidhe si JPG.
+767|Fotoja nuk u lexua dot.
+768|Helmetë gare e zezë
+769|Helmetë gare e bardhë
+770|Helmetë gare e kuqe
+771|Helmetë gare e artë
+772|Pilot gare
+773|Turbo
+774|Takometër
+775|Makinë sportive nga para
+776|Makinë sportive nga pas
+777|Flamuri i finishit
+778|Autostrada natën
+779|Emri përmban karaktere kontrolli të padukshme.
+780|Shkruaj një emër lojtari.

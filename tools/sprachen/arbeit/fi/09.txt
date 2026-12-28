@@ -1,0 +1,260 @@
+2088|Napauta nitroa oikealta alhaalta
+2089|Napauta oikeasta alakulmasta nitroa: lisävauhtia ja tuplapisteet, kesto {sec, plural, one {# sekunti} other {# sekuntia}}. Saat tässä 2 säiliötä ilmaiseksi – lisää löydät kaupasta ja päiväpalkinnoista.
+2090|Pyöreä painike, jossa on pullo, aivan oikeassa alakulmassa. Sen vieressä on torvi – se on vain huviksi.
+2091|Nitro päällä!
+2092|Luisu
+2093|Napauta nopeasti!
+2094|Kohta auton perä lähtee luisuun! Aika hidastuu – napauta niin nopeasti kuin pystyt, kunnes ympyrä on täynnä.
+2095|Nopeimmin se käy napauttamalla vuorotellen kahdella sormella.
+2096|Liian hidasta – auto pyörähtää, oikeassa pelissä ajo olisi ohi. Uudestaan!
+2097|Auto taas hallinnassa!
+2098|Peltipoliisit ja hajonneet autot
+2099|Väistä hajonnutta, hae peltipoliisi
+2100|Pientareella on joskus hajonneita autoja – älä aja niihin! Peltipoliisista saat sen sijaan pisteitä: mitä kovempi vauhti, sitä enemmän (alkaen {speed}).
+2101|Pysy kolmella ajokaistalla, niin se onnistuu itsestään.
+2102|Peltipoliisi välähti!
+2103|Liittymät
+2104|Aja liittymän ohi
+2105|Jokaisesta ohittamastasi liittymästä saat bonuspisteitä. Kertoimesta ×3 alkaen se on ”{bonus}” – tuplasti pisteitä!
+2106|Liittymä!
+2107|Poliisi
+2108|Kestä, kunnes se luovuttaa
+2109|Ohititko 3× liian tiukasti tai viivyitkö pientareella liian kauan? Silloin poliisi tulee. Kestä, kunnes se luovuttaa (muuten 30 sekuntia, tässä vain 12), tai anna sen törmätä liikenteeseen. Takaa-ajon aikana pisteet lasketaan kaksinkertaisina.
+2110|Aja läheltä muiden autojen ohi – silloin poliisin on väistettävä (”{bonus}”), ja se saattaa kolaroida.
+2111|Poliisi karistettu!
+2112|Tapahtumat
+2113|Vaihda kaistaa ennen tietyömaata
+2114|Mitä enemmän kilometrejä ajat yhteensä, sitä enemmän tapahtumia avautuu: tunneleita, pelastuskujia, rajuilmoja… Tässä on tietyömaa – yksi kaista on suljettu.
+2115|Tarkkaile varoitusmerkkejä ja vaihda kaistaa ajoissa.
+2116|Tietyömaa selvitetty!
+2117|Kolari
+2118|Vasemmalle päin kaidetta
+2119|Kolari päättää ajon. Kokeile: aja vasemmalle päin kaidetta!
+2120|Kolarin jälkeen näet pisteesi, kolikkosi ja XP:n Battle Passiin. Opastuksessa mitään ei tietenkään lasketa.
+2121|Ajo ohi!
+2122|Pisteet
+2123|XP
+2124|Opastus suoritettu!
+2125|Olet valmis moottoritielle.
+2126|Klassisen lisäksi on Vastavirtaan (koko liikenne tulee sinua vastaan), Aika-ajo ({distance} kelloa vastaan) ja 1v1 kavereita vastaan – valitse pelitila logon alta.
+2127|Palkintosi
+2128|Olet jo saanut palkinnon.
+2129|Valikkokierrokselle
+2130|Valmis
+2131|Talli
+2132|Täällä valitset autosi ja ostat uusia.
+2133|Viritys ja ulkoasu
+2134|Viritys tekee autostasi nopeamman (moottori, nitro…). Ulkoasussa muutat vain ulkonäköä: maalausta, vanteita, tarroja, pohjavaloja.
+2135|Showroom
+2136|Showroom on julkinen kuskiprofiilisi: valitse siihen yksi autoistasi. Muut näkevät sen maalauksineen, virityksineen ja rekisterikilpineen sekä kuskitietosi, ja he voivat tykätä siitä. Asetusten kohdassa ”Tili” päätät, mikä on julkista.
+2137|Rekisterikilpi
+2138|Profiilissasi (vasemmalla ylhäällä) teet oman rekisterikilpesi.
+2139|Tehtävät
+2140|Päivä- ja viikkotehtävistä saat lisää kolikoita.
+2141|Battle Pass
+2142|Jokaisella ajolla keräät XP:tä ja nouset tasoja. Ilmaisen palkintosarjan saavat kaikki, Premiumissa on lisäpalkintoja.
+2143|Tulostaulu ja kaverit
+2144|Vertaa itseäsi muihin, etsi kavereita ja haasta heidät 1v1-otteluun.
+2145|Pelitila
+2146|Täällä valitset pelitilan: Klassinen, Vastavirtaan, Aika-ajo tai 1v1.
+2147|Asetukset
+2148|Täällä voit käydä opastuksen uudelleen milloin tahansa.
+2149|Lopeta kierros
+2150|Jatka napauttamalla
+2151|Pelitila
+2152|Ennätys
+2153|Paras aika
+2154|Ennätys, {mode}: {points}
+2155|Aika-ajon paras aika, {track}: {time}
+2156|Aika-ajon paras aika, {track}: ei vielä
+2157|Avaa kauppa
+2158|{count, plural, one {Viestit, # lukematon} other {Viestit, # lukematonta}}
+2159|Reitti: {track}, {region}. Valitse reitti
+2160|Avaa kuskiprofiili
+2161|Talli
+2162|Tehtävät
+2163|Pass
+2164|Tulostaulu
+2165|Rivaalit
+2166|Viestit
+2167|Valikko
+2168|Asetukset
+2169|Klassinen
+2170|Tavallinen liikenne, poliisi ja tapahtumat
+2171|Vastavirtaan
+2172|Kaikki tulevat sinua vastaan. Kuinka kauan kestät?
+2173|Aika-ajo
+2174|5 km, 5 porttia: ehdi maaliin ennen kuin aika loppuu
+2175|1v1 kavereita vastaan
+2176|Livenä kaveria vastaan, 3 erää
+2177|{count, plural, one {kolikko} other {kolikkoa}}
+2178|{name} (lukittu)
+2179|Muokkaa profiilia
+2180|Valitse profiilikuva
+2181|Poista profiilikuva
+2182|Pelaajanimesi
+2183|{count, plural, one {#× suoritettu} other {#× suoritettu}}
+2184|alkaen {km} km
+2185|Väliin jäänyt
+2186|Jäi väliin · {done} / {goal}
+2187|Jäi väliin · {done} / {goal} km
+2188|{count, plural, one {# kolikko jäi saamatta} other {# kolikkoa jäi saamatta}}
+2189|Ennätys
+2190|Ajot
+2191|Kilometrit
+2192|Pisin ajo
+2193|Huippunopeus
+2194|Hiuksenhienot
+2195|Poliisi karistettu
+2196|Poliisi kolaroi
+2197|Roikkujat väistetty
+2198|Nitroa käytetty
+2199|Paras kerroin
+2200|Ajoaika
+2201|Pisin putki
+2202|Tehtäviä suoritettu
+2203|Autot
+2204|Lempiauto
+2205|Vaihdetaanko kilpi?
+2206|Liian vähän kolikoita
+2207|Nykyinen rekisterikilpi
+2208|Uusi rekisterikilpi
+2209|Nykyinen saldo
+2210|Muutoksen hinta
+2211|Jäljelle jäävä saldo
+2212|Seuraava muutos
+2213|Kilven muutoksen hinta: {cost}.<br>Saldosi: {balance}.<br>Vielä puuttuu: {missing}.
+2214|{count, plural, one {Vaihda, hinta # kolikko} other {Vaihda, hinta # kolikkoa}}
+2215|Tämä rekisterikilpi on jo jollakulla.
+2216|Tämä rekisterikilpi on jo jollakulla. Valitse toinen.
+2217|Hinta on muuttunut. Mitään ei veloitettu. Tarkista uusi summa.
+2218|Banneri ”{name}”
+2219|Kehys ”{name}”
+2220|Viime kauden palkinnot
+2221|Saavutettu, mutta lunastamatta. Jo hyvitetty: {items}.
+2222|Battle Passiin
+2223|Battle Pass · Taso {level}, hyvitetty jälkikäteen
+2224|{count}× {item}
+2225|vielä {d} pv {h} t
+2226|vielä {h} t {m} min
+2227|vielä {m} min
+2228|Showroom
+2229|Luo ensin kuskiprofiili, jotta muut voivat nähdä autosi.
+2230|Aseta auto näytteille
+2231|Napauta autoa tallistasi. Muut näkevät sen sinun maalauksellasi ja virityksilläsi.
+2232|Näytteillä
+2233|Tallennettu, mutta ei vielä lähetetty. Se tapahtuu automaattisesti heti, kun palvelimeen saadaan taas yhteys.
+2234|Ilmianna {name}
+2235|Miksi ilmiannat tämän pelaajan? Tarkistamme jokaisen ilmoituksen.
+2236|Loukkaava nimi
+2237|Loukkaava rekisterikilpi tai ajoneuvo
+2238|Petos tai huijaaminen
+2239|Jokin muu
+2240|Valinnainen: mitä tarkalleen? (enint. 300 merkkiä)
+2241|Estä myös pelaaja
+2242|Lähetä ilmoitus
+2243|Online-profiilisi puuttuu vielä.
+2244|Ilmoituksen lähettäminen ei juuri nyt onnistu. Yritä myöhemmin uudelleen.
+2245|Kiitos ilmoituksestasi
+2246|Tutkimme asian.
+2247|Tutkimme asian. Olet nyt estänyt tämän pelaajan.
+2248|Estetyt pelaajat
+2249|Pelaaja
+2250|Poista esto
+2251|Et ole estänyt ketään.
+2252|Et näe estettyjä pelaajia tulostauluilla etkä showroomissa, eikä heidän 1v1-kutsujaan näytetä.
+2253|Valmis
+2254|Lunasta koodi
+2255|Anna lahjakoodisi, niin saat ainutlaatuisia palkintoja.
+2256|Lahjakoodi
+2257|Liitä
+2258|Liitä leikepöydältä
+2259|Liittämistä ei sallittu – paina kenttää pitkään ja valitse ”Liitä”.
+2260|Lunasta
+2261|Tarkistetaan…
+2262|Tili
+2263|Vieras – ei varmuuskopioitu
+2264|Offline – varmuuskopioidaan myöhemmin
+2265|Kirjautunut · varmuuskopio odottaa
+2266|Kirjautunut · varmuuskopioitu
+2267|{date} {time}
+2268|ei koskaan
+2269|Viimeisin varmuuskopio: <b>{at}</b>
+2270|Viimeisin varmuuskopio: <b>{at}</b> · uutta edistystä odottaa
+2271|Highway Overdose -tili
+2272|ei sähköpostia
+2273|Tilisi
+2274|Kirjautumistapa: {provider}
+2275|Kirjaudu ulos
+2276|Varmuuskopioi nyt
+2277|Kopioidaan…
+2278|Varmuuskopioitu.
+2279|Ei yhteyttä. Varmuuskopiointi tapahtuu automaattisesti heti, kun olet verkossa.
+2280|Varmuuskopiointi ei onnistunut.
+2281|Olet kirjautunut ulos. Tallennuksesi jää tälle laitteelle.
+2282|Poista tili
+2283|Unohtunut salasana
+2284|Luo tili
+2285|Kirjaudu sisään
+2286|Anna sähköpostiosoitteesi. Saat linkin, jolla asetat uuden salasanan.
+2287|Tilin avulla tallennuksesi varmuuskopioidaan. Voit ottaa sen mukaan uuteen puhelimeen, etkä menetä mitään, jos poistat sovelluksen.
+2288|Vieraana tallennat vain tälle laitteelle. Jos sovellus poistetaan, edistyminen on menetetty.
+2289|Kirjaudu: {provider}
+2290|tai Highway Overdose -tilillä
+2291|Sähköposti
+2292|Salasana
+2293|Salasana (väh. 8 merkkiä)
+2294|Toista salasana
+2295|Lähetä linkki
+2296|Lähetä viesti uudelleen
+2297|Lähetä uudelleen: {seconds} s
+2298|Takaisin kirjautumiseen
+2299|Onko sinulla jo tili? Kirjaudu
+2300|Luo uusi tili
+2301|Unohtuiko salasana?
+2302|Anna kelvollinen sähköpostiosoite.
+2303|Salasanassa on oltava vähintään 8 merkkiä.
+2304|Anna salasana.
+2305|Salasanat eivät täsmää.
+2306|Jos osoitteella <b>{email}</b> on tili, linkki on matkalla. Katso myös roskapostikansiosta.
+2307|Melkein valmista: lähetimme viestin osoitteeseen <b>{email}</b>. Napauta siinä olevaa linkkiä ja kirjaudu sitten täällä.
+2308|Olet kirjautunut. Tästä lähtien tallennuksesi varmuuskopioidaan automaattisesti.
+2309|Sähköposti vahvistettu – olet kirjautunut.
+2310|Poistetaanko tili?
+2311|Poistamme kirjautumisesi, pilvessä olevan tallennuksesi ja online-profiilisi (tulostaulu, kaverit, showroom). Tätä <b>ei voi perua</b>.<br><br>Tämän laitteen tallennus säilyy vieraana pelaamista varten.
+2312|POISTA
+2313|Vahvista kirjoittamalla {word}
+2314|Vahvistus
+2315|Poista lopullisesti
+2316|Poistetaan…
+2317|Poistaminen ei onnistunut.
+2318|Tilisi on poistettu.
+2319|Kumpi tallennus säilytetään?
+2320|Tällä laitteella ja tililläsi on eri tallennukset. Toinen korvataan – sitä ennen tallennamme siitä varmuuskopion laitteelle.
+2321|Tämä laite
+2322|Tili (pilvi)
+2323|{km} km · {runs, plural, one {# ajo} other {# ajoa}}
+2324|{cars, plural, one {# auto} other {# autoa}} · {coins}
+2325|Yhdistä molemmat
+2326|Autot, osat ja ennätykset molemmista. Nimi ja kolikot tulevat tililtä.
+2327|Uusi salasana
+2328|Uusi salasana (väh. 8 merkkiä)
+2329|Toista
+2330|Vähintään 8 merkkiä.
+2331|Salasana vaihdettu. Olet kirjautunut.
+2332|Autobahn
+2333|Saksa
+2334|Metsäsiltoja ja tuulivoimaloita
+2335|Alppisola
+2336|Sveitsi
+2337|Vuoristojärvi ja maasiltoja
+2338|Tokyo Bay
+2339|Japani
+2340|Ylätasoväyliä neonvaloissa
+2341|Dyynirengas
+2342|Emiraatit
+2343|Hiekkaharjanteita iltavalossa
+2344|Red Canyon
+2345|USA
+2346|Hiekkakiveä ja terässiltoja
+2347|{item}: {detail}

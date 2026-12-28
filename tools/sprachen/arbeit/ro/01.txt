@@ -1,0 +1,260 @@
+0|E-mail sau parolă greșită.
+1|Apasă mai întâi pe linkul din e-mailul de confirmare.
+2|Există deja un cont cu acest e-mail. Conectează-te.
+3|Parola este prea slabă (minimum 8 caractere, nu prea simplă).
+4|Prea multe încercări. Încearcă din nou peste câteva minute.
+5|Această adresă de e-mail nu este validă.
+6|Înregistrarea nu este posibilă momentan.
+7|Parola nouă trebuie să fie diferită de cea veche.
+8|Nu a mers. Încearcă din nou mai târziu.
+9|Nu există conexiune la internet.
+10|Linkul a expirat. Cere din nou „Am uitat parola”.
+11|Linkul a expirat sau a fost deja folosit.
+12|Conectarea nu a reușit.
+13|Ești deja în alt cont. Deconectează-te mai întâi de acolo, apoi deschide linkul din nou.
+14|Contul nu poate fi șters momentan. Încearcă din nou mai târziu.
+15|Dacă adresa nu este încă confirmată, un nou e-mail este pe drum. Verifică și folderul Spam.
+16|Ultimul e-mail tocmai a fost trimis. Mai așteaptă puțin.
+17|Fără nume
+18|Acest cod nu este valid. Verifică ce ai introdus.
+19|Acest cod a fost deja folosit.
+20|Din păcate, acest cod a expirat.
+21|Acest cod nu mai este disponibil.
+22|Ai deja acest vehicul.
+23|Prea multe încercări nevalide. Așteaptă un moment.
+24|Profilul tău de pilot nu a putut fi confirmat.
+25|Ai nevoie de conexiune la internet ca să folosești un cod.
+26|Conexiunea la server nu a putut fi realizată. Încearcă din nou mai târziu.
+27|Acest cod conține diamante. Ele țin de contul tău de joc: conectează-te, apoi folosește codul. Codul rămâne valabil.
+28|Codurile cadou nu sunt încă activate pe server.
+29|Copie zilnică
+30|înainte de sincronizare
+31|înainte de o actualizare
+32|fără dată
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# cursă} few {# curse} other {# de curse}} · {cars, plural, one {# mașină} few {# mașini} other {# de mașini}} · {coins, plural, one {# monedă} few {# monede} other {# de monede}}
+35|Încarcă o copie
+36|Alege progresul cu care vrei să joci mai departe. Cel actual rămâne păstrat ca o copie de siguranță.
+37|Pe acest dispozitiv nu există nicio copie de siguranță care poate fi citită.
+38|Această copie nu a putut fi încărcată. Nu s-a modificat nimic.
+39|Sigur o iei de la capăt?
+40|Începi fără mașini, monede și recorduri. Copia vechiului tău progres rămâne pe acest dispozitiv.
+41|Ia-o de la capăt
+42|Nu a mers: memoria dispozitivului este plină sau blocată.
+43|Salvarea este blocată
+44|Browserul tău nu permite jocului să salveze date. Poți conduce, dar după închidere se pierde tot. Permite datele site-ului pentru această pagină sau ieși din modul privat.
+45|Am înțeles
+46|A doua fereastră deschisă
+47|Jocul rulează în altă fereastră cu alt profil. Ca să nu se suprascrie nimic, această fereastră nu mai salvează.
+48|Reîncarcă
+49|Progres restaurat
+50|Ultimul tău progres salvat era deteriorat. Joci acum cu copia de siguranță din <b>{time}</b>. Ce ai condus sau ai cumpărat după aceea lipsește. Am păstrat fișierul deteriorat.
+51|Alege altă copie
+52|Joacă mai departe
+53|Progresul nu poate fi citit
+54|Progresul tău de pe acest dispozitiv este deteriorat. Nu am suprascris nimic. Până te hotărăști, nu se salvează nimic.
+55|Încarcă o copie ({count})
+56|Conectează-te la cont
+57|Progres salvat
+58|Această fereastră nu salvează
+59|Nu poate fi citit, nu se salvează nimic
+60|Copia din {time} a fost încărcată
+61|Distanță
+62|Îndemânare
+63|Colecție
+64|Vânător de kilometri
+65|{km} km în total
+66|Rezistență
+67|{km} km într-o cursă
+68|Mereu la start
+69|{count, plural, one {# cursă} few {# curse} other {# de curse}}
+70|Următoarea ieșire
+71|{count, plural, one {# ieșire depășită} few {# ieșiri depășite} other {# de ieșiri depășite}}
+72|Contra curentului
+73|{km} km pe contrasens
+74|Precizie milimetrică
+75|{count, plural, one {# manevră la milimetru} few {# manevre la milimetru} other {# de manevre la milimetru}}
+76|În siaj
+77|{count, plural, one {# impuls din siaj} few {# impulsuri din siaj} other {# de impulsuri din siaj}}
+78|As al șantierelor
+79|{count, plural, one {# zonă de lucrări fără contact} few {# zone de lucrări fără contact} other {# de zone de lucrări fără contact}}
+80|Banda rapidă
+81|{count, plural, one {# punct într-o cursă} few {# puncte într-o cursă} other {# de puncte într-o cursă}}
+82|Drept la țintă
+83|{count, plural, one {# poartă în Contratimp} few {# porți în Contratimp} other {# de porți în Contratimp}}
+84|La secundă
+85|{count, plural, one {# contratimp terminat} few {# contratimpuri terminate} other {# de contratimpuri terminate}}
+86|Formă maximă
+87|{count, plural, one {# record personal îmbunătățit} few {# recorduri personale îmbunătățite} other {# de recorduri personale îmbunătățite}}
+88|Colecția mea
+89|{count, plural, one {# mașină deținută} few {# mașini deținute} other {# de mașini deținute}}
+90|Versatilitate
+91|{count, plural, one {# mașină diferită condusă} few {# mașini diferite conduse} other {# de mașini diferite conduse}}
+92|Mașina preferată
+93|{km} km cu o singură mașină
+94|Capodoperă
+95|{count, plural, one {# mașină la nivelul 10} few {# mașini la nivelul 10} other {# de mașini la nivelul 10}}
+96|Rege al seriilor
+97|{count, plural, one {# zi la rând} few {# zile la rând} other {# de zile la rând}}
+98|Nu te lăsa
+99|{count, plural, one {# obiectiv zilnic revendicat} few {# obiective zilnice revendicate} other {# de obiective zilnice revendicate}}
+100|Explorator
+101|{count, plural, one {# traseu cu 5 km} few {# trasee cu câte 5 km} other {# de trasee cu câte 5 km}}
+102|Pe urme
+103|{count, plural, one {# cursă cu o fantomă terminată} few {# curse cu fantome terminate} other {# de curse cu fantome terminate}}
+104|Unu la unu
+105|{count, plural, one {# duel 1v1 terminat} few {# dueluri 1v1 terminate} other {# de dueluri 1v1 terminate}}
+106|{count, plural, one {Realizare: {list}} few {Realizări: {list}} other {Realizări: {list}}}
+107|{name} {tier}
+108|{name} {tier} (titlu)
+109|Primii metri
+110|Profesionist
+111|Insigna „{name}”
+112|Titlul „{title}”
+113|Rama de profil „Oțel”
+114|Rama de profil „Aur de maestru”
+115|Bannerul „Apex”
+116|Vopseaua „Grafit satinat”
+117|Vopsea exclusivă de maestru
+118|Măiestrie {car}: nivelul {level} · {reward}
+119|Pilot {car}
+120|Expert {car}
+121|Battle Pass
+122|Măiestrie
+123|Realizare
+124|OK
+125|Continuă
+126|Înapoi
+127|Închide
+128|Anulează
+129|Confirmă
+130|Salvează
+131|Șterge
+132|Mai târziu
+133|Încearcă din nou
+134|Da
+135|Nu
+136|Gratuit
+137|Blocat
+138|Deținut
+139|Se încarcă…
+140|Notificare
+141|Momentan nu există conexiune.
+142|Nu a mers. Încearcă din nou mai târziu.
+143|Monede
+144|Diamante
+145|Nitro
+146|{count, plural, one {# monedă} few {# monede} other {# de monede}}
+147|{count, plural, one {# diamant} few {# diamante} other {# de diamante}}
+148|{count, plural, one {# nitro} few {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# punct} few {# puncte} other {# de puncte}}
+151|{n} pct.
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# zi} few {# zile} other {# de zile}}
+157|{count, plural, one {# h} few {# h} other {# h}}
+158|{count, plural, one {# min} few {# min} other {# min}}
+159|{count, plural, one {# s} few {# s} other {# s}}
+160|{d, plural, one {# zi} few {# zile} other {# de zile}} {h} h
+161|{h} h {m} min
+162|Standard
+163|Rar
+164|Epic
+165|Legendar
+166|Asfalt
+167|Parapet
+168|Banda mediană
+169|Cursă nocturnă
+170|Girofar
+171|Culoar de urgență
+172|Multiplicator
+173|Efect de tunel
+174|Carbon Red
+175|Duelist
+176|Phantom
+177|Vânător de evenimente
+178|Overdose
+179|Linia roșie
+180|Campion
+181|Midnight
+182|Săgeata de argint
+183|Orașul noaptea
+184|Lună plină peste oraș
+185|Lumina focului
+186|Apex
+187|Simplu
+188|Margine argintie
+189|Crom
+190|Avarii
+191|Sirenă
+192|Racing Red
+193|Dungi duble
+194|Stropi de ploaie
+195|Platină
+196|Coroană
+197|Code Black
+198|Lumină de felinar
+199|Midnight Run
+200|Jar
+201|Goana după aur
+202|Oțel
+203|Aur de maestru
+204|De la început
+205|{km} km în total
+206|Record {points}
+207|Scapă de poliție de {count}×
+208|Multiplicator record ×{n}
+209|{count, plural, one {# victorie 1v1} few {# victorii 1v1} other {# de victorii 1v1}}
+210|{count, plural, one {# eveniment încheiat} few {# evenimente încheiate} other {# de evenimente încheiate}}
+211|Culoar de urgență: {count}×
+212|Furtuni depășite: {count}×
+213|Doar cu cod cadou
+214|Battle Pass sezonul {n}
+215|Măiestrie nivelul {n} cu o mașină
+216|Rezultatul cursei
+217|Puncte
+218|Total puncte
+219|Distanță
+220|Record
+221|Record nou
+222|Clasament
+223|Până la salvare
+224|În clasament contează cursa până la salvarea de la {distance}. Punctele de după contează doar la rezultatul cursei.
+225|Recompense
+226|{count, plural, one {diamant} few {diamante} other {de diamante}}
+227|Obiective
+228|Dublează monedele
+229|Video
+230|Monede dublate
+231|Fără video – reia
+232|Dublate cu video
+233|Detaliile cursei
+234|Închide detaliile cursei
+235|Înapoi în cursă?
+236|Mergi mai departe cu {points, plural, one {# punct} few {# puncte} other {# de puncte}}. {note}
+237|Folosește viața extra
+238|Dacă închei cursa, îți pierzi viața extra.
+239|Mergi mai departe?
+240|Urmărește o reclamă video până la capăt și mergi mai departe cu <strong>{points, plural, one {# punct} few {# puncte} other {# de puncte}}</strong>.
+241|Urmărește reclama și mergi mai departe
+242|RECLAMĂ
+243|Vezi clipul și continuă
+244|Fără recompensă, cursa se punctează
+245|Încheie cursa
+246|LIVRAREA A SOSIT
+247|{count, plural, one {# RECOMPENSĂ PRIMITĂ} few {# RECOMPENSE PRIMITE} other {# DE RECOMPENSE PRIMITE}}
+248|ATINGE PENTRU A DEZVĂLUI
+249|{done}/{total} DEZVĂLUITE
+250|Dezvăluie tot
+251|Dezvăluie recompensa {n}
+252|Sari peste
+253|Standard
+254|Sport
+255|Elite
+256|Legendar
+257|VEHICUL
+258|VEHICUL NOU
+259|MONEDE

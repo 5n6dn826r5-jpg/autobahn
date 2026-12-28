@@ -6,8 +6,9 @@
 //    Gold #f2b530 nur für Münzen/Legendär, Weiß für Glanzlichter. Schrift Barlow Condensed kursiv.
 //  • Seltenheit steckt im Hintergrund-Schein der Bildfläche (CSS --rc), nicht im Icon selbst.
 //  • Bewegung nur über transform/opacity (CSS), läuft nur auf sichtbaren Karten (.vis) und nie bei „Animationen reduzieren“.
-import { BOOSTS, TITLES } from './pass-config.js?v=20261226051401';
-import { PASS_PAINTS } from './optik.js?v=20261226051401';
+import { t, th } from './i18n.js?v=20261228050039';
+import { BOOSTS, titelText, verbinde } from './pass-config.js?v=20261228050039';
+import { PASS_PAINTS } from './optik.js?v=20261228050039';
 
 const S = (inner, cls = '') => `<svg class="pi ${cls}" viewBox="0 0 64 64" aria-hidden="true">${inner}</svg>`;
 const MET = 'url(#hoMet)', RED = 'url(#hoRed)', GOLD = 'url(#hoGold)', DARK = '#15171c';
@@ -46,7 +47,7 @@ const BOOST = {
     <rect x="22" y="19" width="20" height="3.5" rx="1.5" fill="#2b2e35"/><path d="M25 38 l5 5 l10 -11" fill="none" stroke="#5bd16b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`, 'anim'),
   start: () => S(`<rect x="10" y="6" width="22" height="52" rx="6" fill="${DARK}" stroke="${MET}" stroke-width="2.4"/>
     <circle cx="21" cy="18" r="6" fill="#4a0a10"/><circle cx="21" cy="32" r="6" fill="#4a0a10"/><circle class="go" cx="21" cy="46" r="6" fill="#2ee86b"/>
-    <rect x="34" y="36" width="27" height="17" rx="3" fill="${RED}"/><text x="47.5" y="49" text-anchor="middle" class="pit" font-size="12" fill="#fff">×1,5</text>`, 'anim'),
+    <rect x="34" y="36" width="27" height="17" rx="3" fill="${RED}"/><text x="47.5" y="49" text-anchor="middle" class="pit" font-size="12" fill="#fff">${th('pass.boost.factor', { n: 1.5 })}</text>`, 'anim'),
   chance: () => S(`<path class="beat" d="M32 56 Q8 40 8 24 Q8 12 20 12 Q28 12 32 20 Q36 12 44 12 Q56 12 56 24 Q56 40 32 56 Z" fill="${RED}" stroke="#7a0a14" stroke-width="1.6"/>
     <text x="32" y="38" text-anchor="middle" class="pit" font-size="15" fill="#fff">+1</text><path d="M44 16 Q48 16 49 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`, 'anim'),
 };
@@ -123,13 +124,13 @@ export const chestIcon = () => S(`<path d="M8 28 Q8 14 32 14 Q56 14 56 28 Z" fil
 export function rewardArt(r, o) {
   if (r.t === 'multi') {
     const main = r.list.find((x) => x.t !== 'cr') || r.list[0], extra = r.list.find((x) => x !== main);
-    const word = (x) => (x.t === 'cr' ? `${x.n.toLocaleString('de-DE')} Münzen` : x.t === 'title' ? 'Titel' : (x.k || '').startsWith('paint_') ? 'Lack' : x.k === 'start_burnout' ? 'Burnout' : 'Extra');
-    return `${rewardArt(main, o)}${extra ? `<span class="pcorner">+ ${word(extra)}</span>` : ''}`;
+    const word = (x) => (x.t === 'cr' ? t('common.amount.coins', { count: x.n }) : x.t === 'title' ? t('pass.kind.title') : (x.k || '').startsWith('paint_') ? t('pass.kind.paint') : x.k === 'start_burnout' ? t('pass.extra.start_burnout') : t('pass.kind.extra'));
+    return `${rewardArt(main, o)}${extra ? `<span class="pcorner">${th('pass.reward.corner', { extra: () => word(extra) })}</span>` : ''}`;
   }
   if (r.t === 'car') return `<img class="pimg" src="${o.carImg(r.k)}" alt="" loading="lazy" decoding="async">`;
   if (r.t === 'boost') return `<span class="pic">${(BOOST[r.k] || BOOST.xp)()}</span>`;
   if (r.t === 'cr') return `<span class="pic">${crIcon(r.n)}</span>`;
-  if (r.t === 'title') return `<span class="ptplate"><b>${o.esc(TITLES[r.k] || r.k)}</b></span>`;
+  if (r.t === 'title') return `<span class="ptplate"><b>${o.esc(titelText(r.k))}</b></span>`;
   if (r.t === 'banner') return `<span class="pbanner bn-${r.k}"></span>`;
   if (r.t === 'frame') return `<span class="pframe">${o.framed(o.avatar('HO', null, 'sm'), r.k, 'frsm')}</span>`;
   if (r.t === 'soon') {
@@ -147,21 +148,21 @@ export function rewardArt(r, o) {
 
 /** kurze Beschreibung für die Detailansicht */
 export function rewardInfo(r) {
-  if (r.t === 'multi') return r.list.map(rewardInfo).join(' ');
-  if (r.t === 'boost') { const b = BOOSTS[r.k]; return `${b.desc}.${b.unfair ? ' Geboostete Fahrten zählen nicht für die Bestenliste.' : ''} Aktivieren im Pass-Reiter „Boosts“.`; }
-  if (r.t === 'cr') return `${r.n.toLocaleString('de-DE')} Münzen sofort aufs Konto.`;
-  if (r.t === 'car') return 'Das Auto kommt direkt in deine Garage, inklusive Tuning und Optik.';
-  if (r.t === 'title') return 'Erscheint auf deiner Fahrerkarte unter deinem Namen. Auswahl im Pass-Reiter „Titel“.';
-  if (r.t === 'banner') return 'Hintergrund deiner Fahrerkarte und deines Eintrags in der Bestenliste.';
-  if (r.t === 'frame') return 'Rahmen um dein Profilbild – im Profil und in der Bestenliste.';
+  if (r.t === 'multi') return verbinde('pass.info.both', r.list, rewardInfo);
+  if (r.t === 'boost') { const b = BOOSTS[r.k]; const p = { info: () => b.desc, tab: () => t('pass.tab.boosts') }; return b.unfair ? t('pass.info.boostUnranked', p) : t('pass.info.boost', p); }
+  if (r.t === 'cr') return t('pass.info.coins', { count: r.n });
+  if (r.t === 'car') return t('pass.info.car');
+  if (r.t === 'title') return t('pass.info.title', { tab: () => t('pass.tab.titles') });
+  if (r.t === 'banner') return t('pass.info.banner');
+  if (r.t === 'frame') return t('pass.info.frame');
   const k = r.k || '';
-  if (k.startsWith('plate_')) return 'Rahmen für dein Kennzeichen, für alle deine Autos. Auswahl im Profil unter „Kennzeichen-Rahmen“.';
-  if (k.startsWith('ug_')) return 'Neuer Unterboden-Modus. Tuning → Optik → Extras → Unterboden (braucht die Unterbodenbeleuchtung am Auto).';
-  if (k.startsWith('smoke_')) return 'Farbiger Reifenqualm bei Doppel-, Slalom-Manövern und Kontrollverlust. Tuning → Optik → Extras → Qualm.';
-  if (k === 'start_burnout') return 'Beim Losfahren drehen die Räder kurz durch – mit Qualm in deiner Qualmfarbe.';
-  if (k === 'exhaust_flame') return 'Feuerstoß aus den Endrohren beim Zünden und am Ende von Nitro. Tuning → Optik → Extras → Auspuff.';
-  if (k === 'exhaust_backfire') return 'Drei Knalle mit Flammen und Funken, wenn Nitro endet. Tuning → Optik → Extras → Auspuff.';
-  if (k.startsWith('horn_')) return 'Neue Hupe für den Hupen-Knopf beim Fahren. Tuning → Optik → Extras → Hupe.';
-  if (k.startsWith('paint_')) return 'Pass-Lack für alle deine Autos, gratis. Tuning → Optik → Lack → Pass-Lacke.';
+  if (k.startsWith('plate_')) return t('pass.info.plate');
+  if (k.startsWith('ug_')) return t('pass.info.glow');
+  if (k.startsWith('smoke_')) return t('pass.info.smoke');
+  if (k === 'start_burnout') return t('pass.info.burnout');
+  if (k === 'exhaust_flame') return t('pass.info.exhaustFlame');
+  if (k === 'exhaust_backfire') return t('pass.info.exhaustBackfire');
+  if (k.startsWith('horn_')) return t('pass.info.horn');
+  if (k.startsWith('paint_')) return t('pass.info.paint');
   return '';
 }

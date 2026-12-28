@@ -1,0 +1,260 @@
+0|E-Mail oder Passwort stimmt ned.
+1|Bitte tipp zerscht uf de Link im Mail, wo mir dir zum Bestätige gschickt händ.
+2|Für die E-Mail-Adrässe gits scho es Konto. Meld dich aa.
+3|S Passwort isch z schwach (mindeschtens 8 Zeiche, ned z eifach).
+4|Z viel Versüech. Probiers i paar Minute nomol.
+5|Die E-Mail-Adrässe isch ungültig.
+6|Registriere goht grad ned.
+7|S neu Passwort mues anders sii als s alte.
+8|Das het ned funktioniert. Probiers spöter nomol.
+9|Kei Internetverbindig.
+10|De Link isch abgloffe. Tipp bitte nomol uf «Passwort vergässe».
+11|De Link isch abgloffe oder scho mol bruucht worde.
+12|S Aamelde het ned funktioniert.
+13|Du bisch scho mit emene andere Konto aagmeldet. Meld dich det zerscht ab und mach de Link denn nomol uf.
+14|Das Konto cha grad ned glöscht werde. Probiers spöter nomol.
+15|Wenn die Adrässe no ned bestätigt isch, isch es neus Mail underwägs. Lueg au im Spam-Ordner.
+16|S letscht Mail isch grad erscht use. Bitte wart no churz.
+17|Ohni Name
+18|De Code isch ungültig. Lueg nomol, was du iigäh hesch.
+19|De Code isch scho iiglöst worde.
+20|De Code isch leider abgloffe.
+21|De Code isch nümm verfüegbar.
+22|Das Auto ghört dir scho.
+23|Z viel ungültigi Versüech. Bitte wart en Moment.
+24|Dis Fahrerprofil het ned chönne bestätigt werde.
+25|Zum Iilöse vo emene Code bruuchsch e Internetverbindig.
+26|Kei Verbindig zum Server. Probiers spöter nomol.
+27|I dem Code hets Diamante. Die ghöred zu dim Spielkonto: Meld dich aa und lös de Code denn ii. Er bliibt gültig.
+28|Gschänkcodes sind uf em Server no ned iigrichtet.
+29|Tagessicherig
+30|vor em Abgliich
+31|vor emene Update
+32|ohni Datum
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# Fahrt} other {# Fahrte}} · {cars, plural, one {# Auto} other {# Autos}} · {coins, plural, one {# Münze} other {# Münze}}
+35|Sicherig lade
+36|Wähl us, mit welem Stand du wotsch wiiterspiele. De jetzig bliibt als Sicherig do.
+37|Uf dem Grät gits kei Sicherig, wo mer cha läse.
+38|Die Sicherig het ned chönne glade werde. Es isch nüt gänderet worde.
+39|Würklich neu aafange?
+40|Du fangsch ohni Autos, ohni Münze und ohni Rekord aa. D Kopie vo dim alte Spielstand bliibt uf dem Grät.
+41|Neu aafange
+42|Das het ned funktioniert: De Speicher vom Grät isch voll oder gsperrt.
+43|Speichere isch blockiert
+44|Din Browser git em Spiel kei Speicher. Fahre chasch, aber wenn du zuemachsch, isch alles weg. Erlaub d Websitedate für die Siite oder gang us em private Modus use.
+45|Verstande
+46|Zweits Fänschter offe
+47|S Spiel lauft i emene andere Fänschter mit emene andere Profil. Damit nüt überschribe wird, speicheret das Fänschter nümm.
+48|Neu lade
+49|Spielstand isch wider do
+50|Din letscht Spielstand isch beschädigt gsi. Du spielsch jetzt mit de Sicherig vom <b>{time}</b>. Was du denoch gfahre oder gchauft hesch, fählt. Di beschädigt Datei händ mir ufbhalte.
+51|Anderi Sicherig uswähle
+52|Wiiterspiele
+53|Spielstand ned läsbar
+54|Din Spielstand uf dem Grät isch beschädigt. Mir händ nüt überschribe. Bis du dich entscheidsch, wird nüt gspeicheret.
+55|Sicherig lade ({count})
+56|Mit Konto aamelde
+57|Spielstand
+58|Das Fänschter speicheret ned
+59|Ned läsbar, es wird nüt gspeicheret
+60|Sicherig vom {time} glade
+61|Strecki
+62|Skills
+63|Sammlig
+64|Kilometerjäger
+65|{km} km total
+66|Usduur
+67|{km} km i einere Fahrt
+68|Am Start
+69|{count, plural, one {# Rundi} other {# Rundene}}
+70|Abzweigig
+71|{count, plural, one {a # Usfahrt verbiigfahre} other {a # Usfahrte verbiigfahre}}
+72|Gäge de Strom
+73|{km} km als Geischterfahrer
+74|Millimeterarbet
+75|{count, plural, one {# sehr knapps Manöver} other {# sehr knappi Manöver}}
+76|Sogwirkig
+77|{count, plural, one {# Windschatte-Schub} other {# Windschatte-Schüb}}
+78|Baustelleprofi
+79|{count, plural, one {# Baustell ohni Kontakt} other {# Baustelle ohni Kontakt}}
+80|Schnälli Spur
+81|{count, plural, one {# Punkt i einere Fahrt} other {# Pünkt i einere Fahrt}}
+82|Zielsicher
+83|{count, plural, one {# Tor im Ziitrenne} other {# Tor im Ziitrenne}}
+84|Uf d Sekunde
+85|{count, plural, one {# Ziitrenne im Ziel} other {# Ziitrenne im Ziel}}
+86|Persönlichi Beschtform
+87|{count, plural, one {# eigeni Beschtziit verbesseret} other {# eigeni Beschtziite verbesseret}}
+88|Mini Sammlig
+89|{count, plural, one {# Auto ghört dir} other {# Autos ghöred dir}}
+90|Vielsiitig
+91|{count, plural, one {# Auto gfahre} other {# verschiedeni Autos gfahre}}
+92|Lieblingsauto
+93|{km} km mit eim Auto
+94|Meischterstück
+95|{count, plural, one {# Auto uf Stufe 10} other {# Autos uf Stufe 10}}
+96|Seriesieger
+97|{count, plural, one {# Tag hinderenand} other {# Täg hinderenand}}
+98|Draabliibe
+99|{count, plural, one {# Tagesufgab abgholt} other {# Tagesufgabe abgholt}}
+100|Entdecker
+101|{count, plural, one {# Strecki mit 5 km} other {# Streckene mit 5 km}}
+102|Spuresuechi
+103|{count, plural, one {# Geischterrenne fertig gfahre} other {# Geischterrenne fertig gfahre}}
+104|Zweikampf
+105|{count, plural, one {# 1v1-Duell fertig gfahre} other {# 1v1-Duell fertig gfahre}}
+106|{count, plural, one {Erfolg: {list}} other {Erfölg: {list}}}
+107|{name} {tier}
+108|{name} {tier} (Titel)
+109|Erschti Meter
+110|Profi
+111|Abzeiche «{name}»
+112|Titel «{title}»
+113|Profilrahme «Stahl»
+114|Profilrahme «Meischtergold»
+115|Banner «Apex»
+116|Lack «Graphit Satin»
+117|Exklusive Meischterlack
+118|Meischterschaft {car}: Stufe {level} · {reward}
+119|{car}-Fahrer
+120|{car}-Experte
+121|Battle Pass
+122|Meischterschaft
+123|Erfolg
+124|OK
+125|Wiiter
+126|Zrugg
+127|Zuemache
+128|Abbräche
+129|Bestätige
+130|Speichere
+131|Lösche
+132|Spöter
+133|Nomol probiere
+134|Jo
+135|Nei
+136|Gratis
+137|Gsperrt
+138|Ghört dir
+139|Am Lade …
+140|Info
+141|Grad kei Verbindig.
+142|Das het ned funktioniert. Probiers spöter nomol.
+143|Münze
+144|Diamante
+145|Nitro
+146|{count, plural, one {# Münze} other {# Münze}}
+147|{count, plural, one {# Diamant} other {# Diamante}}
+148|{count, plural, one {# Nitro} other {# Nitro}}
+149|{n} XP
+150|{count, plural, one {# Punkt} other {# Pünkt}}
+151|{n} Pkt.
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# Tag} other {# Täg}}
+157|{count, plural, one {# Std.} other {# Std.}}
+158|{count, plural, one {# Min.} other {# Min.}}
+159|{count, plural, one {# Sek.} other {# Sek.}}
+160|{d, plural, one {# Tag} other {# Täg}} {h} Std.
+161|{h} Std. {m} Min.
+162|Standard
+163|Sälte
+164|Episch
+165|Legendär
+166|Asphalt
+167|Leitplanke
+168|Mittelstreife
+169|Nachtfahrt
+170|Blauliecht
+171|Rettigsgass
+172|Multiplikator
+173|Tunnelblick
+174|Carbon Red
+175|Duellant
+176|Phantom
+177|Eventjäger
+178|Overdose
+179|Roti Linie
+180|Champion
+181|Midnight
+182|Silberpfiil
+183|Skyline bi Nacht
+184|Vollmond über de Stadt
+185|Füürschiin
+186|Apex
+187|Schlicht
+188|Silberrand
+189|Chrom
+190|Warnblinker
+191|Sirene
+192|Racing Red
+193|Doppelstreife
+194|Gischt
+195|Platin
+196|Chrone
+197|Code Black
+198|Laterneliecht
+199|Midnight Run
+200|Gluet
+201|Goldruusch
+202|Stahl
+203|Meischtergold
+204|Vo Aafang aa
+205|{km} km total
+206|Rekord {points}
+207|{count}× Polizei abghänkt
+208|Multiplikator-Rekord ×{n}
+209|{count, plural, one {# 1v1-Sieg} other {# 1v1-Sieg}}
+210|{count, plural, one {# Event gschafft} other {# Events gschafft}}
+211|{count}× Rettigsgass gmacht
+212|{count}× Unwätter überstande
+213|Nur mit Gschänkcode
+214|Battle Pass Saison {n}
+215|Meischterschaft Stufe {n} mit eim Auto
+216|Resultat vo de Rundi
+217|Pünkt
+218|Pünkt total
+219|Distanz
+220|Rekord
+221|Neue Rekord
+222|Ranglischte
+223|Bis zu de Rettig
+224|Für d Ranglischte zählt d Fahrt bis zu de Rettig bi {distance}. D Pünkt, wo denoch chömed, zähled nur fürs Resultat vo de Rundi.
+225|Belohnige
+226|{count, plural, one {Diamant} other {Diamante}}
+227|Ufgabe
+228|Münze verdopple
+229|Video
+230|Münze verdopplet
+231|Kei Video – nomol
+232|Mit Video verdopplet
+233|Details zu de Rundi
+234|Details zu de Rundi zuemache
+235|Zrugg is Renne?
+236|Fahr mit {points, plural, one {# Punkt} other {# Pünkt}} wiiter. {note}
+237|Extraläbe bruuche
+238|Wenn du d Rundi beändsch, verfallt dis Extraläbe.
+239|Wiiterfahre?
+240|Lueg es Wärbevideo bis zum Schluss und fahr mit <strong>{points, plural, one {# Punkt} other {# Pünkt}}</strong> wiiter.
+241|Wärbig luege und wiiterfahre
+242|WÄRBIG
+243|Video luege & wiiterfahre
+244|Kei Belohnig, d Fahrt zählt
+245|Rundi beände
+246|D LIEFERIG ISCH DO
+247|{count, plural, one {# BELOHNIG FÜR DICH} other {# BELOHNIGE FÜR DICH}}
+248|ZUM UFDECKE TIPP
+249|{done}/{total} UFDECKT
+250|Alli ufdecke
+251|Belohnig {n} ufdecke
+252|Überspringe
+253|Standard
+254|Sport
+255|Elite
+256|Legendär
+257|AUTO
+258|NEUS AUTO
+259|MÜNZE

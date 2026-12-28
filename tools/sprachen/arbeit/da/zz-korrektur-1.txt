@@ -1,0 +1,33 @@
+433|{name} kører med en anden version af spillet. Genindlæs begge to spillet, så virker matchen.
+1046|Bagpå
+1047|Foran
+1117|Distrikt
+1156|Format bagpå
+1157|Format foran
+1264|Indlæser lånebil …
+1412|Til helvede med dig.
+1421|Kom tilbage, når du er klar.
+1491|Kø forude
+1513|Ekstra bred – overhal venstre om
+1567|Appbutik
+1602|Du betaler med diamanter fra din saldo – ingen rigtige penge, ingen tilbageveksling.
+1631|Køb med rigtige penge via din appbutik. Prisen, der vises dér, gælder.
+1632|Diamanter udløber ikke, heller ikke ved sæsonskifte. Ingen udbetaling, ingen tilbageveksling, ingen handel mellem spillere.
+1640|Appbutikken viser dig den endelige pris og beder dig bekræfte.
+1642|Videre til appbutikken
+1727|Køretip · Tætte overhalinger giver ekstra point, men kontakt koster dig din combo.
+1791|Din første tid på denne rute
+1878|Foran
+1992|Vil du fortsætte tutorialen?
+2000|Vil du springe tutorialen over?
+2001|Du kan tage den senere under ”Indstillinger”. Du får kun belønningen for hele tutorialen.
+2025|Til højre er nødsporet – kør kort derind og ud igen. Bliver du der i mere end 3 sekunder, kommer politiet. Rører du autoværnet, crasher du.
+2078|Om lidt trækker en bilist hensynsløst ind i din vognbane. Undvig, og kør forbi.
+2142|På hver tur samler du XP og stiger i trin. Gratis-rækken får alle, og Premium har ekstra belønninger.
+2320|Der er forskellige gemte spil på denne enhed og på din konto. Det andet bliver erstattet – først gemmer vi en backup på enheden.
+2340|Hævede motorveje i neonlys
+2465|Ét køb låser op for alle varianter og overflader af delen. Kun udseende: Køreegenskaber og kollisionsområde ændrer sig ikke.
+2540|Samlet
+2552|Alle · tid
+2669|Gentag køretutorialen
+2670|Gentag menurundturen

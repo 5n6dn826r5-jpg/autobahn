@@ -1,0 +1,260 @@
+1562|Premium Pass trenutačno nije u trgovini.
+1563|Kupnju još nije bilo moguće potvrditi. Ponovno će se provjeriti pri sljedećem pokretanju.
+1564|Nije uspjelo. Ništa nije naplaćeno.
+1565|Zamijeni dijamante
+1566|Web-trgovina
+1567|Trgovina aplikacija
+1568|Boost
+1569|Jedna zaliha za sve aute
+1570|Sezona {no}
+1571|Besplatno
+1572|Besplatno: {coins, plural, one {# novčić} few {# novčića} other {# novčića}} + {nitro} nitro
+1573|Pogledaj video · još {left}× danas
+1574|Za danas iskorišteno – sutra ponovno
+1575|Dvostruki Battle Pass XP
+1576|Aktivno za tvoju sljedeću vožnju
+1577|Za sljedeću vožnju · još {left}× danas
+1578|Dnevno kolo sreće
+1579|Osvoji novčiće, nitro ili XP boost
+1580|Danas iskorišteno – sutra ponovno
+1581|Primljeno: +{coins, plural, one {# novčić} few {# novčića} other {# novčića}} i {nitro} nitro.
+1582|Dvostruki Battle Pass XP aktivan je za tvoju sljedeću vožnju.
+1583|Video se prikazuje…
+1584|Video nije dostupan ili je prekinut – nema nagrade. Pokušaj ponovno za trenutak.
+1585|Video nije dostupan ili je prekinut. Pokušaj ponovno za trenutak.
+1586|Kolo sreće
+1587|Zavrti 1× dnevno – nakon kratkog videa.
+1588|Danas je već zavrćeno – sutra ponovno.
+1589|Zavrti · Video
+1590|Kolo se vrti…
+1591|Osvojeno: <b>{prize}</b>
+1592|Osvojeno: <b>{prize}</b> – aktiviraj u Battle Passu pod Boostovi.
+1593|XP boost (3 vožnje)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Zamijeni za novčiće
+1597|Trenutačno nema ponuda za zamjenu.
+1598|Odaberi zamjenu
+1599|{coins, plural, one {# novčić} few {# novčića} other {# novčića}} za {diamonds, plural, one {# dijamant} few {# dijamanta} other {# dijamanata}}
+1600|{coins, plural, one {# novčić} few {# novčića} other {# novčića}} za {diamonds, plural, one {# dijamant} few {# dijamanta} other {# dijamanata}} – premalo dijamanata
+1601|{percent} % više novčića po dijamantu
+1602|Plaćaš dijamantima sa svog stanja – bez pravog novca, bez povratne zamjene.
+1603|Plaća se s tvog stanja. Bez povratne zamjene.
+1604|Zamijeni {count, plural, one {# dijamant} few {# dijamanta} other {# dijamanata}}
+1605|{count, plural, one {# novčić pripisan} few {# novčića pripisana} other {# novčića pripisano}}.
+1606|Dobivaš
+1607|Cijena
+1608|Tvoje stanje
+1609|Dijamanti nakon toga
+1610|Novčići nakon toga
+1611|Sezona
+1612|<b>{count, plural, one {Nedostaje ti #{open} dijamant{close}} few {Nedostaju ti #{open} dijamanta{close}} other {Nedostaje ti #{open} dijamanata{close}}}.</b>
+1613|Na pakete dijamanata
+1614|Obrada…
+1615|Potreban je novi pregled
+1616|Potroši {count, plural, one {# dijamant} few {# dijamanta} other {# dijamanata}}
+1617|Trenutačno nema paketa dijamanata.
+1618|Paketi
+1619|Paket dijamanata {name}, {count, plural, one {# dijamant} few {# dijamanta} other {# dijamanata}}, {price} – {status}
+1620|Cijena nije dostupna
+1621|Još nije omogućeno
+1622|Nije dostupno
+1623|Kupi u web-trgovini
+1624|Kupi
+1625|Učitavanje cijene…
+1626|Paket {name}
+1627|Paket {name} · {unit} za 100
+1628|Paket {name} · najbolja jedinična cijena
+1629|Paket {name} · {unit} za 100 · najbolja jedinična cijena
+1630|Kupnja pravim novcem u web-trgovini na highwayoverdose.com. Dijamanti se zatim automatski pojavljuju u igri.
+1631|Kupnja pravim novcem putem tvoje trgovine aplikacija. Vrijedi ondje prikazana cijena.
+1632|Dijamanti ne istječu, čak ni pri promjeni sezone. Bez isplate, bez povratne zamjene, bez trgovanja među igračima.
+1633|Paket dijamanata
+1634|Vozač
+1635|Gost
+1636|Ukupna cijena
+1637|Kupnja pravim novcem
+1638|Kupnja pravim novcem · {price}
+1639|Kupnja se odvija u web-trgovini. Ondje se prijavi istim računom igre.
+1640|Trgovina aplikacija prikazat će ti konačnu cijenu i zatražiti potvrdu.
+1641|Otvori web-trgovinu
+1642|Dalje u trgovinu
+1643|Web-trgovina je otvorena. Nakon kupnje dijamanti se pojavljuju ovdje.
+1644|{count, plural, one {# dijamant pripisan} few {# dijamanta pripisana} other {# dijamanata pripisano}}.
+1645|Testni način
+1646|Pravi novac se ne naplaćuje.
+1647|Preskoči razine
+1648|Dijamantima · od {n}
+1649|Trenutačno nema aktivne sezone. Razine se ne mogu kupiti.
+1650|Dosegnuta je zadnja razina.
+1651|Do kraja
+1652|{count, plural, one {# razina} few {# razine} other {# razina}}
+1653|S razine {from} na {to}
+1654|S razine {from} na {to} · {percent} % jeftinije po razini
+1655|Trenutačno: razina {level} od {tiers}. Razine otključavaju nagrade, koje zatim preuzimaš kao i obično. Premium nagrade dostupne su samo s Premium Passom – kupnja razina ga ne otključava.
+1656|Ove nagrade moći ćeš preuzeti:
+1657|Ove nagrade moći ćeš preuzeti (Premium samo s Premium Passom):
+1658|Razina
+1659|Besplatno
+1660|Premium
+1661|Trenutačna razina
+1662|Ciljna razina
+1663|Tvoj napredak unutar razine ostaje sačuvan. Razina vozača i ljestvica se ne mijenjaju.
+1664|Dosegnuta je razina {level}. Preuzmi svoje nagrade u Battle Passu.
+1665|Premium Pass
+1666|Već otključano
+1667|Ova sezona
+1668|Otključaj Premium
+1669|Otključava Premium niz nagrada ove sezone, i za već dosegnute razine. Vrijedi samo za trenutačnu sezonu.
+1670|Premium Pass je otključan. Preuzmi svoje Premium nagrade u Battle Passu.
+1671|Banner „{name}”
+1672|Banner
+1673|Okvir „{name}”
+1674|Okvir
+1675|Nagrada
+1676|{coins, plural, one {# novčić preuzet} few {# novčića preuzeta} other {# novčića preuzeto}} iz trgovine.
+1677|{tiers, plural, one {# razina Battle Passa preuzeta} few {# razine Battle Passa preuzete} other {# razina Battle Passa preuzeto}} iz trgovine.
+1678|Preuzeto iz trgovine: {coins, plural, one {# novčić} few {# novčića} other {# novčića}} i {tiers, plural, one {# razina Battle Passa} few {# razine Battle Passa} other {# razina Battle Passa}}.
+1679|Odaberi boce
+1680|{count, plural, one {# boca} few {# boce} other {# boca}}
+1681|+{count, plural, one {# boca} few {# boce} other {# boca}}
+1682|{count, plural, one {# novčić} few {# novčića} other {# novčića}} po komadu
+1683|{count, plural, one {# boca} few {# boce} other {# boca}} nitra za {price, plural, one {# novčić} few {# novčića} other {# novčića}}, {each, plural, one {# novčić} few {# novčića} other {# novčića}} po komadu
+1684|{percent} % jeftinije
+1685|Dvostruki bodovi
+1686|{n}× bodovi
+1687|Dok je nitro aktivan, bodovi se računaju dvostruko. Boce vrijede za sve tvoje aute.
+1688|Dok je nitro aktivan, bodovi se računaju ×{n}. Boce vrijede za sve tvoje aute.
+1689|Kupi nitro
+1690|Kupi za {price}
+1691|+{count, plural, one {# boca nitra} few {# boce nitra} other {# boca nitra}}
+1692|Nema dovoljno mjesta
+1693|Najveća zaliha boca: {max}. Već imaš {have}. Cijeli paket ne stane – zato je kupnja blokirana.
+1694|Najveća zaliha boca: {max}. Već imaš {have}, {free, plural, one {stane još samo #} few {stanu još samo #} other {stane još samo #}}. Cijeli paket ne stane – zato je kupnja blokirana.
+1695|Premalo novčića
+1696|Cijena: {cost, plural, one {# novčić} few {# novčića} other {# novčića}}. Još ti nedostaje: <b>{missing, plural, one {# novčić} few {# novčića} other {# novčića}}</b>. Dijamante možeš zamijeniti za novčiće – ništa se ne događa automatski.
+1697|Cijena
+1698|Stanje
+1699|Nakon kupnje
+1700|Nedostaje ti
+1701|Kupi
+1702|{action} · {price}
+1703|Nije kupljeno
+1704|Više nemaš dovoljno novčića. Ništa nije naplaćeno.
+1705|To već imaš. Ništa nije naplaćeno.
+1706|Tvoja igra trenutačno se ne može spremiti. Ništa nije naplaćeno.
+1707|Kupnja trenutačno nije moguća. Ništa nije naplaćeno.
+1708|Cijena se promijenila. Ništa nije naplaćeno. Provjeri novi iznos.
+1709|Nove cijene
+1710|Dostupna je nova verzija igre s promijenjenim cijenama. Ništa nije naplaćeno. Ponovno učitaj igru.
+1711|Cijene su nove. Ponovno učitaj igru.
+1712|Učitaj ponovno
+1713|Novčići: {n}
+1714|Novčići: {n}. Zamijeni za novčiće
+1715|Dijamanti: {n}
+1716|Dijamanti: {n}. Kupi dijamante
+1717|Boce nitra: {n}
+1718|Boce nitra: {n}. Kupi nitro
+1719|nije dostupno
+1720|{n} mil.
+1721|{n} mlrd.
+1722|Igra se učitava
+1723|Savjet za vožnju · Povuci lijevo ili desno za promjenu trake.
+1724|Savjet za vožnju · Ostani iza auta dok se plavi pokazatelj ne napuni pa izađi u stranu: zavjetrina.
+1725|Savjet za vožnju · Radovi na cesti najavljuju se {distance} unaprijed. Rano prijeđi u otvorenu traku.
+1726|Savjet za vožnju · U utrci na vrijeme svaka od četiri kontrolne točke daruje 14 sekundi.
+1727|Savjet za vožnju · Tijesni prolazi donose dodatne bodove, a dodir te košta niza.
+1728|Povuci za početak vožnje
+1729|Pauza
+1730|Nastavi vožnju
+1731|Završi vožnju
+1732|Ako završiš, vožnja se računa: bodovi, kilometri i novčići ostaju.
+1733|Zvuk
+1734|Motor
+1735|Glazba
+1736|Vibracija
+1737|Policija
+1738|Gubitak kontrole
+1739|Brzo dodiruj!
+1740|Kontrola vraćena
+1741|Potrubi
+1742|Upali nitro
+1743|Zaustavna traka
+1744|Sudar
+1745|Verzija {version}
+1746|Motor i ispuh
+1747|Turbo i mehanika
+1748|Vjetar i cesta
+1749|Nitro i Superboost
+1750|Pucanje ispuha
+1751|Promet i okolina
+1752|Izbornik i obavijesti
+1753|Rival
+1754|Uvod
+1755|Obilazak izbornika
+1757|Instalacija
+1758|Nagrada
+1759|Dostava
+1760|Postavi profil vozača
+1763|Otključavanje
+1766|Kontrolni centar
+1767|Izbornik
+1768|{time}
+1769|CILJ
+1770|TOČKA {gate}  +{bonus} S
+1771|Preostalo
+1772|Sljedeća točka
+1773|Cilj
+1774|{n} M
+1775|{km} / {total} KM
+1776|Točka {gate} / {total}
+1777|Točka {gate}  +{bonus} s
+1778|Dionica {time}
+1779|{delta} od najboljeg
+1780|{world} / Utrka na vrijeme
+1781|Cilj
+1782|Vrijeme je isteklo
+1783|Sudar
+1784|Predaja
+1785|Predugo u zaustavnoj traci
+1786|Nije završeno
+1787|{from} – {to} km
+1788|{from} – {to} km · Cilj
+1789|Dionice
+1790|Novo najbolje vrijeme · {delta}
+1791|Prvo najbolje vrijeme na ovoj stazi
+1792|{delta} od najboljeg vremena {time}
+1793|Najbolje vrijeme {time}
+1794|Nijedna kontrolna točka nije dosegnuta
+1795|Posuđeni serijski auto · bez nitra, spašavanja i dodataka
+1796|Vozi ponovno
+1797|Pošalji prijateljima kao duha
+1798|{name} je u cilju
+1799|Tvoj duh je u cilju
+1800|izjednačeno: {name}
+1801|izjednačeno s najboljim vremenom
+1802|{delta} iza vozača {name}
+1803|{delta} iza najboljeg vremena
+1804|{delta} ispred vozača {name}
+1805|{delta} ispred najboljeg vremena
+1806|Drukčiji format snimke.
+1807|Pripada drugoj stazi ili verziji pravila.
+1808|Snimka je nepotpuna.
+1809|Nemoguće vrijeme.
+1810|Vrijeme ne odgovara snimci.
+1811|Vrijeme ne odgovara prijavljenom najboljem vremenu.
+1812|Nedostaju prolazna vremena.
+1813|Snimka nije uvjerljiva.
+1814|Vožnja završava prije cilja.
+1815|Prolazna vremena ne odgovaraju satu.
+1816|Prolazna vremena ne odgovaraju vožnji.
+1817|Serijski
+1818|Motor
+1819|Bolje ubrzanje i veća najveća brzina
+1820|Ovjes
+1821|Niži auto, manje naginjanja, mirnija promjena trake
+1822|Upravljanje
+1823|Izravnije upravljanje, više prianjanja, brža promjena trake
+1824|Nitro
+1825|Dulje i snažnije ubrzanje
+1826|0–100 km/h

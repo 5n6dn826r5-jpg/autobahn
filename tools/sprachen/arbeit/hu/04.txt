@@ -1,0 +1,260 @@
+781|Egyszerre csak egy szóközt használj.
+782|Betűk, számok, szóköz, valamint _ . és - használható.
+783|Legalább 3 karakter.
+784|Legfeljebb 16 karakter.
+785|A névben legalább egy betű vagy szám legyen.
+786|Ez a név nem engedélyezett. Válassz másikat.
+787|Ez a név a játék számára van fenntartva.
+788|Mentés folyamatban…
+789|Az ár megváltozott. Ellenőrizd az új összeget.
+790|Ehhez a rendszámcseréhez {count, plural, one {# érme} other {# érme}} kell.
+791|Új árak vannak. Töltsd újra a játékot.
+792|Semmit sem vontunk le.
+793|A mentés nem sikerült – semmit sem vontunk le.
+794|Szerezd meg: Highway Overdose
+795|Add hozzá a játékot a főképernyődhöz – így úgy indul, mint egy igazi alkalmazás: teljes képernyőn, hanggal és internet nélkül is.
+796|Verzió: {date} {time}
+797|Link másolása
+798|Link másolva ✓
+799|Játék mégis itt, a böngészőben
+800|A Highway Overdose mobilra készült. Nyisd meg ezt a linket iPhone-on vagy androidos telefonon, és add hozzá a játékot a főképernyőhöz.
+801|Kész is van!
+802|A Highway Overdose mostantól a kezdőképernyődön van. Nyisd meg onnan, és játssz.
+803|Koppints lent a <b>•••</b> gombra vagy a <b>Megosztás</b> ikonra
+804|Válaszd a <b>Megosztás</b>, majd a <b>Főképernyőhöz adás</b> lehetőséget (lehet, hogy lejjebb kell görgetni)
+805|Koppints jobb felül a <b>Hozzáadás</b> gombra
+806|Indítsd el a főképernyőről: <b>Highway Overdose</b>
+807|<b>WhatsAppban, Instagramban vagy hasonló appban nyitottad meg a linket?</b> Ott nem működik. Másold ki a linket, és nyisd meg a <b>Safariban</b>.
+808|App telepítése
+809|A Chrome-ban koppints jobb felül a <b>⋮</b> gombra
+810|Válaszd az <b>Alkalmazás telepítése</b> vagy a <b>Hozzáadás a kezdőképernyőhöz</b> lehetőséget
+811|Erősítsd meg a <b>Telepítés</b> gombbal
+812|Indítsd el a kezdőképernyőről: <b>Highway Overdose</b>
+813|Egy olyan appban vagy, mint az Instagram vagy a WhatsApp. Előbb nyisd meg a linket a <b>Chrome-ban</b>.
+814|Battle Pass
+815|Jutalmak
+816|Küldetések
+817|Boostok
+818|Címek
+819|{d} n {h} ó
+820|{h} ó {m} p
+821|{m} perc
+822|{n}. szezon
+823|Még {time}
+824|Premium
+825|Ingyen
+826|{n}. szint
+827|SZINT
+828|{n}. szint mutatása
+829|Szint kiválasztása
+830|Szintek
+831|Max. szint
+832|Előző szintek
+833|Következő szintek
+834|Még <b>{xp} XP</b>, és jön: {reward}
+835|A feloldáshoz érd el ezt a szintet: {n}.
+836|Új jutalom vehető át
+837|Szintek átugrása
+838|Átugrás
+839|Haladás
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Még {xp} XP kell
+843|XP
+844|Főnyeremény megtekintése: {prize}
+845|Főnyeremény · {n}. szint
+846|Átvétel
+847|Már átvetted
+848|{count, plural, one {# jutalom vehető át} other {# jutalom vehető át}}
+849|Ugrás oda
+850|át nem vett jutalmak
+851|átvéve
+852|átvétel
+853|átvehető
+854|Premium szükséges
+855|zárolva
+856|{n}. szint, {track}, {reward}, {state}
+857|{n}. szint · {track}
+858|{n}. szint · {track} · most átvehető
+859|{n}. szinttől
+860|Premium · {n}. szinttől
+861|Bónuszláda
+862|Bónuszláda megtekintése
+863|{xp} XP-nként <b>{coins, plural, one {+# érme} other {+# érme}}</b>
+864|{xp} XP-nként <b>{coins, plural, one {+# érme} other {+# érme}}</b> · <b>{count, plural, one {# láda} other {# láda}} kész</b>
+865|{count, plural, one {Bónuszláda átvétele} other {#× bónuszláda átvétele}}
+866|{count, plural, one {Bónuszláda átvétele} other {#× bónuszláda átvétele}} · +{coins}
+867|Elérted ezt a szintet: {n}. Minden további {xp} XP után kapsz egy bónuszládát.
+868|{n}. szint fölött minden további {xp} XP után jár egy bónuszláda.
+869|A küldetésekhez
+870|{count, plural, one {+# érme} other {+# érme}}
+871|{a} + {b}
+872|+ {extra}
+873|Cím
+874|Banner
+875|Keret
+876|Duda
+877|Fényezés
+878|Szezonfényezés
+879|Rendszám
+880|Neon
+881|Indulási animáció
+882|Extra
+883|„{name}” cím
+884|„{name}” duda
+885|„{name}” fényezés
+886|„{name}” szezonfényezés
+887|„{name}” rendszám
+888|„{name}” neon
+889|„{name}” indulási animáció
+890|Retró kettős kürt
+891|Gyári sziréna
+892|Olasz fanfár
+893|Hajókürt
+894|Sarki fehér gyöngyház
+895|Karbonfekete
+896|Ipari rozsda
+897|Kaméleon
+898|Króm Racing Red
+899|Neonragyogás
+900|Krómezüst
+901|Midnight Run
+902|Fekete retró
+903|Krómkeret
+904|Szezonkeret
+905|Lüktetés
+906|Színváltás
+907|Parázs
+908|Rendőrségi villogó
+909|Éjkék
+910|Fehér-ezüst gumifüst
+911|Lila gumifüst
+912|Piros gumifüst
+913|Kipufogólángok
+914|Kipufogódurrogás
+915|Burnout
+916|Autópálya-száguldó
+917|Alagútpatkány
+918|Rendőrök réme
+919|Éjjeli sólyom
+920|A leállósáv királya
+921|Highway Legend
+922|Garázsmester
+923|Éjszakai műszak
+924|Az aszfalt királya
+925|XP-boost
+926|2× XP {count, plural, one {# futamra} other {# futamra}}
+927|Érmeboost
+928|2× érme {count, plural, one {# futamra} other {# futamra}}
+929|Rendőrségi puffer
+930|A rendőrség 3 helyett csak 5 szoros előzés után jön ({count, plural, one {# futam} other {# futam}})
+931|Kezdő szorzó
+932|Minden akció ×{factor} ({count, plural, one {# futam} other {# futam}})
+933|Második esély
+934|1× folytathatod ütközés után ({count, plural, one {# futam} other {# futam}})
+935|×{n}
+936|{count, plural, one {# futam} other {# futam}}
+937|{name} · {info}
+938|Aktív · még {count, plural, one {# futam} other {# futam}}
+939|Aktív
+940|Aktiválás
+941|Aktiválás mégis
+942|Lelőhelyek
+943|Ebben a szezonban nincs a Passban.
+944|{ready} elérhető · {active} aktív
+945|Pass-boost · nem a pályán gyűjthető szív
+946|A Második esély egy Pass-boost. A pályán felvett szív ettől független.
+947|{count, plural, one {# futam} other {# futam}} ranglista nélkül
+948|{count, plural, one {Ezzel a boosttal a következő futamod nem számít a ranglistán.} other {Ezzel a boosttal a következő # futamod egyike sem számít a ranglistán.}}
+949|Viselve
+950|Cím kiválasztása
+951|{count, plural, one {# feloldva} other {# feloldva}}
+952|A címed a sofőrkártyádon látható. Szerezd meg az elsőt a Passban.
+953|Cím levétele
+954|Ebben a szezonban
+955|Premium vétele
+956|Premium megtekintése
+957|Premium: {price}
+958|Premium aktív
+959|Premium Pass
+960|A Premium jutalomsor erre a szezonra fel van oldva.
+961|Szerezz hozzáférést a szezon Premium jutalmaihoz. A feloldás nem ugrik át szinteket.
+962|Ajándékkód
+963|A Premium most nem elérhető.
+964|Újrahallgatás
+965|A garázsba
+966|{n}. szint · már a garázsodban
+967|Átvéve · {reward}
+968|Bónuszláda · {count, plural, one {+# érme} other {+# érme}}
+969|Új napi küldetés
+970|{boost} aktiválva
+971|Viselt cím: {title}
+972|Cím levéve
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP-boost ×2)
+975|Battle Pass: +{xp} XP (ebből {bonus} a Dupla XP-ből)
+976|Elérted a Passban: {n}. szint!
+977|Teljesített küldetés: {mission} (+{xp} XP)
+978|Teljesítve
+979|Csere
+980|Napi
+981|Heti
+982|Új küldetések:
+983|A heti küldetések a napi küldetésektől függetlenül futnak.
+984|A mai cserédet már felhasználtad.
+985|Naponta egy befejezetlen küldetést cserélhetsz le.
+986|Küldetés cseréje
+987|Lecseréled ezt egy új napi küldetésre: „{mission}”? A küldetésben eddig elért haladás elvész. Naponta egy csere lehetséges.
+988|A küldetés már nem elérhető
+989|Vezess {count} km-t
+990|Előzz {count}× szorosan
+991|Előzz {count}× szorosan egy futamban
+992|{count}× „Hajszálnyi előzés”
+993|{count}× „Hajszálnyi előzés” egy futamban
+994|Rázd le {count}× a rendőröket
+995|Rázd le {count}× a rendőröket egy futamban
+996|Vezess {count} km-nél többet egy futamban
+997|{count, plural, one {Teljesíts # futamot {min} km felett} other {Teljesíts # futamot {min} km felett}}
+998|Érd el ezt a szorzót: ×{count}
+999|{count, plural, one {# futam ×{min} szorzóval} other {# futam ×{min} szorzóval}}
+1000|×{min} szorzó elérése {count, plural, one {# futamban} other {# futamban}}
+1001|Használj nitrót {count}×
+1002|Vezess {count} km-t egyhuzamban, ütközés nélkül
+1003|Hagyj el {count, plural, one {# lehajtót} other {# lehajtót}} egy futamban
+1004|{count, plural, one {# futamban} other {# futamban}} hagyj el {min, plural, one {# lehajtót} other {# lehajtót}}
+1005|Teljesíts {count, plural, one {# eseményt} other {# eseményt}}
+1006|Nyiss mentőfolyosót {count}×
+1007|Hajts át {count, plural, one {# alagúton} other {# alagúton}}
+1008|Érj el {count} km/h-t
+1009|{count, plural, one {# futam} other {# futam}} {min} km/h felett
+1010|Érj el {min} km/h-t {count, plural, one {# futamban} other {# futamban}}
+1011|{count, plural, one {# pont} other {# pont}} egy futamban
+1012|Gyűjts {count, plural, one {# pontot} other {# pontot}}
+1013|{count}× szélárnyék
+1014|Kerülj ki {count, plural, one {# tolakodót} other {# tolakodót}}
+1015|Vezess {count} km-t Szembeforgalom módban
+1016|Játssz {count, plural, one {# 1v1 meccset} other {# 1v1 meccset}}
+1017|Nyerj {count, plural, one {# 1v1 meccset} other {# 1v1 meccset}}
+1018|{count}× „Előzés jobbról”
+1019|Teljesíts {count, plural, one {# útépítést} other {# útépítést}}
+1020|Méresd be magad {count}× traffipaxszal
+1021|Gyűjts {count, plural, one {# érmét} other {# érmét}}
+1022|Gyűjts {count, plural, one {# érmét} other {# érmét}} futamokban
+1023|Vezess {count, plural, one {# napon} other {# különböző napon}}
+1024|Teljesíts {count, plural, one {# napi küldetést} other {# napi küldetést}}
+1025|Élj túl vihart {count}×
+1026|Hagyj el {count, plural, one {# túlméretes szállítmányt} other {# túlméretes szállítmányt}}
+1027|Teljesíts {count, plural, one {# futamot} other {# futamot}}
+1028|{a} {b}
+1029|{info} Egy frissítéssel érkezik.
+1030|{info}. Aktiválás a Passban, a „{tab}” fülön.
+1031|{info}. A boosttal megtett futamok nem számítanak a ranglistán. Aktiválás a Passban, a „{tab}” fülön.
+1032|{count, plural, one {# érme azonnal az egyenlegedre kerül.} other {# érme azonnal az egyenlegedre kerül.}}
+1033|Az autó egyenesen a garázsodba kerül, tuninggal és külsővel együtt.
+1034|A sofőrkártyádon jelenik meg, a neved alatt. Kiválasztás a Passban, a „{tab}” fülön.
+1035|A sofőrkártyád és a ranglistás bejegyzésed háttere.
+1036|Keret a profilképed körül – a profilodban és a ranglistán.
+1037|Keret a rendszámodhoz, minden autódra. Kiválasztás a profilban, a „Rendszámkeret” résznél.
+1038|Új neonmód. Tuning → Külső → Extrák → Neon (az autón neon szükséges hozzá).
+1039|Színes gumifüst dupla sávváltásnál, szlalomnál és megcsúszásnál. Tuning → Külső → Extrák → Füst.
+1040|Induláskor a kerekek rövid időre kipörögnek – a választott füstszínedben füstölve.

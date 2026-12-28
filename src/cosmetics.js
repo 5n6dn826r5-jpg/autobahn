@@ -1,55 +1,55 @@
-import { maxMastery } from './mastery.js?v=20261226051401';
-import { bestAllerZeiten } from './save.js?v=20261226051401';
+import { t } from './i18n.js?v=20261228050039';
+import { maxMastery } from './mastery.js?v=20261228050039';
+import { bestAllerZeiten } from './save.js?v=20261228050039';
 // Banner (Hintergrund der Profilkarte) und Profilrahmen (um das Profilbild).
 // Stil des Logos: Schwarz, Anthrazit, Weiß, Silber, Racing Red. Aussehen in style.css (.bn-… / .fr-…).
 // Freischaltung aus den Profilwerten; „gift“ nur über Geschenkcodes (rewards.items: ["banner:midnight"]).
 
-export const RARITY = { standard: 'Standard', selten: 'Selten', episch: 'Episch', legendaer: 'Legendär' };
+/** Seltenheit: Kennung → Anzeige */
+export const RARITY = { get standard() { return t('cosmetics.rarity.standard'); }, get selten() { return t('cosmetics.rarity.rare'); }, get episch() { return t('cosmetics.rarity.epic'); }, get legendaer() { return t('cosmetics.rarity.legendary'); } };
 
 export const BANNERS = [
-  { key: 'asphalt', name: 'Asphalt', r: 'standard', c: null },
-  { key: 'leitplanke', name: 'Leitplanke', r: 'standard', c: ['km', 50] },
-  { key: 'mittelstreifen', name: 'Mittelstreifen', r: 'standard', c: ['score', 10000] },
-  { key: 'nachtfahrt', name: 'Nachtfahrt', r: 'selten', c: ['km', 250] },
-  { key: 'blaulicht', name: 'Blaulicht', r: 'selten', c: ['escapes', 10] },
-  { key: 'rettungsgasse', name: 'Rettungsgasse', r: 'selten', c: ['ev:rtw', 25] },
-  { key: 'multiplikator', name: 'Multiplikator', r: 'selten', c: ['mult', 5] },
-  { key: 'tunnelblick', name: 'Tunnelblick', r: 'episch', c: ['km', 1000] },
-  { key: 'carbonred', name: 'Carbon Red', r: 'episch', c: ['score', 50000] },
-  { key: 'duellant', name: 'Duellant', r: 'episch', c: ['wins', 10] },
-  { key: 'phantom', name: 'Phantom', r: 'episch', c: ['escapes', 50] },
-  { key: 'eventjaeger', name: 'Eventjäger', r: 'episch', c: ['ev', 100] },
-  { key: 'overdose', name: 'Overdose', r: 'legendaer', c: ['km', 5000] },
-  { key: 'rotelinie', name: 'Rote Linie', r: 'legendaer', c: ['score', 250000] },
-  { key: 'champion', name: 'Champion', r: 'legendaer', c: ['wins', 50] },
-  { key: 'midnight', name: 'Midnight', r: 'legendaer', c: ['gift'] },
-  { key: 'silberpfeil', name: 'Silberpfeil', r: 'legendaer', c: ['gift'] },
-  { key: 'skyline', name: 'Skyline bei Nacht', r: 'episch', c: ['pass'] },
-  { key: 'foerderturm', name: 'Vollmond über der Stadt', r: 'legendaer', c: ['pass'] },
-  { key: 'kokerei', name: 'Feuerschein', r: 'episch', c: ['pass'] },
-  { key: 'apex', name: 'Apex', r: 'episch', c: ['mastery', 6] },
+  { key: 'asphalt', get name() { return t('cosmetics.banner.asphalt'); }, r: 'standard', c: null },
+  { key: 'leitplanke', get name() { return t('cosmetics.banner.leitplanke'); }, r: 'standard', c: ['km', 50] },
+  { key: 'mittelstreifen', get name() { return t('cosmetics.banner.mittelstreifen'); }, r: 'standard', c: ['score', 10000] },
+  { key: 'nachtfahrt', get name() { return t('cosmetics.banner.nachtfahrt'); }, r: 'selten', c: ['km', 250] },
+  { key: 'blaulicht', get name() { return t('cosmetics.banner.blaulicht'); }, r: 'selten', c: ['escapes', 10] },
+  { key: 'rettungsgasse', get name() { return t('cosmetics.banner.rettungsgasse'); }, r: 'selten', c: ['ev:rtw', 25] },
+  { key: 'multiplikator', get name() { return t('cosmetics.banner.multiplikator'); }, r: 'selten', c: ['mult', 5] },
+  { key: 'tunnelblick', get name() { return t('cosmetics.banner.tunnelblick'); }, r: 'episch', c: ['km', 1000] },
+  { key: 'carbonred', get name() { return t('cosmetics.banner.carbonred'); }, r: 'episch', c: ['score', 50000] },
+  { key: 'duellant', get name() { return t('cosmetics.banner.duellant'); }, r: 'episch', c: ['wins', 10] },
+  { key: 'phantom', get name() { return t('cosmetics.banner.phantom'); }, r: 'episch', c: ['escapes', 50] },
+  { key: 'eventjaeger', get name() { return t('cosmetics.banner.eventjaeger'); }, r: 'episch', c: ['ev', 100] },
+  { key: 'overdose', get name() { return t('cosmetics.banner.overdose'); }, r: 'legendaer', c: ['km', 5000] },
+  { key: 'rotelinie', get name() { return t('cosmetics.banner.rotelinie'); }, r: 'legendaer', c: ['score', 250000] },
+  { key: 'champion', get name() { return t('cosmetics.banner.champion'); }, r: 'legendaer', c: ['wins', 50] },
+  { key: 'midnight', get name() { return t('cosmetics.banner.midnight'); }, r: 'legendaer', c: ['gift'] },
+  { key: 'silberpfeil', get name() { return t('cosmetics.banner.silberpfeil'); }, r: 'legendaer', c: ['gift'] },
+  { key: 'skyline', get name() { return t('cosmetics.banner.skyline'); }, r: 'episch', c: ['pass'] },
+  { key: 'foerderturm', get name() { return t('cosmetics.banner.foerderturm'); }, r: 'legendaer', c: ['pass'] },
+  { key: 'kokerei', get name() { return t('cosmetics.banner.kokerei'); }, r: 'episch', c: ['pass'] },
+  { key: 'apex', get name() { return t('cosmetics.banner.apex'); }, r: 'episch', c: ['mastery', 6] },
 ];
 export const FRAMES = [
-  { key: 'schlicht', name: 'Schlicht', r: 'standard', c: null },
-  { key: 'silberrand', name: 'Silberrand', r: 'standard', c: ['km', 25] },
-  { key: 'chrom', name: 'Chrom', r: 'selten', c: ['km', 150] },
-  { key: 'warnblinker', name: 'Warnblinker', r: 'selten', c: ['ev', 20] },
-  { key: 'sirene', name: 'Sirene', r: 'selten', c: ['escapes', 5] },
-  { key: 'racingred', name: 'Racing Red', r: 'episch', c: ['wins', 5] },
-  { key: 'doppelstreifen', name: 'Doppelstreifen', r: 'episch', c: ['score', 25000] },
-  { key: 'gischt', name: 'Gischt', r: 'episch', c: ['ev:unwetter', 25] },
-  { key: 'platin', name: 'Platin', r: 'legendaer', c: ['km', 2500] },
-  { key: 'krone', name: 'Krone', r: 'legendaer', c: ['wins', 25] },
-  { key: 'codeblack', name: 'Code Black', r: 'legendaer', c: ['gift'] },
-  { key: 'grubenlampe', name: 'Laternenlicht', r: 'episch', c: ['pass'] },
-  { key: 'ruhrnights', name: 'Midnight Run', r: 'legendaer', c: ['pass'] },
-  { key: 'hochofen', name: 'Glut', r: 'episch', c: ['pass'] },
-  { key: 'goldzeche', name: 'Goldrausch', r: 'legendaer', c: ['pass'] },
-  { key: 'stahl', name: 'Stahl', r: 'selten', c: ['mastery', 3] },
-  { key: 'meistergold', name: 'Meistergold', r: 'legendaer', c: ['mastery', 8] },
+  { key: 'schlicht', get name() { return t('cosmetics.frame.schlicht'); }, r: 'standard', c: null },
+  { key: 'silberrand', get name() { return t('cosmetics.frame.silberrand'); }, r: 'standard', c: ['km', 25] },
+  { key: 'chrom', get name() { return t('cosmetics.frame.chrom'); }, r: 'selten', c: ['km', 150] },
+  { key: 'warnblinker', get name() { return t('cosmetics.frame.warnblinker'); }, r: 'selten', c: ['ev', 20] },
+  { key: 'sirene', get name() { return t('cosmetics.frame.sirene'); }, r: 'selten', c: ['escapes', 5] },
+  { key: 'racingred', get name() { return t('cosmetics.frame.racingred'); }, r: 'episch', c: ['wins', 5] },
+  { key: 'doppelstreifen', get name() { return t('cosmetics.frame.doppelstreifen'); }, r: 'episch', c: ['score', 25000] },
+  { key: 'gischt', get name() { return t('cosmetics.frame.gischt'); }, r: 'episch', c: ['ev:unwetter', 25] },
+  { key: 'platin', get name() { return t('cosmetics.frame.platin'); }, r: 'legendaer', c: ['km', 2500] },
+  { key: 'krone', get name() { return t('cosmetics.frame.krone'); }, r: 'legendaer', c: ['wins', 25] },
+  { key: 'codeblack', get name() { return t('cosmetics.frame.codeblack'); }, r: 'legendaer', c: ['gift'] },
+  { key: 'grubenlampe', get name() { return t('cosmetics.frame.grubenlampe'); }, r: 'episch', c: ['pass'] },
+  { key: 'ruhrnights', get name() { return t('cosmetics.frame.ruhrnights'); }, r: 'legendaer', c: ['pass'] },
+  { key: 'hochofen', get name() { return t('cosmetics.frame.hochofen'); }, r: 'episch', c: ['pass'] },
+  { key: 'goldzeche', get name() { return t('cosmetics.frame.goldzeche'); }, r: 'legendaer', c: ['pass'] },
+  { key: 'stahl', get name() { return t('cosmetics.frame.stahl'); }, r: 'selten', c: ['mastery', 3] },
+  { key: 'meistergold', get name() { return t('cosmetics.frame.meistergold'); }, r: 'legendaer', c: ['mastery', 8] },
 ];
-const EV_NAMES = { rtw: 'Rettungsgasse gebildet', unwetter: 'Unwetter überstanden' };
-const de = (n) => Math.round(n).toLocaleString('de-DE');
 
 /** aktueller Wert für eine Bedingung */
 function value(save, c) {
@@ -66,18 +66,20 @@ function value(save, c) {
   return 0;
 }
 export function condText(c) {
-  if (!c) return 'Von Anfang an';
+  if (!c) return t('cosmetics.cond.start');
   const [k, n] = c;
-  if (k === 'km') return `${de(n)} km gesamt`;
-  if (k === 'score') return `Rekord ${de(n)}`;
-  if (k === 'escapes') return `${n}× Polizei abgehängt`;
-  if (k === 'mult') return `Multiplikator-Rekord ×${n}`;
-  if (k === 'wins') return `${n} 1v1-Siege`;
-  if (k === 'ev') return `${n} Events abgeschlossen`;
-  if (k.startsWith('ev:')) return `${n}× ${EV_NAMES[k.slice(3)] || k.slice(3)}`;
-  if (k === 'gift') return 'Nur über Geschenkcode';
-  if (k === 'pass') return 'Battle Pass Saison 1';
-  if (k === 'mastery') return `Meisterschaft Stufe ${n} mit einem Auto`;
+  if (k === 'km') return t('cosmetics.cond.km', { km: n });
+  if (k === 'score') return t('cosmetics.cond.score', { points: n });
+  if (k === 'escapes') return t('cosmetics.cond.escapes', { count: n });
+  if (k === 'mult') return t('cosmetics.cond.multiplier', { n });
+  if (k === 'wins') return t('cosmetics.cond.wins', { count: n });
+  if (k === 'ev') return t('cosmetics.cond.events', { count: n });
+  if (k === 'ev:rtw') return t('cosmetics.cond.rescueLane', { count: n });
+  if (k === 'ev:unwetter') return t('cosmetics.cond.storm', { count: n });
+  if (k.startsWith('ev:')) return t('cosmetics.cond.events', { count: n });
+  if (k === 'gift') return t('cosmetics.cond.giftCode');
+  if (k === 'pass') return t('cosmetics.cond.pass', { n: 1 });
+  if (k === 'mastery') return t('cosmetics.cond.mastery', { n });
   return '';
 }
 export function status(save, kind, item) {

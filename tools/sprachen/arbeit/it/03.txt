@@ -1,0 +1,260 @@
+521|Cerchi
+522|Oscuramento
+523|Sottoscocca
+524|Nessuno
+525|Leggero
+526|Medio
+527|Limousine
+528|Spento
+529|Standard
+530|Doppio tono retrò
+531|Sirena di fabbrica
+532|Fanfara italiana
+533|Corno navale
+534|Blu
+535|Rosso
+536|Verde
+537|Giallo
+538|Arancione
+539|Violetto
+540|Viola
+541|Bianco
+542|Nero
+543|Argento
+544|Oro
+545|Bronzo
+546|Cromo
+547|Rosa
+548|Ciano
+549|Magenta
+550|Turchese
+551|Celeste
+552|Petrolio
+553|Blu Autobahn
+554|Bianco polare
+555|Grigio Nardo
+556|Blu neon
+557|Blu ghiaccio
+558|Verde acido
+559|Giallo oro
+560|Rosso neon
+561|Blu elettrico
+562|Verde lime
+563|Rosa neon
+564|Bianco puro
+565|Bianco caldo
+566|Racing Red
+567|Scegli la lingua
+568|Cerca una lingua
+569|Cancella la ricerca
+570|Usa la lingua del dispositivo
+571|Attuale
+572|Adatte al tuo dispositivo
+573|Tutte le lingue
+574|Nessuna lingua trovata.
+575|Anteprima
+576|Un’altra corsa?
+577|Applica
+578|Questa lingua va prima scaricata, ma al momento manca la connessione. La lingua resta: {name}.
+579|Senza connessione non è stato possibile caricare: {wanted}. Fino ad allora la lingua del gioco è: {name}.
+580|Lingua cambiata
+581|Annulla: torna a {name}
+582|Lingua
+583|Cambia lingua
+584|Lingua: {name}. Scegli la lingua
+585|Inglese
+586|Tedesco
+587|Tedesco (Svizzera)
+588|Tedesco svizzero (Argovia)
+589|Francese
+590|Italiano
+591|Spagnolo (Spagna)
+592|Spagnolo (America Latina)
+593|Portoghese (Brasile)
+594|Portoghese (Portogallo)
+595|Olandese
+596|Polacco
+597|Turco
+598|Russo
+599|Ucraino
+600|Arabo
+601|Giapponese
+602|Coreano
+603|Cinese (semplificato)
+604|Cinese (tradizionale)
+605|Indonesiano
+606|Thailandese
+607|Vietnamita
+608|Hindi
+609|Malese
+610|Svedese
+611|Danese
+612|Norvegese
+613|Finlandese
+614|Ceco
+615|Rumeno
+616|Greco
+617|Ungherese
+618|Albanese
+619|Croato
+620|Serbo (alfabeto latino)
+621|Nuova modalità: Prova a tempo
+622|5 km contro il tempo: parti con {start} s e ognuno dei quattro checkpoint ti regala {bonus} s. Corri in solitaria, contro il tuo miglior tempo o contro la corsa condivisa da un amico.
+623|Cinque percorsi
+624|Oltre all’Autobahn, ora puoi guidare sul Passo alpino, attraverso Tokyo Bay, lungo l’Anello delle dune e nel Red Canyon.
+625|105 obiettivi
+626|21 serie da cinque livelli ciascuna. Al livello V ottieni un titolo per il profilo. Contano anche le corse già fatte.
+627|Scia e cantieri
+628|Resta tra {min} e {max} m dietro un’auto finché l’indicatore blu è pieno, poi spostati in una corsia libera: per poco guadagni fino a {plus} km/h. I cantieri vengono segnalati {distance} prima.
+629|Vai alla prova a tempo
+630|Scegli percorso
+631|Guarda gli obiettivi
+632|Incarichi
+633|Incarichi, ricompensa disponibile
+634|Oggi
+635|Oggi
+636|Questa settimana
+637|Giorno {n}
+638|Settimana {n}
+639|Riscuoti
+640|Riscossa
+641|Vale in Classica, Contromano e 1v1, non nella Prova a tempo e contro i rivali.
+642|{count, plural, one {Ancora # giorno} many {Ancora # di giorni} other {Ancora # giorni}}
+643|{count, plural, one {Ancora # h} many {Ancora # h} other {Ancora # h}}
+644|Scade tra poco
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Percorri in totale {km} km
+649|Percorri {km} km questa settimana
+650|Percorri {km} km in una sola corsa
+651|Percorri {km} km in modalità Contromano
+652|{count, plural, one {Fai # passaggio ravvicinato o per un pelo} many {Fai # di passaggi ravvicinati o per un pelo} other {Fai # passaggi ravvicinati o per un pelo}}
+653|{count, plural, one {Passa # volta per un pelo} many {Passa # di volte per un pelo} other {Passa # volte per un pelo}}
+654|{count, plural, one {Supera # uscita} many {Supera # di uscite} other {Supera # uscite}}
+655|{count, plural, one {Raggiungi # volta il moltiplicatore ×5} many {Raggiungi # di volte il moltiplicatore ×5} other {Raggiungi # volte il moltiplicatore ×5}}
+656|{count, plural, one {Completa # corsa di almeno {km} km} many {Completa # di corse di almeno {km} km} other {Completa # corse di almeno {km} km}}
+657|Incarico
+658|Ricompense arretrate accreditate
+659|{coins, plural, one {Completati ma non riscossi ({days}): {tasks}. Ti abbiamo già accreditato # moneta.} many {Completati ma non riscossi ({days}): {tasks}. Ti abbiamo già accreditato # di monete.} other {Completati ma non riscossi ({days}): {tasks}. Ti abbiamo già accreditato # monete.}}
+660|{task} (+{coins})
+661|Vai agli incarichi
+662|{count, plural, one {moneta} many {di monete} other {monete}}
+663|{count, plural, one {+ # nitro} many {+ # di nitro} other {+ # nitro}}
+664|{count, plural, one {+# moneta} many {+# di monete} other {+# monete}}
+665|{coins, plural, one {+# moneta · +{nitro} nitro} many {+# di monete · +{nitro} nitro} other {+# monete · +{nitro} nitro}}
+666|Nuovo giorno – elenco aggiornato
+667|Ricompensa giornaliera
+668|7 giorni
+669|Giorni da {from} a {to}
+670|Riscuoti giorno {n}
+671|Riscossa oggi
+672|Domani
+673|Domani si continua
+674|{count, plural, one {Prossima tra # h} many {Prossima tra # h} other {Prossima tra # h}}
+675|Tra poco si continua
+676|Torna agli incarichi
+677|La tua serie
+678|{count, plural, one {# giorno} many {# di giorni} other {# giorni}}
+679|{count, plural, one {# giorno di fila} many {# di giorni di fila} other {# giorni di fila}}
+680|Inizia la tua serie
+681|Riscuoti ogni giorno e mantieni la serie.
+682|+{percent}% sulle tue monete
+683|Bonus serie +{percent}%
+684|Se salti un giorno, la serie ricomincia da capo.
+685|Prossimo grande premio
+686|{coins, plural, one {# moneta + {nitro} nitro} many {# di monete + {nitro} nitro} other {# monete + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Giorno {n}, riscossa
+689|Giorno {n}, oggi
+690|GIORNO {n}
+691|AL SICURO
+692|Giorno {n} di 7
+693|Puoi riscuoterla in “Incarichi” fino a mezzanotte.
+694|Il tuo saldo è stato aggiornato.
+695|Ricompensa ricevuta
+696|Riscuoti ora
+697|Sorpasso ravvicinato
+698|Per un pelo
+699|Doppio cambio corsia
+700|Slalom
+701|Nel varco
+702|Colonna
+703|Duello tra TIR superato
+704|All’ultimo secondo
+705|Scia
+706|Sorpasso a destra
+707|Cantiere superato
+708|Corridoio di soccorso
+709|Colpo di sonno evitato
+710|Uscita
+711|Uscita a tutto gas
+712|Combo da maestro
+713|Tallonatore evitato
+714|Polizia seminata
+715|Schianto della polizia
+716|Polizia beffata
+717|Flash dell’autovelox
+718|Controllo recuperato
+719|{action} {count}×
+720|Nitro
+721|Polizia
+722|Boost
+723|Configurazione
+724|Passo {step} di {total}
+725|Profilo
+726|Targa
+727|Tessera
+728|BENVENUTI IN<br><span>HIGHWAY OVERDOSE</span>
+729|Crea il tuo profilo pilota. Ci vuole meno di un minuto.
+730|Nome pilota
+731|Da 3 a 16 caratteri
+732|La tua auto
+733|La tua prima auto
+734|È già nel tuo garage
+735|LA TUA TARGA
+736|La prima è gratis. Le modifiche successive costano monete.
+737|Le tue targhe finora: quale diventa la tua targa personale?
+738|Profilo
+739|Profilo, {cars}
+740|Ogni targa esiste una volta sola.
+741|LA TUA TESSERA PILOTA
+742|Tutto giusto? Puoi modificarla più tardi nel profilo.
+743|Modifica
+744|Si parte
+745|CIAO, {name}
+746|IL TUO VIAGGIO INIZIA ORA.
+747|Salta
+748|La tua tessera pilota
+749|DRIVER CARD
+750|DRIVER ID
+751|Pilota
+752|La tua targa
+753|<i>MEMBRO DA</i>{date}
+754|<i>DISTANZA PERCORSA</i>{n} KM
+755|Immagine profilo
+756|Scegli immagine profilo
+757|Scegli immagine dalla galleria
+758|Le tue immagini restano private su questo dispositivo.
+759|Usa le iniziali
+760|Ritaglia immagine
+761|Zoom
+762|Applica
+763|Questo non è un file immagine.
+764|L’immagine è troppo grande (massimo 25 MB).
+765|L’immagine è troppo piccola.
+766|Questo browser non può aprire i file HEIC. Scegli un JPG.
+767|Non è stato possibile leggere l’immagine.
+768|Casco da corsa nero
+769|Casco da corsa bianco
+770|Casco da corsa rosso
+771|Casco da corsa dorato
+772|Pilota da corsa
+773|Turbocompressore
+774|Contagiri
+775|Auto sportiva, davanti
+776|Auto sportiva, dietro
+777|Bandiera a scacchi
+778|Autostrada di notte
+779|Il nome contiene caratteri di controllo invisibili.
+780|Inserisci un nome giocatore.

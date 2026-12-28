@@ -1,0 +1,260 @@
+1301|{goal}× Kontrola zpět
+1302|{n} / {goal} × Mistr komba
+1303|{goal}× Mistr komba
+1304|Tacho-Tim
+1305|Timova limetková
+1306|Začátečník, často chybuje – ideální na rozjezd.
+1307|Krotitel tachometrů
+1308|Tak ty jsi tu nově? Ještě se uvidíme.
+1309|Doufám, že máš dost času!
+1310|Hehe, a jsem pryč!
+1311|Uf, to bylo těsné!
+1312|Hej, počkej na mě!
+1313|Vidíš moje zadní světla?
+1314|Okej… umíš to.
+1315|Třeba příště, nováčku.
+1316|Rodinný kočár
+1317|Rodinná světle modrá
+1318|Zábavný rival, překvapivě rychlý, rád jezdí po odstavném pruhu.
+1319|Postrach rodiny
+1320|Máma říkala, že dneska můžu jet rychle!
+1321|Děti, připoutat!
+1322|Uhněte, jede rodina!
+1323|Jejda! Děti spí!
+1324|Měli jsme pauzu, jasný?
+1325|Kdo brzdí, prohrává!
+1326|Okej… umíš to. Na děti to udělalo dojem.
+1327|Porážka od rodinného auta. Au.
+1328|Retro-Ralle
+1329|Ralleho retro oranžová
+1330|Pořád jezdí slalom a blokuje při tom pruhy.
+1331|Odklízeč Ralleho
+1332|Dřív bylo všechno lepší – i auta.
+1333|Old school, baby!
+1334|Retro poráží moderní!
+1335|Hopla, pěkná kličkovaná!
+1336|Můj karburátor potřebuje chvilku…
+1337|Vlevo, vpravo, vlevo – umíš to taky?
+1338|Okej… umíš to. Skoro jako v 80. letech.
+1339|Klasika prostě vyhrává.
+1340|Agresor
+1341|Agresorova matná černá
+1342|Lepí se ti na nárazník, tlačí se a strká tě do provozu.
+1343|Postrach agresorů
+1344|Levý pruh je můj pruh.
+1345|Uhni, nebo si místo udělám sám!
+1346|Vpravo je volno, šneku!
+1347|Z cesty!
+1348|Dýchám ti na záda…
+1349|Chceš probliknout dálkovými?
+1350|Okej… umíš to. Respekt.
+1351|Říkal jsem ti: z cesty!
+1352|Noční jestřáb
+1353|Jestřábí fialová
+1354|Závod v noci. Je o něco rychlejší – doženeš ho jen ze závětří.
+1355|Lovec jestřábů
+1356|Noc patří mně.
+1357|Drž se mých zadních světel.
+1358|Na noc moc pomalé tempo.
+1359|Těsné. Ale elegantní.
+1360|Využij moje závětří, dokud můžeš.
+1361|Ve tmě tě vůbec není vidět.
+1362|Okej… umíš to. Noc teď patří tobě.
+1363|Ve tmě nemáš šanci.
+1364|Dvojčata
+1365|Dvojče tyrkysová
+1366|Dvojče magenta
+1367|Dva soupeři najednou: do cíle musíš dojet před oběma. Jeden blokuje, druhý ujíždí.
+1368|Přemožitel dvojčat
+1369|My jsme dva. Ty ne.
+1370|Dva jsou víc než jeden!
+1371|Jeden z nás je vždycky vepředu.
+1372|Jejda – brácho, bacha!
+1373|Můj brácha to zařídí.
+1374|Jen si nás předjeď… jestli to dáš.
+1375|Okej… umíš to. I proti nám oběma.
+1376|Dva na jednoho – to bylo jasné.
+1377|Outlaw
+1378|Outlaw krvavě rudá
+1379|Brutální zrychlení, slabší ve vysokém tempu. Policie honí vás oba.
+1380|Strážce zákona
+1381|Pravidla? To mi nic neříká.
+1382|Slyšíš ty sirény? Jedou pro nás.
+1383|V8 říká čau!
+1384|Ha! Skoro!
+1385|Nahoře mi dochází dech…
+1386|Tebe poldové dostanou první!
+1387|Okej… umíš to. Na někoho, kdo ctí zákony.
+1388|Outlaws vždycky vyhrávají.
+1389|Profesor
+1390|Profesorská stříbrná
+1391|Jezdí dokonalou stopu bez chyb. Porazíš ho jen dobře načasovaným nitrem (na závod dostaneš 3 nitro).
+1392|Přemožitel Profesora
+1393|Zajímavé. Pojďme to spočítat.
+1394|Ideální stopa nikdy nelže.
+1395|Fyzika je na mé straně.
+1396|Přesné jako vždy.
+1397|Malá odchylka. Bude opravena.
+1398|Tvoje stopa je… neefektivní.
+1399|Okej… umíš to. S tím výpočet nepočítal.
+1400|Přesně podle předpovědi.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Uprostřed závodu se přidá bouřka a tunel.
+1404|Vymítač ďábla
+1405|Vítej v pekle.
+1406|Za chvíli začne přituhovat.
+1407|Shoř!
+1408|Horko, co?
+1409|Bouře je na mé straně.
+1410|Cítíš ten žár?
+1411|Okej… umíš to. Ďábelsky dobře.
+1412|Táhni do pekla.
+1413|OVERDOSE Black
+1414|Závod ve 3 fázích: hustý provoz → policie → bouřka. Na závod dostaneš 3 nitro.
+1415|Přemožitel OVERDOSE
+1416|Nemáš tušení, do čeho jdeš.
+1417|Moc pomalé.
+1418|To nic nemění.
+1419|Jsi jen stín.
+1420|Okej… umíš to. Overdose jsi teď ty.
+1421|Vrať se, až na to budeš mít.
+1422|km/h
+1423|Závětří
+1424|připraveno
+1425|vyjeď
+1426|Zkušební jízda: {car} – jedna jízda
+1427|Auto
+1428|Dárek ve schránce
+1429|Těsně kolem
+1430|Žádné nitro
+1431|Nitro došlo
+1432|Žádné nitro – kup ho v obchodě
+1433|Policie!
+1434|Posily!
+1435|Policie nabourala!
+1436|Policie to vzdává
+1437|Setřeseno!
+1438|Policie vypnuta
+1439|Radar · {speed}
+1440|Druhá šance!
+1441|Jede se dál!
+1442|{sec, plural, one {{n} sekunda} few {{n} sekundy} many {{n} sekundy} other {{n} sekund}}
+1443|+{count, plural, one {# bod} few {# body} many {# bodu} other {# bodů}}
+1444|+{count, plural, one {# mince} few {# mince} many {# mince} other {# mincí}}
+1445|Získán život navíc
+1446|Superboost
+1447|Dvojité XP
+1448|+1 diamant
+1449|Zapůjčené auto se připravuje…
+1450|Cíl!
+1451|Čas vypršel
+1452|Duch: {name}
+1453|Duch: tvůj nejlepší čas
+1454|Přítel
+1455|Uložená jízda je poškozená.
+1456|Duch nenačten: {reason} Jede se bez ducha.
+1457|Sdílení bylo zrušeno.
+1458|Duch byl smazán.
+1459|Online profil není přihlášený.
+1460|Vypršel časový limit.
+1461|Žádný online profil.
+1462|Server požadavek odmítl.
+1463|Žádný záznam není k dispozici.
+1464|Záznam je poškozený.
+1465|Duchové na serveru ještě nejsou nastavení.
+1466|V 1v1 není pauza
+1467|Ukončit znamená vzdát to: závod pak prohraješ.
+1468|Ukončit znamená vzdát to: žádný čas se nezapočítá.
+1469|V tutoriálu se nic nepočítá. Pokračovat můžeš později.
+1470|Trať
+1471|Režim
+1472|Vzdálenost
+1473|Rychlost
+1474|Čas
+1475|Body
+1476|Rivalové
+1477|1v1
+1478|Mají tě!
+1479|Zastaveno!
+1480|Vzdáno
+1481|Jízda dokončena
+1482|Kolo vyhráno
+1483|{points, plural, one {# bod} few {# body} many {# bodu} other {# bodů}} · {distance}
+1484|Vypnuto
+1485|Bílostříbrná
+1486|Purpurová
+1487|Červená
+1489|Plameny
+1490|Střílení
+1491|Konec kolony
+1492|Stavba
+1493|Ztracený náklad
+1494|Tunel
+1495|Záchranářská ulička
+1496|Nadměrný náklad
+1497|Bouřka
+1498|Konvoj sporťáků
+1499|Mikrospánek
+1500|Odemčena nová událost: {event}
+1501|KONEC KOLONY
+1502|Vpředu výstražná světla
+1503|Pozor, stavba
+1504|ZTRACENÝ NÁKLAD
+1505|Vlevo na vozovce
+1506|Uprostřed na vozovce
+1507|Vpravo na vozovce
+1508|Siréna! Vytvoř záchranářskou uličku
+1509|ZÁCHRANÁŘSKÁ ULIČKA
+1510|Uvolni cestu – změň pruh
+1511|Ulička vytvořena!
+1512|NADMĚRNÝ NÁKLAD
+1513|Příliš široký – předjeď vlevo
+1514|Konvoj sporťáků!
+1515|VÝSTRAHA: BOUŘKA
+1516|Silný déšť – špatná viditelnost
+1517|Vzhůru!
+1518|Otevři oči!
+1519|Klepej, ať neusneš
+1520|Jízda s boostem – nepočítá se do žebříčku
+1521|Kolo 1v1 – nepočítá se do žebříčku
+1522|Tato jízda se nepočítá do žebříčku.
+1523|Do žebříčku se počítá jen jízda až sem.
+1524|Boost mincí: +{count, plural, one {# mince} few {# mince} many {# mince} other {# mincí}}
+1525|Speciální úkol {car} – odemčeno
+1526|Speciální úkol {car} – splněno (auto již brzy)
+1527|Speciální úkol · {task}
+1528|Mistrovství {car} · úroveň {level}
+1529|Titul „{title}“
+1530|{name} {tier}
+1531|Úspěch · {goal}
+1532|Obchod
+1533|Battle Pass
+1534|Diamanty: otevřít obchod
+1535|{count, plural, one {#{open} diamant{close}} few {#{open} diamanty{close}} many {#{open} diamantu{close}} other {#{open} diamantů{close}}}
+1536|Diamanty vyžadují herní účet
+1537|Přihlas se a můžeš je kupovat i utrácet.
+1538|Přihlásit se
+1539|Přihlas se, aby diamanty patřily tvému hernímu účtu.
+1540|Obchod není dostupný
+1541|Načítání zůstatku…
+1542|Platba se ověřuje ({count}). Diamanty se objeví po potvrzení.
+1543|Přihlas se prosím ke svému hernímu účtu.
+1544|Žádné spojení s obchodem. Nic se neodečetlo ani nepřipsalo.
+1545|Chybí odpověď obchodu. Ověřujeme, zda transakce proběhla. Nikdy se neprovede dvakrát.
+1546|Obchod na serveru ještě není nastavený.
+1547|Chybí ti {count, plural, one {# diamant} few {# diamanty} many {# diamantu} other {# diamantů}}.
+1548|Cena nebo nabídka se změnila. Nic se neodečetlo – zkontroluj to prosím znovu.
+1549|Sezóna se změnila nebo skončila. Nic se neodečetlo.
+1550|Poslední úroveň už máš.
+1551|Tolik úrovní už nezbývá. Nic se neodečetlo.
+1552|Tvůj postup v passu ještě není synchronizovaný. Nic se neodečetlo. Chvíli počkej a zkus to znovu.
+1553|Nákup zrušen. Nic se neodečetlo.
+1554|Platba se ještě ověřuje. Diamanty dorazí, jakmile bude potvrzená.
+1555|Nákupy ještě nejsou spuštěné.
+1556|Nákupy fungují jen v aplikaci z App Store nebo z Google Play.
+1557|Nákupy tady nejsou možné.
+1558|Obchod s aplikacemi nákup nedokončil.
+1559|Premium Pass už máš.
+1560|Tvůj profil řidiče ještě není online přihlášený. Nic se neodečetlo. Spusť hru znovu s připojením k internetu a zkus to ještě jednou.
+1561|Nejdřív si vytvoř profil řidiče s přezdívkou. Premium Pass patří k tvému profilu. Nic se neodečetlo.

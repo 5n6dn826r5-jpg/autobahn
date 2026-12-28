@@ -1,6 +1,12 @@
 // 105 permanente Erfolge (Konzept/Erfolge.json, Version 1): 21 Reihen mit je fünf Stufen.
+// name und targets kommen in der gewählten Sprache aus dem Katalog, cat ist eine Kennung (Anzeige: catName in achievements.js).
 // Je Stufe ein gestuftes Abzeichen (badge.<id>), auf Stufe V zusätzlich der Profiltitel (title.ho.<metric>).
+import { t } from './i18n.js?v=20261228050039';
+
 export const ACHV_VERSION = 1;
+/** Ziele der fünf Stufen in der gewählten Sprache, Strecken in Kilometern */
+const ziele = (key, r) => r.th.map((n) => t(key, r.unit === 'm' ? { km: n / 1000 } : { count: n }));
+// Beschreibung der Kennzahlen, wird nirgends angezeigt
 export const ACHV_METRICS = {
  "meters": "Summe gültiger Fahrmeter aller gewerteten Runden.",
  "longest": "Höchste gültige Distanz einer einzelnen Fahrt in Metern.",
@@ -28,7 +34,7 @@ export const ACHV_ROWS = [
  {
   "metric": "meters",
   "cat": "Strecke",
-  "name": "Kilometerjäger",
+  get name() { return t('achievements.meters.name'); },
   "unit": "m",
   "th": [
    10000,
@@ -37,13 +43,7 @@ export const ACHV_ROWS = [
    1000000,
    5000000
   ],
-  "targets": [
-   "10 km insgesamt",
-   "50 km insgesamt",
-   "250 km insgesamt",
-   "1.000 km insgesamt",
-   "5.000 km insgesamt"
-  ],
+  get targets() { return ziele('achievements.meters.target', this); },
   "ids": [
    "ho.meters.1",
    "ho.meters.2",
@@ -55,7 +55,7 @@ export const ACHV_ROWS = [
  {
   "metric": "longest",
   "cat": "Strecke",
-  "name": "Ausdauer",
+  get name() { return t('achievements.longest.name'); },
   "unit": "m",
   "th": [
    2000,
@@ -64,13 +64,7 @@ export const ACHV_ROWS = [
    20000,
    40000
   ],
-  "targets": [
-   "2 km in einer Fahrt",
-   "5 km in einer Fahrt",
-   "10 km in einer Fahrt",
-   "20 km in einer Fahrt",
-   "40 km in einer Fahrt"
-  ],
+  get targets() { return ziele('achievements.longest.target', this); },
   "ids": [
    "ho.longest.1",
    "ho.longest.2",
@@ -82,7 +76,7 @@ export const ACHV_ROWS = [
  {
   "metric": "runs",
   "cat": "Strecke",
-  "name": "Am Start",
+  get name() { return t('achievements.runs.name'); },
   "unit": "count",
   "th": [
    5,
@@ -91,13 +85,7 @@ export const ACHV_ROWS = [
    300,
    1000
   ],
-  "targets": [
-   "5 Runden",
-   "25 Runden",
-   "100 Runden",
-   "300 Runden",
-   "1.000 Runden"
-  ],
+  get targets() { return ziele('achievements.runs.target', this); },
   "ids": [
    "ho.runs.1",
    "ho.runs.2",
@@ -109,7 +97,7 @@ export const ACHV_ROWS = [
  {
   "metric": "exits",
   "cat": "Strecke",
-  "name": "Abzweigung",
+  get name() { return t('achievements.exits.name'); },
   "unit": "count",
   "th": [
    5,
@@ -118,13 +106,7 @@ export const ACHV_ROWS = [
    200,
    500
   ],
-  "targets": [
-   "5 Ausfahrten passiert",
-   "20 Ausfahrten passiert",
-   "75 Ausfahrten passiert",
-   "200 Ausfahrten passiert",
-   "500 Ausfahrten passiert"
-  ],
+  get targets() { return ziele('achievements.exits.target', this); },
   "ids": [
    "ho.exits.1",
    "ho.exits.2",
@@ -136,7 +118,7 @@ export const ACHV_ROWS = [
  {
   "metric": "wrongway",
   "cat": "Strecke",
-  "name": "Gegen den Strom",
+  get name() { return t('achievements.wrongway.name'); },
   "unit": "m",
   "th": [
    1000,
@@ -145,13 +127,7 @@ export const ACHV_ROWS = [
    100000,
    400000
   ],
-  "targets": [
-   "1 km als Geisterfahrer",
-   "5 km als Geisterfahrer",
-   "20 km als Geisterfahrer",
-   "100 km als Geisterfahrer",
-   "400 km als Geisterfahrer"
-  ],
+  get targets() { return ziele('achievements.wrongway.target', this); },
   "ids": [
    "ho.wrongway.1",
    "ho.wrongway.2",
@@ -163,7 +139,7 @@ export const ACHV_ROWS = [
  {
   "metric": "close",
   "cat": "Können",
-  "name": "Millimeterarbeit",
+  get name() { return t('achievements.close.name'); },
   "unit": "count",
   "th": [
    5,
@@ -172,13 +148,7 @@ export const ACHV_ROWS = [
    500,
    2000
   ],
-  "targets": [
-   "5 sehr knappe Manöver",
-   "25 sehr knappe Manöver",
-   "100 sehr knappe Manöver",
-   "500 sehr knappe Manöver",
-   "2.000 sehr knappe Manöver"
-  ],
+  get targets() { return ziele('achievements.close.target', this); },
   "ids": [
    "ho.close.1",
    "ho.close.2",
@@ -190,7 +160,7 @@ export const ACHV_ROWS = [
  {
   "metric": "draft",
   "cat": "Können",
-  "name": "Sogwirkung",
+  get name() { return t('achievements.draft.name'); },
   "unit": "count",
   "th": [
    1,
@@ -199,13 +169,7 @@ export const ACHV_ROWS = [
    100,
    400
   ],
-  "targets": [
-   "1 Windschatten-Schub",
-   "5 Windschatten-Schübe",
-   "25 Windschatten-Schübe",
-   "100 Windschatten-Schübe",
-   "400 Windschatten-Schübe"
-  ],
+  get targets() { return ziele('achievements.draft.target', this); },
   "ids": [
    "ho.draft.1",
    "ho.draft.2",
@@ -217,7 +181,7 @@ export const ACHV_ROWS = [
  {
   "metric": "works",
   "cat": "Können",
-  "name": "Baustellenprofi",
+  get name() { return t('achievements.works.name'); },
   "unit": "count",
   "th": [
    1,
@@ -226,13 +190,7 @@ export const ACHV_ROWS = [
    40,
    120
   ],
-  "targets": [
-   "1 Baustelle ohne Kontakt",
-   "3 Baustellen ohne Kontakt",
-   "10 Baustellen ohne Kontakt",
-   "40 Baustellen ohne Kontakt",
-   "120 Baustellen ohne Kontakt"
-  ],
+  get targets() { return ziele('achievements.works.target', this); },
   "ids": [
    "ho.works.1",
    "ho.works.2",
@@ -244,7 +202,7 @@ export const ACHV_ROWS = [
  {
   "metric": "best",
   "cat": "Können",
-  "name": "Schnelle Spur",
+  get name() { return t('achievements.best.name'); },
   "unit": "points",
   "th": [
    1000,
@@ -253,13 +211,7 @@ export const ACHV_ROWS = [
    50000,
    150000
   ],
-  "targets": [
-   "1.000 Punkte in einer Fahrt",
-   "5.000 Punkte in einer Fahrt",
-   "20.000 Punkte in einer Fahrt",
-   "50.000 Punkte in einer Fahrt",
-   "150.000 Punkte in einer Fahrt"
-  ],
+  get targets() { return ziele('achievements.best.target', this); },
   "ids": [
    "ho.best.1",
    "ho.best.2",
@@ -271,7 +223,7 @@ export const ACHV_ROWS = [
  {
   "metric": "gates",
   "cat": "Können",
-  "name": "Zielsicher",
+  get name() { return t('achievements.gates.name'); },
   "unit": "count",
   "th": [
    5,
@@ -280,13 +232,7 @@ export const ACHV_ROWS = [
    150,
    500
   ],
-  "targets": [
-   "5 Tore im Zeitrennen",
-   "20 Tore im Zeitrennen",
-   "60 Tore im Zeitrennen",
-   "150 Tore im Zeitrennen",
-   "500 Tore im Zeitrennen"
-  ],
+  get targets() { return ziele('achievements.gates.target', this); },
   "ids": [
    "ho.gates.1",
    "ho.gates.2",
@@ -298,7 +244,7 @@ export const ACHV_ROWS = [
  {
   "metric": "finishes",
   "cat": "Können",
-  "name": "Auf die Sekunde",
+  get name() { return t('achievements.finishes.name'); },
   "unit": "count",
   "th": [
    1,
@@ -307,13 +253,7 @@ export const ACHV_ROWS = [
    25,
    100
   ],
-  "targets": [
-   "1 Zeitrennen im Ziel",
-   "3 Zeitrennen im Ziel",
-   "10 Zeitrennen im Ziel",
-   "25 Zeitrennen im Ziel",
-   "100 Zeitrennen im Ziel"
-  ],
+  get targets() { return ziele('achievements.finishes.target', this); },
   "ids": [
    "ho.finishes.1",
    "ho.finishes.2",
@@ -325,7 +265,7 @@ export const ACHV_ROWS = [
  {
   "metric": "pbs",
   "cat": "Können",
-  "name": "Persönliche Bestform",
+  get name() { return t('achievements.pbs.name'); },
   "unit": "count",
   "th": [
    1,
@@ -334,13 +274,7 @@ export const ACHV_ROWS = [
    20,
    50
   ],
-  "targets": [
-   "1 eigene Bestzeit verbessert",
-   "3 eigene Bestzeiten verbessert",
-   "8 eigene Bestzeiten verbessert",
-   "20 eigene Bestzeiten verbessert",
-   "50 eigene Bestzeiten verbessert"
-  ],
+  get targets() { return ziele('achievements.pbs.target', this); },
   "ids": [
    "ho.pbs.1",
    "ho.pbs.2",
@@ -352,7 +286,7 @@ export const ACHV_ROWS = [
  {
   "metric": "cars",
   "cat": "Sammlung",
-  "name": "Meine Sammlung",
+  get name() { return t('achievements.cars.name'); },
   "unit": "count",
   "th": [
    2,
@@ -361,13 +295,7 @@ export const ACHV_ROWS = [
    12,
    20
   ],
-  "targets": [
-   "2 Autos im Besitz",
-   "4 Autos im Besitz",
-   "8 Autos im Besitz",
-   "12 Autos im Besitz",
-   "20 Autos im Besitz"
-  ],
+  get targets() { return ziele('achievements.cars.target', this); },
   "ids": [
    "ho.cars.1",
    "ho.cars.2",
@@ -379,7 +307,7 @@ export const ACHV_ROWS = [
  {
   "metric": "driven",
   "cat": "Sammlung",
-  "name": "Vielseitig",
+  get name() { return t('achievements.driven.name'); },
   "unit": "count",
   "th": [
    2,
@@ -388,13 +316,7 @@ export const ACHV_ROWS = [
    10,
    15
   ],
-  "targets": [
-   "2 verschiedene Autos gefahren",
-   "3 verschiedene Autos gefahren",
-   "5 verschiedene Autos gefahren",
-   "10 verschiedene Autos gefahren",
-   "15 verschiedene Autos gefahren"
-  ],
+  get targets() { return ziele('achievements.driven.target', this); },
   "ids": [
    "ho.driven.1",
    "ho.driven.2",
@@ -406,7 +328,7 @@ export const ACHV_ROWS = [
  {
   "metric": "favorite",
   "cat": "Sammlung",
-  "name": "Lieblingsauto",
+  get name() { return t('achievements.favorite.name'); },
   "unit": "m",
   "th": [
    5000,
@@ -415,13 +337,7 @@ export const ACHV_ROWS = [
    300000,
    1000000
   ],
-  "targets": [
-   "5 km mit einem Auto",
-   "25 km mit einem Auto",
-   "100 km mit einem Auto",
-   "300 km mit einem Auto",
-   "1.000 km mit einem Auto"
-  ],
+  get targets() { return ziele('achievements.favorite.target', this); },
   "ids": [
    "ho.favorite.1",
    "ho.favorite.2",
@@ -433,7 +349,7 @@ export const ACHV_ROWS = [
  {
   "metric": "master",
   "cat": "Sammlung",
-  "name": "Meisterstück",
+  get name() { return t('achievements.master.name'); },
   "unit": "count",
   "th": [
    1,
@@ -442,13 +358,7 @@ export const ACHV_ROWS = [
    5,
    10
   ],
-  "targets": [
-   "1 Auto auf Stufe 10",
-   "2 Autos auf Stufe 10",
-   "3 Autos auf Stufe 10",
-   "5 Autos auf Stufe 10",
-   "10 Autos auf Stufe 10"
-  ],
+  get targets() { return ziele('achievements.master.target', this); },
   "ids": [
    "ho.master.1",
    "ho.master.2",
@@ -460,7 +370,7 @@ export const ACHV_ROWS = [
  {
   "metric": "streak",
   "cat": "Sammlung",
-  "name": "Seriensieger",
+  get name() { return t('achievements.streak.name'); },
   "unit": "count",
   "th": [
    2,
@@ -469,13 +379,7 @@ export const ACHV_ROWS = [
    14,
    30
   ],
-  "targets": [
-   "2 Tage in Folge",
-   "4 Tage in Folge",
-   "7 Tage in Folge",
-   "14 Tage in Folge",
-   "30 Tage in Folge"
-  ],
+  get targets() { return ziele('achievements.streak.target', this); },
   "ids": [
    "ho.streak.1",
    "ho.streak.2",
@@ -487,7 +391,7 @@ export const ACHV_ROWS = [
  {
   "metric": "quests",
   "cat": "Sammlung",
-  "name": "Dranbleiben",
+  get name() { return t('achievements.quests.name'); },
   "unit": "count",
   "th": [
    3,
@@ -496,13 +400,7 @@ export const ACHV_ROWS = [
    75,
    200
   ],
-  "targets": [
-   "3 abgeholte Tagesaufgaben",
-   "10 abgeholte Tagesaufgaben",
-   "25 abgeholte Tagesaufgaben",
-   "75 abgeholte Tagesaufgaben",
-   "200 abgeholte Tagesaufgaben"
-  ],
+  get targets() { return ziele('achievements.quests.target', this); },
   "ids": [
    "ho.quests.1",
    "ho.quests.2",
@@ -514,7 +412,7 @@ export const ACHV_ROWS = [
  {
   "metric": "worlds",
   "cat": "Sammlung",
-  "name": "Entdecker",
+  get name() { return t('achievements.worlds.name'); },
   "unit": "count",
   "th": [
    1,
@@ -523,13 +421,7 @@ export const ACHV_ROWS = [
    4,
    5
   ],
-  "targets": [
-   "1 Strecke mit 5 km",
-   "2 Strecken mit 5 km",
-   "3 Strecken mit 5 km",
-   "4 Strecken mit 5 km",
-   "5 Strecken mit 5 km"
-  ],
+  get targets() { return ziele('achievements.worlds.target', this); },
   "ids": [
    "ho.worlds.1",
    "ho.worlds.2",
@@ -541,7 +433,7 @@ export const ACHV_ROWS = [
  {
   "metric": "ghost",
   "cat": "Sammlung",
-  "name": "Spurensuche",
+  get name() { return t('achievements.ghost.name'); },
   "unit": "count",
   "th": [
    1,
@@ -550,13 +442,7 @@ export const ACHV_ROWS = [
    30,
    100
   ],
-  "targets": [
-   "1 beendetes Geisterrennen",
-   "3 beendete Geisterrennen",
-   "10 beendete Geisterrennen",
-   "30 beendete Geisterrennen",
-   "100 beendete Geisterrennen"
-  ],
+  get targets() { return ziele('achievements.ghost.target', this); },
   "ids": [
    "ho.ghost.1",
    "ho.ghost.2",
@@ -568,7 +454,7 @@ export const ACHV_ROWS = [
  {
   "metric": "duel",
   "cat": "Sammlung",
-  "name": "Zweikampf",
+  get name() { return t('achievements.duel.name'); },
   "unit": "count",
   "th": [
    1,
@@ -577,13 +463,7 @@ export const ACHV_ROWS = [
    30,
    100
   ],
-  "targets": [
-   "1 beendetes 1v1-Duell",
-   "3 beendete 1v1-Duelle",
-   "10 beendete 1v1-Duelle",
-   "30 beendete 1v1-Duelle",
-   "100 beendete 1v1-Duelle"
-  ],
+  get targets() { return ziele('achievements.duel.target', this); },
   "ids": [
    "ho.duel.1",
    "ho.duel.2",

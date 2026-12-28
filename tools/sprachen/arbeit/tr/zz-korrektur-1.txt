@@ -1,0 +1,36 @@
+39|Sıfırdan başlansın mı?
+116|“Saten grafit” boyası
+305|Bu cihazda çevrimiçi profiline giriş yapılmamış.
+483|Açılış: {distance}
+628|Mavi gösterge dolana kadar bir aracın {min} ile {max} m arkasında kal, sonra boş bir şeride çık: Kısa süreliğine en fazla {plus} km/sa daha hızlı gidersin. Yol çalışmaları {distance} önceden haber verilir.
+703|Yarışan tırları solladın
+778|Geceleyin otoban
+781|Art arda birden fazla boşluk kullanma.
+899|Neon parıltısı
+934|Kazadan sonra 1 kez devam et ({count, plural, one {# sürüş} other {# sürüş}})
+943|Bu sezon Pass'te yok.
+946|İkinci şans bir Pass boostudur. Yolda topladığın kalbin bununla ilgisi yok.
+952|Unvanın sürücü kartında görünür. İlkini Pass'ten al.
+1044|Tüm araçların için Pass boyası, ücretsiz. Modifiye → Görünüm → Boya → Pass boyaları.
+1051|Yazı tipleri: GL-Nummernschild (serbest lisanslı), D-DIN (OFL) · Bayraklar: flag-icons (MIT) · İsviçre kanton armaları: ch-canton-symbols (CC BY-SA 4.0) · Alman şehir kodları: german-license-plate-prefixes (CC BY 3.0)
+1218|FE-Mittelschrift (GL-Nummernschild, serbest lisanslı); kombinasyon çok uzunsa FZV'deki gibi dar yazı (Engschrift). Etiketler sadeleştirilerek çizildi. Euro alanı iç yükseklik boyunca 44 mm (kaynak 45 × 88 mm diyor, gösterim referans fotoğraflara göre).
+1221|Önde beyaz, arkada sarı, karakter yüksekliği 79 mm, grup aralığı 33 mm. Zorunlu yazı tipi (Charles Wright 2001) serbest lisanslı değil: yaklaşık olarak D-DIN Bold. Bölge kodu: ilk harf DVLA bölgelerine göre (I, Q, Z yok), ikincisinde I, Q, Z yok (her kombinasyon gerçekte verilmiyor). Kuzey İrlanda biçimi henüz yok.
+1227|Kenteken yazı tipi serbest lisanslı değil: yaklaşık olarak D-DIN Bold. 340 × 210 plakadaki satır düzeni kaynaklanmadı (varsayım: 1–2. gruplar üstte, 3. grup altta).
+1513|Geniş yük – soldan geç
+1565|Elmasları jetona çevir
+1573|Video izle · bugün {left} hak kaldı
+1577|Sonraki sürüş için · bugün {left} hak kaldı
+1587|Günde 1 kez çevir, önce kısa bir video izle.
+1821|Daha alçak araç, daha az yalpalama, sakin şerit değişimi
+1823|Direkt direksiyon, daha iyi tutunma, hızlı şerit değişimi
+1910|Battle Pass'ten Pass boyası, tüm araçların için ücretsiz.
+1916|Neon parıltısı
+2024|Emniyet şeridine kısa süre gir ve çık
+2025|Sağda emniyet şeridi var. Oraya gir ve hemen çık. 3 saniyeden uzun kalırsan polis gelir. Bariyere değmek = kaza.
+2075|Yarışan tırları solladın!
+2084|“{now}” yazısını bekle. Oyun bunun için kısa süre yavaşlar.
+2109|3 kez çok yakından mı solladın ya da emniyet şeridinde çok mu kaldın? O zaman polis gelir. Vazgeçene kadar dayan (normalde 30 saniye, burada yalnızca 12) veya onu trafiğe çarptır. Kovalamaca sırasında puanlar iki kat sayılır.
+2225|{d} gün {h} sa kaldı
+2376|{price} eksik
+2407|{count, plural, one {tek sürüş · bugün # hak kaldı} other {tek sürüş · bugün # hak kaldı}}
+2449|motor seviyesi {level}+

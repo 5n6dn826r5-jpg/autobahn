@@ -1,0 +1,260 @@
+780|Please enter a player name.
+781|Please use single spaces only.
+782|Letters, numbers, spaces, _ . and - are allowed.
+783|At least 3 characters.
+784|No more than 16 characters.
+785|The name needs at least one letter or number.
+786|This name isn’t allowed. Please choose another one.
+787|This name is reserved for the game.
+788|Saving…
+789|The price has changed. Please check the new amount.
+790|You need {count, plural, one {# coin} other {# coins}} for this license plate change.
+791|There are new prices. Please reload the game.
+792|Nothing was charged.
+793|Saving failed. Nothing was charged.
+794|Get Highway Overdose
+795|Add the game to your home screen, and it starts like a real app: full screen, with sound, and even without internet.
+796|Version {date} {time}
+797|Copy link
+798|Link copied ✓
+799|Play here in the browser anyway
+800|Highway Overdose is made for phones. Open this link on your iPhone or Android phone and add the game to your home screen.
+801|All set!
+802|Highway Overdose is now on your home screen. Open it there to play.
+803|Tap <b>•••</b> or the <b>Share</b> icon at the bottom
+804|Choose <b>Share</b>, then <b>Add to Home Screen</b> (you may need to scroll down)
+805|Tap <b>Add</b> in the top right
+806|Start <b>Highway Overdose</b> from your home screen
+807|<b>Opened the link in WhatsApp, Instagram, or a similar app?</b> It won’t work there. Copy the link and open it in <b>Safari</b>.
+808|Install app
+809|In Chrome, tap <b>⋮</b> in the top right
+810|Choose <b>Install app</b> or <b>Add to Home screen</b>
+811|Confirm with <b>Install</b>
+812|Start <b>Highway Overdose</b> from your home screen
+813|You’re in an app like Instagram or WhatsApp. Open the link in <b>Chrome</b> first.
+814|Battle Pass
+815|Rewards
+816|Missions
+817|Boosts
+818|Titles
+819|{d} d {h} h
+820|{h} h {m} min
+821|{m} min
+822|Season {n}
+823|{time} left
+824|Premium
+825|Free
+826|Tier {n}
+827|TIER
+828|Show tier {n}
+829|Choose tier
+830|Tiers
+831|Max tier
+832|Previous tiers
+833|Next tiers
+834|<b>{xp} XP</b> to go until {reward}
+835|Reach tier {n} to unlock this.
+836|New reward to claim
+837|Skip tiers
+838|Skip
+839|Progress
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|{xp} XP to go
+843|XP
+844|View grand prize {prize}
+845|Grand prize · Tier {n}
+846|Claim
+847|Already claimed
+848|{count, plural, one {# reward to claim} other {# rewards to claim}}
+849|Jump there
+850|unclaimed rewards
+851|claimed
+852|claim
+853|claimable
+854|premium required
+855|locked
+856|Tier {n}, {track}, {reward}, {state}
+857|Tier {n} · {track}
+858|Tier {n} · {track} · claimable now
+859|From tier {n}
+860|Premium · from tier {n}
+861|Bonus crate
+862|View bonus crate
+863|<b>{coins, plural, one {+# coin} other {+# coins}}</b> per {xp} XP
+864|<b>{coins, plural, one {+# coin} other {+# coins}}</b> per {xp} XP · <b>{count, plural, one {# crate} other {# crates}} ready</b>
+865|{count, plural, one {Claim bonus crate} other {Claim # bonus crates}}
+866|{count, plural, one {Claim bonus crate} other {Claim # bonus crates}} · +{coins}
+867|You’ve reached tier {n}. You get a bonus crate for every {xp} XP you earn from here on.
+868|Once you reach tier {n}, you get a bonus crate for every additional {xp} XP.
+869|Go to missions
+870|{count, plural, one {+# coin} other {+# coins}}
+871|{a} + {b}
+872|+ {extra}
+873|Title
+874|Banner
+875|Frame
+876|Horn
+877|Paint
+878|Season paint
+879|License plate
+880|Underglow
+881|Launch animation
+882|Extra
+883|“{name}” title
+884|“{name}” horn
+885|“{name}” paint
+886|“{name}” season paint
+887|“{name}” license plate
+888|“{name}” underglow
+889|“{name}” launch animation
+890|Retro twin horn
+891|Factory siren
+892|Italian fanfare
+893|Ship’s horn
+894|Polar white pearl
+895|Carbon black
+896|Industrial rust
+897|Chameleon
+898|Chrome Racing Red
+899|Neon glow
+900|Chrome silver
+901|Midnight Run
+902|Retro black
+903|Chrome frame
+904|Season frame
+905|Pulse
+906|Color cycle
+907|Embers
+908|Police strobe
+909|Night blue
+910|White-silver tire smoke
+911|Purple tire smoke
+912|Red tire smoke
+913|Exhaust flames
+914|Exhaust backfires
+915|Burnout
+916|Highway speed demon
+917|Tunnel rat
+918|Every cop’s nightmare
+919|Nighthawk
+920|Hard shoulder royalty
+921|Highway Legend
+922|Gearhead
+923|Night shift
+924|Asphalt royalty
+925|XP boost
+926|2× XP for {count, plural, one {# run} other {# runs}}
+927|Coin boost
+928|2× coins for {count, plural, one {# run} other {# runs}}
+929|Police buffer
+930|Police only show up after 5 near misses instead of 3 ({count, plural, one {# run} other {# runs}})
+931|Start multiplier
+932|All actions ×{factor} ({count, plural, one {# run} other {# runs}})
+933|Second chance
+934|Keep driving 1× after a crash ({count, plural, one {# run} other {# runs}})
+935|×{n}
+936|{count, plural, one {# run} other {# runs}}
+937|{name} · {info}
+938|Active · {count, plural, one {# run} other {# runs}} left
+939|Active
+940|Activate
+941|Activate anyway
+942|Where to find
+943|Not in the pass this season.
+944|{ready} available · {active} active
+945|Pass boost · not the heart you collect on the road
+946|Second chance is a pass boost. It’s separate from the heart you collect on the road.
+947|{count, plural, one {# run} other {# runs}} off the leaderboard
+948|{count, plural, one {With this boost, your next run doesn’t count for the leaderboard.} other {With this boost, none of your next # runs count for the leaderboard.}}
+949|Equipped
+950|Choose title
+951|{count, plural, one {# unlocked} other {# unlocked}}
+952|Your title appears on your driver card. Get your first one in the pass.
+953|Unequip title
+954|This season
+955|Get premium
+956|View premium
+957|Premium for {price}
+958|Premium active
+959|Premium Pass
+960|The premium track is unlocked for this season.
+961|Get access to this season’s premium rewards. Unlocking premium doesn’t skip any tiers.
+962|Gift code
+963|Premium isn’t available right now.
+964|Listen again
+965|Go to garage
+966|Tier {n} · now in your garage
+967|Claimed · {reward}
+968|Bonus crate · {count, plural, one {+# coin} other {+# coins}}
+969|New daily mission
+970|{boost} activated
+971|{title} equipped
+972|Title unequipped
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP boost ×2)
+975|Battle Pass: +{xp} XP ({bonus} of that from Double XP)
+976|Pass tier {n} reached!
+977|Mission completed: {mission} (+{xp} XP)
+978|Completed
+979|Swap
+980|Daily
+981|Weekly
+982|New missions in
+983|Weekly missions run independently of daily missions.
+984|You’ve used today’s swap.
+985|You can swap one unfinished mission per day.
+986|Swap mission
+987|Swap “{mission}” for a new daily mission? You’ll lose the progress you’ve made on this mission. One swap per day.
+988|Mission no longer available
+989|Drive {count} km
+990|{count, plural, one {Get # near miss} other {Get # near misses}}
+991|{count, plural, one {Get # near miss in one run} other {Get # near misses in one run}}
+992|{count, plural, one {Make # razor-close pass} other {Make # razor-close passes}}
+993|{count, plural, one {Make # razor-close pass in one run} other {Make # razor-close passes in one run}}
+994|Escape the police {count}×
+995|Escape the police {count}× in one run
+996|Drive over {count} km in one run
+997|{count, plural, one {Finish # run over {min} km} other {Finish # runs over {min} km}}
+998|Reach a ×{count} multiplier
+999|{count, plural, one {# run with a ×{min} multiplier} other {# runs with a ×{min} multiplier}}
+1000|Reach a ×{min} multiplier in {count, plural, one {# run} other {# runs}}
+1001|Use nitro {count}×
+1002|Drive {count} km nonstop without a crash
+1003|Pass {count, plural, one {# exit} other {# exits}} in one run
+1004|Pass {min, plural, one {# exit} other {# exits}} in {count, plural, one {# run} other {each of # runs}}
+1005|Complete {count, plural, one {# event} other {# events}}
+1006|Form an emergency corridor {count}×
+1007|Drive through {count, plural, one {# tunnel} other {# tunnels}}
+1008|Reach {count} km/h
+1009|{count, plural, one {# run} other {# runs}} over {min} km/h
+1010|Reach {min} km/h in {count, plural, one {# run} other {# runs}}
+1011|{count, plural, one {# point} other {# points}} in one run
+1012|Collect {count, plural, one {# point} other {# points}}
+1013|Use a slipstream {count}×
+1014|Dodge {count, plural, one {# tailgater} other {# tailgaters}}
+1015|Drive {count} km in Wrong way mode
+1016|Play {count, plural, one {# 1v1 match} other {# 1v1 matches}}
+1017|Win {count, plural, one {# 1v1 match} other {# 1v1 matches}}
+1018|Get “Overtook on the right” {count}×
+1019|Clear {count, plural, one {# roadworks zone} other {# roadworks zones}}
+1020|Get caught by a speed camera {count}×
+1021|Collect {count, plural, one {# coin} other {# coins}}
+1022|Collect {count, plural, one {# coin} other {# coins}} during runs
+1023|Drive on {count, plural, one {# day} other {# different days}}
+1024|Complete {count, plural, one {# daily mission} other {# daily missions}}
+1025|Survive a storm {count}×
+1026|Pass {count, plural, one {# oversize load} other {# oversize loads}}
+1027|Finish {count, plural, one {# run} other {# runs}}
+1028|{a} {b}
+1029|{info} Coming in an update.
+1030|{info}. Activate it in the pass tab “{tab}”.
+1031|{info}. Boosted runs don’t count for the leaderboard. Activate it in the pass tab “{tab}”.
+1032|{count, plural, one {# coin added to your balance right away.} other {# coins added to your balance right away.}}
+1033|The car goes straight to your garage, including tuning and looks.
+1034|Appears on your driver card below your name. Choose it in the pass tab “{tab}”.
+1035|Background of your driver card and your leaderboard entry.
+1036|Frame around your profile picture, in your profile and on the leaderboard.
+1037|Frame for your license plate, on all your cars. Choose it in your profile under “License plate frame”.
+1038|New underglow mode. Tuning → Looks → Extras → Underglow (requires underglow on the car).
+1039|Colored tire smoke during double lane changes, slaloms, and loss of control. Tuning → Looks → Extras → Smoke.

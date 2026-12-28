@@ -1,0 +1,260 @@
+2348|Buat masa ini Premium boleh didapati melalui kod hadiah.
+2349|Tempat {place}: {name}, {value}
+2350|Lencana dalam profil
+2351|Belum ada lencana. Anda membuka pencapaian semasa memandu.
+2352|Gelaran diperoleh dalam Battle Pass, dengan menewaskan pesaing, dari tahap penguasaan 5 dan pada tahap pencapaian V.
+2353|Tanpa gelaran
+2354|Kenderaan dipilih
+2355|Penguasaan tahap {level}
+2356|Jarak
+2357|Rentetan
+2358|Mengikut peraturan lama
+2359|Cara pengiraan mata telah diubah. Rekod ini kekal milik anda, perjalanan baharu dikira berasingan.
+2360|hingga {date}
+2361|pada {date}
+2362|Lumba masa {track}
+2363|Nombor plat
+2364|Pertukaran nombor plat seterusnya: <b>{price}</b>. Mencuba, nombor rawak dan format plat lain adalah percuma.
+2365|Setiap nombor plat hanya ada satu: yang sudah diambil dikunci.
+2366|Garaj
+2367|Akan datang
+2368|Tapis kenderaan
+2369|{tab}, {count, plural, other {# kenderaan}}
+2370|Kereta sebelumnya
+2371|Kereta seterusnya
+2372|Tuning kereta ini
+2373|Tandakan sebagai kereta idaman
+2374|Kereta idaman
+2375|{km} km lagi
+2376|kurang {price}
+2377|Tandakan sebagai kegemaran
+2378|Buang daripada kegemaran
+2379|Paparan
+2380|Kembali ke senarai kereta
+2381|Dibeli dan dipilih.
+2382|Lihat kereta dimiliki
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Penguasaan · Tahap {level}
+2386|Tahap tertinggi
+2387|Ganjaran seterusnya: <em>{reward}</em>
+2388|{n} s ke 100
+2389|Tugasan khas: {task}
+2390|{progress} · Tugasan selesai
+2391|{progress} · Tugasan selesai – disimpan
+2392|{progress} · kemudian percuma
+2393|Hanya dalam Battle Pass · Tahap {level} (Premium)
+2394|Hanya dalam Battle Pass · Tahap {level} (Percuma)
+2395|Tidak dijual di kedai – buka kuncinya dalam pas.
+2396|Dari {km} km · {price}
+2397|Terus tersedia · {price}
+2398|Dipandu: {done} / {goal} km · {left} km lagi
+2399|Dipandu: {done} / {goal} km · jarak dicapai
+2400|Masih kurang {price}
+2401|Pandu
+2402|Beli · {price}
+2403|Battle Pass · Tahap {level}
+2404|Berkunci · {km} km lagi
+2405|Berkunci · kurang {price}
+2406|Pandu uji · Video
+2407|{count, plural, other {satu perjalanan · #× lagi hari ini}}
+2408|Sudah habis untuk hari ini
+2409|Video sedang dimainkan…
+2410|Sahkan pembelian
+2411|Tuning
+2412|Penampilan
+2413|tidak dipilih
+2414|Dipasang
+2415|Dibeli
+2416|Standard: pecutan dan kelajuan maksimum yang lebih tinggi bermula dari tahap I.
+2417|Standard: badan lebih rendah, kurang olengan dan lebih stabil semasa tukar lorong bermula dari tahap I.
+2418|Standard: stereng lebih tepat, cengkaman lebih kuat dan tukar lorong lebih pantas bermula dari tahap I.
+2419|Standard: tujahan yang lebih lama dan lebih kuat bermula dari tahap I.
+2420|Tahap tertinggi dicapai. Semua tahap kekal milik anda dan boleh ditukar pada bila-bila masa.
+2421|Tahap {level} dipasang
+2422|Standard dipasang
+2423|Pasang tahap {level}
+2424|Pasang standard
+2425|Beli tahap {level} dahulu
+2426|Beli tahap {level} · {price}
+2427|{area} tahap {level}
+2428|Kembali ke Enjin, Suspensi, Kawalan, Nitro
+2429|Boost
+2430|Pelekat
+2431|Kit badan
+2432|Ekstra
+2433|Hon
+2434|Asap
+2435|Ekzos
+2436|Tahap pas {level}
+2437|Battle Pass
+2438|Pratonton
+2439|Dipasang
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Pasang
+2443|Bunyi ekzos
+2444|Bunyi asal
+2445|Sport
+2446|Garau bila memecut
+2447|Race
+2448|Lantang dan kasar
+2449|perlu Enjin tahap {level}
+2450|Dengar
+2451|Kesan
+2452|Api apabila nitro bermula dan tamat · Letupan ekzos berdentum apabila nitro tamat, dan dalam Race apabila minyak dilepaskan
+2453|Burnout semasa mula
+2454|Asap berwarna semasa tukar dua lorong, slalom dan hilang kawalan
+2455|Ketik untuk mendengar · guna butang hon semasa memandu
+2456|Nombor plat peribadi anda
+2457|Nombor plat peribadi anda – untuk semua kereta anda
+2458|Tukar nombor plat
+2459|Pilihan pantas
+2460|Kemasan {part}
+2461|Memuatkan alat ganti…
+2462|Alat ganti tidak dapat dicapai sekarang. Ia akan muncul sebaik sahaja anda kembali dalam talian.
+2463|Tiada kit badan untuk kenderaan ini.
+2464|Tidak tersedia untuk model ini: {parts}.
+2465|Satu pembelian membuka semua varian dan kemasan alat itu. Penampilan sahaja: cara kereta dipandu dan kawasan pelanggaran tidak berubah.
+2466|Syiling tidak cukup · {price}
+2467|Guna · {price}
+2468|Memuatkan showroom…
+2469|Kembali ke papan skor
+2470|Pilih kereta
+2471|Sekat
+2472|Nyahsekat
+2473|Lapor
+2474|Anda memerlukan sambungan internet untuk melihat profil pemandu lain.
+2475|Tiada profil pemandu awam ditemui.
+2476|Profil pemandu ini peribadi.
+2477|Showroom ini tidak dibuka kepada umum.
+2478|Anda belum mempamerkan kenderaan. Pilih salah satu kereta anda.
+2479|Pemain ini belum mempamerkan kenderaan.
+2480|Kenderaan ini belum tersedia dalam versi permainan anda sekarang.
+2481|Kenderaan tidak dapat dimuatkan.
+2482|Tempat {rank}
+2483|Suka untuk semua kenderaan
+2484|Suka
+2485|Anda tidak boleh menyukai kenderaan sendiri
+2486|Buat profil pemandu dahulu untuk memberi suka.
+2487|Suka anda tidak dapat disimpan. Cuba lagi.
+2488|Data kenderaan
+2489|Kuasa
+2490|→ {value}
+2491|Dipandu dengan kereta ini
+2492|Tahap {level}
+2493|Statistik pemandu
+2494|Kelajuan maksimum
+2495|Kilometer dipandu
+2496|Kenderaan
+2497|Paling kerap dipandu
+2498|Misi selesai
+2499|Suka diterima
+2500|Lampu: siang/malam dengan lampu depan
+2501|Hidupkan enjin
+2502|Hon
+2503|Boost
+2504|Set semula kamera
+2505|Pilih laluan
+2506|Laluan
+2507|Pencapaian
+2508|daripada {total} pencapaian
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Tahap {stage}: {goal}
+2512|Semua tahap dicapai · Gelaran dibuka
+2513|Ganjaran setiap tahap: lencana {stages} · Tahap V juga memberi gelaran “{title}”
+2514|{region} / {distance}
+2515|Masa permulaan
+2516|Empat gerbang, setiap satu tambah {bonus} s
+2517|Gambaran laluan: gerbang pada 1 hingga 4 km, penamat pada 5 km
+2518|Grid permulaan
+2519|Kereta sama · Standard
+2520|Masa terbaik anda
+2521|Tanpa nitro, penyelamatan dan ekstra
+2522|Tukar laluan
+2523|Lawan
+2524|Lawan dalam Lumba masa
+2525|Tanpa hantu
+2526|Bersendirian melawan masa
+2527|Turut berlumba sebagai hantu
+2528|Memuatkan perjalanan yang dikongsi kawan…
+2529|Tetapkan nama dalam profil pemandu supaya kawan boleh menghantar perjalanan mereka kepada anda sebagai hantu.
+2530|Belum ada perjalanan yang dikongsi kawan di laluan ini.
+2531|Perkongsian perjalanan belum disediakan pada pelayan.
+2532|Perjalanan yang dikongsi tidak dapat dicapai sekarang. Anda tetap boleh memandu.
+2533|Perjalanan dikongsi
+2534|Hantar masa terbaik kepada kawan
+2535|Anda pilih siapa yang boleh melihatnya
+2536|Memuatkan kereta pinjam…
+2537|Memuatkan kereta pinjam dan hantu…
+2538|Papan skor
+2539|Minggu
+2540|Semua
+2541|Kawan
+2542|Lumba masa
+2543|Showroom
+2544|Saya
+2545|Minggu ini
+2546|Belum ada sesiapa menerima suka minggu ini.
+2547|Belum ada kenderaan dipamerkan.
+2548|Senarai showroom tidak dapat dicapai sekarang (luar talian?)
+2549|Klasik · Mata
+2550|Lawan arus · Mata
+2551|Belum ada kawan yang mempunyai rekod. Tambah kawan melalui menu.
+2552|Semua · Masa
+2553|Kawan · Masa
+2554|Belum ada sesiapa mencatat masa di laluan ini.
+2555|Tunjuk kedudukan saya
+2556|Cari pemandu: #12345678 atau nama
+2557|Cari pemandu
+2558|Cari
+2559|Mencari…
+2560|Anda memerlukan sambungan internet untuk mencari profil pemandu lain.
+2561|Tempat anda {rank}
+2562|selepas {count}
+2563|Belum ada perjalanan dikira minggu ini
+2564|Belum ada perjalanan dikira
+2565|Tetapkan nama dalam profil pemandu untuk melihat kawan dan Lumba masa anda di sini.
+2566|Pilih nama untuk menyertai
+2567|Belum ada perjalanan
+2568|Mengikut peraturan lama · hingga {date}
+2569|Belum ada sesiapa memandu minggu ini – jadilah yang pertama!
+2570|Belum ada catatan – jadilah yang pertama!
+2571|Senarai ini belum disediakan pada pelayan.
+2572|Senarai tidak dapat dicapai sekarang (luar talian?)
+2573|Papan skor tidak dapat dicapai sekarang (luar talian?)
+2574|memandu {car}
+2575|Profil tidak dapat dicapai sekarang.
+2576|Showroom saya
+2577|Pilih dan lihat kereta
+2578|Profil pemandu
+2579|sejak {date}
+2580|mulai sekarang
+2581|Bingkai nombor plat
+2582|Tanpa bingkai
+2583|{count} daripada {total}
+2584|1v1 dan perbandingan
+2585|Salin ID pemandu #{id}
+2586|ID pemandu disalin
+2587|ID pemandu: {id}
+2588|Rekod peribadi
+2589|Gelaran
+2590|– hingga tiga
+2591|Sepanduk & bingkai
+2592|Ketik sepanduk atau bingkai.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} dipilih – turut kelihatan di papan skor, senarai kawan dan dalam 1v1.
+2596|Acara
+2597|Statistik pemanduan
+2598|– pemandu lain melihat perjalanan, kilometer dan rekod
+2599|– profil anda tidak dibuka kepada umum
+2600|Aksi nyaris
+2601|Masa bermain
+2602|Kenderaan dimiliki
+2603|Dipilih
+2604|– untuk anda sahaja
+2605|Jumlah diperoleh
+2606|Jumlah dibelanjakan
+2607|Pilih mod

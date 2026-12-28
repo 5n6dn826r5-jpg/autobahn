@@ -1,0 +1,260 @@
+781||Bitte nur einzelne Leerzeichen.|Please use single spaces only.|profile.name.spaces: Meldung unter dem Namensfeld: zwei Leerzeichen hintereinander sind nicht erlaubt
+782||Erlaubt sind Buchstaben, Zahlen, Leerzeichen, _ . und -.|Letters, numbers, spaces, _ . and - are allowed.|profile.name.chars: Meldung unter dem Namensfeld. Die Zeichen _ . - unverändert lassen
+783||Mindestens 3 Zeichen.|At least 3 characters.|profile.name.tooShort: Meldung unter dem Namensfeld
+784||Höchstens 16 Zeichen.|No more than 16 characters.|profile.name.tooLong: Meldung unter dem Namensfeld
+785||Der Name braucht mindestens einen Buchstaben oder eine Zahl.|The name needs at least one letter or number.|profile.name.needsLetter: Meldung unter dem Namensfeld
+786||Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.|This name isn’t allowed. Please choose another one.|profile.name.offensive: Meldung unter dem Namensfeld: beleidigender Name
+787||Dieser Name ist für das Spiel reserviert.|This name is reserved for the game.|profile.name.reserved: Meldung unter dem Namensfeld: z. B. „admin“ oder „support“
+788||Wird gerade gespeichert …|Saving…|profile.plate.saving: Kennzeichen ändern: eine Änderung läuft schon
+789||Der Preis hat sich geändert. Bitte prüfe den neuen Betrag.|The price has changed. Please check the new amount.|profile.plate.priceChanged: Kennzeichen ändern: der angezeigte Preis gilt nicht mehr, nichts wurde abgebucht
+790||Für diese Kennzeichenänderung benötigst du {count, plural, one {# Münze} other {# Münzen}}.|You need {count, plural, one {# coin} other {# coins}} for this license plate change.|profile.plate.needCoins: Kennzeichen ändern: zu wenig Guthaben. count = Preis
+791||Es gibt neue Preise. Bitte lade das Spiel neu.|There are new prices. Please reload the game.|profile.plate.newPrices: Kennzeichen ändern: das Spiel läuft in einer alten Version. Gleicher Satz wie buy.version.short
+792||Es wurde nichts abgebucht.|Nothing was charged.|profile.plate.notCharged: Kennzeichen ändern: Kauf fehlgeschlagen, Münzen unverändert
+793||Speichern fehlgeschlagen – nichts wurde abgebucht.|Saving failed. Nothing was charged.|profile.plate.saveFailed: Kennzeichen ändern: Speichern auf dem Gerät hat nicht geklappt, Münzen unverändert
+794|40|Hol dir Highway Overdose|Get Highway Overdose|install.title: Installationsseite im Browser, Überschrift
+795||Füge das Spiel zu deinem Home-Bildschirm hinzu – dann startet es wie eine echte App, im Vollbild, mit Ton und auch ohne Internet.|Add the game to your home screen, and it starts like a real app: full screen, with sound, and even without internet.|install.lead: Installationsseite, Satz unter der Überschrift. Home-Bildschirm = Startseite des Handys
+796|26|Version {date} {time}|Version {date} {time}|install.version: Installationsseite, winzig oben rechts: Stand des Spiels. date = Tag und Monat, time = Uhrzeit, beide schon im Format der Sprache
+797|26|Link kopieren|Copy link|install.copyLink: Installationsseite, Knopf: Adresse des Spiels in die Zwischenablage
+798|26|Link kopiert ✓|Link copied ✓|install.linkCopied: Installationsseite: Text des Knopfs, nachdem kopiert wurde
+799|44|Trotzdem hier im Browser spielen|Play here in the browser anyway|install.playHere: Installationsseite am Computer, kleiner Knopf: ohne Installation spielen
+800||Highway Overdose ist fürs Handy gemacht. Öffne diesen Link auf deinem iPhone oder Android-Handy und füge das Spiel zum Home-Bildschirm hinzu.|Highway Overdose is made for phones. Open this link on your iPhone or Android phone and add the game to your home screen.|install.desktopHint: Installationsseite am Computer
+801|24|Geschafft!|All set!|install.done.title: Installationsseite nach dem Installieren, Überschrift
+802||Highway Overdose ist jetzt auf deinem Startbildschirm. Öffne es dort, um zu spielen.|Highway Overdose is now on your home screen. Open it there to play.|install.done.text: Installationsseite nach dem Installieren
+803||Tippe unten auf <b>•••</b> oder auf das <b>Teilen</b>-Symbol|Tap <b>•••</b> or the <b>Share</b> icon at the bottom|install.ios.tapShare: Anleitung iPhone (Safari), Schritt 1. „Teilen“ genau wie der Knopf in iOS in dieser Sprache heisst; <b>•••</b> bleibt
+804||Wähle <b>Teilen</b> und dann <b>Zum Home-Bildschirm</b> (evtl. nach unten scrollen)|Choose <b>Share</b>, then <b>Add to Home Screen</b> (you may need to scroll down)|install.ios.addToHome: Anleitung iPhone (Safari), Schritt 2. „Teilen“ und „Zum Home-Bildschirm“ genau wie in iOS in dieser Sprache
+805||Tippe oben rechts auf <b>Hinzufügen</b>|Tap <b>Add</b> in the top right|install.ios.add: Anleitung iPhone (Safari), Schritt 3. „Hinzufügen“ genau wie in iOS in dieser Sprache; bei Schriften von rechts nach links liegt der Knopf oben links
+806||Starte <b>Highway Overdose</b> vom Home-Bildschirm|Start <b>Highway Overdose</b> from your home screen|install.ios.start: Anleitung iPhone, Schritt 4
+807||<b>Link in WhatsApp, Instagram & Co. geöffnet?</b> Dann geht es dort nicht. Kopiere den Link und öffne ihn in <b>Safari</b>.|<b>Opened the link in WhatsApp, Instagram, or a similar app?</b> It won’t work there. Copy the link and open it in <b>Safari</b>.|install.ios.inAppHint: Anleitung iPhone, Hinweis: im eingebauten Browser anderer Apps kann man nicht installieren
+808|26|App installieren|Install app|install.android.install: Installationsseite Android, grosser Knopf: öffnet die Installation des Browsers
+809||Tippe in Chrome oben rechts auf <b>⋮</b>|In Chrome, tap <b>⋮</b> in the top right|install.android.tapMenu: Anleitung Android (Chrome), Schritt 1. ⋮ bleibt; bei Schriften von rechts nach links liegt der Knopf oben links
+810||Wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>|Choose <b>Install app</b> or <b>Add to Home screen</b>|install.android.addToHome: Anleitung Android (Chrome), Schritt 2. Beide Namen genau wie im Menü von Chrome in dieser Sprache
+811||Bestätige mit <b>Installieren</b>|Confirm with <b>Install</b>|install.android.confirm: Anleitung Android (Chrome), Schritt 3. „Installieren“ genau wie der Knopf in Chrome in dieser Sprache
+812||Starte <b>Highway Overdose</b> vom Startbildschirm|Start <b>Highway Overdose</b> from your home screen|install.android.start: Anleitung Android, Schritt 4
+813||Du bist in einer App wie Instagram oder WhatsApp. Öffne den Link zuerst in <b>Chrome</b>.|You’re in an app like Instagram or WhatsApp. Open the link in <b>Chrome</b> first.|install.android.inAppHint: Installationsseite Android, Hinweis: im eingebauten Browser anderer Apps kann man nicht installieren
+814|16|Battle Pass|Battle Pass|pass.name: Name des Bereichs (Überschrift des Fensters, Meldung). Saisonpass mit Belohnungen je Stufe. In den meisten Sprachen bleibt „Battle Pass“ [darf gleich bleiben]
+815|13|Belohnungen|Rewards|pass.tab.rewards: Battle Pass, Reiter 1 von 4
+816|13|Missionen|Missions|pass.tab.missions: Battle Pass, Reiter 2 von 4 und Überschrift der Seite. Missionen = Tages- und Wochenaufgaben, die Pass-XP bringen
+817|13|Boosts|Boosts|pass.tab.boosts: Battle Pass, Reiter 3 von 4 und Überschrift der Seite. Boosts = zeitlich begrenzte Vorteile für die nächsten Fahrten (doppelte XP usw.)
+818|13|Titel|Titles|pass.tab.titles: Battle Pass, Reiter 4 von 4 und Überschrift der Seite. Titel (Mehrzahl) = Beinamen des Fahrers, z. B. „Autobahn-Raser“
+819|14|{d} T {h} Std|{d} d {h} h|pass.time.daysHours: Battle Pass, sehr kurze Restzeit neben einer Uhr. d = Tage, h = Stunden, beide abgekürzt
+820|14|{h} Std {m} Min|{h} h {m} min|pass.time.hoursMinutes: Battle Pass, sehr kurze Restzeit neben einer Uhr. h = Stunden, m = Minuten, beide abgekürzt
+821|14|{m} Min|{m} min|pass.time.minutes: Battle Pass, sehr kurze Restzeit neben einer Uhr. m = Minuten, abgekürzt
+822|16|Saison {n}|Season {n}|pass.season.n: Battle Pass, kleine Zeile über dem Saisonnamen. n = Nummer mit zwei Stellen, z. B. „01“
+823|22|Noch {time}|{time} left|pass.season.remaining: Battle Pass, Seite Missionen, neben einer Uhr: so lange läuft die Saison noch. time = z. B. „12 T 3 Std“
+824|10|Premium|Premium|pass.track.premium: Battle Pass, Name der bezahlten Belohnungsreihe (im Gegensatz zu „Gratis“), auch Knopf oben rechts, wenn Premium schon gekauft ist, und im Detailblatt neben einem Schloss: nur mit Premium zu haben
+825|10|Gratis|Free|pass.track.free: Battle Pass, Name der kostenlosen Belohnungsreihe, kleines Etikett auf der Kachel
+826|14|Stufe {n}|Tier {n}|pass.level.n: Battle Pass, Stufe des Passes (1–50), steht allein. Stufe = Rang im Pass, nicht Tuning
+827|8|STUFE|TIER|pass.level.caps: Battle Pass, winziges Wort unter der großen Stufenzahl. GROSSBUCHSTABEN, wo die Schrift das kennt
+828||Stufe {n} anzeigen|Show tier {n}|pass.level.show: Battle Pass, Vorleseprogramm: Knopf mit der Stufenzahl über der Kachel, rollt dorthin
+829|22|Stufe auswählen|Choose tier|pass.level.choose: Battle Pass, Überschrift des Blatts mit allen Stufenzahlen, auch Name des Knopfs für Vorleseprogramme
+830|9|Stufen|Tiers|pass.level.range: Battle Pass, Knopf; direkt danach folgt der sichtbare Bereich in eigener Schrift, z. B. „Stufen 03–05“
+831|14|Max. Stufe|Max tier|pass.level.max: Battle Pass, kleiner Knopf, wenn die letzte Stufe erreicht ist
+832||Vorherige Stufen|Previous tiers|pass.level.prev: Battle Pass, Vorleseprogramm: Pfeilknopf
+833||Nächste Stufen|Next tiers|pass.level.next: Battle Pass, Vorleseprogramm: Pfeilknopf
+834|70|Noch <b>{xp} XP</b> bis {reward}|<b>{xp} XP</b> to go until {reward}|pass.level.xpToNext: Battle Pass, unter dem Fortschrittsbalken: so viele Erfahrungspunkte fehlen bis zur nächsten Belohnung. reward = Name(n) der Belohnung, z. B. „1.000 Münzen + XP-Boost 3 Fahrten“. <b> behalten
+835||Erreiche Stufe {n} zum Freischalten.|Reach tier {n} to unlock this.|pass.level.reach: Battle Pass, Detailblatt einer Belohnung, die noch gesperrt ist
+836|30|Neue Belohnung abholbar|New reward to claim|pass.levelUp.reward: Einblendung nach einer Fahrt unter „Battle Pass · Stufe 7“: eine Belohnung kann abgeholt werden
+837|24|Stufen überspringen|Skip tiers|pass.skip.action: Battle Pass, Knopf und Name für Vorleseprogramme: öffnet den Kauf von Pass-Stufen mit Diamanten
+838|14|Überspringen|Skip|pass.skip.short: Battle Pass, kleiner Knopf neben „Stufen 03–05“: Pass-Stufen kaufen statt spielen
+839||Fortschritt|Progress|pass.progress.label: Battle Pass, Name eines Fortschrittsbalkens (Vorleseprogramm)
+840|18|{value} / {goal}|{value} / {goal}|pass.progress.of: Battle Pass, Stand einer Mission: erreicht / Ziel, Zahlen sind fertig formatiert. Auch erledigte Missionen / alle Missionen [darf gleich bleiben]
+841|18|{xp} / {goal} XP|{xp} / {goal} XP|pass.xp.progress: Battle Pass, Erfahrungspunkte in dieser Stufe / nötige Punkte. XP bleibt [darf gleich bleiben]
+842|20|{xp} XP fehlen|{xp} XP to go|pass.xp.missing: Battle Pass, Blatt „Bonus-Kiste“: so viele Erfahrungspunkte fehlen bis zur nächsten Kiste
+843||XP|XP|pass.xp.unit: Battle Pass, Vorleseprogramm: Einheit hinter der Punktzahl einer Mission; XP = Erfahrungspunkte [darf gleich bleiben]
+844||Hauptpreis {prize} ansehen|View grand prize {prize}|pass.grand.view: Battle Pass, Vorleseprogramm: großes Saisonbild als Knopf. prize = Name eines Autos
+845|26|Hauptpreis · Stufe {n}|Grand prize · Tier {n}|pass.grand.tier: Battle Pass, im Saisonbild über dem Namen des Autos: wichtigste Belohnung, gibt es auf dieser Stufe
+846|12|Abholen|Claim|pass.claim.action: Battle Pass, Knopf und Etikett auf der Kachel: Belohnung jetzt nehmen
+847|26|Bereits abgeholt|Already claimed|pass.claim.already: Battle Pass, Detailblatt mit Häkchen: diese Belohnung wurde schon genommen
+848|30|{count, plural, one {# Belohnung abholbar} other {# Belohnungen abholbar}}|{count, plural, one {# reward to claim} other {# rewards to claim}}|pass.claim.ready: Battle Pass, Hinweisleiste: Anzahl Belohnungen, die jetzt genommen werden können
+849|14|Hinspringen|Jump there|pass.claim.jump: Battle Pass, rechts in der Hinweisleiste: Tippen rollt zur Belohnung
+850||offene Belohnungen|unclaimed rewards|pass.claim.open: Battle Pass, Vorleseprogramm: roter Punkt am Reiter „Belohnungen“; es gibt etwas abzuholen
+851|12|abgeholt|claimed|pass.state.claimed: Battle Pass, Zustand einer Belohnung: schon genommen (kleines Wort in der Fundort-Liste und für Vorleseprogramme)
+852||abholen|claim|pass.state.claim: Battle Pass, Vorleseprogramm, Ende von „Stufe 3, Gratis, 1.000 Münzen, abholen“: kann jetzt genommen werden
+853|12|abholbar|claimable|pass.state.ready: Battle Pass, kleines Wort in der Fundort-Liste: kann jetzt genommen werden
+854||Premium nötig|premium required|pass.state.premiumNeeded: Battle Pass, Vorleseprogramm: Stufe erreicht, aber nur mit Premium zu haben
+855||gesperrt|locked|pass.state.locked: Battle Pass, Vorleseprogramm: Stufe noch nicht erreicht
+856||Stufe {n}, {track}, {reward}, {state}|Tier {n}, {track}, {reward}, {state}|pass.tile.label: Battle Pass, Vorleseprogramm: Kachel einer Belohnung. track = „Gratis“ oder „Premium“, reward = Name, state = „abgeholt“, „abholen“, „gesperrt“ …
+857|24|Stufe {n} · {track}|Tier {n} · {track}|pass.tile.place: Battle Pass, Fundort einer Belohnung und Überschrift des Detailblatts. track = „Gratis“ oder „Premium“
+858|42|Stufe {n} · {track} · jetzt abholbar|Tier {n} · {track} · claimable now|pass.tile.placeReady: Battle Pass, Seite Titel: Fundort eines Titels, der jetzt genommen werden kann. track = „Gratis“ oder „Premium“
+859|24|Ab Stufe {n}|From tier {n}|pass.lock.from: Battle Pass, Detailblatt neben einem Schloss: gibt es ab dieser Stufe
+860|30|Premium · ab Stufe {n}|Premium · from tier {n}|pass.lock.premiumFrom: Battle Pass, Detailblatt neben einem Schloss: nur mit Premium und erst ab dieser Stufe
+861|16|Bonus-Kiste|Bonus crate|pass.bonus.title: Battle Pass, Kiste mit Münzen, die es nach der letzten Stufe immer wieder gibt. Überschrift und Zeile über dem Balken
+862||Bonus-Kiste ansehen|View bonus crate|pass.bonus.view: Battle Pass, Vorleseprogramm: Knopf mit Kistenbild
+863|50|Je {xp} XP <b>{coins, plural, one {+# Münze} other {+# Münzen}}</b>|<b>{coins, plural, one {+# coin} other {+# coins}}</b> per {xp} XP|pass.bonus.rate: Battle Pass, nach der letzten Stufe: für jeweils so viele Erfahrungspunkte gibt es so viele Münzen. <b> behalten
+864|70|Je {xp} XP <b>{coins, plural, one {+# Münze} other {+# Münzen}}</b> · <b>{count, plural, one {# Kiste} other {# Kisten}} bereit</b>|<b>{coins, plural, one {+# coin} other {+# coins}}</b> per {xp} XP · <b>{count, plural, one {# crate} other {# crates}} ready</b>|pass.bonus.rateReady: Battle Pass, wie „Je … XP +… Münzen“, dazu count = Anzahl Bonus-Kisten, die abgeholt werden können. <b> behalten
+865|30|{count, plural, one {Bonus-Kiste abholen} other {Bonus-Kisten ×# abholen}}|{count, plural, one {Claim bonus crate} other {Claim # bonus crates}}|pass.bonus.claim: Battle Pass, Knopf im Blatt „Bonus-Kiste“. count = Anzahl bereiter Kisten
+866|38|{count, plural, one {Bonus-Kiste abholen} other {Bonus-Kisten ×# abholen}} · +{coins}|{count, plural, one {Claim bonus crate} other {Claim # bonus crates}} · +{coins}|pass.bonus.claimAmount: Battle Pass, goldener Knopf mit Kistenbild. count = Anzahl bereiter Kisten, coins = Münzen insgesamt, nur die Zahl
+867||Du hast Stufe {n} erreicht. Für je {xp} weitere XP bekommst du eine Bonus-Kiste.|You’ve reached tier {n}. You get a bonus crate for every {xp} XP you earn from here on.|pass.bonus.infoMax: Battle Pass, Blatt „Bonus-Kiste“, letzte Stufe erreicht
+868||Ab Stufe {n} gibt es für je {xp} weitere XP eine Bonus-Kiste.|Once you reach tier {n}, you get a bonus crate for every additional {xp} XP.|pass.bonus.info: Battle Pass, Blatt „Bonus-Kiste“, letzte Stufe noch nicht erreicht
+869|24|Zu den Missionen|Go to missions|pass.bonus.toMissions: Battle Pass, Knopf im Blatt „Bonus-Kiste“: wechselt zum Reiter „Missionen“
+870|18|{count, plural, one {+# Münze} other {+# Münzen}}|{count, plural, one {+# coin} other {+# coins}}|pass.reward.plusCoins: Gutschrift: so viele Münzen dazu (Einblendung, Kachel, Bonus-Kiste)
+871||{a} + {b}|{a} + {b}|pass.reward.both: Zwei Belohnungen zusammen, z. B. „Titel „Highway Legend“ + 20.000 Münzen“ [darf gleich bleiben]
+872|16|+ {extra}|+ {extra}|pass.reward.corner: Battle Pass, kleine Ecke auf dem Bild einer Belohnung: was es zusätzlich gibt, z. B. „+ 50.000 Münzen“, „+ Lack“ [darf gleich bleiben]
+873|14|Titel|Title|pass.kind.title: Einzahl: Beiname des Fahrers (Sorte einer Belohnung), kleine Ecke auf dem Bild einer Belohnung: „+ Titel“
+874|14|Banner|Banner|pass.kind.banner: Hintergrund der Fahrerkarte (Sorte einer Belohnung, erste Zeile der Kachel; darunter steht der Name)
+875|14|Rahmen|Frame|pass.kind.frame: Rahmen um das Profilbild (Sorte einer Belohnung, erste Zeile der Kachel; darunter steht der Name)
+876|14|Hupe|Horn|pass.kind.horn: Hupton für das Auto (Sorte einer Belohnung, erste Zeile der Kachel; darunter steht der Name)
+877|14|Lack|Paint|pass.kind.paint: Autolack (Sorte einer Belohnung, erste Zeile der Kachel; darunter steht der Name)
+878|16|Saison-Lack|Season paint|pass.kind.seasonPaint: Autolack, den es nur in dieser Saison gibt (Sorte einer Belohnung, erste Zeile der Kachel; darunter steht der Name)
+879|14|Kennzeichen|License plate|pass.kind.plate: Gestaltung des Nummernschilds (Sorte einer Belohnung, erste Zeile der Kachel; darunter steht der Name)
+880|14|Unterboden|Underglow|pass.kind.glow: Unterbodenbeleuchtung des Autos (Sorte einer Belohnung, erste Zeile der Kachel; darunter steht der Name)
+881|18|Startanimation|Launch animation|pass.kind.start: Bewegung des Autos beim Losfahren (Sorte einer Belohnung, erste Zeile der Kachel; darunter steht der Name)
+882|10|Extra|Extra|pass.kind.extra: Etikett für eine weitere Belohnung ohne eigene Sorte
+883||Titel „{name}“|“{name}” title|pass.named.title: Titel (Beiname des Fahrers) mit Eigennamen, z. B. in Meldungen und im Detailblatt. Anführungszeichen der Sprache benutzen
+884||Hupe „{name}“|“{name}” horn|pass.named.horn: Hupe mit Eigennamen, z. B. in Meldungen und im Detailblatt. Anführungszeichen der Sprache benutzen
+885||Lack „{name}“|“{name}” paint|pass.named.paint: Autolack mit Eigennamen, z. B. in Meldungen und im Detailblatt. Anführungszeichen der Sprache benutzen
+886||Saison-Lack „{name}“|“{name}” season paint|pass.named.seasonPaint: Autolack dieser Saison mit Eigennamen, z. B. in Meldungen und im Detailblatt. Anführungszeichen der Sprache benutzen
+887||Kennzeichen „{name}“|“{name}” license plate|pass.named.plate: Gestaltung des Nummernschilds mit Eigennamen, z. B. in Meldungen und im Detailblatt. Anführungszeichen der Sprache benutzen
+888||Unterboden „{name}“|“{name}” underglow|pass.named.glow: Unterbodenbeleuchtung mit Eigennamen, z. B. in Meldungen und im Detailblatt. Anführungszeichen der Sprache benutzen
+889||Startanimation „{name}“|“{name}” launch animation|pass.named.start: Bewegung beim Losfahren mit Eigennamen, z. B. in Meldungen und im Detailblatt. Anführungszeichen der Sprache benutzen
+890|22|Retro-Doppelhorn|Retro twin horn|pass.extra.horn_retro: Name einer Hupe (Pass-Belohnung). Muss gleich heißen wie in der Garage bei den Hupen: altmodisches Zweiklanghorn
+891|22|Werkssirene|Factory siren|pass.extra.horn_zeche: Name einer Hupe (Pass-Belohnung). Muss gleich heißen wie in der Garage bei den Hupen: Sirene einer Fabrik
+892|22|Italo-Fanfare|Italian fanfare|pass.extra.horn_italo: Name einer Hupe (Pass-Belohnung). Muss gleich heißen wie in der Garage bei den Hupen: italienische Mehrklangfanfare
+893|22|Schiffshorn|Ship’s horn|pass.extra.horn_schiff: Name einer Hupe (Pass-Belohnung). Muss gleich heißen wie in der Garage bei den Hupen
+894|22|Polarweiß Perleffekt|Polar white pearl|pass.extra.paint_pearl: Name eines Autolacks (Pass-Belohnung). Muss gleich heißen wie bei den Pass-Lacken in der Garage: weißer Perlmuttlack
+895|22|Carbon-Schwarz|Carbon black|pass.extra.paint_kohle: Name eines Autolacks (Pass-Belohnung). Muss gleich heißen wie bei den Pass-Lacken in der Garage
+896|22|Industrie-Rost|Industrial rust|pass.extra.paint_rost: Name eines Autolacks (Pass-Belohnung). Muss gleich heißen wie bei den Pass-Lacken in der Garage: Rostoptik
+897|22|Chamäleon|Chameleon|pass.extra.paint_chamaeleon: Name eines Autolacks (Pass-Belohnung). Muss gleich heißen wie bei den Pass-Lacken in der Garage: Lack, der die Farbe wechselt
+898|22|Chrom Racing Red|Chrome Racing Red|pass.extra.paint_chrome_red: Name eines Autolacks (Pass-Belohnung). Muss gleich heißen wie bei den Pass-Lacken in der Garage. „Racing Red“ ist der Name des Rots und bleibt
+899|22|Neon-Glow|Neon glow|pass.extra.paint_neon: Name eines Autolacks (Pass-Belohnung). Muss gleich heißen wie bei den Pass-Lacken in der Garage: leuchtender Neonlack
+900|22|Chrom Silber|Chrome silver|pass.extra.paint_chrome: Name eines Autolacks (Pass-Belohnung). Muss gleich heißen wie bei den Pass-Lacken in der Garage
+901|22|Midnight Run|Midnight Run|pass.extra.paint_season: Name des Saison-Lacks = Eigenname der Saison, bleibt [darf gleich bleiben]
+902|22|Schwarzes Retro|Retro black|pass.extra.plate_retro: Name eines Kennzeichen-Rahmens (Pass-Belohnung). Muss gleich heißen wie im Profil unter „Kennzeichen-Rahmen“: schwarzes Schild wie früher
+903|22|Chrom-Rahmen|Chrome frame|pass.extra.plate_chrome: Name eines Kennzeichen-Rahmens (Pass-Belohnung). Muss gleich heißen wie im Profil unter „Kennzeichen-Rahmen“
+904|22|Saison-Rahmen|Season frame|pass.extra.plate_season: Name eines Kennzeichen-Rahmens (Pass-Belohnung). Muss gleich heißen wie im Profil unter „Kennzeichen-Rahmen“
+905|18|Pulsieren|Pulse|pass.extra.ug_pulse: Name eines Lichtmodus der Unterbodenbeleuchtung (Pass-Belohnung). Muss gleich heißen wie in der Garage bei „Unterboden“: Licht wird heller und dunkler
+906|18|Farbwechsel|Color cycle|pass.extra.ug_cycle: Name eines Lichtmodus der Unterbodenbeleuchtung (Pass-Belohnung). Muss gleich heißen wie in der Garage bei „Unterboden“
+907|18|Glut|Embers|pass.extra.ug_glut: Name eines Lichtmodus der Unterbodenbeleuchtung (Pass-Belohnung). Muss gleich heißen wie in der Garage bei „Unterboden“: wie glühende Kohle
+908|18|Polizei-Blitz|Police strobe|pass.extra.ug_police: Name eines Lichtmodus der Unterbodenbeleuchtung (Pass-Belohnung). Muss gleich heißen wie in der Garage bei „Unterboden“: blinkt rot und blau wie Blaulicht
+909|18|Nachtblau|Night blue|pass.extra.ug_nightblue: Name eines Lichtmodus der Unterbodenbeleuchtung (Pass-Belohnung). Muss gleich heißen wie in der Garage bei „Unterboden“
+910|28|Reifenqualm Weiß-Silber|White-silver tire smoke|pass.extra.smoke_white: Pass-Belohnung, Kachel und Meldung. Rauch von durchdrehenden Reifen in einer Farbe
+911|28|Reifenqualm Lila|Purple tire smoke|pass.extra.smoke_lila: Pass-Belohnung, Kachel und Meldung. Rauch von durchdrehenden Reifen in einer Farbe
+912|28|Reifenqualm Rot|Red tire smoke|pass.extra.smoke_red: Pass-Belohnung, Kachel und Meldung. Rauch von durchdrehenden Reifen in einer Farbe
+913|28|Auspuff-Flammen|Exhaust flames|pass.extra.exhaust_flame: Pass-Belohnung, Kachel und Meldung: Flammen aus dem Auspuff
+914|28|Auspuff-Fehlzündungen|Exhaust backfires|pass.extra.exhaust_backfire: Pass-Belohnung, Kachel und Meldung: Knallen aus dem Auspuff
+915|14|Burnout|Burnout|pass.extra.start_burnout: Name der Startanimation: Räder drehen durch und qualmen. Fachwort, darf bleiben [darf gleich bleiben]
+916|24|Autobahn-Raser|Highway speed demon|pass.title.raser: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich: jemand, der auf der Autobahn rast
+917|24|Tunnelratte|Tunnel rat|pass.title.tunnelratte: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich: fährt ständig durch Tunnel
+918|24|Polizeischreck|Every cop’s nightmare|pass.title.polizeischreck: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich: die Polizei fürchtet diese Person
+919|24|Nachtfalke|Nighthawk|pass.title.zechenkind: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich: fährt am liebsten nachts
+920|24|Standstreifen-König|Hard shoulder royalty|pass.title.standstreifen: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich: fährt oft auf dem Standstreifen (Pannenstreifen)
+921|24|Highway Legend|Highway Legend|pass.title.legend: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich. Höchster Titel, darf englisch bleiben [darf gleich bleiben]
+922|24|Schrauber|Gearhead|pass.title.kumpel: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich: bastelt gern an Autos
+923|24|Nachtschicht|Night shift|pass.title.nachtschicht: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich: ist die ganze Nacht unterwegs
+924|24|Asphalt-König|Asphalt royalty|pass.title.kokereikoenig: Fahrertitel aus dem Battle Pass (Beiname auf der Fahrerkarte, augenzwinkernd). Sinngemäß übertragen, geschlechtsneutral wo möglich
+925|20|XP-Boost|XP boost|pass.boost.xp.name: Name eines Boosts (Vorteil für die nächsten Fahrten), Überschrift und Kachel: doppelte Erfahrungspunkte
+926|60|2× XP für {count, plural, one {# Fahrt} other {# Fahrten}}|2× XP for {count, plural, one {# run} other {# runs}}|pass.boost.xp.desc: Was der Boost bringt, eine Zeile ohne Punkt am Ende. count = Anzahl Fahrten, für die er gilt
+927|20|Münzen-Boost|Coin boost|pass.boost.coins.name: Name eines Boosts (Vorteil für die nächsten Fahrten), Überschrift und Kachel: doppelte Münzen
+928|60|2× Münzen für {count, plural, one {# Fahrt} other {# Fahrten}}|2× coins for {count, plural, one {# run} other {# runs}}|pass.boost.coins.desc: Was der Boost bringt, eine Zeile ohne Punkt am Ende. count = Anzahl Fahrten, für die er gilt
+929|20|Polizei-Puffer|Police buffer|pass.boost.police.name: Name eines Boosts (Vorteil für die nächsten Fahrten), Überschrift und Kachel: die Polizei kommt später
+930|80|Polizei erst nach 5 statt 3 knappen Überholungen ({count, plural, one {# Fahrt} other {# Fahrten}})|Police only show up after 5 near misses instead of 3 ({count, plural, one {# run} other {# runs}})|pass.boost.police.desc: Was der Boost bringt, eine Zeile ohne Punkt am Ende. count = Anzahl Fahrten, für die er gilt. Knappe Überholung = sehr dicht an einem Auto vorbei; danach nimmt die Polizei die Verfolgung auf
+931|22|Start-Multiplikator|Start multiplier|pass.boost.start.name: Name eines Boosts (Vorteil für die nächsten Fahrten), Überschrift und Kachel: von Anfang an mehr Punkte je Aktion
+932|60|Alle Aktionen ×{factor} ({count, plural, one {# Fahrt} other {# Fahrten}})|All actions ×{factor} ({count, plural, one {# run} other {# runs}})|pass.boost.start.desc: Was der Boost bringt, eine Zeile ohne Punkt am Ende. count = Anzahl Fahrten, für die er gilt. factor = Punktefaktor 1,5. Aktionen = Überholmanöver usw., die Punkte bringen
+933|20|Zweite Chance|Second chance|pass.boost.second.name: Name eines Boosts (Vorteil für die nächsten Fahrten), Überschrift und Kachel: nach einem Unfall weiterfahren
+934|70|1× weiterfahren nach einem Crash ({count, plural, one {# Fahrt} other {# Fahrten}})|Keep driving 1× after a crash ({count, plural, one {# run} other {# runs}})|pass.boost.second.desc: Was der Boost bringt, eine Zeile ohne Punkt am Ende. count = Anzahl Fahrten, für die er gilt
+935|5|×{n}|×{n}|pass.boost.factor: Bild des Boosts „Start-Multiplikator“, winzige Beschriftung. n = 1,5 [darf gleich bleiben]
+936|16|{count, plural, one {# Fahrt} other {# Fahrten}}|{count, plural, one {# run} other {# runs}}|pass.boost.runs: Battle Pass, Kachel unter dem Namen eines Boosts: gilt für so viele Fahrten. Fahrt = eine gespielte Runde
+937||{name} · {info}|{name} · {info}|pass.boost.nameInfo: Battle Pass, Name eines Boosts und was er bringt, z. B. „XP-Boost · 2× XP für 3 Fahrten“ [darf gleich bleiben]
+938|34|Aktiv · noch {count, plural, one {# Fahrt} other {# Fahrten}}|Active · {count, plural, one {# run} other {# runs}} left|pass.boost.activeLeft: Battle Pass, Boost läuft. count = Fahrten, für die er noch gilt
+939|12|Aktiv|Active|pass.boost.active: Battle Pass, Knopf mit Häkchen: Boost läuft gerade
+940|14|Aktivieren|Activate|pass.boost.activate: Battle Pass, Knopf: Boost einschalten
+941|26|Trotzdem aktivieren|Activate anyway|pass.boost.activateAnyway: Battle Pass, Knopf im Blatt, nachdem gewarnt wurde, dass die Fahrt nicht für die Bestenliste zählt
+942|14|Fundorte|Where to find|pass.boost.places: Battle Pass, Knopf und Überschrift: auf welchen Pass-Stufen es diesen Boost gibt
+943||In dieser Saison nicht im Pass.|Not in the pass this season.|pass.boost.notInSeason: Battle Pass, Blatt eines Boosts, wenn es keine Fundorte gibt
+944|30|{ready} verfügbar · {active} aktiv|{ready} available · {active} active|pass.boost.summary: Battle Pass, Seite Boosts: ready = Anzahl Boosts im Vorrat, active = Anzahl laufender Boosts
+945|60|Pass-Boost · nicht das Herz von der Strecke|Pass boost · not the heart you collect on the road|pass.boost.notHeart: Battle Pass, Hinweis bei „Zweite Chance“. Herz = eigenes Symbol, das man auf der Strecke einsammelt und das ebenfalls weiterfahren lässt
+946||Die Zweite Chance ist ein Pass-Boost. Das Herz, das du auf der Strecke einsammelst, ist davon unabhängig.|Second chance is a pass boost. It’s separate from the heart you collect on the road.|pass.boost.secondNote: Battle Pass, Blatt „Zweite Chance“; Name wie der Boost „Zweite Chance“
+947|36|{count, plural, one {# Fahrt} other {# Fahrten}} ohne Bestenliste|{count, plural, one {# run} other {# runs}} excluded from leaderboard|pass.boost.unranked: Battle Pass, kleine Warnung am Boost: so viele Fahrten zählen nicht für die Rangliste
+948||{count, plural, one {Mit diesem Boost zählt die nächste Fahrt nicht für die Bestenliste.} other {Mit diesem Boost zählt jede der nächsten # Fahrten nicht für die Bestenliste.}}|{count, plural, one {With this boost, your next run doesn’t count for the leaderboard.} other {With this boost, none of your next # runs count for the leaderboard.}}|pass.boost.unrankedNote: Battle Pass, Blatt eines Boosts, Warnung vor dem Einschalten. Bestenliste = Rangliste aller Fahrer
+949|18|Ausgerüstet|Equipped|pass.titles.equipped: Battle Pass, Seite Titel: dieser Titel wird gerade getragen
+950|26|Titel auswählen|Choose title|pass.titles.choose: Battle Pass, Seite Titel: Tippen trägt diesen Titel
+951|24|{count, plural, one {# freigeschaltet} other {# freigeschaltet}}|{count, plural, one {# unlocked} other {# unlocked}}|pass.titles.unlocked: Battle Pass, Seite Titel: Anzahl Titel, die dem Spieler gehören
+952||Dein Titel steht auf deiner Fahrerkarte. Hol dir den ersten im Pass.|Your title appears on your driver card. Get your first one in the pass.|pass.titles.empty: Battle Pass, Seite Titel, noch kein Titel verdient. Fahrerkarte = Profilkarte des Spielers
+953|22|Titel ablegen|Unequip title|pass.titles.remove: Battle Pass, Knopf: keinen Titel mehr tragen (geht nicht verloren)
+954|26|In dieser Saison|This season|pass.titles.thisSeason: Battle Pass, Überschrift: Titel, die man in dieser Saison noch verdienen kann
+955|16|Premium holen|Get premium|pass.premium.get: Battle Pass, Knopf oben rechts: öffnet das Blatt zum Kauf der Premium-Reihe
+956|24|Premium ansehen|View premium|pass.premium.view: Battle Pass, goldener Knopf im Detailblatt einer Premium-Belohnung
+957|22|Premium für {price}|Premium for {price}|pass.premium.buy: Battle Pass, goldener Kaufknopf. price = Zahl, direkt dahinter folgt das Bild eines Diamanten (Währung)
+958|22|Premium aktiv|Premium active|pass.premium.active: Battle Pass, Überschrift: Premium ist gekauft
+959|22|Premium-Pass|Premium Pass|pass.premium.title: Battle Pass, Überschrift des Kaufblatts
+960||Die Premium-Reihe ist für diese Saison freigeschaltet.|The premium track is unlocked for this season.|pass.premium.activeNote: Battle Pass, Premium-Blatt nach dem Kauf. Reihe = Belohnungsreihe
+961||Erhalte Zugriff auf die Premium-Belohnungen dieser Saison. Das Freischalten überspringt keine Stufen.|Get access to this season’s premium rewards. Unlocking premium doesn’t skip any tiers.|pass.premium.note: Battle Pass, Premium-Blatt vor dem Kauf
+962|20|Geschenkcode|Gift code|pass.premium.giftCode: Battle Pass, Knopf im Premium-Blatt: Code eingeben, der Premium schenkt
+963||Premium ist gerade nicht verfügbar.|Premium isn’t available right now.|pass.premium.unavailable: Battle Pass, Premium-Blatt, wenn kein Kauf möglich ist
+964|22|Nochmal anhören|Listen again|pass.horn.again: Battle Pass, Detailblatt einer Hupe: Ton noch einmal abspielen
+965|18|Zur Garage|Go to garage|pass.reveal.garage: Vollbild nach einem gewonnenen Auto, Knopf: Auto in der Garage ansehen
+966|44|Stufe {n} · jetzt in deiner Garage|Tier {n} · now in your garage|pass.reveal.inGarage: Vollbild nach einem gewonnenen Auto, Zeile unter dem Namen
+967|60|Abgeholt · {reward}|Claimed · {reward}|pass.toast.claimed: Battle Pass, kurze Meldung nach dem Abholen. reward = Name der Belohnung
+968|40|Bonus-Kiste · {count, plural, one {+# Münze} other {+# Münzen}}|Bonus crate · {count, plural, one {+# coin} other {+# coins}}|pass.toast.bonusClaimed: Battle Pass, kurze Meldung nach dem Abholen von Bonus-Kisten
+969|40|Neue Tagesmission|New daily mission|pass.toast.newMission: Battle Pass, kurze Meldung nach dem Tauschen einer Mission
+970|40|{boost} aktiviert|{boost} activated|pass.toast.boostOn: Battle Pass, kurze Meldung. boost = Name, z. B. „XP-Boost“
+971|40|{title} ausgerüstet|{title} equipped|pass.toast.titleOn: Battle Pass, kurze Meldung. title = Fahrertitel, z. B. „Autobahn-Raser“
+972|40|Titel abgelegt|Title unequipped|pass.toast.titleOff: Battle Pass, kurze Meldung: es wird kein Titel mehr getragen
+973|60|Battle Pass: +{xp} XP|Battle Pass: +{xp} XP|pass.run.xp: Ergebnis nach einer Fahrt, eine Zeile: verdiente Erfahrungspunkte
+974|60|Battle Pass: +{xp} XP (XP-Boost ×2)|Battle Pass: +{xp} XP (XP boost ×2)|pass.run.xpBoosted: Ergebnis nach einer Fahrt; Punkte sind durch den Boost „XP-Boost“ verdoppelt
+975|70|Battle Pass: +{xp} XP (davon {bonus} durch Doppelte XP)|Battle Pass: +{xp} XP ({bonus} of that from Double XP)|pass.run.xpDouble: Ergebnis nach einer Fahrt; „Doppelte XP“ = Bonus, den man auf der Strecke einsammelt. bonus = Zahl
+976|40|Pass-Stufe {n} erreicht!|Pass tier {n} reached!|pass.run.levelUp: Ergebnis nach einer Fahrt: neue Stufe im Battle Pass
+977|90|Mission erledigt: {mission} (+{xp} XP)|Mission completed: {mission} (+{xp} XP)|pass.run.missionDone: Ergebnis nach einer Fahrt. mission = Text der Mission, z. B. „Fahre 25 km“
+978|14|Erledigt|Completed|pass.mission.done: Battle Pass, Mission mit Häkchen: geschafft
+979|14|Tauschen|Swap|pass.mission.swap: Battle Pass, kleiner Knopf an einer Tagesmission: gegen eine andere Mission eintauschen (nicht Währung)
+980|14|Täglich|Daily|pass.mission.daily: Battle Pass, Umschalter: Missionen des Tages
+981|14|Wöchentlich|Weekly|pass.mission.weekly: Battle Pass, Umschalter: Missionen der Woche
+982|28|Neue Missionen in|New missions in|pass.mission.newIn: Battle Pass, Zeile; rechts daneben steht in einem eigenen Feld die Restzeit, z. B. „5 Std 12 Min“
+983||Wochenmissionen laufen unabhängig von den Tagesmissionen.|Weekly missions run independently of daily missions.|pass.mission.weeklyNote: Battle Pass, Hinweis unter den Wochenmissionen
+984||Du hast deinen heutigen Tausch genutzt.|You’ve used today’s swap.|pass.mission.swapUsed: Battle Pass, Hinweis unter den Tagesmissionen
+985||Du kannst pro Tag eine offene Mission tauschen.|You can swap one unfinished mission per day.|pass.mission.swapNote: Battle Pass, Hinweis unter den Tagesmissionen. offen = noch nicht erledigt
+986|24|Mission tauschen|Swap mission|pass.mission.swapTitle: Battle Pass, Überschrift und Knopf der Nachfrage
+987||„{mission}“ gegen eine neue Tagesmission tauschen? Der bisherige Fortschritt dieser Mission verfällt. Ein Tausch pro Tag.|Swap “{mission}” for a new daily mission? You’ll lose the progress you’ve made on this mission. One swap per day.|pass.mission.swapAsk: Battle Pass, Nachfrage. mission = Text der Mission, z. B. „Fahre 25 km“
+988|60|Mission nicht mehr verfügbar|Mission no longer available|pass.mission.gone: Battle Pass, Ersatztext für eine Mission aus einer älteren Spielversion
+989|46|Fahre {count} km|Drive {count} km|pass.mission.drive: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel in Kilometern, über mehrere Fahrten
+990|46|Überhole {count}× knapp|{count, plural, one {Get # near miss} other {Get # near misses}}|pass.mission.closePass: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). knapp überholen = sehr dicht an einem Auto vorbeifahren
+991|46|Überhole {count}× knapp in einer Runde|{count, plural, one {Get # near miss in one run} other {Get # near misses in one run}}|pass.mission.closePassRun: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). knapp überholen = sehr dicht an einem Auto vorbeifahren. Runde = eine Fahrt
+992|46|Schaffe {count}× „Haarscharf“|{count, plural, one {Get # razor-close pass} other {Get # razor-close passes}}|pass.mission.hairline: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). „Haarscharf“ = Name der knappsten Überholung, so wie sie während der Fahrt eingeblendet wird
+993|46|Schaffe {count}× „Haarscharf“ in einer Runde|{count, plural, one {Get # razor-close pass in one run} other {Get # razor-close passes in one run}}|pass.mission.hairlineRun: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). „Haarscharf“ = Name der knappsten Überholung, so wie sie während der Fahrt eingeblendet wird. Runde = eine Fahrt
+994|46|Hänge {count}× die Polizei ab|Escape the police {count}×|pass.mission.shakePolice: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Verfolgungen, denen man entkommt)
+995|46|Hänge die Polizei {count}× in einer Runde ab|Escape the police {count}× in one run|pass.mission.shakePoliceRun: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Verfolgungen, denen man entkommt). Runde = eine Fahrt
+996|46|Fahre eine Runde über {count} km|Drive over {count} km in one run|pass.mission.runOver: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel in Kilometern: eine einzige Fahrt muss länger sein. Runde = eine Fahrt
+997|46|{count, plural, one {Fahre # Runde über {min} km} other {Fahre # Runden über {min} km}}|{count, plural, one {Finish # run over {min} km} other {Finish # runs over {min} km}}|pass.mission.runsOver: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Fahrten), min = Mindestlänge je Fahrt in Kilometern. Runde = eine Fahrt
+998|46|Erreiche Multiplikator ×{count}|Reach a ×{count} multiplier|pass.mission.multiplier: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel = Wert des Punkte-Multiplikators
+999|46|{count, plural, one {# Runde mit Multiplikator ×{min}} other {# Runden mit Multiplikator ×{min}}}|{count, plural, one {# run with a ×{min} multiplier} other {# runs with a ×{min} multiplier}}|pass.mission.multiplierRuns: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Fahrten), min = nötiger Punkte-Multiplikator. Runde = eine Fahrt
+1000|46|Erreiche in {count, plural, one {# Runde} other {# Runden}} Multiplikator ×{min}|Reach a ×{min} multiplier in {count, plural, one {# run} other {# runs}}|pass.mission.multiplierInRuns: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Fahrten), min = nötiger Punkte-Multiplikator. Runde = eine Fahrt
+1001|46|Nutze {count}× Nitro|Use nitro {count}×|pass.mission.nitro: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl)
+1002|46|Fahre {count} km am Stück ohne Crash|Drive {count} km nonstop without a crash|pass.mission.noCrash: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel in Kilometern in einer Fahrt
+1003|46|Fahre an {count, plural, one {# Ausfahrt} other {# Ausfahrten}} vorbei (eine Runde)|Pass {count, plural, one {# exit} other {# exits}} in one run|pass.mission.exitsRun: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Autobahnausfahrten in einer Fahrt)
+1004|46|Fahre in {count, plural, one {# Runde} other {# Runden}} an je {min, plural, one {# Ausfahrt} other {# Ausfahrten}} vorbei|Pass {min, plural, one {# exit} other {# exits}} in {count, plural, one {# run} other {each of # runs}}|pass.mission.exitsRuns: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Fahrten), min = Autobahnausfahrten je Fahrt
+1005|46|Schließe {count, plural, one {# Event} other {# Events}} ab|Complete {count, plural, one {# event} other {# events}}|pass.mission.events: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). Event = besonderes Ereignis auf der Strecke (Baustelle, Unwetter, Tunnel …)
+1006|46|Bilde {count}× eine Rettungsgasse|Form an emergency corridor {count}×|pass.mission.rescueLane: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). Rettungsgasse = zur Seite fahren, damit der Rettungswagen durchkommt
+1007|46|Fahre durch {count, plural, one {# Tunnel} other {# Tunnel}}|Drive through {count, plural, one {# tunnel} other {# tunnels}}|pass.mission.tunnels: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl)
+1008|46|Erreiche {count} km/h|Reach {count} km/h|pass.mission.speed: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel = Geschwindigkeit, nie umrechnen
+1009|46|{count, plural, one {# Runde} other {# Runden}} über {min} km/h|{count, plural, one {# run} other {# runs}} over {min} km/h|pass.mission.speedRuns: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Fahrten), min = Geschwindigkeit, die in der Fahrt übertroffen wird, nie umrechnen. Runde = eine Fahrt
+1010|46|Erreiche in {count, plural, one {# Runde} other {# Runden}} {min} km/h|Reach {min} km/h in {count, plural, one {# run} other {# runs}}|pass.mission.speedInRuns: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Fahrten), min = Geschwindigkeit, nie umrechnen. Runde = eine Fahrt
+1011|46|{count, plural, one {# Punkt} other {# Punkte}} in einer Runde|{count, plural, one {# point} other {# points}} in one run|pass.mission.pointsRun: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel = Punktzahl einer einzigen Fahrt. Runde = eine Fahrt
+1012|46|Sammle {count, plural, one {# Punkt} other {# Punkte}}|Score {count, plural, one {# point} other {# points}}|pass.mission.points: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel = Punkte über mehrere Fahrten
+1013|46|{count}× Windschatten|Use a slipstream {count}×|pass.mission.slipstream: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). Windschatten = dicht hinter einem Auto fahren und dann mit Schwung überholen
+1014|46|Weiche {count, plural, one {# Drängler} other {# Dränglern}} aus|Dodge {count, plural, one {# tailgater} other {# tailgaters}}|pass.mission.tailgaters: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). Drängler = Autos, die von hinten dicht auffahren
+1015|46|Fahre {count} km im Geisterfahrer-Modus|Drive {count} km in Wrong way mode|pass.mission.wrongWay: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel in Kilometern. Geisterfahrer-Modus = Spielmodus gegen die Fahrtrichtung; gleich nennen wie den Modus
+1016|46|Spiele {count, plural, one {# 1v1-Match} other {# 1v1-Matches}}|Play {count, plural, one {# 1v1 match} other {# 1v1 matches}}|pass.mission.duels: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). 1v1 = Duell gegen einen anderen Spieler, „1v1“ bleibt
+1017|46|Gewinne {count, plural, one {# 1v1-Match} other {# 1v1-Matches}}|Win {count, plural, one {# 1v1 match} other {# 1v1 matches}}|pass.mission.duelWins: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). 1v1 = Duell gegen einen anderen Spieler, „1v1“ bleibt
+1018|46|{count}× „Rechts überholt“|Get “Overtook on the right” {count}×|pass.mission.rightPass: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). „Rechts überholt“ = Name des Fahrmanövers, so wie es während der Fahrt eingeblendet wird
+1019|46|Meistere {count, plural, one {# Baustelle} other {# Baustellen}}|Clear {count, plural, one {# roadworks zone} other {# roadworks zones}}|pass.mission.roadworks: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl): ohne Unfall durch eine Baustelle auf der Autobahn
+1020|46|Lass dich {count}× blitzen|Get caught by a speed camera {count}×|pass.mission.speedCamera: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl): zu schnell an einer Radarfalle vorbeifahren
+1021|46|Sammle {count, plural, one {# Münze} other {# Münzen}}|Collect {count, plural, one {# coin} other {# coins}}|pass.mission.coins: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel = Anzahl Münzen (Spielwährung)
+1022|46|Sammle {count, plural, one {# Münze} other {# Münzen}} in Fahrten|Collect {count, plural, one {# coin} other {# coins}} during runs|pass.mission.coinsRuns: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel = Anzahl Münzen; nur beim Fahren verdiente zählen
+1023|46|Fahre an {count, plural, one {# Tag} other {# verschiedenen Tagen}}|Drive on {count, plural, one {# day} other {# different days}}|pass.mission.days: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Tage)
+1024|46|Erledige {count, plural, one {# Tagesmission} other {# Tagesmissionen}}|Complete {count, plural, one {# daily mission} other {# daily missions}}|pass.mission.dailies: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl)
+1025|46|Überstehe {count}× Unwetter|Survive a storm {count}×|pass.mission.storm: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). Unwetter = Ereignis mit starkem Regen auf der Strecke
+1026|46|Passiere {count, plural, one {# Schwertransport} other {# Schwertransporte}}|Pass {count, plural, one {# oversize load} other {# oversize loads}}|pass.mission.heavy: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl). An einem überbreiten Lastwagen vorbeifahren
+1027|46|Fahre {count, plural, one {# Runde} other {# Runden}}|Finish {count, plural, one {# run} other {# runs}}|pass.mission.runs: Mission im Battle Pass (Aufforderung an den Spieler, eine Zeile, ohne Punkt). count = Ziel (Anzahl Fahrten). Runde = eine Fahrt
+1028||{a} {b}|{a} {b}|pass.info.both: Zwei fertige Sätze hintereinander. Nur ändern, wenn zwischen Sätzen kein Leerzeichen steht [darf gleich bleiben]
+1029||{info} Kommt mit einem Update.|{info} Coming in an update.|pass.info.comingSoon: Battle Pass, Detailblatt einer Belohnung: info = fertiger Satz davor
+1030||{info}. Aktivieren im Pass-Reiter „{tab}“.|{info}. Activate it in the pass under “{tab}”.|pass.info.boost: Battle Pass, Detailblatt einer Belohnung: info = was der Boost bringt, z. B. „2× XP für 3 Fahrten“; tab = Name des Reiters „Boosts“
+1031||{info}. Geboostete Fahrten zählen nicht für die Bestenliste. Aktivieren im Pass-Reiter „{tab}“.|{info}. Boosted runs don’t count for the leaderboard. Activate it in the pass under “{tab}”.|pass.info.boostUnranked: Battle Pass, Detailblatt einer Belohnung: info = was der Boost bringt; tab = Name des Reiters „Boosts“; geboostet = mit diesem Boost
+1032||{count, plural, one {# Münze sofort aufs Konto.} other {# Münzen sofort aufs Konto.}}|{count, plural, one {# coin added to your balance right away.} other {# coins added to your balance right away.}}|pass.info.coins: Battle Pass, Detailblatt einer Belohnung: wird sofort gutgeschrieben
+1033||Das Auto kommt direkt in deine Garage, inklusive Tuning und Optik.|The car goes straight to your garage, including tuning and looks.|pass.info.car: Battle Pass, Detailblatt einer Belohnung: Auto
+1034||Erscheint auf deiner Fahrerkarte unter deinem Namen. Auswahl im Pass-Reiter „{tab}“.|Appears on your driver card below your name. Choose it in the pass under “{tab}”.|pass.info.title: Battle Pass, Detailblatt einer Belohnung: Titel. tab = Name des Reiters „Titel“
+1035||Hintergrund deiner Fahrerkarte und deines Eintrags in der Bestenliste.|Background of your driver card and your leaderboard entry.|pass.info.banner: Battle Pass, Detailblatt einer Belohnung: Banner
+1036||Rahmen um dein Profilbild – im Profil und in der Bestenliste.|Frame around your profile picture, in your profile and on the leaderboard.|pass.info.frame: Battle Pass, Detailblatt einer Belohnung: Profilrahmen
+1037||Rahmen für dein Kennzeichen, für alle deine Autos. Auswahl im Profil unter „Kennzeichen-Rahmen“.|Frame for your license plate, on all your cars. Choose it in your profile under “License plate frame”.|pass.info.plate: Battle Pass, Detailblatt einer Belohnung: Rahmen am Nummernschild. „Kennzeichen-Rahmen“ ist eine Überschrift im Profil; genau so nennen
+1038||Neuer Unterboden-Modus. Tuning → Optik → Extras → Unterboden (braucht die Unterbodenbeleuchtung am Auto).|New underglow mode. Tuning → Looks → Extras → Underglow (requires underglow on the car).|pass.info.glow: Battle Pass, Detailblatt einer Belohnung: Lichtmodus der Unterbodenbeleuchtung. Der Weg mit Pfeilen nennt Menüs und Reiter der Garage; genau so nennen, wie sie dort heißen
+1039||Farbiger Reifenqualm bei Doppel- und Slalom-Manövern und bei Kontrollverlust. Tuning → Optik → Extras → Qualm.|Colored tire smoke during double lane changes, slaloms, and loss of control. Tuning → Looks → Extras → Smoke.|pass.info.smoke: Battle Pass, Detailblatt einer Belohnung: Rauchfarbe der Reifen. Doppel- und Slalom-Manöver = Überholmanöver mit diesen Namen; Kontrollverlust = Auto schleudert. Der Weg mit Pfeilen nennt Menüs und Reiter der Garage; genau so nennen, wie sie dort heißen
+1040||Beim Losfahren drehen die Räder kurz durch – mit Qualm in deiner Qualmfarbe.|The wheels spin briefly when you set off, with smoke in your smoke color.|pass.info.burnout: Battle Pass, Detailblatt einer Belohnung: Startanimation „Burnout“

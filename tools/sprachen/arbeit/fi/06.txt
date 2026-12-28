@@ -1,0 +1,260 @@
+1301|{goal}× Auto taas hallinnassa
+1302|{n} / {goal} × Kombomestari
+1303|{goal}× Kombomestari
+1304|Tacho-Tim
+1305|Timin limetti
+1306|Aloittelija, tekee paljon virheitä – hyvä alkuun pääsemiseen.
+1307|Tachon taltuttaja
+1308|Sinä siis olet se uusi? Nähdään vielä.
+1309|Toivottavasti sinulla on aikaa!
+1310|Hehe, ohi meni!
+1311|Huh, se oli lähellä!
+1312|Hei, odota nyt!
+1313|Näkyvätkö takavaloni?
+1314|Okei… olet hyvä.
+1315|Ehkä ensi kerralla, aloittelija.
+1316|Perhekiesi
+1317|Perheen vauvansininen
+1318|Hupirivaali, yllättävän nopea, ajaa mielellään pientareella.
+1319|Perheen kauhu
+1320|Äiti sanoi, että tänään saa ajaa lujaa!
+1321|Vyöt kiinni, lapset!
+1322|Tilaa, perhe tulee!
+1323|Hups! Lapset nukkuvat!
+1324|Pidimme tauon, okei?
+1325|Joka jarruttaa, se häviää!
+1326|Okei… olet hyvä. Lapsetkin ovat vaikuttuneita.
+1327|Perheauto jätti sinut. Auts.
+1328|Retro-Ralle
+1329|Rallen retro-oranssi
+1330|Pujottelee koko ajan ja tukkii samalla kaistoja.
+1331|Rallen raivaaja
+1332|Ennen kaikki oli paremmin – autotkin.
+1333|Old school, baby!
+1334|Retro voittaa modernin!
+1335|Hupsista, hienoa pujottelua!
+1336|Kaasuttimeni tarvitsee hetken…
+1337|Vasen, oikea, vasen – osaatko sinä?
+1338|Okei… olet hyvä. Melkein kuin 80-luvulla.
+1339|Klassikot ne vain voittavat.
+1340|Perässäroikkuja
+1341|Roikkujan mattamusta
+1342|Liimautuu puskuriisi, painostaa ja työntää sinua liikenteen sekaan.
+1343|Roikkujien kauhu
+1344|Vasen kaista on minun kaistani.
+1345|Tee tilaa tai otan sen itse!
+1346|Oikealla on tilaa, etana!
+1347|Pois tieltä!
+1348|Hengitän niskaasi…
+1349|Saisiko olla pitkien väläytys?
+1350|Okei… olet hyvä. Kunnioitan.
+1351|Minähän sanoin: pois tieltä!
+1352|Yöhaukka
+1353|Yöhaukan violetti
+1354|Yökisa. Hän on hieman nopeampi – vain peesissä saat hänet kiinni.
+1355|Haukanmetsästäjä
+1356|Yö kuuluu minulle.
+1357|Pysy takavalojeni perässä.
+1358|Liian hidas yöhön.
+1359|Tiukkaa. Mutta tyylikästä.
+1360|Aja peesissäni, kun vielä voit.
+1361|Pimeässä sinua ei edes näe.
+1362|Okei… olet hyvä. Yö kuuluu nyt sinulle.
+1363|Pimeässä olet hukassa.
+1364|Kaksoset
+1365|Kaksosen turkoosi
+1366|Kaksosen magenta
+1367|Kaksi vastustajaa yhtä aikaa: sinun on päästävä maaliin ennen molempia. Toinen blokkaa, toinen karkaa.
+1368|Kaksosten kukistaja
+1369|Meitä on kaksi. Sinua ei.
+1370|Tuplana aina parempi!
+1371|Toinen meistä on aina edellä.
+1372|Hups – veli, varo!
+1373|Veljeni hoitaa tämän.
+1374|Tule ohi vain… jos pystyt.
+1375|Okei… olet hyvä. Jopa meitä kahta vastaan.
+1376|Kaksi yhtä vastaan – arvattavissa.
+1377|Outlaw
+1378|Outlaw’n verenpunainen
+1379|Kiihtyy raa’asti, mutta hyytyy kovassa vauhdissa. Poliisi jahtaa teitä molempia.
+1380|Lain vartija
+1381|Säännöt? En ole kuullutkaan.
+1382|Kuuletko sireenit? Ne soivat meille.
+1383|V8 sanoo heipat!
+1384|Hah! Melkein!
+1385|Loppunopeus ei riitä…
+1386|Kytät nappaavat sinut ensin!
+1387|Okei… olet hyvä. Lainkuuliaiseksi.
+1388|Outlawit voittavat aina.
+1389|Professori
+1390|Professorin hopea
+1391|Ajaa täydelliset linjat ilman virheitä. Voitettavissa vain hyvällä nitroajoituksella (saat kisaan 3 nitroa).
+1392|Professorin päihittäjä
+1393|Mielenkiintoista. Lasketaanpa tämä.
+1394|Ihanneajolinja ei koskaan valehtele.
+1395|Fysiikka on minun puolellani.
+1396|Täsmällistä kuten aina.
+1397|Pieni poikkeama. Korjataan.
+1398|Ajolinjasi on… tehoton.
+1399|Okei… olet hyvä. Tätä en ollut laskenut.
+1400|Kuten ennustettu.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Kesken kisan mukaan tulevat rajuilma ja tunneli.
+1404|Paholaisen karkottaja
+1405|Tervetuloa helvettiin.
+1406|Kohta tulee tukalat oltavat.
+1407|Pala!
+1408|Kuumottaako?
+1409|Myrsky on minun puolellani.
+1410|Tunnetko kuumuuden?
+1411|Okei… olet hyvä. Pirullisen hyvä.
+1412|Painu helvettiin.
+1413|OVERDOSE Black
+1414|Kisassa 3 vaihetta: tiheä liikenne → poliisi → rajuilma. Saat kisaan 3 nitroa.
+1415|OVERDOSEn päihittäjä
+1416|Et aavistakaan, mihin olet ryhtymässä.
+1417|Liian hidas.
+1418|Se ei muuta mitään.
+1419|Olet pelkkä varjo.
+1420|Okei… olet hyvä. Sinä olet nyt Overdose.
+1421|Tule takaisin, kun olet valmis.
+1422|km/h
+1423|Peesi
+1424|valmis
+1425|vaihda kaistaa
+1426|Koeajo: {car} – yksi ajo
+1427|Auto
+1428|Lahja viesteissäsi
+1429|Tiukka ohitus
+1430|Ei nitroa
+1431|Nitro loppu
+1432|Ei nitroa – osta kaupasta
+1433|Poliisi!
+1434|Lisäjoukkoja!
+1435|Poliisi kolaroi!
+1436|Poliisi luovuttaa
+1437|Karistettu!
+1438|Poliisi pois
+1439|Peltipoliisi · {speed}
+1440|Toinen mahdollisuus!
+1441|Matka jatkuu!
+1442|{sec, plural, one {{n} sekunti} other {{n} sekuntia}}
+1443|+{count, plural, one {# piste} other {# pistettä}}
+1444|+{count, plural, one {# kolikko} other {# kolikkoa}}
+1445|Lisäelämä kerätty
+1446|Superboosti
+1447|Tupla-XP
+1448|+1 timantti
+1449|Laina-autoa valmistellaan…
+1450|Maali!
+1451|Aika loppui
+1452|Haamu: {name}
+1453|Haamu: oma paras aikasi
+1454|Kaveri
+1455|Tallennettu ajo on vioittunut.
+1456|Haamua ei ladattu: {reason} Ajo ilman haamua.
+1457|Jako on peruttu.
+1458|Haamu on poistettu.
+1459|Online-profiili ei ole kirjautuneena.
+1460|Aikakatkaisu.
+1461|Ei online-profiilia.
+1462|Palvelin hylkäsi pyynnön.
+1463|Tallennetta ei ole.
+1464|Tallenne on vioittunut.
+1465|Haamuja ei ole vielä otettu käyttöön palvelimella.
+1466|1v1:ssä ei voi pitää taukoa
+1467|Lopettaminen tarkoittaa luovuttamista: häviät silloin kisan.
+1468|Lopettaminen tarkoittaa luovuttamista: aikaa ei lasketa.
+1469|Opastuksessa mitään ei lasketa. Voit jatkaa myöhemmin.
+1470|Reitti
+1471|Pelitila
+1472|Matka
+1473|Nopeus
+1474|Aika
+1475|Pisteet
+1476|Rivaalit
+1477|1v1
+1478|Jäit kiinni!
+1479|Pysäytetty!
+1480|Luovutit
+1481|Ajo päättyi
+1482|Erä voitettu
+1483|{points, plural, one {# piste} other {# pistettä}} · {distance}
+1484|Pois
+1485|Hopeanvalkoinen
+1486|Purppura
+1487|Punainen
+1489|Liekit
+1490|Paukkeet
+1491|Ruuhkan häntä
+1492|Tietyömaa
+1493|Pudonnut lasti
+1494|Tunneli
+1495|Pelastuskuja
+1496|Erikoiskuljetus
+1497|Rajuilma
+1498|Urheiluautoletka
+1499|Mikrouni
+1500|Uusi tapahtuma avattu: {event}
+1501|RUUHKAN HÄNTÄ
+1502|Hätävilkkuja edessä
+1503|Tietyömaa edessä
+1504|PUDONNUT LASTI
+1505|Vasemmalla kaistalla
+1506|Keskikaistalla
+1507|Oikealla kaistalla
+1508|Sireeni! Tee pelastuskuja
+1509|PELASTUSKUJA
+1510|Tee tilaa – vaihda kaistaa
+1511|Pelastuskuja tehty!
+1512|ERIKOISKULJETUS
+1513|Ylileveä – ohita vasemmalta
+1514|Urheiluautoletka!
+1515|RAJUILMAVAROITUS
+1516|Rankkasade – huono näkyvyys
+1517|Hereillä!
+1518|Silmät auki!
+1519|Pysy hereillä napauttamalla
+1520|Boostilla ajettu ajo – ei lasketa tulostaululle
+1521|1v1-erä – ei lasketa tulostaululle
+1522|Tätä ajoa ei lasketa tulostaululle.
+1523|Tulostaululle lasketaan vain ajo tähän asti.
+1524|Kolikkoboosti: +{count, plural, one {# kolikko} other {# kolikkoa}}
+1525|Erikoistehtävä {car} – avattu
+1526|Erikoistehtävä {car} – suoritettu (auto tulossa pian)
+1527|Erikoistehtävä · {task}
+1528|Mestaruus {car} · Taso {level}
+1529|Titteli ”{title}”
+1530|{name} {tier}
+1531|Saavutus · {goal}
+1532|Kauppa
+1533|Battle Pass
+1534|Timantit: avaa kauppa
+1535|{count, plural, one {#{open} timantti{close}} other {#{open} timanttia{close}}}
+1536|Timantteihin tarvitaan pelitili
+1537|Kirjaudu sisään, niin voit ostaa ja käyttää niitä.
+1538|Kirjaudu
+1539|Kirjaudu sisään, jotta timantit kuuluvat pelitilillesi.
+1540|Kauppaan ei saada yhteyttä
+1541|Saldoa ladataan…
+1542|Maksua tarkistetaan ({count}). Timantit näkyvät vahvistuksen jälkeen.
+1543|Kirjaudu sisään pelitililläsi.
+1544|Ei yhteyttä kauppaan. Mitään ei veloitettu eikä hyvitetty.
+1545|Kaupan vastaus puuttuu. Tarkistamme, menikö tapahtuma läpi. Kahteen kertaan ei koskaan veloiteta.
+1546|Kauppaa ei ole vielä otettu käyttöön palvelimella.
+1547|Sinulta puuttuu {count, plural, one {# timantti} other {# timanttia}}.
+1548|Hinta tai tarjous on muuttunut. Mitään ei veloitettu – tarkista uudelleen.
+1549|Kausi on vaihtunut tai päättynyt. Mitään ei veloitettu.
+1550|Olet jo saavuttanut viimeisen tason.
+1551|Näin montaa tasoa ei ole enää jäljellä. Mitään ei veloitettu.
+1552|Passisi tilannetta ei ole vielä synkronoitu. Mitään ei veloitettu. Odota hetki ja yritä uudelleen.
+1553|Osto peruttu. Mitään ei veloitettu.
+1554|Maksua tarkistetaan vielä. Saat timantit heti, kun maksu on vahvistettu.
+1555|Ostot eivät ole vielä käytössä.
+1556|Ostot toimivat vain sovelluksessa, joka on ladattu App Storesta tai Google Playsta.
+1557|Ostaminen ei ole täällä mahdollista.
+1558|Sovelluskauppa ei vienyt ostoa loppuun.
+1559|Sinulla on jo Premium-pass.
+1560|Kuskiprofiilisi ei ole vielä kirjautuneena verkossa. Mitään ei veloitettu. Käynnistä peli uudelleen internetyhteydellä ja yritä sitten uudelleen.
+1561|Luo ensin kuskiprofiili ja anna sille nimi. Premium-pass kuuluu profiiliisi. Mitään ei veloitettu.

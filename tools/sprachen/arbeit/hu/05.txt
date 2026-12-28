@@ -1,0 +1,260 @@
+1041|Lángcsóva a kipufogóvégekből a nitró indulásakor és végén. Tuning → Külső → Extrák → Kipufogó.
+1042|Három durranás lángokkal és szikrákkal, amikor a nitró véget ér. Tuning → Külső → Extrák → Kipufogó.
+1043|Új duda a vezetés közbeni dudagombhoz. Tuning → Külső → Extrák → Duda.
+1044|Pass-fényezés minden autódra, ingyen. Tuning → Külső → Fényezés → Pass-fényezések.
+1045|Rendszám előnézete
+1046|Hátul
+1047|Elöl
+1048|Véletlen
+1049|Visszaállítás
+1050|Alkalmazás
+1051|Betűtípusok: GL-Nummernschild (szabad), D-DIN (OFL) · Zászlók: flag-icons (MIT) · Kantoncímerek: ch-canton-symbols (CC BY-SA 4.0) · Német városkódok: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Név vagy kód
+1054|Város vagy kód keresése
+1055|Ország választása
+1056|Név, ISO vagy jelzés (pl. FL)
+1057|Jelzés: {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · más ország rendszáma: {country}
+1060|{codes} · nincs autós rendszám
+1061|{codes} · készül
+1062|{codes} · ugyanaz, mint itt: {country}
+1063|Kedvenc: {country}
+1064|Kedvencek
+1065|Legutóbb használt
+1066|{count, plural, one {# találat} other {# találat}}
+1067|Minden ország A–Z
+1068|Összes
+1069|Európa
+1070|Ázsia
+1071|Afrika
+1072|Észak-Amerika
+1073|Dél-Amerika
+1074|Óceánia
+1075|Albánia
+1076|Ausztria
+1077|Bosznia-Hercegovina
+1078|Belgium
+1079|Svájc
+1080|Csehország
+1081|Németország
+1082|Spanyolország
+1083|Franciaország
+1084|Egyesült Királyság
+1085|Görögország
+1086|Horvátország
+1087|Olaszország
+1088|Liechtenstein
+1089|Észak-Macedónia
+1090|Hollandia
+1091|Lengyelország
+1092|Szerbia
+1093|Törökország
+1094|Koszovó
+1095|Rendszám
+1096|Körzet
+1097|Típus
+1098|Számok és betűk
+1099|Kanton
+1100|Szám
+1101|Kraj
+1102|Első számjegy
+1103|Többi karakter
+1104|Városkód
+1105|Betűk
+1106|Számok
+1107|Matrícula
+1108|Département
+1109|Területkód
+1110|Korjelzés
+1111|Véletlen betűk
+1112|Város
+1113|Számjegyek és betűk
+1114|Előtag
+1115|Régió
+1116|Kenteken
+1117|Járás
+1118|Sorozat
+1119|Hely
+1120|Tartomány
+1121|Betűk és számok
+1122|Normál rendszám
+1123|Egyedi rendszám
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Genf
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Luzern
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zürich
+1150|{code} {name} járás
+1151|{code} Varsó ({name})
+1152|Nyugat-Varsó
+1153|Kelet-Łódź
+1154|{name} (város)
+1155|{name} (körzet)
+1156|Hátsó formátum
+1157|Első formátum
+1158|Egysoros {size}
+1159|Kétsoros {size}
+1160|Hosszú forma {size}
+1161|Magas forma {size}
+1162|Hosszú {size}
+1163|Szögletes {size}
+1164|{size}, UK-mezővel
+1165|{size}, kétsoros
+1166|Ebben az országban vagy szövetségi államban nincs első rendszám.
+1167|Nincs első rendszám
+1168|Nincs rendszám
+1169|Ez a te rendszámod
+1170|Már foglalt
+1171|Offline: hogy szabad-e a rendszám, azt mentéskor ellenőrizzük.
+1172|Ez a rendszám már valakié.
+1173|Ez a rendszám szabad.
+1174|A rendszámot most nem lehet betölteni. Ellenőrizd a kapcsolatot.
+1175|Legfeljebb {max, plural, one {# karakter} other {# karakter}} lehet, most {n}.
+1176|Ez a karaktersor nem engedélyezett.
+1177|{field}: nem létezik.
+1178|{field}: válassz.
+1179|{field}: töltsd ki.
+1180|{field}: megengedett formátumok: {list}.
+1181|{field}: ezt a kombinációt nem adják ki.
+1182|{field}: nem adják ki.
+1183|{field}: pontosan {count, plural, one {# számjegy} other {# számjegy}}.
+1184|{field}: pontosan {count, plural, one {# karakter} other {# karakter}}.
+1185|{field}: {min}–{max, plural, one {# számjegy} other {# számjegy}}.
+1186|{field}: {min}–{max, plural, one {# karakter} other {# karakter}}.
+1187|{field}: csak számjegyek.
+1188|{field}: nem kezdődhet 0-val.
+1189|{field}: legalább {value}.
+1190|{field}: legfeljebb {value}.
+1191|{field}: „{char}” nem engedélyezett.
+1192|Tartományi székhely: 4–6 karakter.
+1193|Körzet: 3–5 karakter.
+1194|Egyedi rendszám: előbb betűk, aztán számjegyek (pl. ABC 1).
+1195|Normál rendszám: előbb számjegyek (nem kezdődhet 0-val), aztán betűk (pl. 123 AB).
+1196|Korjelzés: 02–26 vagy 51–76.
+1197|Két betű, három számjegy, két betű, pl. AB 123 CD (O, Q, V, W, X, Y nélkül; nem kezdődhet Z-vel).
+1198|A12-B-345 formátum, a következő betűkkel: A, E, O, J, K, M, T.
+1199|1-ABC-123 formátum: egy számjegy 1–9 között, három betű, három számjegy.
+1200|A kraj betűje után: egy számjegy, majd négy számjegy (pl. 1A2 3456).
+1201|Négy számjegy és három mássalhangzó, pl. 1234 BCD (nincs magánhangzó, Q és Ñ).
+1202|AA-123-AA formátum (I, O, U nélkül; SS nem lehet, és WW sem az elején).
+1203|Három betű (A B E Z H I K M N O P T Y X), kötőjel, négy számjegy.
+1204|Három vagy négy számjegy, kötőjel, egy vagy két betű, pl. 123-AB.
+1205|Két betű, három számjegy, két betű, pl. GH 123AB (I, O, Q, U nélkül).
+1206|Négy számjegy és két betű, pl. 1234 AB (Q, W, X, Y nélkül).
+1207|Kenteken: sorszám RDW-minta szerint, pl. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|A sorozat nem illik a járáskódhoz (2 betű: 12345, 1234A, 123AC; 3 betű: A123, 12AC).
+1209|Három vagy négy számjegy, kötőjel, két betű, pl. 123-AB.
+1210|A tartomány után: 1 betű + 4–5 számjegy, 2 betű + 3–4 számjegy vagy 3 betű + 2–3 számjegy.
+1211|Három számjegy (101–999) és két betű A–Q között, pl. 234-AB.
+1212|520 × 112 a DPSHTRR szerint. Nincs régiókód. Betűk O, Q, V, X, Y, W nélkül; Z az elején csak állami járműveknél.
+1213|520 × 120, illetve 300 × 200, karaktermagasság 67 mm, piros-fehér-piros szegélycsíkok (a 8 mm-es csíkmagasság becslés). A tartományi címer erősen egyszerűsítve, a tartomány nevével. Betűtípus: közelítésként D-DIN. A hatósági kódok (BH, BP, FV, JW, tartományi kormányok) nem választhatók. B kód = Bregenz (a forrás a B-t a burgenlandi tartományi kormánynál is említi).
+1214|520 × 110, országmező és helyhez kötés nélkül. Csak olyan betűk, amelyek a latin és a cirill írásban egyformák: A E O J K M T.
+1215|520 × 110, a karakterek és a szegély rubinvörös (RAL 3003). Formátum: számjegy-három betű-három számjegy.
+1216|Méret elöl 300 × 80, hátul 500 × 110 vagy 300 × 160 (Wikipedia/VTS). Betűtípus: D-DIN a svájci rendszámbetűk közelítéseként. Legfeljebb 6 számjegy; a kantonok legnagyobb számai nincsenek egyenként igazolva. A szegély és a karaktermagasság referenciaképek alapján készült.
+1217|520 × 110. Második karakter = a kraj betűje, majd számjegy vagy betű, szóköz, négy számjegy.
+1218|FE-Mittelschrift (GL-Nummernschild, szabad), túl hosszú kombinációnál Engschrift, ahogy az FZV előírja. A matricák egyszerűsítve rajzolva. Euromező 44 mm a belső magasságban (a forrás 45 × 88 mm-t ír, az ábrázolás referenciafotókat követ).
+1219|500 × 110, országos szám: négy számjegy és három mássalhangzó (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, országos szám (nem kötődik helyhez). Jobb oldali mező: a département száma szabadon választható. Betűk I, O, U nélkül; SS-t és WW-t nem adnak ki.
+1221|Elöl fehér, hátul sárga, karaktermagasság 79 mm, csoportköz 33 mm. Az előírt betűtípus (Charles Wright 2001) nem szabad: közelítésként D-DIN Bold. Területkód: az első betű a DVLA-területek szerint (I, Q, Z nélkül), a második I, Q, Z nélkül (nem minden kombinációt adnak ki valóban). Az észak-írországi formátum még hiányzik.
+1222|520 × 110. Csak Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (ugyanúgy néznek ki, mint A B E Z H I K M N O P T Y X).
+1223|520 × 110. Horvát címer a városkód és a számjegyek között. Q, W, X, Y nem használatos.
+1224|Hátul 520 × 110, elöl 360 × 110. A jobb oldali mező (év/tartomány) nem kötelező. Betűk I, O, Q, U nélkül.
+1225|Fehér karakterek fekete alapon, saroksugár 1 cm, kis állami címer (arany/piros osztású, fekete szegéllyel) az FL és a szám között. Betűtípus, mint Svájcban: közelítésként D-DIN. Legfeljebb 5 számjegy.
+1226|520 × 110, keretvonal 12-es saroksugárral. Piros mező: a régiókód és a két utolsó betű cirill írással. Betűk Q, W, X, Y nélkül.
+1227|A kenteken betűtípusa nem szabad: közelítésként D-DIN Bold. A 340 × 210-es tábla sorbeosztása nincs igazolva (feltételezés: 1–2. csoport felül, 3. csoport alul).
+1228|520 × 110. Kétbetűs járáskód: 5 számjegy, 4 számjegy + betű vagy 3 számjegy + 2 betű; hárombetűs: betű + 3 számjegy vagy 2 számjegy + 2 betű. Nincs Q; B, D, I, O, Z nem szerepel a sorozatban.
+1229|520 × 110 (infobox; a szövegben 520,5 × 112,9). A helykód és a számjegyek között a szerb kereszt pajzson, alatta a helykód cirill írással. 2017 óta nincs Ć Č Š Ž Đ W Y a sorozatban.
+1230|520 × 110, kék TR-sáv EU-csillagok nélkül. A betűtípus nincs megnevezve: közelítésként D-DIN Bold. Betűk Ç Ğ İ Ö Ş Ü Q W X nélkül; a tartománykód után legfeljebb 6 karakter.
+1231|520 × 110, fényvisszaverő fehér, 4 mm-es fekete keret, fekete karakterek. Régiókód, címer, három számjegy (101-től), kötőjel, két betű A–Q között.
+1232|Riválisok
+1233|Gyűjts hírnevet a normál futamokban, és teljesítsd a következő rivális feladatát – ekkor kihív téged. A versenyen gyári kölcsönautót vezetsz.
+1234|{place}. hely
+1235|„{text}”
+1236|A kölcsönautód
+1237|LEGYŐZVE
+1238|Hírneved
+1239|következő szint: {n}
+1240|{count, plural, one {{n} érme} other {{n} érme}}
+1241|{n} Pass-XP
+1242|{n} hírnév
+1243|„{title}” cím
+1244|Fényezés + matrica
+1245|Visszavágó
+1246|Visszavágó · jutalom vár
+1247|Kihívás
+1248|Táv
+1249|Még zárolva – teljesítsd mindkettőt:
+1250|Hírnév {n} / {goal}
+1251|Indulj el – a következő futamodban felbukkan.
+1252|Kihívás · {place}. hely
+1253|Visszavágó · {place}. hely
+1254|Győzelem · ellenfél: {place}. hely
+1255|Vereség · ellenfél: {place}. hely
+1256|Ütközés – vereség · ellenfél: {place}. hely
+1257|Megállítottak – vereség · ellenfél: {place}. hely
+1258|VS
+1259|A kölcsönautód: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} LE · 0–100: {time} mp · {speed} km/h · gyári, tuning nélkül
+1261|Táv: <b>{distance}</b>
+1262|Táv: <b>{distance}</b> · kicsit erősebb, mint először
+1263|Rajta!
+1264|Autó betöltése…
+1265|Megnyerted a visszavágót – a heti jutalmat már megkaptad.
+1266|„{paint}” fényezés, autó: {car}
+1267|Új: „{title}” cím · {paints} · „{sticker}” matrica
+1268|Új: „{title}” cím · {paints} · „{sticker}” matrica · <b>{special}</b> a garázsodban
+1269|Következő rivális · {place}. hely
+1270|{ruf} hírnév + {task}
+1271|Mind a 10 riválist legyőzted. Mostantól te vagy az 1. számú.
+1272|Csak {n} mp!
+1273|Újra
+1274|Hírnév: +{n} (összesen {total})
+1275|Rivális – {name}: {task}
+1276|Egy rivális vár rád – indulj!
+1277|{name} ütközött!
+1278|A rendőrség mindkettőtöket üldözi!
+1279|1. fázis: Sűrű forgalom
+1280|2. fázis: Rendőrség
+1281|3. fázis: Vihar
+1282|RIVÁLIS A LÁTÓTÉRBEN
+1283|GYŐZELEM
+1284|{n} / {goal, plural, one {# futam befejezve Klasszikus módban} other {# futam befejezve Klasszikus módban}}
+1285|{goal, plural, one {# futam befejezése Klasszikus módban} other {# futam befejezése Klasszikus módban}}
+1286|{n} / {goal} km a leállósávon
+1287|{goal} km a leállósávon
+1288|{n} / {goal} × Szlalom
+1289|{goal}× Szlalom
+1290|{n} / {goal} × Tolakodó kikerülve
+1291|{goal}× Tolakodó kikerülve
+1292|{n} / {goal} × Szélárnyék
+1293|{goal}× Szélárnyék
+1294|{n} / {goal} × Dupla sávváltás
+1295|{goal}× Dupla sávváltás
+1296|{n} / {goal} × Rendőrök lerázva
+1297|{goal}× Rendőrök lerázva
+1298|{n} / {goal} × Hajszálnyi előzés
+1299|{goal}× Hajszálnyi előzés
+1300|{n} / {goal} × Irányítás visszaszerezve

@@ -1,0 +1,260 @@
+1041|Nitro ateşlenirken ve biterken egzoz uçlarından alev çıkar. Modifiye → Görünüm → Ekstralar → Egzoz.
+1042|Nitro bitince alevli ve kıvılcımlı üç patlama. Modifiye → Görünüm → Ekstralar → Egzoz.
+1043|Sürüşteki korna düğmesi için yeni korna. Modifiye → Görünüm → Ekstralar → Korna.
+1044|Tüm araçların için pass boyası, ücretsiz. Modifiye → Görünüm → Boya → Pass boyaları.
+1045|Plaka önizlemesi
+1046|Arka
+1047|Ön
+1048|Rastgele
+1049|Sıfırla
+1050|Uygula
+1051|Yazı tipleri: GL-Nummernschild (ücretsiz), D-DIN (OFL) · Bayraklar: flag-icons (MIT) · İsviçre kanton armaları: ch-canton-symbols (CC BY-SA 4.0) · Alman şehir kodları: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Ad veya kod
+1054|Şehir veya kod ara
+1055|Ülke seç
+1056|Ad, ISO veya araç kodu (ör. FL)
+1057|Araç kodu {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · kullandığı plakalar: {country}
+1060|{codes} · otomobil plakası yok
+1061|{codes} · hazırlanıyor
+1062|{codes} · {country} ile aynı
+1063|Favori: {country}
+1064|Favoriler
+1065|Son kullanılanlar
+1066|{count, plural, one {# sonuç} other {# sonuç}}
+1067|Tüm ülkeler A–Z
+1068|Tümü
+1069|Avrupa
+1070|Asya
+1071|Afrika
+1072|Kuzey Amerika
+1073|Güney Amerika
+1074|Okyanusya
+1075|Arnavutluk
+1076|Avusturya
+1077|Bosna-Hersek
+1078|Belçika
+1079|İsviçre
+1080|Çek Cumhuriyeti
+1081|Almanya
+1082|İspanya
+1083|Fransa
+1084|Birleşik Krallık
+1085|Yunanistan
+1086|Hırvatistan
+1087|İtalya
+1088|Lihtenştayn
+1089|Kuzey Makedonya
+1090|Hollanda
+1091|Polonya
+1092|Sırbistan
+1093|Türkiye
+1094|Kosova
+1095|Plaka
+1096|İlçe
+1097|Tür
+1098|Sayılar ve harfler
+1099|Kanton
+1100|Numara
+1101|Kraj
+1102|İlk rakam
+1103|Kalan karakterler
+1104|Şehir kodu
+1105|Harfler
+1106|Sayılar
+1107|Matrícula
+1108|Département
+1109|Bölge kodu
+1110|Yaş kodu
+1111|Rastgele harfler
+1112|Şehir
+1113|Rakamlar ve harfler
+1114|Ön ek
+1115|Bölge
+1116|Kenteken
+1117|İlçe
+1118|Seri
+1119|Yer
+1120|İl
+1121|Harfler ve sayılar
+1122|Normal plaka
+1123|Özel plaka
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Cenevre
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Luzern
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zürih
+1150|{code} {name} ilçesi
+1151|{code} Varşova ({name})
+1152|Batı Varşova
+1153|Doğu Łódź
+1154|{name} (şehir)
+1155|{name} (ilçe)
+1156|Arka plaka biçimi
+1157|Ön plaka biçimi
+1158|Tek satır {size}
+1159|İki satır {size}
+1160|Uzun biçim {size}
+1161|Yüksek biçim {size}
+1162|Uzun {size}
+1163|Dikdörtgen {size}
+1164|{size}, UK şeritli
+1165|{size}, iki satır
+1166|Bu ülkede veya eyalette ön plaka yok.
+1167|Ön plaka yok
+1168|Plaka yok
+1169|Zaten senin plakan
+1170|Zaten alınmış
+1171|Çevrimdışı: Plakanın boşta olup olmadığı kaydederken kontrol edilir.
+1172|Bu plaka başkasında.
+1173|Bu plaka boşta.
+1174|Plaka şu anda yüklenemiyor. Bağlantını kontrol et.
+1175|En fazla {max, plural, one {# karakter} other {# karakter}} olabilir, şu an {n} karakter var.
+1176|Bu karakter dizisine izin verilmiyor.
+1177|{field}: böyle bir şey yok.
+1178|{field}: listeden seç.
+1179|{field}: bu alanı doldur.
+1180|{field}: izin verilen biçimler: {list}.
+1181|{field}: bu kombinasyon verilmiyor.
+1182|{field}: verilmiyor.
+1183|{field}: tam {count, plural, one {# rakam} other {# rakam}}.
+1184|{field}: tam {count, plural, one {# karakter} other {# karakter}}.
+1185|{field}: {min} ile {max, plural, one {# rakam} other {# rakam}} arası.
+1186|{field}: {min} ile {max, plural, one {# karakter} other {# karakter}} arası.
+1187|{field}: yalnızca rakam.
+1188|{field}: başta 0 olamaz.
+1189|{field}: en az {value}.
+1190|{field}: en fazla {value}.
+1191|{field}: “{char}” kullanılamaz.
+1192|Eyalet başkenti: 4 ile 6 karakter arası.
+1193|İlçe: 3 ile 5 karakter arası.
+1194|Özel plaka: önce harfler, sonra rakamlar (ör. ABC 1).
+1195|Normal plaka: önce rakamlar (başta 0 olmadan), sonra harfler (ör. 123 AB).
+1196|Yaş kodu: 02–26 veya 51–76.
+1197|İki harf, üç rakam, iki harf, ör. AB 123 CD (O, Q, V, W, X, Y yok; Z ile başlamaz).
+1198|A12-B-345 biçimi, harfler: A, E, O, J, K, M, T.
+1199|1-ABC-123 biçimi: 1–9 arası bir rakam, üç harf, üç rakam.
+1200|Kraj harfinden sonra: bir rakam, ardından dört rakam (ör. 1A2 3456).
+1201|Dört rakam ve üç ünsüz, ör. 1234 BCD (ünlü yok, Q yok, Ñ yok).
+1202|AA-123-AA biçimi (I, O, U yok; SS yok, başta WW yok).
+1203|Üç harf (A B E Z H I K M N O P T Y X), tire, dört rakam.
+1204|Üç veya dört rakam, tire, bir veya iki harf, ör. 123-AB.
+1205|İki harf, üç rakam, iki harf, ör. GH 123AB (I, O, Q, U yok).
+1206|Dört rakam ve iki harf, ör. 1234 AB (Q, W, X, Y yok).
+1207|Kenteken: RDW düzenine göre seri numarası, ör. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Seri ilçe koduna uymuyor (2 harf: 12345, 1234A, 123AC; 3 harf: A123, 12AC).
+1209|Üç veya dört rakam, tire, iki harf, ör. 123-AB.
+1210|İl kodundan sonra: 1 harf + 4–5 rakam, 2 harf + 3–4 rakam veya 3 harf + 2–3 rakam.
+1211|Üç rakam (101–999) ve A–Q arası iki harf, ör. 234-AB.
+1212|DPSHTRR'ye göre 520 × 112. Bölge kodu yok. Harflerde O, Q, V, X, Y, W yok; başta Z yalnızca resmi araçlarda.
+1213|520 × 120 veya 300 × 200, yazı yüksekliği 67 mm, kırmızı-beyaz-kırmızı kenar şeritleri (8 mm şerit yüksekliği tahmini). Eyalet arması çok sadeleştirilmiş, eyalet adıyla birlikte. Yazı tipi: yaklaşık olarak D-DIN. Kurum kodları (BH, BP, FV, JW, eyalet hükümetleri) seçilemez. B kodu = Bregenz (kaynak B'yi Burgenland eyalet hükümeti için de gösteriyor).
+1214|520 × 110, ülke şeridi yok, yer bilgisi yok. Yalnızca Latin ve Kiril alfabesinde aynı görünen harfler: A E O J K M T.
+1215|520 × 110, yazı ve kenar yakut kırmızısı (RAL 3003). Biçim: rakam-üç harf-üç rakam.
+1216|Ölçüler: ön 300 × 80, arka 500 × 110 veya 300 × 160 (Wikipedia/VTS). Yazı tipi: İsviçre plaka yazısına yaklaşık olarak D-DIN. En fazla 6 rakam; kantonların üst sınırları tek tek kaynaklanmadı. Kenar ve yazı yükseklikleri referans görsellerden çıkarıldı.
+1217|520 × 110. İkinci karakter = kraj harfi, sonra rakam veya harf, boşluk, dört rakam.
+1218|FE-Mittelschrift (GL-Nummernschild, ücretsiz); kombinasyon çok uzunsa FZV'deki gibi dar yazı (Engschrift). Etiketler sadeleştirilerek çizildi. Euro alanı iç yükseklik boyunca 44 mm (kaynak 45 × 88 mm diyor, gösterim referans fotoğraflara göre).
+1219|500 × 110, ülke genelinde numara: dört rakam ve üç ünsüz (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, numara ülke genelinde (yere bağlı değil). Sağ alan: département numarası serbestçe seçilebilir. Harflerde I, O, U yok; SS ve WW verilmiyor.
+1221|Önde beyaz, arkada sarı, karakter yüksekliği 79 mm, grup aralığı 33 mm. Zorunlu yazı tipi (Charles Wright 2001) ücretsiz değil: yaklaşık olarak D-DIN Bold. Bölge kodu: ilk harf DVLA bölgelerine göre (I, Q, Z yok), ikincisinde I, Q, Z yok (her kombinasyon gerçekte verilmiyor). Kuzey İrlanda biçimi henüz yok.
+1222|520 × 110. Yalnızca Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (A B E Z H I K M N O P T Y X ile aynı görünür).
+1223|520 × 110. Şehir kodu ile rakamlar arasında Hırvatistan arması. Q, W, X, Y kullanılmaz.
+1224|Arka 520 × 110, ön 360 × 110. Sağ alan (yıl/il) isteğe bağlı. Harflerde I, O, Q, U yok.
+1225|Siyah üzerine beyaz yazı, köşe yarıçapı 1 cm, FL ile numara arasında küçük devlet arması (altın/kırmızı bölünmüş, siyah çerçeveli). Yazı tipi İsviçre'deki gibi: yaklaşık olarak D-DIN. En fazla 5 rakam.
+1226|520 × 110, köşe yarıçapı 12 olan çerçeve çizgisi. Kırmızı alan: bölge kodu ve son iki harf Kiril alfabesiyle. Harflerde Q, W, X, Y yok.
+1227|Kenteken yazı tipi ücretsiz değil: yaklaşık olarak D-DIN Bold. 340 × 210 plakadaki satır düzeni kaynaklanmadı (varsayım: 1–2. gruplar üstte, 3. grup altta).
+1228|520 × 110. İki harfli ilçe kodları: 5 rakam, 4 rakam + harf veya 3 rakam + 2 harf; üç harfliler: harf + 3 rakam veya 2 rakam + 2 harf. Q yok; B, D, I, O, Z seride kullanılmaz.
+1229|520 × 110 (bilgi kutusu; metinde 520,5 × 112,9). Yer kodu ile rakamlar arasında kalkan içinde Sırp haçı, altında Kiril alfabesiyle yer kodu. 2017'den beri seride Ć Č Š Ž Đ W Y yok.
+1230|520 × 110, AB yıldızları olmayan mavi TR şeridi. Yazı tipi belirtilmemiş: yaklaşık olarak D-DIN Bold. Harflerde Ç Ğ İ Ö Ş Ü Q W X yok; il kodundan sonra en fazla 6 karakter.
+1231|520 × 110, beyaz reflektörlü, 4 mm siyah çerçeve, siyah yazı. Bölge kodu, arma, üç rakam (101'den itibaren), tire, A–Q arası iki harf.
+1232|Rakipler
+1233|Normal sürüşlerde itibar topla ve sıradaki rakibin görevini tamamla, o zaman sana meydan okur. Yarışta orijinal, modifiyesiz bir ödünç araç sürersin.
+1234|{place}. sıra
+1235|“{text}”
+1236|Ödünç aracın
+1237|YENİLDİ
+1238|İtibarın
+1239|sonraki kademe: {n}
+1240|{count, plural, one {{n} jeton} other {{n} jeton}}
+1241|{n} Pass XP
+1242|{n} itibar
+1243|“{title}” unvanı
+1244|Boya + çıkartma
+1245|Rövanş
+1246|Rövanş · ödül hazır
+1247|Meydan oku
+1248|Mesafe
+1249|Hâlâ kilitli. İkisini de tamamla:
+1250|İtibar {n} / {goal}
+1251|Yola çık. Bir sonraki sürüşünde karşına çıkacak.
+1252|Meydan okuma · {place}. sıra
+1253|Rövanş · {place}. sıra
+1254|Yarış kazanıldı · {place}. sıra
+1255|Yarış kaybedildi · {place}. sıra
+1256|Kaza – yarış kaybedildi · {place}. sıra
+1257|Durduruldun – yarış kaybedildi · {place}. sıra
+1258|VS
+1259|Ödünç aracın: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} HP · 0–100: {time} sn · {speed} km/sa · orijinal, modifiyesiz
+1261|Mesafe: <b>{distance}</b>
+1262|Mesafe: <b>{distance}</b> · ilk seferden biraz daha güçlü
+1263|Başlayalım
+1264|Araç yükleniyor…
+1265|Rövanşı kazandın. Bu haftanın ödülünü zaten aldın.
+1266|{car} aracın için “{paint}” boyası
+1267|Yeni: “{title}” unvanı · {paints} · “{sticker}” çıkartması
+1268|Yeni: “{title}” unvanı · {paints} · “{sticker}” çıkartması · <b>{special}</b> artık garajında
+1269|Sıradaki rakip · {place}. sıra
+1270|{ruf} itibar + {task}
+1271|10 rakibin hepsini yendin. Artık 1 numara sensin.
+1272|Sadece {n} sn!
+1273|Tekrar
+1274|İtibar: +{n} (toplam {total})
+1275|Rakip {name}: {task}
+1276|Bir rakip seni bekliyor. Yola çık!
+1277|{name} kaza yaptı!
+1278|Polis ikinizin de peşinde!
+1279|Aşama 1: Yoğun trafik
+1280|Aşama 2: Polis
+1281|Aşama 3: Fırtına
+1282|RAKİP GÖRÜNDÜ
+1283|ZAFER
+1284|{goal, plural, one {Klasik modda {n} / # sürüş bitir} other {Klasik modda {n} / # sürüş bitir}}
+1285|{goal, plural, one {Klasik modda # sürüş bitir} other {Klasik modda # sürüş bitir}}
+1286|Emniyet şeridinde {n} / {goal} km git
+1287|Emniyet şeridinde {goal} km git
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Magandadan kaçtın
+1291|{goal}× Magandadan kaçtın
+1292|{n} / {goal} × Hava koridoru
+1293|{goal}× Hava koridoru
+1294|{n} / {goal} × Çift şerit değişimi
+1295|{goal}× Çift şerit değişimi
+1296|{n} / {goal} × Polisi atlattın
+1297|{goal}× Polisi atlattın
+1298|{n} / {goal} × Milimetrik
+1299|{goal}× Milimetrik
+1300|{n} / {goal} × Kontrol geri kazanıldı

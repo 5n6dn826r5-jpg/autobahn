@@ -1,6 +1,8 @@
 // Battle Pass: kurze Effekte (Partikel, Hochzählen, Vollbild-Moment, Stufenaufstieg).
 // Nur transform und opacity, damit es auf Mittelklasse-Handys flüssig bleibt.
 
+import { th, zahl } from './i18n.js?v=20261228050039';
+
 /** reduzierte Bewegung: nach dem Start gilt die Wahl aus den Einstellungen (main.js setzt .rm am #stage), vorher die Systemeinstellung */
 export const reduced = () => {
   const s = window.__booted && document.getElementById('stage');
@@ -49,14 +51,14 @@ export function flyUp(x, y, text, color) {
   ], { duration: reduced() ? 600 : 1050, easing: 'ease-out' }).onfinish = () => t.remove();
 }
 
-/** Zahl in einem Element hochzählen (de-DE) */
+/** Zahl in einem Element hochzählen (Format der Sprache) */
 export function countUp(el, from, to, ms = 700) {
   if (!el) return;
-  if (reduced() || from === to) { el.textContent = to.toLocaleString('de-DE'); return; }
+  if (reduced() || from === to) { el.textContent = zahl(to); return; }
   const t0 = performance.now();
   const step = (now) => {
     const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = Math.round(from + (to - from) * e).toLocaleString('de-DE');
+    el.textContent = zahl(from + (to - from) * e);
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -76,7 +78,7 @@ export function reveal({ img, brand, name, sub, rarity, color, icon, garage }) {
         ${brand ? `<p class="rvbrand">${brand}</p>` : ''}
         <h3 class="rvname">${name}</h3>
         ${sub ? `<p class="rvsub">${sub}</p>` : ''}
-        <div class="rvbtns">${garage ? '<button class="carbtn go" data-r="garage">Zur Garage</button>' : ''}<button class="carbtn" data-r="weiter">Weiter</button></div>
+        <div class="rvbtns">${garage ? `<button class="carbtn go" data-r="garage">${th('pass.reveal.garage')}</button>` : ''}<button class="carbtn" data-r="weiter">${th('common.next')}</button></div>
       </div>`;
     document.body.appendChild(o);
     requestAnimationFrame(() => o.classList.add('on'));
@@ -96,7 +98,7 @@ export function levelToast(n) {
   if (old) old.remove();
   const t = document.createElement('div');
   t.id = 'passlvl';
-  t.innerHTML = `<span class="plk">Battle Pass</span><b>Stufe ${n}</b><span class="plh">Neue Belohnung abholbar</span>`;
+  t.innerHTML = `<span class="plk">${th('pass.name')}</span><b>${th('pass.level.n', { n })}</b><span class="plh">${th('pass.levelUp.reward')}</span>`;
   document.body.appendChild(t);
   requestAnimationFrame(() => t.classList.add('on'));
   setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, 2600);

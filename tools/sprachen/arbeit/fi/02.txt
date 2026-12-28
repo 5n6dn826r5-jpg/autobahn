@@ -1,0 +1,260 @@
+260|TIMANTIT
+261|BANNERI
+262|PROFIILIKEHYS
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> kolikko</small>} other {+#<small> kolikkoa</small>}}
+266|{count, plural, one {+#<small> timantti</small>} other {+#<small> timanttia</small>}}
+267|KOLIKOITA SAATU
+268|TIMANTTEJA SAATU
+269|{count, plural, one {+ {n} <small> kolikko</small>} other {+ {n} <small> kolikkoa</small>}}
+270|{count, plural, one {+ {n} <small> timantti</small>} other {+ {n} <small> timanttia</small>}}
+271|{count, plural, one {SALDO {n} kolikko} other {SALDO {n} kolikkoa}}
+272|{count, plural, one {SALDO {n} timantti} other {SALDO {n} timanttia}}
+273|Teho
+274|Huippunopeus
+275|Pyöritä pyyhkäisemällä
+276|TOIMITUS VALMIS
+277|{count, plural, one {+ # KOLIKKO} other {+ # KOLIKKOA}}
+278|{count, plural, one {+ # TIMANTTI} other {+ # TIMANTTIA}}
+279|Aja heti
+280|Talliin
+281|{kind} · <span>{rarity}</span>
+282|Ajoneuvo
+283|Maalaus
+284|Titteli
+285|Profiilikehys
+286|Banneri
+287|Ansiomerkki
+288|Palkinto
+289|Tavallinen
+290|Harvinainen
+291|Eeppinen
+292|Legendaarinen
+293|Katso tallissa
+294|Katso profiilissa
+295|Valmis
+296|Ohita kaikki
+297|Luo ensin kuskiprofiili ja anna sille nimi.
+298|Tämä nimi on usealla pelaajalla – käytä kuski-ID:tä.
+299|Pelaajaa ei löytynyt.
+300|Sehän olet sinä itse.
+301|Olette jo kavereita tai pyyntö on lähetetty.
+302|Liikaa avoimia pyyntöjä.
+303|Vain kavereita voi kutsua.
+304|Kutsu on vanhentunut.
+305|Online-profiilisi ei ole kirjautuneena tällä laitteella.
+306|Palvelimella on eri paras aika – aja aika uudelleen ja jaa se sitten.
+307|Tallenne on vioittunut tai liian suuri.
+308|Tämä ei ole juuri nyt saatavilla. Yritä myöhemmin uudelleen.
+309|Ei yhteyttä juuri nyt – yritä uudelleen.
+310|Ei onnistunut.
+311|Yritä uudelleen
+312|Lähetetään…
+313|Varmasti?
+314|Valmis
+315|Auto
+316|1v1
+317|1v1 kavereita vastaan
+318|{rounds, plural, one {# erä} other {# erää}} · ajatte samaan aikaan samassa liikenteessä · se, joka kolaroi ensin, häviää erän · ei poliisia eikä hallinnan menetystä
+319|Kuski-ID:si
+320|Kopioi
+321|Kopioitu ✓
+322|Pelaajan nimi tai kuski-ID
+323|Lisää
+324|Kirjoita pelaajan nimi tai kuski-ID.
+325|Olet estänyt tämän pelaajan.
+326|Olette nyt kavereita!
+327|Pyyntö lähetetty.
+328|Kaverit
+329|– kutsu napauttamalla
+330|Ei vielä kavereita – lisää joku nimellä tai kuski-ID:llä.
+331|{count, plural, one {# 1v1-voitto} other {# 1v1-voittoa}}
+332|Estä
+333|Estä {name}
+334|Poista {name}
+335|Estetyt
+336|estetty
+337|Pelaaja estetty.
+338|Kaveri lisätty.
+339|Kaveri poistettu. Jaetut haamut eivät enää näy kummallekaan.
+340|Pyynnöt
+341|Lähetetyt
+342|Pyyntö saatu {date}
+343|Pyyntö lähetetty {date}
+344|Hyväksy
+345|Hylkää
+346|odottaa vastausta
+347|Peru
+348|Peru pyyntö: {name}
+349|Pyyntö peruttu.
+350|Pyyntö hylätty.
+351|Tätä pyyntöä ei enää ole.
+352|Vertaa
+353|Vertaa: {name}
+354|Vertailu
+355|Sinä vastaan {name}
+356|Sinä
+357|Ero
+358|Lempiauto
+359|Ennätykset pelitiloittain
+360|Aika-ajot reiteittäin
+361|Ajat lasketaan vain, kun reitti-, ajoneuvo- ja sääntöversio ovat samat. Viiva tarkoittaa, ettei aikaa ole vielä ilmoitettu.
+362|Vertailu ei ole mahdollinen.
+363|Haamu
+364|Haamu
+365|Katso haamu: {name}, {world}
+366|Ajon jakoi
+367|Laina-auto
+368|Sama vakioauto molemmille
+369|Aika
+370|{delta} parhaaseen aikaasi
+371|Sinulla ei ole täällä vielä parasta aikaa
+372|Maailma
+373|Reitti
+374|{count, plural, one {# väliportti} other {# väliporttia}}, maali {km} km:n kohdalla
+375|Säännöt
+376|Alussa {start} s, joka portista {bonus} s lisää
+377|Sama lähtöliikenne molemmille, se reagoi ajotapaasi. Ei nitroa, pelastusta eikä ekstroja. Haamu ei voi törmätä sinuun.
+378|Aloita aika-ajo
+379|Jaetut aika-ajot
+380|– vain valitut kaverit näkevät ne
+381|{time} · {count, plural, one {# kaverille} other {# kaverille}}
+382|Peru jako
+383|Poistetaanko?
+384|Haamu poistettu. Kukaan ei voi enää ladata sitä.
+385|Jaa haamu
+386|Sinulla ei ole vielä kavereita. Lisää ensin joku nimellä tai kuski-ID:llä.
+387|Avaa kaverit
+388|Valitut kaverit voivat kilpailla ajoasi vastaan. He näkevät vain ajan ja ajolinjan. Voit perua jaon milloin tahansa; kaverit, joita ei ole valittu, menettävät pääsyn.
+389|Lähetä
+390|Aikaa ei hyväksytty.
+391|Jakaminen ei onnistunut.
+392|{count, plural, one {Jaettu # kaverille.} other {Jaettu # kaverille.}}
+393|Jako peruttu kaikilta kavereilta.
+394|Kutsu 1v1:een
+395|Kutsu {name}
+396|Kutsua ei voitu lähettää.
+397|Odotetaan: {name}…
+398|Kutsu lähetetty. Odotetaan, että {name} hyväksyy sen – pyyntö on voimassa 2 minuuttia.
+399|Revanssia pyydetty. Odotetaan, että {name} hyväksyy sen – pyyntö on voimassa 2 minuuttia.
+400|Ei vastausta – kutsu vanhentui.
+401|{name} kieltäytyi.
+402|Kutsu vanhentunut
+403|Kutsu ei ole enää voimassa. Lähettäjä: {name}.
+404|{name} haastaa sinut
+405|Kutsu avautuu heti, kun olet valmis täällä.
+406|{name} haastaa sinut!
+407|{name} haluaa revanssin!
+408|1v1 · {rounds, plural, one {# erä} other {# erää}}
+409|Hyväksy
+410|Hylkää
+411|Kutsu ei ole enää voimassa.
+412|Yhdistetään: {name}…
+413|Kohta mennään.
+414|Erä {round}/{total}
+415|NYT!
+416|Erävoitto!
+417|Erä hävitty
+418|Seuraava erä alkaa pian…
+419|Ottelu päättyi
+420|Voitat ottelun!
+421|{name} voittaa
+422|1v1-voittoja yhteensä: {count}
+423|Revanssi?
+424|Vaadi revanssia
+425|Ei, tämä riitti
+426|Revanssi ei onnistunut – kutsu kaverilistan kautta.
+427|Ottelu keskeytetty
+428|Ottelu keskeytetty.
+429|Yhteys katkesi – ottelu keskeytettiin, tulosta ei lasketa.
+430|Yhteyttä ei saatu – ottelu keskeytettiin, tulosta ei lasketa.
+431|{name} ei liittynyt – ottelu keskeytettiin.
+432|{name} poistui ottelusta – tulosta ei lasketa.
+433|{name} käyttää eri peliversiota. Ladatkaa molemmat peli uudelleen, niin ottelu onnistuu.
+434|{distance} m · {score} p
+435|Kaikki autot
+436|Kaikki
+437|Omistat
+438|Et omista
+439|Yksi auto 3D:nä
+440|Ruudukko
+441|Lista
+442|Järjestä
+443|Käännä järjestys
+444|Avautumisjärjestys
+445|Hinta
+446|Teho (hv)
+447|Huippunopeus
+448|Nimi
+449|Luokka
+450|Kaikki luokat
+451|Ostettavat autot
+452|Ostettavissa nyt
+454|Erikoistehtävät
+455|Merkki
+456|Kaikki merkit
+457|Auto tai merkki
+458|Etsi autoa tai merkkiä
+459|Suodatin
+460|Suodatus ja järjestys
+461|{count, plural, one {Suodatus ja järjestys, # käytössä} other {Suodatus ja järjestys, # käytössä}}
+462|Suosikit
+463|”{text}”
+464|Nollaa
+465|{count, plural, one {# auto} other {# autoa}}
+466|{count, plural, one {# auto} other {# autoa}} · {filter}
+467|Nollaa suodattimet
+468|Omistat jo kaikki saatavilla olevat ajoneuvot.
+469|Näet ne välilehdellä ”{tab}”.
+470|Näytä kaikki autot
+471|Suosikit ovat aina omia autojasi.
+472|Jos haluat jonkin auton myöhemmin, merkitse se tähdellä unelma-autoksesi.
+473|Sinulla ei ole vielä suosikkeja.
+474|Napauta oman autosi sydäntä, niin auto näkyy täällä ja tallissa aivan ensimmäisenä.
+475|Et vielä omista ostettavissa olevia autoja.
+476|Siirry välilehdelle ”{tab}”.
+477|Näytä autot, joita et omista
+478|Yhtään autoa ei voi ostaa juuri nyt.
+479|Jatka ajamista: kilometrit avaavat uusia autoja, kolikoilla ne ostetaan.
+480|Autoa ei löytynyt.
+481|{filter} – välilehdellä ”{tab}”
+482|Valittu
+483|Vaatii {distance}
+484|Pass-taso {tier}
+485|Tulossa
+486|Erikoistehtävä
+487|Suosikki
+488|Unelma-auto
+489|{n} hv
+490|Matka
+491|Tiukka ohitus
+492|Hiuksenhieno ohitus
+493|Välistä läpi
+494|Pujottelu
+495|Temppuputki
+496|Nitrotemppu
+497|Liittymät
+498|Vastavirtaan 5 km
+499|Auto taas hallinnassa
+500|Aja vähintään 1 km:n mittainen ajo 100 kertaa
+501|ajoa
+502|Ohita 9 liittymää yhdellä ajolla
+503|liittymää
+504|Aja yhteensä 100 km yhdellä ja samalla autolla
+505|Tee 500 tiukkaa tai hiuksenhienoa ohitusta
+506|ohitusta
+507|Aja 25 km yhdellä ajolla
+508|Kerää kaikilla ajoilla yhteensä {points} pistettä
+509|pistettä
+510|Voita OVERDOSE Rivaalit-tilassa (ei ostettavissa)
+511|voitto
+512|Kestä viisi minuuttia yhdellä ajolla Vastavirtaan-tilassa
+513|sekuntia
+514|Ota käyttöön
+515|Käytössä
+516|Osta
+517|Kylläisyys
+518|Kirkkaus
+519|Väriympyrä: sävy ja kylläisyys
+520|Maalaus

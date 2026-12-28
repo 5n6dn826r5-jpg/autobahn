@@ -1,0 +1,260 @@
+1827|Topfart
+1828|Sænkning
+1829|Krængning
+1830|Stabilitet ved vognbaneskift
+1831|Styrerespons
+1832|Greb
+1833|Fart ved vognbaneskift
+1834|Boostets varighed
+1835|Ekstra fart
+1836|Boostkraft
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Hækspoiler
+1841|Hækdiffuser
+1842|Frontlæbe
+1843|Sideskørter
+1844|Motorhjelm
+1845|Widebody
+1846|Diskret
+1847|Sport
+1848|Race
+1849|Performance
+1850|Bred
+1851|Bilens farve
+1852|Blank sort
+1853|Mat sort
+1854|Carbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Undervognslys til
+1859|Forhåndsvisning
+1860|Dag
+1861|Nat
+1862|Tilstand
+1863|Statisk
+1864|Åndende
+1865|Regnbue
+1866|Bølge
+1867|To farver
+1868|Fart
+1869|Pulserende
+1870|Farveskift
+1871|Gløder
+1872|Politiblink
+1873|Natblå
+1875|Rediger farve
+1876|Farve 1
+1877|Farve 2
+1878|For
+1879|Bag
+1880|Neonfarver
+1881|Intensitet
+1882|fra
+1883|Én gang {price} for denne bil, derefter er alle farver og tilstande gratis.
+1884|Undervognslys · mangler {price}
+1885|Køb undervognslys · {price}
+1886|Undervognslys
+1887|Overflade
+1888|Blank
+1889|Klare, skarpe spejlinger
+1890|Mat
+1891|Brede, bløde lysreflekser
+1892|Satin
+1893|Let silkeglans
+1894|Metallic
+1895|Metallisk skær
+1896|Perleeffekt
+1897|Anden farve, skifter med synsvinklen
+1898|Perlefarve
+1899|Perlemætning
+1900|Styrke
+1901|Fabrikslak
+1902|Fabrik · {hex}
+1903|Frit lakvalg låst op for denne bil – alle farver og overflader er gratis.
+1904|Frit lakvalg: én gang {price} for denne bil, derefter er alle farver og overflader gratis. Fabrikslak er altid gratis. Saldo: {balance}
+1905|Frit lakvalg · mangler {price}
+1906|Køb lak · {price}
+1907|Frit lakvalg
+1908|Paslakker
+1909|Speciallakker
+1910|Paslak fra Battle Pass – gratis til alle dine biler.
+1911|Polarhvid perleeffekt
+1912|Karbonsort
+1913|Industrirust
+1914|Kamæleon
+1915|Krom Racing Red
+1916|Neonglød
+1917|Midnight Run
+1918|Kromsølv
+1919|Grafit satin
+1920|Mesterlak
+1921|Farvehjul: fælgfarve
+1922|Standardfælg
+1923|Fælgfarve låst op for denne bil – alle farver er gratis.
+1924|Fælgfarve: én gang {price} for denne bil, derefter er alle farver gratis. Standardfælgen er altid gratis. Saldo: {balance}
+1925|Fælgfarve · mangler {price}
+1926|Køb fælgfarve · {price}
+1927|Fælgfarve
+1928|Boostfarver
+1929|Original
+1930|Farvehjul: boostfarve
+1931|Boostfarve låst op for denne bil – alle farver er gratis. Kun udseende, boostet er lige så kraftigt.
+1932|Boostfarve: én gang {price} for denne bil, derefter er alle farver gratis. Original er altid gratis. Kun udseende, ingen ekstra ydelse. Saldo: {balance}
+1933|Boostfarve · mangler {price}
+1934|Køb boostfarve · {price}
+1935|Boostfarve
+1936|Numre
+1937|Striber
+1938|Former
+1939|Flammer
+1940|Sponsorer
+1941|Tags
+1942|Rivaler
+1943|Tilstand
+1944|Drej
+1945|Placer
+1946|Fortryd
+1947|Gentag
+1948|{index} af {total}
+1949|+ Nyt klistermærke
+1950|Rotation
+1951|Størrelse
+1952|Dupliker
+1953|Flyt frem
+1954|Flyt tilbage
+1955|Træk for at dreje bilen, træk op/ned for at ændre synsvinklen, zoom med to fingre. Vælg ”{place}” for at klistre på.
+1956|Tryk på et lakeret sted for at klistre ”{name}” på.
+1957|Træk i klistermærket for at flytte det, eller tryk et andet sted. Tryk på et klistermærke for at vælge det.
+1958|Vælg et klistermærke ovenfor, eller tryk på et, der allerede sidder på bilen.
+1959|{count, plural, one {Højst # klistermærke pr. bil.} other {Højst # klistermærker pr. bil.}}
+1960|Her kan der ikke sidde klistermærker: Ruder, lygter, dæk og nummerplader er beskyttet.
+1961|Nr. {n}
+1962|Dobbeltstriber
+1963|Sorte dobbeltstriber
+1964|Sidestribe
+1965|Tre striber
+1966|Fartstriber
+1967|Chevrons
+1968|Målflag
+1969|Bikage
+1970|Skydeskive
+1971|Skråstriber
+1972|Hot rod-flammer
+1973|Blå flammer
+1974|Tribal-flammer
+1975|Stål & ild
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|PLADS {place}
+1979|Classic
+1980|Bue
+1981|Neon
+1982|MOTOROLIE TIL VEJ OG BANE
+1983|GREB TIL ENHVER BANE
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Velkommen til Highway Overdose
+1988|Har du lyst til en kort køretime? På et par minutter kender du alle manøvrer, nitro, politi og events – og til sidst er der en belønning.
+1989|Belønning: {coins, plural, one {# mønt} other {# mønter}} + {nitro} nitro
+1990|Start tutorial
+1991|Jeg har spillet før
+1992|Fortsæt tutorial?
+1993|Du nåede sidst til lektion {n}. Vil du fortsætte der?
+1994|Fortsæt
+1995|Lektion {i} / {n}
+1996|Spring over
+1997|Spring lektion over
+1998|Lektion ▸▸
+1999|Tip: {text}
+2000|Spring tutorial over?
+2001|Du kan tage den senere under indstillinger. Du får kun belønningen for hele tutorialen.
+2002|Ja, spring over
+2003|Øv videre
+2004|Crash – intet problem, i tutorialen starter du bare forfra.
+2005|Lige ved og næsten – prøv igen!
+2006|Kør løs
+2007|Point
+2008|Manøvrer
+2009|Nitro
+2010|Udskridning
+2011|På vejen
+2012|Politi
+2013|Events
+2014|Turens slutning
+2015|Kør løs
+2016|Din bil ruller allerede. Swipe én gang over skærmen – så går det løs, og menulinjen forsvinder.
+2017|Så kører vi!
+2018|Styring
+2019|Helt til venstre, så helt til højre
+2020|Din bil følger din finger. Træk den helt til venstre og derefter helt til højre.
+2021|Bare lad fingeren ligge, og skub den til siden – du behøver ikke swipe.
+2022|Flot styret!
+2023|Nødspor
+2024|Kort ind i nødsporet og tilbage
+2025|Til højre er nødsporet – kør kort derind og ud igen. Bliver du der i mere end 3 sekunder, kommer politiet. Rører du autoværnet = crash.
+2026|Træk helt til højre, bliv der kort, og kør tilbage i vognbanen.
+2027|Hurtigt ind og ud igen!
+2028|Point og multiplikator
+2029|Hver manøvre giver point. Klarer du flere inden for 4 sekunder, stiger multiplikatoren op til ×5 (så får du ”{combo}”). Hver kørt meter tæller også.
+2030|Forstået!
+2031|Tæt overhaling
+2032|Tæt forbi – under 90 cm
+2033|Overhal bilen foran dig med mindre end 90 cm afstand.
+2034|Bliv i vognbanen ved siden af, men træk tæt på linjen ind mod bilen.
+2035|Tæt overhaling!
+2036|Hårfint
+2037|Hårfint forbi – under 25 cm
+2038|Nu endnu tættere: under 25 cm – næsten lak mod lak.
+2039|Træk helt hen ved siden af bilen, mens du kører forbi. Vær lidt modig!
+2040|Hårfint!
+2041|Gennem hullet
+2042|Lige midt gennem hullet
+2043|To biler side om side – kør igennem på midten mellem dem.
+2044|Hold dig i den midterste vognbane.
+2045|Gennem hullet!
+2046|Dobbelt vognbaneskift
+2047|To vognbaner i ét træk
+2048|Skift over to vognbaner i ét træk – helt fra venstre til højre eller omvendt.
+2049|Et langt, hurtigt træk med fingeren uden at stoppe.
+2050|Dobbelt vognbaneskift!
+2051|Slalom
+2052|Venstre – højre – venstre, hurtigt
+2053|Venstre, højre, venstre: tre hurtige vognbaneskift i træk.
+2054|Korte, hurtige træk frem og tilbage – alt inden for {sec, plural, one {# sekund} other {# sekunder}}.
+2055|Slalom!
+2056|Overhalet højre om
+2057|Tæt forbi til højre
+2058|Overhal bilen tæt på dens højre side.
+2059|Bliv til højre for bilen, og træk tæt på linjen.
+2060|Overhalet højre om!
+2061|Slipstream
+2062|Tæt bag lastbilen, så ud
+2063|Kør tæt bag lastbilen (under {gap}), og træk så ud.
+2064|Helt tæt på, så ud til siden – før du kører op i den.
+2065|Slipstream!
+2066|Kolonne
+2067|5 biler på 3 sekunder
+2068|Overhal fem biler på 3 sekunder. Kolonnen foran dig er perfekt til det – bliv bare i vognbanen ved siden af.
+2069|Træk ikke ind i kolonnen, men sus bare forbi i vognbanen ved siden af.
+2070|Kolonne!
+2071|Lastbilduel
+2072|Forbi begge lastbiler (frit til venstre)
+2073|To lastbiler overhaler hinanden og blokerer to vognbaner. Kør forbi dem begge.
+2074|Den frie vognbane er helt til venstre.
+2075|Lastbilduel overhalet!
+2076|Vejbisse
+2077|Undvig vejbissen, og kom forbi
+2078|Om lidt trækker nogen hensynsløst ind i din vognbane. Undvig, og kør forbi.
+2079|Hold øje med blinklyset – undvig så straks til den vognbane, bilen kom fra.
+2080|Vejbisse undveget!
+2081|I sidste sekund
+2082|Undvig først ved ”{now}”
+2083|Kør mod den langsomme bil, og skift først vognbane i allersidste øjeblik.
+2084|Vent på ”{now}” – spillet bliver kort langsommere imens.
+2085|Nu!
+2086|I sidste sekund!
+2087|Nitro

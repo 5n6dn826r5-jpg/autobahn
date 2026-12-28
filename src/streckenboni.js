@@ -3,11 +3,12 @@
 // die Wirkung (Tempo, Rettung, XP, Wertung) setzt main.js mit den Werten aus diesem Modul um.
 // Nichts davon wird gespeichert: jede neue Fahrt beginnt leer, alte Rückmeldungen werden über die Runden-ID verworfen.
 import * as THREE from 'three';
-import { STRECKENBONI as SB } from './config.js?v=20261226051401';
-import { Rundenherz } from './rundenherz.js?v=20261226051401';
-import * as acc from './account.js?v=20261226051401';
-import { laneX } from './world.js?v=20261226051401';
-import { mulberry32 } from './events.js?v=20261226051401';
+import { STRECKENBONI as SB } from './config.js?v=20261228050039';
+import { Rundenherz } from './rundenherz.js?v=20261228050039';
+import * as acc from './account.js?v=20261228050039';
+import { laneX } from './world.js?v=20261228050039';
+import { mulberry32 } from './events.js?v=20261228050039';
+import { t } from './i18n.js?v=20261228050039';
 
 const KINDS = ['herz', 'superboost', 'xp', 'diamant'];
 const ICON = {
@@ -93,14 +94,14 @@ export class TrackBonus {
     this.el.supT = this.el.sup.querySelector('b'); this.el.xpT = this.el.xp.querySelector('b');
   }
   get meldet() { return performance.now() < (this.toastBis || 0); }
-  /** Fund kurz benennen; steht gerade eine große Meldung im Bild, erst danach (höchstens 7 s später) */
+  /** Fund kurz benennen; steht gerade eine große Meldung im Bild, erst danach (höchstens 7 s später). text: Funktion, damit auch dann die Sprache stimmt */
   toast(text, color, versuch = 0) {
-    const t = this.el.toast;
+    const e = this.el.toast;
     if (versuch < 28 && this.belegt()) { clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toast(text, color, versuch + 1), 250); return; }
     this.toastBis = performance.now() + 1900;
-    t.textContent = text; t.style.setProperty('--sbc', color || '#fff');
-    t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
-    clearTimeout(this.toastT); this.toastT = setTimeout(() => t.classList.remove('show'), 1800);
+    e.textContent = typeof text === 'function' ? text() : text; e.style.setProperty('--sbc', color || '#fff');
+    e.classList.remove('show'); void e.offsetWidth; e.classList.add('show');
+    clearTimeout(this.toastT); this.toastT = setTimeout(() => e.classList.remove('show'), 1800);
   }
   /** läuft in jedem Simulationsschritt: nur bei einer sichtbaren Änderung (Herz, volle Sekunde) in die Seite schreiben */
   renderHud() {
@@ -110,8 +111,8 @@ export class TrackBonus {
     this.hudBild = bild;
     const e = this.el;
     e.heart.hidden = !heart;
-    e.sup.hidden = !(sup > 0); if (sup > 0) e.supT.textContent = `${sup} s`;
-    e.xp.hidden = !(xp > 0); if (xp > 0) e.xpT.textContent = `${xp} s`;
+    e.sup.hidden = !(sup > 0); if (sup > 0) e.supT.textContent = t('common.unit.seconds', { n: sup });
+    e.xp.hidden = !(xp > 0); if (xp > 0) e.xpT.textContent = t('common.unit.seconds', { n: xp });
     e.hud.classList.toggle('on', this.active && (heart || sup > 0 || xp > 0));
   }
 
@@ -321,16 +322,16 @@ export class TrackBonus {
     if (o.kind === 'herz') {
       if (!this.heart.sammeln()) return;
       for (const x of this.items) if (x.kind === 'herz' && x !== o) x.cancel = true;
-      this.toast(it.label, it.color);
+      this.toast(() => it.label, it.color);
       this.sound.play('record', { gain: 0.5, rate: 1.2 });
     } else if (o.kind === 'superboost') {
       this.superT = it.durationS;
-      this.toast(it.label, it.color);
+      this.toast(() => it.label, it.color);
       this.onSuper && this.onSuper();
     } else if (o.kind === 'xp') {
       if (this.xpT <= 0) this.xpOpen(c.stats);
       this.xpT = it.durationS;
-      this.toast(it.label, it.color);
+      this.toast(() => it.label, it.color);
       this.sound.play('win', { gain: 0.45, rate: 1.4 });          // deutlich anders als der Diamant (Münzklang)
     } else if (o.kind === 'diamant') {
       this.sound.play('coins', { gain: 0.6, rate: 1.4 });
@@ -374,7 +375,7 @@ export class TrackBonus {
     const u = acc.user();
     if (!r || !u || u.id !== user) return;                                // anderes Konto: keine Anzeige
     if (r.ok && r.granted) {
-      if (run === this.runId) { this.runDia = (this.runDia || 0) + 1; this.toast(SB.items.diamant.label, SB.items.diamant.color); d.left = r.left | 0; this.diaOffer(run); }
+      if (run === this.runId) { this.runDia = (this.runDia || 0) + 1; this.toast(() => SB.items.diamant.label, SB.items.diamant.color); d.left = r.left | 0; this.diaOffer(run); }
       this.onDiamond && this.onDiamond(r.diamonds);
     } else if (run === this.runId) d.left = r.left | 0;
   }

@@ -1,0 +1,260 @@
+2088|Trykk på nitro nederst til høyre
+2089|Trykk på nitro nederst til høyre: {sec, plural, one {# sekund} other {# sekunder}} med høyere fart og doble poeng. Her får du 2 flasker gratis. Flere får du i butikken og i dagsbelønningen.
+2090|Den runde knappen med flasken, helt nederst til høyre. Ved siden av er hornet, det er bare for moro skyld.
+2091|Nitro i gang!
+2092|Skrens
+2093|Trykk fort!
+2094|Snart slipper bakenden på bilen! Tiden går saktere. Trykk så fort du kan til sirkelen er full.
+2095|Det går raskest å trykke vekselvis med to fingre.
+2096|For sakte. Bilen snurrer rundt, og i det ekte spillet hadde turen vært over. Én gang til!
+2097|Kontrollen gjenvunnet!
+2098|Fotobokser og havaristbiler
+2099|Unngå havaristen, ta med fotoboksen
+2100|På veiskulderen står det av og til havaristbiler. Ikke kjør på dem! Fotoboksen gir derimot poeng: jo fortere, desto flere (fra {speed}).
+2101|Hold deg i de tre filene, så går det av seg selv.
+2102|Tatt i fotoboks!
+2103|Avkjørsler
+2104|Kjør forbi avkjørselen
+2105|Hver avkjørsel du kjører forbi, gir bonuspoeng. Fra multiplikator ×3 er det en «{bonus}», og da får du dobbelt så mye!
+2106|Avkjørsel!
+2107|Politi
+2108|Hold ut til politiet gir opp
+2109|Kjørt for tett forbi 3× eller vært for lenge på veiskulderen? Da kommer politiet. Hold ut til de gir opp (ellers 30 sekunder, her bare 12), eller få dem til å krasje i trafikken. Under jakten teller poeng dobbelt.
+2110|Kjør tett forbi biler. Da må politiet vike unna («{bonus}») og krasjer kanskje.
+2111|Ristet av politiet!
+2112|Eventer
+2113|Skift fil før veiarbeidet
+2114|Jo flere kilometer du kjører totalt, desto flere eventer låses opp: tunnel, redningskorridor, uvær … Her er et veiarbeid der én fil er stengt.
+2115|Følg med på varselskiltene, og skift fil i tide.
+2116|Veiarbeid klart!
+2117|Krasj
+2118|Inn i autovernet til venstre
+2119|En krasj avslutter turen. Prøv selv: Kjør inn i autovernet til venstre!
+2120|Etter krasjen ser du poengene, myntene og XP-en din til Battle Pass. I opplæringen teller selvsagt ingenting.
+2121|Turen er over!
+2122|Poeng
+2123|XP
+2124|Opplæringen er fullført!
+2125|Du er klar for motorveien.
+2126|I tillegg til Klassisk finnes Mot trafikken (all trafikken kommer mot deg), Tidsløp ({distance} mot klokken) og 1v1 mot vennene dine. Du velger under logoen.
+2127|Din belønning
+2128|Du har allerede fått belønningen.
+2129|Til omvisningen
+2130|Ferdig
+2131|Garasje
+2132|Her velger du bilen din og kjøper nye.
+2133|Tuning og utseende
+2134|Tuning gjør bilen din raskere (motor, nitro …). Under Utseende endrer du bare hvordan den ser ut: lakk, felger, klistremerker, underglow.
+2135|Showroom
+2136|Showroomet er den offentlige førerprofilen din: Velg en av bilene dine her. Andre ser den med lakk, tuning og bilskilt, sammen med førerdataene dine, og kan like den. Hva som er offentlig, bestemmer du i innstillingene under «Konto».
+2137|Bilskilt
+2138|I profilen din (øverst til venstre) lager du ditt eget bilskilt.
+2139|Oppgaver
+2140|Daglige og ukentlige oppgaver gir ekstra mynter.
+2141|Battle Pass
+2142|På hver tur samler du XP og går opp i nivå. Gratisrekken får alle, Premium har ekstra belønninger.
+2143|Toppliste og venner
+2144|Sammenlign deg med andre, finn venner og utfordre dem til 1v1.
+2145|Modus
+2146|Her velger du modus: Klassisk, Mot trafikken, Tidsløp eller 1v1.
+2147|Innstillinger
+2148|Her kan du ta opplæringen på nytt når som helst.
+2149|Avslutt
+2150|Trykk for å gå videre
+2151|Modus
+2152|Rekord
+2153|Bestetid
+2154|Rekord {mode}: {points}
+2155|Bestetid i tidsløp, {track}: {time}
+2156|Bestetid i tidsløp, {track}: ingen ennå
+2157|Åpne butikken
+2158|{count, plural, one {Innboks, # ulest} other {Innboks, # uleste}}
+2159|Bane: {track}, {region}. Velg bane
+2160|Åpne førerprofilen
+2161|Garasje
+2162|Oppgaver
+2163|Pass
+2164|Toppliste
+2165|Rivaler
+2166|Innboks
+2167|Meny
+2168|Innstillinger
+2169|Klassisk
+2170|Vanlig trafikk, politi og eventer
+2171|Mot trafikken
+2172|Alle kommer mot deg. Hvor lenge holder du ut?
+2173|Tidsløp
+2174|5 km, 5 porter: kom i mål før tiden er ute
+2175|1v1 mot venner
+2176|Direkte mot en venn, 3 runder
+2177|{count, plural, one {mynt} other {mynter}}
+2178|{name} (låst)
+2179|Rediger profil
+2180|Velg profilbilde
+2181|Fjern profilbilde
+2182|Spillernavnet ditt
+2183|{count, plural, one {#× klart} other {#× klart}}
+2184|fra {km} km
+2185|Gikk glipp av
+2186|Ikke klart · {done} / {goal}
+2187|Ikke klart · {done} / {goal} km
+2188|{count, plural, one {# mynt ikke mottatt} other {# mynter ikke mottatt}}
+2189|Rekord
+2190|Turer
+2191|Kilometer
+2192|Lengste tur
+2193|Toppfart
+2194|Hårfint
+2195|Ristet av politiet
+2196|Politiet krasjet
+2197|Unna bilen på halen
+2198|Nitro brukt
+2199|Beste multiplikator
+2200|Kjøretid
+2201|Lengste rekke
+2202|Oppgaver fullført
+2203|Biler
+2204|Favorittbil
+2205|Endre bilskiltet?
+2206|For få mynter
+2207|Nåværende bilskilt
+2208|Nytt bilskilt
+2209|Nåværende saldo
+2210|Kostnad for endring
+2211|Gjenstående saldo
+2212|Neste endring
+2213|Du trenger {cost} for å endre bilskiltet.<br>Saldoen din er {balance}.<br>Du mangler {missing}.
+2214|{count, plural, one {Endre for # mynt} other {Endre for # mynter}}
+2215|Noen har allerede dette bilskiltet.
+2216|Noen har allerede dette bilskiltet. Velg et annet.
+2217|Prisen er endret. Ingenting er trukket. Sjekk det nye beløpet.
+2218|Banneret «{name}»
+2219|Rammen «{name}»
+2220|Belønninger fra forrige sesong
+2221|Oppnådd, men ikke hentet. Allerede satt inn: {items}.
+2222|Til Battle Pass
+2223|Battle Pass · Nivå {level}, gitt i etterkant
+2224|{count}× {item}
+2225|{d} d {h} t igjen
+2226|{h} t {m} min igjen
+2227|{m} min igjen
+2228|Showroom
+2229|Opprett en førerprofil først, slik at andre kan se bilen din.
+2230|Still ut bil
+2231|Trykk på en bil i garasjen din. Andre ser den med din lakk og tuning.
+2232|Utstilt
+2233|Lagret, men ikke lastet opp ennå. Det skjer automatisk så snart serveren kan nås igjen.
+2234|Rapporter {name}
+2235|Hvorfor rapporterer du denne spilleren? Vi sjekker alle rapporter.
+2236|Støtende navn
+2237|Støtende bilskilt eller kjøretøy
+2238|Svindel eller juks
+2239|Noe annet
+2240|Valgfritt: Hva nøyaktig? (maks. 300 tegn)
+2241|Blokker spilleren også
+2242|Send rapport
+2243|Du har ingen nettprofil ennå.
+2244|Kan ikke rapportere akkurat nå. Prøv igjen senere.
+2245|Takk for rapporten
+2246|Vi ser på den.
+2247|Vi ser på den. Spilleren er blokkert for deg.
+2248|Blokkerte spillere
+2249|Spiller
+2250|Opphev
+2251|Du har ikke blokkert noen.
+2252|Du ser ikke blokkerte spillere i topplister og showroom, og 1v1-invitasjonene deres vises ikke.
+2253|Ferdig
+2254|Løs inn kode
+2255|Skriv inn gavekoden din for å få eksklusive belønninger.
+2256|Gavekode
+2257|Lim inn
+2258|Lim inn fra utklippstavlen
+2259|Innliming er ikke tillatt. Trykk lenge og velg «Lim inn».
+2260|Løs inn
+2261|Sjekker …
+2262|Konto
+2263|Gjest – ikke sikkerhetskopiert
+2264|Frakoblet – sikkerhetskopieres senere
+2265|Logget inn · sikkerhetskopi venter
+2266|Logget inn · sikkerhetskopiert
+2267|{date} {time}
+2268|aldri
+2269|Siste sikkerhetskopi: <b>{at}</b>
+2270|Siste sikkerhetskopi: <b>{at}</b> · ny fremgang venter
+2271|Highway Overdose-konto
+2272|uten e-post
+2273|Kontoen din
+2274|Logget inn med {provider}
+2275|Logg ut
+2276|Ta kopi nå
+2277|Kopierer …
+2278|Sikkerhetskopiert.
+2279|Ingen forbindelse. Sikkerhetskopien tas automatisk så snart du er på nett.
+2280|Sikkerhetskopieringen mislyktes.
+2281|Logget ut. Det lagrede spillet ditt blir værende på denne enheten.
+2282|Slett konto
+2283|Glemt passord
+2284|Opprett konto
+2285|Logg inn
+2286|Skriv inn e-postadressen din. Du får en lenke der du kan velge et nytt passord.
+2287|Med en konto blir det lagrede spillet ditt sikkerhetskopiert. Du kan ta det med til en ny mobil og mister ingenting hvis du sletter appen.
+2288|Som gjest lagres spillet bare på denne enheten. Hvis appen slettes, er fremgangen borte.
+2289|Logg inn med {provider}
+2290|eller med Highway Overdose-konto
+2291|E-post
+2292|Passord
+2293|Passord (minst 8 tegn)
+2294|Gjenta passordet
+2295|Send lenke
+2296|Send e-post på nytt
+2297|Send på nytt om {seconds} s
+2298|Tilbake til innlogging
+2299|Har du allerede en konto? Logg inn
+2300|Opprett ny konto
+2301|Glemt passordet?
+2302|Skriv inn en gyldig e-postadresse.
+2303|Passordet må ha minst 8 tegn.
+2304|Skriv inn passordet.
+2305|Passordene er ikke like.
+2306|Hvis det finnes en konto med <b>{email}</b>, er en lenke på vei. Sjekk søppelposten også.
+2307|Nesten ferdig: Vi har sendt en e-post til <b>{email}</b>. Trykk på lenken i den, og logg deretter inn her.
+2308|Logget inn. Fra nå av blir spillet ditt sikkerhetskopiert automatisk.
+2309|E-posten er bekreftet. Du er logget inn.
+2310|Slette kontoen?
+2311|Dette sletter innloggingen din, det lagrede spillet i skyen og nettprofilen din (toppliste, venner, showroom). Det kan <b>ikke angres</b>.<br><br>Det lagrede spillet på denne enheten beholdes som gjest.
+2312|SLETT
+2313|Skriv {word} for å bekrefte
+2314|Bekreftelse
+2315|Slett for godt
+2316|Sletter …
+2317|Slettingen mislyktes.
+2318|Kontoen din er slettet.
+2319|Hvilket lagret spill vil du beholde?
+2320|Det ligger ulike lagrede spill på denne enheten og i kontoen din. Det andre blir erstattet. Først lagrer vi en sikkerhetskopi på enheten.
+2321|Denne enheten
+2322|Konto (sky)
+2323|{km} km · {runs, plural, one {# tur} other {# turer}}
+2324|{cars, plural, one {# bil} other {# biler}} · {coins}
+2325|Slå sammen begge
+2326|Biler, deler og rekorder fra begge. Navn og mynter kommer fra kontoen.
+2327|Nytt passord
+2328|Nytt passord (minst 8 tegn)
+2329|Gjenta
+2330|Minst 8 tegn.
+2331|Passordet er endret. Du er logget inn.
+2332|Autobahn
+2333|Tyskland
+2334|Skogsbroer og vindturbiner
+2335|Alpepasset
+2336|Sveits
+2337|Fjellvann og viadukter
+2338|Tokyo Bay
+2339|Japan
+2340|Høybroer i neonlys
+2341|Dyneringen
+2342|Emiratene
+2343|Sandrygger i kveldslys
+2344|Red Canyon
+2345|USA
+2346|Sandstein og stålbroer
+2347|{item}: {detail}

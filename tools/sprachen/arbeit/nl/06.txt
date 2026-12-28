@@ -1,0 +1,260 @@
+1301|{goal}× Controle hersteld
+1302|{n} / {goal} × Combomeester
+1303|{goal}× Combomeester
+1304|Tacho-Tim
+1305|Tim Limoen
+1306|Beginner, maakt vaak fouten – fijn om erin te komen.
+1307|Tacho-temmer
+1308|Dus jij bent de nieuwe? Tot gauw.
+1309|Hopelijk heb je de tijd!
+1310|Haha, voorbij!
+1311|Oef, dat was krap!
+1312|Hé, wacht nou even!
+1313|Zie je mijn achterlichten?
+1314|Oké… jij bent goed.
+1315|Volgende keer misschien, beginneling.
+1316|De Gezinsbak
+1317|Gezinsbak babyblauw
+1318|Rivaal voor de lol, verrassend snel, pakt graag de vluchtstrook.
+1319|Schrik van het gezin
+1320|Mama zei dat ik vandaag hard mag rijden!
+1321|Gordels om, kinderen!
+1322|Aan de kant, gezin komt eraan!
+1323|Oeps! De kinderen slapen!
+1324|We hadden even pauze, oké?
+1325|Wie remt, verliest!
+1326|Oké… jij bent goed. De kinderen zijn onder de indruk.
+1327|Eruit gereden door een gezinsauto. Au.
+1328|Retro-Ralle
+1329|Ralles retro-oranje
+1330|Slalomt de hele tijd en blokkeert daarbij banen.
+1331|Ralle-ruimer
+1332|Vroeger was alles beter – ook de auto’s.
+1333|Oldschool, baby!
+1334|Retro verslaat modern!
+1335|Oeps, mooi geslingerd!
+1336|Mijn carburateur heeft even nodig…
+1337|Links, rechts, links – kun jij dat ook?
+1338|Oké… jij bent goed. Bijna zoals in de jaren 80.
+1339|Klassiekers winnen nu eenmaal.
+1340|De Bumperklever
+1341|Bumperklever matzwart
+1342|Plakt aan je bumper, dringt aan en duwt je richting het verkeer.
+1343|Bumperkleverschrik
+1344|De linkerbaan is mijn baan.
+1345|Maak ruimte of ik maak hem zelf!
+1346|Rechts is vrij, slak!
+1347|Opzij!
+1348|Ik zit je op de hielen…
+1349|Beetje groot licht erbij?
+1350|Oké… jij bent goed. Respect.
+1351|Ik zei toch: opzij!
+1352|Nachtvalk
+1353|Nachtvalk violet
+1354|Race bij nacht. Nachtvalk is iets sneller – alleen met slipstream kom je erbij.
+1355|Valkenjager
+1356|De nacht is van mij.
+1357|Hou je vast aan mijn achterlichten.
+1358|Te langzaam voor de nacht.
+1359|Krap. Maar elegant.
+1360|Gebruik mijn slipstream zolang het kan.
+1361|In het donker ben je niet eens te zien.
+1362|Oké… jij bent goed. De nacht is nu van jou.
+1363|In het donker ben je verloren.
+1364|De Tweeling
+1365|Tweeling turquoise
+1366|Tweeling magenta
+1367|Twee tegenstanders tegelijk: je moet vóór allebei finishen. De een blokkeert, de ander rijdt weg.
+1368|Tweelingbreker
+1369|Wij zijn met z’n tweeën. Jij niet.
+1370|Twee rijden beter dan één!
+1371|Een van ons ligt altijd voor.
+1372|Ho – broer, pas op!
+1373|Mijn broer regelt dit wel.
+1374|Kom er maar langs… als je kunt.
+1375|Oké… jij bent goed. Zelfs tegen ons allebei.
+1376|Twee tegen één – logisch.
+1377|Outlaw
+1378|Outlaw bloedrood
+1379|Brute acceleratie, zwakker op hoge snelheid. De politie zit achter jullie allebei aan.
+1380|Arm der wet
+1381|Regels? Nooit van gehoord.
+1382|Hoor je de sirenes? Die zijn voor ons.
+1383|V8 zegt doei!
+1384|Ha! Bijna!
+1385|Op topsnelheid kom ik adem tekort…
+1386|De politie pakt jou eerst!
+1387|Oké… jij bent goed. Voor een brave burger.
+1388|Outlaws winnen altijd.
+1389|De Professor
+1390|Professor zilver
+1391|Rijdt perfecte lijnen zonder fouten. Alleen te verslaan met goede nitrotiming (je krijgt 3 nitro voor de race).
+1392|Professorbedwinger
+1393|Interessant. Laten we dat eens berekenen.
+1394|De ideale lijn liegt nooit.
+1395|De natuurkunde staat aan mijn kant.
+1396|Nauwkeurig als altijd.
+1397|Een kleine afwijking. Wordt gecorrigeerd.
+1398|Jouw lijn is… inefficiënt.
+1399|Oké… jij bent goed. Dat was niet berekend.
+1400|Zoals voorspeld.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Midden in de race komen er noodweer en een tunnel bij.
+1404|Duiveluitdrijver
+1405|Welkom in de hel.
+1406|Het wordt zo ongezellig.
+1407|Branden zul je!
+1408|Heet, hè?
+1409|De storm staat aan mijn kant.
+1410|Voel je de hitte?
+1411|Oké… jij bent goed. Duivels goed.
+1412|Loop naar de hel.
+1413|OVERDOSE Black
+1414|Race in 3 fases: druk verkeer → politie → noodweer. Je krijgt 3 nitro voor de race.
+1415|OVERDOSE-bedwinger
+1416|Je hebt geen idee waar je aan begint.
+1417|Te langzaam.
+1418|Dat verandert niets.
+1419|Je bent maar een schaduw.
+1420|Oké… jij bent goed. Jij bent nu de Overdose.
+1421|Kom terug als je er klaar voor bent.
+1422|km/h
+1423|Slipstream
+1424|klaar
+1425|uitwijken
+1426|Proefrit: {car} – één rit
+1427|Auto
+1428|Cadeau in je postvak
+1429|Krap langs
+1430|Geen nitro
+1431|Geen nitro meer
+1432|Geen nitro – koop bij in de shop
+1433|Politie!
+1434|Versterking!
+1435|Politie gecrasht!
+1436|Politie geeft op
+1437|Afgeschud!
+1438|Politie uit
+1439|Geflitst · {speed}
+1440|Tweede kans!
+1441|En door!
+1442|{sec, plural, one {{n} seconde} other {{n} seconden}}
+1443|+{count, plural, one {# punt} other {# punten}}
+1444|+{count, plural, one {# munt} other {# munten}}
+1445|Extra leven opgepakt
+1446|Superboost
+1447|Dubbele XP
+1448|+1 diamant
+1449|Leenauto wordt klaargezet…
+1450|Finish!
+1451|De tijd is om
+1452|Ghost: {name}
+1453|Ghost: je besttijd
+1454|Vriend
+1455|De opgeslagen rit is beschadigd.
+1456|Ghost niet geladen: {reason} Je rijdt zonder ghost.
+1457|De ghost wordt niet meer gedeeld.
+1458|De ghost is verwijderd.
+1459|Niet ingelogd op je onlineprofiel.
+1460|De server reageerde te laat.
+1461|Geen onlineprofiel.
+1462|De server heeft geweigerd.
+1463|Geen opname beschikbaar.
+1464|De opname is beschadigd.
+1465|Ghosts zijn nog niet ingesteld op de server.
+1466|In 1v1 kun je niet pauzeren
+1467|Stoppen is opgeven: dan verlies je de race.
+1468|Stoppen is opgeven: dan telt er geen tijd.
+1469|In de tutorial telt niets mee. Je kunt later verdergaan.
+1470|Route
+1471|Modus
+1472|Afstand
+1473|Snelheid
+1474|Tijd
+1475|Punten
+1476|Rivalen
+1477|1v1
+1478|Betrapt!
+1479|Aangehouden!
+1480|Opgegeven
+1481|Rit afgerond
+1482|Ronde gewonnen
+1483|{points, plural, one {# punt} other {# punten}} · {distance}
+1484|Uit
+1485|Wit-zilver
+1486|Paars
+1487|Rood
+1489|Vlammen
+1490|Knallen
+1491|Staart van de file
+1492|Wegwerkzaamheden
+1493|Verloren lading
+1494|Tunnel
+1495|Reddingsstrook
+1496|Zwaar transport
+1497|Noodweer
+1498|Sportwagenkonvooi
+1499|Microslaap
+1500|Nieuw event ontgrendeld: {event}
+1501|STAART VAN DE FILE
+1502|Let op: alarmlichten
+1503|Let op: wegwerkzaamheden
+1504|VERLOREN LADING
+1505|Op de linkerbaan
+1506|Op de middelste baan
+1507|Op de rechterbaan
+1508|Sirene! Vorm een reddingsstrook
+1509|REDDINGSSTROOK
+1510|Maak ruimte – wissel van baan
+1511|Reddingsstrook gevormd!
+1512|ZWAAR TRANSPORT
+1513|Extra breed – passeer links
+1514|Sportwagenkonvooi!
+1515|WEERALARM
+1516|Zware regen – slecht zicht
+1517|Wakker!
+1518|Ogen open!
+1519|Tik om wakker te blijven
+1520|Rit met boost – telt niet mee voor de ranglijst
+1521|1v1-ronde – telt niet mee voor de ranglijst
+1522|Deze rit telt niet mee voor de ranglijst.
+1523|Voor de ranglijst telt alleen je rit tot hier.
+1524|Muntenboost: +{count, plural, one {# munt} other {# munten}}
+1525|Speciale opdracht {car} – ontgrendeld
+1526|Speciale opdracht {car} – voltooid (auto binnenkort beschikbaar)
+1527|Speciale opdracht · {task}
+1528|Meesterschap {car} · Level {level}
+1529|Titel “{title}”
+1530|{name} {tier}
+1531|Prestatie · {goal}
+1532|Shop
+1533|Battle Pass
+1534|Diamanten: shop openen
+1535|{count, plural, one {#{open} diamant{close}} other {#{open} diamanten{close}}}
+1536|Voor diamanten heb je een spelaccount nodig
+1537|Log in om ze te kopen of uit te geven.
+1538|Inloggen
+1539|Log in, zodat de diamanten bij je spelaccount horen.
+1540|Shop niet bereikbaar
+1541|Saldo laden…
+1542|Betaling wordt gecontroleerd ({count}). De diamanten verschijnen na de bevestiging.
+1543|Log in met je spelaccount.
+1544|Geen verbinding met de shop. Er is niets afgeschreven of bijgeschreven.
+1545|De shop geeft geen antwoord. We controleren of het is verwerkt. Er wordt nooit dubbel afgeschreven.
+1546|De shop is nog niet ingesteld op de server.
+1547|Je komt {count, plural, one {# diamant} other {# diamanten}} tekort.
+1548|De prijs of het aanbod is veranderd. Er is niets afgeschreven – controleer het opnieuw.
+1549|Het seizoen is gewisseld of afgelopen. Er is niets afgeschreven.
+1550|Je hebt het laatste level al bereikt.
+1551|Zoveel levels zijn er niet meer over. Er is niets afgeschreven.
+1552|Je Pass-voortgang is nog niet gesynchroniseerd. Er is niets afgeschreven. Wacht even en probeer het opnieuw.
+1553|Aankoop geannuleerd. Er is niets afgeschreven.
+1554|De betaling wordt nog gecontroleerd. Je krijgt de diamanten zodra die is bevestigd.
+1555|Aankopen zijn nog niet beschikbaar.
+1556|Kopen kan alleen in de app uit de App Store of van Google Play.
+1557|Kopen is hier niet mogelijk.
+1558|De store heeft de aankoop niet afgerond.
+1559|Je hebt de Premium Pass al.
+1560|Je rijdersprofiel is online nog niet ingelogd. Er is niets afgeschreven. Start het spel opnieuw met internet en probeer het nog een keer.
+1561|Maak eerst een rijdersprofiel met naam aan. De Premium Pass hoort bij je profiel. Er is niets afgeschreven.

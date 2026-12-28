@@ -1,0 +1,260 @@
+521|14|Felgen|Rims|custom.category.rims: Optik: Bereich Felgen
+522|14|Tönung|Tint|custom.category.tint: Optik, Knopf: dunkle Tönung der Scheiben. Auch als Titel beim Kauf: „Tönung: Limo“
+523|14|Unterboden|Underglow|custom.category.underglow: Optik, Knopf und Schalter: farbiges Licht unter dem Auto (Unterbodenbeleuchtung)
+524|12|Keine|None|custom.tint.none: Tönung der Scheiben: keine
+525|12|Leicht|Light|custom.tint.light: Tönung der Scheiben: schwach
+526|12|Mittel|Medium|custom.tint.medium: Tönung der Scheiben: mittelstark
+527|12|Limo|Limo|custom.tint.limo: Tönung der Scheiben: fast schwarz wie bei einer Limousine (Limo = Stretchlimousine, nicht das Getränk)
+528|12|Aus|Off|custom.underglow.off: Unterbodenbeleuchtung ausgeschaltet
+529|20|Standard|Standard|custom.horn.standard: Optik → Hupe: normale Hupe
+530|22|Retro-Doppelhorn|Retro twin horn|custom.horn.retro: Optik → Hupe: altmodische Zweiklanghupe. Gleich wie pass.extra.horn_retro
+531|22|Werkssirene|Factory siren|custom.horn.factorySiren: Optik → Hupe: Sirene wie in einer Fabrik zum Schichtwechsel. Gleich wie pass.extra.horn_zeche
+532|22|Italo-Fanfare|Italian fanfare|custom.horn.italo: Optik → Hupe: italienische Mehrklangfanfare. Gleich wie pass.extra.horn_italo
+533|22|Schiffshorn|Ship’s horn|custom.horn.ship: Optik → Hupe: tiefes Horn eines Schiffs. Gleich wie pass.extra.horn_schiff
+534|16|Blau|Blue|custom.color.blue: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+535|16|Rot|Red|custom.color.red: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+536|16|Grün|Green|custom.color.green: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+537|16|Gelb|Yellow|custom.color.yellow: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+538|16|Orange|Orange|custom.color.orange: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+539|16|Violett|Violet|custom.color.violet: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+540|16|Lila|Purple|custom.color.purple: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+541|16|Weiß|White|custom.color.white: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+542|16|Schwarz|Black|custom.color.black: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+543|16|Silber|Silver|custom.color.silver: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+544|16|Gold|Gold|custom.color.gold: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+545|16|Bronze|Bronze|custom.color.bronze: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+546|16|Chrom|Chrome|custom.color.chrome: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+547|16|Pink|Pink|custom.color.pink: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+548|16|Cyan|Cyan|custom.color.cyan: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+549|16|Magenta|Magenta|custom.color.magenta: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+550|16|Türkis|Turquoise|custom.color.turquoise: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+551|16|Babyblau|Baby blue|custom.color.babyBlue: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+552|16|Petrol|Petrol blue|custom.color.petrol: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber): dunkles Blaugrün, nicht Benzin
+553|16|Autobahnblau|Autobahn blue|custom.color.autobahnBlue: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber): Blau der deutschen Autobahnschilder
+554|16|Polarweiß|Polar white|custom.color.polarWhite: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+555|16|Nardograu|Nardo gray|custom.color.nardoGrey: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber): bekanntes helles Uni-Grau, „Nardo“ bleibt
+556|16|Neonblau|Neon blue|custom.color.neonBlue: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+557|16|Eisblau|Ice blue|custom.color.iceBlue: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+558|16|Giftgrün|Toxic green|custom.color.toxicGreen: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber): grelles Grün
+559|16|Goldgelb|Golden yellow|custom.color.goldenYellow: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+560|16|Neonrot|Neon red|custom.color.neonRed: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+561|16|Electric Blue|Electric blue|custom.color.electricBlue: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber): leuchtendes Blau, englischer Name [darf gleich bleiben]
+562|16|Lime Green|Lime green|custom.color.limeGreen: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber): grelles Gelbgrün, englischer Name [darf gleich bleiben]
+563|16|Neonpink|Neon pink|custom.color.neonPink: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+564|16|Reinweiß|Pure white|custom.color.pureWhite: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+565|16|Warmweiß|Warm white|custom.color.warmWhite: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber)
+566|16|Racing Red|Racing Red|custom.color.racingRed: Farbname (kleiner Farbknopf mit Namen oder nur vorgelesen; Lack, Felgen, Unterbodenlicht, Boost-Flamme, Aufkleber): Rennrot, englischer Name [darf gleich bleiben]
+567|22|Sprache wählen|Choose language|language.title: Sprachauswahl, Überschrift der Seite
+568|26|Sprache suchen|Search languages|language.search: Sprachauswahl, Text im leeren Suchfeld
+569||Suche leeren|Clear search|language.clear: Sprachauswahl, Kreuz im Suchfeld (Vorleseprogramm)
+570|34|Gerätesprache verwenden|Use device language|language.device: Sprachauswahl, erste Zeile: Spiel folgt der Sprache des Handys
+571|24|Aktuell|Current|language.current: Sprachauswahl, Abschnitt: jetzt benutzte Sprache
+572|34|Passend zu deinem Gerät|Suggested for your device|language.suggested: Sprachauswahl, Abschnitt: weitere auf dem Gerät eingestellte Sprachen
+573|24|Alle Sprachen|All languages|language.all: Sprachauswahl, Abschnitt mit der ganzen Liste
+574||Keine passende Sprache gefunden.|No matching language found.|language.none: Sprachauswahl, Suche ohne Treffer
+575|14|Vorschau|Preview|language.preview: Sprachauswahl unten, vor dem Namen der angetippten Sprache
+576|28|Noch eine Runde?|One more run?|language.sample.again: Beispielsatz in der Vorschau: lockere Frage nach einer Fahrt
+577|16|Übernehmen|Apply|language.apply: Sprachauswahl, roter Knopf: diese Sprache benutzen
+578||Diese Sprache muss erst geladen werden, dafür fehlt gerade die Verbindung. Es bleibt bei {name}.|This language needs to be downloaded first, but there’s no connection right now. The game stays in {name}.|language.missing: Sprachauswahl ohne Internet. name = bisherige Sprache in ihrer eigenen Schreibweise
+579||{wanted} konnte ohne Verbindung nicht geladen werden. Bis dahin läuft das Spiel auf {name}.|{wanted} couldn’t be loaded without a connection. For now, the game runs in {name}.|language.fallback: Meldung beim Start ohne Internet. wanted, name = Sprachnamen in eigener Schreibweise
+580|26|Sprache geändert|Language changed|language.changed: Kurze Meldung nach dem Wechsel, daneben ein Knopf mit Pfeil und dem Namen der vorigen Sprache
+581||Rückgängig: zurück zu {name}|Undo: back to {name}|language.undo: Name dieses Knopfs (Vorleseprogramm). name = vorige Sprache
+582|16|Sprache|Language|language.setting: Einstellungen, Eintrag mit Globus; darunter steht die aktuelle Sprache. Auch im Hinweis beim ersten Start
+583|22|Sprache ändern|Change language|language.change: Hinweis beim ersten Start, zweiter Knopf
+584||Sprache: {name}. Sprache wählen|Language: {name}. Choose language|language.pill: Hauptmenü, Globus-Knopf (Vorleseprogramm). name = aktuelle Sprache
+585|30|Englisch|English|language.name.en: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+586|30|Deutsch|German|language.name.de: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+587|30|Deutsch (Schweiz)|German (Switzerland)|language.name.de-CH: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+588|30|Schweizerdeutsch (Aargau)|Swiss German (Aargau)|language.name.gsw-CH-x-aargau: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+589|30|Französisch|French|language.name.fr: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+590|30|Italienisch|Italian|language.name.it: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+591|30|Spanisch (Spanien)|Spanish (Spain)|language.name.es-ES: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+592|30|Spanisch (Lateinamerika)|Spanish (Latin America)|language.name.es-419: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+593|30|Portugiesisch (Brasilien)|Portuguese (Brazil)|language.name.pt-BR: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+594|30|Portugiesisch (Portugal)|Portuguese (Portugal)|language.name.pt-PT: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+595|30|Niederländisch|Dutch|language.name.nl: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+596|30|Polnisch|Polish|language.name.pl: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+597|30|Türkisch|Turkish|language.name.tr: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+598|30|Russisch|Russian|language.name.ru: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+599|30|Ukrainisch|Ukrainian|language.name.uk: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+600|30|Arabisch|Arabic|language.name.ar: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+601|30|Japanisch|Japanese|language.name.ja: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+602|30|Koreanisch|Korean|language.name.ko: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+603|30|Chinesisch (vereinfacht)|Chinese (Simplified)|language.name.zh-Hans: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+604|30|Chinesisch (traditionell)|Chinese (Traditional)|language.name.zh-Hant: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+605|30|Indonesisch|Indonesian|language.name.id: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+606|30|Thailändisch|Thai|language.name.th: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+607|30|Vietnamesisch|Vietnamese|language.name.vi: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+608|30|Hindi|Hindi|language.name.hi: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+609|30|Malaiisch|Malay|language.name.ms: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+610|30|Schwedisch|Swedish|language.name.sv: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+611|30|Dänisch|Danish|language.name.da: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+612|30|Norwegisch|Norwegian|language.name.nb: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+613|30|Finnisch|Finnish|language.name.fi: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+614|30|Tschechisch|Czech|language.name.cs: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+615|30|Rumänisch|Romanian|language.name.ro: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+616|30|Griechisch|Greek|language.name.el: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+617|30|Ungarisch|Hungarian|language.name.hu: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+618|30|Albanisch|Albanian|language.name.sq: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+619|30|Kroatisch|Croatian|language.name.hr: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+620|30|Serbisch (Lateinschrift)|Serbian (Latin script)|language.name.sr-Latn: Sprachauswahl, Name der Sprache klein unter dem Eigennamen [darf gleich bleiben]
+621|40|Neuer Modus: Zeitrennen|New mode: Time trial|mail.news.timeTrial.title: Postfach, Spielneuigkeit, Titel. Zeitrennen = Fahrt über 5 km gegen die Uhr
+622||5 km gegen die Uhr: Du startest mit {start} s, jedes der vier Tore schenkt {bonus} s. Fahre allein, gegen deine Bestzeit oder gegen die geteilte Fahrt eines Freundes.|5 km against the clock: you start with {start} s, and each of the four gates gives you {bonus} s more. Drive alone, against your best time, or against a run shared by a friend.|mail.news.timeTrial.text: Postfach, Spielneuigkeit, Text. start und bonus = Sekunden; Tore = Zeittore über der Strecke, die man durchfährt; geteilte Fahrt = aufgezeichnete Fahrt, die ein Freund geschickt hat
+623|40|Fünf Strecken|Five routes|mail.news.worlds.title: Postfach, Spielneuigkeit, Titel. Strecke = Welt, in der man fährt
+624||Neben der Autobahn fährst du jetzt über den Alpenpass, durch Tokyo Bay, um den Dünenring und durch den Red Canyon.|Besides the Autobahn, you can now drive over the Alpine Pass, through Tokyo Bay, around the Dune Ring, and through Red Canyon.|mail.news.worlds.text: Postfach, Spielneuigkeit, Text. Namen der Strecken wie in world.*.title
+625|40|105 Erfolge|105 achievements|mail.news.achievements.title: Postfach, Spielneuigkeit, Titel. Erfolge = Auszeichnungen (Achievements)
+626||21 Reihen mit je fünf Stufen. Auf Stufe V gibt es einen Profiltitel. Bisherige Fahrten zählen mit.|21 series with five levels each. Level V comes with a profile title. Your previous runs count too.|mail.news.achievements.text: Postfach, Spielneuigkeit, Text. Reihe = Gruppe zusammengehöriger Erfolge, Stufe I bis V = Schwierigkeitsgrad eines Erfolgs, Profiltitel = Titel unter dem Fahrernamen
+627|40|Windschatten und Baustellen|Slipstream and roadworks|mail.news.slipstream.title: Postfach, Hinweis zum Spiel, Titel. Windschatten = Fahren dicht hinter einem Auto
+628||Bleib {min} bis {max} m hinter einem Auto, bis die blaue Anzeige voll ist, und schere dann in eine freie Spur aus: kurz bis zu {plus} km/h mehr. Baustellen kündigen sich {distance} vorher an.|Stay {min} to {max} m behind a car until the blue gauge is full, then pull out into a free lane: for a short time, you go up to {plus} km/h faster. Roadworks are announced {distance} in advance.|mail.news.slipstream.text: Postfach, Hinweis zum Spiel, Text. min und max = Abstand in Metern, plus = zusätzliches Tempo, distance = z. B. „1.200 m“. Einheiten nie umrechnen
+629|26|Zum Zeitrennen|Go to time trial|mail.action.timeTrial: Postfach, Knopf unter einer Nachricht: öffnet den Modus Zeitrennen
+630|26|Strecke wählen|Choose route|mail.action.worlds: Postfach, Knopf unter einer Nachricht: öffnet die Auswahl der Strecken
+631|26|Erfolge ansehen|View achievements|mail.action.achievements: Postfach, Knopf unter einer Nachricht: öffnet die Liste der Erfolge
+632|16|Aufgaben|Tasks|tasks.title: Überschrift des Menüs mit Tages- und Wochenaufgaben
+633||Aufgaben, Belohnung verfügbar|Tasks, reward available|tasks.dotLabel: Nur vorgelesen: Knopf „Aufgaben“ im Hauptmenü mit rotem Punkt, es gibt etwas abzuholen
+634|14|Heute|Today|tasks.today: Menü „Aufgaben“, Überschrift über den Aufgaben von heute (darunter: „Diese Woche“)
+635|7|Heute|Today|tasks.tile.today: 7-Tage-Übersicht, winziges goldenes Etikett auf der Kachel des heutigen Tages, rechts neben „Tag 3“. Sehr eng: übliche Kurzform erlaubt
+636|18|Diese Woche|This week|tasks.thisWeek: Überschrift über der Wochenaufgabe
+637|8|Tag {n}|Day {n}|tasks.day: Tag der Belohnungsserie, z. B. „Tag 3“ (Kasten „Tagesbelohnung“ und schmale Kacheln der 7-Tage-Übersicht). n = Nummer
+638|14|Woche {n}|Week {n}|tasks.week: Kalenderwoche, für die eine Wochenaufgabe galt, z. B. „Woche 51“ (Verpasst, Postfach)
+639|12|Abholen|Claim|tasks.claim: Goldener Knopf: Belohnung abholen und gutschreiben
+640|14|Abgeholt|Claimed|tasks.claimed: Zustand: Belohnung ist abgeholt
+641||Zählt in Klassisch, Geisterfahrer und 1v1, nicht im Zeitrennen und gegen Rivalen.|Counts in Classic, Wrong way, and 1v1, but not in Time trial or against rivals.|tasks.rules: Fusszeile unter den Aufgaben: in welchen Spielmodi Aufgaben Fortschritt bekommen. „Klassisch“, „Geisterfahrer“, „Zeitrennen“ sind Namen von Spielmodi (wie im Hauptmenü übersetzen)
+642|16|{count, plural, one {Noch # Tag} other {Noch # Tage}}|{count, plural, one {# day left} other {# days left}}|tasks.left.days: Restzeit der Aufgaben neben der Überschrift, ab 2 Tagen
+643|16|{count, plural, other {Noch # Std.}}|{count, plural, one {# h left} other {# h left}}|tasks.left.hours: Restzeit der Aufgaben, Kurzform Stunden
+644|16|Endet bald|Ends soon|tasks.left.soon: Restzeit der Aufgaben: weniger als eine Stunde
+645||{done} / {goal}|{done} / {goal}|tasks.progress.count: Fortschritt einer Aufgabe: geschafft / Ziel [darf gleich bleiben]
+646||{done} / {goal} km|{done} / {goal} km|tasks.progress.km: Fortschritt einer Aufgabe in Kilometern: gefahren / Ziel [darf gleich bleiben]
+647||{a}, {b}|{a}, {b}|tasks.list.comma: Verbindet zwei Teile einer Aufzählung ohne „und“. Nur das Trennzeichen der Sprache anpassen (z. B. „、“ oder „،“) [darf gleich bleiben]
+648|48|Fahre insgesamt {km} km|Drive a total of {km} km|tasks.goal.distance: Text einer Tagesaufgabe (Menü „Aufgaben“, Ergebnis nach der Fahrt, Postfach). km = Kilometer, über mehrere Fahrten zusammen. \u00a0 = geschütztes Leerzeichen
+649|48|Fahre in dieser Woche {km} km|Drive {km} km this week|tasks.goal.distanceWeek: Text der Wochenaufgabe. km = Kilometer. \u00a0 = geschütztes Leerzeichen
+650|48|Fahre {km} km in einer einzigen Fahrt|Drive {km} km in a single run|tasks.goal.distanceOneRun: Text einer Tagesaufgabe (Menü „Aufgaben“, Ergebnis nach der Fahrt, Postfach). km = Kilometer ohne Neustart. \u00a0 = geschütztes Leerzeichen
+651|48|Fahre {km} km im Geisterfahrer-Modus|Drive {km} km in Wrong way mode|tasks.goal.distanceWrongWay: Text einer Tagesaufgabe (Menü „Aufgaben“, Ergebnis nach der Fahrt, Postfach). „Geisterfahrer“ = Spielmodus: entgegen der Fahrtrichtung fahren. \u00a0 = geschütztes Leerzeichen
+652|52|{count, plural, one {Schaffe # knappes oder sehr knappes Manöver} other {Schaffe # knappe oder sehr knappe Manöver}}|{count, plural, one {Get # near miss or razor-close pass} other {Get # near misses or razor-close passes}}|tasks.goal.closePasses: Text einer Tagesaufgabe (Menü „Aufgaben“, Ergebnis nach der Fahrt, Postfach). Mit wenig Abstand an anderen Autos vorbeifahren
+653|48|{count, plural, other {Fahre #-mal haarscharf vorbei}}|{count, plural, one {Get # razor-close pass} other {Get # razor-close passes}}|tasks.goal.veryClosePasses: Text einer Tagesaufgabe (Menü „Aufgaben“, Ergebnis nach der Fahrt, Postfach). „haarscharf“ = mit ganz wenig Abstand; gleiches Wort wie die Einblendung score.action.veryClosePass
+654|48|{count, plural, one {Passiere # Ausfahrt} other {Passiere # Ausfahrten}}|{count, plural, one {Pass # exit} other {Pass # exits}}|tasks.goal.exits: Text einer Tagesaufgabe (Menü „Aufgaben“, Ergebnis nach der Fahrt, Postfach). An so vielen Autobahnausfahrten vorbeifahren
+655|48|{count, plural, other {Erreiche #-mal den Multiplikator ×5}}|{count, plural, one {Reach the ×5 multiplier # time} other {Reach the ×5 multiplier # times}}|tasks.goal.multiplier: Text einer Tagesaufgabe (Menü „Aufgaben“, Ergebnis nach der Fahrt, Postfach). „Multiplikator ×5“ = höchster Punkte-Multiplikator
+656|52|{count, plural, one {Schaffe # Fahrt mit mindestens {km} km} other {Schaffe # Fahrten mit mindestens {km} km}}|{count, plural, one {Finish # run of at least {km} km} other {Finish # runs of at least {km} km each}}|tasks.goal.runs: Text einer Tagesaufgabe (Menü „Aufgaben“, Ergebnis nach der Fahrt, Postfach). count = Anzahl Fahrten, km = Mindeststrecke je Fahrt. \u00a0 = geschütztes Leerzeichen
+657||Aufgabe|Task|tasks.goal.unknown: Ersatz, wenn eine gespeicherte Aufgabe nicht mehr bekannt ist
+658|34|Aufgabenlohn nachgereicht|Missed task rewards credited|tasks.mail.title: Postfach, Betreff: Belohnung für fertige Aufgaben, die nicht abgeholt wurden, ist jetzt gutgeschrieben
+659||{coins, plural, one {Fertig, aber nicht abgeholt ({days}): {tasks}. Die # Münze ist schon gutgeschrieben.} other {Fertig, aber nicht abgeholt ({days}): {tasks}. Die # Münzen sind schon gutgeschrieben.}}|{coins, plural, one {Finished but not claimed ({days}): {tasks}. The # coin has already been credited.} other {Finished but not claimed ({days}): {tasks}. The # coins have already been credited.}}|tasks.mail.text: Postfach, Nachricht. days = Tage, z. B. „22.12., Woche 51“, tasks = Aufgaben mit Betrag, coins = Summe
+660||{task} (+{coins})|{task} (+{coins})|tasks.mail.item: Eine Aufgabe in dieser Nachricht. task = Text der Aufgabe, coins = Betrag in Münzen [darf gleich bleiben]
+661|22|Zu den Aufgaben|Go to tasks|tasks.mail.action: Knopf unter dieser Nachricht: öffnet das Menü „Aufgaben“
+662|12|{count, plural, one {Münze} other {Münzen}}|{count, plural, one {coin} other {coins}}|tasks.reward.coinsUnit: Klein hinter einem Betrag wie „+100“ (Tagesbelohnung). Nur das Wort, passend zur Zahl count
+663|12|{count, plural, other {+ # Nitro}}|{count, plural, one {+ # nitro} other {+ # nitro}}|tasks.reward.andNitro: 7-Tage-Übersicht, klein hinter dem Münzbetrag: zusätzlich so viele Nitro-Kanister
+664|20|{count, plural, one {+# Münze} other {+# Münzen}}|{count, plural, one {+# coin} other {+# coins}}|tasks.toast.coins: Kurze Meldung nach dem Abholen
+665|32|{coins, plural, one {+# Münze · +{nitro} Nitro} other {+# Münzen · +{nitro} Nitro}}|{coins, plural, one {+# coin · +{nitro} nitro} other {+# coins · +{nitro} nitro}}|tasks.toast.coinsNitro: Kurze Meldung nach dem Abholen: Münzen und Nitro
+666|40|Neuer Tag – Anzeige aktualisiert|New day – list updated|tasks.toast.newDay: Kurze Meldung: Um Mitternacht hat der Tag gewechselt, die Liste ist neu
+667|20|Tagesbelohnung|Daily reward|tasks.daily.title: Name der täglichen Belohnung (Überschrift, Kasten, Meldung am Tagesanfang)
+668|12|7 Tage|7 days|tasks.daily.overview: Knopf: öffnet die Übersicht der sieben Tage
+669|20|Tag {from} bis {to}|Days {from} to {to}|tasks.daily.range: Überschrift der 7-Tage-Übersicht, z. B. „Tag 8 bis 14“
+670|20|Tag {n} abholen|Claim day {n}|tasks.daily.claimDay: Goldener Knopf in der 7-Tage-Übersicht: Belohnung des Tages n abholen
+671|22|Heute abgeholt|Claimed today|tasks.daily.claimedToday: Zustand in der 7-Tage-Übersicht: Belohnung von heute ist abgeholt
+672|12|Morgen|Tomorrow|tasks.daily.tomorrow: Der nächste Tag (nicht der Vormittag); dahinter steht die Belohnung von morgen
+673|24|Morgen geht’s weiter|More tomorrow|tasks.daily.tomorrowContinues: Hinweis nach dem Abholen: morgen gibt es die nächste Belohnung
+674|20|{count, plural, other {Morgen in # Std.}}|{count, plural, one {Next in # h} other {Next in # h}}|tasks.daily.nextInHours: 7-Tage-Übersicht, neben der Überschrift: Stunden bis zur nächsten Belohnung (Mitternacht)
+675|24|Gleich geht’s weiter|Next one soon|tasks.daily.nextSoon: Wie zuvor, weniger als eine Stunde
+676||Zurück zu Aufgaben|Back to tasks|tasks.daily.backToTasks: Nur vorgelesen: Zurück-Knopf der 7-Tage-Übersicht
+677|20|Deine Serie|Your streak|tasks.streak.title: 7-Tage-Übersicht: Serie = Tage hintereinander mit abgeholter Belohnung
+678|12|{count, plural, one {# Tag} other {# Tage}}|{count, plural, one {# day} other {# days}}|tasks.streak.days: Länge der Serie, gross unter „Deine Serie“
+679|22|{count, plural, one {# Tag in Serie} other {# Tage in Serie}}|{count, plural, one {#-day streak} other {#-day streak}}|tasks.streak.daysInRow: Meldung am Tagesanfang: so viele Tage hintereinander abgeholt
+680|24|Starte deine Serie|Start your streak|tasks.streak.start: Meldung am Tagesanfang, noch keine Serie
+681|48|Täglich abholen und die Serie halten.|Claim every day to keep your streak.|tasks.streak.keep: 7-Tage-Übersicht, unter der Serienlänge
+682|48|+{percent} % auf deine Münzen|+{percent}% on your coins|tasks.streak.boostActive: 7-Tage-Übersicht, unter der Serienlänge. percent = Zahl; Prozentzeichen so setzen, wie es in der Sprache üblich ist
+683|24|Serienbonus +{percent} %|Streak bonus +{percent}%|tasks.streak.bonus: Zuschlag für volle Wochen in Folge. percent = Zahl; Prozentzeichen so setzen, wie es in der Sprache üblich ist
+684||Verpasst du einen Tag, beginnt die Serie von vorn.|If you miss a day, your streak starts over.|tasks.streak.missWarning: 7-Tage-Übersicht, unter dem Knopf
+685|24|Nächster Höhepunkt|Next highlight|tasks.peak.title: Kasten: nächster Tag der Serie mit besonders hoher Belohnung
+686|26|{coins, plural, one {# Münze + {nitro} Nitro} other {# Münzen + {nitro} Nitro}}|{coins, plural, one {# coin + {nitro} nitro} other {# coins + {nitro} nitro}}|tasks.peak.coinsNitro: Belohnung dieses Tages: Münzen und Nitro
+687||{reward} · {bonus}|{reward} · {bonus}|tasks.peak.withBonus: Belohnung dieses Tages mit höherem Serienbonus. reward = z. B. „660 Münzen“, bonus = „Serienbonus +10 %“ [darf gleich bleiben]
+688||Tag {n}, Abgeholt|Day {n}, claimed|tasks.step.claimed: Nur vorgelesen: Punkt der Wochenleiste, dieser Tag ist abgeholt
+689||Tag {n}, Heute|Day {n}, today|tasks.step.today: Nur vorgelesen: Punkt der Wochenleiste, der heutige Tag
+690|9|TAG {n}|DAY {n}|tasks.popup.day: Meldung am Tagesanfang, sehr grosse Überschrift, GROSSBUCHSTABEN, wo die Schrift das kennt. n = Tag der Serie
+691|12|GESICHERT|SECURED|tasks.popup.secured: Dieselbe Überschrift nach dem Abholen: Belohnung und Serie sind sicher. GROSSBUCHSTABEN, wo die Schrift das kennt
+692|14|Tag {n} von 7|Day {n} of 7|tasks.popup.dayOfSeven: Meldung am Tagesanfang, klein rechts über der Wochenleiste. n = 1 bis 7
+693|60|Bis Mitternacht unter „Aufgaben“ abholbar.|You can claim it under “Tasks” until midnight.|tasks.popup.claimUntilMidnight: Meldung am Tagesanfang: wer jetzt nicht abholt, findet die Belohnung im Menü „Aufgaben“
+694|60|Dein Guthaben wurde aktualisiert.|Your balance has been updated.|tasks.popup.balanceUpdated: Meldung nach dem Abholen
+695|24|Belohnung erhalten|Reward received|tasks.popup.received: Meldung nach dem Abholen, an der Stelle des Knopfs
+696|18|Jetzt abholen|Claim now|tasks.popup.claimNow: Goldener Knopf in der Meldung am Tagesanfang
+697|24|Knapp überholt|Near miss|score.action.closePass: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Mit wenig Abstand überholt
+698|24|Haarscharf|Razor-close|score.action.veryClosePass: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Mit ganz wenig Abstand vorbei
+699|24|Doppelter Spurwechsel|Double lane change|score.action.doubleLaneChange: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Zwei Spuren auf einmal gewechselt
+700|24|Slalom|Slalom|score.action.slalom: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Schnell hintereinander links und rechts gewechselt
+701|24|Durch die Lücke|Through the gap|score.action.throughGap: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Zwischen zwei Autos hindurch
+702|24|Kolonne|Convoy|score.action.convoy: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Fünf Fahrzeuge kurz hintereinander überholt
+703|26|Elefantenrennen überholt|Truck race overtaken|score.action.truckRace: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. „Elefantenrennen“ = zwei Lkw überholen sich sehr langsam und blockieren die Spuren (deutscher Autobahnausdruck, keine Elefanten)
+704|24|Last Second|Last second|score.action.lastSecond: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Im letzten Moment ausgewichen
+705|24|Windschatten|Slipstream|score.action.slipstream: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Im Windschatten eines Autos gefahren
+706|24|Rechts überholt|Overtook on the right|score.action.passedOnRight: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. In Deutschland verboten: auf der rechten Seite überholt
+707|24|Baustelle gemeistert|Roadworks cleared|score.action.roadworks: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Ohne Berührung durch eine Autobahnbaustelle
+708|26|Rettungsgasse gebildet|Emergency corridor formed|score.action.emergencyLane: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Platz für Rettungsfahrzeuge gemacht
+709|24|Wach geblieben|Stayed awake|score.action.stayedAwake: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Bei Müdigkeit (Bild wird dunkel) rechtzeitig getippt
+710|24|Ausfahrt|Exit|score.action.exit: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Autobahnausfahrt erreicht
+711|24|Ausfahrt im Rausch|Adrenaline exit|score.action.exitRush: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Ausfahrt mit hohem Punkte-Multiplikator (ab ×3) erreicht: Geschwindigkeitsrausch, kein Alkohol
+712|24|Combo-Meister|Combo master|score.action.comboMaster: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Höchster Multiplikator erreicht
+713|26|Drängler ausgewichen|Tailgater dodged|score.action.tailgaterDodged: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. „Drängler“ = Auto, das von hinten dicht auffährt
+714|24|Polizei abgehängt|Escaped the police|score.action.policeEscaped: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Verfolgung beendet, Polizei verloren
+715|24|Polizei gecrasht|Police crashed|score.action.policeCrashed: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Polizeiauto hatte einen Unfall
+716|24|Polizei ausgetrickst|Police outsmarted|score.action.policeTricked: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Polizeiauto überlistet
+717|24|Geblitzt|Caught by speed camera|score.action.speedCamera: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Von einem Blitzer (Radarfalle) fotografiert
+718|28|Kontrolle zurückgewonnen|Control regained|score.action.controlRegained: Einblendung nach einem Manöver während der Fahrt und Zeile in der Punkteliste des Ergebnisses. Sehr kurz. Schleuderndes Auto wieder abgefangen
+719|28|{action} {count}×|{action} {count}×|score.popup.repeated: Einblendung, wenn dasselbe Manöver mehrmals kurz hintereinander gelingt. action = Manöver, count = Anzahl, z. B. „Knapp überholt 3×“ [darf gleich bleiben]
+720|10|Nitro|Nitro|score.reason.nitro: Klein unter dem Punkte-Multiplikator: Grund für den höheren Wert, Nitro ist an [darf gleich bleiben]
+721|10|Polizei|Police|score.reason.police: Klein unter dem Punkte-Multiplikator: Grund für den höheren Wert, Verfolgung durch die Polizei
+722|10|Boost|Boost|score.reason.boost: Klein unter dem Punkte-Multiplikator: Grund für den höheren Wert, Start-Multiplikator aus dem Battle Pass [darf gleich bleiben]
+723||Einrichtung|Setup|onboard.progress.label: Einrichtung beim ersten Start: Name des Fortschrittsbalkens (Vorleseprogramm)
+724||Schritt {step} von {total}|Step {step} of {total}|onboard.progress.step: Einrichtung beim ersten Start: Stand des Fortschrittsbalkens (Vorleseprogramm)
+725|13|Profil|Profile|onboard.progress.profile: Einrichtung, Fortschritt oben, Schritt 1 von 3: Name und Bild des Fahrers
+726|13|Kennzeichen|License plate|onboard.progress.plate: Einrichtung, Fortschritt oben, Schritt 2 von 3: Nummernschild aussuchen
+727|13|Fahrerkarte|Driver card|onboard.progress.card: Einrichtung, Fortschritt oben, Schritt 3 von 3: Ausweiskarte des Fahrers prüfen
+728|60|WILLKOMMEN BEI<br><span>HIGHWAY OVERDOSE</span>|WELCOME TO<br><span>HIGHWAY OVERDOSE</span>|onboard.profile.title: Einrichtung, Schritt 1, grosse Überschrift in zwei Zeilen. GROSSBUCHSTABEN, wo die Schrift das kennt. <br><span>HIGHWAY OVERDOSE</span> unverändert lassen (Name des Spiels); steht die Begrüssung in der Sprache hinten, dann <span>HIGHWAY OVERDOSE</span><br>Begrüssung
+729||Leg dein Fahrerprofil an. Das dauert keine Minute.|Create your driver profile. It takes less than a minute.|onboard.profile.text: Einrichtung, Schritt 1, Satz unter der Überschrift
+730|24|Fahrername|Driver name|onboard.name.label: Einrichtung, Schritt 1: Beschriftung des Eingabefelds für den Spielernamen
+731|28|3 bis 16 Zeichen|3 to 16 characters|onboard.name.placeholder: Einrichtung, Schritt 1: Hinweis im leeren Eingabefeld, erlaubte Länge des Namens
+732|26|Dein Auto|Your car|onboard.car.yours: Einrichtung, Schritt 1: kleine Zeile über dem Namen des Autos, wenn der Spieler schon mehrere besitzt
+733|26|Dein erstes Auto|Your first car|onboard.car.first: Einrichtung, Schritt 1: kleine Zeile über dem Namen des Autos beim ersten Start
+734|38|Steht schon in deiner Garage|Already in your garage|onboard.car.inGarage: Einrichtung, Schritt 1: kleine Zeile unter dem Namen des Autos
+735|26|DEIN KENNZEICHEN|YOUR LICENSE PLATE|onboard.plate.title: Einrichtung, Schritt 2, grosse Überschrift: Nummernschild. GROSSBUCHSTABEN, wo die Schrift das kennt
+736||Das erste ist kostenlos. Spätere Änderungen kosten Münzen.|The first one is free. Later changes cost coins.|onboard.plate.text: Einrichtung, Schritt 2, Satz unter der Überschrift. „Das erste“ = das erste Kennzeichen
+737||Deine bisherigen Kennzeichen – welches wird dein persönliches?|Your license plates so far. Which one will be your personal plate?|onboard.plate.choose: Einrichtung, Schritt 2, nur bei älteren Spielständen: Auswahl unter Kennzeichen, die an verschiedenen Autos hingen
+738|18|Profil|Profile|onboard.plate.fromProfile: Einrichtung, Schritt 2: Auswahlknopf für das Kennzeichen, das bisher im Fahrerprofil stand
+739||Profil, {cars}|Profile, {cars}|onboard.plate.fromProfileAndCars: Einrichtung, Schritt 2: Auswahlknopf; dieses Kennzeichen stand im Fahrerprofil und an den Autos cars (Namen mit Komma getrennt)
+740||Jedes Kennzeichen gibt es nur einmal.|Each license plate exists only once.|onboard.plate.unique: Einrichtung, Schritt 2: Hinweis unter der Eingabe. Kein anderer Spieler kann dasselbe haben
+741|26|DEINE FAHRERKARTE|YOUR DRIVER CARD|onboard.card.title: Einrichtung, Schritt 3, grosse Überschrift: Ausweiskarte des Fahrers. GROSSBUCHSTABEN, wo die Schrift das kennt
+742||Alles richtig? Du kannst sie später im Profil ändern.|Everything correct? You can change it later in your profile.|onboard.card.text: Einrichtung, Schritt 3, Satz unter der Überschrift. sie = die Fahrerkarte
+743|16|Ändern|Edit|onboard.card.edit: Einrichtung, Schritt 3, Knopf: zurück zu Schritt 1
+744|16|Losfahren|Start driving|onboard.card.drive: Einrichtung, Schritt 3, roter Hauptknopf: Einrichtung abschliessen
+745|34|WILLKOMMEN, {name}|WELCOME, {name}|onboard.welcome.title: Begrüssung nach der Einrichtung, sehr grosse Schrift. name = Fahrername in Grossbuchstaben. GROSSBUCHSTABEN, wo die Schrift das kennt
+746|40|DEINE REISE BEGINNT JETZT.|YOUR JOURNEY STARTS NOW.|onboard.welcome.text: Begrüssung nach der Einrichtung, Zeile darunter. GROSSBUCHSTABEN, wo die Schrift das kennt
+747|20|Überspringen|Skip|onboard.welcome.skip: Begrüssung nach der Einrichtung: Knopf, der die kurze Animation überspringt
+748||Deine Fahrerkarte|Your driver card|profile.card.label: Name der Fahrerkarte (Vorleseprogramm): Ausweiskarte mit Name, Bild, Kennzeichen
+749|18|DRIVER CARD|DRIVER CARD|profile.card.type: Fahrerkarte, kleiner Aufdruck oben rechts, absichtlich englisch wie auf einem Ausweis. Darf bleiben [darf gleich bleiben]
+750|18|DRIVER ID|DRIVER ID|profile.card.id: Fahrerkarte, kleiner Aufdruck über der Fahrernummer, absichtlich englisch. Darf bleiben [darf gleich bleiben]
+751|16|Fahrer|Driver|profile.card.unnamed: Fahrerkarte: steht anstelle des Namens, solange keiner eingegeben ist
+752||Dein Kennzeichen|Your license plate|profile.card.plate: Fahrerkarte, Bildbeschreibung des gezeichneten Nummernschilds (Vorleseprogramm)
+753|22|<i>MITGLIED SEIT</i>{date}|<i>MEMBER SINCE</i>{date}|profile.card.memberSince: Fahrerkarte unten: kleine Zeile, darunter Monat und Jahr. date = z. B. „DEZEMBER 2026“. <i>…</i> umschliesst die kleine Zeile und steht vor {date}. GROSSBUCHSTABEN, wo die Schrift das kennt
+754|28|<i>GEFAHRENE DISTANZ</i>{n} KM|<i>DISTANCE DRIVEN</i>{n} KM|profile.card.distance: Fahrerkarte unten: kleine Zeile, darunter die gefahrenen Kilometer. n = ganze Zahl. <i>…</i> umschliesst die kleine Zeile und steht vor {n}. GROSSBUCHSTABEN, wo die Schrift das kennt
+755|24|Profilbild|Profile picture|profile.photo.title: Fenster zur Auswahl des Profilbilds, Überschrift
+756||Profilbild wählen|Choose profile picture|profile.photo.choose: Name des runden Knopfs mit dem Profilbild (Vorleseprogramm)
+757|36|Bild aus Galerie wählen|Choose picture from gallery|profile.photo.fromGallery: Profilbild-Fenster, breiter Knopf: eigenes Foto vom Gerät nehmen
+758||Eigene Bilder bleiben privat auf diesem Gerät.|Your own pictures stay private on this device.|profile.photo.private: Profilbild-Fenster, Hinweis: das Foto wird nicht hochgeladen
+759|36|Initialen verwenden|Use initials|profile.photo.useInitials: Profilbild-Fenster, breiter Knopf: Anfangsbuchstaben des Namens statt eines Bilds
+760|28|Ausschnitt wählen|Crop picture|profile.photo.crop: Fenster nach der Fotoauswahl, Überschrift: Bild verschieben und vergrössern
+761|16|Zoom|Zoom|profile.photo.zoom: Fenster „Ausschnitt wählen“: Beschriftung des Schiebereglers [darf gleich bleiben]
+762|16|Übernehmen|Apply|profile.photo.apply: Fenster „Ausschnitt wählen“, Hauptknopf: diesen Bildausschnitt benutzen
+763||Das ist keine Bilddatei.|That’s not an image file.|profile.photo.notImage: Profilbild-Fenster, Fehlermeldung
+764||Das Bild ist zu groß (höchstens 25 MB).|The picture is too large (25 MB maximum).|profile.photo.tooLarge: Profilbild-Fenster, Fehlermeldung. MB = Megabyte
+765||Das Bild ist zu klein.|The picture is too small.|profile.photo.tooSmall: Profilbild-Fenster, Fehlermeldung: zu wenige Bildpunkte
+766||HEIC kann dieser Browser nicht öffnen. Bitte als JPG wählen.|This browser can’t open HEIC. Please choose a JPG.|profile.photo.heic: Profilbild-Fenster, Fehlermeldung. HEIC und JPG = Bildformate, bleiben
+767||Das Bild konnte nicht gelesen werden.|The picture couldn’t be read.|profile.photo.unreadable: Profilbild-Fenster, Fehlermeldung
+768||Schwarzer Rennhelm|Black racing helmet|profile.avatar.helmetBlack: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm)
+769||Weißer Rennhelm|White racing helmet|profile.avatar.helmetWhite: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm)
+770||Roter Rennhelm|Red racing helmet|profile.avatar.helmetRed: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm)
+771||Goldener Rennhelm|Gold racing helmet|profile.avatar.helmetGold: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm)
+772||Rennfahrer|Race car driver|profile.avatar.driver: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm): Figur im Rennanzug
+773||Turbolader|Turbocharger|profile.avatar.turbo: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm): Motorteil
+774||Drehzahlmesser|Tachometer|profile.avatar.revCounter: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm): Instrument im Auto
+775||Sportwagen vorn|Sports car, front|profile.avatar.carFront: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm): Sportwagen von vorn gesehen
+776||Sportwagen hinten|Sports car, rear|profile.avatar.carRear: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm): Sportwagen von hinten gesehen
+777||Zielflagge|Checkered flag|profile.avatar.flag: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm): schwarz-weiss karierte Flagge
+778||Autobahn bei Nacht|Highway at night|profile.avatar.night: Profilbild-Fenster, Bildbeschreibung einer Vorlage (Vorleseprogramm)
+779||Der Name enthält unsichtbare Steuerzeichen.|The name contains invisible control characters.|profile.name.control: Meldung unter dem Namensfeld. Steuerzeichen = unsichtbare Sonderzeichen
+780||Bitte gib einen Spielernamen ein.|Please enter a player name.|profile.name.empty: Meldung unter dem Namensfeld: Feld ist leer

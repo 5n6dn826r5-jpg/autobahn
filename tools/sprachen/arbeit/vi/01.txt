@@ -1,0 +1,260 @@
+0|Sai email hoặc mật khẩu.
+1|Trước tiên hãy nhấn vào liên kết trong email xác nhận.
+2|Email này đã có tài khoản. Hãy đăng nhập.
+3|Mật khẩu quá yếu (ít nhất 8 ký tự, không quá đơn giản).
+4|Quá nhiều lần thử. Vui lòng thử lại sau vài phút.
+5|Địa chỉ email này không hợp lệ.
+6|Hiện không thể đăng ký.
+7|Mật khẩu mới phải khác mật khẩu cũ.
+8|Không thành công. Vui lòng thử lại sau.
+9|Không có kết nối internet.
+10|Liên kết đã hết hạn. Vui lòng yêu cầu lại bằng “Quên mật khẩu”.
+11|Liên kết đã hết hạn hoặc đã được dùng.
+12|Đăng nhập không thành công.
+13|Bạn đang đăng nhập bằng một tài khoản khác. Hãy đăng xuất tài khoản đó trước rồi mở lại liên kết.
+14|Hiện không thể xóa tài khoản. Vui lòng thử lại sau.
+15|Nếu địa chỉ này chưa được xác nhận, một email mới đang được gửi đi. Hãy xem cả thư mục spam.
+16|Email trước vừa mới được gửi. Vui lòng đợi một chút.
+17|Chưa có tên
+18|Mã này không hợp lệ. Hãy kiểm tra lại.
+19|Mã này đã được đổi rồi.
+20|Rất tiếc, mã này đã hết hạn.
+21|Mã này không còn dùng được nữa.
+22|Bạn đã sở hữu chiếc xe này.
+23|Quá nhiều lần nhập sai. Vui lòng đợi một chút.
+24|Không thể xác minh hồ sơ tay đua của bạn.
+25|Bạn cần có kết nối internet để đổi mã.
+26|Không thể kết nối với máy chủ. Hãy thử lại sau.
+27|Mã này chứa kim cương. Kim cương gắn với tài khoản game của bạn: hãy đăng nhập rồi đổi mã. Mã vẫn còn hiệu lực.
+28|Máy chủ chưa thiết lập mã quà tặng.
+29|Sao lưu hằng ngày
+30|trước khi đồng bộ
+31|trước bản cập nhật
+32|không có ngày
+33|{backup} · {driver}
+34|{km} km · {runs, plural, other {# lượt chạy}} · {cars, plural, other {# xe}} · {coins, plural, other {# xu}}
+35|Tải bản sao lưu
+36|Chọn tiến trình bạn muốn chơi tiếp. Tiến trình hiện tại vẫn được giữ làm bản sao lưu.
+37|Trên thiết bị này không có bản sao lưu nào đọc được.
+38|Không thể tải bản sao lưu này. Không có gì bị thay đổi.
+39|Thật sự bắt đầu lại?
+40|Bạn sẽ bắt đầu mà không có xe, xu và kỷ lục nào. Bản sao tiến trình cũ vẫn nằm trên thiết bị này.
+41|Bắt đầu lại
+42|Không thành công: bộ nhớ thiết bị đã đầy hoặc bị khóa.
+43|Không thể lưu dữ liệu
+44|Trình duyệt không cho game lưu dữ liệu. Bạn vẫn lái được, nhưng đóng game là mất hết. Hãy cho phép dữ liệu trang web cho trang này hoặc thoát chế độ riêng tư.
+45|Đã hiểu
+46|Có cửa sổ thứ hai đang mở
+47|Game đang chạy ở một cửa sổ khác với hồ sơ khác. Để không ghi đè dữ liệu, cửa sổ này không lưu nữa.
+48|Tải lại
+49|Đã khôi phục tiến trình
+50|Tiến trình gần nhất của bạn bị hỏng. Bạn đang chơi bằng bản sao lưu ngày <b>{time}</b>. Những gì bạn chạy hoặc mua sau đó đã bị thiếu. Chúng tôi vẫn giữ lại tệp bị hỏng.
+51|Chọn bản sao lưu khác
+52|Chơi tiếp
+53|Không đọc được tiến trình
+54|Tiến trình của bạn trên thiết bị này bị hỏng. Chúng tôi chưa ghi đè gì cả. Game sẽ không lưu cho đến khi bạn quyết định.
+55|Tải bản sao lưu ({count})
+56|Đăng nhập tài khoản
+57|Tiến trình
+58|Cửa sổ này không lưu
+59|Không đọc được, game không lưu
+60|Đã tải bản sao lưu ngày {time}
+61|Quãng đường
+62|Kỹ năng
+63|Bộ sưu tập
+64|Thợ săn kilômét
+65|Tổng cộng {km} km
+66|Bền bỉ
+67|{km} km trong một lượt
+68|Vào vạch xuất phát
+69|{count, plural, other {# lượt chạy}}
+70|Ngã rẽ
+71|{count, plural, other {Đi qua # lối ra}}
+72|Ngược dòng
+73|{km} km chạy ngược chiều
+74|Chuẩn từng milimét
+75|{count, plural, other {# lần vượt siêu sát}}
+76|Sức hút gió
+77|{count, plural, other {# lần bứt tốc nhờ núp gió}}
+78|Cao thủ công trường
+79|{count, plural, other {# công trường không va chạm}}
+80|Làn tốc độ
+81|{count, plural, other {# điểm trong một lượt}}
+82|Bách phát bách trúng
+83|{count, plural, other {# cổng trong Đua thời gian}}
+84|Chuẩn từng giây
+85|{count, plural, other {Về đích # lần Đua thời gian}}
+86|Phong độ đỉnh cao
+87|{count, plural, other {# lần phá kỷ lục thời gian}}
+88|Bộ sưu tập của tôi
+89|{count, plural, other {Sở hữu # xe}}
+90|Đa năng
+91|{count, plural, other {Đã lái # xe khác nhau}}
+92|Xe yêu thích
+93|{km} km với một chiếc xe
+94|Kiệt tác
+95|{count, plural, other {# xe đạt cấp 10}}
+96|Vua giữ chuỗi
+97|{count, plural, other {# ngày liên tiếp}}
+98|Không bỏ cuộc
+99|{count, plural, other {Đã nhận # nhiệm vụ ngày}}
+100|Nhà thám hiểm
+101|{count, plural, other {5 km trên # cung đường}}
+102|Theo dấu
+103|{count, plural, other {Hoàn tất # cuộc đua bóng ma}}
+104|Song đấu
+105|{count, plural, other {Hoàn tất # trận 1v1}}
+106|{count, plural, other {Thành tựu: {list}}}
+107|{name} {tier}
+108|{name} {tier} (danh hiệu)
+109|Mét đầu tiên
+110|Chuyên nghiệp
+111|Huy hiệu “{name}”
+112|Danh hiệu “{title}”
+113|Khung hồ sơ “Thép”
+114|Khung hồ sơ “Vàng bậc thầy”
+115|Banner “Apex”
+116|Sơn “Than chì satin”
+117|Sơn bậc thầy độc quyền
+118|Thông thạo {car}: cấp {level} · {reward}
+119|Tay lái {car}
+120|Chuyên gia {car}
+121|Battle Pass
+122|Thông thạo
+123|Thành tựu
+124|OK
+125|Tiếp
+126|Quay lại
+127|Đóng
+128|Hủy
+129|Xác nhận
+130|Lưu
+131|Xóa
+132|Để sau
+133|Thử lại
+134|Có
+135|Không
+136|Miễn phí
+137|Đã khóa
+138|Đã sở hữu
+139|Đang tải…
+140|Thông báo
+141|Hiện không có kết nối.
+142|Không thành công. Hãy thử lại sau.
+143|Xu
+144|Kim cương
+145|Nitro
+146|{count, plural, other {# xu}}
+147|{count, plural, other {# kim cương}}
+148|{count, plural, other {# nitro}}
+149|{n} XP
+150|{count, plural, other {# điểm}}
+151|{n} đ
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, other {# ngày}}
+157|{count, plural, other {# giờ}}
+158|{count, plural, other {# phút}}
+159|{count, plural, other {# giây}}
+160|{d, plural, other {# ngày}} {h} giờ
+161|{h} giờ {m} phút
+162|Tiêu chuẩn
+163|Hiếm
+164|Sử thi
+165|Huyền thoại
+166|Nhựa đường
+167|Hộ lan
+168|Dải phân cách
+169|Lái đêm
+170|Đèn cảnh sát
+171|Làn cứu hộ
+172|Hệ số nhân
+173|Tầm nhìn đường hầm
+174|Carbon Red
+175|Đấu sĩ
+176|Phantom
+177|Thợ săn sự kiện
+178|Overdose
+179|Vạch đỏ
+180|Nhà vô địch
+181|Midnight
+182|Mũi tên bạc
+183|Thành phố về đêm
+184|Trăng tròn trên phố
+185|Ánh lửa
+186|Apex
+187|Đơn giản
+188|Viền bạc
+189|Chrome
+190|Đèn cảnh báo
+191|Còi hụ
+192|Racing Red
+193|Sọc đôi
+194|Bụi nước
+195|Bạch kim
+196|Vương miện
+197|Code Black
+198|Ánh đèn lồng
+199|Midnight Run
+200|Than hồng
+201|Cơn sốt vàng
+202|Thép
+203|Vàng bậc thầy
+204|Có từ đầu
+205|Tổng cộng {km} km
+206|Kỷ lục {points}
+207|Cắt đuôi cảnh sát {count}×
+208|Kỷ lục hệ số nhân ×{n}
+209|{count, plural, other {# trận thắng 1v1}}
+210|{count, plural, other {Hoàn thành # sự kiện}}
+211|Mở làn cứu hộ {count}×
+212|Vượt qua giông bão {count}×
+213|Chỉ có qua mã quà tặng
+214|Battle Pass mùa {n}
+215|Thông thạo cấp {n} với một xe
+216|Kết quả lượt chạy
+217|Điểm
+218|Tổng điểm
+219|Quãng đường
+220|Kỷ lục
+221|Kỷ lục mới
+222|Bảng xếp hạng
+223|Trước khi được cứu
+224|Bảng xếp hạng tính lượt chạy đến lúc được cứu ở {distance}. Điểm sau đó chỉ tính vào kết quả lượt chạy.
+225|Phần thưởng
+226|{count, plural, other {Kim cương}}
+227|Nhiệm vụ
+228|Nhân đôi xu
+229|Video
+230|Đã nhân đôi xu
+231|Lỗi video – thử lại
+232|Nhân đôi nhờ video
+233|Chi tiết lượt chạy
+234|Đóng chi tiết lượt chạy
+235|Trở lại đường đua?
+236|Chạy tiếp với {points, plural, other {# điểm}}. {note}
+237|Dùng mạng phụ
+238|Nếu kết thúc, bạn sẽ mất mạng phụ.
+239|Chạy tiếp?
+240|Xem hết một video quảng cáo để chạy tiếp với <strong>{points, plural, other {# điểm}}</strong>.
+241|Xem quảng cáo và chạy tiếp
+242|QUẢNG CÁO
+243|Xem video & chạy tiếp
+244|Không có thưởng, lượt chạy vẫn được tính
+245|Kết thúc lượt chạy
+246|HÀNG ĐÃ ĐẾN
+247|{count, plural, other {NHẬN ĐƯỢC # PHẦN THƯỞNG}}
+248|NHẤN ĐỂ LẬT THẺ
+249|ĐÃ LẬT {done}/{total}
+250|Lật tất cả
+251|Lật phần thưởng {n}
+252|Bỏ qua
+253|Tiêu chuẩn
+254|Thể thao
+255|Tinh anh
+256|Huyền thoại
+257|XE
+258|XE MỚI
+259|XU

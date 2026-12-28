@@ -1,0 +1,22 @@
+4|Terlalu banyak percobaan. Coba lagi dalam beberapa menit.
+66|Daya tahan
+117|Cat Master eksklusif
+173|Tunnel vision
+440|Kisi
+635|Hr ini
+685|Hadiah besar berikutnya
+1004|{count, plural, other {# perjalanan}}, masing-masing {min, plural, other {# pintu keluar}}
+1115|Wilayah
+1237|DIKALAHKAN
+1262|Jarak: <b>{distance}</b> · rival sedikit lebih kuat dari kali pertama
+1363|Dalam gelap, kamu tak berkutik.
+1513|Terlalu lebar – salip dari kiri
+1751|Lalu lintas dan lingkungan
+1812|Catatan waktu di gate tidak ada.
+1815|Catatan waktu di gate tidak cocok dengan jam.
+1816|Catatan waktu di gate tidak cocok dengan perjalanan.
+2153|Tercepat
+2192|Perjalanan terjauh
+2200|Waktu mengemudi
+2276|Cadangkan sekarang
+2361|tgl {date}

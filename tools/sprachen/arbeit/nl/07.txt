@@ -1,0 +1,260 @@
+1562|De Premium Pass is nu niet in de shop.
+1563|De aankoop kon nog niet worden bevestigd. Bij de volgende start wordt hij opnieuw gecontroleerd.
+1564|Dat is niet gelukt. Er is niets afgeschreven.
+1565|Diamanten ruilen
+1566|Webshop
+1567|Store
+1568|Boost
+1569|Eén voorraad voor al je auto’s
+1570|Seizoen {no}
+1571|Gratis
+1572|Gratis: {coins, plural, one {# munt} other {# munten}} + {nitro} nitro
+1573|Video bekijken · vandaag nog {left}×
+1574|Voor vandaag op – morgen weer
+1575|Dubbele Battle Pass-XP
+1576|Actief voor je volgende rit
+1577|Voor de volgende rit · vandaag nog {left}×
+1578|Dagelijks geluksrad
+1579|Win munten, nitro of een XP-boost
+1580|Vandaag al gedraaid – morgen weer
+1581|+{coins, plural, one {# munt} other {# munten}} en {nitro} nitro ontvangen.
+1582|Dubbele Battle Pass-XP actief voor je volgende rit.
+1583|Video speelt af…
+1584|Geen video beschikbaar of afgebroken – je hebt niets gekregen. Probeer het zo nog een keer.
+1585|Geen video beschikbaar of afgebroken. Probeer het zo nog een keer.
+1586|Geluksrad
+1587|1× per dag draaien – na een korte video.
+1588|Vandaag al gedraaid – morgen weer.
+1589|Draaien · Video
+1590|Het rad draait…
+1591|Gewonnen: <b>{prize}</b>
+1592|Gewonnen: <b>{prize}</b> – activeer hem in de Battle Pass bij Boosts.
+1593|XP-boost (3 ritten)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Ruilen voor munten
+1597|Er zijn nu geen ruilaanbiedingen.
+1598|Ruil kiezen
+1599|{coins, plural, one {# munt} other {# munten}} voor {diamonds, plural, one {# diamant} other {# diamanten}}
+1600|{coins, plural, one {# munt} other {# munten}} voor {diamonds, plural, one {# diamant} other {# diamanten}} – te weinig diamanten
+1601|{percent}% meer munten per diamant
+1602|Je betaalt met diamanten van je saldo – geen echt geld, terugruilen kan niet.
+1603|Wordt betaald van je saldo. Terugruilen kan niet.
+1604|{count, plural, one {# diamant} other {# diamanten}} ruilen
+1605|{count, plural, one {# munt} other {# munten}} bijgeschreven.
+1606|Je krijgt
+1607|Kosten
+1608|Je saldo
+1609|Diamanten daarna
+1610|Munten daarna
+1611|Seizoen
+1612|<b>Je komt {count, plural, one {#{open} diamant{close}} other {#{open} diamanten{close}}} tekort.</b>
+1613|Naar de diamantpakketten
+1614|Wordt verwerkt…
+1615|Nieuw voorbeeld nodig
+1616|{count, plural, one {# diamant} other {# diamanten}} uitgeven
+1617|Er zijn nu geen diamantpakketten.
+1618|Pakketten
+1619|Diamantpakket {name}, {count, plural, one {# diamant} other {# diamanten}}, {price} – {status}
+1620|Prijs niet beschikbaar
+1621|Nog niet beschikbaar
+1622|Niet beschikbaar
+1623|Kopen in de webshop
+1624|Kopen
+1625|Prijs laden…
+1626|Pakket {name}
+1627|Pakket {name} · {unit} per 100
+1628|Pakket {name} · beste stuksprijs
+1629|Pakket {name} · {unit} per 100 · beste stuksprijs
+1630|Aankoop met echt geld in de webshop op highwayoverdose.com. De diamanten verschijnen daarna automatisch in het spel.
+1631|Aankoop met echt geld via je store. De prijs die daar staat, geldt.
+1632|Diamanten vervallen niet, ook niet bij een nieuw seizoen. Geen uitbetaling, terugruilen kan niet, geen handel tussen spelers.
+1633|Diamantpakket
+1634|Rijder
+1635|Gast
+1636|Totaalprijs
+1637|Aankoop met echt geld
+1638|Aankoop met echt geld · {price}
+1639|De aankoop loopt via de webshop. Log daar in met hetzelfde spelaccount.
+1640|De store toont je de definitieve prijs en vraagt om je bevestiging.
+1641|Webshop openen
+1642|Verder naar de store
+1643|Webshop geopend. Na de aankoop verschijnen de diamanten hier.
+1644|{count, plural, one {# diamant} other {# diamanten}} bijgeschreven.
+1645|Testmodus
+1646|Er wordt geen echt geld afgeschreven.
+1647|Levels overslaan
+1648|Met diamanten · vanaf {n}
+1649|Er loopt nu geen seizoen. Je kunt geen levels kopen.
+1650|Je hebt het laatste level bereikt.
+1651|Tot het einde
+1652|{count, plural, one {# level} other {# levels}}
+1653|Level {from} naar {to}
+1654|Level {from} naar {to} · per level {percent}% goedkoper
+1655|Je bent op level {level} van {tiers}. Levels ontgrendelen de beloningen, die je daarna zoals altijd ophaalt. Premium-beloningen krijg je alleen met de Premium Pass – die ontgrendel je niet door levels te kopen.
+1656|Deze beloningen kun je dan ophalen:
+1657|Deze beloningen kun je dan ophalen (Premium alleen met Premium Pass):
+1658|Level
+1659|Gratis
+1660|Premium
+1661|Huidig level
+1662|Nieuw level
+1663|Je voortgang binnen het level blijft behouden. Je rijderslevel en de ranglijst veranderen niet.
+1664|Level {level} bereikt. Haal je beloningen op in de Battle Pass.
+1665|Premium Pass
+1666|Al ontgrendeld
+1667|Dit seizoen
+1668|Premium ontgrendelen
+1669|Ontgrendelt het Premium-deel van dit seizoen, ook voor levels die je al hebt bereikt. Geldt alleen voor het lopende seizoen.
+1670|Premium Pass ontgrendeld. Haal je Premium-beloningen op in de Battle Pass.
+1671|Banner “{name}”
+1672|Banner
+1673|Kader “{name}”
+1674|Kader
+1675|Beloning
+1676|{coins, plural, one {# munt} other {# munten}} ontvangen uit de shop.
+1677|{tiers, plural, one {# Battle Pass-level} other {# Battle Pass-levels}} ontvangen uit de shop.
+1678|{coins, plural, one {# munt} other {# munten}} en {tiers, plural, one {# Battle Pass-level} other {# Battle Pass-levels}} ontvangen uit de shop.
+1679|Flessen kiezen
+1680|{count, plural, one {# fles} other {# flessen}}
+1681|+{count, plural, one {# fles} other {# flessen}}
+1682|{count, plural, one {# munt} other {# munten}} per stuk
+1683|{count, plural, one {# fles} other {# flessen}} nitro voor {price, plural, one {# munt} other {# munten}}, {each, plural, one {# munt} other {# munten}} per stuk
+1684|{percent}% korting
+1685|Dubbele punten
+1686|{n}× zoveel punten
+1687|Zolang nitro actief is, tellen je punten dubbel. De flessen gelden voor al je auto’s.
+1688|Zolang nitro actief is, tellen je punten ×{n}. De flessen gelden voor al je auto’s.
+1689|Nitro kopen
+1690|Kopen voor {price}
+1691|+{count, plural, one {# nitrofles} other {# nitroflessen}}
+1692|Niet genoeg ruimte
+1693|In je voorraad passen maximaal {max} flessen. Je hebt er al {have}. Het hele pakket past er niet bij – daarom is kopen geblokkeerd.
+1694|In je voorraad passen maximaal {max} flessen. Je hebt er al {have}, dus er {free, plural, one {past nog maar # bij} other {passen nog maar # bij}}. Het hele pakket past er niet bij – daarom is kopen geblokkeerd.
+1695|Te weinig munten
+1696|Kosten: {cost, plural, one {# munt} other {# munten}}. Je komt <b>{missing, plural, one {# munt} other {# munten}}</b> tekort. Je kunt diamanten ruilen voor munten – er gebeurt niets automatisch.
+1697|Prijs
+1698|Saldo
+1699|Daarna
+1700|Nog nodig
+1701|Kopen
+1702|{action} · {price}
+1703|Niet gekocht
+1704|Je hebt niet genoeg munten meer. Er is niets afgeschreven.
+1705|Dit heb je al. Er is niets afgeschreven.
+1706|Je spelstand kan nu niet worden opgeslagen. Er is niets afgeschreven.
+1707|Kopen is nu niet mogelijk. Er is niets afgeschreven.
+1708|De prijs is veranderd. Er is niets afgeschreven. Controleer het nieuwe bedrag.
+1709|Nieuwe prijzen
+1710|Er is een nieuwe versie van het spel met andere prijzen. Er is niets afgeschreven. Laad het spel opnieuw.
+1711|Er zijn nieuwe prijzen. Laad het spel opnieuw.
+1712|Opnieuw laden
+1713|Munten: {n}
+1714|Munten: {n}. Ruilen voor munten
+1715|Diamanten: {n}
+1716|Diamanten: {n}. Diamanten kopen
+1717|Nitroflessen: {n}
+1718|Nitroflessen: {n}. Nitro kopen
+1719|niet beschikbaar
+1720|{n} mln.
+1721|{n} mld.
+1722|Spel wordt geladen
+1723|Rijtip · Sleep naar links of rechts om van baan te wisselen.
+1724|Rijtip · Blijf achter een auto tot de blauwe meter vol is en wijk dan uit: slipstream.
+1725|Rijtip · Wegwerkzaamheden worden {distance} van tevoren aangekondigd. Wissel op tijd naar een open baan.
+1726|Rijtip · In de tijdrit geeft elk van de vier poorten 14 seconden extra.
+1727|Rijtip · Krappe inhaalacties leveren extra punten op, contact kost je je multiplier.
+1728|Sleep om weg te rijden
+1729|Pauze
+1730|Doorrijden
+1731|Rit stoppen
+1732|Als je stopt, telt de rit mee: je houdt je punten, kilometers en munten.
+1733|Geluid
+1734|Motor
+1735|Muziek
+1736|Trillen
+1737|Politie
+1738|Controle kwijt
+1739|Tik snel!
+1740|Controle hersteld
+1741|Toeteren
+1742|Nitro gebruiken
+1743|Vluchtstrook
+1744|Crash
+1745|Versie {version}
+1746|Motor en uitlaat
+1747|Turbo en mechaniek
+1748|Wind en weg
+1749|Nitro en superboost
+1750|Uitlaatknallen
+1751|Verkeer en omgeving
+1752|Menu en meldingen
+1753|Rivaal
+1754|Introductie
+1755|Menutour
+1757|Installatie
+1758|Beloning
+1759|Levering
+1760|Rijdersprofiel instellen
+1763|Nieuw ontgrendeld
+1766|Meldkamer
+1767|Menu
+1768|{time}
+1769|FINISH
+1770|POORT {gate}  +{bonus} S
+1771|Resttijd
+1772|Volgende poort
+1773|Finish
+1774|{n} M
+1775|{km} / {total} KM
+1776|Poort {gate} / {total}
+1777|Poort {gate}  +{bonus} s
+1778|Sector {time}
+1779|{delta} t.o.v. besttijd
+1780|{world} / Tijdrit
+1781|Finish
+1782|De tijd is om
+1783|Crash
+1784|Opgegeven
+1785|Te lang op de vluchtstrook
+1786|Niet gefinisht
+1787|{from} – {to} km
+1788|{from} – {to} km · Finish
+1789|Sectoren
+1790|Nieuwe besttijd · {delta}
+1791|Eerste besttijd op deze route
+1792|{delta} t.o.v. besttijd {time}
+1793|Besttijd {time}
+1794|Geen poort gehaald
+1795|Standaard leenauto · zonder nitro, redding en extra’s
+1796|Nog een keer rijden
+1797|Als ghost naar vrienden sturen
+1798|{name} is gefinisht
+1799|Je eigen ghost is gefinisht
+1800|gelijk met {name}
+1801|gelijk met je besttijd
+1802|{delta} achter op {name}
+1803|{delta} achter op je besttijd
+1804|{delta} voor op {name}
+1805|{delta} voor op je besttijd
+1806|Ander opnameformaat.
+1807|Hoort bij een andere route of versie van de regels.
+1808|Opname onvolledig.
+1809|Onmogelijke tijd.
+1810|De tijd past niet bij de opname.
+1811|De tijd past niet bij de ingestuurde besttijd.
+1812|Tussentijden ontbreken.
+1813|Opname niet geloofwaardig.
+1814|De rit eindigt vóór de finish.
+1815|De tussentijden passen niet bij de klok.
+1816|De tussentijden passen niet bij de rit.
+1817|Standaard
+1818|Motor
+1819|Meer acceleratie en een hogere topsnelheid
+1820|Vering
+1821|Verlaagd, minder overhellen, rustiger bij baanwissels
+1822|Handling
+1823|Directer sturen, meer grip, sneller van baan wisselen
+1824|Nitro
+1825|Langere en sterkere boost
+1826|0–100 km/h

@@ -1,0 +1,260 @@
+1827|Toppfart
+1828|Senking
+1829|Krenging
+1830|Stabilitet ved filskifte
+1831|Styrerespons
+1832|Grep
+1833|Filskiftetempo
+1834|Boostvarighet
+1835|Ekstra fart
+1836|Booststyrke
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Hekkspoiler
+1841|Hekkdiffuser
+1842|Frontleppe
+1843|Sideskjørt
+1844|Panser
+1845|Widebody
+1846|Diskré
+1847|Sport
+1848|Race
+1849|Performance
+1850|Bred
+1851|Bilens farge
+1852|Blanksvart
+1853|Mattsvart
+1854|Karbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Underglow på
+1859|Forhåndsvisning
+1860|Dag
+1861|Natt
+1862|Modus
+1863|Static
+1864|Breathing
+1865|Rainbow
+1866|Wave
+1867|Dual Color
+1868|Speed
+1869|Pulsering
+1870|Fargeskift
+1871|Glør
+1872|Politiblink
+1873|Nattblå
+1875|Rediger farge
+1876|Farge 1
+1877|Farge 2
+1878|Foran
+1879|Bak
+1880|Neonfarger
+1881|Intensitet
+1882|av
+1883|Engangskjøp for {price} til denne bilen, deretter er alle farger og moduser gratis.
+1884|Underglow · mangler {price}
+1885|Kjøp underglow · {price}
+1886|Underglow
+1887|Overflate
+1888|Blank
+1889|Klare, skarpe speilinger
+1890|Matt
+1891|Brede, myke lysreflekser
+1892|Satin
+1893|Lett silkeglans
+1894|Metallic
+1895|Metallisk skimmer
+1896|Perlemor
+1897|En annen farge som skifter med synsvinkelen
+1898|Perlemorfarge
+1899|Perlemormetning
+1900|Styrke
+1901|Originallakk
+1902|Original · {hex}
+1903|Fritt lakkvalg er låst opp for denne bilen. Alle farger og overflater er gratis.
+1904|Fritt lakkvalg: engangskjøp for {price} til denne bilen, deretter er alle farger og overflater gratis. Originallakken er alltid gratis. Saldo: {balance}
+1905|Fritt lakkvalg · mangler {price}
+1906|Kjøp lakk · {price}
+1907|Fritt lakkvalg
+1908|Passlakker
+1909|Spesiallakker
+1910|Passlakk fra Battle Pass, gratis til alle bilene dine.
+1911|Polarhvit perlemor
+1912|Karbonsvart
+1913|Industrirust
+1914|Kameleon
+1915|Krom Racing Red
+1916|Neonglød
+1917|Midnight Run
+1918|Krom sølv
+1919|Grafitt satin
+1920|Mesterlakk
+1921|Fargehjul: felgfarge
+1922|Originalfelg
+1923|Felgfarge er låst opp for denne bilen. Alle farger er gratis.
+1924|Felgfarge: engangskjøp for {price} til denne bilen, deretter er alle farger gratis. Originalfelgen er alltid gratis. Saldo: {balance}
+1925|Felgfarge · mangler {price}
+1926|Kjøp felgfarge · {price}
+1927|Felgfarge
+1928|Boostfarger
+1929|Original
+1930|Fargehjul: boostfarge
+1931|Boostfarge er låst opp for denne bilen. Alle farger er gratis. Bare utseende, boosten er like sterk.
+1932|Boostfarge: engangskjøp for {price} til denne bilen, deretter er alle farger gratis. Originalen er alltid gratis. Bare utseende, ingen ekstra ytelse. Saldo: {balance}
+1933|Boostfarge · mangler {price}
+1934|Kjøp boostfarge · {price}
+1935|Boostfarge
+1936|Numre
+1937|Striper
+1938|Former
+1939|Flammer
+1940|Sponsorer
+1941|Tags
+1942|Rivaler
+1943|Modus
+1944|Roter
+1945|Plasser
+1946|Angre
+1947|Gjør om
+1948|{index} av {total}
+1949|+ Nytt merke
+1950|Rotasjon
+1951|Størrelse
+1952|Dupliser
+1953|Flytt frem
+1954|Flytt bak
+1955|Dra for å rotere bilen, dra opp eller ned for å endre synsvinkelen, og zoom med to fingre. Velg «{place}» for å klistre på.
+1956|Trykk på et lakkert sted for å klistre på «{name}».
+1957|Dra klistremerket for å flytte det, eller trykk på et annet sted. Trykk på et klistremerke for å velge det.
+1958|Velg et klistremerke øverst, eller trykk på et som allerede sitter på bilen.
+1959|{count, plural, one {Maks. # klistremerke per bil.} other {Maks. # klistremerker per bil.}}
+1960|Klistremerker kan ikke settes her: Ruter, lys, dekk og bilskilt er beskyttet.
+1961|Nr. {n}
+1962|Doble striper
+1963|Doble striper svart
+1964|Sidestripe
+1965|Tre striper
+1966|Fartslinjer
+1967|Chevroner
+1968|Målflagg
+1969|Bikakemønster
+1970|Blink
+1971|Skråstriper
+1972|Hot rod-flammer
+1973|Blå flammer
+1974|Tribal-flammer
+1975|Stål & ild
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|PLASS {place}
+1979|Classic
+1980|Bue
+1981|Neon
+1982|MOTOROLJE FOR VEI OG BANE
+1983|GREP PÅ ALLE BANER
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Velkommen til Highway Overdose
+1988|Lyst på en kort kjøretime? På noen få minutter lærer du alle manøvrer, nitro, politi og eventer, og til slutt venter en belønning.
+1989|Belønning: {coins, plural, one {# mynt} other {# mynter}} + {nitro} nitro
+1990|Start opplæringen
+1991|Har spilt før
+1992|Fortsette opplæringen?
+1993|Sist var du på stasjon {n}. Vil du fortsette der?
+1994|Fortsett
+1995|Stasjon {i} / {n}
+1996|Hopp over
+1997|Hopp over stasjonen
+1998|Stasjon ▸▸
+1999|Tips: {text}
+2000|Hoppe over opplæringen?
+2001|Du kan ta den på nytt senere i innstillingene. Belønningen får du bare hvis du fullfører hele opplæringen.
+2002|Ja, hopp over
+2003|Øv videre
+2004|Krasj, men det går bra. I opplæringen begynner du bare på nytt.
+2005|Så nære – prøv igjen!
+2006|Kjør i gang
+2007|Poeng
+2008|Manøvrer
+2009|Nitro
+2010|Skrens
+2011|På veien
+2012|Politi
+2013|Eventer
+2014|Slutten på turen
+2015|Kjør i gang
+2016|Bilen din ruller allerede. Sveip én gang over skjermen, så er du i gang og menylinjen forsvinner.
+2017|Nå kjører vi!
+2018|Styring
+2019|Helt til venstre, så helt til høyre
+2020|Bilen følger fingeren din. Dra den helt til venstre og så helt til høyre.
+2021|Bare la fingeren ligge og skyv den sidelengs. Du trenger ikke å sveipe.
+2022|Fint styrt!
+2023|Veiskulder
+2024|Kort ut på veiskulderen og tilbake
+2025|Til høyre er veiskulderen. Kjør kort ut på den og inn igjen. Blir du der i mer enn 3 sekunder, kommer politiet. Berører du autovernet, krasjer du.
+2026|Dra helt til høyre, bli der litt, og gå tilbake i filen.
+2027|Kort ut og inn igjen!
+2028|Poeng og multiplikator
+2029|Hver manøver gir poeng. Klarer du flere innen 4 sekunder, stiger multiplikatoren opp til ×5 (da får du «{combo}»). Hver meter du kjører, teller også.
+2030|Skjønner!
+2031|Nære på
+2032|Tett forbi – under 90 cm
+2033|Kjør forbi bilen foran deg med mindre enn 90 cm avstand.
+2034|Bli i filen ved siden av, men dra deg tett inntil linjen mot bilen.
+2035|Nære på!
+2036|Hårfint
+2037|Hårfint forbi – under 25 cm
+2038|Nå enda tettere: under 25 cm, nesten lakk mot lakk.
+2039|Dra deg helt inntil bilen mens du kjører forbi. Vis litt mot!
+2040|Hårfint!
+2041|Gjennom luken
+2042|Midt gjennom luken
+2043|To biler ved siden av hverandre. Kjør gjennom i midten mellom dem.
+2044|Hold deg i midtfilen.
+2045|Gjennom luken!
+2046|Dobbelt filskifte
+2047|To filer i ett drag
+2048|Skift over to filer i ett drag, fra helt til venstre til helt til høyre eller omvendt.
+2049|Et raskt, langt drag med fingeren, uten å stoppe.
+2050|Dobbelt filskifte!
+2051|Slalåm
+2052|Venstre – høyre – venstre, fort
+2053|Venstre, høyre, venstre: tre filskifter raskt etter hverandre.
+2054|Korte, raske drag frem og tilbake, alt innen {sec, plural, one {# sekund} other {# sekunder}}.
+2055|Slalåm!
+2056|Forbi på høyre side
+2057|Tett forbi på høyre side
+2058|Kjør tett forbi bilen på høyre side.
+2059|Hold deg til høyre for bilen, og dra deg tett inntil linjen.
+2060|Forbi på høyre side!
+2061|Dragsug
+2062|Tett bak lastebilen, så ut
+2063|Kjør tett bak lastebilen (under {gap}), og sving så ut.
+2064|Helt inntil, så ut til siden før du kjører på den.
+2065|Dragsug!
+2066|Kolonne
+2067|5 biler på 3 sekunder
+2068|Kjør forbi fem biler på 3 sekunder. Kolonnen foran deg er perfekt til det. Bare hold deg i filen ved siden av.
+2069|Ikke dra inn i kolonnen, bare sus forbi i filen ved siden av.
+2070|Kolonne!
+2071|Lastebilduell
+2072|Forbi lastebilene (ledig til venstre)
+2073|To lastebiler kjører forbi hverandre og sperrer to filer. Kom deg forbi begge.
+2074|Den ledige filen er helt til venstre.
+2075|Forbi lastebilduellen!
+2076|Bil på halen
+2077|Kom deg unna bilen på halen
+2078|Snart skjærer noen hensynsløst inn i filen din. Vik unna og kjør forbi.
+2079|Følg med på blinklyset, og vik straks inn i filen bilen kom fra.
+2080|Unna bilen på halen!
+2081|I siste sekund
+2082|Vik først unna ved «{now}»
+2083|Kjør mot den trege bilen, og skift fil først i aller siste øyeblikk.
+2084|Vent på «{now}». Spillet går litt saktere akkurat da.
+2085|Nå!
+2086|I siste sekund!
+2087|Nitro

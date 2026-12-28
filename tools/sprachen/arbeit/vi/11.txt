@@ -1,0 +1,78 @@
+2608|Chế độ chơi
+2609|Điểm cao nhất
+2610|Vượt xe, né tránh và giữ chuỗi combo của bạn.
+2611|Xe chạy ngược chiều
+2612|Tìm khe hở giữa dòng xe ngược chiều.
+2613|{distance} · {gates, plural, other {# cổng}}
+2614|Về đích trước khi hết giờ.
+2615|Trực tiếp · 3 hiệp
+2616|Hai bạn chạy cùng lúc trong cùng một dòng xe.
+2617|Kỷ lục {points}
+2618|Kỷ lục {time}
+2619|Nitro, kim cương, gói ưu đãi
+2620|1v1, so sánh, lượt chạy chia sẻ
+2621|{count, plural, other {# huy hiệu và danh hiệu}}
+2622|Banner, khung, biển số
+2623|Tin mới và quà tặng
+2624|Đồ họa, âm thanh, điều khiển, tài khoản
+2625|Nhập mã quà tặng
+2626|Thư cho tay đua
+2627|{count, plural, other {# chưa đọc}}
+2628|Đã đọc hết
+2629|Tin nhắn
+2630|Quà tặng
+2631|Quà đã xem
+2632|Đã cộng cho bạn từ ngày {date}
+2633|Đã cộng ngày {date}
+2634|Đã xem ngày {date}
+2635|Xem
+2636|Đang mở…
+2637|Lời mời kết bạn
+2638|{name} muốn kết bạn với bạn
+2639|Đến danh sách bạn bè
+2640|{name} đã gửi cho bạn một lượt chạy
+2641|{track} · {time}
+2642|Đua với lượt này
+2643|Thông báo
+2644|Tin mới
+2645|Hãy đặt tên trong hồ sơ tay đua để xem lời mời kết bạn và lượt chạy chia sẻ tại đây.
+2646|Máy chủ chưa thiết lập tin nhắn từ bạn bè.
+2647|Hiện không truy cập được tin nhắn từ bạn bè.
+2648|Đồ họa
+2649|Âm thanh
+2650|Điều khiển
+2651|Chi tiết đồ họa
+2652|Thấp: ít cảnh trang trí hơn, không có bóng đổ và phản chiếu, độ phân giải thấp hơn
+2653|Tự động
+2654|Cao
+2655|Thấp
+2656|Phản chiếu
+2657|Sơn, kính và mặt đường ướt
+2658|tắt khi đồ họa ở mức thấp
+2659|Giảm chuyển động
+2660|không có chuyển động camera, nhịp sáng và hiệu ứng đếm số
+2661|theo cài đặt hệ thống
+2662|Camera ổn định
+2663|ít rung và nghiêng hơn
+2664|Điều khiển khi đang chạy
+2665|Bên đặt nitro và còi, đồng hồ tốc độ ở bên kia
+2666|Tay phải
+2667|Tay trái
+2668|Trợ giúp
+2669|Học lại hướng dẫn lái
+2670|Xem lại phần tham quan menu
+2671|{count, plural, other {Đã chặn #}}
+2672|Quyền riêng tư
+2673|Hồ sơ công khai
+2674|Hiển thị showroom
+2675|Hiển thị biển số
+2676|Hiển thị thống kê xe
+2677|Biển số của bạn chỉ được gửi đi khi bật “{option}”. Nếu không, người khác sẽ thấy một biển số trung tính.
+2678|Lưu không thành công
+2679|Thiết bị của bạn không còn chỗ để lưu tiến trình. Những gì bạn kiếm được từ giờ sẽ mất khi đóng game. Hãy giải phóng bộ nhớ.
+2680|Thiết bị của bạn không còn chỗ để lưu tiến trình. Những gì bạn kiếm được từ giờ sẽ mất khi đóng game. Hãy giải phóng bộ nhớ hoặc sao lưu tiến trình bằng tài khoản.
+2681|Quãng đường
+2682|{points} · {distance}
+2683|Đã hủy giao dịch mua
+2684|Số dư đã xác nhận của bạn không đủ cho lần mua này. Vật phẩm đã được trả lại và số dư của bạn đã đúng trở lại.
+2685|Giá đã thay đổi trước khi giao dịch mua được xác nhận. Bạn đã nhận lại xu. Vui lòng tải lại game để xem giá hiện tại.

@@ -1,0 +1,260 @@
+521|Vanteet
+522|Tummennus
+523|Pohjavalot
+524|Ei mitään
+525|Kevyt
+526|Keskitaso
+527|Limusiini
+528|Pois
+529|Tavallinen
+530|Retrotuplatorvi
+531|Tehtaan sireeni
+532|Italofanfaari
+533|Laivan torvi
+534|Sininen
+535|Punainen
+536|Vihreä
+537|Keltainen
+538|Oranssi
+539|Violetti
+540|Purppura
+541|Valkoinen
+542|Musta
+543|Hopea
+544|Kulta
+545|Pronssi
+546|Kromi
+547|Pinkki
+548|Syaani
+549|Magenta
+550|Turkoosi
+551|Vauvansininen
+552|Petrooli
+553|Autobahn-sininen
+554|Polaarivalkoinen
+555|Nardo-harmaa
+556|Neonsininen
+557|Jäänsininen
+558|Myrkynvihreä
+559|Kullankeltainen
+560|Neonpunainen
+561|Electric Blue
+562|Lime Green
+563|Neonpinkki
+564|Puhdas valkoinen
+565|Lämmin valkoinen
+566|Racing Red
+567|Valitse kieli
+568|Etsi kieltä
+569|Tyhjennä haku
+570|Käytä laitteen kieltä
+571|Nykyinen
+572|Laitteellesi sopivat
+573|Kaikki kielet
+574|Sopivaa kieltä ei löytynyt.
+575|Esikatselu
+576|Vielä yksi ajo?
+577|Ota käyttöön
+578|Tämä kieli on ensin ladattava, mutta yhteyttä ei juuri nyt ole. Kielenä pysyy {name}.
+579|Kieltä {wanted} ei voitu ladata ilman yhteyttä. Siihen asti pelin kieli on {name}.
+580|Kieli vaihdettu
+581|Kumoa: takaisin kieleen {name}
+582|Kieli
+583|Vaihda kieli
+584|Kieli: {name}. Valitse kieli
+585|englanti
+586|saksa
+587|saksa (Sveitsi)
+588|sveitsinsaksa (Aargau)
+589|ranska
+590|italia
+591|espanja (Espanja)
+592|espanja (Latinalainen Amerikka)
+593|portugali (Brasilia)
+594|portugali (Portugali)
+595|hollanti
+596|puola
+597|turkki
+598|venäjä
+599|ukraina
+600|arabia
+601|japani
+602|korea
+603|kiina (yksinkertaistettu)
+604|kiina (perinteinen)
+605|indonesia
+606|thai
+607|vietnam
+608|hindi
+609|malaiji
+610|ruotsi
+611|tanska
+612|norja
+613|suomi
+614|tšekki
+615|romania
+616|kreikka
+617|unkari
+618|albania
+619|kroatia
+620|serbia (latinalainen)
+621|Uusi pelitila: Aika-ajo
+622|5 km kelloa vastaan: aloitat {start} sekunnilla, ja jokainen neljästä portista antaa {bonus} s lisää. Aja yksin, parasta aikaasi vastaan tai kaverin jakamaa ajoa vastaan.
+623|Viisi reittiä
+624|Autobahnin lisäksi ajat nyt Alppisolan yli, Tokyo Bayn läpi, Dyynirenkaan ympäri ja Red Canyonin halki.
+625|105 saavutusta
+626|21 sarjaa, joissa kussakin on viisi tasoa. Tasolla V saat profiilitittelin. Aiemmat ajosi lasketaan mukaan.
+627|Peesi ja tietyömaat
+628|Pysy {min}–{max} m auton takana, kunnes sininen mittari on täynnä, ja vaihda sitten vapaalle kaistalle: hetken ajan jopa {plus} km/h lisää. Tietyömaista ilmoitetaan etukäteen, matkaa jäljellä {distance}.
+629|Siirry aika-ajoon
+630|Valitse reitti
+631|Katso saavutukset
+632|Tehtävät
+633|Tehtävät, palkinto saatavilla
+634|Tänään
+635|Tänään
+636|Tällä viikolla
+637|Päivä {n}
+638|Viikko {n}
+639|Lunasta
+640|Lunastettu
+641|Lasketaan tiloissa Klassinen, Vastavirtaan ja 1v1, ei Aika-ajossa eikä rivaaleja vastaan.
+642|{count, plural, one {# päivä jäljellä} other {# päivää jäljellä}}
+643|{count, plural, one {# t jäljellä} other {# t jäljellä}}
+644|Päättyy pian
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Aja yhteensä {km} km
+649|Aja tällä viikolla {km} km
+650|Aja {km} km yhdellä ajolla
+651|Aja {km} km Vastavirtaan-tilassa
+652|{count, plural, one {Tee # tiukka tai hiuksenhieno ohitus} other {Tee # tiukkaa tai hiuksenhienoa ohitusta}}
+653|{count, plural, one {Tee # hiuksenhieno ohitus} other {Tee # hiuksenhienoa ohitusta}}
+654|{count, plural, one {Ohita # liittymä} other {Ohita # liittymää}}
+655|{count, plural, one {Saavuta kerroin ×5 # kerran} other {Saavuta kerroin ×5 # kertaa}}
+656|{count, plural, one {Aja # ajo, vähintään {km} km} other {Aja # ajoa, kukin vähintään {km} km}}
+657|Tehtävä
+658|Tehtävien palkinnot hyvitetty
+659|{coins, plural, one {Valmis mutta lunastamatta ({days}): {tasks}. # kolikko on jo lisätty saldoosi.} other {Valmis mutta lunastamatta ({days}): {tasks}. # kolikkoa on jo lisätty saldoosi.}}
+660|{task} (+{coins})
+661|Tehtäviin
+662|{count, plural, one {kolikko} other {kolikkoa}}
+663|{count, plural, one {+ # nitro} other {+ # nitroa}}
+664|{count, plural, one {+# kolikko} other {+# kolikkoa}}
+665|{coins, plural, one {+# kolikko · +{nitro} nitro} other {+# kolikkoa · +{nitro} nitro}}
+666|Uusi päivä – näkymä päivitetty
+667|Päiväpalkinto
+668|7 päivää
+669|Päivät {from}–{to}
+670|Lunasta päivä {n}
+671|Lunastettu tänään
+672|Huomenna
+673|Huomenna jatkuu
+674|{count, plural, one {Seuraava: # t} other {Seuraava: # t}}
+675|Seuraava aivan pian
+676|Takaisin tehtäviin
+677|Putkesi
+678|{count, plural, one {# päivä} other {# päivää}}
+679|{count, plural, one {# päivän putki} other {# päivän putki}}
+680|Aloita putkesi
+681|Lunasta joka päivä, niin putki jatkuu.
+682|+{percent} % kolikoihisi
+683|Putkibonus +{percent} %
+684|Jos jätät päivän väliin, putki alkaa alusta.
+685|Seuraava kohokohta
+686|{coins, plural, one {# kolikko + {nitro} nitro} other {# kolikkoa + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Päivä {n}, lunastettu
+689|Päivä {n}, tänään
+690|PÄIVÄ {n}
+691|VARMISTETTU
+692|Päivä {n}/7
+693|Lunastettavissa kohdassa ”Tehtävät” keskiyöhön asti.
+694|Saldosi on päivitetty.
+695|Palkinto saatu
+696|Lunasta nyt
+697|Tiukka ohitus
+698|Hiuksenhieno ohitus
+699|Tuplakaistanvaihto
+700|Pujottelu
+701|Välistä läpi
+702|Letka ohitettu
+703|Rekkakisa ohitettu
+704|Viime hetkellä
+705|Peesi
+706|Ohitus oikealta
+707|Tietyömaa selvitetty
+708|Pelastuskuja tehty
+709|Pysyit hereillä
+710|Liittymä
+711|Liittymä vauhtihurmassa
+712|Kombomestari
+713|Perässäroikkuja väistetty
+714|Poliisi karistettu
+715|Poliisi kolaroi
+716|Poliisi harhautettu
+717|Peltipoliisi välähti
+718|Auto taas hallinnassa
+719|{action} {count}×
+720|Nitro
+721|Poliisi
+722|Boosti
+723|Käyttöönotto
+724|Vaihe {step}/{total}
+725|Profiili
+726|Kilpi
+727|Kuskikortti
+728|TERVETULOA<br><span>HIGHWAY OVERDOSE</span>
+729|Luo kuskiprofiilisi. Siihen menee alle minuutti.
+730|Kuskin nimi
+731|3–16 merkkiä
+732|Autosi
+733|Ensimmäinen autosi
+734|Odottaa jo tallissasi
+735|REKISTERIKILPESI
+736|Ensimmäinen on ilmainen. Myöhemmät muutokset maksavat kolikoita.
+737|Tähänastiset rekisterikilpesi – mistä tulee omasi?
+738|Profiili
+739|Profiili, {cars}
+740|Jokainen rekisterikilpi on ainutkertainen.
+741|KUSKIKORTTISI
+742|Onko kaikki oikein? Voit muuttaa korttia myöhemmin profiilissa.
+743|Muokkaa
+744|Lähde ajamaan
+745|TERVETULOA, {name}
+746|MATKASI ALKAA NYT.
+747|Ohita
+748|Kuskikorttisi
+749|DRIVER CARD
+750|DRIVER ID
+751|Kuski
+752|Rekisterikilpesi
+753|<i>JÄSEN ALKAEN</i>{date}
+754|<i>AJETTU MATKA</i>{n} KM
+755|Profiilikuva
+756|Valitse profiilikuva
+757|Valitse kuva galleriasta
+758|Omat kuvasi pysyvät yksityisinä tällä laitteella.
+759|Käytä nimikirjaimia
+760|Rajaa kuva
+761|Zoomaus
+762|Ota käyttöön
+763|Tämä ei ole kuvatiedosto.
+764|Kuva on liian suuri (enintään 25 Mt).
+765|Kuva on liian pieni.
+766|Tämä selain ei voi avata HEIC-kuvia. Valitse JPG-kuva.
+767|Kuvaa ei voitu lukea.
+768|Musta kilpakypärä
+769|Valkoinen kilpakypärä
+770|Punainen kilpakypärä
+771|Kultainen kilpakypärä
+772|Kilpa-autoilija
+773|Turboahdin
+774|Kierroslukumittari
+775|Urheiluauto edestä
+776|Urheiluauto takaa
+777|Ruutulippu
+778|Moottoritie yöllä
+779|Nimessä on näkymättömiä ohjausmerkkejä.
+780|Kirjoita pelaajan nimi.

@@ -3,15 +3,16 @@
 // Eigene 3D-Szene im vorhandenen Renderer (Industriegarage bei Nacht, Rolltor, Bodennebel, Staub, LED-Streifen),
 // verdeckte Karten (DOM, 3D-Drehung), Fahrzeugenthüllung mit echtem Modell, Credit-Animation, vier Präsentationsstufen,
 // prozedurale Sounds (Web Audio: Bassimpuls, Karten, Spannung, Rolltor, Motorstart je Motorart, Zählsound).
-import { find as cosFind } from './cosmetics.js?v=20261226051401';
+import { find as cosFind } from './cosmetics.js?v=20261228050039';
 import * as THREE from 'three';
-import { buildCar, setPlate } from './cars.js?v=20261226051401';
-import { loadModel } from './glbcar.js?v=20261226051401';
-import { applyCustom } from './custom.js?v=20261226051401';
-import { customFor, selOf } from './save.js?v=20261226051401';
-import { CARS } from './garage.js?v=20261226051401';
-import { vehicleInfo } from './marken.js?v=20261226051401';
-import { reducedMotion } from './prefs.js?v=20261226051401';
+import { buildCar, setPlate } from './cars.js?v=20261228050039';
+import { loadModel } from './glbcar.js?v=20261228050039';
+import { applyCustom } from './custom.js?v=20261228050039';
+import { customFor, selOf } from './save.js?v=20261228050039';
+import { CARS } from './garage.js?v=20261228050039';
+import { vehicleInfo } from './marken.js?v=20261228050039';
+import { reducedMotion } from './prefs.js?v=20261228050039';
+import { t, th, zahl, dez, roh } from './i18n.js?v=20261228050039';
 
 // ---------------------------------------------------------------- Konfiguration (zentral, nur Präsentation – keine Spielwerte)
 // Präsentationsstufe je Fahrzeug (aus Preis, Klasse, Besonderheit abgeleitet) und Motorart für den Startsound
@@ -28,11 +29,12 @@ export const DELIVERY_CARS = {
 export const creditTier = (n) => (n >= 250000 ? 'legendary' : n >= 50000 ? 'elite' : n >= 10000 ? 'sport' : 'standard');
 // Diamanten (Präsentationsstufe nach Menge)
 export const diaTier = (n) => (n >= 2500 ? 'legendary' : n >= 550 ? 'elite' : n >= 100 ? 'sport' : 'standard');
+// Name der Stufe: Katalog delivery.tier.<stufe>
 const TIERS = {
-  standard: { name: 'Standard', a: '#d9dde3', b: '#9aa3ad', light: 0xdfe6ee, fog: 0.05, dust: 0.6, bass: 0.6, cam: 0 },
-  sport: { name: 'Sport', a: '#33c6ff', b: '#1d6bff', light: 0x5fc8ff, fog: 0.06, dust: 0.8, bass: 0.8, cam: 1 },
-  elite: { name: 'Elite', a: '#b26bff', b: '#6c2bd9', light: 0xa46bff, fog: 0.075, dust: 1, bass: 1, cam: 2 },
-  legendary: { name: 'Legendär', a: '#ffcf4a', b: '#ff2438', light: 0xffc357, fog: 0.085, dust: 1.3, bass: 1.25, cam: 3 },
+  standard: { a: '#d9dde3', b: '#9aa3ad', light: 0xdfe6ee, fog: 0.05, dust: 0.6, bass: 0.6, cam: 0 },
+  sport: { a: '#33c6ff', b: '#1d6bff', light: 0x5fc8ff, fog: 0.06, dust: 0.8, bass: 0.8, cam: 1 },
+  elite: { a: '#b26bff', b: '#6c2bd9', light: 0xa46bff, fog: 0.075, dust: 1, bass: 1, cam: 2 },
+  legendary: { a: '#ffcf4a', b: '#ff2438', light: 0xffc357, fog: 0.085, dust: 1.3, bass: 1.25, cam: 3 },
 };
 // Motorart: Zylinder (für Zündfrequenz), Leerlaufdrehzahl, Klang (ungleichmäßig = V8-Blubbern)
 const ENGINES = {
@@ -43,7 +45,7 @@ const ENGINES = {
 };
 const lowEnd = () => (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 3;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const fmt = (n) => Math.round(n).toLocaleString('de-DE');
+const stufe = (tier) => `<span class="dl-tier">${th(`delivery.tier.${tier}`)}</span>`;
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const easeIO = (t) => { t = Math.min(1, Math.max(0, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 
@@ -333,11 +335,11 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     const S = buildScene(q);
     st = { S, q, rewards, opts, t: 0, anim: [], phase: 'intro', camT: null, revealed: new Set(), busy: false, timers: [], drag: null, yaw: 0, thumbs: {} };
     const el = st.el = ui(`<div class="dl-dim"></div><div class="dl-streak"></div>
-      <div class="dl-intro"><div class="dl-logo">HIGHWAY <b>OVERDOSE</b></div><div class="dl-title">LIEFERUNG EINGETROFFEN</div></div>
-      <div class="dl-cards" hidden><p class="dl-h"></p><div class="dl-row"></div><p class="dl-hint">ZUM AUFDECKEN TIPPEN</p><p class="dl-prog"></p>
-        <button class="glink dl-all">Alle aufdecken</button></div>
+      <div class="dl-intro"><div class="dl-logo">HIGHWAY <b>OVERDOSE</b></div><div class="dl-title">${th('delivery.intro.arrived')}</div></div>
+      <div class="dl-cards" hidden><p class="dl-h"></p><div class="dl-row"></div><p class="dl-hint">${th('delivery.cards.tapToReveal')}</p><p class="dl-prog"></p>
+        <button class="glink dl-all">${th('delivery.cards.revealAll')}</button></div>
       <div class="dl-hero" hidden></div><div class="dl-coins" hidden></div><div class="dl-sum" hidden></div>
-      <button class="glink dl-skip">Überspringen</button>`);
+      <button class="glink dl-skip">${th('delivery.skip')}</button>`);
     el.querySelector('.dl-skip').addEventListener('click', skip);
     el.querySelector('.dl-all').addEventListener('click', revealAll);
     addEventListener('resize', resize); resize();
@@ -373,7 +375,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     sfx.ambience(3);
     const row = el.querySelector('.dl-row');
     row.classList.toggle('many', rewards.length > 9);   // z. B. Unlock-all: kleinere Karten, scrollbar
-    row.innerHTML = rewards.map((r, i) => `<button class="dl-card" data-i="${i}" style="--d:${i * 0.14}s" aria-label="Belohnung ${i + 1} aufdecken">
+    row.innerHTML = rewards.map((r, i) => `<button class="dl-card" data-i="${i}" style="--d:${i * 0.14}s" aria-label="${th('delivery.cards.revealOne', { n: i + 1 })}">
         <span class="dl-face dl-back"><i class="dl-q">?</i><b>HIGHWAY <em>OVERDOSE</em></b></span>
         <span class="dl-face dl-front"></span></button>`).join('');
     el.querySelector('.dl-cards').hidden = false;
@@ -383,8 +385,8 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
   }
   function label() {
     const { el, rewards } = st, n = rewards.length, k = st.revealed.size;
-    el.querySelector('.dl-h').textContent = n === 1 ? '1 BELOHNUNG ERHALTEN' : `${n} BELOHNUNGEN ERHALTEN`;
-    el.querySelector('.dl-prog').textContent = k ? `${k}/${n} AUFGEDECKT` : '';
+    el.querySelector('.dl-h').textContent = t('delivery.cards.received', { count: n });
+    el.querySelector('.dl-prog').textContent = k ? t('delivery.cards.progress', { done: k, total: n }) : '';
     el.querySelector('.dl-hint').hidden = k === n;
     el.querySelector('.dl-all').hidden = n < 2 || k === n;
   }
@@ -403,19 +405,21 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     label();
     later(1300, summary);
   }
-  const itemName = (id) => { const [k, key] = id.split(':'); if (k === 'pass') return ['BATTLE PASS', `Premium ${key}`]; const it = cosFind(k, key); return [k === 'banner' ? 'BANNER' : 'PROFILRAHMEN', it ? it.name : key]; };
+  /** Banner, Rahmen, Battle Pass: [Kategorie, Name], beides fertig für HTML */
+  const itemName = (id) => { const [k, key] = id.split(':'); if (k === 'pass') return [th('delivery.category.battlePass'), th('delivery.item.passPremium', { season: key })]; const it = cosFind(k, key); return [th(k === 'banner' ? 'delivery.category.banner' : 'delivery.category.frame'), esc(it ? it.name : key)]; };
+  const kategorie = (r) => (r.kind === 'car' ? th('delivery.category.vehicle') : r.kind === 'item' ? itemName(r.id)[0] : th(r.kind === 'diamonds' ? 'delivery.category.diamonds' : 'delivery.category.coins'));
   const frontHTML = (r) => (r.kind === 'item'
-    ? (() => { const [cat, nm] = itemName(r.id); return `<span class="dl-cat">${cat}</span><span class="dl-val car">${esc(nm)}</span><span class="dl-tier">${TIERS[r.tier].name}</span>`; })()
+    ? (() => { const [cat, nm] = itemName(r.id); return `<span class="dl-cat">${cat}</span><span class="dl-val car">${nm}</span>${stufe(r.tier)}`; })()
     : r.kind === 'coins' || r.kind === 'diamonds'
-    ? `<span class="dl-cat">${r.kind === 'coins' ? 'MÜNZEN' : 'DIAMANTEN'}</span><span class="dl-val">+${fmt(r.n)}<small> ${r.kind === 'coins' ? 'Münzen' : 'Diamanten'}</small></span><span class="dl-tier">${TIERS[r.tier].name}</span>`
-    : (() => { const v = vehicleInfo(r.key); return `<span class="dl-cat">NEUES FAHRZEUG</span>${v.logo ? `<img class="dl-blogo" alt="" src="${esc(v.logo)}">` : ''}<span class="dl-val car">${esc(v.brandName || '')}<br>${esc(v.model || v.name)}</span><span class="dl-tier">${TIERS[r.tier].name}</span>`; })());
+    ? `<span class="dl-cat">${kategorie(r)}</span><span class="dl-val">${th(r.kind === 'coins' ? 'delivery.card.coins' : 'delivery.card.diamonds', { count: r.n })}</span>${stufe(r.tier)}`
+    : (() => { const v = vehicleInfo(r.key); return `<span class="dl-cat">${th('delivery.category.newVehicle')}</span>${v.logo ? `<img class="dl-blogo" alt="" src="${esc(v.logo)}">` : ''}<span class="dl-val car">${esc(v.brandName || '')}<br>${esc(v.model || v.name)}</span>${stufe(r.tier)}`; })());
 
   // Phase 3: eine Karte aufdecken (in die Mitte, Glühen, Drehung, Kategorie)
   function reveal(i) {
     const { el, rewards } = st, r = rewards[i];
     st.busy = true;                     // mehrfaches Tippen startet nichts doppelt
     const card = el.querySelector(`.dl-card[data-i="${i}"]`);
-    card.querySelector('.dl-front').innerHTML = `<span class="dl-cat">${r.kind === 'car' ? 'FAHRZEUG' : r.kind === 'item' ? itemName(r.id)[0] : r.kind === 'diamonds' ? 'DIAMANTEN' : 'MÜNZEN'}</span><span class="dl-tier">${TIERS[r.tier].name}</span>`;
+    card.querySelector('.dl-front').innerHTML = `<span class="dl-cat">${kategorie(r)}</span>${stufe(r.tier)}`;
     card.style.setProperty('--ta', TIERS[r.tier].a); card.style.setProperty('--tb', TIERS[r.tier].b);
     el.classList.add('focus'); card.classList.add('sel');
     sfx.tap(); vib(15);
@@ -448,24 +452,27 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
       const box = el.querySelector('.dl-coins');
       el.querySelector('.dl-cards').hidden = true;
       // Diamanten: Stand kommt vom Server (bal = nach der Buchung); ohne Stand keine Guthabenzeile
-      const dia = r.kind === 'diamonds', unit = dia ? 'Diamanten' : 'Münzen';
+      const dia = r.kind === 'diamonds';
       const before = dia ? (Number.isFinite(r.bal) ? r.bal - r.n : null) : save.coins - r.n;
+      // n: laufende Zahl; count: Endbetrag, damit die Mehrzahlform beim Hochzählen ruhig bleibt
+      const betrag = (n) => th(dia ? 'delivery.reveal.diamonds' : 'delivery.reveal.coins', { count: r.n, n });
+      const guthaben = (n) => th(dia ? 'delivery.balance.diamonds' : 'delivery.balance.coins', { count: before + r.n, n: () => roh(`<b>${zahl(n)}</b>`) });
       box.innerHTML = `<div class="dl-coin${dia ? ' dia' : ''}" style="--ta:${T.a}">${dia ? '<img src="assets/menus/diamant.svg" alt="">' : '<span></span>'}</div><canvas class="dl-fx"></canvas>
-        <p class="dl-k">${dia ? 'DIAMANTEN' : 'MÜNZEN'} ERHALTEN</p><p class="dl-amount">+ 0 <small> ${unit}</small></p>
-        ${before === null ? '' : `<p class="dl-bal">GUTHABEN <b>${fmt(before)}</b> ${unit}</p>`}<button class="carbtn go dl-next" hidden>Weiter</button>`;
+        <p class="dl-k">${th(dia ? 'delivery.reveal.diamondsHead' : 'delivery.reveal.coinsHead')}</p><p class="dl-amount">${betrag(roh('<span>0</span>'))}</p>
+        ${before === null ? '' : `<p class="dl-bal">${guthaben(before)}</p>`}<button class="carbtn go dl-next" hidden>${th('common.next')}</button>`;
       box.hidden = false; box.style.setProperty('--ta', T.a);
       const cv = box.querySelector('.dl-fx'), g = cv.getContext('2d');
       cv.width = innerWidth * Math.min(2, devicePixelRatio); cv.height = innerHeight * Math.min(2, devicePixelRatio);
       const n = Math.round((st.q.low ? 40 : 90) * (0.6 + 0.4 * TIERS[r.tier].dust)), parts = [];
       for (let i = 0; i < n; i++) parts.push({ x: cv.width / 2, y: cv.height * 0.36, vx: (Math.random() - 0.5) * 9, vy: -Math.random() * 9 - 2, s: 2 + Math.random() * 5, a: 1, coin: i % 6 === 0 });
-      const amount = box.querySelector('.dl-amount'), bal = box.querySelector('.dl-bal b') || { textContent: '' };
+      const amount = box.querySelector('.dl-amount'), laeuft = amount.querySelector('span'), balP = box.querySelector('.dl-bal'), bal = box.querySelector('.dl-bal b') || { textContent: '' };
       const dur = st.q.reduce ? 600 : Math.min(3200, 1300 + Math.log10(Math.max(10, r.n)) * 320);
       const t0 = performance.now();
       let lastTick = 0, fin = false;
       const loop = (now) => {
         if (!st) return;
         const k = Math.min(1, (now - t0) / dur), v = Math.round(r.n * ease(k));
-        amount.innerHTML = `+ ${fmt(v)} <small> ${unit}</small>`;
+        if (!fin) { if (k < 1) laeuft.textContent = zahl(v); else amount.innerHTML = betrag(r.n); }
         if (now - lastTick > 55 + 120 * k && k < 1) { sfx.tick(k); lastTick = now; }
         g.clearRect(0, 0, cv.width, cv.height);
         for (const p of parts) {
@@ -479,7 +486,7 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
           box.classList.add('final'); sfx.pulse(1.2); sfx.done(); vib([20, 40, 20]);
           // Münzen fliegen zur Guthabenanzeige, Guthaben zählt hoch (nur Anzeige – gutgeschrieben ist schon)
           const tb = performance.now();
-          const cnt = (now2) => { if (!st || before === null) return; const kk = Math.min(1, (now2 - tb) / 900); bal.textContent = fmt(before + r.n * ease(kk)); if (kk < 1) requestAnimationFrame(cnt); };
+          const cnt = (now2) => { if (!st || before === null) return; const kk = Math.min(1, (now2 - tb) / 900); if (kk < 1) { bal.textContent = zahl(before + r.n * ease(kk)); requestAnimationFrame(cnt); } else balP.innerHTML = guthaben(before + r.n); };
           requestAnimationFrame(cnt);
           box.querySelector('.dl-next').hidden = false;
           box.querySelector('.dl-next').onclick = () => { box.hidden = true; box.classList.remove('final'); sfx.tap(); done(); };
@@ -556,10 +563,10 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     const v = C.info.v, c = C.info.c;
     const hero = el.querySelector('.dl-hero');
     hero.style.setProperty('--ta', T.a); hero.style.setProperty('--tb', T.b);
-    hero.innerHTML = `<p class="dl-k">NEUES FAHRZEUG</p>${v.logo ? `<img class="dl-hlogo" alt="" src="${esc(v.logo)}">` : ''}
+    hero.innerHTML = `<p class="dl-k">${th('delivery.category.newVehicle')}</p>${v.logo ? `<img class="dl-hlogo" alt="" src="${esc(v.logo)}">` : ''}
       <h2><span>${esc(v.brandName || '')}</span>${esc(v.model || v.name)}</h2>
-      <dl><dt>Leistung</dt><dd>${c.ps} PS</dd><dt>Spitze</dt><dd>${c.vmax} km/h</dd><dt>0–100</dt><dd>${String(c.t100).replace('.', ',')} s</dd></dl>
-      <p class="dl-swipe">Wischen zum Drehen</p><button class="carbtn go wide dl-next">Weiter</button>`;
+      <dl><dt>${th('delivery.hero.power')}</dt><dd>${th('car.unit.ps', { n: String(c.ps) })}</dd><dt>${th('delivery.hero.topSpeed')}</dt><dd>${th('common.unit.kmh', { n: String(c.vmax) })}</dd><dt>0–100</dt><dd>${th('common.unit.seconds', { n: () => dez(c.t100, 0, 2) })}</dd></dl>
+      <p class="dl-swipe">${th('delivery.hero.swipe')}</p><button class="carbtn go wide dl-next">${th('common.next')}</button>`;
     hero.hidden = false;
     // Vorschaubild für die Übersicht (echtes Modell)
     later(300, () => {   // kleines Vorschaubild des echten Modells für die Übersicht
@@ -596,14 +603,14 @@ export function createDelivery({ renderer, sound, save, stage, onCarReady }) {
     const cars = rewards.filter((r) => r.kind === 'car'), coins = rewards.filter((r) => r.kind === 'coins').reduce((a, r) => a + r.n, 0);
     const dias = rewards.filter((r) => r.kind === 'diamonds').reduce((a, r) => a + r.n, 0);
     const sum = el.querySelector('.dl-sum');
-    sum.innerHTML = `<h2>LIEFERUNG ABGESCHLOSSEN</h2><ul>
-        ${coins ? `<li class="dl-sc"><b>+ ${fmt(coins)} MÜNZEN</b></li>` : ''}
-        ${dias ? `<li class="dl-sc dia"><b>+ ${fmt(dias)} DIAMANTEN</b></li>` : ''}
+    sum.innerHTML = `<h2>${th('delivery.summary.title')}</h2><ul>
+        ${coins ? `<li class="dl-sc"><b>${th('delivery.summary.coins', { count: coins })}</b></li>` : ''}
+        ${dias ? `<li class="dl-sc dia"><b>${th('delivery.summary.diamonds', { count: dias })}</b></li>` : ''}
         ${cars.map((r) => { const v = vehicleInfo(r.key); return `<li class="dl-sv" style="--ta:${TIERS[r.tier].a}">${st.thumbs[r.key] ? `<img alt="" src="${st.thumbs[r.key]}">` : `<span class="dl-ph">${v.logo ? `<img alt="" src="${esc(v.logo)}">` : ''}</span>`}
-          <span><b>${esc(v.brandName || '')} ${esc(v.model || v.name)}</b><small>NEUES FAHRZEUG</small></span>
-          <button class="carbtn go" data-drive="${r.key}">Jetzt fahren</button></li>`; }).join('')}
+          <span><b>${esc(v.brandName || '')} ${esc(v.model || v.name)}</b><small>${th('delivery.category.newVehicle')}</small></span>
+          <button class="carbtn go" data-drive="${r.key}">${th('delivery.summary.driveNow')}</button></li>`; }).join('')}
       </ul>
-      <div class="pbtns">${cars.length ? '<button class="carbtn" data-garage>Zur Garage</button>' : ''}<button class="carbtn ${cars.length ? '' : 'go wide'}" data-close-d>${cars.length ? 'Schließen' : 'Bestätigen'}</button></div>`;
+      <div class="pbtns">${cars.length ? `<button class="carbtn" data-garage>${th('delivery.summary.toGarage')}</button>` : ''}<button class="carbtn ${cars.length ? '' : 'go wide'}" data-close-d>${th(cars.length ? 'common.close' : 'common.confirm')}</button></div>`;
     sum.hidden = false;
     sfx.done();
     sum.onclick = (e) => {

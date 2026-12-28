@@ -1,11 +1,12 @@
 // Freischaltungen (Punkt 50): eine gemeinsame Inszenierung für Auto, Lack, Titel, Rahmen, Banner und Abzeichen.
 // Zeigt nur, was bereits gutgeschrieben und gespeichert ist; die Warteschlange liegt im Spielstand (save.unlockQ),
 // Schliessen, Überspringen oder ein Neustart vergeben nichts erneut. Mehrere Belohnungen werden gebündelt.
-import { framed } from './cosmetics.js?v=20261226051401';
-import { avatarMarkup } from './profile.js?v=20261226051401';
-import { PASS_PAINTS } from './optik.js?v=20261226051401';
-import { writeSave } from './save.js?v=20261226051401';
-import { reducedMotion } from './prefs.js?v=20261226051401';
+import { framed } from './cosmetics.js?v=20261228050039';
+import { avatarMarkup } from './profile.js?v=20261228050039';
+import { PASS_PAINTS } from './optik.js?v=20261228050039';
+import { writeSave } from './save.js?v=20261228050039';
+import { reducedMotion } from './prefs.js?v=20261228050039';
+import { t, th } from './i18n.js?v=20261228050039';
 
 // Gezeigt wird über die gemeinsame Warteschlange im Hauptmenü (meldungen.js): sie meldet sich hier an und ruft zeige()
 let tor = null, instanz = null;
@@ -16,8 +17,12 @@ export const freischaltungen = {
 };
 
 export const RARITY_COL = { common: '#b9c1cc', rare: '#5ddfff', epic: '#ff2b43', legend: '#ffcc4a' };
-const RARITY_DE = { common: 'Gewöhnlich', rare: 'Selten', epic: 'Episch', legend: 'Legendär' };
-const KIND_DE = { car: 'Fahrzeug', paint: 'Lack', title: 'Titel', frame: 'Profilrahmen', banner: 'Banner', badge: 'Abzeichen' };
+const KINDS = ['car', 'paint', 'title', 'frame', 'banner', 'badge'];
+const seltenheit = (r) => (RARITY_COL[r] ? t(`unlock.rarity.${r}`) : '');
+const art = (k) => t(KINDS.includes(k) ? `unlock.kind.${k}` : 'unlock.kind.other');
+/** name, text und src eines Eintrags: { key, werte } (erscheint in der gewählten Sprache; Werte dürfen selbst { key, werte } sein)
+ *  oder fertiger Text (Eigennamen und Einträge aus älteren Spielständen) */
+const wort = (v) => (v && typeof v === 'object' ? (v.key ? t(v.key, Object.fromEntries(Object.entries(v.werte || {}).map(([k, x]) => [k, x && typeof x === 'object' ? () => wort(x) : x]))) : '') : String(v ?? ''));
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const unlockQ = (save) => (Array.isArray(save.unlockQ) ? save.unlockQ : (save.unlockQ = []));
@@ -39,23 +44,23 @@ export function createUnlock({ stage, sound, save, onGarage, onProfile }) {
       return `<div class="ulpaint"><img class="ulcar" src="assets/cars/${esc(it.car)}.webp" alt=""><i style="background:radial-gradient(circle at 35% 30%, ${pe}, ${hex} 62%)"></i></div>`;
     }
     if (it.kind === 'frame') return `<div class="ulframe">${framed(avatarMarkup(save.profile.name, save.profile.avatar), it.ref, 'ulfr')}</div>`;
-    if (it.kind === 'banner') return `<div class="ulbanner dcard bn-${esc(it.ref)}"><b>${esc(save.profile.name || 'Fahrer')}</b></div>`;
-    if (it.kind === 'title') return `<div class="ultitle">${esc(it.text || it.name)}</div>`;
+    if (it.kind === 'banner') return `<div class="ulbanner dcard bn-${esc(it.ref)}"><b${save.profile.name ? ' translate="no"' : ''}>${save.profile.name ? esc(save.profile.name) : th('profile.card.unnamed')}</b></div>`;
+    if (it.kind === 'title') return `<div class="ultitle">${esc(wort(it.text || it.name))}</div>`;
     return `<div class="ulbadge" style="--c:${col}"><b>${esc(it.tier || '')}</b></div>`;
   };
   function render() {
     const it = list[idx], col = RARITY_COL[it.rarity] || RARITY_COL.common;
-    const go = it.kind === 'car' || it.kind === 'paint' ? 'In der Garage ansehen' : 'Im Profil ansehen';
+    const go = th(it.kind === 'car' || it.kind === 'paint' ? 'unlock.viewInGarage' : 'unlock.viewInProfile');
     el.style.setProperty('--rc', col);
     el.innerHTML = `<div class="ulcard" role="document">
         <div class="ulpulse" aria-hidden="true"></div>
         ${list.length > 1 ? `<small class="ulcount">${idx + 1} / ${list.length}</small>` : ''}
-        <small class="ulkind">${KIND_DE[it.kind] || 'Belohnung'} · <span>${RARITY_DE[it.rarity] || ''}</span></small>
+        <small class="ulkind">${th('unlock.kindRarity', { kind: () => art(it.kind), rarity: () => seltenheit(it.rarity) })}</small>
         <div class="ulobj">${visual(it)}</div>
-        <h2 id="ultitle">${esc(it.name)}</h2>
-        ${it.src ? `<p class="ulsrc">${esc(it.src)}</p>` : ''}
-        <div class="ulbtns"><button class="carbtn go" data-next>${idx < list.length - 1 ? 'Weiter' : 'Fertig'}</button><button class="carbtn" data-go>${go}</button></div>
-        ${list.length > 1 && idx < list.length - 1 ? '<button class="ulskip" data-skip>Alle überspringen</button>' : ''}
+        <h2 id="ultitle">${esc(wort(it.name))}</h2>
+        ${it.src ? `<p class="ulsrc">${esc(wort(it.src))}</p>` : ''}
+        <div class="ulbtns"><button class="carbtn go" data-next>${th(idx < list.length - 1 ? 'common.next' : 'unlock.done')}</button><button class="carbtn" data-go>${go}</button></div>
+        ${list.length > 1 && idx < list.length - 1 ? `<button class="ulskip" data-skip>${th('unlock.skipAll')}</button>` : ''}
       </div>`;
     el.classList.toggle('still', reducedMotion(save));
     el.querySelector('[data-next]').focus({ preventScroll: true });

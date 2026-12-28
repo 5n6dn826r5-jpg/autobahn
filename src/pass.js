@@ -1,9 +1,10 @@
 // Battle Pass: Saison, XP, Stufen, Belohnungen, Missionen und Boosts. Zahlen in pass-config.js.
 // Spielstand: save.pass (neuer Schlüssel im Spielstand, alte Spielstände bekommen ihn beim Laden).
-import { PASS, REWARDS, SAISONS, saisonConfig, BOOSTS, TITLES } from './pass-config.js?v=20261226051401';
-import { EVENTS } from './config.js?v=20261226051401';
-import { rpc } from './online.js?v=20261226051401';
-import { earn } from './coins.js?v=20261226051401';
+import { t } from './i18n.js?v=20261228050039';
+import { PASS, REWARDS, SAISONS, saisonConfig, BOOSTS, titelText, extraText, extraBekannt, verbinde } from './pass-config.js?v=20261228050039';
+import { EVENTS } from './config.js?v=20261228050039';
+import { rpc } from './online.js?v=20261228050039';
+import { earn } from './coins.js?v=20261228050039';
 
 const DAY = 86400000;
 let season = null;                // { id, start (ms), end (ms) } – vom Server oder Fallback
@@ -64,7 +65,7 @@ function nachreichen(save, alt) {
   for (const track of alt.premium === id ? ['f', 'p'] : ['f']) {
     for (let t = 1; t <= lv; t++) if (!da[track].includes(t)) { const r = REWARDS[t - 1][track === 'f' ? 0 : 1]; for (const x of einzeln(r)) posten.push({ ...x, stufe: t, spur: track, neu: !vorhanden(save, x) }); give(save, r, null, `pass:${id}:${t}:${track}`); texte.push(rewardText(r)); }
   }
-  for (let n = (alt.bonus || 0) + 1; n <= Math.floor((alt.xp - totalXp()) / PASS.bonusEvery); n++) { earn(save, 'pass', PASS.bonusCr, `pass:${id}:bonus:${n}`); texte.push(`${PASS.bonusCr.toLocaleString('de-DE')} Münzen`); posten.push({ t: 'cr', n: PASS.bonusCr }); }
+  for (let n = (alt.bonus || 0) + 1; n <= Math.floor((alt.xp - totalXp()) / PASS.bonusEvery); n++) { earn(save, 'pass', PASS.bonusCr, `pass:${id}:bonus:${n}`); texte.push(t('common.amount.coins', { count: PASS.bonusCr })); posten.push({ t: 'cr', n: PASS.bonusCr }); }
   if (texte.length) save.pass.nachgereicht = { saison: id, liste: texte.slice(0, 120), posten };   // zum Anzeigen (nimmNachgereicht)
 }
 const einzeln = (r) => (r.t === 'multi' ? r.list.flatMap(einzeln) : [r]);
@@ -80,7 +81,14 @@ export function nimmNachgereicht(save) {
   const n = save.pass && save.pass.nachgereicht;
   if (!n) return null;
   delete save.pass.nachgereicht;
-  return Array.isArray(n.liste) && n.liste.length ? { ...n, posten: Array.isArray(n.posten) ? n.posten : [] } : null;
+  const posten = Array.isArray(n.posten) ? n.posten : [];
+  return Array.isArray(n.liste) && n.liste.length ? { ...n, ...(posten.length ? { liste: nachText(posten) } : {}), posten } : null;
+}
+/** dieselbe Liste in der aktuellen Sprache (gespeichert ist der Text von damals): was zu einer Stufe gehört, steht zusammen */
+function nachText(posten) {
+  const l = [];
+  for (const r of posten) { const v = l[l.length - 1]; if (r.stufe && v && v[0].stufe === r.stufe && v[0].spur === r.spur) v.push(r); else l.push([r]); }
+  return l.slice(0, 120).map((g) => verbinde('pass.reward.both', g, rewardText));
 }
 export const isPremium = (save) => passOf(save).premium === seasonInfo().id;
 
@@ -95,11 +103,11 @@ export function bonusOpen(save) { const p = passOf(save); return Math.max(0, Mat
 
 export function rewardText(r) {
   if (!r) return '';
-  if (r.t === 'cr') return `${r.n.toLocaleString('de-DE')} Münzen`;
+  if (r.t === 'cr') return t('common.amount.coins', { count: r.n });
   if (r.t === 'boost') return BOOSTS[r.k].name;
-  if (r.t === 'title') return `Titel „${TITLES[r.k]}“`;
-  if (r.t === 'soon') return r.name;
-  if (r.t === 'multi') return r.list.map(rewardText).join(' + ');
+  if (r.t === 'title') return t('pass.named.title', { name: () => titelText(r.k) });
+  if (r.t === 'soon') return extraBekannt(r.k) ? extraText(r.k).voll : r.name;
+  if (r.t === 'multi') return verbinde('pass.reward.both', r.list, rewardText);
   return r.k;
 }
 
@@ -169,8 +177,12 @@ export function missionsOf(save) {
 }
 const ALLE = Object.values(SAISONS).flatMap((k) => [...k.daily, ...k.weekly]);
 /** Angaben zu einer Mission (Kennung oder Eintrag aus dem Spielstand). Eine unbekannte Kennung gibt einen Platzhalter, nie undefined */
-export const defOf = (x) => (x && typeof x === 'object' && x.def && x.def.m ? x.def : ALLE.find((d) => d.id === (x && typeof x === 'object' ? x.id : x))
-  || { id: String((x && x.id) || x), txt: 'Mission nicht mehr verfügbar', m: '', goal: 1, xp: 0 });
+export function defOf(x) {
+  const d = x && typeof x === 'object' && x.def && x.def.m ? x.def : null, id = d ? d.id : x && typeof x === 'object' ? x.id : x, k = ALLE.find((q) => q.id === id);
+  // gespeicherte Mission: Ziel und XP aus dem Spielstand, Text aus dem Katalog mit diesen Zahlen. Der gespeicherte Text bleibt für ältere Spielversionen und unbekannte Missionen
+  if (d) return k && k.m === d.m && k.agg === d.agg ? { ...d, get txt() { return Reflect.get(k, 'txt', d); } } : d;
+  return k || { id: String((x && x.id) || x), get txt() { return t('pass.mission.gone'); }, m: '', goal: 1, xp: 0 };
+}
 /** eine Tagesmission einmal am Tag tauschen */
 export function swapDaily(save, i) {
   const m = missionsOf(save);
@@ -206,7 +218,7 @@ export function addRun(save, run, boostXp, trackXp = 0) {
       else if (d.agg === 'count') it.prog += v >= d.min ? 1 : 0;
       else it.prog += v;
       if (it.prog >= d.goal) {
-        it.done = true; mxp += d.xp; lines.push(`Mission erledigt: ${d.txt} (+${d.xp} XP)`);
+        it.done = true; mxp += d.xp; lines.push(t('pass.run.missionDone', { mission: () => d.txt, xp: d.xp }));
         if (isDaily) { r.dailies = (r.dailies || 0) + 1; }
       }
     }
@@ -214,9 +226,9 @@ export function addRun(save, run, boostXp, trackXp = 0) {
   step(m.daily, true);
   step(m.weekly, false);                                   // enthält die eben erledigten Tagesmissionen (r.dailies) genau einmal
   p.xp += xp + mxp;
-  if (xp > 0) lines.unshift(`Battle Pass: +${(xp + mxp).toLocaleString('de-DE')} XP${boostXp ? ' (XP-Boost ×2)' : sbXp ? ` (davon ${sbXp.toLocaleString('de-DE')} durch Doppelte XP)` : ''}`);
+  if (xp > 0) lines.unshift(boostXp ? t('pass.run.xpBoosted', { xp: xp + mxp }) : sbXp ? t('pass.run.xpDouble', { xp: xp + mxp, bonus: sbXp }) : t('pass.run.xp', { xp: xp + mxp }));
   const lvl1 = levelOf(p.xp).lvl;
-  if (lvl1 > lvl0) lines.push(`Pass-Stufe ${lvl1} erreicht!`);
+  if (lvl1 > lvl0) lines.push(t('pass.run.levelUp', { n: lvl1 }));
   return lines;
 }
 

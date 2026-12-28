@@ -1,0 +1,260 @@
+2088|Klepni na nitro vpravo dole
+2089|Klepni vpravo dole na nitro: na {sec, plural, one {# sekundu} few {# sekundy} many {# sekundy} other {# sekund}} vyšší rychlost a dvojnásobné body. Tady dostaneš 2 láhve zdarma – další najdeš v obchodě a v denní odměně.
+2090|Kulaté tlačítko s láhví úplně vpravo dole. Vedle je klakson – ten je jen pro zábavu.
+2091|Nitro zapáleno!
+2092|Smyk
+2093|Rychle klepej!
+2094|Za chvilku ti ujede zadek auta! Čas se zpomalí – klepej co nejrychleji, dokud se kruh nenaplní.
+2095|Nejrychlejší je klepat střídavě dvěma prsty.
+2096|Moc pomalu – auto se roztočí, ve skutečné hře by jízda skončila. Ještě jednou!
+2097|Kontrola zpět!
+2098|Radary a porouchaná auta
+2099|Vyhni se autu, nech se vyfotit radarem
+2100|V odstavném pruhu někdy stojí porouchaná auta – nenaraž do nich! Radar naopak dává body: čím rychleji, tím víc (od {speed}).
+2101|Zůstaň ve třech jízdních pruzích a půjde to samo.
+2102|Radar tě vyfotil!
+2103|Sjezdy
+2104|Projeď kolem sjezdu
+2105|Každý sjezd, který mineš, dává body navíc. Od násobiče ×3 se počítá jako „{bonus}“ – dvakrát tolik!
+2106|Sjezd!
+2107|Policie
+2108|Vydrž, dokud to policie nevzdá
+2109|3× moc těsné předjetí nebo moc dlouho v odstavném pruhu? Pak přijede policie. Vydrž, dokud to nevzdá (jinak 30 sekund, tady jen 12), nebo ji nech nabourat do provozu. Během honičky se body počítají dvojnásobně.
+2110|Projížděj těsně kolem aut – policie pak musí uhýbat („{bonus}“) a možná nabourá.
+2111|Policie setřesena!
+2112|Události
+2113|Před stavbou změň pruh
+2114|Čím víc kilometrů celkem najedeš, tím víc událostí se odemkne: tunely, záchranářská ulička, bouřka… Tady je stavba – jeden pruh je zavřený.
+2115|Sleduj výstražné značky a změň pruh včas.
+2116|Stavba zvládnuta!
+2117|Bouračka
+2118|Vlevo do svodidel
+2119|Bouračka jízdu ukončí. Vyzkoušej si to: naraž vlevo do svodidel!
+2120|Po bouračce uvidíš své body, mince a XP do Battle Passu. V tutoriálu se samozřejmě nic nepočítá.
+2121|Konec jízdy!
+2122|Body
+2123|XP
+2124|Tutoriál zvládnut!
+2125|Teď už můžeš na dálnici.
+2126|Kromě režimu Klasika je tu ještě Protisměr (všechna auta jedou proti tobě), Časovka ({distance} proti hodinám) a 1v1 proti přátelům – vybereš si pod logem.
+2127|Tvoje odměna
+2128|Tuto odměnu už máš.
+2129|Prohlídka nabídek
+2130|Hotovo
+2131|Garáž
+2132|Tady si vybíráš auto a kupuješ nová.
+2133|Tuning a vzhled
+2134|Tuning auto zrychlí (motor, nitro…). Ve vzhledu měníš jen to, jak vypadá: lak, disky, samolepky, neony.
+2135|Showroom
+2136|Tvůj showroom je tvůj veřejný profil řidiče: vyber si sem jedno ze svých aut. Ostatní ho vidí s lakem, tuningem a SPZ i s tvými údaji řidiče a můžou mu dát lajk. Co je veřejné, určíš v nastavení pod „Účet“.
+2137|SPZ
+2138|Ve svém profilu (vlevo nahoře) si nastavíš vlastní SPZ.
+2139|Úkoly
+2140|Denní a týdenní úkoly přinášejí mince navíc.
+2141|Battle Pass
+2142|Každou jízdou sbíráš XP a postupuješ o úrovně výš. Řadu zdarma má každý, Premium přidává další odměny.
+2143|Žebříček a přátelé
+2144|Porovnej se s ostatními, najdi si přátele a vyzvi je na 1v1.
+2145|Režim
+2146|Tady vybíráš režim: Klasika, Protisměr, Časovka nebo 1v1.
+2147|Nastavení
+2148|Tady si můžeš tutoriál kdykoli zopakovat.
+2149|Ukončit prohlídku
+2150|Klepnutím dál
+2151|Režim
+2152|Rekord
+2153|Top čas
+2154|Rekord, {mode}: {points}
+2155|Nejlepší čas v časovce, {track}: {time}
+2156|Nejlepší čas v časovce, {track}: zatím žádný
+2157|Otevřít obchod
+2158|{count, plural, one {Schránka, # nepřečtená} few {Schránka, # nepřečtené} many {Schránka, # nepřečtené} other {Schránka, # nepřečtených}}
+2159|Trať: {track}, {region}. Vybrat trať
+2160|Otevřít profil řidiče
+2161|Garáž
+2162|Úkoly
+2163|Pass
+2164|Žebříček
+2165|Rivalové
+2166|Schránka
+2167|Menu
+2168|Nastavení
+2169|Klasika
+2170|Běžný provoz, policie a události
+2171|Protisměr
+2172|Všichni jedou proti tobě. Jak dlouho vydržíš?
+2173|Časovka
+2174|5 km, 5 bran: dojeď do cíle, než vyprší čas
+2175|1v1 proti přátelům
+2176|Živě proti příteli, 3 kola
+2177|{count, plural, one {mince} few {mince} many {mince} other {mincí}}
+2178|{name} (zamčeno)
+2179|Upravit profil
+2180|Vybrat profilový obrázek
+2181|Odebrat profilový obrázek
+2182|Tvoje přezdívka
+2183|{count, plural, one {#× zvládnuto} few {#× zvládnuto} many {#× zvládnuto} other {#× zvládnuto}}
+2184|od {km} km
+2185|Promeškáno
+2186|Promeškáno · {done} / {goal}
+2187|Promeškáno · {done} / {goal} km
+2188|{count, plural, one {# mince nezískána} few {# mince nezískány} many {# mince nezískáno} other {# mincí nezískáno}}
+2189|Rekord
+2190|Jízdy
+2191|Kilometry
+2192|Nejdelší jízda
+2193|Max. rychlost
+2194|O vlásek
+2195|Policie setřesena
+2196|Nabouraná policejní auta
+2197|Únik agresorovi
+2198|Nitro zapáleno
+2199|Nejlepší násobič
+2200|Doba jízdy
+2201|Nejdelší série
+2202|Splněné úkoly
+2203|Auta
+2204|Oblíbené auto
+2205|Změnit SPZ?
+2206|Nedostatek mincí
+2207|Dosavadní SPZ
+2208|Nová SPZ
+2209|Aktuální zůstatek
+2210|Cena změny
+2211|Zbývající zůstatek
+2212|Další změna
+2213|Cena této změny SPZ: {cost}.<br>Tvůj zůstatek: {balance}.<br>Ještě ti chybí: {missing}.
+2214|{count, plural, one {Změnit za # minci} few {Změnit za # mince} many {Změnit za # mince} other {Změnit za # mincí}}
+2215|Tuto SPZ už někdo má.
+2216|Tuto SPZ už někdo má. Vyber prosím jinou.
+2217|Cena se změnila. Nic se neodečetlo. Zkontroluj prosím novou částku.
+2218|Banner „{name}“
+2219|Rámeček „{name}“
+2220|Odměny z minulé sezóny
+2221|Dosaženo, ale nevyzvednuto. Už připsáno: {items}.
+2222|Do Battle Passu
+2223|Battle Pass · úroveň {level}, připsáno dodatečně
+2224|{count}× {item}
+2225|ještě {d} d {h} h
+2226|ještě {h} h {m} min
+2227|ještě {m} min
+2228|Showroom
+2229|Nejdřív si vytvoř profil řidiče, aby ostatní mohli vidět tvoje auto.
+2230|Vystavit auto
+2231|Klepni na auto ze své garáže. Ostatní ho uvidí s tvým lakem a tuningem.
+2232|Vystaveno
+2233|Uloženo, ale zatím neodesláno. Proběhne to automaticky, jakmile bude server znovu dostupný.
+2234|Nahlásit: {name}
+2235|Proč tohoto hráče nahlašuješ? Každé nahlášení prověříme.
+2236|Urážlivá přezdívka
+2237|Urážlivá SPZ nebo vozidlo
+2238|Podvod nebo cheatování
+2239|Něco jiného
+2240|Nepovinné: co přesně? (max. 300 znaků)
+2241|Hráče také zablokovat
+2242|Odeslat nahlášení
+2243|Ještě nemáš online profil.
+2244|Nahlášení teď není možné. Zkus to prosím později.
+2245|Díky za nahlášení
+2246|Podíváme se na to.
+2247|Podíváme se na to. Hráč je pro tebe zablokovaný.
+2248|Zablokovaní hráči
+2249|Hráč
+2250|Odblokovat
+2251|Nikoho nemáš zablokovaného.
+2252|Zablokované hráče neuvidíš v žebříčcích ani v showroomu a jejich pozvánky na 1v1 se nezobrazí.
+2253|Hotovo
+2254|Uplatnit kód
+2255|Zadej svůj dárkový kód a získej exkluzivní odměny.
+2256|Dárkový kód
+2257|Vložit
+2258|Vložit ze schránky zařízení
+2259|Vkládání není povoleno – podrž prst na poli a vyber „Vložit“.
+2260|Uplatnit
+2261|Ověřuje se…
+2262|Účet
+2263|Host – bez zálohy
+2264|Offline – zálohuje se později
+2265|Přihlášeno · záloha čeká
+2266|Přihlášeno · zálohováno
+2267|{date} {time}
+2268|zatím nikdy
+2269|Poslední záloha: <b>{at}</b>
+2270|Poslední záloha: <b>{at}</b> · nový postup čeká
+2271|Účet Highway Overdose
+2272|bez e-mailu
+2273|Tvůj účet
+2274|Přihlášeno přes {provider}
+2275|Odhlásit se
+2276|Zálohovat teď
+2277|Zálohuje se…
+2278|Zálohováno.
+2279|Žádné připojení. Záloha proběhne automaticky, jakmile budeš online.
+2280|Zálohování se nepovedlo.
+2281|Odhlášeno. Tvoje uložená hra zůstává v tomto zařízení.
+2282|Smazat účet
+2283|Zapomenuté heslo
+2284|Vytvořit účet
+2285|Přihlásit se
+2286|Zadej svůj e-mail. Pošleme ti odkaz, přes který si nastavíš nové heslo.
+2287|S účtem se tvoje uložená hra zálohuje. Můžeš si ji přenést do nového telefonu a o nic nepřijdeš, ani když aplikaci smažeš.
+2288|Jako host máš hru uloženou jen v tomto zařízení. Když se aplikace smaže, postup je pryč.
+2289|Přihlásit se přes {provider}
+2290|nebo s účtem Highway Overdose
+2291|E-mail
+2292|Heslo
+2293|Heslo (min. 8 znaků)
+2294|Zopakovat heslo
+2295|Poslat odkaz
+2296|Poslat e-mail znovu
+2297|Poslat znovu za {seconds} s
+2298|Zpět k přihlášení
+2299|Už máš účet? Přihlas se
+2300|Vytvořit nový účet
+2301|Zapomenuté heslo?
+2302|Zadej prosím platný e-mail.
+2303|Heslo musí mít aspoň 8 znaků.
+2304|Zadej prosím heslo.
+2305|Hesla se neshodují.
+2306|Pokud existuje účet s adresou <b>{email}</b>, odkaz je na cestě. Podívej se i do spamu.
+2307|Už jen krok: na adresu <b>{email}</b> odešel e-mail. Klepni v něm na odkaz a pak se tady přihlas.
+2308|Přihlášeno. Tvoje uložená hra se odteď zálohuje automaticky.
+2309|E-mail potvrzen – přihlášení proběhlo.
+2310|Smazat účet?
+2311|Smaže se tvoje přihlášení, uložená hra v cloudu a tvůj online profil (žebříček, přátelé, showroom). Tento krok <b>nejde vrátit</b>.<br><br>Uložená hra v tomto zařízení ti zůstane jako hostovi.
+2312|SMAZAT
+2313|Pro potvrzení napiš {word}
+2314|Potvrzení
+2315|Trvale smazat
+2316|Maže se…
+2317|Smazání se nepovedlo.
+2318|Tvůj účet byl smazán.
+2319|Kterou uloženou hru si nechat?
+2320|V tomto zařízení a ve tvém účtu jsou různé uložené hry. Ta druhá se nahradí – předtím ji zálohujeme v zařízení.
+2321|Toto zařízení
+2322|Účet (cloud)
+2323|{km} km · {runs, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}}
+2324|{cars, plural, one {# auto} few {# auta} many {# auta} other {# aut}} · {coins}
+2325|Sloučit obě
+2326|Auta, díly a rekordy z obou. Přezdívka a mince se vezmou z účtu.
+2327|Nové heslo
+2328|Nové heslo (min. 8 znaků)
+2329|Zopakovat
+2330|Aspoň 8 znaků.
+2331|Heslo změněno. Přihlášení proběhlo.
+2332|Dálnice
+2333|Německo
+2334|Lesní mosty a větrné elektrárny
+2335|Alpský průsmyk
+2336|Švýcarsko
+2337|Horské jezero a viadukty
+2338|Tokyo Bay
+2339|Japonsko
+2340|Nadzemní silnice v neonovém světle
+2341|Dunový okruh
+2342|Emiráty
+2343|Písečné hřebeny ve večerním světle
+2344|Red Canyon
+2345|USA
+2346|Pískovec a ocelové mosty
+2347|{item}: {detail}

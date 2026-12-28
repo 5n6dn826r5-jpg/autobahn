@@ -1,0 +1,260 @@
+1301|{goal}× Kawalan diperoleh semula
+1302|{n} / {goal} × Raja kombo
+1303|{goal}× Raja kombo
+1304|Tacho-Tim
+1305|Hijau limau Tim
+1306|Pemula yang kerap silap – sesuai untuk memanaskan badan.
+1307|Penjinak Tacho-Tim
+1308|Jadi inilah pemandu baharu itu? Jumpa lagi nanti.
+1309|Harap ada banyak masa lapang!
+1310|Hehe, jumpa lagi!
+1311|Fuh, nyaris!
+1312|Hei, tunggulah!
+1313|Nampak tak lampu belakang saya?
+1314|Okey… hebat juga anda.
+1315|Mungkin lain kali, budak baharu.
+1316|Kereta Keluarga
+1317|Biru muda keluarga
+1318|Pesaing yang menghiburkan, laju tanpa disangka, suka guna lorong kecemasan.
+1319|Igauan keluarga
+1320|Mak kata hari ini boleh pandu laju!
+1321|Pakai tali pinggang, anak-anak!
+1322|Beri laluan, keluarga nak lalu!
+1323|Alamak! Anak-anak sedang tidur!
+1324|Kami berhenti rehat tadi, okey?
+1325|Siapa brek, dia kalah!
+1326|Okey… hebat juga anda. Anak-anak pun kagum.
+1327|Ditinggalkan kereta keluarga. Aduh.
+1328|Retro-Ralle
+1329|Jingga retro Ralle
+1330|Sentiasa berslalom dan menghalang lorong.
+1331|Penyingkir Ralle
+1332|Dulu semuanya lebih baik – kereta pun sama.
+1333|Old school, baby!
+1334|Retro kalahkan moden!
+1335|Opsss, cantik slalom itu!
+1336|Karburetor saya perlukan masa sekejap…
+1337|Kiri, kanan, kiri – boleh buat?
+1338|Okey… hebat juga anda. Macam zaman 80-an.
+1339|Yang klasik memang menang.
+1340|Si Pengekor
+1341|Hitam matte Pengekor
+1342|Melekat pada bampar anda, mengekori rapat dan menolak anda ke arah trafik.
+1343|Igauan pengekor
+1344|Lorong kiri lorong saya.
+1345|Ke tepi, atau saya yang tolak!
+1346|Lorong kanan kosong, siput!
+1347|Ke tepi!
+1348|Saya betul-betul di belakang ni…
+1349|Nak rasa lampu tinggi?
+1350|Okey… hebat juga anda. Respek.
+1351|Kan dah kata: ke tepi!
+1352|Helang Malam
+1353|Violet Helang Malam
+1354|Perlumbaan waktu malam. Dia lebih laju sedikit – hanya dengan cucuk angin anda boleh mengejarnya.
+1355|Pemburu helang
+1356|Malam ini milik saya.
+1357|Ikut sahaja lampu belakang saya.
+1358|Terlalu perlahan untuk malam.
+1359|Nyaris. Tetapi bergaya.
+1360|Cucuk angin saya sementara boleh.
+1361|Dalam gelap, anda langsung tak kelihatan.
+1362|Okey… hebat juga anda. Malam kini milik anda.
+1363|Dalam gelap, anda sesat.
+1364|Si Kembar
+1365|Kembar firus
+1366|Kembar magenta
+1367|Dua lawan serentak: anda mesti sampai ke penamat sebelum kedua-duanya. Seorang menghalang, seorang lagi memecut pergi.
+1368|Pemecah kembar
+1369|Kami berdua. Anda seorang.
+1370|Berdua lebih baik!
+1371|Salah seorang kami sentiasa di depan.
+1372|Alamak – abang, hati-hati!
+1373|Abang saya akan uruskan.
+1374|Potonglah… kalau boleh.
+1375|Okey… hebat juga anda. Lawan kami berdua pula.
+1376|Dua lawan satu – memang dah agak.
+1377|Outlaw
+1378|Merah darah Outlaw
+1379|Pecutannya ganas, tetapi lemah pada kelajuan tinggi. Polis memburu anda berdua.
+1380|Penegak undang-undang
+1381|Peraturan? Tak pernah dengar.
+1382|Dengar siren itu? Untuk kita.
+1383|V8 ucap selamat tinggal!
+1384|Ha! Hampir!
+1385|Bila dah laju, saya semput…
+1386|Polis tangkap anda dahulu!
+1387|Okey… hebat juga anda. Bagi orang yang patuh undang-undang.
+1388|Outlaw sentiasa menang.
+1389|Profesor
+1390|Perak Profesor
+1391|Garisan pemanduannya sempurna tanpa silap. Hanya boleh dikalahkan dengan masa nitro yang tepat (3 nitro diberi untuk perlumbaan ini).
+1392|Penewas Profesor
+1393|Menarik. Mari kita kira.
+1394|Garisan ideal tidak pernah menipu.
+1395|Fizik menyebelahi saya.
+1396|Tepat seperti biasa.
+1397|Sisihan kecil. Sedang dibetulkan.
+1398|Garisan anda… tidak cekap.
+1399|Okey… hebat juga anda. Itu di luar pengiraan.
+1400|Seperti yang diramalkan.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Ribut dan terowong muncul di tengah-tengah perlumbaan.
+1404|Penghalau syaitan
+1405|Selamat datang ke neraka.
+1406|Sekejap lagi keadaan jadi panas.
+1407|Terbakarlah!
+1408|Panas, kan?
+1409|Ribut menyebelahi saya.
+1410|Terasa bahangnya?
+1411|Okey… hebat juga anda. Hebat macam syaitan.
+1412|Pergi ke neraka.
+1413|OVERDOSE Black
+1414|Perlumbaan 3 fasa: trafik sesak → polis → ribut. 3 nitro diberi untuk perlumbaan ini.
+1415|Penewas OVERDOSE
+1416|Anda tidak tahu apa yang menanti.
+1417|Terlalu perlahan.
+1418|Itu tidak mengubah apa-apa.
+1419|Anda hanya bayang-bayang.
+1420|Okey… hebat juga anda. Andalah Overdose sekarang.
+1421|Datang semula apabila sudah bersedia.
+1422|km/j
+1423|Cucuk angin
+1424|sedia
+1425|potong ke tepi
+1426|Pandu uji: {car} – satu perjalanan
+1427|Kereta
+1428|Hadiah dalam peti masuk
+1429|Nyaris
+1430|Tiada nitro
+1431|Nitro sudah habis
+1432|Tiada nitro – beli di kedai
+1433|Polis!
+1434|Bantuan polis tiba!
+1435|Polis terlanggar!
+1436|Polis berputus asa
+1437|Berjaya lepas!
+1438|Polis ditutup
+1439|Kamera laju · {speed}
+1440|Peluang kedua!
+1441|Teruskan!
+1442|{sec, plural, other {{n} saat}}
+1443|+{count, plural, other {# mata}}
+1444|+{count, plural, other {# syiling}}
+1445|Nyawa tambahan dikutip
+1446|Boost super
+1447|XP berganda
+1448|+1 berlian
+1449|Kereta pinjam sedang disediakan…
+1450|Penamat!
+1451|Masa tamat
+1452|Hantu: {name}
+1453|Hantu: masa terbaik anda
+1454|Kawan
+1455|Perjalanan yang disimpan sudah rosak.
+1456|Hantu tidak dimuatkan: {reason} Perjalanan tanpa hantu.
+1457|Perkongsian telah ditarik balik.
+1458|Hantu telah dipadam.
+1459|Profil dalam talian tidak dilog masuk.
+1460|Masa sambungan tamat.
+1461|Tiada profil dalam talian.
+1462|Pelayan menolak permintaan.
+1463|Tiada rakaman.
+1464|Rakaman sudah rosak.
+1465|Hantu belum disediakan pada pelayan.
+1466|Tiada jeda dalam 1v1
+1467|Menamatkan bermakna mengalah: anda kalah perlumbaan ini.
+1468|Menamatkan bermakna mengalah: tiada masa yang dikira.
+1469|Tiada apa-apa dikira dalam tutorial. Anda boleh sambung kemudian.
+1470|Laluan
+1471|Mod
+1472|Jarak
+1473|Kelajuan
+1474|Masa
+1475|Mata
+1476|Pesaing
+1477|1v1
+1478|Tertangkap!
+1479|Ditahan!
+1480|Anda mengalah
+1481|Perjalanan tamat
+1482|Pusingan dimenangi
+1483|{points, plural, other {# mata}} · {distance}
+1484|Tutup
+1485|Putih perak
+1486|Ungu
+1487|Merah
+1489|Api
+1490|Letupan ekzos
+1491|Hujung kesesakan
+1492|Kerja jalan
+1493|Muatan jatuh
+1494|Terowong
+1495|Laluan penyelamat
+1496|Muatan besar
+1497|Ribut
+1498|Konvoi kereta sport
+1499|Terlelap seketika
+1500|Acara baharu dibuka: {event}
+1501|HUJUNG KESESAKAN
+1502|Lampu kecemasan di depan
+1503|Kerja jalan di depan
+1504|MUATAN JATUH
+1505|Di lorong kiri
+1506|Di lorong tengah
+1507|Di lorong kanan
+1508|Siren! Beri laluan penyelamat
+1509|LALUAN PENYELAMAT
+1510|Beri laluan – tukar lorong
+1511|Laluan penyelamat dibuka!
+1512|MUATAN BESAR
+1513|Lebih lebar – potong di kiri
+1514|Konvoi kereta sport!
+1515|AMARAN RIBUT
+1516|Hujan lebat – pandangan kabur
+1517|Terjaga!
+1518|Buka mata!
+1519|Ketik untuk kekal berjaga
+1520|Perjalanan dengan boost – tidak dikira untuk papan skor
+1521|Pusingan 1v1 – tidak dikira untuk papan skor
+1522|Perjalanan ini tidak dikira untuk papan skor.
+1523|Untuk papan skor, hanya perjalanan hingga di sini dikira.
+1524|Boost syiling: +{count, plural, other {# syiling}}
+1525|Tugasan khas {car} – kunci dibuka
+1526|Tugasan khas {car} – selesai (kereta akan datang)
+1527|Tugasan khas · {task}
+1528|Penguasaan {car} · Tahap {level}
+1529|Gelaran “{title}”
+1530|{name} {tier}
+1531|Pencapaian · {goal}
+1532|Kedai
+1533|Battle Pass
+1534|Berlian: buka kedai
+1535|{count, plural, other {#{open} berlian{close}}}
+1536|Berlian memerlukan akaun permainan
+1537|Log masuk untuk membeli atau membelanjakannya.
+1538|Log masuk
+1539|Log masuk supaya berlian menjadi milik akaun permainan anda.
+1540|Kedai tidak dapat dihubungi
+1541|Memuatkan baki…
+1542|Pembayaran sedang disemak ({count}). Berlian akan muncul selepas pengesahan.
+1543|Sila log masuk dengan akaun permainan anda.
+1544|Tiada sambungan ke kedai. Tiada apa-apa ditolak atau dikreditkan.
+1545|Tiada jawapan daripada kedai. Kami sedang menyemak sama ada transaksi berjaya. Anda tidak akan dicaj dua kali.
+1546|Kedai belum disediakan pada pelayan.
+1547|Anda kekurangan {count, plural, other {# berlian}}.
+1548|Harga atau tawaran telah berubah. Tiada apa-apa ditolak – sila semak semula.
+1549|Musim telah bertukar atau tamat. Tiada apa-apa ditolak.
+1550|Anda sudah mencapai tahap terakhir.
+1551|Tahap yang tinggal tidak sebanyak itu. Tiada apa-apa ditolak.
+1552|Kemajuan pas anda belum disegerakkan. Tiada apa-apa ditolak. Tunggu sebentar dan cuba lagi.
+1553|Pembelian dibatalkan. Tiada apa-apa ditolak.
+1554|Pembayaran masih disemak. Berlian akan masuk sebaik sahaja pembayaran disahkan.
+1555|Pembelian belum dibuka.
+1556|Pembelian hanya boleh dibuat dalam apl daripada App Store atau Google Play.
+1557|Pembelian tidak dapat dibuat di sini.
+1558|Kedai apl tidak menyelesaikan pembelian.
+1559|Anda sudah memiliki Pas Premium.
+1560|Profil pemandu anda belum dilog masuk dalam talian. Tiada apa-apa ditolak. Mulakan semula permainan dengan internet dan cuba lagi.
+1561|Buat profil pemandu dengan nama dahulu. Pas Premium terikat pada profil anda. Tiada apa-apa ditolak.

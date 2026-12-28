@@ -1,0 +1,30 @@
+71|{count, plural, one {# prođen izlaz} few {# prođena izlaza} other {# prođenih izlaza}}
+101|{count, plural, one {# staza sa 5 km} few {# staze sa po 5 km} other {# staza sa po 5 km}}
+164|Epsko
+291|Epsko
+403|{name}: poziv više ne važi.
+471|Omiljeni su uvek samo tvoji automobili.
+475|Još nemaš nijedan auto koji može da se kupi.
+479|Vozi dalje: kilometri otključavaju nove automobile, a kupuješ ih novčićima.
+685|Sledeća velika nagrada
+703|Kamioni pretečeni
+1026|Prođi pored {count, plural, one {# vangabaritnog prevoza} few {# vangabaritna prevoza} other {# vangabaritnih prevoza}}
+1101|Region (kraj)
+1156|Format zadnje tablice
+1157|Format prednje tablice
+1215|520 × 110, slova i ivica rubin crvene boje (RAL 3003). Format cifra-tri slova-tri cifre.
+1353|Noćni soko ljubičasta
+1370|Od viška glava ne boli!
+1478|Uhvatili su te!
+1537|Prijavi se da možeš da ih kupuješ ili trošiš.
+1567|App prodavnica
+1779|{delta} prema najboljem
+2075|Kamioni pretečeni!
+2376|fali {price}
+2382|Prikaži moja auta
+2393|Samo u Battle Passu · nivo {level} (premium)
+2405|Zaključano · fali {price}
+2422|Fabričko stanje
+2424|Vrati fabričko stanje
+2486|Prvo napravi profil vozača da možeš da deliš lajkove.
+2541|Prijatelji

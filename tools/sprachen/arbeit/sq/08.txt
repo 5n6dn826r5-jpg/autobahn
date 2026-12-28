@@ -1,0 +1,260 @@
+1827|Shpejtësia maksimale
+1828|Ulja e makinës
+1829|Lëkundja në kthesa
+1830|Stabiliteti në ndërrim korsie
+1831|Reagimi i timonit
+1832|Kapja
+1833|Shpejtësia e ndërrimit
+1834|Kohëzgjatja e boostit
+1835|Shpejtësi shtesë
+1836|Fuqia e boostit
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Spoiler i pasmë
+1841|Difuzor i pasmë
+1842|Spoiler i përparmë
+1843|Pragje anësore
+1844|Kofano
+1845|Widebody
+1846|Diskret
+1847|Sport
+1848|Race
+1849|Performance
+1850|I gjerë
+1851|Ngjyra e makinës
+1852|E zezë me lustër
+1853|E zezë mat
+1854|Karbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Neoni i ndezur
+1859|Pamja paraprake
+1860|Ditë
+1861|Natë
+1862|Modaliteti
+1863|Statik
+1864|Frymëmarrje
+1865|Ylber
+1866|Valë
+1867|Dy ngjyra
+1868|Shpejtësi
+1869|Pulsim
+1870|Ndërrim ngjyrash
+1871|Prush
+1872|Blic policie
+1873|Blu nate
+1875|Zgjidh ngjyrën që do të ndryshosh
+1876|Ngjyra 1
+1877|Ngjyra 2
+1878|Përpara
+1879|Prapa
+1880|Ngjyra neoni
+1881|Intensiteti
+1882|fikur
+1883|Vetëm një herë {price} për këtë makinë, pastaj të gjitha ngjyrat dhe modalitetet janë falas.
+1884|Neoni · mungojnë {price}
+1885|Bli neonin · {price}
+1886|Neoni nën makinë
+1887|Sipërfaqja
+1888|Shkëlqim
+1889|Reflektime të qarta e të mprehta
+1890|Mat
+1891|Reflektime drite të gjera e të buta
+1892|Saten
+1893|Shkëlqim i lehtë mëndafshi
+1894|Metalik
+1895|Vezullim metalik
+1896|Efekt perle
+1897|Ngjyrë e dytë që ndryshon sipas këndit
+1898|Ngjyra e perlës
+1899|Ngopja e perlës
+1900|Forca
+1901|Bojë fabrike
+1902|Fabrikë · {hex}
+1903|Boja sipas dëshirës u zhbllokua për këtë makinë – të gjitha ngjyrat dhe sipërfaqet falas.
+1904|Bojë sipas dëshirës: vetëm një herë {price} për këtë makinë, pastaj të gjitha ngjyrat dhe sipërfaqet falas. Boja e fabrikës është gjithmonë falas. Gjendja: {balance}
+1905|Boja · mungojnë {price}
+1906|Bli bojën · {price}
+1907|Bojë sipas dëshirës
+1908|Bojërat e Pass-it
+1909|Bojëra speciale
+1910|Bojë nga Battle Pass – falas për të gjitha makinat e tua.
+1911|Perlë e bardhë polare
+1912|E zezë karboni
+1913|Ndryshk industrial
+1914|Kameleon
+1915|Krom Racing Red
+1916|Shkëlqim neoni
+1917|Midnight Run
+1918|Krom argjendi
+1919|Grafit saten
+1920|Boja e mjeshtrit
+1921|Rrethi i ngjyrave: ngjyra e fellneve
+1922|Fellne origjinale
+1923|Ngjyra e fellneve u zhbllokua për këtë makinë – të gjitha ngjyrat falas.
+1924|Ngjyra e fellneve: vetëm një herë {price} për këtë makinë, pastaj të gjitha ngjyrat falas. Fellnet origjinale janë gjithmonë falas. Gjendja: {balance}
+1925|Fellnet · mungojnë {price}
+1926|Bli ngjyrën e fellneve · {price}
+1927|Ngjyra e fellneve
+1928|Ngjyrat e boostit
+1929|Origjinale
+1930|Rrethi i ngjyrave: ngjyra e boostit
+1931|Ngjyra e boostit u zhbllokua për këtë makinë – të gjitha ngjyrat falas. Ndryshon vetëm pamja, boosti mbetet po aq i fortë.
+1932|Ngjyra e boostit: vetëm një herë {price} për këtë makinë, pastaj të gjitha ngjyrat falas. Origjinalja është gjithmonë falas. Ndryshon vetëm pamja, jo fuqia. Gjendja: {balance}
+1933|Boosti · mungojnë {price}
+1934|Bli ngjyrën e boostit · {price}
+1935|Ngjyra e boostit
+1936|Numra
+1937|Shirita
+1938|Forma
+1939|Flakë
+1940|Sponsorë
+1941|Grafite
+1942|Rivalët
+1943|Modaliteti
+1944|Rrotullo
+1945|Vendos
+1946|Zhbëj
+1947|Ribëj
+1948|{index} nga {total}
+1949|+ Sticker i ri
+1950|Rrotullimi
+1951|Madhësia
+1952|Dyfisho
+1953|Sill përpara
+1954|Dërgo prapa
+1955|Tërhiq për të rrotulluar makinën, lart ose poshtë për të ndryshuar këndin e pamjes, me dy gishta për të zmadhuar. Për të ngjitur, zgjidh “{place}”.
+1956|Prek një pjesë të lyer për të ngjitur “{name}”.
+1957|Tërhiqe stickerin për ta zhvendosur ose prek një vend tjetër. Prek një sticker për ta zgjedhur.
+1958|Zgjidh një sticker lart ose prek një që është ngjitur tashmë.
+1959|{count, plural, one {Maksimumi # sticker për makinë.} other {Maksimumi # stickera për makinë.}}
+1960|Këtu nuk ngjitet sticker: xhamat, dritat, gomat dhe targat janë të mbrojtura.
+1961|Nr. {n}
+1962|Shirit i dyfishtë
+1963|Shirit i dyfishtë i zi
+1964|Shirit anësor
+1965|Tre shirita
+1966|Vija shpejtësie
+1967|Shevrone
+1968|Flamur me kuadrate
+1969|Hoje mjalti
+1970|Shenjestër
+1971|Vija të pjerrëta
+1972|Flakë hot rod
+1973|Flakë blu
+1974|Flakë tribale
+1975|Çelik & Zjarr
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|VENDI {place}
+1979|Klasik
+1980|Hark
+1981|Neon
+1982|VAJ MOTORI PËR RRUGË E PISTË
+1983|KAPJE NË ÇDO PISTË
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Mirë se erdhe në Highway Overdose
+1988|A do një mësim të shkurtër ngasjeje? Për pak minuta i njeh të gjitha manovrat, nitron, policinë dhe eventet – dhe në fund të pret një shpërblim.
+1989|Shpërblimi: {coins, plural, one {# monedhë} other {# monedha}} + {nitro} nitro
+1990|Nis tutorialin
+1991|Kam luajtur më parë
+1992|Të vazhdojë tutoriali?
+1993|Herën e fundit ishe te mësimi {n}. Do të vazhdosh prej andej?
+1994|Vazhdo
+1995|Mësimi {i} / {n}
+1996|Kapërce
+1997|Kapërce mësimin
+1998|Mësimi ▸▸
+1999|Këshillë: {text}
+2000|Të kapërcehet tutoriali?
+2001|Mund ta përsërisësh më vonë te Cilësimet. Shpërblimin e merr vetëm nëse e përfundon të gjithë tutorialin.
+2002|Po, kapërce
+2003|Vazhdo stërvitjen
+2004|Përplasje – s’ka problem, në tutorial thjesht nis përsëri.
+2005|Për pak – provo menjëherë përsëri!
+2006|Nisja
+2007|Pikët
+2008|Manovrat
+2009|Nitro
+2010|Humbje kontrolli
+2011|Në rrugë
+2012|Policia
+2013|Eventet
+2014|Fundi i xhiros
+2015|Nisja
+2016|Makina jote tashmë po ecën. Tërhiq gishtin një herë mbi ekran – kështu nisesh dhe shiriti i menysë zhduket.
+2017|U nisëm!
+2018|Drejto makinën
+2019|Krejt majtas, pastaj krejt djathtas
+2020|Makina jote ndjek gishtin tënd. Tërhiqe krejt majtas dhe pastaj krejt djathtas.
+2021|Thjesht mbaje gishtin në ekran dhe shtyje anash – s’ke nevojë ta heqësh.
+2022|E drejtove bukur!
+2023|Korsia e emergjencës
+2024|Hyr shkurt në korsinë e emergjencës e dil
+2025|Djathtas është korsia e emergjencës – hyr shkurt dhe dil përsëri. Nëse rri më shumë se 3 sekonda, vjen policia. Prekja e barrierës mbrojtëse = përplasje.
+2026|Tërhiq krejt djathtas, rri pak, kthehu në korsinë tënde.
+2027|Hyre dhe dole shpejt!
+2028|Pikët & shumëzuesi
+2029|Çdo manovër sjell pikë. Nëse bën disa brenda 4 sekondave, shumëzuesi rritet deri në ×5 (atëherë merr “{combo}”). Llogaritet edhe çdo metër që bën.
+2030|E kuptova!
+2031|Kalim i ngushtë
+2032|Kalim i ngushtë – nën 90 cm
+2033|Parakaloje makinën para teje me më pak se 90 cm distancë.
+2034|Rri në korsinë ngjitur, por tërhiq afër vijës nga ana e saj.
+2035|Kalim i ngushtë!
+2036|Për një fije
+2037|Për një fije – nën 25 cm
+2038|Tani edhe më afër: nën 25 cm – gati bojë me bojë.
+2039|Tërhiq fare pranë saj ndërsa e kalon. Pak guxim!
+2040|Për një fije!
+2041|Mes dy makinave
+2042|Kalo tamam në mes
+2043|Dy makina krah për krah – kalo në mes të tyre.
+2044|Qëndro në korsinë e mesit.
+2045|Mes dy makinave!
+2046|Dy korsi njëherësh
+2047|Dy korsi me një lëvizje
+2048|Kalo dy korsi me një lëvizje të vetme – nga krejt majtas në krejt djathtas ose anasjelltas.
+2049|Një tërheqje e shpejtë dhe e gjatë me gisht, pa u ndalur.
+2050|Dy korsi njëherësh!
+2051|Slallom
+2052|Majtas – djathtas – majtas, shpejt
+2053|Majtas, djathtas, majtas: tri ndërrime korsie shpejt njëri pas tjetrit.
+2054|Tërheqje të shkurtra e të shpejta majtas-djathtas – të gjitha brenda {sec, plural, one {# sekonde} other {# sekondave}}.
+2055|Slallom!
+2056|Parakalim djathtas
+2057|Kalim i ngushtë nga e djathta
+2058|Parakaloje makinën ngushtë nga ana e djathtë.
+2059|Rri në të djathtë të saj dhe tërhiq afër vijës.
+2060|Parakalim djathtas!
+2061|Slipstream
+2062|Ngjitu pas kamionit, pastaj dil anash
+2063|Ngit fare pranë pas kamionit (nën {gap}) dhe pastaj dil anash.
+2064|Afrohu fare, pastaj dil anash – para se t’i biesh nga prapa.
+2065|Slipstream!
+2066|Kolonë
+2067|5 makina në 3 sekonda
+2068|Parakalo pesë makina në 3 sekonda. Kolona para teje është perfekte për këtë – thjesht rri në korsinë ngjitur.
+2069|Mos hyr në kolonë, thjesht kaloje me shpejtësi në korsinë ngjitur.
+2070|Kolonë e parakaluar!
+2071|Dy kamionë krah për krah
+2072|Kalo të dy kamionët (majtas lirë)
+2073|Një kamion po parakalon tjetrin dhe të dy bllokojnë dy korsi. Kaloji të dy.
+2074|Korsia e lirë është krejt majtas.
+2075|Parakalove dy kamionë!
+2076|I paduruari
+2077|Shmangu të paduruarit dhe kaloje
+2078|Tani dikush do të futet pa kujdes në korsinë tënde. Shmangu dhe kaloje.
+2079|Shiko sinjalin e kthesës – pastaj kalo menjëherë në korsinë nga po vjen.
+2080|Iu shmange të paduruarit!
+2081|Në çastin e fundit
+2082|Shmangu vetëm te “{now}”
+2083|Shko drejt makinës së ngadaltë dhe ndërro korsinë vetëm në çastin e fundit.
+2084|Prit “{now}” – loja ngadalësohet pak për këtë.
+2085|Tani!
+2086|Në çastin e fundit!
+2087|Nitro

@@ -1,0 +1,48 @@
+10|The link has expired. Please use “Forgot password” again.
+56|Sign in to your account
+235|Get back in the race?
+302|Too many pending requests.
+452|Ready to buy
+472|Still want a car? Tap its star to mark it as your dream car.
+508|Score a total of {points} points across all runs
+579|{wanted} couldn’t be loaded without a connection. For now, the game runs in {name}.
+653|{count, plural, one {Get # razor-close pass} other {Get # razor-close passes}}
+658|Missed task rewards credited
+742|Everything correct? You can change it later in your profile.
+947|{count, plural, one {# run} other {# runs}} excluded from leaderboard
+992|{count, plural, one {Get # razor-close pass} other {Get # razor-close passes}}
+993|{count, plural, one {Get # razor-close pass in one run} other {Get # razor-close passes in one run}}
+1012|Score {count, plural, one {# point} other {# points}}
+1030|{info}. Activate it in the pass under “{tab}”.
+1031|{info}. Boosted runs don’t count for the leaderboard. Activate it in the pass under “{tab}”.
+1034|Appears on your driver card below your name. Choose it in the pass under “{tab}”.
+1158|Single-line {size}
+1159|Two-line {size}
+1165|{size} two-line
+1330|Constantly weaves back and forth, blocking lanes along the way.
+1442|{sec, plural, one {{n} second} other {{n} seconds}}
+1529|“{title}” title
+1581|+{coins, plural, one {# coin} other {# coins}} and {nitro} nitro received.
+1587|Spin once a day – after a short video.
+1651|To the last tier
+1671|“{name}” banner
+1673|“{name}” frame
+1693|Your supply holds up to {max} canisters. You already have {have}. The whole pack doesn’t fit – that’s why the purchase is blocked.
+1694|Your supply holds up to {max} canisters. You already have {have}, so {free, plural, one {only # more fits} other {only # more fit}}. The whole pack doesn’t fit – that’s why the purchase is blocked.
+1727|Driving tip · Near misses earn extra points, but contact costs you your multiplier.
+1960|Stickers can’t go here: windows, lights, tires, and license plates are protected.
+2095|Alternate taps with two fingers – that’s the fastest way.
+2100|Sometimes there are broken-down cars on the hard shoulder – don’t hit them! Speed cameras, on the other hand, earn you points: the faster you go, the more you get (from {speed}).
+2105|Every exit you drive past earns bonus points. With a ×3 multiplier or higher, it counts as “{bonus}” – twice as many points!
+2109|Overtook too closely 3 times or stayed on the hard shoulder too long? Then the police come. Hold out until they give up (normally 30 seconds, only 12 here), or make them crash into traffic. During the chase, points count double.
+2114|The more kilometers you drive in total, the more events you unlock: tunnels, emergency corridors, storms… Here’s a roadworks zone – one lane is closed.
+2121|Run finished!
+2172|Everyone’s coming right at you. How long can you last?
+2218|“{name}” banner
+2219|“{name}” frame
+2247|We’ll look into it. You’ve now blocked this player.
+2311|This deletes your sign-in, your saved progress in the cloud, and your online profile (leaderboard, friends, showroom). This <b>can’t be undone</b>.<br><br>The saved progress on this device stays, and you keep playing as a guest.
+2320|There are different saves on this device and in your account. The one you don’t choose will be replaced – we’ll store a backup on this device first.
+1612|<b>You’re {count, plural, one {#{open} diamond{close}} other {#{open} diamonds{close}}} short.</b>
+2054|Short, quick drags back and forth – all within {sec, plural, one {# second} other {# seconds}}.
+2089|Tap Nitro at the bottom right: {sec, plural, one {# second} other {# seconds}} of extra speed and double points. You get 2 canisters for free here – find more in the shop and in the daily reward.

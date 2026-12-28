@@ -1,0 +1,78 @@
+2608|Spillmodus
+2609|Høyeste poengsum
+2610|Kjør forbi, sving unna og hold rekken i gang.
+2611|Møtende trafikk
+2612|Finn luken i den møtende trafikken.
+2613|{distance} · {gates, plural, one {# port} other {# porter}}
+2614|Kom i mål før tiden er ute.
+2615|Live · 3 runder
+2616|Dere kjører samtidig i samme trafikk.
+2617|Rekord {points}
+2618|Bestetid {time}
+2619|Nitro, diamanter, pakker
+2620|1v1, sammenligning, delte turer
+2621|{count, plural, one {# merke og titler} other {# merker og titler}}
+2622|Banner, ramme, bilskilt
+2623|Nyheter og gaver
+2624|Grafikk, lyd, styring, konto
+2625|Skriv inn gavekode
+2626|Førerpost
+2627|{count, plural, one {# ulest} other {# uleste}}
+2628|Alt er lest
+2629|Meldinger
+2630|Gave
+2631|Gaven er sett
+2632|Allerede satt inn {date}
+2633|Satt inn {date}
+2634|Sett {date}
+2635|Vis
+2636|Åpner …
+2637|Venneforespørsel
+2638|{name} vil bli venn med deg
+2639|Til vennelisten
+2640|{name} har sendt deg en tur
+2641|{track} · {time}
+2642|Kjør mot den
+2643|Varsel
+2644|Nyhet
+2645|Velg et navn i førerprofilen, så ser du venneforespørsler og delte turer her.
+2646|Meldinger fra venner er ikke satt opp på serveren ennå.
+2647|Meldinger fra venner er ikke tilgjengelige akkurat nå.
+2648|Grafikk
+2649|Lyd
+2650|Styring
+2651|Grafikkdetaljer
+2652|Lav: mindre pynt langs veien, ingen skygger eller speilinger, lavere oppløsning
+2653|Automatisk
+2654|Høy
+2655|Lav
+2656|Speilinger
+2657|Lakk, glass og våt veibane
+2658|av når grafikken er satt til lav
+2659|Reduser bevegelse
+2660|uten kamerabevegelser, lysglimt og telleanimasjoner
+2661|følger systeminnstillingen
+2662|Stabilisert kamera
+2663|mindre risting og helling
+2664|Knapper under kjøring
+2665|Side for nitro og horn, speedometeret på motsatt side
+2666|Høyrehendt
+2667|Venstrehendt
+2668|Hjelp
+2669|Ta kjøreopplæringen på nytt
+2670|Ta menyomvisningen på nytt
+2671|{count, plural, one {# blokkert} other {# blokkerte}}
+2672|Personvern
+2673|Offentlig profil
+2674|Synlig showroom
+2675|Vis bilskilt
+2676|Vis kjøretøystatistikk
+2677|Bilskiltet ditt overføres bare når «{option}» er på. Ellers ser andre et nøytralt skilt.
+2678|Lagringen mislyktes
+2679|Enheten din har ikke mer plass til det lagrede spillet. Det du tjener fra nå av, forsvinner når du lukker spillet. Frigjør lagringsplass.
+2680|Enheten din har ikke mer plass til det lagrede spillet. Det du tjener fra nå av, forsvinner når du lukker spillet. Frigjør lagringsplass, eller sikre fremgangen din med en konto.
+2681|Distanse
+2682|{points} · {distance}
+2683|Kjøpet er omgjort
+2684|Den bekreftede saldoen din var ikke stor nok til dette kjøpet. Varen er levert tilbake, og saldoen din stemmer igjen.
+2685|Prisen ble endret før kjøpet var bekreftet. Du har fått myntene tilbake. Last spillet på nytt for å se de gjeldende prisene.

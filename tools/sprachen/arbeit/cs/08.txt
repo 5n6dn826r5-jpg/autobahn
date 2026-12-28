@@ -1,0 +1,260 @@
+1827|Maximální rychlost
+1828|Snížení
+1829|Náklony
+1830|Stabilita při změně pruhu
+1831|Odezva řízení
+1832|Přilnavost
+1833|Rychlost změny pruhu
+1834|Délka boostu
+1835|Rychlost navíc
+1836|Síla boostu
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Zadní spoiler
+1841|Zadní difuzor
+1842|Přední podspoiler
+1843|Prahy
+1844|Kapota
+1845|Widebody
+1846|Decentní
+1847|Sport
+1848|Race
+1849|Performance
+1850|Široký
+1851|Barva auta
+1852|Lesklá černá
+1853|Matná černá
+1854|Karbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Zapnout neony podvozku
+1859|Náhled
+1860|Den
+1861|Noc
+1862|Režim
+1863|Statický
+1864|Dýchání
+1865|Duha
+1866|Vlna
+1867|Dvě barvy
+1868|Rychlost
+1869|Pulzování
+1870|Změna barev
+1871|Žár
+1872|Policejní blesk
+1873|Noční modrá
+1875|Upravit barvu
+1876|Barva 1
+1877|Barva 2
+1878|Vpředu
+1879|Vzadu
+1880|Neonové barvy
+1881|Intenzita
+1882|vyp.
+1883|Jednorázově {price} pro toto auto, pak všechny barvy a režimy zdarma.
+1884|Neony · chybí {price}
+1885|Koupit neony · {price}
+1886|Neony podvozku
+1887|Povrch
+1888|Lesk
+1889|Čisté, ostré odlesky
+1890|Mat
+1891|Široké, měkké odlesky
+1892|Satén
+1893|Jemný hedvábný lesk
+1894|Metalíza
+1895|Kovový třpyt
+1896|Perleť
+1897|Druhá barva, mění se s úhlem pohledu
+1898|Barva perleti
+1899|Sytost perleti
+1900|Síla
+1901|Tovární lak
+1902|Tovární · {hex}
+1903|Libovolný lak pro toto auto odemčen – všechny barvy a povrchy zdarma.
+1904|Libovolný lak: jednorázově {price} pro toto auto, pak všechny barvy a povrchy zdarma. Tovární lak je vždy zdarma. Zůstatek: {balance}
+1905|Libovolný lak · chybí {price}
+1906|Koupit lak · {price}
+1907|Libovolný lak
+1908|Laky z passu
+1909|Speciální laky
+1910|Lak z Battle Passu – zdarma pro všechna tvoje auta.
+1911|Polární bílá perleť
+1912|Karbonově černá
+1913|Industriální rez
+1914|Chameleon
+1915|Chrom Racing Red
+1916|Neonová záře
+1917|Midnight Run
+1918|Stříbrný chrom
+1919|Grafitový satén
+1920|Mistrovský lak
+1921|Barevný kruh: barva disků
+1922|Sériový disk
+1923|Barva disků pro toto auto odemčena – všechny barvy zdarma.
+1924|Barva disků: jednorázově {price} pro toto auto, pak všechny barvy zdarma. Sériový disk je vždy zdarma. Zůstatek: {balance}
+1925|Barva disků · chybí {price}
+1926|Koupit disky · {price}
+1927|Barva disků
+1928|Barvy boostu
+1929|Originál
+1930|Barevný kruh: barva boostu
+1931|Barva boostu pro toto auto odemčena – všechny barvy zdarma. Jen vzhled, boost zůstává stejně silný.
+1932|Barva boostu: jednorázově {price} pro toto auto, pak všechny barvy zdarma. Originál je vždy zdarma. Jen vzhled, žádný výkon navíc. Zůstatek: {balance}
+1933|Barva boostu · chybí {price}
+1934|Koupit boost · {price}
+1935|Barva boostu
+1936|Čísla
+1937|Pruhy
+1938|Tvary
+1939|Plameny
+1940|Sponzoři
+1941|Tagy
+1942|Rivalové
+1943|Režim
+1944|Otáčet
+1945|Umístit
+1946|Zpět
+1947|Znovu
+1948|{index} z {total}
+1949|+ Nová samolepka
+1950|Otočení
+1951|Velikost
+1952|Duplikovat
+1953|Dopředu
+1954|Dozadu
+1955|Tažením otáčíš auto, nahoru/dolů měníš úhel pohledu, dvěma prsty přibližuješ. K nalepení vyber „{place}“.
+1956|Klepni na lakované místo a nalepíš „{name}“.
+1957|Samolepku posuneš tažením nebo klepnutím na jiné místo. Klepnutím na samolepku ji vybereš.
+1958|Vyber nahoře samolepku nebo klepni na některou nalepenou.
+1959|{count, plural, one {Nejvýš # samolepka na auto.} few {Nejvýš # samolepky na auto.} many {Nejvýš # samolepky na auto.} other {Nejvýš # samolepek na auto.}}
+1960|Sem samolepka nejde: skla, světla, pneumatiky a SPZ jsou chráněné.
+1961|Č. {n}
+1962|Dvojitý pruh
+1963|Dvojitý pruh černý
+1964|Boční pruh
+1965|Tři pruhy
+1966|Rychlostní linky
+1967|Šípové pruhy
+1968|Cílová vlajka
+1969|Plástve
+1970|Terč
+1971|Šikmé pruhy
+1972|Hot rod plameny
+1973|Modré plameny
+1974|Tribal plameny
+1975|Stahl & Feuer
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|{place}. MÍSTO
+1979|Classic
+1980|Oblouk
+1981|Neon
+1982|MOTOROVÝ OLEJ NA KAŽDOU TRAŤ
+1983|GRIP NA KAŽDOU TRAŤ
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Vítej ve hře Highway Overdose
+1988|Dáš si krátkou lekci jízdy? Za pár minut budeš znát všechny manévry, nitro, policii i události – a na konci čeká odměna.
+1989|Odměna: {coins, plural, one {# mince} few {# mince} many {# mince} other {# mincí}} + {nitro} nitro
+1990|Spustit tutoriál
+1991|Hru už znám
+1992|Pokračovat v tutoriálu?
+1993|Naposledy to skončilo u lekce {n}. Chceš tam pokračovat?
+1994|Pokračovat
+1995|Lekce {i} / {n}
+1996|Přeskočit
+1997|Přeskočit lekci
+1998|Lekce ▸▸
+1999|Tip: {text}
+2000|Přeskočit tutoriál?
+2001|Později si ho můžeš zopakovat v nastavení. Odměna je jen za celý tutoriál.
+2002|Ano, přeskočit
+2003|Trénovat dál
+2004|Bouračka – žádný problém, v tutoriálu se prostě jede znovu.
+2005|Těsně vedle – hned znovu!
+2006|Vyrážíme
+2007|Body
+2008|Manévry
+2009|Nitro
+2010|Smyk
+2011|Na trati
+2012|Policie
+2013|Události
+2014|Konec jízdy
+2015|Vyrážíme
+2016|Tvoje auto už se rozjíždí. Přejeď jednou po displeji – pak to začne a lišta nabídky zmizí.
+2017|Jedeme!
+2018|Řízení
+2019|Úplně vlevo, pak úplně vpravo
+2020|Auto sleduje tvůj prst. Potáhni ho úplně doleva a pak úplně doprava.
+2021|Prst nech na displeji a posouvej ho do stran – nemusíš švihat.
+2022|Čisté řízení!
+2023|Odstavný pruh
+2024|Krátce do odstavného pruhu a zpět
+2025|Vpravo je odstavný pruh – krátce do něj zajeď a zase vyjeď. Když v něm zůstaneš déle než 3 sekundy, přijede policie. Dotkneš se svodidel = bouračka.
+2026|Potáhni úplně doprava, chvilku zůstaň a vrať se do pruhu.
+2027|Krátce tam a zase zpět!
+2028|Body a násobič
+2029|Každý manévr dává body. Když jich během 4 sekund zvládneš víc, násobič roste až na ×5 (pak získáš „{combo}“). Počítá se i každý ujetý metr.
+2030|Rozumím!
+2031|Těsné předjetí
+2032|Těsně kolem – pod 90 cm
+2033|Předjeď auto před sebou s odstupem menším než 90 cm.
+2034|Zůstaň ve vedlejším pruhu, ale přitáhni se blízko k čáře u něj.
+2035|Těsné předjetí!
+2036|O vlásek
+2037|O vlásek – pod 25 cm
+2038|Teď ještě těsněji: pod 25 cm – skoro lak na lak.
+2039|Při předjíždění se přitáhni hned vedle něj. Trochu odvahy!
+2040|O vlásek!
+2041|Skrz mezeru
+2042|Prostředkem skrz mezeru
+2043|Dvě auta vedle sebe – projeď prostředkem mezi nimi.
+2044|Drž se v prostředním pruhu.
+2045|Skrz mezeru!
+2046|Dvojitá změna pruhu
+2047|Dva pruhy jedním tahem
+2048|Přejeď jedním tahem přes dva pruhy – zleva úplně doprava nebo naopak.
+2049|Rychlý, dlouhý tah prstem bez zastavení.
+2050|Dvojitá změna pruhu!
+2051|Slalom
+2052|Vlevo – vpravo – vlevo, rychle
+2053|Vlevo, vpravo, vlevo: tři změny pruhu rychle po sobě.
+2054|Krátké, rychlé tahy sem a tam – všechno během {sec, plural, one {# sekundy} few {# sekund} many {# sekundy} other {# sekund}}.
+2055|Slalom!
+2056|Předjetí zprava
+2057|Těsně kolem zprava
+2058|Předjeď auto těsně z pravé strany.
+2059|Zůstaň vpravo vedle něj a přitáhni se blízko k čáře.
+2060|Předjetí zprava!
+2061|Závětří
+2062|Těsně za kamion, pak ven
+2063|Jeď těsně za kamionem (pod {gap}) a pak vyjeď do strany.
+2064|Hodně blízko, pak do strany – než do něj narazíš.
+2065|Závětří!
+2066|Kolona
+2067|5 aut za 3 sekundy
+2068|Předjeď pět aut za 3 sekundy. Kolona před tebou je na to ideální – prostě zůstaň vedle ní.
+2069|Nezajížděj do kolony, jen kolem ní prosviš ve vedlejším pruhu.
+2070|Kolona!
+2071|Souboj kamionů
+2072|Kolem obou kamionů (vlevo volno)
+2073|Dva kamiony se předjíždějí a blokují dva pruhy. Projeď kolem obou.
+2074|Volný pruh je úplně vlevo.
+2075|Souboj kamionů předjet!
+2076|Agresor
+2077|Uhni agresorovi a předjeď ho
+2078|Za chvilku ti někdo bezohledně vjede do pruhu. Uhni a předjeď ho.
+2079|Sleduj blinkr – pak hned uhni do pruhu, ze kterého vyjel.
+2080|Únik agresorovi!
+2081|V poslední vteřině
+2082|Uhni až při „{now}“
+2083|Jeď k pomalému autu a pruh změň až v úplně poslední chvíli.
+2084|Počkej na „{now}“ – hra se kvůli tomu na chvilku zpomalí.
+2085|Teď!
+2086|V poslední vteřině!
+2087|Nitro

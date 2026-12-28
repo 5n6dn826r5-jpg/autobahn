@@ -1,0 +1,260 @@
+1562|Premium Pass nuk është në dyqan për momentin.
+1563|Blerja ende nuk u konfirmua dot. Do të kontrollohet përsëri në nisjen e ardhshme të lojës.
+1564|Nuk funksionoi. Nuk u zbrit asgjë.
+1565|Këmbe diamante
+1566|Webshop
+1567|Store
+1568|Boost
+1569|Një rezervë për të gjitha makinat
+1570|Sezoni {no}
+1571|Falas
+1572|Falas: {coins, plural, one {# monedhë} other {# monedha}} + {nitro} nitro
+1573|Shiko një video · edhe {left}× sot
+1574|Për sot mbaroi – nesër përsëri
+1575|XP e dyfishtë e Battle Pass
+1576|Aktive për xhiron tënde të ardhshme
+1577|Për xhiron e ardhshme · edhe {left}× sot
+1578|Rrota ditore e fatit
+1579|Fito monedha, nitro ose Boost XP
+1580|Sot u rrotullua – nesër përsëri
+1581|More +{coins, plural, one {# monedhë} other {# monedha}} dhe {nitro} nitro.
+1582|XP e dyfishtë e Battle Pass është aktive për xhiron tënde të ardhshme.
+1583|Video po luhet…
+1584|S’ka video ose u ndërpre – nuk pati shpërblim. Provo përsëri pas pak.
+1585|S’ka video ose u ndërpre. Provo përsëri pas pak.
+1586|Rrota e fatit
+1587|Rrotulloje 1× në ditë – pas një videoje të shkurtër.
+1588|Sot u rrotullua – nesër përsëri.
+1589|Rrotullo · Video
+1590|Rrota po rrotullohet…
+1591|Fitove: <b>{prize}</b>
+1592|Fitove: <b>{prize}</b> – aktivizoje në Battle Pass te Boostet.
+1593|Boost XP (3 xhiro)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Këmbe për monedha
+1597|Për momentin nuk ka oferta këmbimi.
+1598|Zgjidh këmbimin
+1599|{coins, plural, one {# monedhë} other {# monedha}} për {diamonds, plural, one {# diamant} other {# diamante}}
+1600|{coins, plural, one {# monedhë} other {# monedha}} për {diamonds, plural, one {# diamant} other {# diamante}} – s’ke mjaft diamante
+1601|{percent}% më shumë monedha për diamant
+1602|Paguan me diamante nga gjendja jote – pa para të vërteta, pa këmbim mbrapsht.
+1603|Paguhet nga gjendja jote. Nuk këmbehet mbrapsht.
+1604|Këmbe {count, plural, one {# diamant} other {# diamante}}
+1605|{count, plural, one {U shtua # monedhë.} other {U shtuan # monedha.}}
+1606|Ti merr
+1607|Kushton
+1608|Gjendja jote
+1609|Diamante më pas
+1610|Monedha më pas
+1611|Sezoni
+1612|<b>{count, plural, one {Të mungon #{open} diamant{close}.} other {Të mungojnë #{open} diamante{close}.}}</b>
+1613|Te paketat e diamanteve
+1614|Po kryhet…
+1615|Duhet hapur përsëri
+1616|Shpenzo {count, plural, one {# diamant} other {# diamante}}
+1617|Për momentin nuk ka paketa diamantesh.
+1618|Paketat
+1619|Paketa e diamanteve {name}, {count, plural, one {# diamant} other {# diamante}}, {price} – {status}
+1620|Çmimi nuk është i disponueshëm
+1621|Ende e paaktivizuar
+1622|E padisponueshme
+1623|Bli në Webshop
+1624|Bli
+1625|Çmimi po ngarkohet…
+1626|Paketa {name}
+1627|Paketa {name} · {unit} për 100
+1628|Paketa {name} · çmimi më i mirë për copë
+1629|Paketa {name} · {unit} për 100 · çmimi më i mirë për copë
+1630|Blerje me para të vërteta në Webshop te highwayoverdose.com. Pastaj diamantet shfaqen automatikisht në lojë.
+1631|Blerje me para të vërteta përmes Store-it tënd. Vlen çmimi i treguar atje.
+1632|Diamantet nuk skadojnë, as kur ndërrohet sezoni. Nuk kthehen në para, nuk këmbehen mbrapsht dhe nuk tregtohen mes lojtarëve.
+1633|Paketë diamantesh
+1634|Shoferi
+1635|Mysafir
+1636|Çmimi gjithsej
+1637|Blerje me para të vërteta
+1638|Blerje me para të vërteta · {price}
+1639|Blerja kryhet në Webshop. Hyr atje me të njëjtën llogari loje.
+1640|Store-i të tregon çmimin përfundimtar dhe kërkon konfirmimin tënd.
+1641|Hap Webshop-in
+1642|Vazhdo te Store-i
+1643|Webshop-i u hap. Pas blerjes, diamantet shfaqen këtu.
+1644|{count, plural, one {U shtua # diamant.} other {U shtuan # diamante.}}
+1645|Modalitet testimi
+1646|Nuk zbriten para të vërteta.
+1647|Kapërce nivele
+1648|Me diamante · nga {n}
+1649|Tani s’ka sezon aktiv. Nivelet nuk mund të blihen.
+1650|E ke arritur nivelin e fundit.
+1651|Deri në fund
+1652|{count, plural, one {# nivel} other {# nivele}}
+1653|Nga niveli {from} në {to}
+1654|Nga niveli {from} në {to} · {percent}% më lirë për nivel
+1655|Je në nivelin {level} nga {tiers}. Nivelet zhbllokojnë shpërblimet, të cilat pastaj i merr si zakonisht. Shpërblimet Premium i merr vetëm me Premium Pass – blerja e niveleve nuk e zhbllokon atë.
+1656|Do të mund t’i marrësh këto shpërblime:
+1657|Do të mund t’i marrësh këto shpërblime (Premium vetëm me Premium Pass):
+1658|Niveli
+1659|Falas
+1660|Premium
+1661|Niveli i tanishëm
+1662|Niveli i synuar
+1663|Progresi yt brenda nivelit ruhet. Niveli i shoferit dhe renditja nuk ndryshojnë.
+1664|U arrit niveli {level}. Merri shpërblimet e tua në Battle Pass.
+1665|Premium Pass
+1666|I zhbllokuar tashmë
+1667|Ky sezon
+1668|Zhblloko Premium
+1669|Zhbllokon rreshtin Premium të këtij sezoni, edhe për nivelet që i ke arritur tashmë. Vlen vetëm për sezonin aktual.
+1670|Premium Pass u zhbllokua. Merri shpërblimet e tua Premium në Battle Pass.
+1671|Baneri “{name}”
+1672|Baner
+1673|Korniza “{name}”
+1674|Kornizë
+1675|Shpërblim
+1676|{coins, plural, one {# monedhë u mor nga dyqani.} other {# monedha u morën nga dyqani.}}
+1677|{tiers, plural, one {# nivel i Battle Pass u mor nga dyqani.} other {# nivele të Battle Pass u morën nga dyqani.}}
+1678|{coins, plural, one {# monedhë} other {# monedha}} dhe {tiers, plural, one {# nivel i Battle Pass} other {# nivele të Battle Pass}} u morën nga dyqani.
+1679|Zgjidh bombolat
+1680|{count, plural, one {# bombol} other {# bombola}}
+1681|+{count, plural, one {# bombol} other {# bombola}}
+1682|{count, plural, one {# monedhë} other {# monedha}} për copë
+1683|{count, plural, one {# bombol} other {# bombola}} nitro për {price, plural, one {# monedhë} other {# monedha}}, {each, plural, one {# monedhë} other {# monedha}} për copë
+1684|{percent}% më lirë
+1685|Pikë të dyfishta
+1686|Pikë ×{n}
+1687|Sa kohë nitroja është aktive, pikët e tua vlejnë dyfish. Bombolat vlejnë për të gjitha makinat e tua.
+1688|Sa kohë nitroja është aktive, pikët e tua vlejnë ×{n}. Bombolat vlejnë për të gjitha makinat e tua.
+1689|Bli nitro
+1690|Bli për {price}
+1691|+{count, plural, one {# bombol nitro} other {# bombola nitro}}
+1692|S’ka vend mjaftueshëm
+1693|Rezerva jote mban më së shumti {max} bombola. Ke tashmë {have}. E gjithë paketa nuk hyn – prandaj blerja është e bllokuar.
+1694|Rezerva jote mban më së shumti {max} bombola. Ke tashmë {have}, {free, plural, one {hyn edhe vetëm #} other {hyjnë edhe vetëm #}}. E gjithë paketa nuk hyn – prandaj blerja është e bllokuar.
+1695|S’ke mjaft monedha
+1696|Kostoja: {cost, plural, one {# monedhë} other {# monedha}}. Mungesa: <b>{missing, plural, one {# monedhë} other {# monedha}}</b>. Mund të këmbesh diamante për monedha – asgjë nuk ndodh automatikisht.
+1697|Çmimi
+1698|Gjendja
+1699|Më pas
+1700|Të mungojnë
+1701|Bli
+1702|{action} · {price}
+1703|Blerja dështoi
+1704|Nuk ke më mjaft monedha. Nuk u zbrit asgjë.
+1705|Këtë e ke tashmë. Nuk u zbrit asgjë.
+1706|Progresi yt nuk ruhet dot për momentin. Nuk u zbrit asgjë.
+1707|Blerja nuk është e mundur për momentin. Nuk u zbrit asgjë.
+1708|Çmimi ka ndryshuar. Nuk u zbrit asgjë. Kontrollo shumën e re.
+1709|Çmime të reja
+1710|Ka një version të ri të lojës me çmime të ndryshuara. Nuk u zbrit asgjë. Ringarko lojën.
+1711|Ka çmime të reja. Ringarko lojën.
+1712|Ringarko
+1713|Monedha: {n}
+1714|Monedha: {n}. Këmbe për monedha
+1715|Diamante: {n}
+1716|Diamante: {n}. Bli diamante
+1717|Bombola nitro: {n}
+1718|Bombola nitro: {n}. Bli nitro
+1719|të padisponueshme
+1720|{n} mln
+1721|{n} mld
+1722|Loja po ngarkohet
+1723|Këshillë · Tërhiq majtas ose djathtas për të ndërruar korsinë.
+1724|Këshillë · Qëndro pas një makine derisa treguesi blu të mbushet, pastaj dil anash: ky është slipstream-i.
+1725|Këshillë · Punimet në rrugë lajmërohen {distance} përpara. Kalo herët në një korsi të hapur.
+1726|Këshillë · Në garën me kohën, secila nga katër portat të jep 14 sekonda.
+1727|Këshillë · Kalimet e ngushta sjellin pikë shtesë, prekja të kushton serinë.
+1728|Tërhiq për t’u nisur
+1729|Pauzë
+1730|Vazhdo
+1731|Përfundo xhiron
+1732|Nëse e përfundon, xhiroja llogaritet: pikët, kilometrat dhe monedhat mbeten.
+1733|Zëri
+1734|Motori
+1735|Muzika
+1736|Vibrimi
+1737|Policia
+1738|Humbje kontrolli
+1739|Prek shpejt!
+1740|E rimore kontrollin
+1741|Bjeri borisë
+1742|Ndiz nitron
+1743|Korsia e emergjencës
+1744|Përplasje
+1745|Versioni {version}
+1746|Motori dhe marmita
+1747|Turbo dhe mekanika
+1748|Era dhe rruga
+1749|Nitro dhe Superboost
+1750|Krisma
+1751|Trafiku dhe mjedisi
+1752|Menyja dhe njoftimet
+1753|Rivali
+1754|Hyrje
+1755|Turi i menysë
+1757|Instalimi
+1758|Shpërblim
+1759|Dërgesë
+1760|Krijo profilin e shoferit
+1763|Zhbllokim
+1766|Qendra e kontrollit
+1767|Menyja
+1768|{time}
+1769|FINISH
+1770|PORTA {gate}  +{bonus} S
+1771|Koha e mbetur
+1772|Porta tjetër
+1773|Finishi
+1774|{n} M
+1775|{km} / {total} KM
+1776|Porta {gate} / {total}
+1777|Porta {gate}  +{bonus} s
+1778|Sektori {time}
+1779|{delta} nga koha më e mirë
+1780|{world} / Garë me kohën
+1781|Finish
+1782|Koha mbaroi
+1783|Përplasje
+1784|U dorëzove
+1785|Shumë gjatë në korsinë e emergjencës
+1786|E papërfunduar
+1787|{from} – {to} km
+1788|{from} – {to} km · finish
+1789|Sektorët
+1790|Rekord i ri i kohës · {delta}
+1791|Rekordi i parë i kohës në këtë rrugë
+1792|{delta} nga koha më e mirë {time}
+1793|Koha më e mirë {time}
+1794|Asnjë portë e arritur
+1795|Makinë e huazuar origjinale · pa nitro, shpëtim dhe ekstra
+1796|Edhe një herë
+1797|Dërgoje si fantazmë te miqtë
+1798|{name} në finish
+1799|Koha jote më e mirë në finish
+1800|baras me {name}
+1801|baras me kohën tënde më të mirë
+1802|{delta} pas {name}
+1803|{delta} pas kohës sate më të mirë
+1804|{delta} para {name}
+1805|{delta} para kohës sate më të mirë
+1806|Format tjetër regjistrimi.
+1807|I përket një rruge tjetër ose një versioni tjetër të rregullave.
+1808|Regjistrimi nuk është i plotë.
+1809|Kohë e pamundur.
+1810|Koha nuk përputhet me regjistrimin.
+1811|Koha nuk përputhet me kohën më të mirë të raportuar.
+1812|Mungojnë kohët e ndërmjetme.
+1813|Regjistrimi nuk është i besueshëm.
+1814|Xhiroja mbaron para finishit.
+1815|Kohët e ndërmjetme nuk përputhen me orën.
+1816|Kohët e ndërmjetme nuk përputhen me xhiron.
+1817|Origjinal
+1818|Motori
+1819|Më shumë përshpejtim dhe shpejtësi maksimale
+1820|Amortizatorët
+1821|Makinë më e ulët, më pak lëkundje, ndërrim korsie më i qetë
+1822|Kontrolli
+1823|Timon më preciz, më shumë kapje, ndërrim më i shpejtë korsie
+1824|Nitro
+1825|Boost më i gjatë dhe më i fortë
+1826|0–100 km/h

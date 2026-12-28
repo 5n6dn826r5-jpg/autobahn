@@ -1,0 +1,260 @@
+1827|Najveća brzina
+1828|Spuštanje
+1829|Naginjanje
+1830|Stabilnost pri promjeni trake
+1831|Odziv upravljača
+1832|Prianjanje
+1833|Brzina promjene trake
+1834|Trajanje ubrzanja
+1835|Dodatna brzina
+1836|Snaga ubrzanja
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Stražnji spojler
+1841|Stražnji difuzor
+1842|Prednji spojler
+1843|Bočni pragovi
+1844|Poklopac motora
+1845|Widebody
+1846|Diskretno
+1847|Sport
+1848|Race
+1849|Performance
+1850|Široko
+1851|Boja auta
+1852|Sjajna crna
+1853|Mat crna
+1854|Karbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Uključi podsvjetljenje
+1859|Pregled
+1860|Dan
+1861|Noć
+1862|Način rada
+1863|Stalno
+1864|Disanje
+1865|Duga
+1866|Val
+1867|Dvije boje
+1868|Brzina
+1869|Pulsiranje
+1870|Izmjena boja
+1871|Žar
+1872|Policijski blic
+1873|Noćno plava
+1875|Uredi boju
+1876|Boja 1
+1877|Boja 2
+1878|Sprijeda
+1879|Straga
+1880|Neonske boje
+1881|Jačina
+1882|isklj.
+1883|Jednokratno {price} za ovaj auto, a zatim su sve boje i načini rada besplatni.
+1884|Podsvjetljenje · fali {price}
+1885|Kupi podsvjetljenje · {price}
+1886|Podsvjetljenje
+1887|Završna obrada
+1888|Sjaj
+1889|Jasni, oštri odrazi
+1890|Mat
+1891|Široki, meki odsjaji
+1892|Satin
+1893|Blagi svilenkasti sjaj
+1894|Metalik
+1895|Metalni odsjaj
+1896|Biserni
+1897|Druga boja, mijenja se s kutom gledanja
+1898|Biserna boja
+1899|Zasićenost
+1900|Jačina
+1901|Tvornički lak
+1902|Tvornički · {hex}
+1903|Slobodan izbor laka otključan je za ovaj auto – sve boje i završne obrade su besplatne.
+1904|Slobodan izbor laka: jednokratno {price} za ovaj auto, a zatim su sve boje i završne obrade besplatne. Tvornički lak uvijek je besplatan. Stanje: {balance}
+1905|Izbor laka · fali {price}
+1906|Kupi lak · {price}
+1907|Slobodan izbor laka
+1908|Lakovi iz passa
+1909|Posebni lakovi
+1910|Lak iz Battle Passa – besplatan za sve tvoje aute.
+1911|Polarno bijela biserna
+1912|Karbonsko crna
+1913|Industrijska hrđa
+1914|Kameleon
+1915|Krom Racing Red
+1916|Neonski sjaj
+1917|Midnight Run
+1918|Krom srebrna
+1919|Grafitna satin
+1920|Majstorski lak
+1921|Krug boja: boja felgi
+1922|Serijska felga
+1923|Boja felgi otključana je za ovaj auto – sve boje su besplatne.
+1924|Boja felgi: jednokratno {price} za ovaj auto, a zatim su sve boje besplatne. Serijska felga uvijek je besplatna. Stanje: {balance}
+1925|Boja felgi · fali {price}
+1926|Kupi boju felgi · {price}
+1927|Boja felgi
+1928|Boje boosta
+1929|Original
+1930|Krug boja: boja boosta
+1931|Boja boosta otključana je za ovaj auto – sve boje su besplatne. Mijenja se samo izgled, boost ostaje jednako snažan.
+1932|Boja boosta: jednokratno {price} za ovaj auto, a zatim su sve boje besplatne. Original je uvijek besplatan. Mijenja se samo izgled, bez dodatne snage. Stanje: {balance}
+1933|Boja boosta · fali {price}
+1934|Kupi boju boosta · {price}
+1935|Boja boosta
+1936|Brojevi
+1937|Pruge
+1938|Oblici
+1939|Plamen
+1940|Sponzori
+1941|Tagovi
+1942|Rivali
+1943|Način rada
+1944|Okreni
+1945|Postavi
+1946|Poništi
+1947|Ponovi
+1948|{index} od {total}
+1949|+ Nova naljepnica
+1950|Rotacija
+1951|Veličina
+1952|Dupliciraj
+1953|Prema naprijed
+1954|Prema natrag
+1955|Povlačenje okreće auto, gore/dolje mijenja kut gledanja, a dva prsta zumiraju. Za lijepljenje odaberi „{place}”.
+1956|Dodirni lakirano mjesto da zalijepiš: „{name}”.
+1957|Povuci naljepnicu da je pomakneš ili dodirni drugo mjesto. Dodirom na naljepnicu odabireš je.
+1958|Gore odaberi naljepnicu ili dodirni već zalijepljenu.
+1959|{count, plural, one {Najviše # naljepnica po autu.} few {Najviše # naljepnice po autu.} other {Najviše # naljepnica po autu.}}
+1960|Ovdje naljepnica ne može: stakla, svjetla, gume i registarska oznaka su zaštićeni.
+1961|Br. {n}
+1962|Dvostruke pruge
+1963|Crne dvostruke pruge
+1964|Bočna pruga
+1965|Tri pruge
+1966|Linije brzine
+1967|Ševroni
+1968|Karirana zastava
+1969|Saće
+1970|Meta
+1971|Kose crte
+1972|Hot rod plamen
+1973|Plavi plamen
+1974|Tribal plamen
+1975|Čelik i vatra
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|{place}. MJESTO
+1979|Classic
+1980|Luk
+1981|Neon
+1982|MOTORNO ULJE ZA CESTU I STAZU
+1983|PRIANJANJE NA SVAKOJ STAZI
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Dobro nam stigli u Highway Overdose
+1988|Može kratak sat vožnje? Za nekoliko minuta znaš sve manevre, nitro, policiju i događaje – a na kraju te čeka nagrada.
+1989|Nagrada: {coins, plural, one {# novčić} few {# novčića} other {# novčića}} + {nitro} nitro
+1990|Pokreni tutorijal
+1991|Već znam igrati
+1992|Nastaviti tutorijal?
+1993|Zadnji put je tvoja vožnja stala na lekciji {n}. Želiš li nastaviti odande?
+1994|Nastavi
+1995|Lekcija {i} / {n}
+1996|Preskoči
+1997|Preskoči lekciju
+1998|Lekcija ▸▸
+1999|Savjet: {text}
+2000|Preskočiti tutorijal?
+2001|Možeš ga kasnije ponoviti u postavkama. Nagradu dobivaš samo za cijeli tutorijal.
+2002|Da, preskoči
+2003|Vježbaj dalje
+2004|Sudar – nema problema, u tutorijalu jednostavno krećeš ispočetka.
+2005|Za malo – odmah još jednom!
+2006|Kreni
+2007|Bodovi
+2008|Manevri
+2009|Nitro
+2010|Proklizavanje
+2011|Na cesti
+2012|Policija
+2013|Događaji
+2014|Kraj vožnje
+2015|Kreni
+2016|Tvoj auto već se kotrlja. Jednom povuci po zaslonu – krećeš, a traka izbornika nestaje.
+2017|Idemo!
+2018|Upravljanje
+2019|Skroz lijevo, pa skroz desno
+2020|Tvoj auto prati tvoj prst. Povuci ga skroz lijevo, a zatim skroz desno.
+2021|Samo ostavi prst na zaslonu i pomiči ga u stranu – ne trebaš brzo povlačiti.
+2022|Čisto upravljanje!
+2023|Zaustavna traka
+2024|Kratko na zaustavnu traku i natrag
+2025|Desno je zaustavna traka – nakratko prijeđi na nju i vrati se. Ako ostaneš dulje od 3 sekunde, stiže policija. Dodir zaštitne ograde = sudar.
+2026|Povuci skroz desno, ostani nakratko, pa natrag u traku.
+2027|Kratko tamo i natrag!
+2028|Bodovi i množitelj
+2029|Svaki manevar donosi bodove. Ako ih izvedeš nekoliko unutar 4 sekunde, množitelj raste do ×5 (tada dobivaš „{combo}”). Računa se i svaki prijeđeni metar.
+2030|Jasno!
+2031|Tijesan prolaz
+2032|Tijesan prolaz – ispod 90 cm
+2033|Pretekni auto ispred sebe s razmakom manjim od 90 cm.
+2034|Ostani u traci pokraj njega, ali povuci blizu crte prema njemu.
+2035|Tijesan prolaz!
+2036|Za dlaku
+2037|Prolaz za dlaku – ispod 25 cm
+2038|Sad još bliže: ispod 25 cm – gotovo lak uz lak.
+2039|Povuci tik do njega dok prolaziš. Malo hrabrosti!
+2040|Za dlaku!
+2041|Kroz procjep
+2042|Točno kroz sredinu procjepa
+2043|Dva auta jedan pokraj drugoga – prođi sredinom između njih.
+2044|Drži se srednje trake.
+2045|Kroz procjep!
+2046|Dvostruka promjena trake
+2047|Dvije trake u jednom potezu
+2048|Prijeđi dvije trake u jednom potezu – skroz slijeva skroz udesno ili obrnuto.
+2049|Brz, dug potez prstom, bez zaustavljanja.
+2050|Dvostruka promjena trake!
+2051|Slalom
+2052|Lijevo – desno – lijevo, brzo
+2053|Lijevo, desno, lijevo: tri brze promjene trake zaredom.
+2054|Kratki, brzi potezi amo-tamo – sve unutar {sec, plural, one {# sekunde} few {# sekunde} other {# sekundi}}.
+2055|Slalom!
+2056|Pretjecanje zdesna
+2057|Tijesan prolaz zdesna
+2058|Tijesno pretekni auto s desne strane.
+2059|Ostani desno od njega i povuci blizu crte.
+2060|Pretjecanje zdesna!
+2061|Zavjetrina
+2062|Tik iza kamiona, pa u stranu
+2063|Vozi tik iza kamiona (ispod {gap}), a zatim izađi u stranu.
+2064|Priđi sasvim blizu, pa izađi u stranu – prije nego što udariš u njega.
+2065|Zavjetrina!
+2066|Kolona
+2067|5 auta u 3 sekunde
+2068|Pretekni pet auta u 3 sekunde. Kolona ispred tebe savršena je za to – samo ostani pokraj nje.
+2069|Ne ulazi u kolonu, samo projuri pokraj nje u susjednoj traci.
+2070|Kolona!
+2071|Utrka kamiona
+2072|Prođi oba kamiona (lijevo je slobodno)
+2073|Jedan kamion pretječe drugi i blokiraju dvije trake. Prođi pokraj oba.
+2074|Slobodna traka je skroz lijevo.
+2075|Utrka kamiona pretečena!
+2076|Nestrpljivac
+2077|Izbjegni nestrpljivca i prođi
+2078|Uskoro će netko bezobzirno ući u tvoju traku. Izbjegni ga i prođi pokraj njega.
+2079|Pazi na žmigavac – tada odmah prijeđi u traku iz koje dolazi.
+2080|Nestrpljivac izbjegnut!
+2081|U zadnji tren
+2082|Izbjegni tek na „{now}”
+2083|Vozi prema sporom autu i promijeni traku tek u posljednjem trenutku.
+2084|Pričekaj „{now}” – igra se tada nakratko uspori.
+2085|Sad!
+2086|U zadnji tren!
+2087|Nitro

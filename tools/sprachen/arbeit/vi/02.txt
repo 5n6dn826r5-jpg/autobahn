@@ -1,0 +1,260 @@
+260|KIM CƯƠNG
+261|BANNER
+262|KHUNG HỒ SƠ
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, other {+#<small> xu</small>}}
+266|{count, plural, other {+#<small> kim cương</small>}}
+267|ĐÃ NHẬN XU
+268|ĐÃ NHẬN KIM CƯƠNG
+269|{count, plural, other {+ {n} <small> xu</small>}}
+270|{count, plural, other {+ {n} <small> kim cương</small>}}
+271|{count, plural, other {SỐ DƯ {n} xu}}
+272|{count, plural, other {SỐ DƯ {n} kim cương}}
+273|Công suất
+274|Tốc độ tối đa
+275|Vuốt để xoay
+276|GIAO HÀNG HOÀN TẤT
+277|{count, plural, other {+ # XU}}
+278|{count, plural, other {+ # KIM CƯƠNG}}
+279|Lái ngay
+280|Đến gara
+281|{kind} · <span>{rarity}</span>
+282|Xe
+283|Sơn
+284|Danh hiệu
+285|Khung hồ sơ
+286|Banner
+287|Huy hiệu
+288|Phần thưởng
+289|Thường
+290|Hiếm
+291|Sử thi
+292|Huyền thoại
+293|Xem trong gara
+294|Xem trong hồ sơ
+295|Xong
+296|Bỏ qua tất cả
+297|Trước tiên hãy tạo hồ sơ tay đua có tên.
+298|Có nhiều người chơi trùng tên này – hãy dùng ID tay đua.
+299|Không tìm thấy người chơi nào.
+300|Đó chính là bạn.
+301|Đã là bạn bè hoặc đã gửi lời mời.
+302|Quá nhiều lời mời đang chờ.
+303|Chỉ có thể mời bạn bè.
+304|Lời mời đã hết hạn.
+305|Hồ sơ trực tuyến của bạn chưa đăng nhập trên thiết bị này.
+306|Máy chủ đang lưu một thời gian tốt nhất khác – hãy chạy lại mốc đó rồi chia sẻ.
+307|Bản ghi bị hỏng hoặc quá lớn.
+308|Hiện chưa dùng được. Hãy thử lại sau.
+309|Hiện không có kết nối – vui lòng thử lại.
+310|Không thành công.
+311|Thử lại
+312|Đang gửi…
+313|Chắc chứ?
+314|Xong
+315|Xe
+316|1v1
+317|1v1 với bạn bè
+318|{rounds, plural, other {# hiệp}} · cả hai chạy cùng lúc với cùng luồng xe · ai đâm xe trước thì thua hiệp đó · không có cảnh sát và mất lái
+319|ID tay đua của bạn
+320|Sao chép
+321|Đã chép ✓
+322|Tên hoặc ID tay đua
+323|Thêm
+324|Hãy nhập tên người chơi hoặc ID tay đua.
+325|Bạn đã chặn người chơi này.
+326|Hai bạn đã là bạn bè!
+327|Đã gửi lời mời.
+328|Bạn bè
+329|– nhấn để mời
+330|Chưa có bạn bè – hãy thêm ai đó bằng tên hoặc ID tay đua.
+331|{count, plural, other {# trận thắng 1v1}}
+332|Chặn
+333|Chặn {name}
+334|Xóa {name}
+335|Đã chặn
+336|đã chặn
+337|Đã chặn người chơi.
+338|Đã thêm bạn.
+339|Đã xóa bạn. Cả hai không còn thấy bóng ma đã chia sẻ của nhau nữa.
+340|Lời mời
+341|Đã gửi
+342|Nhận ngày {date}
+343|Gửi ngày {date}
+344|Chấp nhận
+345|Không
+346|đang chờ trả lời
+347|Thu hồi
+348|Thu hồi lời mời gửi {name}
+349|Đã thu hồi lời mời.
+350|Đã từ chối lời mời.
+351|Lời mời này không còn nữa.
+352|So sánh
+353|So sánh với {name}
+354|So sánh
+355|Bạn đấu với {name}
+356|Bạn
+357|Chênh lệch
+358|Xe yêu thích
+359|Kỷ lục theo chế độ
+360|Đua thời gian theo cung đường
+361|Thời gian chỉ được tính khi cùng phiên bản cung đường, xe và luật. Dấu gạch nghĩa là chưa gửi thời gian nào.
+362|Không thể so sánh.
+363|Bóng ma
+364|Bóng ma
+365|Xem bóng ma của {name} trên {world}
+366|Lượt chạy được chia sẻ bởi
+367|Xe mượn
+368|Cùng một mẫu xe, nguyên bản, như nhau cho cả hai
+369|Thời gian
+370|{delta} so với thời gian tốt nhất của bạn
+371|Bạn chưa có thời gian tốt nhất ở đây
+372|Thế giới
+373|Quãng đường
+374|{count, plural, other {# cổng trung gian}}, đích ở {km} km
+375|Luật
+376|Bắt đầu với {start} s, mỗi cổng thêm {bonus} s
+377|Luồng xe ban đầu giống nhau cho cả hai và phản ứng theo cách lái của bạn. Không có nitro, cứu và vật phẩm. Bóng ma không thể tông bạn.
+378|Bắt đầu đua thời gian
+379|Lượt Đua thời gian chia sẻ
+380|– chỉ bạn bè được chọn mới thấy
+381|{time} · với {count, plural, other {# bạn}}
+382|Thu hồi
+383|Xóa?
+384|Đã xóa bóng ma. Không ai tải được nữa.
+385|Chia sẻ bóng ma
+386|Bạn chưa có bạn bè. Trước tiên hãy thêm ai đó bằng tên hoặc ID tay đua.
+387|Mở danh sách bạn
+388|Bạn bè được chọn có thể đua với lượt chạy của bạn. Họ chỉ thấy thời gian và đường chạy. Bạn có thể thu hồi quyền chia sẻ bất cứ lúc nào; bạn bè không được chọn sẽ mất quyền truy cập.
+389|Gửi
+390|Thời gian không được chấp nhận.
+391|Chia sẻ không thành công.
+392|{count, plural, other {Đã chia sẻ với # bạn.}}
+393|Đã thu hồi chia sẻ với tất cả bạn bè.
+394|Mời đấu 1v1
+395|Mời {name}
+396|Không gửi được lời mời.
+397|Đang chờ {name}…
+398|Đã gửi lời mời. {name} cần chấp nhận – lời mời có hiệu lực 2 phút.
+399|Đã yêu cầu tái đấu. {name} cần chấp nhận – yêu cầu có hiệu lực 2 phút.
+400|Không có trả lời – lời mời đã hết hạn.
+401|{name} đã từ chối.
+402|Lời mời đã hết hạn
+403|Lời mời của {name} không còn hiệu lực.
+404|{name} thách đấu bạn
+405|Lời mời sẽ mở ngay khi bạn xong ở đây.
+406|{name} thách đấu bạn!
+407|{name} muốn tái đấu!
+408|1v1 · {rounds, plural, other {# hiệp}}
+409|Chấp nhận
+410|Từ chối
+411|Lời mời không còn hiệu lực.
+412|Đang kết nối với {name}…
+413|Sắp bắt đầu.
+414|Hiệp {round}/{total}
+415|CHẠY!
+416|Thắng hiệp này!
+417|Thua hiệp này
+418|Hiệp tiếp theo sắp bắt đầu…
+419|Trận đấu kết thúc
+420|Bạn thắng trận!
+421|{name} thắng
+422|Tổng số trận thắng 1v1: {count}
+423|Tái đấu?
+424|Yêu cầu tái đấu
+425|Không, đủ rồi
+426|Không thể tái đấu – hãy mời qua danh sách bạn bè.
+427|Trận đấu bị hủy
+428|Trận đấu bị hủy.
+429|Mất kết nối – trận đấu bị hủy, không tính kết quả.
+430|Không thể kết nối – trận đấu bị hủy, không tính kết quả.
+431|{name} không tham gia – trận đấu bị hủy.
+432|{name} đã rời trận – không tính kết quả.
+433|{name} đang dùng phiên bản game khác. Cả hai hãy tải lại game là đấu được.
+434|{distance} m · {score} đ
+435|Tất cả xe
+436|Tất cả
+437|Đã sở hữu
+438|Chưa sở hữu
+439|Xem từng xe 3D
+440|Lưới
+441|Danh sách
+442|Sắp xếp
+443|Đảo ngược thứ tự
+444|Thứ tự mở khóa
+445|Giá
+446|Công suất (PS)
+447|Tốc độ tối đa
+448|Tên
+449|Loại
+450|Tất cả loại xe
+451|Xe mua bằng xu
+452|Mua được ngay
+454|Nhiệm vụ đặc biệt
+455|Hãng
+456|Tất cả hãng
+457|Xe hoặc hãng
+458|Tìm xe hoặc hãng
+459|Bộ lọc
+460|Bộ lọc và sắp xếp
+461|{count, plural, other {Bộ lọc và sắp xếp, # đang bật}}
+462|Yêu thích
+463|“{text}”
+464|Đặt lại
+465|{count, plural, other {# xe}}
+466|{count, plural, other {# xe}} · {filter}
+467|Đặt lại bộ lọc
+468|Bạn đã sở hữu tất cả xe hiện có.
+469|Chuyển sang “{tab}” để xem.
+470|Hiện tất cả xe
+471|Xe yêu thích luôn là xe của bạn.
+472|Còn muốn có xe nào? Nhấn ngôi sao để đánh dấu đó là xe mơ ước.
+473|Bạn chưa có xe yêu thích nào.
+474|Nhấn trái tim ở một chiếc xe của bạn, xe đó sẽ hiện ở đây và đứng đầu trong gara.
+475|Xe còn mua được là xe bạn chưa sở hữu.
+476|Chuyển sang “{tab}”.
+477|Hiện xe chưa sở hữu
+478|Hiện chưa mua được xe nào.
+479|Cứ chạy tiếp: kilômét mở khóa xe mới, còn xu để mua xe.
+480|Không tìm thấy xe nào.
+481|{filter} – trong “{tab}”
+482|Đang chọn
+483|Từ {distance}
+484|Cấp Pass {tier}
+485|Sắp ra mắt
+486|Nhiệm vụ đặc biệt
+487|Yêu thích
+488|Xe mơ ước
+489|{n} PS
+490|Quãng đường
+491|Vượt sát
+492|Siêu sát
+493|Lách qua khe
+494|Lạng lách
+495|Chuỗi thao tác
+496|Thao tác nitro
+497|Lối ra
+498|Ngược chiều 5 km
+499|Lấy lại tay lái
+500|Hoàn thành 100 lượt chạy, mỗi lượt ít nhất 1 km
+501|lượt chạy
+502|Đi qua 9 lối ra trong một lượt chạy
+503|lối ra
+504|Chạy tổng cộng 100 km với cùng một chiếc xe
+505|Vượt sát hoặc siêu sát 500 lần
+506|lần vượt
+507|Chạy được 25 km trong một lượt chạy
+508|Ghi tổng cộng {points} điểm qua tất cả lượt chạy
+509|điểm
+510|Đánh bại OVERDOSE trong chế độ Đối thủ (không bán)
+511|trận thắng
+512|Trụ được năm phút trong một lượt chạy ở chế độ Ngược chiều
+513|giây
+514|Áp dụng
+515|Đã áp dụng
+516|Mua
+517|Độ bão hòa
+518|Độ sáng
+519|Vòng màu: tông màu và độ bão hòa
+520|Sơn

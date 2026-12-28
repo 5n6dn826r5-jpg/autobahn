@@ -1,0 +1,145 @@
+{
+  "crash.aria.result": {
+    "de": "Rundenergebnis",
+    "wo": "Vorlesetext: Name der Ergebnisansicht nach einer Fahrt. Runde = eine Fahrt"
+  },
+  "crash.points.label": {
+    "de": "Punkte",
+    "wo": "Ergebnisansicht: Wort unter der großen Punktzahl und Überschrift in den Rundendetails",
+    "max": 16
+  },
+  "crash.points.total": {
+    "de": "Punkte gesamt",
+    "wo": "Ergebnisansicht: Wort unter der großen Punktzahl am Ende der Fahrt",
+    "max": 18
+  },
+  "crash.stat.distance": {
+    "de": "Distanz",
+    "wo": "Ergebnisansicht, kleines Etikett: gefahrene Strecke (darunter z. B. 3,4 km)",
+    "max": 14
+  },
+  "crash.stat.record": {
+    "de": "Rekord",
+    "wo": "Ergebnisansicht, kleines Etikett: bisher beste Punktzahl",
+    "max": 14
+  },
+  "crash.stat.newRecord": {
+    "de": "Neuer Rekord",
+    "wo": "Ergebnisansicht, kleines Etikett: Rekord in dieser Fahrt gebrochen",
+    "max": 16
+  },
+  "crash.leaderboard.title": {
+    "de": "Bestenliste",
+    "wo": "Ergebnisansicht: Online-Rangliste (Punktzahl, die dort zählt)",
+    "max": 18
+  },
+  "crash.leaderboard.untilRescue": {
+    "de": "Bis zur Rettung",
+    "wo": "Ergebnisansicht, unter „Bestenliste“: es zählt nur die Fahrt, bevor ein Extraleben oder Werbevideo den Spieler gerettet hat",
+    "max": 26
+  },
+  "crash.leaderboard.explain": {
+    "de": "Gewertet wird die Fahrt bis zur Rettung bei {distance}. Die Punkte danach zählen nur zum Rundenergebnis.",
+    "wo": "Rundendetails, Erklärung zur Bestenliste. distance = Strecke mit Einheit, z. B. 3,4 km. Rettung = Weiterfahren nach einem Unfall"
+  },
+  "crash.rewards.title": {
+    "de": "Belohnungen",
+    "wo": "Ergebnisansicht: Überschrift über Münzen, XP und Diamanten der Fahrt",
+    "max": 22
+  },
+  "crash.rewards.diamonds": {
+    "de": "{count, plural, one {Diamant} other {Diamanten}}",
+    "wo": "Wort unter einer großen Diamantzahl: Ergebnisansicht (gefundene Diamanten) und Kauffenster im Shop (Größe des Pakets, z. B. 550). Die Zahl steht getrennt darüber und gehört nicht in den Text, count bestimmt nur die Mehrzahlform",
+    "max": 12
+  },
+  "crash.tasks.title": {
+    "de": "Aufgaben",
+    "wo": "Rundendetails: Überschrift über erledigten Aufgaben (Missionen)",
+    "max": 20
+  },
+  "crash.double.action": {
+    "de": "Münzen verdoppeln",
+    "wo": "Ergebnisansicht, Knopf: Werbevideo ansehen und die Münzen der Fahrt doppelt bekommen",
+    "max": 24
+  },
+  "crash.double.badge": {
+    "de": "Video",
+    "wo": "Ergebnisansicht, kleines Etikett im selben Knopf: dafür läuft ein Werbevideo",
+    "max": 12
+  },
+  "crash.double.done": {
+    "de": "Münzen verdoppelt",
+    "wo": "Derselbe Knopf nach dem Video: erledigt",
+    "max": 24
+  },
+  "crash.double.noVideo": {
+    "de": "Kein Video – nochmal",
+    "wo": "Kleines Etikett im selben Knopf: kein Werbevideo oder abgebrochen, erneut tippen",
+    "max": 22
+  },
+  "crash.double.row": {
+    "de": "Mit Video verdoppelt",
+    "wo": "Rundendetails, Zeile in der Münzliste: zusätzliche Münzen aus der Verdopplung",
+    "max": 28
+  },
+  "crash.details.title": {
+    "de": "Rundendetails",
+    "wo": "Ergebnisansicht: Knopf und Titel des Fensters mit der Aufstellung der Fahrt",
+    "max": 24
+  },
+  "crash.details.close": {
+    "de": "Rundendetails schließen",
+    "wo": "Vorlesetext des Schließen-Knopfs"
+  },
+  "crash.heart.title": {
+    "de": "Zurück ins Rennen?",
+    "wo": "Nach einem Unfall mit Extraleben (Herz): Frage, ob es eingesetzt werden soll",
+    "max": 28
+  },
+  "crash.heart.text": {
+    "de": "Fahre mit {points, plural, other {# Punkten}} weiter. {note}",
+    "wo": "Text darunter. points = bisherige Punktzahl, note = ganzer Satz zur Bestenliste. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen."
+  },
+  "crash.heart.use": {
+    "de": "Extraleben einsetzen",
+    "wo": "Hauptknopf: Extraleben (Herz) verbrauchen und weiterfahren",
+    "max": 26
+  },
+  "crash.heart.warning": {
+    "de": "Beim Beenden verfällt dein Extraleben.",
+    "wo": "Kleiner Hinweis unter den Knöpfen: wer die Runde beendet, verliert das Herz"
+  },
+  "crash.video.title": {
+    "de": "Weiterfahren?",
+    "wo": "Nach einem Unfall: Frage, ob man für ein Werbevideo weiterfahren will",
+    "max": 24
+  },
+  "crash.video.text": {
+    "de": "Sieh dir ein Werbevideo vollständig an und fahre mit <strong>{points, plural, other {# Punkten}}</strong> weiter.",
+    "wo": "Text darunter. points = bisherige Punktzahl. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen."
+  },
+  "crash.video.aria": {
+    "de": "Werbung ansehen und weiterfahren",
+    "wo": "Vorlesetext des Hauptknopfs"
+  },
+  "crash.video.badge": {
+    "de": "WERBUNG",
+    "wo": "Kleine Kennzeichnung im Hauptknopf (Pflichtangabe: es ist Werbung). GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 14
+  },
+  "crash.video.action": {
+    "de": "Video ansehen & weiterfahren",
+    "wo": "Hauptknopf: Werbevideo ansehen, danach geht die Fahrt weiter",
+    "max": 32
+  },
+  "crash.video.noReward": {
+    "de": "Keine Belohnung, Fahrt wird gewertet",
+    "wo": "Im selben Knopf für kurze Zeit: Video nicht fertig angesehen, die Fahrt endet und zählt",
+    "max": 40
+  },
+  "crash.action.finish": {
+    "de": "Runde beenden",
+    "wo": "Zweiter Knopf: nicht weiterfahren, Fahrt abrechnen",
+    "max": 24
+  }
+}

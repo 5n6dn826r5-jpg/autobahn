@@ -1,0 +1,29 @@
+0|E-mail o password non corretta.
+1|Tocca prima il link nell’e-mail di conferma.
+2|Esiste già un account con questa e-mail. Accedi.
+5|Questo indirizzo e-mail non è valido.
+15|Se questo indirizzo non è ancora confermato, una nuova e-mail è in arrivo. Controlla anche la cartella spam.
+16|L’ultima e-mail è appena partita. Aspetta ancora un attimo.
+306|Sul server c’è un miglior tempo diverso: rifai il tempo e poi condividilo.
+479|Continua a guidare: con i chilometri sblocchi nuove auto, con le monete le compri.
+628|Resta tra {min} e {max} m dietro un’auto finché l’indicatore blu non è pieno, poi spostati in una corsia libera: per un breve momento guadagni fino a {plus} km/h. I cantieri vengono segnalati {distance} prima.
+641|Vale in Classica, Contromano e 1v1, ma non nella Prova a tempo né contro i rivali.
+920|Boss corsia d’emergenza
+1171|Offline: la disponibilità della targa verrà verificata al momento del salvataggio.
+1182|{field}: valore non previsto.
+1239|prossimo rivale: {n}
+1257|Stop della polizia – gara persa · rivale n. {place}
+1721|{n} Mld
+1724|Consiglio · Resta dietro un’auto finché l’indicatore blu non è pieno, poi esci: ecco la scia.
+1811|Il tempo non corrisponde al miglior tempo inviato.
+1922|Cerchi di serie
+1924|Colore cerchi: {price} una tantum per questa auto, poi tutti i colori sono gratis. I cerchi di serie sono sempre gratis. Saldo: {balance}
+1978|{place}° POSTO
+2094|Tra poco il retrotreno sbanda! Il tempo rallenta: tocca più veloce che puoi finché il cerchio non è pieno.
+2265|Accesso effettuato · backup in sospeso
+2266|Accesso effettuato · backup eseguito
+2306|Se esiste un account con <b>{email}</b>, un link è in arrivo. Controlla anche la cartella spam.
+2353|Nessun titolo
+2436|Livello pass {level}
+2449|dal motore livello {level}
+2544|Le mie

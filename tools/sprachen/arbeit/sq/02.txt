@@ -1,0 +1,260 @@
+260|DIAMANTE
+261|BANER
+262|KORNIZË PROFILI
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> monedhë</small>} other {+#<small> monedha</small>}}
+266|{count, plural, one {+#<small> diamant</small>} other {+#<small> diamante</small>}}
+267|MONEDHA TË MARRA
+268|DIAMANTE TË MARRA
+269|{count, plural, one {+ {n} <small> monedhë</small>} other {+ {n} <small> monedha</small>}}
+270|{count, plural, one {+ {n} <small> diamant</small>} other {+ {n} <small> diamante</small>}}
+271|{count, plural, one {GJENDJA {n} monedhë} other {GJENDJA {n} monedha}}
+272|{count, plural, one {GJENDJA {n} diamant} other {GJENDJA {n} diamante}}
+273|Fuqia
+274|Shpejtësia max
+275|Rrëshqit për ta rrotulluar
+276|DËRGESA PËRFUNDOI
+277|{count, plural, one {+ # MONEDHË} other {+ # MONEDHA}}
+278|{count, plural, one {+ # DIAMANT} other {+ # DIAMANTE}}
+279|Ngite tani
+280|Te garazhi
+281|{kind} · <span>{rarity}</span>
+282|Automjet
+283|Bojë
+284|Titull
+285|Kornizë profili
+286|Baner
+287|Distinktiv
+288|Shpërblim
+289|E zakonshme
+290|E rrallë
+291|Epike
+292|Legjendare
+293|Shiko në garazh
+294|Shiko në profil
+295|Gati
+296|Kapërceji të gjitha
+297|Së pari krijo një profil shoferi me emër.
+298|Disa lojtarë e kanë këtë emër – përdor ID-në e shoferit.
+299|Nuk u gjet asnjë lojtar.
+300|Ky je ti.
+301|Jeni miq tashmë ose kërkesa është dërguar.
+302|Shumë kërkesa të hapura.
+303|Mund të ftosh vetëm miq.
+304|Ftesa ka skaduar.
+305|Profili yt online nuk është i hapur në këtë pajisje.
+306|Në server është një kohë tjetër më e mirë – bëje kohën edhe një herë dhe pastaj ndaje.
+307|Regjistrimi është i dëmtuar ose shumë i madh.
+308|Kjo nuk është e disponueshme për momentin. Provo përsëri më vonë.
+309|Nuk ka lidhje për momentin – provo përsëri.
+310|Nuk funksionoi.
+311|Provo edhe një herë
+312|Po dërgohet…
+313|E sigurt?
+314|Gati
+315|Makina
+316|1v1
+317|1v1 kundër miqve
+318|{rounds, plural, one {# raund} other {# raunde}} · të dy ngasin njëkohësisht me të njëjtin trafik · kush përplaset i pari, e humb raundin · pa polici dhe pa humbje kontrolli
+319|ID-ja jote e shoferit
+320|Kopjo
+321|U kopjua ✓
+322|Emri ose ID-ja e shoferit
+323|Shto
+324|Shkruaj emrin e një lojtari ose një ID shoferi.
+325|Këtë lojtar e ke bllokuar.
+326|Tani jeni miq!
+327|Kërkesa u dërgua.
+328|Miqtë
+329|– prek për të ftuar
+330|Ende s’ke miq – shto dikë me emër ose me ID shoferi.
+331|{count, plural, one {# fitore 1v1} other {# fitore 1v1}}
+332|Blloko
+333|Blloko {name}
+334|Hiq {name}
+335|Të bllokuar
+336|i bllokuar
+337|Lojtari u bllokua.
+338|Miku u shtua.
+339|Miku u hoq. Fantazmat e ndara nuk duken më për asnjërin nga ju.
+340|Kërkesat
+341|Të dërguara
+342|Kërkesë nga {date}
+343|Dërguar më {date}
+344|Prano
+345|Refuzo
+346|në pritje
+347|Tërhiqe
+348|Tërhiq kërkesën për {name}
+349|Kërkesa u tërhoq.
+350|Kërkesa u refuzua.
+351|Kjo kërkesë nuk ekziston më.
+352|Krahaso
+353|Krahasohu me {name}
+354|Krahasimi
+355|Ti kundër {name}
+356|Ti
+357|Diferenca
+358|Makina e preferuar
+359|Rekordet sipas modalitetit
+360|Garat me kohën sipas rrugës
+361|Kohët llogariten vetëm me të njëjtin version të rrugës, automjetit dhe rregullave. Viza do të thotë: ende asnjë kohë e dërguar.
+362|Krahasimi nuk është i mundur.
+363|Fantazma
+364|Fantazma
+365|Shiko fantazmën: {name}, {world}
+366|Xhiro e ndarë nga
+367|Makinë e huazuar
+368|E njëjta makinë për të dy, origjinale
+369|Koha
+370|{delta} nga koha jote më e mirë
+371|Këtu ende s’ke kohë më të mirë
+372|Bota
+373|Distanca
+374|{count, plural, one {# portë e ndërmjetme} other {# porta të ndërmjetme}}, finishi te {km} km
+375|Rregullat
+376|{start} s në start, +{bonus} s për çdo portë
+377|Trafik i njëjtë në start për të dy, ai reagon ndaj ngasjes sate. Pa nitro, shpëtim dhe ekstra. Fantazma nuk mund të të godasë.
+378|Nis garën me kohën
+379|Gara me kohën të ndara
+380|– i shohin vetëm miqtë e zgjedhur
+381|{time} · me {count, plural, one {# mik} other {# miq}}
+382|Tërhiqe
+383|Ta fshij?
+384|Fantazma u fshi. Askush nuk mund ta ngarkojë më.
+385|Ndaj fantazmën
+386|Ende s’ke miq. Së pari shto dikë me emër ose me ID shoferi.
+387|Hap miqtë
+388|Miqtë e zgjedhur mund të garojnë kundër xhiros sate. Ata shohin vetëm kohën dhe vijën e ngasjes. Ndarjen mund ta tërheqësh në çdo kohë; miqtë e pazgjedhur e humbin qasjen.
+389|Dërgo
+390|Koha nuk u pranua.
+391|Ndarja nuk funksionoi.
+392|{count, plural, one {U nda me # mik.} other {U nda me # miq.}}
+393|Ndarja u tërhoq për të gjithë miqtë.
+394|Fto në 1v1
+395|Fto {name}
+396|Ftesa nuk u dërgua dot.
+397|Në pritje: {name} …
+398|Ftesa u dërgua. {name} duhet ta pranojë – kërkesa vlen 2 minuta.
+399|U kërkua revansh. {name} duhet ta pranojë – kërkesa vlen 2 minuta.
+400|Asnjë përgjigje – ftesa ka skaduar.
+401|{name} refuzoi.
+402|Ftesa ka skaduar
+403|Ftesa nga {name} nuk vlen më.
+404|{name} të sfidon
+405|Ftesa hapet sapo të mbarosh këtu.
+406|{name} të sfidon!
+407|{name} kërkon revansh!
+408|1v1 · {rounds, plural, one {# raund} other {# raunde}}
+409|Prano
+410|Refuzo
+411|Ftesa nuk vlen më.
+412|Po lidhesh me {name} …
+413|Fillon për pak.
+414|Raundi {round} nga {total}
+415|NISU!
+416|E fitove raundin!
+417|E humbe raundin
+418|Raundi tjetër fillon për pak…
+419|Ndeshja mbaroi
+420|E fitove ndeshjen!
+421|{name} fiton
+422|Fitore 1v1 gjithsej: {count}
+423|Revansh?
+424|Kërko revansh
+425|Jo, mjaft
+426|Revanshi nuk u nis dot – fto nga lista e miqve.
+427|Ndeshja u ndërpre
+428|Ndeshja u ndërpre.
+429|Lidhja u shkëput – ndeshja u ndërpre dhe nuk llogaritet.
+430|Lidhja nuk ishte e mundur – ndeshja u ndërpre dhe nuk llogaritet.
+431|{name} nuk u bashkua – ndeshja u ndërpre.
+432|{name} doli nga ndeshja – nuk llogaritet.
+433|{name} ka një version tjetër të lojës. Ringarkojeni lojën të dy dhe ndeshja do të funksionojë.
+434|{distance} m · {score} pikë
+435|Të gjitha makinat
+436|Të gjitha
+437|Të miat
+438|Jo të miat
+439|Pamje e vetme në 3D
+440|Rrjetë
+441|Listë
+442|Radhit sipas
+443|Ndrysho drejtimin e radhitjes
+444|Zhbllokimi
+445|Çmimi
+446|Fuqia (kf)
+447|Shpejtësia max
+448|Emri
+449|Kategoria
+450|Të gjitha kategoritë
+451|Makina në shitje
+452|Gati për blerje
+454|Detyra speciale
+455|Marka
+456|Të gjitha markat
+457|Makinë ose markë
+458|Kërko makinë ose markë
+459|Filtri
+460|Filtrat dhe radhitja
+461|{count, plural, one {Filtrat dhe radhitja, # aktiv} other {Filtrat dhe radhitja, # aktivë}}
+462|Të preferuarat
+463|“{text}”
+464|Rivendos
+465|{count, plural, one {# makinë} other {# makina}}
+466|{count, plural, one {# makinë} other {# makina}} · {filter}
+467|Rivendos filtrat
+468|I ke tashmë të gjitha automjetet e disponueshme.
+469|Kalo te “{tab}” për t’i parë.
+470|Shfaq të gjitha makinat
+471|Të preferuarat janë gjithmonë makinat e tua.
+472|Një makinë që ende e dëshiron, shënoje me yll si makinën e ëndrrave.
+473|Ende s’ke të preferuara.
+474|Prek zemrën te një makinë jotja dhe ajo del këtu dhe e para në garazh.
+475|Makinat që mund t’i blesh nuk i ke ende.
+476|Kalo te “{tab}”.
+477|Shfaq ato që s’i kam
+478|Për momentin s’ka makinë që mund ta blesh.
+479|Vazhdo të ngasësh: kilometrat zhbllokojnë makina të reja, monedhat i paguajnë.
+480|Nuk u gjet asnjë makinë.
+481|{filter} – te “{tab}”
+482|E zgjedhur
+483|Nga {distance}
+484|Pass, niveli {tier}
+485|Së shpejti
+486|Detyrë speciale
+487|E preferuar
+488|Makina e ëndrrave
+489|{n} kf
+490|Distanca
+491|Kalim i ngushtë
+492|Për një fije
+493|Mes dy makinave
+494|Slallom
+495|Seri manovrash
+496|Manovër me nitro
+497|Dalje
+498|Kundër trafikut 5 km
+499|E rimore kontrollin
+500|Përfundo 100 xhiro me nga së paku 1 km
+501|xhiro
+502|Kalo 9 dalje në një xhiro
+503|dalje
+504|Bëj gjithsej 100 km me të njëjtën makinë
+505|Bëj 500 kalime të ngushta ose për një fije
+506|manovra
+507|Bëj 25 km në një xhiro të vetme
+508|Mblidh gjithsej {points} pikë në të gjitha xhirot
+509|pikë
+510|Mund OVERDOSE në modalitetin Rivalët (nuk blihet)
+511|fitore
+512|Qëndro pesë minuta në një xhiro në modalitetin Kundër trafikut
+513|sekonda
+514|Apliko
+515|U aplikua
+516|Bli
+517|Ngopja
+518|Ndriçimi
+519|Rrethi i ngjyrave: nuanca dhe ngopja
+520|Boja

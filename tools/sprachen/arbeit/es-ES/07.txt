@@ -1,0 +1,260 @@
+1562|El Pase Premium no está en la tienda ahora mismo.
+1563|La compra aún no se ha podido confirmar. Se volverá a comprobar la próxima vez que abras el juego.
+1564|No ha funcionado. No se ha cobrado nada.
+1565|Cambiar diamantes
+1566|Tienda web
+1567|Tienda de apps
+1568|Impulso
+1569|Una reserva para todos los coches
+1570|Temporada {no}
+1571|Gratis
+1572|Gratis: {coins, plural, one {# moneda} many {# de monedas} other {# monedas}} + {nitro} de nitro
+1573|Ver vídeo · {left}× más hoy
+1574|Agotado por hoy: vuelve mañana
+1575|XP doble de Battle Pass
+1576|Activo para tu próxima carrera
+1577|Para la próxima carrera · {left}× más hoy
+1578|Ruleta diaria
+1579|Gana monedas, nitro o un potenciador de XP
+1580|Hoy ya has girado: vuelve mañana
+1581|Has recibido +{coins, plural, one {# moneda} many {# de monedas} other {# monedas}} y {nitro} de nitro.
+1582|XP doble de Battle Pass activo para tu próxima carrera.
+1583|Vídeo en marcha…
+1584|No hay vídeo disponible o se ha cancelado: esta vez no hay recompensa. Vuelve a intentarlo en un momento.
+1585|No hay vídeo disponible o se ha cancelado. Vuelve a intentarlo en un momento.
+1586|Ruleta de la suerte
+1587|1 giro al día, después de un vídeo corto.
+1588|Hoy ya has girado: vuelve mañana.
+1589|Girar · Vídeo
+1590|La ruleta está girando…
+1591|Has ganado: <b>{prize}</b>
+1592|Has ganado: <b>{prize}</b>. Actívalo en el Battle Pass, en Potenciadores.
+1593|Potenciador de XP (3 carreras)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Cambiar por monedas
+1597|Ahora mismo no hay ofertas de cambio.
+1598|Elige un cambio
+1599|{coins, plural, one {# moneda} many {# de monedas} other {# monedas}} por {diamonds, plural, one {# diamante} many {# de diamantes} other {# diamantes}}
+1600|{coins, plural, one {# moneda} many {# de monedas} other {# monedas}} por {diamonds, plural, one {# diamante} many {# de diamantes} other {# diamantes}} – faltan diamantes
+1601|{percent} % más de monedas por diamante
+1602|Pagas con diamantes de tu saldo: sin dinero real. Las monedas no se pueden volver a cambiar por diamantes.
+1603|Se paga con tu saldo. Las monedas no se pueden volver a cambiar por diamantes.
+1604|Cambiar {count, plural, one {# diamante} many {# de diamantes} other {# diamantes}}
+1605|{count, plural, one {# moneda abonada.} many {# de monedas abonadas.} other {# monedas abonadas.}}
+1606|Recibes
+1607|Coste
+1608|Tu saldo
+1609|Diamantes después
+1610|Monedas después
+1611|Temporada
+1612|<b>{count, plural, one {Te falta #{open} diamante{close}} many {Te faltan #{open} de diamantes{close}} other {Te faltan #{open} diamantes{close}}}.</b>
+1613|Ver paquetes de diamantes
+1614|Procesando…
+1615|Nueva vista previa necesaria
+1616|Gastar {count, plural, one {# diamante} many {# de diamantes} other {# diamantes}}
+1617|Ahora mismo no hay paquetes de diamantes.
+1618|Paquetes
+1619|Paquete de diamantes {name}, {count, plural, one {# diamante} many {# de diamantes} other {# diamantes}}, {price} – {status}
+1620|Precio no disponible
+1621|Aún no disponible
+1622|No disponible
+1623|Comprar en la tienda web
+1624|Comprar
+1625|Cargando precio…
+1626|Paquete {name}
+1627|Paquete {name} · {unit} por 100
+1628|Paquete {name} · mejor precio por unidad
+1629|Paquete {name} · {unit} por 100 · mejor precio por unidad
+1630|Compra con dinero real en la tienda web de highwayoverdose.com. Después, los diamantes aparecen automáticamente en el juego.
+1631|Compra con dinero real a través de tu tienda de apps. Se aplica el precio que se muestra allí.
+1632|Los diamantes no caducan, tampoco al cambiar de temporada. No se pueden convertir en dinero, volver a cambiar ni comerciar entre jugadores.
+1633|Paquete de diamantes
+1634|Piloto
+1635|Modo invitado
+1636|Precio total
+1637|Compra con dinero real
+1638|Compra con dinero real · {price}
+1639|La compra se realiza en la tienda web. Inicia sesión allí con la misma cuenta de juego.
+1640|La tienda de apps te muestra el precio final y te pide confirmación.
+1641|Abrir la tienda web
+1642|Ir a la tienda de apps
+1643|Tienda web abierta. Tras la compra, los diamantes aparecerán aquí.
+1644|{count, plural, one {# diamante abonado.} many {# de diamantes abonados.} other {# diamantes abonados.}}
+1645|Modo de prueba
+1646|No se cobra dinero real.
+1647|Saltar niveles
+1648|Con diamantes · desde {n}
+1649|Ahora mismo no hay ninguna temporada en curso. No se pueden comprar niveles.
+1650|Has alcanzado el último nivel.
+1651|Hasta el final
+1652|{count, plural, one {# nivel} many {# de niveles} other {# niveles}}
+1653|Del nivel {from} al {to}
+1654|Del nivel {from} al {to} · {percent} % menos por nivel
+1655|Estás en el nivel {level} de {tiers}. Los niveles desbloquean las recompensas, que luego recoges como siempre. Las recompensas Premium solo se consiguen con el Pase Premium: comprar niveles no lo desbloquea.
+1656|Podrás recoger estas recompensas:
+1657|Podrás recoger estas recompensas (Premium solo con el Pase Premium):
+1658|Nivel
+1659|Gratis
+1660|Premium
+1661|Nivel actual
+1662|Nivel objetivo
+1663|Tu progreso dentro del nivel se conserva. El nivel de piloto y la clasificación no cambian.
+1664|Nivel {level} alcanzado. Recoge tus recompensas en el Battle Pass.
+1665|Pase Premium
+1666|Ya desbloqueado
+1667|Esta temporada
+1668|Desbloquear Premium
+1669|Desbloquea la línea Premium de esta temporada, también para los niveles ya alcanzados. Solo vale para la temporada en curso.
+1670|Pase Premium desbloqueado. Recoge tus recompensas Premium en el Battle Pass.
+1671|Banner «{name}»
+1672|Banner
+1673|Marco «{name}»
+1674|Marco
+1675|Recompensa
+1676|{coins, plural, one {# moneda recibida de la tienda.} many {# de monedas recibidas de la tienda.} other {# monedas recibidas de la tienda.}}
+1677|{tiers, plural, one {# nivel del Battle Pass recibido de la tienda.} many {# de niveles del Battle Pass recibidos de la tienda.} other {# niveles del Battle Pass recibidos de la tienda.}}
+1678|Recibido de la tienda: {coins, plural, one {# moneda} many {# de monedas} other {# monedas}} y {tiers, plural, one {# nivel del Battle Pass} many {# de niveles del Battle Pass} other {# niveles del Battle Pass}}.
+1679|Elegir botellas
+1680|{count, plural, one {# botella} many {# de botellas} other {# botellas}}
+1681|+{count, plural, one {# botella} many {# de botellas} other {# botellas}}
+1682|{count, plural, one {# moneda} many {# de monedas} other {# monedas}} por unidad
+1683|{count, plural, one {# botella} many {# de botellas} other {# botellas}} de nitro por {price, plural, one {# moneda} many {# de monedas} other {# monedas}}, {each, plural, one {# moneda} many {# de monedas} other {# monedas}} por unidad
+1684|{percent} % menos
+1685|Puntos dobles
+1686|Puntos ×{n}
+1687|Mientras el nitro está activo, tus puntos valen el doble. Las botellas sirven para todos tus coches.
+1688|Mientras el nitro está activo, tus puntos valen ×{n}. Las botellas sirven para todos tus coches.
+1689|Comprar nitro
+1690|Comprar por {price}
+1691|+{count, plural, one {# botella de nitro} many {# de botellas de nitro} other {# botellas de nitro}}
+1692|Espacio insuficiente
+1693|En tu reserva caben como máximo {max} botellas. Ya tienes {have}. El paquete completo no cabe, por eso la compra está bloqueada.
+1694|En tu reserva caben como máximo {max} botellas. Ya tienes {have} y {free, plural, one {solo cabe # más} many {solo caben # más} other {solo caben # más}}. El paquete completo no cabe, por eso la compra está bloqueada.
+1695|Faltan monedas
+1696|Coste: {cost, plural, one {# moneda} many {# de monedas} other {# monedas}}. Necesitas <b>{missing, plural, one {# moneda} many {# de monedas} other {# monedas}}</b> más. Puedes cambiar diamantes por monedas; no ocurre nada de forma automática.
+1697|Precio
+1698|Saldo
+1699|Después
+1700|Te faltan
+1701|Comprar
+1702|{action} · {price}
+1703|No se ha comprado
+1704|Ya no tienes monedas suficientes. No se ha cobrado nada.
+1705|Esto ya es tuyo. No se ha cobrado nada.
+1706|Ahora mismo no se puede guardar tu partida. No se ha cobrado nada.
+1707|Ahora mismo no se puede hacer la compra. No se ha cobrado nada.
+1708|El precio ha cambiado. No se ha cobrado nada. Comprueba el nuevo importe.
+1709|Precios nuevos
+1710|Hay una nueva versión del juego con precios distintos. No se ha cobrado nada. Recarga el juego.
+1711|Hay precios nuevos. Recarga el juego.
+1712|Recargar
+1713|Monedas: {n}
+1714|Monedas: {n}. Cambiar diamantes por monedas
+1715|Diamantes: {n}
+1716|Diamantes: {n}. Comprar diamantes
+1717|Botellas de nitro: {n}
+1718|Botellas de nitro: {n}. Comprar nitro
+1719|no disponible
+1720|{n} M
+1721|{n} mil M
+1722|Cargando el juego
+1723|Consejo · Arrastra a la izquierda o a la derecha para cambiar de carril.
+1724|Consejo · Quédate detrás de un coche hasta llenar el indicador azul y sal del rebufo para adelantar.
+1725|Consejo · Las obras se anuncian {distance} antes. Cámbiate pronto a un carril abierto.
+1726|Consejo · En Contrarreloj, cada uno de los cuatro controles te regala 14 segundos.
+1727|Consejo · Los adelantamientos ajustados dan puntos extra; un roce te cuesta el multiplicador.
+1728|Arrastra para arrancar
+1729|Pausa
+1730|Continuar
+1731|Terminar carrera
+1732|Si terminas, la carrera cuenta: conservas los puntos, los kilómetros y las monedas.
+1733|Sonido
+1734|Motor
+1735|Música
+1736|Vibración
+1737|Policía
+1738|Pérdida de control
+1739|¡Toca rápido!
+1740|Control recuperado
+1741|Tocar el claxon
+1742|Usar nitro
+1743|Arcén
+1744|Choque
+1745|Versión {version}
+1746|Motor y escape
+1747|Turbo y mecánica
+1748|Viento y carretera
+1749|Nitro y superimpulso
+1750|Petardeos
+1751|Tráfico y entorno
+1752|Menú y avisos
+1753|Rival
+1754|Introducción
+1755|Tour del menú
+1757|Instalación
+1758|Recompensa
+1759|Entrega
+1760|Configurar perfil de piloto
+1763|Desbloqueo
+1766|Central de control
+1767|Menú
+1768|{time}
+1769|META
+1770|CONTROL {gate}  +{bonus} S
+1771|Restante
+1772|Próximo control
+1773|Meta
+1774|{n} M
+1775|{km} / {total} KM
+1776|Control {gate} / {total}
+1777|Control {gate}  +{bonus} s
+1778|Sector {time}
+1779|{delta} vs. mejor tiempo
+1780|{world} / Contrarreloj
+1781|Meta
+1782|Tiempo agotado
+1783|Choque
+1784|Te has rendido
+1785|Demasiado tiempo en el arcén
+1786|Sin terminar
+1787|{from} – {to} km
+1788|{from} – {to} km · Meta
+1789|Sectores
+1790|Nuevo mejor tiempo · {delta}
+1791|Tu primer mejor tiempo en esta ruta
+1792|{delta} respecto a tu mejor tiempo {time}
+1793|Mejor tiempo {time}
+1794|Ningún control alcanzado
+1795|Coche prestado de serie · sin nitro, rescate ni extras
+1796|Correr otra vez
+1797|Enviar a amigos como fantasma
+1798|{name} ya está en la meta
+1799|Tu mejor tiempo ya está en la meta
+1800|a la par con {name}
+1801|a la par con tu mejor tiempo
+1802|{delta} por detrás de {name}
+1803|{delta} por detrás de tu mejor tiempo
+1804|{delta} por delante de {name}
+1805|{delta} por delante de tu mejor tiempo
+1806|Formato de grabación distinto.
+1807|Pertenece a otra ruta o versión de las reglas.
+1808|Grabación incompleta.
+1809|Tiempo imposible.
+1810|El tiempo no coincide con la grabación.
+1811|El tiempo no coincide con el mejor tiempo registrado.
+1812|Faltan los tiempos parciales.
+1813|La grabación no es verosímil.
+1814|La carrera acaba antes de la meta.
+1815|Los tiempos parciales no coinciden con el reloj.
+1816|Los tiempos parciales no coinciden con la carrera.
+1817|De serie
+1818|Motor
+1819|Más aceleración y velocidad máxima
+1820|Suspensión
+1821|Más baja, menos balanceo, cambios de carril más estables
+1822|Manejo
+1823|Dirección más directa, más agarre, cambio de carril más rápido
+1824|Nitro
+1825|Impulso más largo y más potente
+1826|0–100 km/h

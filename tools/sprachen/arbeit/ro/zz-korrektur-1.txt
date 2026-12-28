@@ -1,0 +1,34 @@
+37|Pe acest dispozitiv nu există nicio copie de siguranță care să poată fi citită.
+103|{count, plural, one {# cursă încheiată contra fantomei} few {# curse încheiate contra fantomei} other {# de curse încheiate contra fantomei}}
+207|Poliție lăsată în urmă: {count}×
+306|Pe server este salvat un alt record de timp. Mai obține o dată timpul, apoi distribuie-l.
+377|Același trafic la start pentru amândoi, care reacționează la stilul tău de condus. Fără nitro, salvare și bonusuri. Fantoma nu te poate lovi.
+685|Următorul premiu mare
+1003|Treci de {count, plural, one {# ieșire} few {# ieșiri} other {# de ieșiri}} într-o cursă
+1004|{count, plural, one {Treci de} few {Treci de câte} other {Treci de câte}} {min, plural, one {# ieșire} few {# ieșiri} other {# de ieșiri}} în {count, plural, one {# cursă} few {# curse} other {# de curse}}
+1296|{n} / {goal} × Poliție lăsată în urmă
+1297|{goal}× Poliție lăsată în urmă
+1335|Hopa, ce slalom frumos!
+1508|Sirenă! Formează un culoar de urgență
+1516|Averse – vizibilitate redusă
+1584|Videoclipul nu este disponibil sau a fost întrerupt, așa că nu ai primit nimic. Încearcă din nou imediat.
+1585|Videoclipul nu este disponibil sau a fost întrerupt. Încearcă din nou imediat.
+1592|Ai câștigat: <b>{prize}</b> – activează-l în Battle Pass, la Boosturi.
+1635|Invitat
+1790|Nou record de timp · {delta}
+1795|Mașină împrumutată de serie · fără nitro, salvare și bonusuri
+2109|Ai depășit de 3 ori prea la limită sau ai stat prea mult pe banda de urgență? Atunci vine poliția. Rezistă până renunță (de obicei 30 de secunde, aici doar 12) sau fă-o să se izbească în trafic. În timpul urmăririi, punctele contează dublu.
+2195|Poliție lăsată în urmă
+2263|Invitat – fără copie de siguranță
+2288|Ca invitat, ai progresul salvat doar pe acest dispozitiv. Dacă aplicația este ștearsă, progresul se pierde.
+2311|Se șterg datele tale de conectare, progresul din cloud și profilul tău online (clasament, prieteni, Showroom). Acest lucru <b>nu poate fi anulat</b>.<br><br>Progresul de pe acest dispozitiv se păstrează, iar tu joci ca invitat.
+2380|Înapoi la lista de mașini
+2521|Fără nitro, salvare și bonusuri
+2528|Se încarcă cursele distribuite de prieteni…
+2530|Încă nicio cursă distribuită de un prieten pe acest traseu.
+2531|Cursele distribuite nu sunt încă activate pe server.
+2532|Cursele distribuite nu pot fi accesate momentan. Poți concura oricum.
+2533|Cursă distribuită
+2603|Selectată
+2620|1v1, comparație, curse distribuite
+2645|Alege-ți un nume în profilul de pilot, apoi vezi aici cererile de prietenie și cursele distribuite.

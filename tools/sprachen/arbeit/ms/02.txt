@@ -1,0 +1,260 @@
+260|BERLIAN
+261|SEPANDUK
+262|BINGKAI PROFIL
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, other {+#<small> syiling</small>}}
+266|{count, plural, other {+#<small> berlian</small>}}
+267|SYILING DITERIMA
+268|BERLIAN DITERIMA
+269|{count, plural, other {+ {n} <small> syiling</small>}}
+270|{count, plural, other {+ {n} <small> berlian</small>}}
+271|{count, plural, other {BAKI {n} syiling}}
+272|{count, plural, other {BAKI {n} berlian}}
+273|Kuasa
+274|Laju maks.
+275|Leret untuk pusing
+276|HANTARAN SELESAI
+277|{count, plural, other {+ # SYILING}}
+278|{count, plural, other {+ # BERLIAN}}
+279|Pandu sekarang
+280|Ke garaj
+281|{kind} · <span>{rarity}</span>
+282|Kenderaan
+283|Cat
+284|Gelaran
+285|Bingkai profil
+286|Sepanduk
+287|Lencana
+288|Ganjaran
+289|Biasa
+290|Nadir
+291|Epik
+292|Legenda
+293|Lihat dalam garaj
+294|Lihat dalam profil
+295|Selesai
+296|Langkau semua
+297|Buat profil pemandu dengan nama dahulu.
+298|Beberapa pemain menggunakan nama ini. Guna ID pemandu.
+299|Pemain tidak ditemui.
+300|Itu anda sendiri.
+301|Sudah berkawan atau permintaan sudah dihantar.
+302|Terlalu banyak permintaan yang belum dijawab.
+303|Hanya kawan boleh dijemput.
+304|Jemputan sudah tamat tempoh.
+305|Profil dalam talian anda tidak dilog masuk pada peranti ini.
+306|Pelayan menyimpan masa terbaik yang lain. Capai masa itu sekali lagi, kemudian kongsi.
+307|Rakaman rosak atau terlalu besar.
+308|Ini tidak tersedia sekarang. Cuba lagi nanti.
+309|Tiada sambungan sekarang. Sila cuba lagi.
+310|Tidak berjaya.
+311|Cuba sekali lagi
+312|Menghantar…
+313|Pasti?
+314|Selesai
+315|Kereta
+316|1v1
+317|1v1 lawan kawan
+318|{rounds, plural, other {# pusingan}} · kedua-duanya memandu serentak dalam trafik yang sama · sesiapa yang terlanggar dahulu kalah pusingan itu · tanpa polis dan hilang kawalan
+319|ID pemandu anda
+320|Salin
+321|Disalin ✓
+322|Nama pemain atau ID pemandu
+323|Tambah
+324|Masukkan nama pemain atau ID pemandu.
+325|Anda telah menyekat pemain ini.
+326|Anda berdua kini berkawan!
+327|Permintaan dihantar.
+328|Kawan
+329|– ketik untuk menjemput
+330|Belum ada kawan. Tambah seseorang melalui nama atau ID pemandu.
+331|{count, plural, other {# kemenangan 1v1}}
+332|Sekat
+333|Sekat {name}
+334|Buang {name}
+335|Disekat
+336|disekat
+337|Pemain disekat.
+338|Kawan ditambah.
+339|Kawan dibuang. Hantu yang dikongsi tidak lagi dapat dilihat oleh anda berdua.
+340|Permintaan
+341|Dihantar
+342|Diterima pada {date}
+343|Dihantar pada {date}
+344|Terima
+345|Tidak
+346|menunggu jawapan
+347|Tarik balik
+348|Tarik balik permintaan kepada {name}
+349|Permintaan ditarik balik.
+350|Permintaan ditolak.
+351|Permintaan ini sudah tiada.
+352|Banding
+353|Bandingkan dengan {name}
+354|Perbandingan
+355|Anda lawan {name}
+356|Anda
+357|Beza
+358|Kereta kegemaran
+359|Rekod mengikut mod
+360|Lumba masa mengikut laluan
+361|Masa hanya dikira jika versi laluan, kenderaan dan peraturan adalah sama. Tanda sempang bermaksud belum ada masa yang dihantar.
+362|Perbandingan tidak dapat dibuat.
+363|Hantu
+364|Hantu
+365|Lihat hantu {name} di {world}
+366|Perjalanan dikongsi oleh
+367|Kereta pinjam
+368|Kereta yang sama untuk kedua-duanya, standard kilang
+369|Masa
+370|{delta} berbanding masa terbaik anda
+371|Anda belum ada masa terbaik di sini
+372|Dunia
+373|Laluan
+374|{count, plural, other {# gerbang}}, penamat pada {km} km
+375|Peraturan
+376|Masa mula {start} s, setiap gerbang tambah {bonus} s
+377|Trafik permulaan yang sama untuk kedua-duanya, dan ia bertindak balas terhadap cara anda memandu. Tanpa nitro, penyelamatan dan ekstra. Hantu tidak boleh merempuh anda.
+378|Mula lumba masa
+379|Lumba masa dikongsi
+380|– hanya kawan pilihan dapat melihatnya
+381|{time} · dengan {count, plural, other {# kawan}}
+382|Tarik balik
+383|Padam?
+384|Hantu dipadam. Tiada sesiapa boleh memuatkannya lagi.
+385|Kongsi hantu
+386|Anda belum ada kawan. Tambah seseorang melalui nama atau ID pemandu dahulu.
+387|Buka senarai kawan
+388|Kawan yang dipilih boleh berlumba dengan perjalanan anda. Mereka hanya nampak masa dan garisan pemanduan. Anda boleh menarik balik perkongsian pada bila-bila masa; kawan yang tidak dipilih hilang akses.
+389|Hantar
+390|Masa tidak diterima.
+391|Perkongsian tidak berjaya.
+392|{count, plural, other {Dikongsi dengan # kawan.}}
+393|Perkongsian ditarik balik untuk semua kawan.
+394|Jemput ke 1v1
+395|Jemput {name}
+396|Jemputan tidak dapat dihantar.
+397|Menunggu {name}…
+398|Jemputan dihantar. {name} mesti menerimanya. Permintaan sah selama 2 minit.
+399|Lawan semula diminta. {name} mesti menerimanya. Permintaan sah selama 2 minit.
+400|Tiada jawapan. Jemputan sudah tamat tempoh.
+401|{name} menolak.
+402|Jemputan tamat tempoh
+403|Jemputan daripada {name} tidak lagi sah.
+404|{name} mencabar anda
+405|Jemputan akan dibuka sebaik sahaja anda selesai di sini.
+406|{name} mencabar anda!
+407|{name} mahu lawan semula!
+408|1v1 · {rounds, plural, other {# pusingan}}
+409|Terima
+410|Tolak
+411|Jemputan tidak lagi sah.
+412|Menyambung ke {name}…
+413|Akan bermula sebentar lagi.
+414|Pusingan {round} daripada {total}
+415|JALAN!
+416|Menang pusingan!
+417|Kalah pusingan
+418|Pusingan seterusnya sebentar lagi…
+419|Perlawanan tamat
+420|Anda menang perlawanan ini!
+421|{name} menang
+422|Jumlah kemenangan 1v1: {count}
+423|Lawan semula?
+424|Minta lawan semula
+425|Tidak, cukup
+426|Lawan semula tidak dapat dibuat. Jemput melalui senarai kawan.
+427|Perlawanan dibatalkan
+428|Perlawanan dibatalkan.
+429|Sambungan terputus. Perlawanan dibatalkan dan tidak dikira.
+430|Tidak dapat menyambung. Perlawanan dibatalkan dan tidak dikira.
+431|{name} tidak menyertai. Perlawanan dibatalkan.
+432|{name} meninggalkan perlawanan. Ia tidak dikira.
+433|{name} menggunakan versi permainan yang lain. Anda berdua perlu muat semula permainan, barulah perlawanan boleh dibuat.
+434|{distance} m · {score} mata
+435|Semua kereta
+436|Semua
+437|Dimiliki
+438|Belum dimiliki
+439|Paparan tunggal 3D
+440|Grid
+441|Senarai
+442|Susun
+443|Terbalikkan susunan
+444|Turutan buka
+445|Harga
+446|Kuasa (hp)
+447|Kelajuan maksimum
+448|Nama
+449|Kategori
+450|Semua kategori
+451|Kereta untuk dibeli
+452|Boleh dibeli kini
+454|Tugasan khas
+455|Jenama
+456|Semua jenama
+457|Kereta atau jenama
+458|Cari kereta atau jenama
+459|Penapis
+460|Penapis dan susunan
+461|{count, plural, other {Penapis dan susunan, # aktif}}
+462|Kegemaran
+463|“{text}”
+464|Set semula
+465|{count, plural, other {# kereta}}
+466|{count, plural, other {# kereta}} · {filter}
+467|Set semula penapis
+468|Anda sudah memiliki semua kenderaan yang tersedia.
+469|Tukar ke “{tab}” untuk melihatnya.
+470|Tunjuk semua kereta
+471|Kegemaran sentiasa kereta milik anda sendiri.
+472|Ada kereta yang masih anda idamkan? Tandakan dengan bintang sebagai kereta idaman.
+473|Anda belum ada kegemaran.
+474|Ketik hati pada kereta milik anda, dan kereta itu akan muncul di sini serta paling hadapan dalam garaj.
+475|Kereta yang boleh dibeli belum anda miliki.
+476|Tukar ke “{tab}”.
+477|Tunjuk belum dimiliki
+478|Tiada kereta yang boleh dibeli sekarang.
+479|Terus memandu: kilometer membuka kunci kereta baharu, syiling untuk membelinya.
+480|Kereta tidak ditemui.
+481|{filter} – dalam “{tab}”
+482|Dipilih
+483|Dari {distance}
+484|Tahap pas {tier}
+485|Akan datang
+486|Tugasan khas
+487|Kegemaran
+488|Kereta idaman
+489|{n} hp
+490|Jarak
+491|Nyaris
+492|Sipi-sipi
+493|Celah dua kereta
+494|Slalom
+495|Rentetan aksi
+496|Aksi nitro
+497|Susur keluar
+498|Lawan arus 5 km
+499|Kawalan diperoleh semula
+500|Tamatkan 100 perjalanan, setiap satu sekurang-kurangnya 1 km
+501|perjalanan
+502|Lalui 9 susur keluar dalam satu perjalanan
+503|susur keluar
+504|Pandu sejumlah 100 km dengan kereta yang sama
+505|Buat 500 aksi nyaris atau sipi-sipi
+506|aksi
+507|Capai 25 km dalam satu perjalanan
+508|Kumpul sejumlah {points} mata dalam semua perjalanan
+509|mata
+510|Kalahkan OVERDOSE dalam mod Pesaing (tidak boleh dibeli)
+511|kemenangan
+512|Bertahan lima minit dalam satu perjalanan dalam mod Lawan arus
+513|saat
+514|Guna
+515|Digunakan
+516|Beli
+517|Ketepuan
+518|Kecerahan
+519|Roda warna: rona dan ketepuan
+520|Cat

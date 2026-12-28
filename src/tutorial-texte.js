@@ -1,221 +1,70 @@
-// HIGHWAY OVERDOSE – alle Texte des Tutorials an einer Stelle (zum Ändern einfach hier anpassen).
-// Du-Form, kurz und locker. Platzhalter: {n} = Zahl.
+// HIGHWAY OVERDOSE – Texte des Tutorials: welche Station und welcher Schritt der Menü-Tour welche Texte hat.
+// Der Wortlaut steht in tools/sprachen/quelle/tutorial.json (Schlüssel „tutorial.…“, danach node tools/sprachen/bauen.mjs).
+// Jedes Feld wird erst beim Lesen übersetzt, deshalb stimmt es auch nach einem Sprachwechsel.
+import { t, kmh } from './i18n.js?v=20261228050039';
+
+/** Station: Felder (title, goal, text, tip, ok …) aus dem Katalog; werte = Platzhalter der Texte */
+const station = (k, felder, werte) => {
+  const o = {};
+  for (const f of felder.split(' ')) Object.defineProperty(o, f, { enumerable: true, get: () => t(`tutorial.station.${k}.${f}`, werte) });
+  return o;
+};
+/** Schritt der Menü-Tour */
+const schritt = (k, ziel) => ({
+  ...ziel,
+  get title() { return t(`tutorial.tour.${k}.title`); },
+  get text() { return t(`tutorial.tour.${k}.text`); },
+});
 
 export const TUT_TEXT = {
-  welcome: {
-    title: 'Willkommen bei Highway Overdose',
-    text: 'Kurze Fahrstunde gefällig? In ein paar Minuten kennst du alle Manöver, Nitro, Polizei und Events – und am Ende gibt’s eine Belohnung.',
-    start: 'Tutorial starten',
-    skip: 'Wiederkehrender Spieler',
-    reward: 'Belohnung: {cr} Münzen + {n} Nitro',
-  },
-  resume: {
-    title: 'Tutorial fortsetzen?',
-    text: 'Du warst zuletzt bei Station {n}. Willst du dort weitermachen?',
-    yes: 'Weitermachen',
-    no: 'Später',
-  },
-  bar: { station: 'Station {i} / {n}', skip: 'Überspringen', skipStation: 'Station überspringen', skipStationShort: 'Station ▸▸', next: 'Weiter', again: 'Nochmal!', tipLabel: 'Tipp' },
-  confirm: {
-    title: 'Tutorial überspringen?',
-    text: 'Du kannst es später in den Einstellungen wiederholen. Die Belohnung gibt’s nur für das komplette Tutorial.',
-    yes: 'Ja, überspringen',
-    no: 'Weiter üben',
-  },
-  fail: {
-    crash: 'Crash – kein Problem, im Tutorial geht’s einfach nochmal los.',
-    missed: 'Knapp daneben – gleich nochmal!',
-  },
   sections: {
-    start: 'Losfahren',
-    punkte: 'Punkte',
-    manoever: 'Manöver',
-    nitro: 'Nitro',
-    ausbrechen: 'Ausbrechen',
-    strecke: 'Auf der Strecke',
-    polizei: 'Polizei',
-    events: 'Events',
-    ende: 'Rundenende',
+    get start() { return t('tutorial.section.start'); },
+    get punkte() { return t('tutorial.section.points'); },
+    get manoever() { return t('tutorial.section.maneuvers'); },
+    get nitro() { return t('tutorial.section.nitro'); },
+    get ausbrechen() { return t('tutorial.section.spinout'); },
+    get strecke() { return t('tutorial.section.road'); },
+    get polizei() { return t('tutorial.section.police'); },
+    get events() { return t('tutorial.section.events'); },
+    get ende() { return t('tutorial.section.runEnd'); },
   },
 
   // Stationen des Fahrt-Tutorials (Klassik-Modus), in dieser Reihenfolge
   stations: {
-    losfahren: {
-      title: 'Losfahren',
-      text: 'Dein Auto rollt schon. Wisch einmal übers Display – dann geht’s los und die Menüleiste verschwindet.',
-      ok: 'Los geht’s!',
-    },
-    lenken: {
-      title: 'Lenken',
-      goal: 'Ganz links, dann ganz rechts',
-      text: 'Dein Auto folgt deinem Finger. Zieh es nach ganz links und dann nach ganz rechts.',
-      tip: 'Finger einfach liegen lassen und seitlich schieben – du musst nicht wischen.',
-      ok: 'Sauber gelenkt!',
-    },
-    standstreifen: {
-      title: 'Standstreifen',
-      goal: 'Kurz auf den Standstreifen und zurück',
-      text: 'Rechts ist der Standstreifen – fahr kurz drauf und wieder runter. Länger als 3 Sekunden holt dir die Polizei. Leitplanke berühren = Crash.',
-      tip: 'Ganz nach rechts ziehen, kurz bleiben, zurück in die Spur.',
-      ok: 'Kurz drauf, wieder runter!',
-    },
-    punkte: {
-      title: 'Punkte & Multiplikator',
-      text: 'Jedes Manöver bringt Punkte. Schaffst du mehrere innerhalb von 4 Sekunden, steigt der Multiplikator bis ×5 (dann gibt’s den „Combo-Meister“). Jeder gefahrene Meter zählt auch.',
-      ok: 'Verstanden!',
-    },
-    knapp: {
-      title: 'Knapp überholt',
-      goal: 'Knapp vorbei – unter 90 cm',
-      text: 'Überhol das Auto vor dir mit weniger als 90 cm Abstand.',
-      tip: 'Bleib in der Spur daneben, aber zieh nah an die Linie zu ihm ran.',
-      ok: 'Knapp überholt!',
-    },
-    haarscharf: {
-      title: 'Haarscharf',
-      goal: 'Haarscharf vorbei – unter 25 cm',
-      text: 'Jetzt noch enger: unter 25 cm – fast Lack an Lack.',
-      tip: 'Zieh direkt neben ihn, während du vorbeifährst. Ein bisschen Mut!',
-      ok: 'Haarscharf!',
-    },
-    luecke: {
-      title: 'Durch die Lücke',
-      goal: 'Mitten durch die Lücke',
-      text: 'Zwei Autos nebeneinander – fahr in der Mitte zwischen beiden durch.',
-      tip: 'Halte dich in der mittleren Spur.',
-      ok: 'Durch die Lücke!',
-    },
-    doppel: {
-      title: 'Doppelter Spurwechsel',
-      goal: 'Zwei Spuren in einem Zug',
-      text: 'Wechsle in einem Zug über zwei Spuren – von ganz links nach ganz rechts oder andersrum.',
-      tip: 'Ein schneller, langer Zug mit dem Finger, ohne anzuhalten.',
-      ok: 'Doppelter Spurwechsel!',
-    },
-    slalom: {
-      title: 'Slalom',
-      goal: 'Links – rechts – links, schnell',
-      text: 'Links, rechts, links: drei Spurwechsel schnell hintereinander.',
-      tip: 'Kurze, schnelle Züge hin und her – alles innerhalb von 2,5 Sekunden.',
-      ok: 'Slalom!',
-    },
-    rechts: {
-      title: 'Rechts überholt',
-      goal: 'Rechts knapp vorbei',
-      text: 'Überhol das Auto knapp auf der rechten Seite.',
-      tip: 'Rechts daneben bleiben und nah an die Linie ziehen.',
-      ok: 'Rechts überholt!',
-    },
-    windschatten: {
-      title: 'Windschatten',
-      goal: 'Dicht hinter den LKW, dann raus',
-      text: 'Fahr dicht hinter den LKW (unter 10 m) und schwenk dann aus.',
-      tip: 'Ganz nah ran, dann zur Seite raus – bevor du auffährst.',
-      ok: 'Windschatten!',
-    },
-    kolonne: {
-      title: 'Kolonne',
-      goal: '5 Autos in 3 Sekunden',
-      text: 'Überhol fünf Autos in 3 Sekunden. Die Kolonne vor dir ist perfekt dafür – bleib einfach daneben.',
-      tip: 'Nicht in die Kolonne ziehen, einfach in der Spur daneben vorbeirauschen.',
-      ok: 'Kolonne!',
-    },
-    elefant: {
-      title: 'Elefantenrennen',
-      goal: 'An beiden LKW vorbei (links frei)',
-      text: 'Zwei LKW überholen sich und blockieren zwei Spuren. Zieh an beiden vorbei.',
-      tip: 'Die freie Spur ist ganz links.',
-      ok: 'Elefantenrennen überholt!',
-    },
-    draengler: {
-      title: 'Drängler',
-      goal: 'Drängler ausweichen und vorbei',
-      text: 'Gleich zieht dir jemand ohne Rücksicht in deine Spur. Weich aus und fahr an ihm vorbei.',
-      tip: 'Achte auf den Blinker – dann sofort in seine alte Spur ausweichen.',
-      ok: 'Drängler ausgewichen!',
-    },
-    lastsecond: {
-      title: 'Last Second',
-      goal: 'Erst bei „Jetzt!“ ausweichen',
-      text: 'Fahr auf das langsame Auto zu und wechsle erst im allerletzten Moment die Spur.',
-      tip: 'Warte auf „Jetzt!“ – das Spiel wird dafür kurz langsamer.',
-      now: 'Jetzt!',
-      ok: 'Last Second!',
-    },
-    nitro: {
-      title: 'Nitro',
-      goal: 'Nitro unten rechts antippen',
-      text: 'Tipp unten rechts auf Nitro: 3,5 Sekunden mehr Tempo und doppelte Punkte. Hier bekommst du 2 Kanister gratis – Nachschub gibt’s im Shop und bei der Tagesbelohnung.',
-      tip: 'Der runde Knopf mit der Flasche, ganz unten rechts. Daneben ist die Hupe – die ist nur zum Spaß.',
-      ok: 'Nitro gezündet!',
-    },
-    ausbrechen: {
-      title: 'Ausbrechen',
-      goal: 'Schnell tippen!',
-      text: 'Gleich bricht dein Heck aus! Die Zeit läuft langsamer – tipp so schnell du kannst, bis der Kreis voll ist.',
-      tip: 'Mit zwei Fingern abwechselnd tippen geht am schnellsten.',
-      fail: 'Zu langsam – das Auto dreht sich weg, im echten Spiel wäre die Runde vorbei. Nochmal!',
-      ok: 'Kontrolle zurückgewonnen!',
-    },
-    blitzer: {
-      title: 'Blitzer & Pannenautos',
-      goal: 'Pannenauto meiden, Blitzer mitnehmen',
-      text: 'Auf dem Standstreifen stehen manchmal Pannenautos – nicht reinfahren! Der Blitzer bringt dagegen Punkte: je schneller, desto mehr (ab 120 km/h).',
-      tip: 'Bleib auf den drei Fahrspuren, dann klappt’s von allein.',
-      ok: 'Geblitzt!',
-    },
-    ausfahrt: {
-      title: 'Ausfahrten',
-      goal: 'An der Ausfahrt vorbeifahren',
-      text: 'Jede Ausfahrt, an der du vorbeifährst, gibt Bonuspunkte. Ab Multiplikator ×3 ist es eine „Ausfahrt im Rausch“ – doppelt so viel!',
-      ok: 'Ausfahrt!',
-    },
-    polizei: {
-      title: 'Polizei',
-      goal: 'Durchhalten, bis sie aufgibt',
-      text: '3× zu knapp überholt oder zu lange auf dem Standstreifen? Dann kommt die Polizei. Halte durch, bis sie aufgibt (sonst 30 Sekunden, hier nur 12), oder lass sie in den Verkehr krachen. Während der Jagd zählen Punkte doppelt.',
-      tip: 'Fahr dicht an Autos vorbei – dann muss die Polizei ausweichen („Polizei ausgetrickst“) und crasht vielleicht.',
-      ok: 'Polizei abgehängt!',
-    },
-    events: {
-      title: 'Events',
-      goal: 'Vor der Baustelle die Spur wechseln',
-      text: 'Je mehr Kilometer du insgesamt fährst, desto mehr Events schalten sich frei: Tunnel, Rettungsgasse, Unwetter … Hier eine Baustelle – eine Spur ist gesperrt.',
-      tip: 'Achte auf die Warnschilder und wechsle rechtzeitig die Spur.',
-      ok: 'Baustelle gemeistert!',
-    },
-    crash: {
-      title: 'Crash',
-      goal: 'Links in die Leitplanke',
-      text: 'Ein Crash beendet die Runde. Probier’s aus: Fahr links in die Leitplanke!',
-      result: 'Nach dem Crash siehst du deine Punkte, Münzen und XP für den Battle Pass. Im Tutorial wird natürlich nichts gewertet.',
-      ok: 'Runde vorbei!',
-    },
-  },
-
-  done: {
-    title: 'Tutorial geschafft!',
-    text: 'Du bist bereit für die Autobahn.',
-    modes: 'Neben Klassisch gibt’s noch Geisterfahrer (der ganze Verkehr kommt dir entgegen), Zeitrennen (5 km gegen die Uhr) und 1v1 gegen deine Freunde – auswählbar unter dem Logo.',
-    reward: 'Deine Belohnung',
-    already: 'Die Belohnung hast du schon bekommen.',
-    tour: 'Zur Menü-Tour',
-    close: 'Fertig',
+    losfahren: station('setOff', 'title text ok'),
+    lenken: station('steer', 'title goal text tip ok'),
+    standstreifen: station('shoulder', 'title goal text tip ok'),
+    punkte: station('points', 'title text ok', { combo: () => t('score.action.comboMaster') }),
+    knapp: station('closePass', 'title goal text tip ok'),
+    haarscharf: station('hairline', 'title goal text tip ok'),
+    luecke: station('gap', 'title goal text tip ok'),
+    doppel: station('doubleLane', 'title goal text tip ok'),
+    slalom: station('slalom', 'title goal text tip ok', { sec: 2.5 }),
+    rechts: station('rightPass', 'title goal text tip ok'),
+    windschatten: station('slipstream', 'title goal text tip ok', { gap: () => t('common.unit.m', { n: 10 }) }),
+    kolonne: station('convoy', 'title goal text tip ok'),
+    elefant: station('truckRace', 'title goal text tip ok'),
+    draengler: station('cutIn', 'title goal text tip ok'),
+    lastsecond: station('lastSecond', 'title goal text tip now ok', { now: () => t('tutorial.station.lastSecond.now') }),
+    nitro: station('nitro', 'title goal text tip ok', { sec: 3.5 }),
+    ausbrechen: station('spinout', 'title goal text tip fail ok'),
+    blitzer: station('speedCamera', 'title goal text tip ok', { speed: () => kmh(120) }),
+    ausfahrt: station('exit', 'title goal text ok', { bonus: () => t('score.action.exitRush') }),
+    polizei: station('police', 'title goal text tip ok', { bonus: () => t('score.action.policeTricked') }),
+    events: station('events', 'title goal text tip ok'),
+    crash: station('crash', 'title goal text result ok'),
   },
 
   // Menü-Tour: target = CSS-Selektor, open = Bildschirm, der dafür geöffnet wird
   tour: [
-    { target: '#menubar [data-sheet="garage"]', title: 'Garage', text: 'Hier wählst du dein Auto aus und kaufst neue.' },
-    { target: '#tunego', open: 'garage', title: 'Tuning & Optik', text: 'Tuning macht dein Auto schneller (Motor, Nitro …). In der Optik änderst du nur das Aussehen: Lack, Felgen, Sticker, Unterboden.' },
-    { target: '#pshow', open: 'profil', title: 'Showroom', text: 'Dein Showroom ist dein öffentliches Fahrerprofil: Such dir hier aus deinen Autos eins aus. Andere sehen es mit Lack, Tuning und Kennzeichen, dazu deine Fahrerdaten, und können es liken. Was öffentlich ist, legst du in den Einstellungen unter „Konto“ fest.' },
-    { target: '#pplatebtn', open: 'profil', title: 'Kennzeichen', text: 'In deinem Profil (oben links) richtest du dein eigenes Kennzeichen ein.' },
-    { target: '#menubar [data-sheet="aufgaben"]', title: 'Aufgaben', text: 'Tägliche und wöchentliche Aufgaben bringen extra Münzen.' },
-    { target: '#menubar [data-sheet="pass"]', title: 'Battle Pass', text: 'Mit jeder Fahrt sammelst du XP und steigst Stufen auf. Die Gratis-Reihe bekommt jeder, Premium hat zusätzliche Belohnungen.' },
-    { target: '#menubar [data-sheet="liste"]', title: 'Bestenliste & Freunde', text: 'Vergleich dich mit anderen, finde Freunde und fordere sie zum 1v1 heraus.' },
-    { target: '#modetab', title: 'Modus', text: 'Hier wählst du den Modus: Klassisch, Geisterfahrer, Zeitrennen oder 1v1.' },
-    { target: '#tutrows', open: 'settings', tab: 'steuerung', title: 'Einstellungen', text: 'Hier kannst du das Tutorial jederzeit wiederholen.' },
+    schritt('garage', { target: '#menubar [data-sheet="garage"]' }),
+    schritt('tuning', { target: '#tunego', open: 'garage' }),
+    schritt('showroom', { target: '#pshow', open: 'profil' }),
+    schritt('plate', { target: '#pplatebtn', open: 'profil' }),
+    schritt('tasks', { target: '#menubar [data-sheet="aufgaben"]' }),
+    schritt('pass', { target: '#menubar [data-sheet="pass"]' }),
+    schritt('board', { target: '#menubar [data-sheet="liste"]' }),
+    schritt('mode', { target: '#modetab' }),
+    schritt('settings', { target: '#tutrows', open: 'settings', tab: 'steuerung' }),
   ],
-  tourBar: { step: '{i} / {n}', end: 'Tour beenden', hint: 'Tippen = weiter' },
-
-  settings: { drive: 'Fahrt-Tutorial wiederholen', tour: 'Menü-Tour wiederholen' },
 };

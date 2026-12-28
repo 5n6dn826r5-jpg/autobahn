@@ -1,0 +1,260 @@
+0|Wrong email or password.
+1|Please tap the link in the confirmation email first.
+2|There’s already an account for this email. Sign in instead.
+3|The password is too weak (at least 8 characters, not too simple).
+4|Too many attempts. Please try again in a few minutes.
+5|This email address isn’t valid.
+6|Sign-up isn’t available right now.
+7|The new password must be different from the old one.
+8|That didn’t work. Please try again later.
+9|No internet connection.
+10|The link has expired. Please request “Forgot password” again.
+11|The link has expired or has already been used.
+12|Sign-in didn’t work.
+13|You’re already signed in to a different account. Sign out there first, then open the link again.
+14|The account can’t be deleted right now. Please try again later.
+15|If this address hasn’t been confirmed yet, a new email is on its way. Check your spam folder too.
+16|The last email was only just sent. Please wait a moment.
+17|No name
+18|This code isn’t valid. Check what you entered.
+19|This code has already been redeemed.
+20|Sorry, this code has expired.
+21|This code is no longer available.
+22|You already own this vehicle.
+23|Too many invalid attempts. Please wait a moment.
+24|Your driver profile couldn’t be verified.
+25|You need an internet connection to redeem a code.
+26|Couldn’t connect to the server. Try again later.
+27|This code contains diamonds. They’re tied to your game account: sign in, then redeem it. The code stays valid.
+28|Gift codes aren’t set up on the server yet.
+29|Daily backup
+30|before sync
+31|before an update
+32|no date
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# run} other {# runs}} · {cars, plural, one {# car} other {# cars}} · {coins, plural, one {# coin} other {# coins}}
+35|Load backup
+36|Choose the save you want to continue with. Your current one is kept as a backup.
+37|There’s no readable backup on this device.
+38|This backup couldn’t be loaded. Nothing was changed.
+39|Really start over?
+40|You’ll start without cars, coins, or records. The copy of your old save stays on this device.
+41|Start over
+42|That didn’t work: the device storage is full or locked.
+43|Saving is blocked
+44|Your browser doesn’t let the game store data. You can drive, but everything is gone once you close the game. Allow site data for this page or leave private mode.
+45|Got it
+46|Second window open
+47|The game is running in another window with a different profile. To keep anything from being overwritten, this window no longer saves.
+48|Reload
+49|Save restored
+50|Your last save was damaged. You’re now playing with the backup from <b>{time}</b>. Anything you drove or bought after that is missing. We’ve kept the damaged file.
+51|Choose another backup
+52|Keep playing
+53|Save can’t be read
+54|Your save on this device is damaged. We haven’t overwritten anything. Nothing will be saved until you decide.
+55|Load backup ({count})
+56|Sign in with account
+57|Save
+58|This window isn’t saving
+59|Can’t be read, nothing is being saved
+60|Backup from {time} loaded
+61|Distance
+62|Skill
+63|Collection
+64|Kilometer hunter
+65|{km} km in total
+66|Endurance
+67|{km} km in one run
+68|On the grid
+69|{count, plural, one {# run} other {# runs}}
+70|Next exit
+71|{count, plural, one {# exit passed} other {# exits passed}}
+72|Against the flow
+73|{km} km going the wrong way
+74|Millimeter precision
+75|{count, plural, one {# razor-close pass} other {# razor-close passes}}
+76|Slipstreamer
+77|{count, plural, one {# slipstream boost} other {# slipstream boosts}}
+78|Roadworks pro
+79|{count, plural, one {# roadworks zone without contact} other {# roadworks zones without contact}}
+80|Fast lane
+81|{count, plural, one {# point in one run} other {# points in one run}}
+82|On target
+83|{count, plural, one {# gate in time trials} other {# gates in time trials}}
+84|Down to the second
+85|{count, plural, one {# time trial finished} other {# time trials finished}}
+86|Peak form
+87|{count, plural, one {# personal best beaten} other {# personal bests beaten}}
+88|My collection
+89|{count, plural, one {# car owned} other {# cars owned}}
+90|Versatile
+91|{count, plural, one {# different car driven} other {# different cars driven}}
+92|Favorite car
+93|{km} km with one car
+94|Masterpiece
+95|{count, plural, one {# car at mastery level 10} other {# cars at mastery level 10}}
+96|Streak keeper
+97|{count, plural, one {# day in a row} other {# days in a row}}
+98|Keep at it
+99|{count, plural, one {# daily task claimed} other {# daily tasks claimed}}
+100|Explorer
+101|{count, plural, one {5 km on # route} other {5 km each on # routes}}
+102|On the trail
+103|{count, plural, one {# ghost race finished} other {# ghost races finished}}
+104|Head-to-head
+105|{count, plural, one {# 1v1 duel finished} other {# 1v1 duels finished}}
+106|{count, plural, one {Achievement: {list}} other {Achievements: {list}}}
+107|{name} {tier}
+108|{name} {tier} (title)
+109|First meters
+110|Pro
+111|“{name}” badge
+112|“{title}” title
+113|“Steel” profile frame
+114|“Mastery gold” profile frame
+115|“Apex” banner
+116|“Graphite satin” paint
+117|Exclusive mastery paint
+118|{car} mastery: level {level} · {reward}
+119|{car} driver
+120|{car} expert
+121|Battle Pass
+122|Mastery
+123|Achievement
+124|OK
+125|Next
+126|Back
+127|Close
+128|Cancel
+129|Confirm
+130|Save
+131|Delete
+132|Later
+133|Try again
+134|Yes
+135|No
+136|Free
+137|Locked
+138|Owned
+139|Loading…
+140|Notice
+141|No connection right now.
+142|That didn’t work. Try again later.
+143|Coins
+144|Diamonds
+145|Nitro
+146|{count, plural, one {# coin} other {# coins}}
+147|{count, plural, one {# diamond} other {# diamonds}}
+148|{count, plural, one {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# point} other {# points}}
+151|{n} pts
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# day} other {# days}}
+157|{count, plural, one {# h} other {# h}}
+158|{count, plural, one {# min} other {# min}}
+159|{count, plural, one {# s} other {# s}}
+160|{d, plural, one {# day} other {# days}} {h} h
+161|{h} h {m} min
+162|Standard
+163|Rare
+164|Epic
+165|Legendary
+166|Asphalt
+167|Guardrail
+168|Median
+169|Night drive
+170|Police lights
+171|Emergency corridor
+172|Multiplier
+173|Tunnel vision
+174|Carbon Red
+175|Duelist
+176|Phantom
+177|Event hunter
+178|Overdose
+179|Redline
+180|Champion
+181|Midnight
+182|Silver arrow
+183|Skyline at night
+184|Full moon over the city
+185|Fire glow
+186|Apex
+187|Plain
+188|Silver edge
+189|Chrome
+190|Hazard lights
+191|Siren
+192|Racing Red
+193|Twin stripes
+194|Road spray
+195|Platinum
+196|Crown
+197|Code Black
+198|Lantern light
+199|Midnight Run
+200|Embers
+201|Gold rush
+202|Steel
+203|Mastery gold
+204|From the start
+205|{km} km in total
+206|Record {points}
+207|Escape the police {count}×
+208|Multiplier record ×{n}
+209|{count, plural, one {# 1v1 win} other {# 1v1 wins}}
+210|{count, plural, one {# event completed} other {# events completed}}
+211|Form an emergency corridor {count}×
+212|Survive a storm {count}×
+213|Gift code only
+214|Battle Pass season {n}
+215|Mastery level {n} with one car
+216|Run result
+217|Points
+218|Total points
+219|Distance
+220|Record
+221|New record
+222|Leaderboard
+223|Before the rescue
+224|For the leaderboard, your run counts up to the rescue at {distance}. Points after that only count toward your run result.
+225|Rewards
+226|{count, plural, one {Diamond} other {Diamonds}}
+227|Tasks
+228|Double coins
+229|Video
+230|Coins doubled
+231|No video – try again
+232|Doubled with video
+233|Run details
+234|Close run details
+235|Back in the race?
+236|Keep driving with {points, plural, one {# point} other {# points}}. {note}
+237|Use extra life
+238|If you end the run, you lose your extra life.
+239|Keep driving?
+240|Watch a video ad to the end and keep driving with <strong>{points, plural, one {# point} other {# points}}</strong>.
+241|Watch ad and keep driving
+242|AD
+243|Watch video & keep driving
+244|No reward, your run still counts
+245|End run
+246|DELIVERY ARRIVED
+247|{count, plural, one {# REWARD RECEIVED} other {# REWARDS RECEIVED}}
+248|TAP TO REVEAL
+249|{done}/{total} REVEALED
+250|Reveal all
+251|Reveal reward {n}
+252|Skip
+253|Standard
+254|Sport
+255|Elite
+256|Legendary
+257|VEHICLE
+258|NEW VEHICLE
+259|COINS

@@ -1,0 +1,302 @@
+{
+  "language.title": {
+    "de": "Sprache wählen",
+    "wo": "Sprachauswahl, Überschrift der Seite",
+    "max": 22
+  },
+  "language.search": {
+    "de": "Sprache suchen",
+    "wo": "Sprachauswahl, Text im leeren Suchfeld",
+    "max": 26
+  },
+  "language.clear": {
+    "de": "Suche leeren",
+    "wo": "Sprachauswahl, Kreuz im Suchfeld (Vorleseprogramm)"
+  },
+  "language.device": {
+    "de": "Gerätesprache verwenden",
+    "wo": "Sprachauswahl, erste Zeile: Spiel folgt der Sprache des Handys",
+    "max": 34
+  },
+  "language.current": {
+    "de": "Aktuell",
+    "wo": "Sprachauswahl, Abschnitt: jetzt benutzte Sprache",
+    "max": 24
+  },
+  "language.suggested": {
+    "de": "Passend zu deinem Gerät",
+    "wo": "Sprachauswahl, Abschnitt: weitere auf dem Gerät eingestellte Sprachen",
+    "max": 34
+  },
+  "language.all": {
+    "de": "Alle Sprachen",
+    "wo": "Sprachauswahl, Abschnitt mit der ganzen Liste",
+    "max": 24
+  },
+  "language.none": {
+    "de": "Keine passende Sprache gefunden.",
+    "wo": "Sprachauswahl, Suche ohne Treffer"
+  },
+  "language.preview": {
+    "de": "Vorschau",
+    "wo": "Sprachauswahl unten, vor dem Namen der angetippten Sprache",
+    "max": 14
+  },
+  "language.sample.again": {
+    "de": "Noch eine Runde?",
+    "wo": "Beispielsatz in der Vorschau: lockere Frage nach einer Fahrt",
+    "max": 28
+  },
+  "language.apply": {
+    "de": "Übernehmen",
+    "wo": "Sprachauswahl, roter Knopf: diese Sprache benutzen",
+    "max": 16
+  },
+  "language.missing": {
+    "de": "Diese Sprache muss erst geladen werden, dafür fehlt gerade die Verbindung. Es bleibt bei {name}.",
+    "wo": "Sprachauswahl ohne Internet. name = bisherige Sprache in ihrer eigenen Schreibweise"
+  },
+  "language.fallback": {
+    "de": "{wanted} konnte ohne Verbindung nicht geladen werden. Bis dahin läuft das Spiel auf {name}.",
+    "wo": "Meldung beim Start ohne Internet. wanted, name = Sprachnamen in eigener Schreibweise"
+  },
+  "language.changed": {
+    "de": "Sprache geändert",
+    "wo": "Kurze Meldung nach dem Wechsel, daneben ein Knopf mit Pfeil und dem Namen der vorigen Sprache",
+    "max": 26
+  },
+  "language.undo": {
+    "de": "Rückgängig: zurück zu {name}",
+    "wo": "Name dieses Knopfs (Vorleseprogramm). name = vorige Sprache"
+  },
+  "language.setting": {
+    "de": "Sprache",
+    "wo": "Einstellungen, Eintrag mit Globus; darunter steht die aktuelle Sprache. Auch im Hinweis beim ersten Start",
+    "max": 16
+  },
+  "language.change": {
+    "de": "Sprache ändern",
+    "wo": "Hinweis beim ersten Start, zweiter Knopf",
+    "max": 22
+  },
+  "language.pill": {
+    "de": "Sprache: {name}. Sprache wählen",
+    "wo": "Hauptmenü, Globus-Knopf (Vorleseprogramm). name = aktuelle Sprache"
+  },
+  "language.name.en": {
+    "de": "Englisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.de": {
+    "de": "Deutsch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.de-CH": {
+    "de": "Deutsch (Schweiz)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.gsw-CH-x-aargau": {
+    "de": "Schweizerdeutsch (Aargau)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.fr": {
+    "de": "Französisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.it": {
+    "de": "Italienisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.es-ES": {
+    "de": "Spanisch (Spanien)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.es-419": {
+    "de": "Spanisch (Lateinamerika)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.pt-BR": {
+    "de": "Portugiesisch (Brasilien)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.pt-PT": {
+    "de": "Portugiesisch (Portugal)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.nl": {
+    "de": "Niederländisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.pl": {
+    "de": "Polnisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.tr": {
+    "de": "Türkisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.ru": {
+    "de": "Russisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.uk": {
+    "de": "Ukrainisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.ar": {
+    "de": "Arabisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.ja": {
+    "de": "Japanisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.ko": {
+    "de": "Koreanisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.zh-Hans": {
+    "de": "Chinesisch (vereinfacht)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.zh-Hant": {
+    "de": "Chinesisch (traditionell)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.id": {
+    "de": "Indonesisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.th": {
+    "de": "Thailändisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.vi": {
+    "de": "Vietnamesisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.hi": {
+    "de": "Hindi",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.ms": {
+    "de": "Malaiisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.sv": {
+    "de": "Schwedisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.da": {
+    "de": "Dänisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.nb": {
+    "de": "Norwegisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.fi": {
+    "de": "Finnisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.cs": {
+    "de": "Tschechisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.ro": {
+    "de": "Rumänisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.el": {
+    "de": "Griechisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.hu": {
+    "de": "Ungarisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.sq": {
+    "de": "Albanisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.hr": {
+    "de": "Kroatisch",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  },
+  "language.name.sr-Latn": {
+    "de": "Serbisch (Lateinschrift)",
+    "wo": "Sprachauswahl, Name der Sprache klein unter dem Eigennamen",
+    "max": 30,
+    "gleich": true
+  }
+}

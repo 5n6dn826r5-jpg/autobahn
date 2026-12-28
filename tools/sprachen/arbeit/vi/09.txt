@@ -1,0 +1,260 @@
+2088|Nhấn Nitro ở góc dưới bên phải
+2089|Nhấn Nitro ở góc dưới bên phải: tăng tốc {sec, plural, other {# giây}} và nhân đôi điểm. Ở đây bạn được tặng 2 bình – lấy thêm trong cửa hàng và ở phần thưởng hằng ngày.
+2090|Nút tròn có hình cái bình, ở tận góc dưới bên phải. Bên cạnh là còi – cái đó chỉ để cho vui.
+2091|Đã bật nitro!
+2092|Văng đuôi
+2093|Nhấn thật nhanh!
+2094|Đuôi xe sắp văng! Thời gian chậm lại – nhấn nhanh hết sức cho đến khi vòng tròn đầy.
+2095|Nhấn luân phiên bằng hai ngón tay là nhanh nhất.
+2096|Chậm quá – xe xoay vòng, trong game thật thì lượt chạy đã kết thúc. Làm lại nào!
+2097|Lấy lại tay lái!
+2098|Bắn tốc độ & xe hỏng
+2099|Tránh xe hỏng, ăn điểm bắn tốc độ
+2100|Đôi khi có xe hỏng đậu trên làn dừng khẩn cấp – đừng tông vào! Còn camera bắn tốc độ thì cho điểm: càng nhanh càng nhiều (từ {speed}).
+2101|Cứ ở trên ba làn đường là tự khắc được.
+2102|Dính bắn tốc độ!
+2103|Lối ra
+2104|Chạy qua lối ra
+2105|Mỗi lối ra bạn chạy qua đều cho điểm thưởng. Từ hệ số nhân ×3, đó là “{bonus}” – gấp đôi điểm!
+2106|Lối ra!
+2107|Cảnh sát
+2108|Trụ đến khi cảnh sát bỏ cuộc
+2109|Vượt quá sát 3× hoặc ở làn dừng khẩn cấp quá lâu? Cảnh sát sẽ tới. Hãy trụ đến khi họ bỏ cuộc (bình thường 30 giây, ở đây chỉ 12), hoặc để họ đâm vào dòng xe. Trong lúc rượt đuổi, điểm được nhân đôi.
+2110|Chạy sát các xe khác – cảnh sát sẽ phải né (“{bonus}”) và có thể đâm xe.
+2111|Cắt đuôi cảnh sát!
+2112|Sự kiện
+2113|Đổi làn trước công trường
+2114|Tổng số kilômét bạn chạy càng nhiều thì càng mở khóa nhiều sự kiện: đường hầm, làn cứu hộ, giông bão… Đây là một công trường – một làn bị chặn.
+2115|Để ý biển cảnh báo và đổi làn kịp lúc.
+2116|Vượt qua công trường!
+2117|Đâm xe
+2118|Tông vào hộ lan bên trái
+2119|Đâm xe là kết thúc lượt chạy. Thử xem: lái vào hộ lan bên trái!
+2120|Sau khi đâm xe, bạn thấy điểm, xu và XP cho Battle Pass. Tất nhiên phần hướng dẫn không tính gì cả.
+2121|Hết lượt chạy!
+2122|Điểm
+2123|XP
+2124|Hoàn thành hướng dẫn!
+2125|Bạn đã sẵn sàng cho đường cao tốc.
+2126|Ngoài Cổ điển còn có Ngược chiều (mọi xe đều lao về phía bạn), Đua thời gian ({distance} chạy đua với đồng hồ) và 1v1 với bạn bè – chọn bên dưới logo.
+2127|Phần thưởng của bạn
+2128|Bạn đã nhận phần thưởng này rồi.
+2129|Tham quan menu
+2130|Xong
+2131|Gara
+2132|Đây là nơi bạn chọn xe và mua xe mới.
+2133|Độ xe & ngoại hình
+2134|Độ xe giúp xe chạy nhanh hơn (động cơ, nitro…). Trong Ngoại hình, bạn chỉ thay đổi vẻ ngoài: sơn, mâm, nhãn dán, đèn gầm.
+2135|Showroom
+2136|Showroom là hồ sơ tay đua công khai của bạn: hãy chọn một chiếc trong số xe của bạn. Người khác thấy xe với sơn, đồ độ và biển số, cùng thông tin tay đua của bạn, và có thể thích xe. Bạn quyết định điều gì được công khai trong Cài đặt tại mục “Tài khoản”.
+2137|Biển số
+2138|Trong hồ sơ (góc trên bên trái), bạn thiết lập biển số riêng của mình.
+2139|Nhiệm vụ
+2140|Nhiệm vụ hằng ngày và hằng tuần mang lại thêm xu.
+2141|Battle Pass
+2142|Mỗi lượt chạy cho bạn XP và giúp bạn lên cấp. Ai cũng nhận dãy phần thưởng miễn phí, Premium có thêm phần thưởng.
+2143|Bảng xếp hạng & bạn bè
+2144|So tài với người khác, tìm bạn bè và thách đấu 1v1.
+2145|Chế độ
+2146|Chọn chế độ ở đây: Cổ điển, Ngược chiều, Đua thời gian hoặc 1v1.
+2147|Cài đặt
+2148|Bạn có thể học lại hướng dẫn ở đây bất cứ lúc nào.
+2149|Kết thúc
+2150|Nhấn để tiếp tục
+2151|Chế độ
+2152|Kỷ lục
+2153|Tốt nhất
+2154|Kỷ lục {mode}: {points}
+2155|Thời gian tốt nhất Đua thời gian {track}: {time}
+2156|Thời gian tốt nhất Đua thời gian {track}: chưa có
+2157|Mở cửa hàng
+2158|{count, plural, other {Hộp thư, # chưa đọc}}
+2159|Cung đường: {track}, {region}. Chọn cung đường
+2160|Mở hồ sơ tay đua
+2161|Gara
+2162|Nhiệm vụ
+2163|Pass
+2164|Xếp hạng
+2165|Đối thủ
+2166|Hộp thư
+2167|Menu
+2168|Cài đặt
+2169|Cổ điển
+2170|Giao thông thường, cảnh sát và sự kiện
+2171|Ngược chiều
+2172|Mọi xe đều lao về phía bạn. Bạn trụ được bao lâu?
+2173|Đua thời gian
+2174|5 km, 5 cổng: về đích trước khi hết giờ
+2175|1v1 với bạn bè
+2176|Đấu trực tiếp với một người bạn, 3 hiệp
+2177|{count, plural, other {xu}}
+2178|{name} (đã khóa)
+2179|Sửa hồ sơ
+2180|Chọn ảnh hồ sơ
+2181|Xóa ảnh hồ sơ
+2182|Tên người chơi của bạn
+2183|{count, plural, other {Đã qua #×}}
+2184|từ {km} km
+2185|Đã bỏ lỡ
+2186|Bỏ lỡ · {done} / {goal}
+2187|Bỏ lỡ · {done} / {goal} km
+2188|{count, plural, other {Không nhận được # xu}}
+2189|Kỷ lục
+2190|Lượt chạy
+2191|Kilômét
+2192|Lượt chạy dài nhất
+2193|Tốc độ tối đa
+2194|Siêu sát
+2195|Cắt đuôi cảnh sát
+2196|Cảnh sát đâm xe
+2197|Né xe bám đuôi
+2198|Số lần bật nitro
+2199|Hệ số nhân cao nhất
+2200|Thời gian lái
+2201|Chuỗi dài nhất
+2202|Nhiệm vụ hoàn thành
+2203|Xe
+2204|Xe yêu thích
+2205|Đổi biển số?
+2206|Không đủ xu
+2207|Biển số hiện tại
+2208|Biển số mới
+2209|Số dư hiện tại
+2210|Phí đổi
+2211|Số dư còn lại
+2212|Lần đổi tiếp theo
+2213|Để đổi biển số này, bạn cần {cost}.<br>Số dư của bạn là {balance}.<br>Bạn còn thiếu {missing}.
+2214|{count, plural, other {Đổi với # xu}}
+2215|Biển số này đã có người dùng.
+2216|Biển số này đã có người dùng. Vui lòng chọn biển khác.
+2217|Giá đã thay đổi. Chưa có gì bị trừ. Vui lòng kiểm tra số tiền mới.
+2218|Banner “{name}”
+2219|Khung “{name}”
+2220|Phần thưởng của mùa trước
+2221|Đã đạt nhưng chưa nhận. Đã cộng cho bạn: {items}.
+2222|Đến Battle Pass
+2223|Battle Pass · Cấp {level}, cộng bù
+2224|{count}× {item}
+2225|còn {d} ngày {h} giờ
+2226|còn {h} giờ {m} phút
+2227|còn {m} phút
+2228|Showroom
+2229|Trước tiên hãy tạo hồ sơ tay đua để người khác xem được xe của bạn.
+2230|Trưng bày xe
+2231|Nhấn vào một chiếc xe trong gara của bạn. Người khác sẽ thấy xe với sơn và đồ độ của bạn.
+2232|Đang trưng bày
+2233|Đã ghi nhớ nhưng chưa tải lên. Việc này tự động diễn ra ngay khi kết nối lại được với máy chủ.
+2234|Báo cáo {name}
+2235|Tại sao bạn báo cáo người chơi này? Chúng tôi xem xét mọi báo cáo.
+2236|Tên phản cảm
+2237|Biển số hoặc xe phản cảm
+2238|Lừa đảo hoặc gian lận
+2239|Lý do khác
+2240|Không bắt buộc: cụ thể là gì? (tối đa 300 ký tự)
+2241|Chặn luôn người chơi này
+2242|Gửi báo cáo
+2243|Bạn chưa có hồ sơ trực tuyến.
+2244|Hiện không thể báo cáo. Vui lòng thử lại sau.
+2245|Cảm ơn bạn đã báo cáo
+2246|Chúng tôi sẽ xem xét.
+2247|Chúng tôi sẽ xem xét. Bạn đã chặn người chơi này.
+2248|Người chơi đã chặn
+2249|Người chơi
+2250|Bỏ chặn
+2251|Bạn chưa chặn ai.
+2252|Bạn không thấy người chơi đã chặn trong bảng xếp hạng và showroom, và lời mời 1v1 của họ không được hiển thị.
+2253|Xong
+2254|Đổi mã
+2255|Nhập mã quà tặng của bạn để nhận phần thưởng độc quyền.
+2256|Mã quà tặng
+2257|Dán
+2258|Dán từ bộ nhớ tạm
+2259|Không được phép dán – hãy nhấn giữ và chọn “Dán”.
+2260|Đổi mã
+2261|Đang kiểm tra…
+2262|Tài khoản
+2263|Khách – chưa sao lưu
+2264|Ngoại tuyến – sẽ sao lưu sau
+2265|Đã đăng nhập · đang chờ sao lưu
+2266|Đã đăng nhập · đã sao lưu
+2267|{date} {time}
+2268|chưa bao giờ
+2269|Sao lưu gần nhất: <b>{at}</b>
+2270|Sao lưu gần nhất: <b>{at}</b> · có tiến trình mới đang chờ
+2271|Tài khoản Highway Overdose
+2272|không có email
+2273|Tài khoản của bạn
+2274|Đã đăng nhập bằng {provider}
+2275|Đăng xuất
+2276|Sao lưu ngay
+2277|Đang sao lưu…
+2278|Đã sao lưu.
+2279|Không có kết nối. Tiến trình sẽ tự động được sao lưu khi bạn có mạng.
+2280|Sao lưu không thành công.
+2281|Đã đăng xuất. Tiến trình của bạn vẫn còn trên thiết bị này.
+2282|Xóa tài khoản
+2283|Quên mật khẩu
+2284|Tạo tài khoản
+2285|Đăng nhập
+2286|Nhập email của bạn. Bạn sẽ nhận được liên kết để đặt mật khẩu mới.
+2287|Có tài khoản, tiến trình của bạn được sao lưu. Bạn có thể mang tiến trình sang điện thoại mới và không mất gì nếu xóa ứng dụng.
+2288|Khi là khách, tiến trình chỉ được lưu trên thiết bị này. Nếu xóa ứng dụng, tiến trình sẽ mất.
+2289|Đăng nhập bằng {provider}
+2290|hoặc bằng tài khoản Highway Overdose
+2291|Email
+2292|Mật khẩu
+2293|Mật khẩu (ít nhất 8 ký tự)
+2294|Nhập lại mật khẩu
+2295|Gửi liên kết
+2296|Gửi lại email
+2297|Gửi lại sau {seconds} s
+2298|Quay lại đăng nhập
+2299|Đã có tài khoản? Đăng nhập
+2300|Tạo tài khoản mới
+2301|Quên mật khẩu?
+2302|Vui lòng nhập email hợp lệ.
+2303|Mật khẩu cần ít nhất 8 ký tự.
+2304|Vui lòng nhập mật khẩu.
+2305|Hai mật khẩu không giống nhau.
+2306|Nếu có tài khoản với <b>{email}</b>, một liên kết đang được gửi đi. Hãy xem cả thư mục spam.
+2307|Sắp xong: chúng tôi đã gửi email đến <b>{email}</b>. Nhấn vào liên kết trong đó rồi đăng nhập tại đây.
+2308|Đã đăng nhập. Từ giờ tiến trình của bạn được tự động sao lưu.
+2309|Đã xác nhận email – bạn đã đăng nhập.
+2310|Xóa tài khoản?
+2311|Sẽ xóa thông tin đăng nhập, tiến trình trên đám mây và hồ sơ trực tuyến của bạn (bảng xếp hạng, bạn bè, showroom). Thao tác này <b>không thể hoàn tác</b>.<br><br>Tiến trình trên thiết bị này vẫn được giữ lại dưới dạng khách.
+2312|XOA
+2313|Nhập {word} để xác nhận
+2314|Xác nhận
+2315|Xóa vĩnh viễn
+2316|Đang xóa…
+2317|Xóa không thành công.
+2318|Tài khoản của bạn đã bị xóa.
+2319|Giữ lại tiến trình nào?
+2320|Trên thiết bị này và trong tài khoản của bạn có hai tiến trình khác nhau. Tiến trình còn lại sẽ bị thay thế – trước đó chúng tôi tạo một bản sao lưu trên thiết bị.
+2321|Thiết bị này
+2322|Tài khoản (cloud)
+2323|{km} km · {runs, plural, other {# lượt chạy}}
+2324|{cars, plural, other {# xe}} · {coins}
+2325|Gộp cả hai
+2326|Xe, phụ tùng và kỷ lục từ cả hai. Tên và xu lấy từ tài khoản.
+2327|Mật khẩu mới
+2328|Mật khẩu mới (ít nhất 8 ký tự)
+2329|Nhập lại
+2330|Ít nhất 8 ký tự.
+2331|Đã đổi mật khẩu. Bạn đã đăng nhập.
+2332|Autobahn
+2333|Đức
+2334|Cầu xuyên rừng và tuabin gió
+2335|Đèo Alps
+2336|Thụy Sĩ
+2337|Hồ trên núi và cầu cạn
+2338|Vịnh Tokyo
+2339|Nhật Bản
+2340|Đường trên cao trong ánh đèn neon
+2341|Vòng Cồn Cát
+2342|UAE
+2343|Sống cát trong ánh chiều
+2344|Red Canyon
+2345|Mỹ
+2346|Sa thạch và cầu thép
+2347|{item} {detail}

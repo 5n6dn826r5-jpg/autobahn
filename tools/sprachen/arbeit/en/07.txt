@@ -1,0 +1,255 @@
+1560|Your driver profile isn’t signed in online yet. Nothing was charged. Restart the game with an internet connection and try again.
+1561|Create a driver profile with a name first. The Premium Pass belongs to your profile. Nothing was charged.
+1562|The Premium Pass isn’t in the shop right now.
+1563|The purchase couldn’t be confirmed yet. It will be checked again the next time you start the game.
+1564|That didn’t work. Nothing was charged.
+1565|Exchange diamonds
+1566|Web shop
+1567|Store
+1568|Boost
+1569|One supply for all cars
+1570|Season {no}
+1571|Free
+1572|Free: {coins, plural, one {# coin} other {# coins}} + {nitro} nitro
+1573|Watch a video · {left}× left today
+1574|Used up for today – back tomorrow
+1575|Double Battle Pass XP
+1576|Active for your next run
+1577|For the next run · {left}× left today
+1578|Daily lucky wheel
+1579|Win coins, nitro, or an XP boost
+1580|Already spun today – back tomorrow
+1581|You got +{coins, plural, one {# coin} other {# coins}} and {nitro} nitro.
+1582|Double Battle Pass XP active for your next run.
+1583|Video playing…
+1584|No video available or it was canceled – no reward this time. Try again in a moment.
+1585|No video available or it was canceled. Try again in a moment.
+1586|Lucky wheel
+1587|Spin 1× a day – after a short video.
+1588|Already spun today – back tomorrow.
+1589|Spin · Video
+1590|The wheel is spinning…
+1591|You won: <b>{prize}</b>
+1592|You won: <b>{prize}</b> – activate it in the Battle Pass under Boosts.
+1593|XP boost (3 runs)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Exchange for coins
+1597|There are no exchange offers right now.
+1598|Choose an exchange
+1599|{coins, plural, one {# coin} other {# coins}} for {diamonds, plural, one {# diamond} other {# diamonds}}
+1600|{coins, plural, one {# coin} other {# coins}} for {diamonds, plural, one {# diamond} other {# diamonds}} – not enough diamonds
+1601|{percent}% more coins per diamond
+1602|You pay with diamonds from your balance – no real money, no exchanging back.
+1603|Paid from your balance. Coins can’t be exchanged back.
+1604|Exchange {count, plural, one {# diamond} other {# diamonds}}
+1605|{count, plural, one {# coin} other {# coins}} added.
+1606|You get
+1607|Cost
+1608|Your balance
+1609|Diamonds after
+1610|Coins after
+1611|Season
+1612|You’re {count, plural, one {#{open} diamond{close}} other {#{open} diamonds{close}}} short.
+1613|See diamond packs
+1614|Processing…
+1615|New preview needed
+1616|Spend {count, plural, one {# diamond} other {# diamonds}}
+1617|There are no diamond packs right now.
+1618|Packs
+1619|{name} diamond pack, {count, plural, one {# diamond} other {# diamonds}}, {price} – {status}
+1620|Price not available
+1621|Not available yet
+1622|Not available
+1623|Buy in the web shop
+1624|Buy
+1625|Loading price…
+1626|{name} pack
+1627|{name} pack · {unit} per 100
+1628|{name} pack · best unit price
+1629|{name} pack · {unit} per 100 · best unit price
+1630|Real-money purchase in the web shop at highwayoverdose.com. The diamonds then appear in the game automatically.
+1631|Real-money purchase through your store. The price shown there applies.
+1632|Diamonds don’t expire, not even when the season changes. No cash-out, no exchanging back, no trading between players.
+1633|Diamond pack
+1634|Driver
+1635|Guest
+1636|Total price
+1637|Real-money purchase
+1638|Real-money purchase · {price}
+1639|The purchase takes place in the web shop. Sign in there with the same game account.
+1640|The store shows you the final price and asks you to confirm.
+1641|Open web shop
+1642|Continue to store
+1643|Web shop opened. After the purchase, the diamonds will appear here.
+1644|{count, plural, one {# diamond} other {# diamonds}} added.
+1645|Test mode
+1646|No real money will be charged.
+1647|Skip tiers
+1648|With diamonds · from {n}
+1649|There’s no season running right now. Tiers can’t be bought.
+1650|You’ve reached the last tier.
+1651|To the end
+1652|{count, plural, one {# tier} other {# tiers}}
+1653|Tier {from} to {to}
+1654|Tier {from} to {to} · {percent}% cheaper per tier
+1655|You’re on tier {level} of {tiers}. Tiers unlock the rewards, which you then claim as usual. Premium rewards are only available with the Premium Pass – buying tiers doesn’t unlock it.
+1656|You’ll be able to claim these rewards:
+1657|You’ll be able to claim these rewards (premium only with the Premium Pass):
+1658|Tier
+1659|Free
+1660|Premium
+1661|Current tier
+1662|Target tier
+1663|Your progress within the tier is kept. Your driver level and the leaderboard don’t change.
+1664|Tier {level} reached. Claim your rewards in the Battle Pass.
+1665|Premium Pass
+1666|Already unlocked
+1667|This season
+1668|Unlock premium
+1669|Unlocks this season’s premium track, including for tiers you’ve already reached. Only valid for the current season.
+1670|Premium Pass unlocked. Claim your premium rewards in the Battle Pass.
+1671|Banner “{name}”
+1672|Banner
+1673|Frame “{name}”
+1674|Frame
+1675|Reward
+1676|{coins, plural, one {# coin} other {# coins}} added from the shop.
+1677|{tiers, plural, one {# Battle Pass tier} other {# Battle Pass tiers}} added from the shop.
+1678|{coins, plural, one {# coin} other {# coins}} and {tiers, plural, one {# Battle Pass tier} other {# Battle Pass tiers}} added from the shop.
+1679|Choose canisters
+1680|{count, plural, one {# canister} other {# canisters}}
+1681|+{count, plural, one {# canister} other {# canisters}}
+1682|{count, plural, one {# coin} other {# coins}} each
+1683|{count, plural, one {# canister} other {# canisters}} of nitro for {price, plural, one {# coin} other {# coins}}, {each, plural, one {# coin} other {# coins}} each
+1684|{percent}% off
+1685|Double points
+1686|{n}× points
+1687|While nitro is active, your points count double. The canisters work for all your cars.
+1688|While nitro is active, your points count ×{n}. The canisters work for all your cars.
+1689|Buy nitro
+1690|Buy for {price}
+1691|+{count, plural, one {# nitro canister} other {# nitro canisters}}
+1692|Not enough space
+1693|Your supply holds {max} canisters at most. You already have {have}. The whole pack doesn’t fit – that’s why the purchase is blocked.
+1694|Your supply holds {max} canisters at most. You already have {have}, so {free, plural, one {only # more fits} other {only # more fit}}. The whole pack doesn’t fit – that’s why the purchase is blocked.
+1695|Not enough coins
+1696|Cost: {cost, plural, one {# coin} other {# coins}}. You’re <b>{missing, plural, one {# coin} other {# coins}}</b> short. You can exchange diamonds for coins – nothing happens automatically.
+1697|Price
+1698|Balance
+1699|After purchase
+1700|Still needed
+1701|Buy
+1702|{action} · {price}
+1703|Purchase failed
+1704|You no longer have enough coins. Nothing was charged.
+1705|You already own this. Nothing was charged.
+1706|Your progress can’t be saved right now. Nothing was charged.
+1707|This purchase isn’t possible right now. Nothing was charged.
+1708|The price has changed. Nothing was charged. Please check the new amount.
+1709|New prices
+1710|There’s a new version of the game with changed prices. Nothing was charged. Please reload the game.
+1711|There are new prices. Please reload the game.
+1712|Reload
+1713|Coins: {n}
+1714|Coins: {n}. Exchange diamonds for coins
+1715|Diamonds: {n}
+1716|Diamonds: {n}. Buy diamonds
+1717|Nitro canisters: {n}
+1718|Nitro canisters: {n}. Buy nitro
+1719|not available
+1720|{n}M
+1721|{n}B
+1722|Loading game
+1723|Driving tip · Drag left or right to change lanes.
+1724|Driving tip · Stay behind a car until the blue gauge is full, then pull out: that’s the slipstream.
+1725|Driving tip · Roadworks are announced {distance} in advance. Switch to an open lane early.
+1726|Driving tip · In time trials, each of the four gates adds 14 seconds.
+1727|Driving tip · Near misses earn extra points, contact costs you your combo.
+1728|Drag to start
+1729|Pause
+1730|Resume
+1731|End run
+1732|If you end the run, it counts: you keep your points, kilometers, and coins.
+1733|Sound
+1734|Engine
+1735|Music
+1736|Vibration
+1737|Police
+1738|Out of control
+1739|Tap fast!
+1740|Control regained
+1741|Honk
+1742|Use nitro
+1743|Hard shoulder
+1744|Crash
+1745|Version {version}
+1746|Engine and exhaust
+1747|Turbo and mechanical sounds
+1748|Wind and road
+1749|Nitro and super boost
+1750|Backfires
+1751|Traffic and surroundings
+1752|Menu and notifications
+1753|Rival
+1754|Introduction
+1755|Menu tour
+1757|Installation
+1758|Reward
+1759|Delivery
+1760|Set up driver profile
+1763|New unlock
+1766|Control room
+1767|Menu
+1768|{time}
+1769|FINISH
+1770|GATE {gate}  +{bonus} S
+1771|Time left
+1772|Next gate
+1773|Finish
+1774|{n} M
+1775|{km} / {total} KM
+1776|Gate {gate} / {total}
+1777|Gate {gate}  +{bonus} s
+1778|Sector {time}
+1779|{delta} vs. best time
+1780|{world} / Time trial
+1781|Finished
+1782|Time’s up
+1783|Crash
+1784|You gave up
+1785|Too long on the hard shoulder
+1786|Not finished
+1787|{from} – {to} km
+1788|{from} – {to} km · Finish
+1789|Sectors
+1790|New best time · {delta}
+1791|First best time on this route
+1792|{delta} vs. best time {time}
+1793|Best time {time}
+1794|No gate reached
+1795|Stock loaner car · no nitro, rescue, or extras
+1796|Drive again
+1797|Send to friends as a ghost
+1798|{name} has finished
+1799|Your ghost has finished
+1800|level with {name}
+1801|level with your best time
+1802|{delta} behind {name}
+1803|{delta} behind your best time
+1804|{delta} ahead of {name}
+1805|{delta} ahead of your best time
+1806|Different recording format.
+1807|It belongs to a different route or rules version.
+1808|The recording is incomplete.
+1809|Impossible time.
+1810|The time doesn’t match the recording.
+1811|The time doesn’t match the reported best time.
+1812|Split times are missing.
+1813|The recording isn’t plausible.
+1814|The run ends before the finish.
+1815|The split times don’t match the clock.
+1816|The split times don’t match the run.
+1817|Stock
+1818|Engine
+1819|More acceleration and top speed

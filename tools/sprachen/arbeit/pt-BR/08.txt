@@ -1,0 +1,260 @@
+1827|Velocidade máxima
+1828|Rebaixamento
+1829|Inclinação lateral
+1830|Estabilidade ao mudar de faixa
+1831|Resposta do volante
+1832|Aderência
+1833|Rapidez na troca de faixa
+1834|Duração do impulso
+1835|Velocidade extra
+1836|Força do impulso
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Aerofólio
+1841|Difusor traseiro
+1842|Lip dianteiro
+1843|Saias laterais
+1844|Capô
+1845|Widebody
+1846|Discreto
+1847|Sport
+1848|Race
+1849|Performance
+1850|Largo
+1851|Cor do carro
+1852|Preto brilhante
+1853|Preto fosco
+1854|Carbono
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Neon ligado
+1859|Prévia
+1860|Dia
+1861|Noite
+1862|Modo
+1863|Fixo
+1864|Respiração
+1865|Arco-íris
+1866|Onda
+1867|Duas cores
+1868|Velocidade
+1869|Pulsante
+1870|Troca de cores
+1871|Brasa
+1872|Flash policial
+1873|Azul noturno
+1875|Editar cor
+1876|Cor 1
+1877|Cor 2
+1878|Frente
+1879|Traseira
+1880|Cores neon
+1881|Intensidade
+1882|desl.
+1883|Pague {price} uma única vez neste carro e todas as cores e modos ficam grátis.
+1884|Neon · faltam {price}
+1885|Comprar neon · {price}
+1886|Neon
+1887|Acabamento
+1888|Brilhante
+1889|Reflexos claros e nítidos
+1890|Fosco
+1891|Reflexos de luz amplos e suaves
+1892|Acetinado
+1893|Leve brilho sedoso
+1894|Metálico
+1895|Brilho metálico
+1896|Perolado
+1897|Segunda cor que muda com o ângulo de visão
+1898|Cor da pérola
+1899|Saturação
+1900|Força
+1901|De fábrica
+1902|Fábrica · {hex}
+1903|Pintura livre desbloqueada para este carro: todas as cores e acabamentos são grátis.
+1904|Pintura livre: pague {price} uma única vez neste carro e todas as cores e acabamentos ficam grátis. A pintura de fábrica é sempre grátis. Saldo: {balance}
+1905|Pintura livre · faltam {price}
+1906|Comprar pintura · {price}
+1907|Pintura livre
+1908|Pinturas do passe
+1909|Pinturas especiais
+1910|Pintura do Battle Pass, grátis para todos os seus carros.
+1911|Branco polar perolado
+1912|Preto carbono
+1913|Ferrugem industrial
+1914|Camaleão
+1915|Cromado Racing Red
+1916|Brilho neon
+1917|Midnight Run
+1918|Cromado prata
+1919|Grafite acetinado
+1920|Pintura mestre
+1921|Círculo cromático: cor das rodas
+1922|Roda original
+1923|Cor das rodas desbloqueada para este carro: todas as cores são grátis.
+1924|Cor das rodas: pague {price} uma única vez neste carro e todas as cores ficam grátis. A roda original é sempre grátis. Saldo: {balance}
+1925|Cor das rodas · faltam {price}
+1926|Comprar cor · {price}
+1927|Cor das rodas
+1928|Cores do boost
+1929|Original
+1930|Círculo cromático: cor do boost
+1931|Cor do boost desbloqueada para este carro: todas as cores são grátis. É só visual, a força do boost não muda.
+1932|Cor do boost: pague {price} uma única vez neste carro e todas as cores ficam grátis. A original é sempre grátis. É só visual, sem ganho de desempenho. Saldo: {balance}
+1933|Cor do boost · faltam {price}
+1934|Comprar cor · {price}
+1935|Cor do boost
+1936|Números
+1937|Listras
+1938|Formas
+1939|Chamas
+1940|Patrocínio
+1941|Tags
+1942|Rivais
+1943|Modo
+1944|Girar
+1945|Posicionar
+1946|Desfazer
+1947|Refazer
+1948|{index} de {total}
+1949|+ Novo adesivo
+1950|Rotação
+1951|Tamanho
+1952|Duplicar
+1953|Trazer para a frente
+1954|Enviar para trás
+1955|Arraste para girar o carro, para cima ou para baixo para mudar o ângulo, e use dois dedos para dar zoom. Para colar, escolha “{place}”.
+1956|Toque em uma parte pintada para colar “{name}”.
+1957|Arraste o adesivo para mover ou toque em outro ponto. Tocar em um adesivo seleciona.
+1958|Escolha um adesivo acima ou toque em um que já esteja no carro.
+1959|{count, plural, one {No máximo # adesivo por carro.} many {No máximo # de adesivos por carro.} other {No máximo # adesivos por carro.}}
+1960|Aqui não dá para colar: vidros, luzes, pneus e placas são protegidos.
+1961|Nº {n}
+1962|Faixas duplas
+1963|Faixas duplas pretas
+1964|Faixa lateral
+1965|Três faixas
+1966|Linhas de velocidade
+1967|Chevrons
+1968|Bandeira quadriculada
+1969|Colmeia
+1970|Alvo
+1971|Barras inclinadas
+1972|Chamas hot rod
+1973|Chamas azuis
+1974|Chamas tribais
+1975|Stahl & Feuer
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|Nº {place}
+1979|Clássico
+1980|Arco
+1981|Neon
+1982|ÓLEO DE MOTOR PARA A PISTA
+1983|ADERÊNCIA EM QUALQUER PISTA
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Boas-vindas ao Highway Overdose
+1988|Que tal uma aula rápida de direção? Em poucos minutos você conhece todas as manobras, o nitro, a polícia e os eventos. E no final tem recompensa.
+1989|Recompensa: {coins, plural, one {# moeda} many {# de moedas} other {# moedas}} + {nitro} nitro
+1990|Começar o tutorial
+1991|Já joguei antes
+1992|Continuar o tutorial?
+1993|Da última vez, você parou na lição {n}. Quer continuar de lá?
+1994|Continuar
+1995|Lição {i} / {n}
+1996|Pular
+1997|Pular lição
+1998|Lição ▸▸
+1999|Dica: {text}
+2000|Pular o tutorial?
+2001|Você pode refazer o tutorial depois, nas configurações. A recompensa só vem com o tutorial completo.
+2002|Sim, pular
+2003|Seguir treinando
+2004|Bateu? Sem problema: no tutorial é só começar de novo.
+2005|Quase! Tente mais uma vez!
+2006|Arrancar
+2007|Pontos
+2008|Manobras
+2009|Nitro
+2010|Derrapagem
+2011|Na estrada
+2012|Polícia
+2013|Eventos
+2014|Fim da corrida
+2015|Arrancar
+2016|Seu carro já está andando. Deslize o dedo uma vez pela tela: a corrida começa e a barra de menu some.
+2017|Bora!
+2018|Direção
+2019|Toda à esquerda, depois à direita
+2020|Seu carro segue o seu dedo. Arraste até o canto esquerdo e depois até o canto direito.
+2021|Deixe o dedo na tela e mova para os lados. Não precisa deslizar rápido.
+2022|Mandou bem no volante!
+2023|Acostamento
+2024|Entre no acostamento e volte
+2025|O acostamento fica à direita: entre nele rapidinho e saia de novo. Se ficar mais de 3 segundos, a polícia vem. Encostar no guard-rail = batida.
+2026|Arraste até o canto direito, fique um instante e volte para a faixa.
+2027|Entrou e saiu!
+2028|Pontos e multiplicador
+2029|Cada manobra rende pontos. Se você fizer várias em até 4 segundos, o multiplicador sobe até ×5 (aí vem o “{combo}”). Cada metro percorrido também conta.
+2030|Entendi!
+2031|Ultrapassou raspando
+2032|Passe raspando: menos de 90 cm
+2033|Ultrapasse o carro à sua frente a menos de 90 cm de distância.
+2034|Fique na faixa ao lado, mas chegue perto da linha do lado dele.
+2035|Ultrapassou raspando!
+2036|Por um triz
+2037|Passe por um triz: menos de 25 cm
+2038|Agora mais perto ainda: menos de 25 cm, quase lataria com lataria.
+2039|Cole do lado dele enquanto passa. Coragem!
+2040|Por um triz!
+2041|Pela brecha
+2042|Bem no meio da brecha
+2043|Dois carros lado a lado: passe pelo meio, entre os dois.
+2044|Fique na faixa do meio.
+2045|Pela brecha!
+2046|Troca dupla de faixa
+2047|Duas faixas em um só movimento
+2048|Atravesse duas faixas em um só movimento: da ponta esquerda até a ponta direita ou ao contrário.
+2049|Um movimento rápido e longo com o dedo, sem parar.
+2050|Troca dupla de faixa!
+2051|Slalom
+2052|Esquerda – direita – esquerda, rápido
+2053|Esquerda, direita, esquerda: três trocas de faixa rápidas em sequência.
+2054|Movimentos curtos e rápidos de um lado para o outro, tudo em {sec, plural, one {# segundo} many {# de segundos} other {# segundos}}.
+2055|Slalom!
+2056|Ultrapassou pela direita
+2057|Passe raspando pela direita
+2058|Ultrapasse o carro raspando pelo lado direito.
+2059|Fique à direita do carro e chegue perto da linha.
+2060|Ultrapassou pela direita!
+2061|Vácuo
+2062|Cole no caminhão e saia para o lado
+2063|Ande colado atrás do caminhão (a menos de {gap}) e depois saia para o lado.
+2064|Chegue bem perto e saia para o lado antes de bater na traseira.
+2065|Vácuo!
+2066|Fila ultrapassada
+2067|5 carros em 3 segundos
+2068|Ultrapasse cinco carros em 3 segundos. A fila à sua frente é perfeita para isso: é só ficar na faixa ao lado.
+2069|Não entre na fila, só passe voando pela faixa ao lado.
+2070|Fila ultrapassada!
+2071|Duelo de caminhões
+2072|Passe os dois caminhões pela esquerda
+2073|Um caminhão está ultrapassando o outro e os dois bloqueiam duas faixas. Passe por ambos.
+2074|A faixa livre é a da ponta esquerda.
+2075|Passou duelo de caminhões!
+2076|Apressadinho
+2077|Desvie do apressadinho e passe
+2078|Alguém vai entrar na sua faixa sem a menor cerimônia. Desvie e passe por ele.
+2079|Fique de olho na seta e desvie na hora para a faixa de onde ele saiu.
+2080|Desviou do apressadinho!
+2081|No último segundo
+2082|Só desvie no “{now}”
+2083|Vá na direção do carro lento e só mude de faixa no último instante.
+2084|Espere o “{now}”: o jogo fica mais lento por um instante.
+2085|Agora!
+2086|No último segundo!
+2087|Nitro

@@ -1,0 +1,260 @@
+781|Un seul espace à la fois.
+782|Caractères autorisés : lettres, chiffres, espaces, _ . et -.
+783|Au moins 3 caractères.
+784|16 caractères maximum.
+785|Le nom doit contenir au moins une lettre ou un chiffre.
+786|Ce nom n’est pas autorisé. Choisis-en un autre.
+787|Ce nom est réservé au jeu.
+788|Enregistrement en cours…
+789|Le prix a changé. Vérifie le nouveau montant.
+790|Il te faut {count, plural, one {# pièce} many {# de pièces} other {# pièces}} pour modifier cette plaque.
+791|Il y a de nouveaux prix. Recharge le jeu.
+792|Rien n’a été débité.
+793|Échec de l’enregistrement. Rien n’a été débité.
+794|Installe Highway Overdose
+795|Ajoute le jeu à ton écran d’accueil : il se lance alors comme une vraie appli, en plein écran, avec le son et même sans Internet.
+796|Version {date} {time}
+797|Copier le lien
+798|Lien copié ✓
+799|Jouer quand même ici, dans le navigateur
+800|Highway Overdose est fait pour le téléphone. Ouvre ce lien sur ton iPhone ou ton téléphone Android et ajoute le jeu à l’écran d’accueil.
+801|C’est fait !
+802|Highway Overdose est maintenant sur ton écran d’accueil. Ouvre-le de là pour jouer.
+803|Appuie en bas sur <b>•••</b> ou sur l’icône <b>Partager</b>
+804|Choisis <b>Partager</b>, puis <b>Sur l’écran d’accueil</b> (fais défiler vers le bas si besoin)
+805|Appuie en haut à droite sur <b>Ajouter</b>
+806|Lance <b>Highway Overdose</b> depuis l’écran d’accueil
+807|<b>Lien ouvert dans WhatsApp, Instagram ou une autre appli ?</b> Ça ne marche pas de là. Copie le lien et ouvre-le dans <b>Safari</b>.
+808|Installer l’appli
+809|Dans Chrome, appuie en haut à droite sur <b>⋮</b>
+810|Choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>
+811|Confirme avec <b>Installer</b>
+812|Lance <b>Highway Overdose</b> depuis l’écran d’accueil
+813|Tu es dans une appli comme Instagram ou WhatsApp. Ouvre d’abord le lien dans <b>Chrome</b>.
+814|Battle Pass
+815|Récompenses
+816|Missions
+817|Boosts
+818|Titres
+819|{d} j {h} h
+820|{h} h {m} min
+821|{m} min
+822|Saison {n}
+823|Encore {time}
+824|Premium
+825|Gratuit
+826|Palier {n}
+827|PALIER
+828|Afficher le palier {n}
+829|Choisir un palier
+830|Paliers
+831|Palier max
+832|Paliers précédents
+833|Paliers suivants
+834|Encore <b>{xp} XP</b> avant {reward}
+835|Atteins le palier {n} pour débloquer cette récompense.
+836|Nouvelle récompense prête
+837|Sauter des paliers
+838|Sauter
+839|Avancement
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Encore {xp} XP
+843|XP
+844|Voir le gros lot {prize}
+845|Gros lot · Palier {n}
+846|Récupérer
+847|Déjà récupéré
+848|{count, plural, one {# récompense à récupérer} many {# de récompenses à récupérer} other {# récompenses à récupérer}}
+849|Y aller
+850|récompenses à récupérer
+851|récupéré
+852|à récupérer
+853|disponible
+854|premium requis
+855|verrouillé
+856|Palier {n}, {track}, {reward}, {state}
+857|Palier {n} · {track}
+858|Palier {n} · {track} · à récupérer
+859|Dès le palier {n}
+860|Premium · dès le palier {n}
+861|Coffre bonus
+862|Voir le coffre bonus
+863|Tous les {xp} XP <b>{coins, plural, one {+# pièce} many {+# de pièces} other {+# pièces}}</b>
+864|Tous les {xp} XP <b>{coins, plural, one {+# pièce} many {+# de pièces} other {+# pièces}}</b> · <b>{count, plural, one {# coffre prêt} many {# de coffres prêts} other {# coffres prêts}}</b>
+865|{count, plural, one {Récupérer le coffre bonus} many {Récupérer # de coffres bonus} other {Récupérer # coffres bonus}}
+866|{count, plural, one {Récupérer le coffre bonus} many {Récupérer # de coffres bonus} other {Récupérer # coffres bonus}} · +{coins}
+867|Tu as atteint le palier {n}. Tu reçois un coffre bonus tous les {xp} XP supplémentaires.
+868|À partir du palier {n}, tu reçois un coffre bonus tous les {xp} XP supplémentaires.
+869|Voir les missions
+870|{count, plural, one {+# pièce} many {+# de pièces} other {+# pièces}}
+871|{a} + {b}
+872|+ {extra}
+873|Titre
+874|Bannière
+875|Cadre
+876|Klaxon
+877|Peinture
+878|Peinture saison
+879|Plaque
+880|Néons
+881|Animation départ
+882|Extra
+883|Titre « {name} »
+884|Klaxon « {name} »
+885|Peinture « {name} »
+886|Peinture de la saison « {name} »
+887|Plaque « {name} »
+888|Néons « {name} »
+889|Animation de départ « {name} »
+890|Double klaxon rétro
+891|Sirène d’usine
+892|Fanfare italienne
+893|Corne de brume
+894|Blanc polaire nacré
+895|Noir carbone
+896|Rouille industrielle
+897|Caméléon
+898|Chrome Racing Red
+899|Éclat néon
+900|Chrome argent
+901|Midnight Run
+902|Rétro noir
+903|Cadre chromé
+904|Cadre de la saison
+905|Pulsation
+906|Cycle de couleurs
+907|Braise
+908|Flash police
+909|Bleu nuit
+910|Fumée de pneus blanc argenté
+911|Fumée de pneus mauve
+912|Fumée de pneus rouge
+913|Flammes d’échappement
+914|Pétarades d’échappement
+915|Burnout
+916|Fusée de l’autoroute
+917|Rat des tunnels
+918|Terreur de la police
+919|Oiseau de nuit
+920|Star de la bande d’arrêt
+921|Highway Legend
+922|Mécano
+923|Équipe de nuit
+924|Star de l’asphalte
+925|Boost XP
+926|2× XP pendant {count, plural, one {# course} many {# de courses} other {# courses}}
+927|Boost de pièces
+928|2× pièces pendant {count, plural, one {# course} many {# de courses} other {# courses}}
+929|Répit police
+930|Police après 5 frôlements au lieu de 3 ({count, plural, one {# course} many {# de courses} other {# courses}})
+931|Multiplicateur initial
+932|Toutes les actions ×{factor} ({count, plural, one {# course} many {# de courses} other {# courses}})
+933|Seconde chance
+934|Reprise 1× après un crash ({count, plural, one {# course} many {# de courses} other {# courses}})
+935|×{n}
+936|{count, plural, one {# course} many {# de courses} other {# courses}}
+937|{name} · {info}
+938|Actif · encore {count, plural, one {# course} many {# de courses} other {# courses}}
+939|Actif
+940|Activer
+941|Activer quand même
+942|Où le trouver
+943|Pas dans le pass cette saison.
+944|Disponibles : {ready} · Actifs : {active}
+945|Boost du pass · pas le cœur ramassé sur la route
+946|La Seconde chance est un boost du pass. Elle est indépendante du cœur que tu ramasses sur la route.
+947|{count, plural, one {# course} many {# de courses} other {# courses}} hors classement
+948|{count, plural, one {Avec ce boost, la prochaine course ne compte pas pour le classement.} many {Avec ce boost, aucune des # prochaines courses ne compte pour le classement.} other {Avec ce boost, aucune des # prochaines courses ne compte pour le classement.}}
+949|Équipé
+950|Choisir ce titre
+951|{count, plural, one {# débloqué} many {# débloqués} other {# débloqués}}
+952|Ton titre s’affiche sur ta carte pilote. Décroche le premier dans le pass.
+953|Retirer le titre
+954|Cette saison
+955|Passer premium
+956|Voir premium
+957|Premium pour {price}
+958|Premium actif
+959|Pass premium
+960|La série premium est débloquée pour cette saison.
+961|Accède aux récompenses premium de cette saison. Débloquer premium ne fait sauter aucun palier.
+962|Code cadeau
+963|Premium n’est pas disponible pour le moment.
+964|Réécouter
+965|Aller au garage
+966|Palier {n} · déjà dans ton garage
+967|Récupéré · {reward}
+968|Coffre bonus · {count, plural, one {+# pièce} many {+# de pièces} other {+# pièces}}
+969|Nouvelle mission du jour
+970|{boost} activé
+971|{title} équipé
+972|Titre retiré
+973|Battle Pass : +{xp} XP
+974|Battle Pass : +{xp} XP (Boost XP ×2)
+975|Battle Pass : +{xp} XP (dont {bonus} grâce à Double XP)
+976|Palier {n} du pass atteint !
+977|Mission accomplie : {mission} (+{xp} XP)
+978|Accomplie
+979|Échanger
+980|Du jour
+981|De la semaine
+982|Nouvelles missions dans
+983|Les missions de la semaine sont indépendantes des missions du jour.
+984|Tu as déjà utilisé ton échange du jour.
+985|Tu peux échanger une mission en cours par jour.
+986|Échanger la mission
+987|Échanger « {mission} » contre une nouvelle mission du jour ? L’avancement de cette mission sera perdu. Un échange par jour.
+988|Mission plus disponible
+989|Roule {count} km
+990|{count, plural, one {Réussis # frôlement} many {Réussis # de frôlements} other {Réussis # frôlements}}
+991|{count, plural, one {Réussis # frôlement en une course} many {Réussis # de frôlements en une course} other {Réussis # frôlements en une course}}
+992|{count, plural, one {Réussis # passage à un cheveu} many {Réussis # de passages à un cheveu} other {Réussis # passages à un cheveu}}
+993|{count, plural, one {Réussis # passage à un cheveu en une course} many {Réussis # de passages à un cheveu en une course} other {Réussis # passages à un cheveu en une course}}
+994|Sème la police {count} fois
+995|Sème la police {count} fois en une course
+996|Roule plus de {count} km en une course
+997|{count, plural, one {Fais # course de plus de {min} km} many {Fais # de courses de plus de {min} km} other {Fais # courses de plus de {min} km}}
+998|Atteins le multiplicateur ×{count}
+999|{count, plural, one {# course avec multiplicateur ×{min}} many {# de courses avec multiplicateur ×{min}} other {# courses avec multiplicateur ×{min}}}
+1000|Atteins le multiplicateur ×{min} dans {count, plural, one {# course} many {# de courses} other {# courses}}
+1001|Utilise la nitro {count} fois
+1002|Roule {count} km d’affilée sans crash
+1003|Passe {count, plural, one {# sortie} many {# de sorties} other {# sorties}} en une course
+1004|Passe {min, plural, one {# sortie} many {# de sorties} other {# sorties}} par course ({count, plural, one {# course} many {# de courses} other {# courses}})
+1005|Réussis {count, plural, one {# événement} many {# d’événements} other {# événements}}
+1006|Forme un couloir de secours {count} fois
+1007|Traverse {count, plural, one {# tunnel} many {# de tunnels} other {# tunnels}}
+1008|Atteins {count} km/h
+1009|{count, plural, one {# course} many {# de courses} other {# courses}} à plus de {min} km/h
+1010|Atteins {min} km/h dans {count, plural, one {# course} many {# de courses} other {# courses}}
+1011|{count, plural, one {# point} many {# de points} other {# points}} en une course
+1012|Marque {count, plural, one {# point} many {# de points} other {# points}}
+1013|Profite de l’aspiration {count} fois
+1014|Esquive {count, plural, one {# chauffard} many {# de chauffards} other {# chauffards}}
+1015|Roule {count} km en mode Contresens
+1016|Joue {count, plural, one {# match 1v1} many {# de matchs 1v1} other {# matchs 1v1}}
+1017|Gagne {count, plural, one {# match 1v1} many {# de matchs 1v1} other {# matchs 1v1}}
+1018|« Dépassement à droite » {count} fois
+1019|Maîtrise {count, plural, one {# chantier} many {# de chantiers} other {# chantiers}}
+1020|Fais-toi flasher {count} fois
+1021|Ramasse {count, plural, one {# pièce} many {# de pièces} other {# pièces}}
+1022|Gagne {count, plural, one {# pièce} many {# de pièces} other {# pièces}} en course
+1023|{count, plural, one {Roule # jour} many {Roule # de jours différents} other {Roule # jours différents}}
+1024|Accomplis {count, plural, one {# mission du jour} many {# de missions du jour} other {# missions du jour}}
+1025|{count, plural, one {Surmonte # orage} many {Surmonte # d’orages} other {Surmonte # orages}}
+1026|Passe {count, plural, one {# convoi exceptionnel} many {# de convois exceptionnels} other {# convois exceptionnels}}
+1027|Termine {count, plural, one {# course} many {# de courses} other {# courses}}
+1028|{a} {b}
+1029|{info} Arrive avec une mise à jour.
+1030|{info}. À activer dans le pass, onglet « {tab} ».
+1031|{info}. Les courses boostées ne comptent pas pour le classement. À activer dans le pass, onglet « {tab} ».
+1032|{count, plural, one {# pièce ajoutée aussitôt à ton solde.} many {# de pièces ajoutées aussitôt à ton solde.} other {# pièces ajoutées aussitôt à ton solde.}}
+1033|La voiture arrive directement dans ton garage, tuning et style compris.
+1034|S’affiche sur ta carte pilote, sous ton nom. À choisir dans le pass, onglet « {tab} ».
+1035|Fond de ta carte pilote et de ta ligne dans le classement.
+1036|Cadre autour de ta photo, dans le profil et dans le classement.
+1037|Cadre pour ta plaque, sur toutes tes voitures. À choisir dans le profil sous « Cadre de plaque ».
+1038|Nouveau mode pour les néons. Tuning → Style → Extras → Néons (la voiture doit avoir des néons).
+1039|Fumée de pneus colorée lors des doubles déboîtements, des slaloms et des pertes de contrôle. Tuning → Style → Extras → Fumée.
+1040|Au départ, les roues patinent un instant, avec de la fumée dans la couleur choisie.

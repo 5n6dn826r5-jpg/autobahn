@@ -1,0 +1,181 @@
+2505|Escolher pista
+2506|Pista
+2507|Conquistas
+2508|de {total} conquistas
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Nível {stage}: {goal}
+2512|Todos os níveis alcançados · Título desbloqueado
+2513|Recompensa por nível: emblema {stages} · No nível V, também o título “{title}”
+2514|{region} / {distance}
+2515|Tempo inicial
+2516|Quatro portais dão {bonus} s cada
+2517|Trajeto: portais do km 1 ao 4, chegada no km 5
+2518|Grid de largada
+2519|Mesmo carro para todos · Original
+2520|Seu melhor tempo
+2521|Sem nitro, continuação nem extras
+2522|Mudar de pista
+2523|Adversário
+2524|Adversário no contrarrelógio
+2525|Sem fantasma
+2526|Só você contra o relógio
+2527|Corre junto como fantasma
+2528|Carregando corridas compartilhadas por amigos…
+2529|Defina um nome no seu perfil de piloto para que amigos possam enviar corridas como fantasma.
+2530|Nenhum amigo compartilhou uma corrida nesta pista ainda.
+2531|As corridas compartilhadas ainda não foram configuradas no servidor.
+2532|Não foi possível acessar as corridas compartilhadas agora. Você pode correr mesmo assim.
+2533|Corrida compartilhada
+2534|Enviar melhor tempo a amigos
+2535|Você escolhe quem pode ver
+2536|Carregando carro…
+2537|Carregando carro e fantasma…
+2538|Ranking
+2539|Semana
+2540|Geral
+2541|Amigos
+2542|Tempos
+2543|Showroom
+2544|Minhas
+2545|Esta semana
+2546|Ninguém recebeu curtidas esta semana ainda.
+2547|Nenhum veículo em exposição ainda.
+2548|Não foi possível acessar a lista do Showroom agora (offline?)
+2549|Clássico · Pontos
+2550|Contramão · Pontos
+2551|Nenhum amigo com recorde ainda. Adicione amigos pelo menu.
+2552|Geral · Tempo
+2553|Amigos · Tempo
+2554|Ninguém registrou um tempo nesta pista ainda.
+2555|Mostrar minha posição
+2556|Buscar piloto: #12345678 ou nome
+2557|Buscar piloto
+2558|Buscar
+2559|Buscando…
+2560|Para buscar o perfil de outros pilotos, você precisa de conexão com a internet.
+2561|Sua posição: {rank}
+2562|abaixo de {count}
+2563|Nenhuma corrida pontuada esta semana
+2564|Nenhuma corrida pontuada ainda
+2565|Defina um nome no seu perfil de piloto para ver aqui seus amigos e os tempos do contrarrelógio.
+2566|Escolha um nome para participar
+2567|Nenhuma corrida ainda
+2568|Pelas regras antigas · até {date}
+2569|Ninguém correu esta semana ainda. Comece você!
+2570|Nenhum registro ainda. Comece você!
+2571|Esta lista ainda não foi configurada no servidor.
+2572|Não foi possível acessar a lista agora (offline?)
+2573|Não foi possível acessar o ranking agora (offline?)
+2574|dirige {car}
+2575|Não foi possível acessar o perfil agora.
+2576|Meu Showroom
+2577|Escolher e ver um carro
+2578|Perfil de piloto
+2579|desde {date}
+2580|a partir de agora
+2581|Moldura da placa
+2582|Sem moldura
+2583|{count} de {total}
+2584|1v1 e comparação
+2585|Copiar ID de piloto #{id}
+2586|ID de piloto copiado
+2587|ID de piloto: {id}
+2588|Recordes pessoais
+2589|Título
+2590|– até três
+2591|Banner e moldura
+2592|Toque em um banner ou em uma moldura.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|Seleção atual: {name}. Também aparece no ranking, na lista de amigos e no 1v1.
+2596|Eventos
+2597|Estatísticas de corrida
+2598|– outros pilotos veem corridas, quilômetros e recordes
+2599|– seu perfil não é público
+2600|Ultrapassagens raspando
+2601|Tempo de jogo
+2602|Veículos próprios
+2603|Selecionado
+2604|– só você vê
+2605|Total ganho
+2606|Total gasto
+2607|Escolher modo
+2608|Modo de jogo
+2609|Pontuação máxima
+2610|Ultrapasse, desvie e mantenha a sua sequência.
+2611|Trânsito contrário
+2612|Encontre a brecha no trânsito contrário.
+2613|{distance} · {gates, plural, one {# portal} many {# de portais} other {# portais}}
+2614|Cruze a chegada antes de o tempo acabar.
+2615|Ao vivo · 3 rodadas
+2616|Vocês correm ao mesmo tempo, com o mesmo trânsito.
+2617|Recorde {points}
+2618|Melhor tempo {time}
+2619|Nitro, diamantes, pacotes
+2620|1v1, comparação, corridas de amigos
+2621|{count, plural, one {# emblema e títulos} many {# de emblemas e títulos} other {# emblemas e títulos}}
+2622|Banner, moldura, placa
+2623|Novidades e presentes
+2624|Gráficos, som, controles, conta
+2625|Digitar código de presente
+2626|Correio do piloto
+2627|{count, plural, one {# não lida} many {# de não lidas} other {# não lidas}}
+2628|Tudo lido
+2629|Mensagens
+2630|Presente
+2631|Presente já visto
+2632|Já creditado em {date}
+2633|Creditado em {date}
+2634|Visto em {date}
+2635|Ver
+2636|Abrindo…
+2637|Pedido de amizade
+2638|{name} quer fazer amizade com você
+2639|Ir para a lista de amigos
+2640|{name} enviou uma corrida para você
+2641|{track} · {time}
+2642|Correr contra
+2643|Aviso
+2644|Novidade
+2645|Defina um nome no seu perfil de piloto para ver aqui pedidos de amizade e corridas compartilhadas.
+2646|As mensagens de amigos ainda não foram configuradas no servidor.
+2647|Não foi possível acessar as mensagens de amigos agora.
+2648|Gráficos
+2649|Som
+2650|Controles
+2651|Qualidade gráfica
+2652|Baixa: menos decoração, sem sombras nem reflexos, resolução menor
+2653|Automática
+2654|Alta
+2655|Baixa
+2656|Reflexos
+2657|Pintura, vidros e pista molhada
+2658|desligados na qualidade baixa
+2659|Reduzir movimento
+2660|sem movimentos de câmera, pulsos de luz nem animações de contagem
+2661|segue a configuração do sistema
+2662|Câmera estabilizada
+2663|menos tremor e inclinação
+2664|Controles durante a corrida
+2665|Lado do nitro e da buzina, com o velocímetro no lado oposto
+2666|Mão direita
+2667|Mão esquerda
+2668|Ajuda
+2669|Refazer tutorial de direção
+2670|Refazer tour pelo menu
+2671|{count, plural, one {# bloqueado} many {# de bloqueados} other {# bloqueados}}
+2672|Privacidade
+2673|Perfil público
+2674|Showroom visível
+2675|Mostrar placa
+2676|Mostrar dados dos veículos
+2677|Sua placa só é transmitida se “{option}” estiver ligado. Caso contrário, os outros veem uma placa neutra.
+2678|Falha ao salvar
+2679|Seu aparelho não tem mais espaço para o seu progresso. O que você ganhar a partir de agora some quando você fechar o jogo. Libere espaço.
+2680|Seu aparelho não tem mais espaço para o seu progresso. O que você ganhar a partir de agora some quando você fechar o jogo. Libere espaço ou faça backup do seu progresso com uma conta.
+2681|Distância
+2682|{points} · {distance}
+2683|Compra desfeita
+2684|Seu saldo confirmado não foi suficiente para esta compra. O item foi devolvido e seu saldo está correto de novo.
+2685|O preço mudou antes de a compra ser confirmada. Você recebeu as moedas de volta. Recarregue o jogo para ver os preços atuais.

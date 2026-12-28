@@ -1,0 +1,260 @@
+0|Email o password non corretta.
+1|Tocca prima il link nell’email di conferma.
+2|Esiste già un account con questa email. Accedi.
+3|La password è troppo debole (almeno 8 caratteri, non troppo semplice).
+4|Troppi tentativi. Riprova tra qualche minuto.
+5|Questo indirizzo email non è valido.
+6|Al momento non è possibile registrarsi.
+7|La nuova password deve essere diversa da quella vecchia.
+8|Qualcosa è andato storto. Riprova più tardi.
+9|Nessuna connessione a Internet.
+10|Il link è scaduto. Richiedi di nuovo “Password dimenticata”.
+11|Il link è scaduto o è già stato usato.
+12|L’accesso non è riuscito.
+13|Hai già effettuato l’accesso con un altro account. Esci prima da quello, poi apri di nuovo il link.
+14|Al momento non è possibile eliminare l’account. Riprova più tardi.
+15|Se questo indirizzo non è ancora confermato, una nuova email è in arrivo. Controlla anche la cartella spam.
+16|L’ultima email è appena partita. Aspetta ancora un attimo.
+17|Senza nome
+18|Questo codice non è valido. Controlla di averlo inserito bene.
+19|Questo codice è già stato riscattato.
+20|Purtroppo questo codice è scaduto.
+21|Questo codice non è più disponibile.
+22|Possiedi già questa auto.
+23|Troppi tentativi non validi. Aspetta un momento.
+24|Non è stato possibile verificare il tuo profilo pilota.
+25|Per riscattare un codice ti serve una connessione a Internet.
+26|Impossibile connettersi al server. Riprova più tardi.
+27|Questo codice contiene diamanti, che sono legati al tuo account di gioco: accedi e poi riscattalo. Il codice resta valido.
+28|I codici regalo non sono ancora attivi sul server.
+29|Backup giornaliero
+30|prima della sincronizzazione
+31|prima di un aggiornamento
+32|senza data
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# corsa} many {# di corse} other {# corse}} · {cars, plural, one {# auto} many {# di auto} other {# auto}} · {coins, plural, one {# moneta} many {# di monete} other {# monete}}
+35|Carica backup
+36|Scegli il salvataggio con cui vuoi continuare. Quello attuale viene conservato come backup.
+37|Su questo dispositivo non c’è nessun backup leggibile.
+38|Non è stato possibile caricare questo backup. Non è cambiato nulla.
+39|Ricominciare davvero da zero?
+40|Inizierai senza auto, monete e record. La copia del tuo vecchio salvataggio resta su questo dispositivo.
+41|Ricomincia da zero
+42|Non ha funzionato: la memoria del dispositivo è piena o bloccata.
+43|Salvataggio bloccato
+44|Il tuo browser non permette al gioco di salvare dati. Puoi guidare, ma quando chiudi perdi tutto. Consenti i dati dei siti per questa pagina o esci dalla modalità privata.
+45|Ho capito
+46|Seconda finestra aperta
+47|Il gioco è aperto in un’altra finestra con un profilo diverso. Per non sovrascrivere nulla, questa finestra non salva più.
+48|Ricarica
+49|Salvataggio ripristinato
+50|Il tuo ultimo salvataggio era danneggiato. Ora stai giocando con il backup del <b>{time}</b>. Le corse e gli acquisti fatti dopo mancano. Abbiamo conservato il file danneggiato.
+51|Scegli un altro backup
+52|Continua a giocare
+53|Salvataggio illeggibile
+54|Il tuo salvataggio su questo dispositivo è danneggiato. Non abbiamo sovrascritto nulla. Finché non decidi, il gioco non salva.
+55|Carica backup ({count})
+56|Accedi con l’account
+57|Salvataggio
+58|Questa finestra non salva
+59|Illeggibile, il gioco non sta salvando
+60|Backup del {time} caricato
+61|Distanza
+62|Abilità
+63|Collezione
+64|Macinachilometri
+65|{km} km in totale
+66|Resistenza
+67|{km} km in una corsa
+68|Sempre al via
+69|{count, plural, one {# corsa} many {# di corse} other {# corse}}
+70|Svincolo
+71|{count, plural, one {# uscita superata} many {# di uscite superate} other {# uscite superate}}
+72|Controcorrente
+73|{km} km contromano
+74|Al millimetro
+75|{count, plural, one {# volta per un pelo} many {# di volte per un pelo} other {# volte per un pelo}}
+76|Effetto scia
+77|{count, plural, one {# spinta da scia} many {# di spinte da scia} other {# spinte da scia}}
+78|Asso dei cantieri
+79|{count, plural, one {# cantiere senza contatto} many {# di cantieri senza contatto} other {# cantieri senza contatto}}
+80|Corsia di sorpasso
+81|{count, plural, one {# punto in una corsa} many {# di punti in una corsa} other {# punti in una corsa}}
+82|Mira infallibile
+83|{count, plural, one {# checkpoint nelle prove a tempo} many {# di checkpoint nelle prove a tempo} other {# checkpoint nelle prove a tempo}}
+84|Spacca il secondo
+85|{count, plural, one {# prova a tempo conclusa} many {# di prove a tempo concluse} other {# prove a tempo concluse}}
+86|Forma smagliante
+87|{count, plural, one {# miglior tempo personale battuto} many {# di migliori tempi personali battuti} other {# migliori tempi personali battuti}}
+88|La mia collezione
+89|{count, plural, one {# auto in possesso} many {# di auto in possesso} other {# auto in possesso}}
+90|Versatile
+91|{count, plural, one {# auto diversa guidata} many {# di auto diverse guidate} other {# auto diverse guidate}}
+92|Auto preferita
+93|{km} km con la stessa auto
+94|Capolavoro
+95|{count, plural, one {# auto al livello 10} many {# di auto al livello 10} other {# auto al livello 10}}
+96|Serie vincente
+97|{count, plural, one {# giorno di fila} many {# di giorni di fila} other {# giorni di fila}}
+98|Non mollare
+99|{count, plural, one {# incarico giornaliero riscosso} many {# di incarichi giornalieri riscossi} other {# incarichi giornalieri riscossi}}
+100|Giramondo
+101|{count, plural, one {5 km su # percorso} many {5 km su # di percorsi} other {5 km su # percorsi}}
+102|Sulle tracce
+103|{count, plural, one {# gara col fantasma conclusa} many {# di gare col fantasma concluse} other {# gare col fantasma concluse}}
+104|Testa a testa
+105|{count, plural, one {# duello 1v1 concluso} many {# di duelli 1v1 conclusi} other {# duelli 1v1 conclusi}}
+106|{count, plural, one {Obiettivo: {list}} many {Obiettivi: {list}} other {Obiettivi: {list}}}
+107|{name} {tier}
+108|{name} {tier} (titolo)
+109|Primi metri
+110|Pro
+111|Distintivo “{name}”
+112|Titolo “{title}”
+113|Cornice profilo “Acciaio”
+114|Cornice profilo “Oro maestria”
+115|Banner “Apex”
+116|Vernice “Grafite satinata”
+117|Vernice maestria esclusiva
+118|Maestria {car}: livello {level} · {reward}
+119|Pilota {car}
+120|Specialista {car}
+121|Battle Pass
+122|Maestria
+123|Obiettivo
+124|OK
+125|Avanti
+126|Indietro
+127|Chiudi
+128|Annulla
+129|Conferma
+130|Salva
+131|Elimina
+132|Più tardi
+133|Riprova
+134|Sì
+135|No
+136|Gratis
+137|Bloccato
+138|In possesso
+139|Caricamento…
+140|Avviso
+141|Nessuna connessione al momento.
+142|Qualcosa è andato storto. Riprova più tardi.
+143|Monete
+144|Diamanti
+145|Nitro
+146|{count, plural, one {# moneta} many {# di monete} other {# monete}}
+147|{count, plural, one {# diamante} many {# di diamanti} other {# diamanti}}
+148|{count, plural, one {# nitro} many {# di nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# punto} many {# di punti} other {# punti}}
+151|{n} pt
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# giorno} many {# di giorni} other {# giorni}}
+157|{count, plural, one {# h} many {# h} other {# h}}
+158|{count, plural, one {# min} many {# min} other {# min}}
+159|{count, plural, one {# s} many {# s} other {# s}}
+160|{d, plural, one {# giorno} many {# di giorni} other {# giorni}} {h} h
+161|{h} h {m} min
+162|Standard
+163|Raro
+164|Epico
+165|Leggendario
+166|Asfalto
+167|Guardrail
+168|Spartitraffico
+169|Corsa notturna
+170|Lampeggianti
+171|Corridoio di soccorso
+172|Moltiplicatore
+173|Visione a tunnel
+174|Carbon Red
+175|Duellante
+176|Phantom
+177|Caccia agli eventi
+178|Overdose
+179|Linea rossa
+180|Champion
+181|Midnight
+182|Freccia d’argento
+183|Skyline di notte
+184|Luna piena sulla città
+185|Bagliore di fuoco
+186|Apex
+187|Semplice
+188|Bordo argento
+189|Cromo
+190|Quattro frecce
+191|Sirena
+192|Racing Red
+193|Doppia striscia
+194|Spruzzi d’acqua
+195|Platino
+196|Corona
+197|Code Black
+198|Luce di lanterna
+199|Midnight Run
+200|Brace
+201|Corsa all’oro
+202|Acciaio
+203|Oro maestria
+204|Dall’inizio
+205|{km} km in totale
+206|Record {points}
+207|Polizia seminata {count}×
+208|Record moltiplicatore ×{n}
+209|{count, plural, one {# vittoria 1v1} many {# di vittorie 1v1} other {# vittorie 1v1}}
+210|{count, plural, one {# evento completato} many {# di eventi completati} other {# eventi completati}}
+211|Corridoio di soccorso {count}×
+212|Nubifragio superato {count}×
+213|Solo con codice regalo
+214|Battle Pass stagione {n}
+215|Maestria livello {n} con un’auto
+216|Risultato della corsa
+217|Punti
+218|Punti totali
+219|Distanza
+220|Record
+221|Nuovo record
+222|Classifica
+223|Fino alla ripartenza
+224|Per la classifica conta la corsa fino alla ripartenza a {distance}. I punti fatti dopo valgono solo per il risultato della corsa.
+225|Ricompense
+226|{count, plural, one {Diamante} many {Diamanti} other {Diamanti}}
+227|Incarichi
+228|Raddoppia le monete
+229|Video
+230|Monete raddoppiate
+231|Niente video – riprova
+232|Raddoppiate col video
+233|Dettagli corsa
+234|Chiudi i dettagli della corsa
+235|Di nuovo in gara?
+236|Continua a guidare con {points, plural, one {# punto} many {# di punti} other {# punti}}. {note}
+237|Usa vita extra
+238|Se termini la corsa, perdi la vita extra.
+239|Continuare la corsa?
+240|Guarda un video pubblicitario fino alla fine e continua con <strong>{points, plural, one {# punto} many {# di punti} other {# punti}}</strong>.
+241|Guarda la pubblicità e continua a guidare
+242|PUBBLICITÀ
+243|Guarda il video e continua
+244|Nessuna ricompensa, la corsa è valida
+245|Termina corsa
+246|CONSEGNA ARRIVATA
+247|{count, plural, one {# RICOMPENSA RICEVUTA} many {# DI RICOMPENSE RICEVUTE} other {# RICOMPENSE RICEVUTE}}
+248|TOCCA PER SCOPRIRE
+249|{done}/{total} SCOPERTE
+250|Scopri tutte
+251|Scopri la ricompensa {n}
+252|Salta
+253|Standard
+254|Sport
+255|Elite
+256|Leggendario
+257|AUTO
+258|NUOVA AUTO
+259|MONETE

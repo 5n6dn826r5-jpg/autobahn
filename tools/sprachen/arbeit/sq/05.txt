@@ -1,0 +1,260 @@
+1041|Flakë nga marmita kur ndizet nitroja dhe kur mbaron. Tuning → Pamja → Ekstra → Marmita.
+1042|Tri krisma me flakë dhe shkëndija kur mbaron nitroja. Tuning → Pamja → Ekstra → Marmita.
+1043|Bori e re për butonin e borisë gjatë ngasjes. Tuning → Pamja → Ekstra → Boria.
+1044|Bojë nga Pass-i për të gjitha makinat e tua, falas. Tuning → Pamja → Boja → Bojërat e Pass-it.
+1045|Pamja e targës
+1046|Prapa
+1047|Para
+1048|Rastësore
+1049|Rivendos
+1050|Apliko
+1051|Shkronjat: GL-Nummernschild (falas), D-DIN (OFL) · Flamujt: flag-icons (MIT) · Stemat e kantoneve: ch-canton-symbols (CC BY-SA 4.0) · Shkurtesat DE: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Emri ose shkurtesa
+1054|Kërko qytet ose shkurtesë
+1055|Zgjidh shtetin
+1056|Emri, ISO ose kodi (p.sh. FL)
+1057|Kodi {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · targa nga: {country}
+1060|{codes} · pa targa për makina
+1061|{codes} · në përgatitje
+1062|{codes} · njësoj si {country}
+1063|E preferuar: {country}
+1064|Të preferuarat
+1065|Përdorur së fundi
+1066|{count, plural, one {# rezultat} other {# rezultate}}
+1067|Të gjitha shtetet A–Z
+1068|Të gjitha
+1069|Evropa
+1070|Azia
+1071|Afrika
+1072|Amerika Veriore
+1073|Amerika Jugore
+1074|Oqeania
+1075|Shqipëria
+1076|Austria
+1077|Bosnja dhe Hercegovina
+1078|Belgjika
+1079|Zvicra
+1080|Republika Çeke
+1081|Gjermania
+1082|Spanja
+1083|Franca
+1084|Mbretëria e Bashkuar
+1085|Greqia
+1086|Kroacia
+1087|Italia
+1088|Lihtenshtajni
+1089|Maqedonia e Veriut
+1090|Holanda
+1091|Polonia
+1092|Serbia
+1093|Turqia
+1094|Kosova
+1095|Targa
+1096|Distrikti
+1097|Lloji
+1098|Numra dhe shkronja
+1099|Kantoni
+1100|Numri
+1101|Kraj
+1102|Shifra e parë
+1103|Pjesa tjetër
+1104|Shkurtesa e qytetit
+1105|Shkronjat
+1106|Numrat
+1107|Matrícula
+1108|Département
+1109|Kodi i zonës
+1110|Kodi i vjetërsisë
+1111|Shkronja rastësore
+1112|Qyteti
+1113|Shifra dhe shkronja
+1114|Parashtesa
+1115|Rajoni
+1116|Kenteken
+1117|Rrethi
+1118|Seria
+1119|Vendi
+1120|Provinca
+1121|Shkronja dhe numra
+1122|Targë e zakonshme
+1123|Targë e personalizuar
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Berna
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Gjeneva
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Lucerni
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Cyrihu
+1150|{code} Rrethi {name}
+1151|{code} Varshava ({name})
+1152|Varshava-Perëndim
+1153|Łódź-Lindje
+1154|{name} (qyteti)
+1155|{name} (distrikti)
+1156|Formati prapa
+1157|Formati para
+1158|Një rresht {size}
+1159|Dy rreshta {size}
+1160|Format i gjatë {size}
+1161|Format i lartë {size}
+1162|E gjatë {size}
+1163|Drejtkëndore {size}
+1164|{size} me shirit UK
+1165|{size} me dy rreshta
+1166|Në këtë shtet nuk ka targë përpara.
+1167|Pa targë përpara
+1168|Pa targë
+1169|Është targa jote
+1170|E zënë tashmë
+1171|Offline: nëse targa është e lirë, kontrollohet kur ta ruash.
+1172|Këtë targë e ka tashmë dikush.
+1173|Kjo targë është e lirë.
+1174|Targa nuk ngarkohet dot për momentin. Kontrollo lidhjen.
+1175|Më së shumti {max, plural, one {# karakter} other {# karaktere}}, tani janë {n}.
+1176|Ky kombinim nuk lejohet.
+1177|{field}: nuk ekziston.
+1178|{field}: zgjidh nga lista.
+1179|{field}: plotëso fushën.
+1180|{field}: lejohen {list}.
+1181|{field}: ky kombinim nuk jepet.
+1182|{field}: nuk jepet.
+1183|{field}: saktësisht {count, plural, one {# shifër} other {# shifra}}.
+1184|{field}: saktësisht {count, plural, one {# karakter} other {# karaktere}}.
+1185|{field}: {min} deri {max, plural, one {# shifër} other {# shifra}}.
+1186|{field}: {min} deri {max, plural, one {# karakter} other {# karaktere}}.
+1187|{field}: vetëm shifra.
+1188|{field}: pa 0 në fillim.
+1189|{field}: nga {value} e lart.
+1190|{field}: më së shumti {value}.
+1191|{field}: “{char}” nuk lejohet.
+1192|Kryeqyteti i landit: 4 deri 6 karaktere.
+1193|Distrikti: 3 deri 5 karaktere.
+1194|Targa e personalizuar: së pari shkronja, pastaj shifra (p.sh. ABC 1).
+1195|Targa e zakonshme: së pari shifra (pa 0 në fillim), pastaj shkronja (p.sh. 123 AB).
+1196|Kodi i vjetërsisë: 02–26 ose 51–76.
+1197|Dy shkronja, tri shifra, dy shkronja, p.sh. AB 123 CD (pa O, Q, V, W, X, Y; jo me Z në fillim).
+1198|Formati A12-B-345 me shkronjat A, E, O, J, K, M, T.
+1199|Formati 1-ABC-123: shifër 1–9, tri shkronja, tri shifra.
+1200|Pas shkronjës së kraj-it: një shifër, pastaj katër shifra (p.sh. 1A2 3456).
+1201|Katër shifra dhe tri bashkëtingëllore, p.sh. 1234 BCD (pa zanore, pa Q, pa Ñ).
+1202|Formati AA-123-AA (pa I, O, U; jo SS, jo WW në fillim).
+1203|Tri shkronja (A B E Z H I K M N O P T Y X), vizë, katër shifra.
+1204|Tri ose katër shifra, vizë, një ose dy shkronja, p.sh. 123-AB.
+1205|Dy shkronja, tri shifra, dy shkronja, p.sh. GH 123AB (pa I, O, Q, U).
+1206|Katër shifra dhe dy shkronja, p.sh. 1234 AB (pa Q, W, X, Y).
+1207|Kenteken: numër serie sipas modelit RDW, p.sh. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Seria nuk përputhet me kodin e rrethit (2 shkronja: 12345, 1234A, 123AC; 3 shkronja: A123, 12AC).
+1209|Tri ose katër shifra, vizë, dy shkronja, p.sh. 123-AB.
+1210|Pas provincës: 1 shkronjë + 4–5 shifra, 2 shkronja + 3–4 shifra ose 3 shkronja + 2–3 shifra.
+1211|Tri shifra (101–999) dhe dy shkronja A–Q, p.sh. 234-AB.
+1212|520 × 112 sipas DPSHTRR. Pa kod rajoni. Shkronjat pa O, Q, V, X, Y, W; Z në fillim vetëm për automjetet shtetërore.
+1213|520 × 120 ose 300 × 200, lartësia e shkronjave 67 mm, shirita anësorë kuq-bardhë-kuq (lartësia e shiritit 8 mm është e vlerësuar). Stema e landit shumë e thjeshtuar, me emrin e landit. Shkronjat: D-DIN si përafrim. Shkurtesat e institucioneve (BH, BP, FV, JW, qeveritë e landeve) nuk zgjidhen. Shkurtesa B = Bregenz (burimi e përmend B edhe për qeverinë e landit Burgenland).
+1214|520 × 110, pa fushë shteti, pa lidhje me vendin. Vetëm shkronja që duken njësoj në alfabetin latin dhe cirilik: A E O J K M T.
+1215|520 × 110, shkronjat dhe korniza në të kuqe rubini (RAL 3003). Formati shifër-tri shkronja-tri shifra.
+1216|Përmasat para 300 × 80, prapa 500 × 110 ose 300 × 160 (Wikipedia/VTS). Shkronjat: D-DIN si përafrim me shkronjat zvicerane të targave. Më së shumti 6 shifra; vlerat maksimale të kantoneve nuk janë të dokumentuara një nga një. Korniza dhe lartësitë e shkronjave janë nxjerrë nga foto referuese.
+1217|520 × 110. Karakteri i dytë = shkronja e kraj-it, pastaj shifër ose shkronjë, hapësirë, katër shifra.
+1218|FE-Mittelschrift (GL-Nummernschild, falas), te kombinimet tepër të gjata Engschrift si në FZV. Ngjitëset janë vizatuar thjesht. Fusha euro 44 mm mbi lartësinë e brendshme (burimi jep 45 × 88 mm, paraqitja sipas fotove referuese).
+1219|500 × 110, numër për gjithë shtetin: katër shifra dhe tri bashkëtingëllore (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, numër për gjithë shtetin (pa lidhje me vendin). Fusha djathtas: numri i departamentit zgjidhet lirisht. Shkronjat pa I, O, U; SS dhe WW nuk jepen.
+1221|Para e bardhë, prapa e verdhë, lartësia e karaktereve 79 mm, hapësira mes grupeve 33 mm. Shkronjat e detyrueshme (Charles Wright 2001) nuk janë falas: D-DIN Bold si përafrim. Kodi i zonës: shkronja e parë sipas zonave të DVLA (pa I, Q, Z), e dyta pa I, Q, Z (jo çdo kombinim jepet në të vërtetë). Formati i Irlandës së Veriut ende mungon.
+1222|520 × 110. Vetëm Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (duken njësoj si A B E Z H I K M N O P T Y X).
+1223|520 × 110. Stema kroate mes kodit të qytetit dhe shifrave. Q, W, X, Y nuk përdoren.
+1224|Prapa 520 × 110, para 360 × 110. Fusha djathtas (viti/provinca) është vullnetare. Shkronjat pa I, O, Q, U.
+1225|Shkronja të bardha në të zezë, rrezja e këndeve 1 cm, stemë e vogël shtetërore (e ndarë ar/kuq, me kontur të zi) mes FL dhe numrit. Shkronjat si në Zvicër: D-DIN si përafrim. Deri në 5 shifra.
+1226|520 × 110, vijë kornize me rreze këndi 12. Fusha e kuqe: kodi i rajonit dhe dy shkronjat e fundit në cirilik. Shkronjat pa Q, W, X, Y.
+1227|Shkronjat e kenteken-it nuk janë falas: D-DIN Bold si përafrim. Ndarja e rreshtave në targën 340 × 210 nuk është e dokumentuar (supozim: grupet 1–2 lart, grupi 3 poshtë).
+1228|520 × 110. Kodet e rretheve me dy shkronja: 5 shifra, 4 shifra + shkronjë ose 3 shifra + 2 shkronja; me tri shkronja: shkronjë + 3 shifra ose 2 shifra + 2 shkronja. Pa Q; B, D, I, O, Z nuk janë në seri.
+1229|520 × 110 (infobox; në tekst 520,5 × 112,9). Mes kodit të vendit dhe shifrave kryqi serb në mburojë, poshtë tij kodi i vendit në cirilik. Që nga 2017 pa Ć Č Š Ž Đ W Y në seri.
+1230|520 × 110, shirit blu TR pa yjet e BE-së. Shkronjat nuk janë të përcaktuara: D-DIN Bold si përafrim. Shkronjat pa Ç Ğ İ Ö Ş Ü Q W X; pas kodit të provincës më së shumti 6 karaktere.
+1231|520 × 110, e bardhë reflektuese, kornizë e zezë 4 mm, shkronja të zeza. Kodi i rajonit, stema, tri shifra (nga 101), vizë, dy shkronja A–Q.
+1232|Rivalët
+1233|Mblidh respekt në xhiro të zakonshme dhe kryej detyrën e rivalit të radhës – pastaj ai të sfidon. Në garë nget një makinë të huazuar origjinale, pa tuning.
+1234|Vendi {place}
+1235|“{text}”
+1236|Makina e huazuar
+1237|I MUNDUR
+1238|Respekti yt
+1239|rivali tjetër te {n}
+1240|{count, plural, one {{n} monedhë} other {{n} monedha}}
+1241|{n} XP në Pass
+1242|{n} respekt
+1243|Titulli “{title}”
+1244|Bojë + sticker
+1245|Revansh
+1246|Revansh · shpërblimi gati
+1247|Sfido
+1248|Distanca
+1249|Ende kyçur – plotëso të dyja:
+1250|Respekt {n} / {goal}
+1251|Nisu – rivali shfaqet në xhiron tënde të ardhshme.
+1252|Sfidë · vendi {place}
+1253|Revansh · vendi {place}
+1254|Fitove garën kundër vendit {place}
+1255|Humbe garën kundër vendit {place}
+1256|Përplasje – humbe kundër vendit {place}
+1257|Të ndaloi policia – humbe kundër vendit {place}
+1258|VS
+1259|Makina jote e huazuar: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} kf · 0–100 në {time} s · {speed} km/h · origjinale, pa tuning
+1261|Distanca: <b>{distance}</b>
+1262|Distanca: <b>{distance}</b> · pak më e vështirë se herën e parë
+1263|Nisemi
+1264|Makina po ngarkohet…
+1265|E fitove revanshin – shpërblimin e kësaj jave e ke marrë tashmë.
+1266|Boja “{paint}” për {car}
+1267|Të reja: titulli “{title}” · {paints} · stickeri “{sticker}”
+1268|Të reja: titulli “{title}” · {paints} · stickeri “{sticker}” · <b>{special}</b> në garazhin tënd
+1269|Rivali tjetër · vendi {place}
+1270|{ruf} respekt + {task}
+1271|I munde të 10 rivalët. Tani je numri 1.
+1272|Vetëm {n} s!
+1273|Përsëri
+1274|Respekt: +{n} (gjithsej {total})
+1275|Rivali {name}: {task}
+1276|Një rival po të pret – nisu!
+1277|Përplasje: {name}!
+1278|Policia po ju ndjek të dyve!
+1279|Faza 1: trafik i dendur
+1280|Faza 2: policia
+1281|Faza 3: stuhi
+1282|U ZBULUA NJË RIVAL
+1283|FITORE
+1284|{n} / {goal, plural, one {# xhiro e përfunduar në Klasik} other {# xhiro të përfunduara në Klasik}}
+1285|{goal, plural, one {# xhiro e përfunduar në Klasik} other {# xhiro të përfunduara në Klasik}}
+1286|{n} / {goal} km në korsinë e emergjencës
+1287|{goal} km në korsinë e emergjencës
+1288|{n} / {goal} × Slallom
+1289|{goal}× Slallom
+1290|{n} / {goal} × Iu shmange të paduruarit
+1291|{goal}× Iu shmange të paduruarit
+1292|{n} / {goal} × Slipstream
+1293|{goal}× Slipstream
+1294|{n} / {goal} × Dy korsi njëherësh
+1295|{goal}× Dy korsi njëherësh
+1296|{n} / {goal} × I ike policisë
+1297|{goal}× I ike policisë
+1298|{n} / {goal} × Për një fije
+1299|{goal}× Për një fije
+1300|{n} / {goal} × E rimore kontrollin

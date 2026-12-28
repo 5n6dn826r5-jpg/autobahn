@@ -1,0 +1,260 @@
+521|Velgen
+522|Tint
+523|Underglow
+524|Geen
+525|Licht
+526|Medium
+527|Limo
+528|Uit
+529|Standaard
+530|Dubbele retrohoorn
+531|Fabriekssirene
+532|Italiaanse fanfare
+533|Scheepshoorn
+534|Blauw
+535|Rood
+536|Groen
+537|Geel
+538|Oranje
+539|Violet
+540|Paars
+541|Wit
+542|Zwart
+543|Zilver
+544|Goud
+545|Brons
+546|Chroom
+547|Roze
+548|Cyaan
+549|Magenta
+550|Turquoise
+551|Babyblauw
+552|Petrolblauw
+553|Snelwegblauw
+554|Poolwit
+555|Nardogrijs
+556|Neonblauw
+557|IJsblauw
+558|Gifgroen
+559|Goudgeel
+560|Neonrood
+561|Electric Blue
+562|Lime Green
+563|Neonroze
+564|Zuiver wit
+565|Warm wit
+566|Racing Red
+567|Taal kiezen
+568|Taal zoeken
+569|Zoekveld wissen
+570|Taal van apparaat gebruiken
+571|Huidig
+572|Past bij je apparaat
+573|Alle talen
+574|Geen passende taal gevonden.
+575|Voorbeeld
+576|Nog een ritje?
+577|Toepassen
+578|Deze taal moet eerst worden geladen, maar daarvoor is er nu geen verbinding. Het blijft bij {name}.
+579|{wanted} kon zonder verbinding niet worden geladen. Tot die tijd staat het spel op {name}.
+580|Taal gewijzigd
+581|Ongedaan maken: terug naar {name}
+582|Taal
+583|Taal wijzigen
+584|Taal: {name}. Taal kiezen
+585|Engels
+586|Duits
+587|Duits (Zwitserland)
+588|Zwitserduits (Aargau)
+589|Frans
+590|Italiaans
+591|Spaans (Spanje)
+592|Spaans (Latijns-Amerika)
+593|Portugees (Brazilië)
+594|Portugees (Portugal)
+595|Nederlands
+596|Pools
+597|Turks
+598|Russisch
+599|Oekraïens
+600|Arabisch
+601|Japans
+602|Koreaans
+603|Chinees (vereenvoudigd)
+604|Chinees (traditioneel)
+605|Indonesisch
+606|Thai
+607|Vietnamees
+608|Hindi
+609|Maleis
+610|Zweeds
+611|Deens
+612|Noors
+613|Fins
+614|Tsjechisch
+615|Roemeens
+616|Grieks
+617|Hongaars
+618|Albanees
+619|Kroatisch
+620|Servisch (Latijns schrift)
+621|Nieuwe modus: Tijdrit
+622|5 km tegen de klok: je start met {start} s en elk van de vier poorten geeft er {bonus} s bij. Rijd alleen, tegen je besttijd of tegen de gedeelde rit van een vriend.
+623|Vijf routes
+624|Naast de Autobahn rijd je nu ook over de Alpenpas, door Tokyo Bay, over de Duinenring en door Red Canyon.
+625|105 prestaties
+626|21 series met elk vijf levels. Op level V krijg je een profieltitel. Eerdere ritten tellen mee.
+627|Slipstream en wegwerkzaamheden
+628|Blijf {min} tot {max} m achter een auto tot de blauwe meter vol is en wijk dan uit naar een vrije baan: even tot {plus} km/h sneller. Wegwerkzaamheden worden {distance} van tevoren aangekondigd.
+629|Naar de tijdrit
+630|Route kiezen
+631|Prestaties bekijken
+632|Opdrachten
+633|Opdrachten, beloning beschikbaar
+634|Vandaag
+635|Vandaag
+636|Deze week
+637|Dag {n}
+638|Week {n}
+639|Ophalen
+640|Opgehaald
+641|Telt mee in Klassiek, Spookrijder en 1v1, niet in Tijdrit en niet tegen rivalen.
+642|{count, plural, one {Nog # dag} other {Nog # dagen}}
+643|{count, plural, one {Nog # uur} other {Nog # uur}}
+644|Eindigt bijna
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Rijd in totaal {km} km
+649|Rijd deze week {km} km
+650|Rijd {km} km in één rit
+651|Rijd {km} km in de modus Spookrijder
+652|{count, plural, one {Rijd # keer krap of rakelings langs} other {Rijd # keer krap of rakelings langs}}
+653|{count, plural, one {Rijd # keer rakelings langs} other {Rijd # keer rakelings langs}}
+654|{count, plural, one {Passeer # afrit} other {Passeer # afritten}}
+655|{count, plural, one {Haal # keer de multiplier ×5} other {Haal # keer de multiplier ×5}}
+656|{count, plural, one {Voltooi # rit van minstens {km} km} other {Voltooi # ritten van minstens {km} km}}
+657|Opdracht
+658|Beloning alsnog bijgeschreven
+659|{coins, plural, one {Klaar, maar niet opgehaald ({days}): {tasks}. De # munt is al bijgeschreven.} other {Klaar, maar niet opgehaald ({days}): {tasks}. De # munten zijn al bijgeschreven.}}
+660|{task} (+{coins})
+661|Naar de opdrachten
+662|{count, plural, one {munt} other {munten}}
+663|{count, plural, one {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# munt} other {+# munten}}
+665|{coins, plural, one {+# munt · +{nitro} nitro} other {+# munten · +{nitro} nitro}}
+666|Nieuwe dag – lijst bijgewerkt
+667|Dagbeloning
+668|7 dagen
+669|Dag {from} t/m {to}
+670|Dag {n} ophalen
+671|Vandaag opgehaald
+672|Morgen
+673|Morgen gaat het verder
+674|{count, plural, one {Morgen over # uur} other {Morgen over # uur}}
+675|Straks gaat het verder
+676|Terug naar opdrachten
+677|Je reeks
+678|{count, plural, one {# dag} other {# dagen}}
+679|{count, plural, one {# dag op rij} other {# dagen op rij}}
+680|Start je reeks
+681|Haal elke dag op en houd je reeks vast.
+682|+{percent}% op je munten
+683|Reeksbonus +{percent}%
+684|Mis je een dag, dan begint je reeks opnieuw.
+685|Volgend hoogtepunt
+686|{coins, plural, one {# munt + {nitro} nitro} other {# munten + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Dag {n}, opgehaald
+689|Dag {n}, vandaag
+690|DAG {n}
+691|BINNEN
+692|Dag {n} van 7
+693|Tot middernacht op te halen bij “Opdrachten”.
+694|Je saldo is bijgewerkt.
+695|Beloning ontvangen
+696|Nu ophalen
+697|Krap ingehaald
+698|Rakelings
+699|Dubbele baanwissel
+700|Slalom
+701|Door het gat
+702|Colonne
+703|Truckduel ingehaald
+704|Op het nippertje
+705|Slipstream
+706|Rechts ingehaald
+707|Wegwerk doorstaan
+708|Reddingsstrook gevormd
+709|Wakker gebleven
+710|Afrit
+711|Afrit vol adrenaline
+712|Combomeester
+713|Bumperklever ontweken
+714|Politie afgeschud
+715|Politie gecrasht
+716|Politie te slim af
+717|Geflitst
+718|Controle hersteld
+719|{action} {count}×
+720|Nitro
+721|Politie
+722|Boost
+723|Instellen
+724|Stap {step} van {total}
+725|Profiel
+726|Kenteken
+727|Rijderskaart
+728|WELKOM BIJ<br><span>HIGHWAY OVERDOSE</span>
+729|Maak je rijdersprofiel aan. Dat duurt nog geen minuut.
+730|Rijdersnaam
+731|3 tot 16 tekens
+732|Je auto
+733|Je eerste auto
+734|Staat al in je garage
+735|JOUW KENTEKEN
+736|Het eerste is gratis. Later wijzigen kost munten.
+737|Je kentekens tot nu toe – welk wordt jouw persoonlijke?
+738|Profiel
+739|Profiel, {cars}
+740|Elk kenteken bestaat maar één keer.
+741|JOUW RIJDERSKAART
+742|Klopt alles? Je kunt hem later wijzigen in je profiel.
+743|Wijzigen
+744|Wegrijden
+745|WELKOM, {name}
+746|JE REIS BEGINT NU.
+747|Overslaan
+748|Je rijderskaart
+749|DRIVER CARD
+750|DRIVER ID
+751|Rijder
+752|Je kenteken
+753|<i>LID SINDS</i>{date}
+754|<i>GEREDEN AFSTAND</i>{n} KM
+755|Profielfoto
+756|Profielfoto kiezen
+757|Foto uit galerij kiezen
+758|Je eigen foto’s blijven privé op dit apparaat.
+759|Initialen gebruiken
+760|Uitsnede kiezen
+761|Zoom
+762|Toepassen
+763|Dat is geen afbeeldingsbestand.
+764|De afbeelding is te groot (maximaal 25 MB).
+765|De afbeelding is te klein.
+766|Deze browser kan geen HEIC openen. Kies een JPG.
+767|De afbeelding kon niet worden gelezen.
+768|Zwarte racehelm
+769|Witte racehelm
+770|Rode racehelm
+771|Gouden racehelm
+772|Coureur
+773|Turbolader
+774|Toerenteller
+775|Sportwagen voorkant
+776|Sportwagen achterkant
+777|Finishvlag
+778|Snelweg bij nacht
+779|De naam bevat onzichtbare besturingstekens.
+780|Voer een spelersnaam in.

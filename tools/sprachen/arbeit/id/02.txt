@@ -1,0 +1,260 @@
+260|DIAMOND
+261|BANNER
+262|BINGKAI PROFIL
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, other {+#<small> koin</small>}}
+266|{count, plural, other {+#<small> diamond</small>}}
+267|KOIN DITERIMA
+268|DIAMOND DITERIMA
+269|{count, plural, other {+ {n} <small> koin</small>}}
+270|{count, plural, other {+ {n} <small> diamond</small>}}
+271|{count, plural, other {SALDO {n} koin}}
+272|{count, plural, other {SALDO {n} diamond}}
+273|Tenaga
+274|Top speed
+275|Geser untuk memutar
+276|KIRIMAN SELESAI
+277|{count, plural, other {+ # KOIN}}
+278|{count, plural, other {+ # DIAMOND}}
+279|Jalan sekarang
+280|Ke garasi
+281|{kind} · <span>{rarity}</span>
+282|Kendaraan
+283|Cat
+284|Gelar
+285|Bingkai profil
+286|Banner
+287|Lencana
+288|Hadiah
+289|Biasa
+290|Langka
+291|Epik
+292|Legendaris
+293|Lihat di garasi
+294|Lihat di profil
+295|Selesai
+296|Lewati semua
+297|Buat dulu profil driver dengan nama.
+298|Ada beberapa pemain dengan nama ini – pakai ID driver.
+299|Pemain tidak ditemukan.
+300|Itu kamu sendiri.
+301|Sudah berteman atau permintaan masih menunggu.
+302|Terlalu banyak permintaan yang menunggu.
+303|Hanya teman yang bisa diundang.
+304|Undangan sudah kedaluwarsa.
+305|Profil online kamu belum masuk di perangkat ini.
+306|Waktu terbaik di server berbeda – catat waktunya sekali lagi, lalu bagikan.
+307|Rekaman rusak atau terlalu besar.
+308|Sedang tidak tersedia. Coba lagi nanti.
+309|Sedang tidak ada koneksi – coba lagi.
+310|Gagal.
+311|Coba lagi
+312|Mengirim …
+313|Yakin?
+314|Selesai
+315|Mobil
+316|1v1
+317|1v1 lawan teman
+318|{rounds, plural, other {# ronde}} · kalian berdua jalan bersamaan dengan lalu lintas yang sama · yang crash duluan kalah di ronde itu · tanpa polisi dan hilang kendali
+319|ID driver kamu
+320|Salin
+321|Disalin ✓
+322|Nama pemain atau ID driver
+323|Tambah
+324|Masukkan nama pemain atau ID driver.
+325|Kamu memblokir pemain ini.
+326|Sekarang kalian berteman!
+327|Permintaan terkirim.
+328|Teman
+329|– ketuk untuk mengundang
+330|Belum ada teman – tambahkan lewat nama atau ID driver.
+331|{count, plural, other {# kemenangan 1v1}}
+332|Blokir
+333|Blokir {name}
+334|Hapus {name}
+335|Diblokir
+336|diblokir
+337|Pemain diblokir.
+338|Teman ditambahkan.
+339|Teman dihapus. Ghost yang dibagikan tidak terlihat lagi oleh kalian berdua.
+340|Permintaan
+341|Terkirim
+342|Diterima tgl {date}
+343|Dikirim tgl {date}
+344|Terima
+345|Tolak
+346|menunggu jawaban
+347|Tarik kembali
+348|Tarik permintaan ke {name}
+349|Permintaan ditarik.
+350|Permintaan ditolak.
+351|Permintaan ini sudah tidak ada.
+352|Bandingkan
+353|Bandingkan dengan {name}
+354|Perbandingan
+355|Kamu vs {name}
+356|Kamu
+357|Selisih
+358|Mobil favorit
+359|Rekor per mode
+360|Adu waktu per rute
+361|Waktu hanya dihitung kalau versi rute, kendaraan, dan aturannya sama. Tanda strip artinya belum ada waktu yang dikirim.
+362|Tidak bisa dibandingkan.
+363|Ghost
+364|Ghost
+365|Lihat ghost {name} di {world}
+366|Perjalanan dibagikan oleh
+367|Mobil pinjaman
+368|Mobil seragam, standar, sama untuk berdua
+369|Waktu
+370|{delta} dari waktu terbaikmu
+371|Kamu belum punya waktu terbaik di sini
+372|Dunia
+373|Rute
+374|{count, plural, other {# gate}}, finis di {km} km
+375|Aturan
+376|Waktu awal {start} dtk, tiap gate +{bonus} dtk
+377|Lalu lintas awal sama untuk berdua dan bereaksi pada cara menyetirmu. Tanpa nitro, revive, dan ekstra. Ghost tidak bisa menabrakmu.
+378|Mulai Adu waktu
+379|Adu waktu dibagikan
+380|– hanya terlihat oleh teman pilihanmu
+381|{time} · ke {count, plural, other {# teman}}
+382|Tarik kembali
+383|Hapus?
+384|Ghost dihapus. Tidak ada lagi yang bisa memuatnya.
+385|Bagikan ghost
+386|Kamu belum punya teman. Tambahkan dulu lewat nama atau ID driver.
+387|Buka daftar teman
+388|Teman yang dipilih bisa menantang perjalananmu. Mereka hanya melihat waktu dan jalur mengemudimu. Kamu bisa menarik izin ini kapan saja; teman yang tidak dipilih kehilangan akses.
+389|Kirim
+390|Waktu tidak diterima.
+391|Gagal membagikan.
+392|{count, plural, other {Dibagikan ke # teman.}}
+393|Izin untuk semua teman sudah ditarik.
+394|Undang ke 1v1
+395|Undang {name}
+396|Undangan gagal.
+397|Menunggu {name} …
+398|Undangan terkirim. {name} harus menerima – permintaan berlaku 2 menit.
+399|Tanding ulang diminta. {name} harus menerima – permintaan berlaku 2 menit.
+400|Tidak ada jawaban – undangan kedaluwarsa.
+401|{name} menolak.
+402|Undangan kedaluwarsa
+403|Undangan dari {name} sudah tidak berlaku.
+404|{name} menantangmu
+405|Undangan terbuka begitu kamu selesai di sini.
+406|{name} menantangmu!
+407|{name} mau tanding ulang!
+408|1v1 · {rounds, plural, other {# ronde}}
+409|Terima
+410|Tolak
+411|Undangan sudah tidak berlaku.
+412|Menghubungkan ke {name} …
+413|Sebentar lagi mulai.
+414|Ronde {round} dari {total}
+415|GAS!
+416|Menang ronde!
+417|Kalah ronde
+418|Ronde berikutnya segera mulai …
+419|Match selesai
+420|Kamu memenangkan match!
+421|{name} menang
+422|Total kemenangan 1v1: {count}
+423|Tanding ulang?
+424|Minta tanding ulang
+425|Tidak, cukup
+426|Tanding ulang gagal – undang lewat daftar teman.
+427|Match dibatalkan
+428|Match dibatalkan.
+429|Koneksi terputus – match dibatalkan, tidak dihitung.
+430|Tidak bisa terhubung – match dibatalkan, tidak dihitung.
+431|{name} tidak bergabung – match dibatalkan.
+432|{name} keluar dari match – tidak dihitung.
+433|{name} memakai versi game lain. Kalian berdua muat ulang gamenya, lalu match bisa jalan.
+434|{distance} m · {score} poin
+435|Semua mobil
+436|Semua
+437|Dimiliki
+438|Belum dimiliki
+439|Tampilan tunggal 3D
+440|Kotak
+441|Daftar
+442|Urutkan
+443|Balik urutan
+444|Urutan terbuka
+445|Harga
+446|Tenaga (PS)
+447|Top speed
+448|Nama
+449|Kategori
+450|Semua kategori
+451|Mobil dijual
+452|Siap dibeli
+454|Tugas khusus
+455|Merek
+456|Semua merek
+457|Mobil atau merek
+458|Cari mobil atau merek
+459|Filter
+460|Filter dan urutan
+461|{count, plural, other {Filter dan urutan, # aktif}}
+462|Favorit
+463|“{text}”
+464|Reset
+465|{count, plural, other {# mobil}}
+466|{count, plural, other {# mobil}} · {filter}
+467|Reset filter
+468|Kamu sudah punya semua kendaraan yang tersedia.
+469|Pindah ke “{tab}” untuk melihatnya.
+470|Tampilkan semua mobil
+471|Favorit selalu mobil milikmu sendiri.
+472|Mobil yang masih kamu incar bisa ditandai dengan bintang sebagai mobil impian.
+473|Kamu belum punya favorit.
+474|Ketuk hati di mobil milikmu, lalu mobil itu muncul di sini dan paling depan di garasi.
+475|Mobil yang bisa dibeli belum jadi milikmu.
+476|Pindah ke “{tab}”.
+477|Lihat yang belum dimiliki
+478|Sekarang tidak ada mobil yang bisa dibeli.
+479|Terus jalan: kilometer membuka mobil baru, koin untuk membelinya.
+480|Mobil tidak ditemukan.
+481|{filter} – di “{tab}”
+482|Dipilih
+483|Mulai {distance}
+484|Pass tier {tier}
+485|Segera hadir
+486|Tugas khusus
+487|Favorit
+488|Mobil impian
+489|{n} PS
+490|Jarak
+491|Nyaris kena
+492|Setipis rambut
+493|Lewat celah
+494|Slalom
+495|Kombo manuver
+496|Manuver nitro
+497|Pintu keluar
+498|Lawan arah 5 km
+499|Kendali pulih
+500|Selesaikan 100 perjalanan, masing-masing minimal 1 km
+501|perjalanan
+502|Lewati 9 pintu keluar dalam satu perjalanan
+503|pintu keluar
+504|Tempuh total 100 km dengan mobil yang sama
+505|500 kali Nyaris kena atau Setipis rambut
+506|manuver
+507|Tempuh 25 km dalam satu perjalanan
+508|Kumpulkan total {points} poin dari semua perjalanan
+509|poin
+510|Kalahkan OVERDOSE di mode Rival (tidak bisa dibeli)
+511|menang
+512|Bertahan lima menit dalam satu perjalanan di mode Lawan arah
+513|detik
+514|Terapkan
+515|Diterapkan
+516|Beli
+517|Saturasi
+518|Kecerahan
+519|Roda warna: rona dan saturasi
+520|Cat

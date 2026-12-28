@@ -1,0 +1,260 @@
+521|Jantlar
+522|Cam filmi
+523|Alt neon
+524|Yok
+525|Açık
+526|Orta
+527|Limuzin
+528|Kapalı
+529|Standart
+530|Retro çift korna
+531|Fabrika sireni
+532|İtalyan fanfarı
+533|Gemi düdüğü
+534|Mavi
+535|Kırmızı
+536|Yeşil
+537|Sarı
+538|Turuncu
+539|Menekşe
+540|Mor
+541|Beyaz
+542|Siyah
+543|Gümüş
+544|Altın
+545|Bronz
+546|Krom
+547|Pembe
+548|Camgöbeği
+549|Macenta
+550|Turkuaz
+551|Bebek mavisi
+552|Petrol mavisi
+553|Otoban mavisi
+554|Kutup beyazı
+555|Nardo gri
+556|Neon mavi
+557|Buz mavisi
+558|Zehir yeşili
+559|Altın sarısı
+560|Neon kırmızı
+561|Elektrik mavisi
+562|Limon yeşili
+563|Neon pembe
+564|Saf beyaz
+565|Sıcak beyaz
+566|Racing Red
+567|Dil seç
+568|Dil ara
+569|Aramayı temizle
+570|Cihaz dilini kullan
+571|Şu anki
+572|Cihazına uygun
+573|Tüm diller
+574|Uygun dil bulunamadı.
+575|Önizleme
+576|Bir sürüş daha?
+577|Uygula
+578|Bu dilin önce yüklenmesi gerekiyor ama şu anda bağlantı yok. Oyun dili değişmiyor: {name}.
+579|Bağlantı olmadığı için şu dil yüklenemedi: {wanted}. O zamana kadar oyunun dili: {name}.
+580|Dil değiştirildi
+581|Geri al: {name} diline dön
+582|Dil
+583|Dili değiştir
+584|Dil: {name}. Dil seç
+585|İngilizce
+586|Almanca
+587|Almanca (İsviçre)
+588|İsviçre Almancası (Aargau)
+589|Fransızca
+590|İtalyanca
+591|İspanyolca (İspanya)
+592|İspanyolca (Latin Amerika)
+593|Portekizce (Brezilya)
+594|Portekizce (Portekiz)
+595|Felemenkçe
+596|Lehçe
+597|Türkçe
+598|Rusça
+599|Ukraynaca
+600|Arapça
+601|Japonca
+602|Korece
+603|Çince (Basitleştirilmiş)
+604|Çince (Geleneksel)
+605|Endonezce
+606|Tayca
+607|Vietnamca
+608|Hintçe
+609|Malayca
+610|İsveççe
+611|Danca
+612|Norveççe
+613|Fince
+614|Çekçe
+615|Rumence
+616|Yunanca
+617|Macarca
+618|Arnavutça
+619|Hırvatça
+620|Sırpça (Latin alfabesi)
+621|Yeni mod: Zamana karşı
+622|Saate karşı 5 km: {start} sn ile başlarsın, dört kapının her biri {bonus} sn kazandırır. Tek başına, kendi en iyi sürene karşı veya bir arkadaşının paylaştığı sürüşe karşı sür.
+623|Beş parkur
+624|Artık Otoban'ın yanı sıra Alp Geçidi'nde, Tokyo Bay'de, Kumul Halkası'nda ve Red Canyon'da da sürebilirsin.
+625|105 başarım
+626|Her biri beş kademeli 21 seri. Kademe V'te profil unvanı var. Önceki sürüşlerin de sayılır.
+627|Hava koridoru ve yol çalışmaları
+628|Mavi gösterge dolana kadar bir aracın {min} ile {max} m arkasında kal, sonra boş bir şeride çık: Kısa süreliğine {plus} km/sa'e kadar daha hızlı gidersin. Yol çalışmaları {distance} önceden haber verilir.
+629|Zamana karşı moduna git
+630|Parkur seç
+631|Başarımları gör
+632|Görevler
+633|Görevler, alınabilir ödül var
+634|Bugün
+635|Bugün
+636|Bu hafta
+637|{n}. gün
+638|{n}. hafta
+639|Al
+640|Alındı
+641|Klasik, Ters yön ve 1v1 modlarında sayılır; Zamana karşı modunda ve rakiplere karşı sayılmaz.
+642|{count, plural, one {# gün kaldı} other {# gün kaldı}}
+643|{count, plural, one {# sa kaldı} other {# sa kaldı}}
+644|Yakında bitiyor
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Toplam {km} km sür
+649|Bu hafta {km} km sür
+650|Tek bir sürüşte {km} km git
+651|Ters yön modunda {km} km sür
+652|{count, plural, one {# kıl payı veya milimetrik geçiş yap} other {# kıl payı veya milimetrik geçiş yap}}
+653|{count, plural, one {# milimetrik geçiş yap} other {# milimetrik geçiş yap}}
+654|{count, plural, one {# çıkış geç} other {# çıkış geç}}
+655|{count, plural, one {# kez ×5 çarpana ulaş} other {# kez ×5 çarpana ulaş}}
+656|{count, plural, one {En az {km} km'lik # sürüş yap} other {En az {km} km'lik # sürüş yap}}
+657|Görev
+658|Alınmayan görev ödülleri eklendi
+659|{coins, plural, one {Bitti ama alınmadı ({days}): {tasks}. # jeton hesabına eklendi bile.} other {Bitti ama alınmadı ({days}): {tasks}. # jeton hesabına eklendi bile.}}
+660|{task} (+{coins})
+661|Görevlere git
+662|{count, plural, one {jeton} other {jeton}}
+663|{count, plural, one {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# jeton} other {+# jeton}}
+665|{coins, plural, one {+# jeton · +{nitro} nitro} other {+# jeton · +{nitro} nitro}}
+666|Yeni gün – liste güncellendi
+667|Günlük ödül
+668|7 gün
+669|{from}–{to}. günler
+670|{n}. gün ödülünü al
+671|Bugün alındı
+672|Yarın
+673|Yarın devamı var
+674|{count, plural, one {Sonraki: # sa} other {Sonraki: # sa}}
+675|Sonraki çok yakında
+676|Görevlere geri dön
+677|Serin
+678|{count, plural, one {# gün} other {# gün}}
+679|{count, plural, one {# günlük seri} other {# günlük seri}}
+680|Serini başlat
+681|Her gün ödülünü al, serini koru.
+682|Jetonlarına +%{percent}
+683|Seri bonusu +%{percent}
+684|Bir gün kaçırırsan seri baştan başlar.
+685|Sıradaki büyük ödül
+686|{coins, plural, one {# jeton + {nitro} nitro} other {# jeton + {nitro} nitro}}
+687|{reward} · {bonus}
+688|{n}. gün, alındı
+689|{n}. gün, bugün
+690|{n}. GÜN
+691|GÜVENCEDE
+692|Gün {n}/7
+693|Gece yarısına kadar “Görevler” menüsünden alabilirsin.
+694|Bakiyen güncellendi.
+695|Ödül alındı
+696|Hemen al
+697|Kıl payı
+698|Milimetrik
+699|Çift şerit değişimi
+700|Slalom
+701|Aradan geçiş
+702|Konvoy
+703|Tır yarışı sollandı
+704|Son saniye
+705|Hava koridoru
+706|Sağdan sollama
+707|Yol çalışması geçildi
+708|Yaşam koridoru açıldı
+709|Uyanık kaldın
+710|Çıkış
+711|Adrenalinli çıkış
+712|Kombo ustası
+713|Magandadan kaçtın
+714|Polisi atlattın
+715|Polis kaza yaptı
+716|Polisi kandırdın
+717|Radara yakalandın
+718|Kontrol geri kazanıldı
+719|{action} {count}×
+720|Nitro
+721|Polis
+722|Boost
+723|Kurulum
+724|Adım {step}/{total}
+725|Profil
+726|Plaka
+727|Sürücü kartı
+728|<span>HIGHWAY OVERDOSE</span><br>DÜNYASINA HOŞ GELDİN
+729|Sürücü profilini oluştur. Bir dakika bile sürmez.
+730|Sürücü adı
+731|3 ile 16 karakter arası
+732|Aracın
+733|İlk aracın
+734|Garajında seni bekliyor
+735|PLAKAN
+736|İlki ücretsiz. Sonraki değişiklikler jeton ister.
+737|Şimdiye kadarki plakaların. Hangisi kişisel plakan olsun?
+738|Profil
+739|Profil, {cars}
+740|Her plakadan yalnızca bir tane vardır.
+741|SÜRÜCÜ KARTIN
+742|Her şey doğru mu? Daha sonra profilinden değiştirebilirsin.
+743|Değiştir
+744|Yola çık
+745|HOŞ GELDİN, {name}
+746|YOLCULUĞUN ŞİMDİ BAŞLIYOR.
+747|Atla
+748|Sürücü kartın
+749|DRIVER CARD
+750|DRIVER ID
+751|Sürücü
+752|Plakan
+753|<i>ÜYELİK TARİHİ</i>{date}
+754|<i>GİDİLEN MESAFE</i>{n} KM
+755|Profil resmi
+756|Profil resmi seç
+757|Galeriden resim seç
+758|Kendi resimlerin bu cihazda gizli kalır.
+759|Baş harfleri kullan
+760|Resmi kırp
+761|Yakınlaştırma
+762|Uygula
+763|Bu bir resim dosyası değil.
+764|Resim çok büyük (en fazla 25 MB).
+765|Resim çok küçük.
+766|Bu tarayıcı HEIC açamıyor. JPG olarak seç.
+767|Resim okunamadı.
+768|Siyah yarış kaskı
+769|Beyaz yarış kaskı
+770|Kırmızı yarış kaskı
+771|Altın renkli yarış kaskı
+772|Yarış pilotu
+773|Turboşarj
+774|Devir saati
+775|Spor araba, önden
+776|Spor araba, arkadan
+777|Damalı bayrak
+778|Gece otoban
+779|İsimde görünmez kontrol karakterleri var.
+780|Bir oyuncu adı gir.

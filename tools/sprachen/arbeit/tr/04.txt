@@ -1,0 +1,260 @@
+781|Yalnızca tek boşluk kullan.
+782|Harf, rakam, boşluk, _ . ve - kullanılabilir.
+783|En az 3 karakter.
+784|En fazla 16 karakter.
+785|İsimde en az bir harf veya rakam olmalı.
+786|Bu isim kullanılamaz. Başka bir isim seç.
+787|Bu isim oyun için ayrılmış.
+788|Kaydediliyor…
+789|Fiyat değişti. Yeni tutarı kontrol et.
+790|Bu plaka değişikliği için {count, plural, one {# jeton} other {# jeton}} gerekiyor.
+791|Yeni fiyatlar var. Oyunu yeniden yükle.
+792|Hiçbir ücret alınmadı.
+793|Kaydedilemedi. Hiçbir ücret alınmadı.
+794|Highway Overdose'u indir
+795|Oyunu ana ekranına ekle. Böylece gerçek bir uygulama gibi açılır: tam ekran, sesli ve internet olmadan da.
+796|Sürüm {date} {time}
+797|Bağlantıyı kopyala
+798|Bağlantı kopyalandı ✓
+799|Yine de burada, tarayıcıda oyna
+800|Highway Overdose telefon için yapıldı. Bu bağlantıyı iPhone'unda veya Android telefonunda aç ve oyunu ana ekranına ekle.
+801|Tamamdır!
+802|Highway Overdose artık ana ekranında. Oynamak için oradan aç.
+803|Aşağıda <b>•••</b> veya <b>Paylaş</b> simgesine dokun
+804|<b>Paylaş</b>'ı, ardından <b>Ana Ekrana Ekle</b>'yi seç (aşağı kaydırman gerekebilir)
+805|Sağ üstte <b>Ekle</b>'ye dokun
+806|<b>Highway Overdose</b> oyununu ana ekrandan başlat
+807|<b>Bağlantıyı WhatsApp, Instagram vb. içinde mi açtın?</b> O zaman orada çalışmaz. Bağlantıyı kopyala ve <b>Safari</b>'de aç.
+808|Uygulamayı yükle
+809|Chrome'da sağ üstteki <b>⋮</b> simgesine dokun
+810|<b>Uygulamayı yükle</b> veya <b>Ana ekrana ekle</b> seçeneğini seç
+811|<b>Yükle</b> ile onayla
+812|<b>Highway Overdose</b> oyununu ana ekrandan başlat
+813|Instagram veya WhatsApp gibi bir uygulamanın içindesin. Önce bağlantıyı <b>Chrome</b>'da aç.
+814|Battle Pass
+815|Ödüller
+816|Görevler
+817|Boostlar
+818|Unvanlar
+819|{d} gün {h} sa
+820|{h} sa {m} dk
+821|{m} dk
+822|Sezon {n}
+823|Kalan: {time}
+824|Premium
+825|Ücretsiz
+826|Kademe {n}
+827|KADEME
+828|Kademe {n} – göster
+829|Kademe seç
+830|Kademe
+831|Maks. kademe
+832|Önceki kademeler
+833|Sonraki kademeler
+834|{reward} için <b>{xp} XP</b> kaldı
+835|Kilidi açmak için kademe {n} gerekiyor.
+836|Yeni ödül seni bekliyor
+837|Kademeleri atla
+838|Atla
+839|İlerleme
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|{xp} XP kaldı
+843|XP
+844|Büyük ödülü gör: {prize}
+845|Büyük ödül · Kademe {n}
+846|Al
+847|Zaten alındı
+848|{count, plural, one {# ödül alınabilir} other {# ödül alınabilir}}
+849|Oraya git
+850|alınmamış ödüller
+851|alındı
+852|al
+853|alınabilir
+854|Premium gerekli
+855|kilitli
+856|Kademe {n}, {track}, {reward}, {state}
+857|Kademe {n} · {track}
+858|Kademe {n} · {track} · şimdi alınabilir
+859|Kademe {n} ve üstü
+860|Premium · kademe {n} ve üstü
+861|Bonus sandığı
+862|Bonus sandığını gör
+863|Her {xp} XP için <b>{coins, plural, one {+# jeton} other {+# jeton}}</b>
+864|Her {xp} XP için <b>{coins, plural, one {+# jeton} other {+# jeton}}</b> · <b>{count, plural, one {# sandık} other {# sandık}} hazır</b>
+865|{count, plural, one {Bonus sandığını al} other {# bonus sandığını al}}
+866|{count, plural, one {Bonus sandığını al} other {# bonus sandığını al}} · +{coins}
+867|Kademe {n} tamam. Bundan sonra her {xp} XP için bir bonus sandığı kazanırsın.
+868|Kademe {n} sonrasında her {xp} XP için bir bonus sandığı var.
+869|Görevlere git
+870|{count, plural, one {+# jeton} other {+# jeton}}
+871|{a} + {b}
+872|+ {extra}
+873|Unvan
+874|Banner
+875|Çerçeve
+876|Korna
+877|Boya
+878|Sezon boyası
+879|Plaka
+880|Alt neon
+881|Start animasyonu
+882|Ekstra
+883|“{name}” unvanı
+884|“{name}” kornası
+885|“{name}” boyası
+886|“{name}” sezon boyası
+887|“{name}” plakası
+888|“{name}” alt neonu
+889|“{name}” start animasyonu
+890|Retro çift korna
+891|Fabrika sireni
+892|İtalyan fanfarı
+893|Gemi düdüğü
+894|Sedefli kutup beyazı
+895|Karbon siyahı
+896|Endüstriyel pas
+897|Bukalemun
+898|Krom Racing Red
+899|Neon parıltı
+900|Krom gümüş
+901|Midnight Run
+902|Siyah retro
+903|Krom çerçeve
+904|Sezon çerçevesi
+905|Nabız
+906|Renk geçişi
+907|Kor
+908|Polis çakarı
+909|Gece mavisi
+910|Beyaz-gümüş lastik dumanı
+911|Mor lastik dumanı
+912|Kırmızı lastik dumanı
+913|Egzoz alevleri
+914|Egzoz patlamaları
+915|Burnout
+916|Otoban canavarı
+917|Tünel faresi
+918|Polisin kâbusu
+919|Gece şahini
+920|Emniyet şeridi fatihi
+921|Highway Legend
+922|Modifiye tutkunu
+923|Gece vardiyası
+924|Asfaltın hâkimi
+925|XP boostu
+926|{count, plural, one {# sürüş} other {# sürüş}} boyunca 2× XP
+927|Jeton boostu
+928|{count, plural, one {# sürüş} other {# sürüş}} boyunca 2× jeton
+929|Polis gecikmesi
+930|Polis 3 yerine ancak 5 kıl payı geçişten sonra gelir ({count, plural, one {# sürüş} other {# sürüş}})
+931|Başlangıç çarpanı
+932|Tüm hareketler ×{factor} ({count, plural, one {# sürüş} other {# sürüş}})
+933|İkinci şans
+934|Kazadan sonra 1× devam et ({count, plural, one {# sürüş} other {# sürüş}})
+935|×{n}
+936|{count, plural, one {# sürüş} other {# sürüş}}
+937|{name} · {info}
+938|Aktif · {count, plural, one {# sürüş} other {# sürüş}} kaldı
+939|Aktif
+940|Aktif et
+941|Yine de aktif et
+942|Nerede var
+943|Bu sezon pass'te yok.
+944|{ready} hazır · {active} aktif
+945|Pass boostu · yolda topladığın kalp değil
+946|İkinci şans bir pass boostudur. Yolda topladığın kalbin bununla ilgisi yok.
+947|{count, plural, one {# sürüş} other {# sürüş}} sıralama dışı
+948|{count, plural, one {Bu boostla bir sonraki sürüş sıralamada sayılmaz.} other {Bu boostla sonraki # sürüşün hiçbiri sıralamada sayılmaz.}}
+949|Kullanımda
+950|Unvanı seç
+951|{count, plural, one {# unvan açıldı} other {# unvan açıldı}}
+952|Unvanın sürücü kartında görünür. İlkini pass'ten al.
+953|Unvanı çıkar
+954|Bu sezon
+955|Premium al
+956|Premium'a bak
+957|Premium: {price}
+958|Premium aktif
+959|Premium Pass
+960|Bu sezon için Premium ödüllerinin kilidi açıldı.
+961|Bu sezonun Premium ödüllerine eriş. Premium'u açmak kademe atlatmaz.
+962|Hediye kodu
+963|Premium şu anda kullanılamıyor.
+964|Tekrar dinle
+965|Garaja git
+966|Kademe {n} · artık garajında
+967|Alındı · {reward}
+968|Bonus sandığı · {count, plural, one {+# jeton} other {+# jeton}}
+969|Yeni günlük görev
+970|{boost} aktif edildi
+971|{title} kullanımda
+972|Unvan çıkarıldı
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP boostu ×2)
+975|Battle Pass: +{xp} XP (Çift XP katkısı: {bonus})
+976|Pass kademesi {n} tamam!
+977|Görev tamamlandı: {mission} (+{xp} XP)
+978|Tamamlandı
+979|Değiştir
+980|Günlük
+981|Haftalık
+982|Yeni görevlere kalan
+983|Haftalık görevler günlük görevlerden bağımsızdır.
+984|Bugünkü değiştirme hakkını kullandın.
+985|Günde bir bitmemiş görevi değiştirebilirsin.
+986|Görevi değiştir
+987|“{mission}” görevi yeni bir günlük görevle değiştirilsin mi? Bu görevdeki ilerlemen silinir. Günde bir değiştirme hakkın var.
+988|Görev artık mevcut değil
+989|{count} km sür
+990|{count} kez kıl payı geç
+991|Tek sürüşte {count} kez kıl payı geç
+992|{count} kez “Milimetrik” yap
+993|Tek sürüşte {count} kez “Milimetrik” yap
+994|Polisi {count} kez atlat
+995|Tek sürüşte polisi {count} kez atlat
+996|Tek sürüşte {count} km'den fazla git
+997|{count, plural, one {{min} km'den uzun # sürüş yap} other {{min} km'den uzun # sürüş yap}}
+998|×{count} çarpana ulaş
+999|{count, plural, one {×{min} çarpanla # sürüş} other {×{min} çarpanla # sürüş}}
+1000|{count, plural, one {# sürüşte} other {# sürüşte}} ×{min} çarpana ulaş
+1001|{count} kez nitro kullan
+1002|Kaza yapmadan aralıksız {count} km git
+1003|Tek sürüşte {count, plural, one {# çıkış} other {# çıkış}} geç
+1004|{count, plural, one {# sürüşte} other {# sürüşün her birinde}} {min, plural, one {# çıkış} other {# çıkış}} geç
+1005|{count, plural, one {# yol olayı} other {# yol olayı}} tamamla
+1006|{count} kez yaşam koridoru aç
+1007|{count, plural, one {# tünelden} other {# tünelden}} geç
+1008|{count} km/sa hıza ulaş
+1009|{count, plural, one {{min} km/sa üzerinde # sürüş} other {{min} km/sa üzerinde # sürüş}}
+1010|{count, plural, one {# sürüşte} other {# sürüşte}} {min} km/sa hıza ulaş
+1011|Tek sürüşte {count, plural, one {# puan} other {# puan}}
+1012|{count, plural, one {# puan} other {# puan}} topla
+1013|{count} kez hava koridoru kullan
+1014|{count, plural, one {# trafik magandasından} other {# trafik magandasından}} kaç
+1015|Ters yön modunda {count} km sür
+1016|1v1'de {count, plural, one {# maç} other {# maç}} oyna
+1017|1v1'de {count, plural, one {# maç} other {# maç}} kazan
+1018|{count} kez “Sağdan sollama” yap
+1019|{count, plural, one {# yol çalışmasını} other {# yol çalışmasını}} kazasız geç
+1020|{count} kez radara yakalan
+1021|{count, plural, one {# jeton} other {# jeton}} topla
+1022|Sürüşlerde {count, plural, one {# jeton} other {# jeton}} topla
+1023|{count, plural, one {# gün} other {# farklı günde}} sür
+1024|{count, plural, one {# günlük görev} other {# günlük görev}} tamamla
+1025|{count} kez fırtına atlat
+1026|{count, plural, one {# ağır nakliye aracını} other {# ağır nakliye aracını}} geç
+1027|{count, plural, one {# sürüş} other {# sürüş}} yap
+1028|{a} {b}
+1029|{info} Bir güncellemeyle geliyor.
+1030|{info}. Pass'teki “{tab}” sekmesinden aktif et.
+1031|{info}. Boostlu sürüşler sıralamada sayılmaz. Pass'teki “{tab}” sekmesinden aktif et.
+1032|{count, plural, one {# jeton hemen bakiyene eklenir.} other {# jeton hemen bakiyene eklenir.}}
+1033|Araç, modifiyesi ve görünümüyle birlikte doğrudan garajına gelir.
+1034|Sürücü kartında adının altında görünür. Pass'teki “{tab}” sekmesinden seç.
+1035|Sürücü kartının ve sıralamadaki satırının arka planı.
+1036|Profil resminin çerçevesi. Profilde ve sıralamada görünür.
+1037|Plakan için çerçeve, tüm araçlarında geçerli. Profilde “Plaka çerçevesi” altından seç.
+1038|Yeni alt neon modu. Modifiye → Görünüm → Ekstralar → Alt neon (araçta alt neon olmalı).
+1039|Çift şerit değişimi ve slalom manevralarında ve kontrol kaybında renkli lastik dumanı. Modifiye → Görünüm → Ekstralar → Duman.
+1040|Yola çıkarken tekerlekler kısa süre patinaj yapar, duman da seçtiğin renkte olur.

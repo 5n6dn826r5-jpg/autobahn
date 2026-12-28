@@ -1,0 +1,260 @@
+1562|A Premium Pass most nem kapható a boltban.
+1563|A vásárlást még nem sikerült megerősíteni. A következő indításkor újra ellenőrizzük.
+1564|Ez nem sikerült. Semmit sem vontunk le.
+1565|Gyémántok beváltása
+1566|Webshop
+1567|Áruház
+1568|Boost
+1569|Egy készlet minden autóhoz
+1570|{no}. szezon
+1571|Ingyen
+1572|Ingyen: {coins, plural, one {# érme} other {# érme}} + {nitro} nitró
+1573|Videó megnézése · ma még {left}×
+1574|Mára elfogyott – holnap újra
+1575|Dupla Battle Pass XP
+1576|Aktív a következő futamodra
+1577|A következő futamra · ma még {left}×
+1578|Napi szerencsekerék
+1579|Nyerj érmét, nitrót vagy XP-boostot
+1580|Ma már pörgettél – holnap újra
+1581|Megkaptad: +{coins, plural, one {# érme} other {# érme}} és {nitro} nitró.
+1582|A dupla Battle Pass XP aktív a következő futamodra.
+1583|Megy a videó…
+1584|Nincs elérhető videó, vagy megszakadt – nem járt érte semmi. Próbáld újra mindjárt.
+1585|Nincs elérhető videó, vagy megszakadt. Próbáld újra mindjárt.
+1586|Szerencsekerék
+1587|Pörgess naponta 1× – egy rövid videó után.
+1588|Ma már pörgettél – holnap újra.
+1589|Pörgetés · Videó
+1590|Pörög a kerék…
+1591|Nyereményed: <b>{prize}</b>
+1592|Nyereményed: <b>{prize}</b> – aktiváld a Battle Passban, a Boostok fülön.
+1593|XP-boost (3 futam)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Beváltás érmékre
+1597|Most nincsenek beváltási ajánlatok.
+1598|Válassz beváltást
+1599|{coins, plural, one {# érme} other {# érme}}, ára {diamonds, plural, one {# gyémánt} other {# gyémánt}}
+1600|{coins, plural, one {# érme} other {# érme}}, ára {diamonds, plural, one {# gyémánt} other {# gyémánt}} – nincs elég gyémántod
+1601|{percent}%-kal több érme gyémántonként
+1602|Az egyenlegeden lévő gyémántokkal fizetsz – nem valódi pénzzel, és nincs visszaváltás.
+1603|Az egyenlegedből fizetsz. Nincs visszaváltás.
+1604|{count, plural, one {# gyémánt} other {# gyémánt}} beváltása
+1605|{count, plural, one {# érme} other {# érme}} jóváírva.
+1606|Ezt kapod
+1607|Költség
+1608|Egyenleged
+1609|Gyémánt utána
+1610|Érme utána
+1611|Szezon
+1612|<b>Hiányzik {count, plural, one {#{open} gyémánt{close}} other {#{open} gyémánt{close}}}.</b>
+1613|A gyémántcsomagokhoz
+1614|Könyvelés…
+1615|Új előnézet kell
+1616|{count, plural, one {# gyémánt} other {# gyémánt}} elköltése
+1617|Most nincsenek gyémántcsomagok.
+1618|Csomagok
+1619|{name} gyémántcsomag, {count, plural, one {# gyémánt} other {# gyémánt}}, {price} – {status}
+1620|Az ár nem elérhető
+1621|Még nem elérhető
+1622|Nem elérhető
+1623|Vásárlás a webshopban
+1624|Vásárlás
+1625|Ár betöltése…
+1626|{name} csomag
+1627|{name} csomag · {unit} / 100 db
+1628|{name} csomag · legjobb egységár
+1629|{name} csomag · {unit} / 100 db · legjobb egységár
+1630|Vásárlás valódi pénzért a webshopban, a highwayoverdose.com oldalon. A gyémántok utána automatikusan megjelennek a játékban.
+1631|Vásárlás valódi pénzért az áruházadon keresztül. Az ott látható ár érvényes.
+1632|A gyémántok nem évülnek el, szezonváltáskor sem. Nincs kifizetés, nincs visszaváltás, nincs kereskedés a játékosok között.
+1633|Gyémántcsomag
+1634|Sofőr
+1635|Vendég
+1636|Teljes ár
+1637|Vásárlás valódi pénzért
+1638|Vásárlás valódi pénzért · {price}
+1639|A vásárlás a webshopban zajlik. Ott ugyanazzal a játékfiókkal jelentkezz be.
+1640|Az áruház megmutatja a végleges árat, és megerősítést kér tőled.
+1641|Webshop megnyitása
+1642|Tovább az áruházba
+1643|A webshop megnyílt. Vásárlás után a gyémántok itt jelennek meg.
+1644|{count, plural, one {# gyémánt} other {# gyémánt}} jóváírva.
+1645|Teszt mód
+1646|Valódi pénzt nem vonunk le.
+1647|Szintek átugrása
+1648|Gyémánttal · minimum {n}
+1649|Most nem fut szezon. Szinteket nem lehet venni.
+1650|Elérted az utolsó szintet.
+1651|A legvégéig
+1652|{count, plural, one {# szint} other {# szint}}
+1653|Szint: {from} → {to}
+1654|Szint: {from} → {to} · szintenként {percent}%-kal olcsóbb
+1655|Jelenlegi szinted: {level}, összesen {tiers} van. A szintek feloldják a jutalmakat, amelyeket a szokásos módon veszel át. Premium jutalmak csak a Premium Passhoz járnak – szintek vásárlása nem oldja fel azt.
+1656|Ezek a jutalmak válnak átvehetővé:
+1657|Ezek a jutalmak válnak átvehetővé (a Premium csak Premium Passzal):
+1658|Szint
+1659|Ingyen
+1660|Premium
+1661|Jelenlegi szint
+1662|Célszint
+1663|A szinten belüli haladásod megmarad. A sofőrszint és a ranglista nem változik.
+1664|Elért szint: {level}. Vedd át a jutalmaidat a Battle Passban.
+1665|Premium Pass
+1666|Már feloldva
+1667|Ez a szezon
+1668|Premium feloldása
+1669|Feloldja a szezon Premium jutalomsorát, a már elért szintekre is. Csak a jelenlegi szezonra érvényes.
+1670|Premium Pass feloldva. Vedd át a Premium jutalmaidat a Battle Passban.
+1671|„{name}” banner
+1672|Banner
+1673|„{name}” keret
+1674|Keret
+1675|Jutalom
+1676|{coins, plural, one {# érme} other {# érme}} megérkezett a boltból.
+1677|{tiers, plural, one {# Battle Pass-szint} other {# Battle Pass-szint}} megérkezett a boltból.
+1678|{coins, plural, one {# érme} other {# érme}} és {tiers, plural, one {# Battle Pass-szint} other {# Battle Pass-szint}} megérkezett a boltból.
+1679|Palackok választása
+1680|{count, plural, one {# palack} other {# palack}}
+1681|+{count, plural, one {# palack} other {# palack}}
+1682|{count, plural, one {# érme} other {# érme}} darabja
+1683|{count, plural, one {# palack} other {# palack}} nitró, ára {price, plural, one {# érme} other {# érme}}, darabja {each, plural, one {# érme} other {# érme}}
+1684|{percent}%-kal olcsóbb
+1685|Dupla pontok
+1686|{n}× pontok
+1687|Amíg a nitró aktív, a pontjaid duplán számítanak. A palackok minden autódhoz jók.
+1688|Amíg a nitró aktív, a pontjaid szorzója ×{n}. A palackok minden autódhoz jók.
+1689|Nitró vásárlása
+1690|Megveszem: {price}
+1691|+{count, plural, one {# nitrópalack} other {# nitrópalack}}
+1692|Nincs elég hely
+1693|A készletedbe legfeljebb {max} palack fér. Már van {have}. Az egész csomag nem fér bele – ezért nem veheted meg.
+1694|A készletedbe legfeljebb {max} palack fér. Már van {have}, így {free, plural, one {már csak # fér bele} other {már csak # fér bele}}. Az egész csomag nem fér el – ezért nem veheted meg.
+1695|Nincs elég érméd
+1696|Költség: {cost, plural, one {# érme} other {# érme}}. Hiányzik <b>{missing, plural, one {# érme} other {# érme}}</b>. Gyémántokat érmékre válthatsz – semmi sem történik automatikusan.
+1697|Ár
+1698|Egyenleg
+1699|Utána
+1700|Hiányzik
+1701|Megveszem
+1702|{action} · {price}
+1703|Sikertelen vásárlás
+1704|Már nincs elég érméd. Semmit sem vontunk le.
+1705|Ez már a tiéd. Semmit sem vontunk le.
+1706|A játékállásod most nem menthető. Semmit sem vontunk le.
+1707|A vásárlás most nem lehetséges. Semmit sem vontunk le.
+1708|Az ár megváltozott. Semmit sem vontunk le. Ellenőrizd az új összeget.
+1709|Új árak
+1710|Megjelent a játék új verziója, megváltozott árakkal. Semmit sem vontunk le. Töltsd újra a játékot.
+1711|Új árak vannak. Töltsd újra a játékot.
+1712|Újratöltés
+1713|Érme: {n}
+1714|Érme: {n}. Gyémántok beváltása érmékre
+1715|Gyémánt: {n}
+1716|Gyémánt: {n}. Gyémántok vásárlása
+1717|Nitrópalack: {n}
+1718|Nitrópalack: {n}. Nitró vásárlása
+1719|nem elérhető
+1720|{n} M
+1721|{n} Mrd
+1722|A játék betöltése
+1723|Vezetési tipp · Húzd balra vagy jobbra az ujjad a sávváltáshoz.
+1724|Vezetési tipp · Maradj egy autó mögött, amíg a kék jelző megtelik, aztán húzódj ki: ez a szélárnyék.
+1725|Vezetési tipp · Az útépítést előre jelzik, ennyivel előtte: {distance}. Válts időben nyitott sávra.
+1726|Vezetési tipp · Az időfutamban a négy kapu mindegyike 14 másodpercet ad.
+1727|Vezetési tipp · A szoros előzés extra pontot hoz, az érintés a sorozatodba kerül.
+1728|Húzd az induláshoz
+1729|Szünet
+1730|Folytatás
+1731|Futam befejezése
+1732|Ha befejezed, a futam számít: a pontok, a kilométerek és az érmék megmaradnak.
+1733|Hang
+1734|Motor
+1735|Zene
+1736|Rezgés
+1737|Rendőrség
+1738|Megcsúszás
+1739|Koppints gyorsan!
+1740|Irányítás visszaszerezve
+1741|Dudálás
+1742|Nitró indítása
+1743|Leállósáv
+1744|Ütközés
+1745|Verzió: {version}
+1746|Motor és kipufogó
+1747|Turbó és mechanika
+1748|Szél és út
+1749|Nitró és szuperboost
+1750|Kipufogódurrogás
+1751|Forgalom és környezet
+1752|Menü és értesítések
+1753|Rivális
+1754|Bevezető
+1755|Menübemutató
+1757|Telepítés
+1758|Jutalom
+1759|Szállítás
+1760|Sofőrprofil beállítása
+1763|Feloldás
+1766|Központ
+1767|Menü
+1768|{time}
+1769|CÉL
+1770|{gate}. KAPU  +{bonus} MP
+1771|Hátralévő
+1772|Következő kapu
+1773|Cél
+1774|{n} M
+1775|{km} / {total} KM
+1776|Kapu {gate} / {total}
+1777|{gate}. kapu  +{bonus} mp
+1778|Szakasz: {time}
+1779|{delta} a legjobbhoz
+1780|{world} / Időfutam
+1781|Célba értél
+1782|Lejárt az idő
+1783|Ütközés
+1784|Feladtad
+1785|Túl sokáig a leállósávon
+1786|Nem fejezted be
+1787|{from} – {to} km
+1788|{from} – {to} km · Cél
+1789|Szakaszok
+1790|Új legjobb idő · {delta}
+1791|Első legjobb idő ezen a pályán
+1792|{delta} a legjobb időhöz képest ({time})
+1793|Legjobb idő: {time}
+1794|Egy kaput sem értél el
+1795|Gyári kölcsönautó · nitró, folytatás és extrák nélkül
+1796|Újra
+1797|Küldés barátoknak szellemként
+1798|{name} célba ért
+1799|A legjobb időd már célba ért
+1800|egy szinten: {name}
+1801|egy szinten a legjobb időddel
+1802|{delta} · előtted: {name}
+1803|{delta} · legjobb időd mögött
+1804|{delta} · mögötted: {name}
+1805|{delta} · legjobb időd előtt
+1806|Eltérő felvételi formátum.
+1807|Másik pályához vagy szabályverzióhoz tartozik.
+1808|A felvétel hiányos.
+1809|Lehetetlen idő.
+1810|Az idő nem egyezik a felvétellel.
+1811|Az idő nem egyezik a beküldött legjobb idővel.
+1812|Hiányoznak a részidők.
+1813|A felvétel nem hihető.
+1814|A futam a cél előtt véget ér.
+1815|A részidők nem egyeznek az órával.
+1816|A részidők nem egyeznek a futammal.
+1817|Gyári
+1818|Motor
+1819|Nagyobb gyorsulás és végsebesség
+1820|Futómű
+1821|Ültetés, kevesebb dőlés, stabilabb sávváltás
+1822|Irányítás
+1823|Közvetlenebb kormányzás, jobb tapadás, gyorsabb sávváltás
+1824|Nitró
+1825|Hosszabb és erősebb boost
+1826|0–100 km/h

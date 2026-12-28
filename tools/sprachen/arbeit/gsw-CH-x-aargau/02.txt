@@ -1,0 +1,259 @@
+260|DIAMANTE
+261|BANNER
+262|PROFILRAHME
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> Münze</small>} other {+#<small> Münze</small>}}
+266|{count, plural, one {+#<small> Diamant</small>} other {+#<small> Diamante</small>}}
+267|MÜNZE FÜR DICH
+268|DIAMANTE FÜR DICH
+269|{count, plural, one {+ {n} <small> Münze</small>} other {+ {n} <small> Münze</small>}}
+270|{count, plural, one {+ {n} <small> Diamant</small>} other {+ {n} <small> Diamante</small>}}
+271|{count, plural, one {GUETHABE {n} Münze} other {GUETHABE {n} Münze}}
+272|{count, plural, one {GUETHABE {n} Diamant} other {GUETHABE {n} Diamante}}
+273|Leischtig
+274|Vmax
+275|Zum Drehe zieh
+276|ALLES GLIEFERET
+277|{count, plural, one {+ # MÜNZE} other {+ # MÜNZE}}
+278|{count, plural, one {+ # DIAMANT} other {+ # DIAMANTE}}
+279|Jetzt fahre
+280|Zu de Garage
+281|{kind} · <span>{rarity}</span>
+282|Auto
+283|Lack
+284|Titel
+285|Profilrahme
+286|Banner
+287|Abzeiche
+288|Belohnig
+289|Gwöhnlich
+290|Sälte
+291|Episch
+292|Legendär
+293|I de Garage aaluege
+294|Im Profil aaluege
+295|Fertig
+296|Alli überspringe
+297|Mach zerscht es Fahrerprofil mit Name.
+298|So heissed mehreri Spieler – nimm d Fahrer-ID.
+299|Kei Spieler gfunde.
+300|Das bisch du sälber.
+301|Ihr sind scho Fründe oder d Aafrog isch no offe.
+302|Z viel offeni Aafroge.
+303|Du chasch nur Fründe iilade.
+304|D Iiladig isch abgloffe.
+305|Dis Online-Profil isch uf dem Grät ned aagmeldet.
+306|Uf em Server isch e anderi Beschtziit – fahr d Ziit nomol und teil si denn.
+307|D Ufzeichnig isch beschädigt oder z gross.
+308|Das isch grad ned verfüegbar. Probiers spöter nomol.
+309|Grad kei Verbindig – bitte probiers nomol.
+310|Het ned funktioniert.
+311|Nomol probiere
+312|Wird gschickt …
+313|Sicher?
+314|Fertig
+315|Auto
+316|1v1
+317|1v1 gäge Fründe
+318|{rounds, plural, one {# Rundi} other {# Rundene}} · beidi fahred gliichziitig im gliiche Verkehr · wer zerscht crasht, verlürt d Rundi · ohni Polizei und Kontrollverluscht
+319|Dini Fahrer-ID
+320|Kopiere
+321|Kopiert ✓
+322|Spielername oder Fahrer-ID
+323|Aafroge
+324|Gib en Spielername oder e Fahrer-ID ii.
+325|De Spieler hesch du blockiert.
+326|Ihr sind jetzt Fründe!
+327|Aafrog gschickt.
+328|Fründe
+329|– zum Iilade aatippe
+330|No kei Fründe – frog öpper über Name oder Fahrer-ID aa.
+331|{count, plural, one {# 1v1-Sieg} other {# 1v1-Sieg}}
+332|Blockiere
+333|{name} blockiere
+334|{name} entferne
+335|Blockiert
+336|blockiert
+337|Spieler blockiert.
+338|Ihr sind jetzt Fründe.
+339|Fründ entfernt. Teilti Geischter gsehnd ihr jetzt beidi nümm.
+340|Aafroge
+341|Gschickt
+342|Aafrog vom {date}
+343|Aagfrogt am {date}
+344|Aanäh
+345|Nei
+346|wartet uf Antwort
+347|Zruggzieh
+348|Aafrog a {name} zruggzieh
+349|Aafrog zruggzoge.
+350|Aafrog abglehnt.
+351|Die Aafrog gits nümm.
+352|Vergliich
+353|Mit {name} vergliiche
+354|Vergliich
+355|Du gäge {name}
+356|Du
+357|Abstand
+358|Lieblingsauto
+359|Rekord pro Modus
+360|Ziitrenne pro Strecki
+361|Ziite zähled nur, wenn d Version vo Strecki, Auto und Regle gliich isch. En Strich heisst: no kei Ziit gmeldet.
+362|Vergliich ned möglich.
+363|Geischt
+364|Geischt
+365|Geischt vo {name} uf {world} aaluege
+366|Teilti Fahrt vo
+367|Leihwage
+368|Gliichs Auto für beidi, ohni Tuning
+369|Ziit
+370|{delta} zu dinere Beschtziit
+371|Du hesch do no kei Beschtziit
+372|Wält
+373|Strecki
+374|{count, plural, one {# Zwüschetor} other {# Zwüschetor}}, Ziel bi {km} km
+375|Regle
+376|{start} s Startziit, pro Tor {bonus} s derzue
+377|Beidi started im gliiche Verkehr, er reagiert druf, wie du fahrsch. Ohni Nitro, Rettig und Extras. De Geischt cha dich ned ramme.
+378|Ziitrenne starte
+379|Teilti Ziitrenne
+380|– nur usgwählti Fründe gsehnd si
+381|{time} · a {count, plural, one {# Fründ} other {# Fründe}}
+382|Zruggzieh
+383|Lösche?
+384|Geischt glöscht. Jetzt cha ihn niemer meh lade.
+385|Geischt teile
+386|Du hesch no kei Fründe. Frog zerscht öpper über Name oder Fahrer-ID aa.
+387|Zu de Fründe
+388|Usgwählti Fründe chöned gäge dini Fahrt aaträte. Si gsehnd nur Ziit und Fahrlinie. Du chasch d Freigab jederziit zruggzieh. Fründe, wo ned usgwählt sind, verlüred de Zuegriff.
+389|Schicke
+390|D Ziit isch ned aagnoh worde.
+391|Teile het ned funktioniert.
+392|{count, plural, one {Mit # Fründ teilt.} other {Mit # Fründe teilt.}}
+393|Freigab für alli Fründe zruggzoge.
+394|Zum 1v1 iilade
+395|{name} iilade
+396|D Iiladig het ned funktioniert.
+397|Warte uf {name} …
+398|Iiladig gschickt. {name} mues si aanäh – d Aafrog gilt 2 Minute.
+399|Revanche aagfrogt. {name} mues si aanäh – d Aafrog gilt 2 Minute.
+400|Kei Antwort – Iiladig abgloffe.
+401|{name} het abglehnt.
+402|Iiladig abgloffe
+403|D Iiladig vo {name} gilt nümm.
+404|{name} forderet dich use
+405|D Iiladig goht uf, sobald du do fertig bisch.
+406|{name} forderet dich use!
+407|{name} wott e Revanche!
+408|1v1 · {rounds, plural, one {# Rundi} other {# Rundene}}
+409|Aanäh
+410|Ablehne
+411|D Iiladig gilt nümm.
+412|Verbinde mit {name} …
+413|Grad gohts los.
+414|Rundi {round} vo {total}
+415|LOS!
+416|Rundi gwunne!
+417|Rundi verlore
+418|Grad chunt di nächscht Rundi …
+419|Match fertig
+420|Du hesch de Match gwunne!
+421|{name} gwünnt
+422|1v1-Sieg total: {count}
+423|Revanche?
+424|Revanche fordere
+425|Nei, fertig
+426|Revanche het ned funktioniert – lad über d Fründelischte ii.
+427|Match abbroche
+428|Match abbroche.
+429|Verbindig verlore – Match abbroche, er zählt ned.
+430|Kei Verbindig möglich – Match abbroche, er zählt ned.
+431|{name} isch ned derzue cho – Match abbroche.
+432|{name} isch us em Match gange – de Match zählt ned.
+433|{name} het e anderi Spielversion. Laded beidi s Spiel neu, denn goht de Match.
+434|{distance} m · {score} Pkt.
+435|Alli Autos
+436|Alli
+437|Ghört dir
+438|Ghört dir ned
+439|Eis Auto gross in 3D
+440|Raster
+441|Lischte
+442|Sortiere
+443|Reihefolg umchehre
+444|Freischaltig
+445|Priis
+446|Leischtig (PS)
+447|Höchschttempo
+448|Name
+449|Kategorie
+450|Alli Kategorie
+451|Autos zum Chaufe
+452|Chasch jetzt chaufe
+454|Spezialufgabe
+455|Marke
+456|Alli Marke
+457|Auto oder Marke
+458|Auto oder Marke sueche
+459|Filter
+460|Filter und Sortierig
+461|{count, plural, one {Filter und Sortierig, # aktiv} other {Filter und Sortierig, # aktiv}}
+462|Favorite
+463|«{text}»
+464|Zruggsetze
+465|{count, plural, one {# Auto} other {# Autos}}
+466|{count, plural, one {# Auto} other {# Autos}} · {filter}
+467|Filter zruggsetze
+468|Dir ghöred scho alli verfüegbare Autos.
+469|Gang uf «{tab}», denn chasch si aaluege.
+470|Alli Autos zeige
+471|Favorite sind immer Autos, wo dir ghöred.
+472|Es Auto, wo du no wotsch ha, markiersch mit em Stern als Wunschauto.
+473|Du hesch no kei Favorite.
+474|Tipp bi eim vo dine Autos ufs Herz, denn stohts do und i de Garage ganz vorne.
+475|Was du no chasch chaufe, ghört dir no ned.
+476|Gang uf «{tab}».
+477|«Ghört dir ned» zeige
+478|Grad chasch kei Auto chaufe.
+479|Fahr wiiter: Mit Kilometer schaltisch neui Autos frei, mit Münze zahlsch si.
+480|Kei Auto gfunde.
+481|{filter} – under «{tab}»
+482|Usgwählt
+483|Ab {distance}
+484|Pass-Stufe {tier}
+485|Chunt bald
+486|Spezialufgab
+487|Favorit
+488|Wunschauto
+489|{n} PS
+490|Strecki
+491|Knapp verbii
+492|Hoorscharf verbii
+493|Dur d Lücke
+494|Slalom
+495|Serie
+496|Nitro-Manöver
+497|Usfahrte
+498|Geischterfahrer 5 km
+499|Wider under Kontrolle
+500|100 Rundene mit je mindeschtens 1 km fahre
+501|Rundene
+502|I einere Rundi a 9 Usfahrte verbiifahre
+503|Usfahrte
+504|Mit em gliiche Auto total 100 km fahre
+505|500-mol knapp oder sehr knapp verbiifahre
+506|Manöver
+507|I einere einzige Rundi 25 km schaffe
+508|Über alli Rundene total {points} Pünkt sammle
+509|Pünkt
+510|OVERDOSE im Rivale-Modus besiege (s Auto chasch ned chaufe)
+511|Sieg
+512|Im Geischterfahrer-Modus föif Minute i einere Rundi durhalte
+513|Sekunde
+514|Übernäh
+515|Übernoh
+516|Chaufe
+517|Sättigig
+518|Helligkeit
+519|Farbkreis: Farbton und Sättigig

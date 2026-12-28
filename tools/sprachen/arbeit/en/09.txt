@@ -1,0 +1,260 @@
+2080|Tailgater dodged!
+2081|Last second
+2082|Don’t dodge until “{now}”
+2083|Drive toward the slow car and only change lanes at the very last moment.
+2084|Wait for “{now}” – the game slows down briefly for it.
+2085|Now!
+2086|Last second!
+2087|Nitro
+2088|Tap Nitro at the bottom right
+2089|Tap Nitro at the bottom right: {sec} seconds of extra speed and double points. You get 2 canisters for free here – find more in the shop and in the daily reward.
+2090|The round button with the bottle, at the very bottom right. Next to it is the horn – that’s just for fun.
+2091|Nitro activated!
+2092|Skidding
+2093|Tap fast!
+2094|The rear of your car is about to break loose! Time slows down – tap as fast as you can until the circle is full.
+2095|Tapping with two fingers in turn is the fastest way.
+2096|Too slow – the car spins out. In the real game, your run would be over. Try again!
+2097|Control regained!
+2098|Speed cameras & breakdowns
+2099|Avoid the breakdown, trigger the camera
+2100|Broken-down cars sometimes stand on the hard shoulder – don’t drive into them! Speed cameras, on the other hand, earn you points: the faster, the more (from {speed}).
+2101|Stay in the three lanes and it’ll work all by itself.
+2102|Caught by speed camera!
+2103|Exits
+2104|Drive past the exit
+2105|Every exit you drive past earns bonus points. From multiplier ×3, it counts as “{bonus}” – twice as many points!
+2106|Exit!
+2107|Police
+2108|Hold out until they give up
+2109|Overtook too closely 3× or stayed on the hard shoulder too long? Then the police come. Hold out until they give up (normally 30 seconds, only 12 here), or make them crash into traffic. During the chase, points count double.
+2110|Drive close past other cars – then the police have to swerve (“{bonus}”) and might crash.
+2111|Escaped the police!
+2112|Events
+2113|Change lanes before the roadworks
+2114|The more kilometers you drive in total, the more events you unlock: tunnel, emergency corridor, storm… Here you have roadworks – one lane is closed.
+2115|Watch for the warning signs and change lanes in time.
+2116|Roadworks cleared!
+2117|Crash
+2118|Into the guardrail on the left
+2119|A crash ends the run. Try it out: drive into the guardrail on the left!
+2120|After a crash, you see your points, coins, and XP for the Battle Pass. Of course, nothing counts in the tutorial.
+2121|Run over!
+2122|Points
+2123|XP
+2124|Tutorial complete!
+2125|You’re ready for the highway.
+2126|Besides Classic, there’s also Wrong way (all the traffic comes toward you), Time trial ({distance} against the clock), and 1v1 against your friends – choose them below the logo.
+2127|Your reward
+2128|You’ve already received the reward.
+2129|Start menu tour
+2130|Done
+2131|Garage
+2132|This is where you choose your car and buy new ones.
+2133|Tuning & looks
+2134|Tuning makes your car faster (engine, nitro…). Under Looks, you only change its appearance: paint, rims, stickers, underglow.
+2135|Showroom
+2136|Your showroom is your public driver profile: pick one of your cars here. Others see it with its paint, tuning, and license plate, along with your driver details, and can like it. You decide what’s public in the settings under “Account”.
+2137|License plate
+2138|Set up your own license plate in your profile (top left).
+2139|Tasks
+2140|Daily and weekly tasks earn you extra coins.
+2141|Battle Pass
+2142|Every run earns you XP and moves you up through the tiers. Everyone gets the free track; premium adds extra rewards.
+2143|Leaderboard & friends
+2144|Compare yourself with others, find friends, and challenge them to a 1v1.
+2145|Mode
+2146|Choose the mode here: Classic, Wrong way, Time trial, or 1v1.
+2147|Settings
+2148|You can replay the tutorial here at any time.
+2149|End tour
+2150|Tap to continue
+2151|Mode
+2152|Record
+2153|Best time
+2154|{mode} record: {points}
+2155|Time trial best time, {track}: {time}
+2156|Time trial best time, {track}: none yet
+2157|Open shop
+2158|{count, plural, one {Inbox, # unread} other {Inbox, # unread}}
+2159|Route: {track}, {region}. Choose route
+2160|Open driver profile
+2161|Garage
+2162|Tasks
+2163|Pass
+2164|Leaderboard
+2165|Rivals
+2166|Inbox
+2167|Menu
+2168|Settings
+2169|Classic
+2170|Normal traffic, police, and events
+2171|Wrong way
+2172|Everyone’s coming toward you. How long can you last?
+2173|Time trial
+2174|5 km, 5 gates: reach the finish before time runs out
+2175|1v1 against friends
+2176|Live against a friend, 3 rounds
+2177|{count, plural, one {coin} other {coins}}
+2178|{name} (locked)
+2179|Edit profile
+2180|Choose profile picture
+2181|Remove profile picture
+2182|Your player name
+2183|{count, plural, one {#× completed} other {#× completed}}
+2184|from {km} km
+2185|Missed
+2186|Missed · {done} / {goal}
+2187|Missed · {done} / {goal} km
+2188|{count, plural, one {# coin not received} other {# coins not received}}
+2189|Record
+2190|Runs
+2191|Kilometers
+2192|Longest run
+2193|Top speed
+2194|Razor-close
+2195|Escaped the police
+2196|Police crashed
+2197|Tailgaters dodged
+2198|Nitro used
+2199|Best multiplier
+2200|Driving time
+2201|Longest streak
+2202|Tasks completed
+2203|Cars
+2204|Favorite car
+2205|Change license plate?
+2206|Not enough coins
+2207|Current license plate
+2208|New license plate
+2209|Current balance
+2210|Cost of change
+2211|Remaining balance
+2212|Next change
+2213|You need {cost} for this license plate change.<br>Your balance is {balance}.<br>You’re still {missing} short.
+2214|{count, plural, one {Change for # coin} other {Change for # coins}}
+2215|Someone already has this license plate.
+2216|Someone already has this license plate. Please choose another one.
+2217|The price has changed. Nothing was charged. Please check the new amount.
+2218|Banner “{name}”
+2219|Frame “{name}”
+2220|Rewards from last season
+2221|Reached but not claimed. Already credited: {items}.
+2222|Go to Battle Pass
+2223|Battle Pass · Tier {level}, credited later
+2224|{count}× {item}
+2225|{d} d {h} h left
+2226|{h} h {m} min left
+2227|{m} min left
+2228|Showroom
+2229|Create a driver profile first so others can see your car.
+2230|Display a car
+2231|Tap a car from your garage. Others see it with your paint and tuning.
+2232|On display
+2233|Saved, but not uploaded yet. That happens automatically as soon as the server can be reached again.
+2234|Report {name}
+2235|Why are you reporting this player? We review every report.
+2236|Offensive name
+2237|Offensive license plate or vehicle
+2238|Fraud or cheating
+2239|Something else
+2240|Optional: what exactly? (max. 300 characters)
+2241|Also block player
+2242|Send report
+2243|You don’t have an online profile yet.
+2244|Can’t send a report right now. Please try again later.
+2245|Thanks for your report
+2246|We’ll look into it.
+2247|We’ll look into it. The player is now blocked for you.
+2248|Blocked players
+2249|Player
+2250|Unblock
+2251|You haven’t blocked anyone.
+2252|You don’t see blocked players in leaderboards or the showroom, and their 1v1 invitations aren’t shown.
+2253|Done
+2254|Redeem code
+2255|Enter your gift code to get exclusive rewards.
+2256|Gift code
+2257|Paste
+2258|Paste from clipboard
+2259|Pasting not allowed – touch and hold, then choose “Paste”.
+2260|Redeem
+2261|Checking…
+2262|Account
+2263|Guest – not backed up
+2264|Offline – will be backed up later
+2265|Signed in · backup pending
+2266|Signed in · backed up
+2267|{date} {time}
+2268|never
+2269|Last backup: <b>{at}</b>
+2270|Last backup: <b>{at}</b> · new progress waiting
+2271|Highway Overdose account
+2272|no email
+2273|Your account
+2274|Signed in with {provider}
+2275|Sign out
+2276|Back up now
+2277|Backing up…
+2278|Backed up.
+2279|No connection. Your progress will be backed up automatically as soon as you’re online.
+2280|Backup failed.
+2281|Signed out. Your saved progress stays on this device.
+2282|Delete account
+2283|Forgot password
+2284|Create account
+2285|Sign in
+2286|Enter your email. You’ll get a link to set a new password.
+2287|With an account, your progress is backed up. You can take it with you to a new phone and won’t lose anything if you delete the app.
+2288|As a guest, your progress is only saved on this device. If the app is deleted, your progress is gone.
+2289|Sign in with {provider}
+2290|or with a Highway Overdose account
+2291|Email
+2292|Password
+2293|Password (min. 8 characters)
+2294|Repeat password
+2295|Send link
+2296|Resend email
+2297|Resend in {seconds} s
+2298|Back to sign-in
+2299|Already have an account? Sign in
+2300|Create new account
+2301|Forgot password?
+2302|Please enter a valid email.
+2303|The password needs at least 8 characters.
+2304|Please enter the password.
+2305|The passwords don’t match.
+2306|If there’s an account with <b>{email}</b>, a link is on its way. Check your spam folder too.
+2307|Almost done: we’ve sent an email to <b>{email}</b>. Tap the link in it, then sign in here.
+2308|Signed in. From now on, your progress is backed up automatically.
+2309|Email confirmed – you’re signed in.
+2310|Delete account?
+2311|This deletes your sign-in, your saved progress in the cloud, and your online profile (leaderboard, friends, showroom). This <b>can’t be undone</b>.<br><br>The saved progress on this device is kept as a guest.
+2312|DELETE
+2313|Type {word} to confirm
+2314|Confirmation
+2315|Delete permanently
+2316|Deleting…
+2317|Deletion failed.
+2318|Your account has been deleted.
+2319|Which save do you want to keep?
+2320|There are different saves on this device and in your account. The other one will be replaced – before that, we store a backup on the device.
+2321|This device
+2322|Account (cloud)
+2323|{km} km · {runs, plural, one {# run} other {# runs}}
+2324|{cars, plural, one {# car} other {# cars}} · {coins}
+2325|Merge both
+2326|Cars, parts, and records from both. Name and coins come from the account.
+2327|New password
+2328|New password (min. 8 characters)
+2329|Repeat
+2330|At least 8 characters.
+2331|Password changed. You’re signed in.
+2332|Autobahn
+2333|Germany
+2334|Forest bridges and wind turbines
+2335|Alpine Pass
+2336|Switzerland
+2337|Mountain lake and viaducts
+2338|Tokyo Bay
+2339|Japan

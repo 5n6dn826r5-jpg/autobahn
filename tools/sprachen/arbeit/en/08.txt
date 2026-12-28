@@ -1,0 +1,259 @@
+1820|Suspension
+1821|Lowered ride, less body roll, steadier lane changes
+1822|Handling
+1823|More direct steering, more grip, faster lane changes
+1824|Nitro
+1825|Longer and stronger boost
+1826|0–100 km/h
+1827|Top speed
+1828|Lowering
+1829|Body roll
+1830|Lane change stability
+1831|Steering response
+1832|Grip
+1833|Lane change speed
+1834|Boost duration
+1835|Extra speed
+1836|Boost strength
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Rear wing
+1841|Rear diffuser
+1842|Front lip
+1843|Side skirts
+1844|Hood
+1845|Widebody
+1846|Subtle
+1847|Sport
+1848|Race
+1849|Performance
+1850|Wide
+1851|Car color
+1852|Gloss black
+1853|Matte black
+1854|Carbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Underglow on
+1859|Preview
+1860|Day
+1861|Night
+1862|Mode
+1863|Static
+1864|Breathing
+1865|Rainbow
+1866|Wave
+1867|Dual color
+1868|Speed
+1869|Pulse
+1870|Color cycle
+1871|Embers
+1872|Police strobe
+1873|Night blue
+1875|Edit color
+1876|Color 1
+1877|Color 2
+1878|Front
+1879|Rear
+1880|Neon colors
+1881|Intensity
+1882|off
+1883|One-time {price} for this car, then all colors and modes are free.
+1884|Underglow · {price} short
+1885|Buy underglow · {price}
+1886|Underglow
+1887|Finish
+1888|Gloss
+1889|Clear, sharp reflections
+1890|Matte
+1891|Broad, soft light reflections
+1892|Satin
+1893|Subtle silky sheen
+1894|Metallic
+1895|Metallic shimmer
+1896|Pearl
+1897|Second color, shifts with the viewing angle
+1898|Pearl color
+1899|Pearl saturation
+1900|Strength
+1901|Factory paint
+1902|Factory · {hex}
+1903|Custom paint unlocked for this car – all colors and finishes are free.
+1904|Custom paint: one-time {price} for this car, then all colors and finishes are free. Factory paint is always free. Balance: {balance}
+1905|Custom paint · {price} short
+1906|Buy paint · {price}
+1907|Custom paint
+1908|Pass paints
+1909|Special paints
+1910|Pass paint from the Battle Pass – free for all your cars.
+1911|Polar white pearl
+1912|Carbon black
+1913|Industrial rust
+1914|Chameleon
+1915|Chrome Racing Red
+1916|Neon glow
+1917|Midnight Run
+1918|Chrome silver
+1919|Graphite satin
+1920|Mastery paint
+1921|Color wheel: rim color
+1922|Stock rim
+1923|Rim color unlocked for this car – all colors are free.
+1924|Rim color: one-time {price} for this car, then all colors are free. The stock rim is always free. Balance: {balance}
+1925|Rim color · {price} short
+1926|Buy rim color · {price}
+1927|Rim color
+1928|Boost colors
+1929|Original
+1930|Color wheel: boost color
+1931|Boost color unlocked for this car – all colors are free. Looks only, the boost stays just as strong.
+1932|Boost color: one-time {price} for this car, then all colors are free. The original is always free. Looks only, no extra performance. Balance: {balance}
+1933|Boost color · {price} short
+1934|Buy boost color · {price}
+1935|Boost color
+1936|Numbers
+1937|Stripes
+1938|Shapes
+1939|Flames
+1940|Sponsors
+1941|Tags
+1942|Rivals
+1943|Mode
+1944|Rotate
+1945|Place
+1946|Undo
+1947|Redo
+1948|{index} of {total}
+1949|+ New sticker
+1950|Rotation
+1951|Size
+1952|Duplicate
+1953|Bring forward
+1954|Send backward
+1955|Drag to rotate the car, drag up/down to change the viewing angle, use two fingers to zoom. To apply a sticker, choose “{place}”.
+1956|Tap a painted area to apply “{name}”.
+1957|Drag the sticker to move it, or tap another spot. Tap a sticker to select it.
+1958|Choose a sticker above or tap one that’s already on the car.
+1959|{count, plural, one {Maximum of # sticker per car.} other {Maximum of # stickers per car.}}
+1960|Stickers don’t go here: windows, lights, tires, and license plates are protected.
+1961|No. {n}
+1962|Twin stripes
+1963|Black twin stripes
+1964|Side stripe
+1965|Three stripes
+1966|Speed lines
+1967|Chevrons
+1968|Checkered flag
+1969|Honeycomb
+1970|Bullseye
+1971|Slashes
+1972|Hot rod flames
+1973|Blue flames
+1974|Tribal flames
+1975|Steel & Fire
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|PLACE {place}
+1979|Classic
+1980|Arc
+1981|Neon
+1982|MOTOR OIL FOR ROAD & TRACK
+1983|GRIP FOR EVERY TRACK
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Welcome to Highway Overdose
+1988|Up for a quick driving lesson? In a few minutes you’ll know all the maneuvers, nitro, police, and events – and there’s a reward at the end.
+1989|Reward: {coins, plural, one {# coin} other {# coins}} + {nitro} nitro
+1990|Start tutorial
+1991|Returning player
+1992|Continue tutorial?
+1993|Last time you got to lesson {n}. Do you want to continue there?
+1994|Continue
+1995|Lesson {i} / {n}
+1996|Skip
+1997|Skip lesson
+1998|Lesson ▸▸
+1999|Tip: {text}
+2000|Skip tutorial?
+2001|You can replay it later in the settings. You only get the reward for completing the whole tutorial.
+2002|Yes, skip
+2003|Keep practicing
+2004|Crash – no problem, in the tutorial you simply start again.
+2005|So close – try again!
+2006|Start driving
+2007|Points
+2008|Maneuvers
+2009|Nitro
+2010|Skidding
+2011|On the road
+2012|Police
+2013|Events
+2014|End of run
+2015|Start driving
+2016|Your car is already rolling. Swipe once across the screen – then you’re off and the menu bar disappears.
+2017|Let’s go!
+2018|Steering
+2019|Far left, then far right
+2020|Your car follows your finger. Drag it all the way to the left, then all the way to the right.
+2021|Just keep your finger on the screen and slide it sideways – you don’t need to swipe.
+2022|Clean steering!
+2023|Hard shoulder
+2024|Briefly onto the hard shoulder and back
+2025|The hard shoulder is on the right – drive onto it briefly, then get back off. Stay longer than 3 seconds and the police come after you. Touching the guardrail = crash.
+2026|Drag all the way to the right, stay there briefly, then return to your lane.
+2027|Quickly on and off again!
+2028|Points & multiplier
+2029|Every maneuver earns points. Do several within 4 seconds and the multiplier climbs up to ×5 (that’s when you get the “{combo}” bonus). Every meter you drive counts too.
+2030|Got it!
+2031|Near miss
+2032|Near miss – under 90 cm
+2033|Overtake the car ahead of you with less than 90 cm between you.
+2034|Stay in the lane next to it, but drag close to the line on its side.
+2035|Near miss!
+2036|Razor-close
+2037|Razor-close – under 25 cm
+2038|Now even tighter: under 25 cm – almost paint to paint.
+2039|Drag right up beside the car as you drive past. Be brave!
+2040|Razor-close!
+2041|Through the gap
+2042|Right through the middle of the gap
+2043|Two cars side by side – drive through the middle between them.
+2044|Stay in the middle lane.
+2045|Through the gap!
+2046|Double lane change
+2047|Two lanes in one move
+2048|Cross two lanes in one move – from far left to far right or the other way around.
+2049|One long, quick drag with your finger, without stopping.
+2050|Double lane change!
+2051|Slalom
+2052|Left – right – left, fast
+2053|Left, right, left: three lane changes in quick succession.
+2054|Short, quick drags back and forth – all within {sec} seconds.
+2055|Slalom!
+2056|Overtook on the right
+2057|Near miss on the right
+2058|Overtake the car closely on its right side.
+2059|Stay to the right of the car and drag close to the line.
+2060|Overtook on the right!
+2061|Slipstream
+2062|Close behind the truck, then pull out
+2063|Drive close behind the truck (under {gap}), then pull out.
+2064|Get really close, then pull out to the side – before you hit the truck.
+2065|Slipstream!
+2066|Convoy
+2067|5 cars in 3 seconds
+2068|Overtake five cars in 3 seconds. The convoy ahead is perfect for that – just stay in the lane next to it.
+2069|Don’t drag into the convoy, just rush past it in the next lane.
+2070|Convoy!
+2071|Truck race
+2072|Past both trucks (left lane is free)
+2073|One truck is overtaking another and they’re blocking two lanes. Get past both of them.
+2074|The free lane is on the far left.
+2075|Truck race overtaken!
+2076|Tailgater
+2077|Dodge the tailgater and get past
+2078|Someone is about to pull recklessly into your lane. Dodge them and drive past.
+2079|Watch for the turn signal – then immediately dodge into the lane they came from.

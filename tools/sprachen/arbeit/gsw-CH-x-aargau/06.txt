@@ -1,0 +1,259 @@
+1300|{n} / {goal} × Wider under Kontrolle
+1301|{goal}× Wider under Kontrolle
+1302|{n} / {goal} × Combo-Meischter
+1303|{goal}× Combo-Meischter
+1304|Tacho-Tim
+1305|Tim Limette
+1306|Aafänger, macht viel Fähler – guet zum Inecho.
+1307|Tacho-Tamer
+1308|Du bisch also de Neu? Mir gsehnd eus.
+1309|Hoffentlich hesch Ziit mitbrocht!
+1310|Hehe, verbii!
+1311|Uff, das isch knapp gsi!
+1312|Wart doch mol!
+1313|Gsehsch mini Rückliechter?
+1314|Okay … du bisch guet.
+1315|Vellicht bim nächschte Mol, Aafänger.
+1316|D Familiekutsche
+1317|Familie-Babyblau
+1318|Spass-Rival, überraschend schnäll, nimmt gärn de Pannestreife.
+1319|Familieschreck
+1320|S Mami het gseit, ich darf hüt schnäll fahre!
+1321|Aaschnalle, Chinder!
+1322|Platz do, Familie chunt!
+1323|Ui! D Chinder schlofed!
+1324|Mir händ Pause gmacht, okay?
+1325|Wer brämst, verlürt!
+1326|Okay … du bisch guet. D Chinder stuuned.
+1327|Vo emene Familieauto abghänkt. Autsch.
+1328|Retro-Ralle
+1329|Ralle Retro-Orange
+1330|Fahrt di ganz Ziit Slalom und blockiert debii Spure.
+1331|Ralle-Rüümer
+1332|Früener isch alles besser gsi – au d Autos.
+1333|Old School, Baby!
+1334|Retro schloht Modern!
+1335|Hoppla, schön gschlänglet!
+1336|Min Vergaser bruucht churz …
+1337|Links, rechts, links – chasch das?
+1338|Okay … du bisch guet. Fascht wie i de 80er.
+1339|Klassiker gwünned halt.
+1340|De Drängler
+1341|Drängler-Mattschwarz
+1342|Chläbt dir a de Stossstange, dränglet und stosst dich zum Verkehr übere.
+1343|Drängler-Schreck
+1344|Di link Spur isch mini Spur.
+1345|Mach Platz, süsch mach ich mir sälber Platz!
+1346|Rechts isch frei, du Schnägg!
+1347|Weg do!
+1348|Ich hocke dir im Gnick …
+1349|Wotsch e Liechthupe?
+1350|Okay … du bisch guet. Respekt.
+1351|Ha doch gseit: Platz do!
+1352|Nachtfalk
+1353|Nachtfalk Violett
+1354|Renne i de Nacht. Er isch e chli schnäller – nur mit Windschatte holsch en ii.
+1355|Falkejäger
+1356|D Nacht ghört mir.
+1357|Heb dich a mine Rückliechter fescht.
+1358|Z langsam für d Nacht.
+1359|Knapp. Aber elegant.
+1360|Nutz min Windschatte, solang du chasch.
+1361|Im Dunkle gseht mer dich gar ned.
+1362|Okay … du bisch guet. D Nacht ghört jetzt dir.
+1363|Im Dunkle bisch verlore.
+1364|D Zwilling
+1365|Zwilling Türkis
+1366|Zwilling Magenta
+1367|Zwei Gegner gliichziitig: Du muesch vor beidne is Ziel. Eine blockt, eine zieht devo.
+1368|Zwillingsbrächer
+1369|Mir sind z zweit. Du ned.
+1370|Doppelt hebt besser!
+1371|Eine vo eus isch immer vorne.
+1372|Ui – Brueder, pass uf!
+1373|Min Brueder reglet das.
+1374|Chum doch verbii … wenn du chasch.
+1375|Okay … du bisch guet. Sogar gäge eus beidi.
+1376|Zwei gäge eine – isch klar gsi.
+1377|Outlaw
+1378|Outlaw Bluetrot
+1379|Brutal bim Beschleunige, schwächer bi hochem Tempo. D Polizei jagt euch beidi.
+1380|Gsetzeshüeter
+1381|Regle? Nie ghört.
+1382|Ghörsch d Sirene? Die sind für eus.
+1383|V8 seit Tschüss!
+1384|Ha! Fascht!
+1385|Obe use fählt mir d Luft …
+1386|D Cops verwütsched dich zerscht!
+1387|Okay … du bisch guet. Für öpper, wo sich as Gsetz haltet.
+1388|Outlaws gwünned immer.
+1389|De Professor
+1390|Professor Silber
+1391|Fahrt perfekti Linie ohni Fähler. Gwünne chasch nur mit guetem Nitro-Timing (3 Nitro fürs Renne sind debii).
+1392|Professor-Bezwinger
+1393|Interessant. Das rächned mir jetzt us.
+1394|D Ideallinie lüügt nie.
+1395|D Physik isch uf minere Siite.
+1396|Präzis wie immer.
+1397|E chliini Abwiichig. Wird korrigiert.
+1398|Dini Linie isch … ineffizient.
+1399|Okay … du bisch guet. Das isch ned berächnet gsi.
+1400|Wie vorusgseit.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Zmitzt im Renne chömed Unwätter und en Tunnel derzue.
+1404|Tüüfelsustriiber
+1405|Willkomme i de Höll.
+1406|Jetzt wirds denn ungmüetlich.
+1407|Brenn!
+1408|Heiss, oder?
+1409|De Sturm isch uf minere Siite.
+1410|Gspürsch d Hitz?
+1411|Okay … du bisch guet. Tüüflisch guet.
+1412|Zur Höll mit dir.
+1413|OVERDOSE Black
+1414|Renne i 3 Phase: dichte Verkehr → Polizei → Unwätter. 3 Nitro fürs Renne sind debii.
+1415|OVERDOSE-Bezwinger
+1416|Du hesch kei Ahnig, uf was du dich iilohsch.
+1417|Z langsam.
+1418|Das änderet nüt.
+1419|Du bisch nur en Schatte.
+1420|Okay … du bisch guet. Du bisch jetzt d Overdose.
+1421|Chum wider, wenn du parat bisch.
+1422|km/h
+1423|Windschatte
+1424|parat
+1425|usschere
+1426|Probefahrt: {car} – ei Fahrt
+1427|Auto
+1428|Gschänk im Poschtfach
+1429|Knapp verbii
+1430|Keis Nitro
+1431|Keis Nitro meh
+1432|Keis Nitro – im Shop chaufe
+1433|Polizei!
+1434|Verstärkig!
+1435|Polizei gcrasht!
+1436|Polizei git uf
+1437|Abghänkt!
+1438|Polizei us
+1439|Blitzt worde · {speed}
+1440|Zweiti Chance!
+1441|Wiiter gohts!
+1442|{n} Sekunde
+1443|+{count, plural, one {# Punkt} other {# Pünkt}}
+1444|+{count, plural, one {# Münze} other {# Münze}}
+1445|Extraläbe gsammlet
+1446|Superboost
+1447|Doppelti XP
+1448|+1 Diamant
+1449|Leihwage wird parat gmacht …
+1450|Ziel!
+1451|Ziit abgloffe
+1452|Geischt: {name}
+1453|Geischt: dini Beschtziit
+1454|Fründ
+1455|Di gspeicheret Fahrt isch beschädigt.
+1456|Geischt ned glade: {reason} Fahrt ohni Geischt.
+1457|D Freigab isch zruggzoge worde.
+1458|De Geischt isch glöscht worde.
+1459|Online-Profil ned aagmeldet.
+1460|Het z lang duuret.
+1461|Keis Online-Profil.
+1462|De Server het abglehnt.
+1463|Kei Ufzeichnig vorhande.
+1464|D Ufzeichnig isch beschädigt.
+1465|Geischter sind uf em Server no ned iigrichtet.
+1466|Im 1v1 gits kei Pause
+1467|Beände heisst ufgäh: S Renne isch denn verlore.
+1468|Beände heisst ufgäh: Es zählt kei Ziit.
+1469|Im Tutorial wird nüt gwertet. Du chasch spöter wiitermache.
+1470|Strecki
+1471|Modus
+1472|Distanz
+1473|Tempo
+1474|Ziit
+1475|Pünkt
+1476|Rivale
+1477|1v1
+1478|Verwütscht!
+1479|Aaghalte!
+1480|Du hesch ufgäh
+1481|Rundi beändet
+1482|Rundi gwunne
+1483|{points, plural, one {# Punkt} other {# Pünkt}} · {distance}
+1484|Us
+1485|Wiiss-Silber
+1486|Lila
+1487|Rot
+1489|Flamme
+1490|Fählzündige
+1491|Stau-Änd
+1492|Baustell
+1493|Verloreni Ladig
+1494|Tunnel
+1495|Rettigsgass
+1496|Schwärtransport
+1497|Unwätter
+1498|Sportwage-Konvoi
+1499|Sekundeschlof
+1500|Neus Event freigschaltet: {event}
+1501|STAU-ÄND
+1502|Warnblinker vorus
+1503|Baustell vorus
+1504|VERLORENI LADIG
+1505|Links uf de Fahrbahn
+1506|I de Mitti vo de Fahrbahn
+1507|Rechts uf de Fahrbahn
+1508|Sirene! Mach e Rettigsgass
+1509|RETTIGSGASS
+1510|Platz mache – Spur wächsle
+1511|Rettigsgass gmacht!
+1512|SCHWÄRTRANSPORT
+1513|Überbreiti – links verbii
+1514|Sportwage-Konvoi!
+1515|UNWÄTTERWARNIG
+1516|Starchräge – schlächti Sicht
+1517|Wach!
+1518|Auge uf!
+1519|Tipp zum Wachbliibe
+1520|Rundi mit Boost – zählt ned für d Ranglischte
+1521|1v1-Rundi – zählt ned für d Ranglischte
+1522|Die Rundi zählt ned für d Ranglischte.
+1523|Für d Ranglischte zählt nur d Fahrt bis do.
+1524|Münze-Boost: +{count, plural, one {# Münze} other {# Münze}}
+1525|Sonderufgab {car} – freigschaltet
+1526|Sonderufgab {car} – erfüllt (Auto demnächscht verfüegbar)
+1527|Sonderufgab · {task}
+1528|Meischterschaft {car} · Stufe {level}
+1529|Titel «{title}»
+1530|{name} {tier}
+1531|Erfolg · {goal}
+1532|Shop
+1533|Battle Pass
+1534|Diamante: Shop ufmache
+1535|{count, plural, one {#{open} Diamant{close}} other {#{open} Diamante{close}}}
+1536|Für Diamante bruuchsch es Spielkonto
+1537|Meld dich aa, denn chasch si chaufe oder usgäh.
+1538|Aamelde
+1539|Meld dich aa, demit d Diamante dim Spielkonto ghöred.
+1540|Shop ned erreichbar
+1541|Guethabe am Lade …
+1542|Zahlig wird prüeft ({count}). D Diamante chömed, sobald si bestätigt isch.
+1543|Bitte meld dich mit dim Spielkonto aa.
+1544|Kei Verbindig zum Shop. Es isch nüt abzoge worde.
+1545|D Antwort vom Shop fählt. Mir prüefed, öb öppis abzoge worde isch. Es wird nie doppelt abzoge.
+1546|De Shop isch uf em Server no ned iigrichtet.
+1547|Dir {count, plural, one {fählt no # Diamant} other {fähled no # Diamante}}.
+1548|De Priis oder s Aagebot het sich gänderet. Es isch nüt abzoge worde – bitte prüefs nomol.
+1549|D Saison het gwächslet oder isch fertig. Es isch nüt abzoge worde.
+1550|Du hesch di letscht Stufe scho erreicht.
+1551|So viel Stufe sind nümm übrig. Es isch nüt abzoge worde.
+1552|Din Pass-Stand isch no ned abgliche. Es isch nüt abzoge worde. Wart churz und probiers nomol.
+1553|Chauf abbroche. Es isch nüt abzoge worde.
+1554|D Zahlig wird no prüeft. D Diamante chömed, sobald si bestätigt isch.
+1555|Chäuf sind no ned freigschaltet.
+1556|Chaufe chasch nur i de App us em App Store oder vo Google Play.
+1557|Do chasch nüt chaufe.
+1558|De Store het de Chauf ned abgschlosse.
+1559|Du hesch de Premium-Pass scho.

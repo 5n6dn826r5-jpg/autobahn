@@ -1,0 +1,259 @@
+1300|{n} / {goal} × Control regained
+1301|{goal}× Control regained
+1302|{n} / {goal} × Combo master
+1303|{goal}× Combo master
+1304|Tacho Tim
+1305|Tim lime
+1306|Beginner, makes a lot of mistakes – good for getting started.
+1307|Tacho tamer
+1308|So you’re the new driver? See you around.
+1309|Hope you’ve got all day!
+1310|Hehe, see ya!
+1311|Phew, that was close!
+1312|Hey, wait up!
+1313|Can you see my taillights?
+1314|Okay… you’re good.
+1315|Maybe next time, rookie.
+1316|The Family Wagon
+1317|Family baby blue
+1318|Fun rival, surprisingly fast, likes to use the hard shoulder.
+1319|Family menace
+1320|Mom said I can drive fast today!
+1321|Buckle up, kids!
+1322|Make way, family coming through!
+1323|Oops! The kids are asleep!
+1324|We stopped for a break, okay?
+1325|If you brake, you lose!
+1326|Okay… you’re good. The kids are impressed.
+1327|Left behind by a family car. Ouch.
+1328|Retro Ralle
+1329|Ralle’s retro orange
+1330|Constantly drives in a slalom, blocking lanes along the way.
+1331|Ralle remover
+1332|Everything used to be better – even the cars.
+1333|Old school, baby!
+1334|Retro beats modern!
+1335|Whoops, nice weaving!
+1336|My carburetor needs a second…
+1337|Left, right, left – can you do that?
+1338|Okay… you’re good. Almost like in the ’80s.
+1339|Classics just win.
+1340|The Tailgater
+1341|Tailgater matte black
+1342|Sticks to your bumper, tailgates, and pushes you toward traffic.
+1343|Tailgater terror
+1344|The left lane is my lane.
+1345|Move over or I’ll move you!
+1346|Right lane’s free, slowpoke!
+1347|Out of the way!
+1348|I’m breathing down your neck…
+1349|Care for a headlight flash?
+1350|Okay… you’re good. Respect.
+1351|Told you: out of my way!
+1352|Nighthawk
+1353|Nighthawk violet
+1354|Race at night. Nighthawk is slightly faster – you can only catch up using the slipstream.
+1355|Hawk hunter
+1356|The night is mine.
+1357|Hold on to my taillights.
+1358|Too slow for the night.
+1359|Close. But elegant.
+1360|Use my slipstream while you can.
+1361|Nobody can even see you in the dark.
+1362|Okay… you’re good. The night is yours now.
+1363|In the dark, you’re lost.
+1364|The Twins
+1365|Twin turquoise
+1366|Twin magenta
+1367|Two opponents at once: you have to finish ahead of both. One blocks, the other pulls away.
+1368|Twin breaker
+1369|There are two of us. Only one of you.
+1370|Two are better than one!
+1371|One of us is always in front.
+1372|Whoa – watch out, bro!
+1373|My brother’s got this.
+1374|Come on past… if you can.
+1375|Okay… you’re good. Even against both of us.
+1376|Two against one – no surprise there.
+1377|Outlaw
+1378|Outlaw blood red
+1379|Brutal acceleration, weaker at high speed. The police are after both of you.
+1380|Law enforcer
+1381|Rules? Never heard of them.
+1382|Hear the sirens? They’re for us.
+1383|V8 says bye-bye!
+1384|Ha! Almost!
+1385|I run out of breath at the top end…
+1386|The cops will get you first!
+1387|Okay… you’re good. For a law-abiding citizen.
+1388|Outlaws always win.
+1389|The Professor
+1390|Professor silver
+1391|Drives perfect lines without mistakes. Can only be beaten with good nitro timing (you get 3 nitro canisters for the race).
+1392|Professor conqueror
+1393|Interesting. Let’s calculate this.
+1394|The racing line never lies.
+1395|Physics is on my side.
+1396|Precise as always.
+1397|A minor deviation. Being corrected.
+1398|Your line is… inefficient.
+1399|Okay… you’re good. That wasn’t in my calculations.
+1400|As predicted.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|A storm and a tunnel come up in the middle of the race.
+1404|Exorcist
+1405|Welcome to hell.
+1406|Things are about to get nasty.
+1407|Burn!
+1408|Hot, isn’t it?
+1409|The storm is on my side.
+1410|Can you feel the heat?
+1411|Okay… you’re good. Devilishly good.
+1412|To hell with you.
+1413|OVERDOSE Black
+1414|Race in 3 phases: heavy traffic → police → storm. You get 3 nitro canisters for the race.
+1415|OVERDOSE conqueror
+1416|You have no idea what you’re getting into.
+1417|Too slow.
+1418|That changes nothing.
+1419|You’re just a shadow.
+1420|Okay… you’re good. You’re the Overdose now.
+1421|Come back when you’re ready.
+1422|km/h
+1423|Slipstream
+1424|ready
+1425|pull out
+1426|Test drive: {car} – one run
+1427|Car
+1428|Gift in your inbox
+1429|Near miss
+1430|No nitro
+1431|No nitro left
+1432|No nitro – buy more in the shop
+1433|Police!
+1434|Backup!
+1435|Police crashed!
+1436|Police give up
+1437|Escaped!
+1438|Police off
+1439|Speed camera · {speed}
+1440|Second chance!
+1441|Keep going!
+1442|{n} seconds
+1443|+{count, plural, one {# point} other {# points}}
+1444|+{count, plural, one {# coin} other {# coins}}
+1445|Extra life collected
+1446|Super boost
+1447|Double XP
+1448|+1 diamond
+1449|Getting the loaner car ready…
+1450|Finish!
+1451|Time’s up
+1452|Ghost: {name}
+1453|Ghost: your best time
+1454|Friend
+1455|The saved run is damaged.
+1456|Ghost not loaded: {reason} Starting without a ghost.
+1457|The ghost is no longer shared.
+1458|The ghost was deleted.
+1459|Not signed in to your online profile.
+1460|The request timed out.
+1461|No online profile.
+1462|The server refused the request.
+1463|No recording available.
+1464|The recording is damaged.
+1465|Ghosts aren’t set up on the server yet.
+1466|You can’t pause in 1v1
+1467|Ending the run means giving up: you’ll lose the race.
+1468|Ending the run means giving up: no time will count.
+1469|Nothing counts in the tutorial. You can continue later.
+1470|Route
+1471|Mode
+1472|Distance
+1473|Speed
+1474|Time
+1475|Points
+1476|Rivals
+1477|1v1
+1478|Caught!
+1479|Pulled over!
+1480|You gave up
+1481|Run finished
+1482|Round won
+1483|{points, plural, one {# point} other {# points}} · {distance}
+1484|Off
+1485|White-silver
+1486|Purple
+1487|Red
+1489|Flames
+1490|Backfires
+1491|End of traffic jam
+1492|Roadworks
+1493|Lost cargo
+1494|Tunnel
+1495|Emergency corridor
+1496|Oversize load
+1497|Storm
+1498|Sports car convoy
+1499|Microsleep
+1500|New event unlocked: {event}
+1501|TRAFFIC JAM AHEAD
+1502|Hazard lights ahead
+1503|Roadworks ahead
+1504|LOST CARGO
+1505|In the left lane
+1506|In the middle lane
+1507|In the right lane
+1508|Siren! Form an emergency corridor
+1509|EMERGENCY CORRIDOR
+1510|Make way – change lanes
+1511|Emergency corridor formed!
+1512|OVERSIZE LOAD
+1513|Extra wide – overtake on the left
+1514|Sports car convoy!
+1515|STORM WARNING
+1516|Heavy rain – poor visibility
+1517|Awake!
+1518|Open your eyes!
+1519|Tap to stay awake
+1520|Boosted run – doesn’t count for the leaderboard
+1521|1v1 round – doesn’t count for the leaderboard
+1522|This run doesn’t count for the leaderboard.
+1523|Only the run up to this point counts for the leaderboard.
+1524|Coin boost: +{count, plural, one {# coin} other {# coins}}
+1525|Special task complete – {car} unlocked
+1526|Special task for {car} complete (car coming soon)
+1527|Special task · {task}
+1528|{car} mastery · Level {level}
+1529|Title “{title}”
+1530|{name} {tier}
+1531|Achievement · {goal}
+1532|Shop
+1533|Battle Pass
+1534|Diamonds: open shop
+1535|{count, plural, one {#{open} diamond{close}} other {#{open} diamonds{close}}}
+1536|You need a game account for diamonds
+1537|Sign in to buy or spend them.
+1538|Sign in
+1539|Sign in so the diamonds belong to your game account.
+1540|Can’t reach the shop
+1541|Loading balance…
+1542|Payment check in progress ({count}). The diamonds will appear after confirmation.
+1543|Sign in with your game account.
+1544|No connection to the shop. Nothing was charged or credited.
+1545|No response from the shop. We’re checking whether the transaction went through. You’ll never be charged twice.
+1546|The shop isn’t set up on the server yet.
+1547|You’re {count, plural, one {# diamond} other {# diamonds}} short.
+1548|The price or offer has changed. Nothing was charged – please check again.
+1549|The season has changed or ended. Nothing was charged.
+1550|You’ve already reached the last tier.
+1551|There aren’t that many tiers left. Nothing was charged.
+1552|Your pass progress hasn’t synced yet. Nothing was charged. Wait a moment and try again.
+1553|Purchase canceled. Nothing was charged.
+1554|The payment is still being checked. You’ll get the diamonds as soon as it’s confirmed.
+1555|Purchases aren’t available yet.
+1556|Purchases only work in the app from the App Store or Google Play.
+1557|Purchases aren’t possible here.
+1558|The store didn’t complete the purchase.
+1559|You already have the Premium Pass.

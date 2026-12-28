@@ -1,0 +1,260 @@
+260|DIAMANTEN
+261|BANNER
+262|PROFIELKADER
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> munt</small>} other {+#<small> munten</small>}}
+266|{count, plural, one {+#<small> diamant</small>} other {+#<small> diamanten</small>}}
+267|MUNTEN ONTVANGEN
+268|DIAMANTEN ONTVANGEN
+269|{count, plural, one {+ {n} <small> munt</small>} other {+ {n} <small> munten</small>}}
+270|{count, plural, one {+ {n} <small> diamant</small>} other {+ {n} <small> diamanten</small>}}
+271|{count, plural, one {SALDO {n} munt} other {SALDO {n} munten}}
+272|{count, plural, one {SALDO {n} diamant} other {SALDO {n} diamanten}}
+273|Vermogen
+274|Topsnelheid
+275|Veeg om te draaien
+276|LEVERING VOLTOOID
+277|{count, plural, one {+ # MUNT} other {+ # MUNTEN}}
+278|{count, plural, one {+ # DIAMANT} other {+ # DIAMANTEN}}
+279|Nu rijden
+280|Naar garage
+281|{kind} · <span>{rarity}</span>
+282|Auto
+283|Lak
+284|Titel
+285|Profielkader
+286|Banner
+287|Badge
+288|Beloning
+289|Gewoon
+290|Zeldzaam
+291|Episch
+292|Legendarisch
+293|Bekijken in garage
+294|Bekijken in profiel
+295|Klaar
+296|Alles overslaan
+297|Maak eerst een rijdersprofiel met naam aan.
+298|Er zijn meerdere spelers met deze naam – gebruik de rijders-ID.
+299|Geen speler gevonden.
+300|Dat ben je zelf.
+301|Al bevriend of verzoek al verstuurd.
+302|Te veel openstaande verzoeken.
+303|Je kunt alleen vrienden uitnodigen.
+304|De uitnodiging is verlopen.
+305|Je onlineprofiel is op dit apparaat niet ingelogd.
+306|Op de server staat een andere besttijd – rijd de tijd nog een keer en deel hem dan.
+307|De opname is beschadigd of te groot.
+308|Dit is nu niet beschikbaar. Probeer het later opnieuw.
+309|Even geen verbinding – probeer het nog een keer.
+310|Niet gelukt.
+311|Opnieuw proberen
+312|Versturen…
+313|Zeker?
+314|Klaar
+315|Auto
+316|1v1
+317|1v1 tegen vrienden
+318|{rounds, plural, one {# ronde} other {# rondes}} · jullie rijden tegelijk in hetzelfde verkeer · wie het eerst crasht, verliest de ronde · zonder politie en controleverlies
+319|Je rijders-ID
+320|Kopiëren
+321|Gekopieerd ✓
+322|Spelersnaam of rijders-ID
+323|Toevoegen
+324|Voer een spelersnaam of rijders-ID in.
+325|Je hebt deze speler geblokkeerd.
+326|Jullie zijn nu vrienden!
+327|Verzoek verstuurd.
+328|Vrienden
+329|– tik om uit te nodigen
+330|Nog geen vrienden – voeg iemand toe met naam of rijders-ID.
+331|{count, plural, one {# 1v1-zege} other {# 1v1-zeges}}
+332|Blokkeren
+333|{name} blokkeren
+334|{name} verwijderen
+335|Geblokkeerd
+336|geblokkeerd
+337|Speler geblokkeerd.
+338|Vriend toegevoegd.
+339|Vriend verwijderd. Gedeelde ghosts zijn voor jullie allebei niet meer zichtbaar.
+340|Verzoeken
+341|Verstuurd
+342|Verzoek van {date}
+343|Verstuurd op {date}
+344|Accepteren
+345|Nee
+346|wacht op antwoord
+347|Intrekken
+348|Verzoek aan {name} intrekken
+349|Verzoek ingetrokken.
+350|Verzoek afgewezen.
+351|Dit verzoek bestaat niet meer.
+352|Vergelijk
+353|Vergelijken met {name}
+354|Vergelijking
+355|Jij tegen {name}
+356|Jij
+357|Verschil
+358|Favoriete auto
+359|Records per modus
+360|Tijdritten per route
+361|Tijden tellen alleen bij dezelfde versie van route, auto en regels. Een streepje betekent: nog geen tijd ingestuurd.
+362|Vergelijken is niet mogelijk.
+363|Ghost
+364|Ghost
+365|Ghost van {name} op {world} bekijken
+366|Rit gedeeld door
+367|Leenauto
+368|Zelfde auto voor allebei, standaard
+369|Tijd
+370|{delta} t.o.v. je besttijd
+371|Je hebt hier nog geen besttijd
+372|Wereld
+373|Route
+374|{count, plural, one {# tussenpoort} other {# tussenpoorten}}, finish bij {km} km
+375|Regels
+376|{start} s starttijd, {bonus} s extra per poort
+377|Hetzelfde startverkeer voor allebei, het reageert op je rijstijl. Zonder nitro, redding en extra’s. De ghost kan je niet rammen.
+378|Tijdrit starten
+379|Gedeelde tijdritten
+380|– alleen zichtbaar voor gekozen vrienden
+381|{time} · met {count, plural, one {# vriend} other {# vrienden}}
+382|Intrekken
+383|Wissen?
+384|Ghost verwijderd. Niemand kan hem nog laden.
+385|Ghost delen
+386|Je hebt nog geen vrienden. Voeg eerst iemand toe met naam of rijders-ID.
+387|Vrienden openen
+388|Gekozen vrienden kunnen het tegen je rit opnemen. Ze zien alleen je tijd en rijlijn. Je kunt het delen altijd intrekken; vrienden die je niet kiest, verliezen de toegang.
+389|Versturen
+390|De tijd is niet geaccepteerd.
+391|Delen is niet gelukt.
+392|{count, plural, one {Gedeeld met # vriend.} other {Gedeeld met # vrienden.}}
+393|Delen ingetrokken voor alle vrienden.
+394|Uitnodigen voor 1v1
+395|{name} uitnodigen
+396|Uitnodigen is niet gelukt.
+397|Wachten op {name}…
+398|Uitnodiging verstuurd. {name} moet accepteren – het verzoek is 2 minuten geldig.
+399|Revanche gevraagd. {name} moet accepteren – het verzoek is 2 minuten geldig.
+400|Geen antwoord – uitnodiging verlopen.
+401|{name} heeft geweigerd.
+402|Uitnodiging verlopen
+403|De uitnodiging van {name} is niet meer geldig.
+404|{name} daagt je uit
+405|De uitnodiging opent zodra je hier klaar bent.
+406|{name} daagt je uit!
+407|{name} wil revanche!
+408|1v1 · {rounds, plural, one {# ronde} other {# rondes}}
+409|Accepteren
+410|Weigeren
+411|De uitnodiging is niet meer geldig.
+412|Verbinden met {name}…
+413|We gaan zo beginnen.
+414|Ronde {round} van {total}
+415|GO!
+416|Ronde gewonnen!
+417|Ronde verloren
+418|Volgende ronde begint zo…
+419|Match afgelopen
+420|Je wint de match!
+421|{name} wint
+422|1v1-zeges totaal: {count}
+423|Revanche?
+424|Revanche vragen
+425|Nee, klaar
+426|Revanche is niet gelukt – nodig uit via de vriendenlijst.
+427|Match afgebroken
+428|Match afgebroken.
+429|Verbinding verbroken – match afgebroken, telt niet mee.
+430|Geen verbinding mogelijk – match afgebroken, telt niet mee.
+431|{name} kwam niet opdagen – match afgebroken.
+432|{name} heeft de match verlaten – telt niet mee.
+433|{name} speelt met een andere spelversie. Laad allebei het spel opnieuw, dan lukt de match.
+434|{distance} m · {score} ptn.
+435|Alle auto’s
+436|Alle
+437|In bezit
+438|Niet in bezit
+439|Eén auto in 3D
+440|Raster
+441|Lijst
+442|Sorteren
+443|Volgorde omkeren
+444|Ontgrendeling
+445|Prijs
+446|Vermogen (pk)
+447|Topsnelheid
+448|Naam
+449|Categorie
+450|Alle categorieën
+451|Koopauto’s
+452|Nu te koop
+454|Speciale opdrachten
+455|Merk
+456|Alle merken
+457|Auto of merk
+458|Auto of merk zoeken
+459|Filter
+460|Filter en sortering
+461|{count, plural, one {Filter en sortering, # actief} other {Filter en sortering, # actief}}
+462|Favorieten
+463|“{text}”
+464|Wissen
+465|{count, plural, one {# auto} other {# auto’s}}
+466|{count, plural, one {# auto} other {# auto’s}} · {filter}
+467|Filters wissen
+468|Je hebt alle beschikbare auto’s al.
+469|Ga naar “{tab}” om ze te bekijken.
+470|Alle auto’s tonen
+471|Favorieten zijn altijd je eigen auto’s.
+472|Wil je een auto nog hebben? Markeer hem met de ster als droomauto.
+473|Je hebt nog geen favorieten.
+474|Tik bij een eigen auto op het hart, dan staat hij hier en vooraan in de garage.
+475|Auto’s die te koop zijn, heb je nog niet.
+476|Ga naar “{tab}”.
+477|Niet in bezit tonen
+478|Er is nu geen auto te koop voor je.
+479|Rijd verder: met kilometers ontgrendel je nieuwe auto’s, met munten betaal je ze.
+480|Geen auto gevonden.
+481|{filter} – in “{tab}”
+482|Gekozen
+483|Vanaf {distance}
+484|Pass-level {tier}
+485|Binnenkort
+486|Speciale opdracht
+487|Favoriet
+488|Droomauto
+489|{n} pk
+490|Afstand
+491|Krap langs
+492|Rakelings langs
+493|Door het gat
+494|Slalom
+495|Reeks
+496|Nitromanoeuvre
+497|Afritten
+498|Spookrijder 5 km
+499|Controle hersteld
+500|100 ritten van elk minstens 1 km voltooien
+501|ritten
+502|9 afritten passeren in één rit
+503|afritten
+504|In totaal 100 km rijden met één en dezelfde auto
+505|500 keer krap of rakelings langsrijden
+506|manoeuvres
+507|25 km halen in één rit
+508|In totaal {points} punten verzamelen over al je ritten
+509|punten
+510|OVERDOSE verslaan in de modus Rivalen (niet te koop)
+511|zege
+512|Vijf minuten volhouden in één rit in de modus Spookrijder
+513|seconden
+514|Toepassen
+515|Toegepast
+516|Kopen
+517|Verzadiging
+518|Helderheid
+519|Kleurencirkel: kleurtoon en verzadiging
+520|Lak

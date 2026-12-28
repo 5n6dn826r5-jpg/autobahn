@@ -1,0 +1,26 @@
+44|Twoja przeglądarka nie pozwala grze zapisywać danych. Możesz jeździć, ale po zamknięciu wszystko przepadnie. Zezwól tej stronie na przechowywanie danych albo wyjdź z trybu prywatnego.
+77|{count, plural, one {# boost z cienia aero} few {# boosty z cienia aero} many {# boostów z cienia aero} other {# boostu z cienia aero}}
+301|Ta osoba jest już wśród znajomych albo zaproszenie czeka na odpowiedź.
+367|Wypożyczone auto
+475|Auta do kupienia nie są jeszcze twoje.
+581|Cofnij, wróć do języka: {name}
+1233|Zdobywaj reputację w zwykłych przejazdach i wykonaj zadanie następnego rywala – wtedy rzuci ci wyzwanie. W wyścigu prowadzisz wypożyczone auto w wersji seryjnej.
+1383|V8 mówi: pa, pa!
+1540|Sklep jest chwilowo niedostępny
+1584|Wideo jest niedostępne lub zostało przerwane – tym razem bez nagrody. Spróbuj ponownie za chwilę.
+1585|Wideo jest niedostępne lub zostało przerwane. Spróbuj ponownie za chwilę.
+1641|Otwórz sklep internetowy
+1795|Wypożyczone auto seryjne · bez nitro, ratunku i dodatków
+2078|Zaraz ktoś bez pardonu wjedzie na twój pas. Zrób unik i wyprzedź go.
+2109|3× wyprzedzanie za blisko albo za długo na pasie awaryjnym? Wtedy rusza policja. Wytrzymaj, aż odpuści (normalnie 30 sekund, tutaj tylko 12), albo spraw, by rozbiła się w ruchu. Podczas pościgu punkty liczą się podwójnie.
+2233|Zapamiętano, ale jeszcze nie przesłano. Stanie się to automatycznie, gdy serwer będzie znów dostępny.
+2311|Usunięte zostaną twoje dane logowania, zapis gry w chmurze i profil online (ranking, znajomi, showroom). Tego <b>nie można cofnąć</b>.<br><br>Zapis gry na tym urządzeniu zostaje – grasz dalej jako gość.
+2446|Niższy przy gazie
+2462|Części są teraz niedostępne. Pojawią się, gdy tylko wrócisz do sieci.
+2532|Udostępnione przejazdy są teraz niedostępne. Mimo to możesz jechać.
+2548|Lista showroomów jest teraz niedostępna (offline?)
+2572|Lista jest teraz niedostępna (offline?)
+2573|Ranking jest teraz niedostępny (offline?)
+2575|Profil jest teraz niedostępny.
+2647|Wiadomości od znajomych są teraz niedostępne.
+2685|Cena zmieniła się, zanim zakup został potwierdzony. Monety wróciły do ciebie. Odśwież grę, aby zobaczyć aktualne ceny.

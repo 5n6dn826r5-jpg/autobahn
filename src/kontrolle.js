@@ -1,14 +1,14 @@
 // HIGHWAY OVERDOSE – Event „Kontrollverlust“: das Heck bricht aus, die Welt läuft in Zeitlupe,
 // der Spieler fängt das Auto durch schnelles Tippen ab. Der Verkehr macht vorher unauffällig Platz
 // (traffic.js reactKv/kvClear), damit nur die Reaktion zählt. Alle Werte: config.js KONTROLLVERLUST.
-import { smokeRgb } from './drivefx.js?v=20261226051401';
-import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261226051401';
-import { gefahrLaeuft } from './events.js?v=20261226051401';
+import { smokeRgb } from './drivefx.js?v=20261228050039';
+import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261228050039';
+import { gefahrLaeuft } from './events.js?v=20261228050039';
+import { t, dez, prozent, beiWechsel } from './i18n.js?v=20261228050039';
 
 const HALF = ROAD.lanes * ROAD.laneWidth / 2;
 const RING = 2 * Math.PI * 84;                 // Umfang des Fortschrittskreises (SVG r = 84)
 const rnd = (a, b) => a + Math.random() * (b - a);
-const fmt = (n) => Math.round(n).toLocaleString('de-DE');
 
 export class Kontrollverlust {
   /**
@@ -20,6 +20,8 @@ export class Kontrollverlust {
     const $ = (s) => document.querySelector(s);
     this.el = { root: $('#kv'), ring: $('#kv .kvring'), bar: $('#kvbar'), pct: $('#kvpct'), ok: $('#kvok'), time: $('#kvtime'), pts: $('#kvpts'), cr: $('#kvcr'), stage: $('#stage') };
     this.el.bar.style.strokeDasharray = `${RING}`;
+    this.el.pct.textContent = prozent(KV.fillStart);
+    beiWechsel(() => { this.pctShown = null; });
     // ganzer Bildschirm ist Tippfläche (Finger und linke Maustaste). Pointer-Ereignisse melden jede Berührung genau einmal,
     // auch wenn das Handy danach noch Maus-Ereignisse nachschiebt; Gedrückthalten löst kein weiteres pointerdown aus.
     this.el.root.addEventListener('pointerdown', (e) => {
@@ -173,7 +175,7 @@ export class Kontrollverlust {
     const sec = this.rt;
     const bonus = (KV.reactBonus.find(([s]) => sec < s) || [0, 0])[1];
     const pts = KV.points + bonus;
-    score.action('kontrolle', 'Kontrolle zurückgewonnen', pts);
+    score.action('kontrolle', t('run.control.regained'), pts);
     credits.pay('kontrolle', KV.credits);
     chase.skidTarget = 0;
     sound.play('kv_ok', { gain: 0.7 });
@@ -181,9 +183,9 @@ export class Kontrollverlust {
     this.vibrate(60);
     this.draw();
     this.el.ring.classList.add('done');
-    this.el.time.textContent = `${sec.toFixed(2).replace('.', ',')} Sekunden`;
-    this.el.pts.textContent = `+${fmt(pts)} Punkte`;
-    this.el.cr.textContent = `+${fmt(KV.credits)} Münzen`;
+    this.el.time.textContent = t('run.control.time', { n: dez(sec, 2), sec: Math.round(sec * 100) / 100 });
+    this.el.pts.textContent = t('run.control.points', { count: pts });
+    this.el.cr.textContent = t('run.control.coins', { count: KV.credits });
     const ok = this.el.ok;
     ok.classList.remove('show'); void ok.offsetWidth; ok.classList.add('show');
     clearTimeout(this.okTimer);
@@ -350,6 +352,7 @@ export class Kontrollverlust {
     const col = f >= 100 ? 'var(--kv-green)' : f > 60 ? 'var(--kv-yellow)' : f > 30 ? 'var(--kv-orange)' : 'var(--kv-red)';
     this.el.ring.style.setProperty('--kv-col', col);
     this.el.ring.classList.toggle('crit', f < KV.warnBelow);
-    this.el.pct.textContent = `${Math.round(f)} %`;
+    const p = Math.round(f);
+    if (p !== this.pctShown) { this.pctShown = p; this.el.pct.textContent = prozent(p); }      // läuft in jedem Bild: nur bei neuem Wert schreiben
   }
 }

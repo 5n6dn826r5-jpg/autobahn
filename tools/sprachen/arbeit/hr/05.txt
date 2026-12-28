@@ -1,0 +1,260 @@
+1041|Mlaz vatre iz ispušnih cijevi pri paljenju i na kraju nitra. Tuning → Izgled → Dodaci → Ispuh.
+1042|Tri praska s plamenom i iskrama kad nitro završi. Tuning → Izgled → Dodaci → Ispuh.
+1043|Nova truba za tipku trube tijekom vožnje. Tuning → Izgled → Dodaci → Truba.
+1044|Lak iz passa za sve tvoje aute, besplatno. Tuning → Izgled → Lak → Lakovi iz passa.
+1045|Pregled registarske oznake
+1046|Straga
+1047|Sprijeda
+1048|Nasumično
+1049|Poništi
+1050|Primijeni
+1051|Fontovi: GL-Nummernschild (slobodan), D-DIN (OFL) · Zastave: flag-icons (MIT) · Grbovi kantona: ch-canton-symbols (CC BY-SA 4.0) · Njemačke kratice: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Naziv ili kratica
+1054|Traži grad ili kraticu
+1055|Odaberi državu
+1056|Naziv, ISO ili oznaka (npr. FL)
+1057|Oznaka {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · registarske oznake: {country}
+1060|{codes} · nema oznaka za osobna vozila
+1061|{codes} · u izradi
+1062|{codes} · isto kao {country}
+1063|Favorit: {country}
+1064|Favoriti
+1065|Zadnje korišteno
+1066|{count, plural, one {# rezultat} few {# rezultata} other {# rezultata}}
+1067|Sve države A–Z
+1068|Sve
+1069|Europa
+1070|Azija
+1071|Afrika
+1072|Sjeverna Amerika
+1073|Južna Amerika
+1074|Oceanija
+1075|Albanija
+1076|Austrija
+1077|Bosna i Hercegovina
+1078|Belgija
+1079|Švicarska
+1080|Češka Republika
+1081|Njemačka
+1082|Španjolska
+1083|Francuska
+1084|Ujedinjeno Kraljevstvo
+1085|Grčka
+1086|Hrvatska
+1087|Italija
+1088|Lihtenštajn
+1089|Sjeverna Makedonija
+1090|Nizozemska
+1091|Poljska
+1092|Srbija
+1093|Turska
+1094|Kosovo
+1095|Registarska oznaka
+1096|Okrug
+1097|Vrsta
+1098|Brojevi i slova
+1099|Kanton
+1100|Broj
+1101|Kraj
+1102|Prva znamenka
+1103|Ostatak
+1104|Kratica mjesta
+1105|Slova
+1106|Brojevi
+1107|Matrícula
+1108|Département
+1109|Oznaka područja
+1110|Oznaka starosti
+1111|Nasumična slova
+1112|Grad
+1113|Znamenke i slova
+1114|Oznaka
+1115|Regija
+1116|Kenteken
+1117|Kotar
+1118|Serija
+1119|Mjesto
+1120|Pokrajina
+1121|Slova i brojevi
+1122|Obična oznaka
+1123|Oznaka po želji
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Ženeva
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Luzern
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zürich
+1150|{code} kotar {name}
+1151|{code} Varšava ({name})
+1152|Varšava zapad
+1153|Łódź istok
+1154|{name} (grad)
+1155|{name} (okrug)
+1156|Oblik straga
+1157|Oblik sprijeda
+1158|Jedan red {size}
+1159|Dva reda {size}
+1160|Dugi oblik {size}
+1161|Visoki oblik {size}
+1162|Duga {size}
+1163|Pravokutna {size}
+1164|{size} s poljem UK
+1165|{size} u dva reda
+1166|U ovoj državi ili saveznoj državi nema prednje registarske oznake.
+1167|Nema prednje oznake
+1168|Nema registarske oznake
+1169|Tvoja trenutačna oznaka
+1170|Već zauzeto
+1171|Izvan mreže: je li registarska oznaka slobodna, provjerava se pri spremanju.
+1172|Netko već ima ovu registarsku oznaku.
+1173|Ova je registarska oznaka slobodna.
+1174|Registarska oznaka trenutačno se ne može učitati. Provjeri vezu.
+1175|Najviše {max, plural, one {# znak} few {# znaka} other {# znakova}}, a sada ih je {n}.
+1176|Ovaj niz znakova nije dopušten.
+1177|{field}: ne postoji.
+1178|{field}: odaberi vrijednost.
+1179|{field}: unesi vrijednost.
+1180|{field}: dopušteno je {list}.
+1181|{field}: ova se kombinacija ne dodjeljuje.
+1182|{field}: ne dodjeljuje se.
+1183|{field}: točno {count, plural, one {# znamenka} few {# znamenke} other {# znamenki}}.
+1184|{field}: točno {count, plural, one {# znak} few {# znaka} other {# znakova}}.
+1185|{field}: od {min} do {max, plural, one {# znamenke} few {# znamenke} other {# znamenki}}.
+1186|{field}: od {min} do {max, plural, one {# znaka} few {# znaka} other {# znakova}}.
+1187|{field}: samo znamenke.
+1188|{field}: bez 0 na početku.
+1189|{field}: od {value} naviše.
+1190|{field}: najviše {value}.
+1191|{field}: „{char}” nije dopušteno.
+1192|Glavni grad savezne zemlje: 4 do 6 znakova.
+1193|Okrug: 3 do 5 znakova.
+1194|Oznaka po želji: najprije slova, zatim znamenke (npr. ABC 1).
+1195|Obična oznaka: najprije znamenke (bez 0 na početku), zatim slova (npr. 123 AB).
+1196|Oznaka starosti: 02–26 ili 51–76.
+1197|Dva slova, tri znamenke, dva slova, npr. AB 123 CD (bez O, Q, V, W, X, Y; ne počinje sa Z).
+1198|Format A12-B-345 sa slovima A, E, O, J, K, M, T.
+1199|Format 1-ABC-123: znamenka 1–9, tri slova, tri znamenke.
+1200|Nakon slova kraja: jedna znamenka, zatim četiri znamenke (npr. 1A2 3456).
+1201|Četiri znamenke i tri suglasnika, npr. 1234 BCD (bez samoglasnika, bez Q, bez Ñ).
+1202|Format AA-123-AA (bez I, O, U; bez SS, bez WW na početku).
+1203|Tri slova (A B E Z H I K M N O P T Y X), crtica, četiri znamenke.
+1204|Tri ili četiri znamenke, crtica, jedno ili dva slova, npr. 123-AB.
+1205|Dva slova, tri znamenke, dva slova, npr. GH 123AB (bez I, O, Q, U).
+1206|Četiri znamenke i dva slova, npr. 1234 AB (bez Q, W, X, Y).
+1207|Kenteken: serijski broj prema obrascu RDW, npr. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Serija ne odgovara kodu kotara (2 slova: 12345, 1234A, 123AC; 3 slova: A123, 12AC).
+1209|Tri ili četiri znamenke, crtica, dva slova, npr. 123-AB.
+1210|Nakon pokrajine: 1 slovo + 4–5 znamenki, 2 slova + 3–4 znamenke ili 3 slova + 2–3 znamenke.
+1211|Tri znamenke (101–999) i dva slova A–Q, npr. 234-AB.
+1212|520 × 112 prema DPSHTRR. Bez regionalnog koda. Slova bez O, Q, V, X, Y, W; Z na početku samo za državna vozila.
+1213|520 × 120 odnosno 300 × 200, visina slova 67 mm, crveno-bijelo-crvene rubne pruge (visina pruge 8 mm procijenjena). Grb savezne zemlje jako pojednostavljen, s nazivom zemlje. Font: D-DIN kao približna zamjena. Kratice tijela vlasti (BH, BP, FV, JW, zemaljske vlade) ne mogu se odabrati. Kratica B = Bregenz (izvor navodi B i za zemaljsku vladu Gradišća).
+1214|520 × 110, bez polja države, bez veze s mjestom. Samo slova koja u latinici i ćirilici izgledaju jednako: A E O J K M T.
+1215|520 × 110, slova i rub rubin-crveni (RAL 3003). Format: znamenka-tri slova-tri znamenke.
+1216|Dimenzije sprijeda 300 × 80, straga 500 × 110 ili 300 × 160 (Wikipedia/VTS). Font: D-DIN kao približna zamjena za švicarski font registarskih oznaka. Najviše 6 znamenki; najveće vrijednosti po kantonima nisu pojedinačno potvrđene. Rub i visine slova izvedeni iz referentnih slika.
+1217|520 × 110. Drugi znak = slovo kraja, zatim znamenka ili slovo, razmak, četiri znamenke.
+1218|FE-Mittelschrift (GL-Nummernschild, slobodan), a za predugu kombinaciju Engschrift kao u FZV-u. Naljepnice nacrtane pojednostavljeno. Euro polje 44 mm preko unutarnje visine (izvor navodi 45 × 88 mm, prikaz prema referentnim fotografijama).
+1219|500 × 110, broj za cijelu državu: četiri znamenke i tri suglasnika (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, broj za cijelu državu (nije vezan uz mjesto). Desno polje: broj departmana bira se slobodno. Slova bez I, O, U; SS i WW se ne dodjeljuju.
+1221|Sprijeda bijelo, straga žuto, visina znakova 79 mm, razmak skupina 33 mm. Propisani font (Charles Wright 2001) nije slobodan: D-DIN Bold kao približna zamjena. Oznaka područja: prvo slovo prema područjima DVLA (bez I, Q, Z), drugo bez I, Q, Z (ne dodjeljuje se stvarno svaka kombinacija). Format za Sjevernu Irsku još nedostaje.
+1222|520 × 110. Samo Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (izgledaju jednako kao A B E Z H I K M N O P T Y X).
+1223|520 × 110. Hrvatski grb između koda grada i znamenki. Q, W, X, Y se ne koriste.
+1224|Straga 520 × 110, sprijeda 360 × 110. Desno polje (godina/pokrajina) nije obvezno. Slova bez I, O, Q, U.
+1225|Bijela slova na crnom, polumjer kuta 1 cm, mali državni grb (podijeljen zlatno/crveno, s crnim obrubom) između FL i broja. Font kao u Švicarskoj: D-DIN kao približna zamjena. Do 5 znamenki.
+1226|520 × 110, linija okvira s polumjerom kuta 12. Crveno polje: regionalni kod i dva završna slova na ćirilici. Slova bez Q, W, X, Y.
+1227|Font za kenteken nije slobodan: D-DIN Bold kao približna zamjena. Raspored redaka na oznaci 340 × 210 nije potvrđen (pretpostavka: skupine 1–2 gore, skupina 3 dolje).
+1228|520 × 110. Dvoslovni kodovi kotara: 5 znamenki, 4 znamenke + slovo ili 3 znamenke + 2 slova; troslovni: slovo + 3 znamenke ili 2 znamenke + 2 slova. Bez Q; B, D, I, O, Z nisu u seriji.
+1229|520 × 110 (infookvir; u tekstu 520,5 × 112,9). Između koda mjesta i znamenki srpski križ na štitu, ispod njega kod mjesta na ćirilici. Od 2017. u seriji nema Ć Č Š Ž Đ W Y.
+1230|520 × 110, plava pruga TR bez zvjezdica EU-a. Font nije naveden: D-DIN Bold kao približna zamjena. Slova bez Ç Ğ İ Ö Ş Ü Q W X; nakon koda pokrajine najviše 6 znakova.
+1231|520 × 110, bijela reflektirajuća, crni okvir 4 mm, crna slova. Regionalni kod, grb, tri znamenke (od 101), crtica, dva slova A–Q.
+1232|Rivali
+1233|Skupljaj ugled u običnim vožnjama i ispuni zadatak sljedećeg rivala – tada te on izaziva. U utrci voziš posuđeni auto u serijskom stanju.
+1234|{place}. mjesto
+1235|„{text}”
+1236|Tvoj posuđeni auto
+1237|PORAŽEN
+1238|Tvoj ugled
+1239|sljedeća razina {n}
+1240|{count, plural, one {{n} novčić} few {{n} novčića} other {{n} novčića}}
+1241|{n} XP za pass
+1242|{n} ugleda
+1243|Titula „{title}”
+1244|Lak + naljepnica
+1245|Revanš
+1246|Revanš · nagrada spremna
+1247|Izazovi
+1248|Udaljenost
+1249|Još zaključano – ispuni oboje:
+1250|Ugled {n} / {goal}
+1251|Kreni – pojavit će se u tvojoj sljedećoj vožnji.
+1252|Izazov · {place}. mjesto
+1253|Revanš · {place}. mjesto
+1254|Utrka dobivena · {place}. mjesto
+1255|Utrka izgubljena · {place}. mjesto
+1256|Sudar – utrka izgubljena · {place}. mjesto
+1257|Policija – utrka izgubljena · {place}. mjesto
+1258|VS
+1259|Tvoj posuđeni auto: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} KS · 0–100 za {time} s · {speed} km/h · serijski, bez tuninga
+1261|Udaljenost: <b>{distance}</b>
+1262|Udaljenost: <b>{distance}</b> · malo teže nego prvi put
+1263|Krenimo
+1264|Učitavanje auta…
+1265|Revanš dobiven – tjednu nagradu već imaš.
+1266|Lak „{paint}” za {car}
+1267|Novo: titula „{title}” · {paints} · naljepnica „{sticker}”
+1268|Novo: titula „{title}” · {paints} · naljepnica „{sticker}” · <b>{special}</b> u tvojoj garaži
+1269|Sljedeći rival · {place}. mjesto
+1270|{ruf} ugleda + {task}
+1271|Svih 10 rivala je poraženo. Sada si broj 1.
+1272|Samo {n} s!
+1273|Ponovno
+1274|Ugled: +{n} (ukupno {total})
+1275|Rival {name}: {task}
+1276|Rival te čeka – kreni!
+1277|{name}: sudar!
+1278|Policija vas lovi oboje!
+1279|Faza 1: Gust promet
+1280|Faza 2: Policija
+1281|Faza 3: Oluja
+1282|RIVAL OTKRIVEN
+1283|POBJEDA
+1284|{n} / {goal, plural, one {# završena vožnja u načinu Klasično} few {# završene vožnje u načinu Klasično} other {# završenih vožnji u načinu Klasično}}
+1285|{goal, plural, one {# završena vožnja u načinu Klasično} few {# završene vožnje u načinu Klasično} other {# završenih vožnji u načinu Klasično}}
+1286|{n} / {goal} km po zaustavnoj traci
+1287|{goal} km po zaustavnoj traci
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Nestrpljivac izbjegnut
+1291|{goal}× Nestrpljivac izbjegnut
+1292|{n} / {goal} × Zavjetrina
+1293|{goal}× Zavjetrina
+1294|{n} / {goal} × Dvostruka promjena trake
+1295|{goal}× Dvostruka promjena trake
+1296|{n} / {goal} × Bijeg od policije
+1297|{goal}× Bijeg od policije
+1298|{n} / {goal} × Za dlaku
+1299|{goal}× Za dlaku
+1300|{n} / {goal} × Kontrola vraćena

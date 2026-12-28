@@ -1,0 +1,260 @@
+260|ELMAS
+261|BANNER
+262|PROFİL ÇERÇEVESİ
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> jeton</small>} other {+#<small> jeton</small>}}
+266|{count, plural, one {+#<small> elmas</small>} other {+#<small> elmas</small>}}
+267|JETON ALINDI
+268|ELMAS ALINDI
+269|{count, plural, one {+ {n} <small> jeton</small>} other {+ {n} <small> jeton</small>}}
+270|{count, plural, one {+ {n} <small> elmas</small>} other {+ {n} <small> elmas</small>}}
+271|{count, plural, one {BAKİYE {n} jeton} other {BAKİYE {n} jeton}}
+272|{count, plural, one {BAKİYE {n} elmas} other {BAKİYE {n} elmas}}
+273|Güç
+274|Maks. hız
+275|Döndürmek için kaydır
+276|TESLİMAT TAMAMLANDI
+277|{count, plural, one {+ # JETON} other {+ # JETON}}
+278|{count, plural, one {+ # ELMAS} other {+ # ELMAS}}
+279|Hemen sür
+280|Garaja git
+281|{kind} · <span>{rarity}</span>
+282|Araç
+283|Boya
+284|Unvan
+285|Profil çerçevesi
+286|Banner
+287|Rozet
+288|Ödül
+289|Sıradan
+290|Nadir
+291|Destansı
+292|Efsanevi
+293|Garajda gör
+294|Profilde gör
+295|Bitti
+296|Tümünü atla
+297|Önce isimli bir sürücü profili oluştur.
+298|Bu isimde birden fazla oyuncu var. Sürücü ID'sini kullan.
+299|Oyuncu bulunamadı.
+300|Bu sensin.
+301|Zaten arkadaşsınız veya istek gönderilmiş.
+302|Çok fazla bekleyen istek var.
+303|Yalnızca arkadaşlar davet edilebilir.
+304|Davetin süresi doldu.
+305|Çevrimiçi profilin bu cihazda giriş yapmamış.
+306|Sunucuda farklı bir en iyi süre var. Süreyi bir kez daha yap, sonra paylaş.
+307|Kayıt bozuk veya çok büyük.
+308|Bu şu anda kullanılamıyor. Daha sonra tekrar dene.
+309|Şu anda bağlantı yok. Tekrar dene.
+310|Olmadı.
+311|Tekrar dene
+312|Gönderiliyor…
+313|Emin misin?
+314|Bitti
+315|Araç
+316|1v1
+317|Arkadaşlarla 1v1
+318|{rounds, plural, one {# raunt} other {# raunt}} · ikiniz aynı anda aynı trafikte sürersiniz · önce kaza yapan raundu kaybeder · polis ve kontrol kaybı yok
+319|Sürücü ID'n
+320|Kopyala
+321|Kopyalandı ✓
+322|Oyuncu adı veya sürücü ID'si
+323|Ekle
+324|Bir oyuncu adı veya sürücü ID'si gir.
+325|Bu oyuncuyu engelledin.
+326|Artık arkadaşsınız!
+327|İstek gönderildi.
+328|Arkadaşlar
+329|– davet etmek için dokun
+330|Henüz arkadaşın yok. İsim veya sürücü ID'si ile birini ekle.
+331|{count, plural, one {1v1'de # galibiyet} other {1v1'de # galibiyet}}
+332|Engelle
+333|Engelle: {name}
+334|Arkadaşlıktan çıkar: {name}
+335|Engellenenler
+336|engellendi
+337|Oyuncu engellendi.
+338|Arkadaş eklendi.
+339|Arkadaş silindi. Paylaşılan hayaletleri artık ikiniz de göremezsiniz.
+340|İstekler
+341|Gönderilenler
+342|İstek geldi: {date}
+343|İstek gönderildi: {date}
+344|Kabul et
+345|Hayır
+346|yanıt bekleniyor
+347|Geri çek
+348|İsteği geri çek: {name}
+349|İstek geri çekildi.
+350|İstek reddedildi.
+351|Bu istek artık yok.
+352|Karşılaştır
+353|Karşılaştır: {name}
+354|Karşılaştırma
+355|Sen ve {name}
+356|Sen
+357|Fark
+358|Favori araç
+359|Modlara göre rekorlar
+360|Parkurlara göre Zamana karşı
+361|Süreler yalnızca parkur, araç ve kural sürümü aynıysa sayılır. Çizgi, henüz süre bildirilmediği anlamına gelir.
+362|Karşılaştırma yapılamıyor.
+363|Hayalet
+364|Hayalet
+365|Hayaleti gör: {name}, {world}
+366|Sürüşü paylaşan
+367|Ödünç araç
+368|İkiniz için de aynı, orijinal araç
+369|Süre
+370|En iyi sürene göre {delta}
+371|Burada henüz en iyi süren yok
+372|Dünya
+373|Parkur
+374|{count, plural, one {# ara kapı} other {# ara kapı}}, bitiş {km}. km'de
+375|Kurallar
+376|Başlangıçta {start} sn, her kapıda +{bonus} sn
+377|İkiniz de aynı trafikle başlarsınız, trafik senin sürüşüne tepki verir. Nitro, kurtarma ve ekstralar yok. Hayalet sana çarpamaz.
+378|Zamana karşı başla
+379|Paylaşılan süreler
+380|– yalnızca seçilen arkadaşlar görür
+381|{time} · {count, plural, one {# arkadaşla} other {# arkadaşla}}
+382|Geri çek
+383|Silinsin mi?
+384|Hayalet silindi. Artık kimse yükleyemez.
+385|Hayaleti paylaş
+386|Henüz arkadaşın yok. Önce isim veya sürücü ID'si ile birini ekle.
+387|Arkadaş listesini aç
+388|Seçilen arkadaşlar senin sürüşüne karşı yarışabilir. Yalnızca süreyi ve sürüş çizgisini görürler. Paylaşımı istediğin zaman geri çekebilirsin; seçilmeyen arkadaşlar erişimi kaybeder.
+389|Gönder
+390|Süre kabul edilmedi.
+391|Paylaşma başarısız oldu.
+392|{count, plural, one {# arkadaşla paylaşıldı.} other {# arkadaşla paylaşıldı.}}
+393|Paylaşım tüm arkadaşlardan geri çekildi.
+394|1v1'e davet et
+395|Davet et: {name}
+396|Davet gönderilemedi.
+397|{name} bekleniyor…
+398|Davet gönderildi. {name} kabul etmeli, istek 2 dakika geçerli.
+399|Rövanş istendi. {name} kabul etmeli, istek 2 dakika geçerli.
+400|Yanıt gelmedi. Davetin süresi doldu.
+401|{name} reddetti.
+402|Davetin süresi doldu
+403|{name} tarafından gönderilen davet artık geçerli değil.
+404|{name} sana meydan okuyor
+405|Buradaki işin biter bitmez davet açılır.
+406|{name} sana meydan okuyor!
+407|{name} rövanş istiyor!
+408|1v1 · {rounds, plural, one {# raunt} other {# raunt}}
+409|Kabul et
+410|Reddet
+411|Davet artık geçerli değil.
+412|Bağlanılıyor: {name}…
+413|Birazdan başlıyor.
+414|Raunt {round}/{total}
+415|BAS!
+416|Raundu kazandın!
+417|Raundu kaybettin
+418|Sonraki raunt birazdan…
+419|Maç bitti
+420|Maçı kazandın!
+421|{name} kazandı
+422|Toplam 1v1 galibiyeti: {count}
+423|Rövanş?
+424|Rövanş iste
+425|Hayır, bu kadar
+426|Rövanş başlatılamadı. Arkadaş listesinden davet gönder.
+427|Maç iptal edildi
+428|Maç iptal edildi.
+429|Bağlantı koptu. Maç iptal edildi, sayılmaz.
+430|Bağlantı kurulamadı. Maç iptal edildi, sayılmaz.
+431|{name} katılmadı. Maç iptal edildi.
+432|{name} maçtan ayrıldı. Maç sayılmaz.
+433|{name} farklı bir oyun sürümü kullanıyor. İkiniz de oyunu yeniden yükleyin, sonra maç çalışır.
+434|{distance} m · {score} puan
+435|Tüm araçlar
+436|Tümü
+437|Sende var
+438|Sende yok
+439|3D tekli görünüm
+440|Izgara
+441|Liste
+442|Sırala
+443|Sırayı ters çevir
+444|Açılma sırası
+445|Fiyat
+446|Güç (HP)
+447|Maksimum hız
+448|Ad
+449|Kategori
+450|Tüm kategoriler
+451|Satılık araçlar
+452|Şimdi alınabilenler
+454|Özel görevler
+455|Marka
+456|Tüm markalar
+457|Araç veya marka
+458|Araç veya marka ara
+459|Filtre
+460|Filtre ve sıralama
+461|{count, plural, one {Filtre ve sıralama, # aktif} other {Filtre ve sıralama, # aktif}}
+462|Favoriler
+463|“{text}”
+464|Sıfırla
+465|{count, plural, one {# araç} other {# araç}}
+466|{count, plural, one {# araç} other {# araç}} · {filter}
+467|Filtreleri sıfırla
+468|Mevcut tüm araçlar zaten sende var.
+469|Onlara bakmak için “{tab}” sekmesine geç.
+470|Tüm araçları göster
+471|Favoriler her zaman kendi araçlarındır.
+472|Henüz sende olmayan bir aracı yıldızla hayalindeki araç olarak işaretleyebilirsin.
+473|Henüz favorin yok.
+474|Kendi araçlarından birinde kalbe dokun. Araç burada ve garajda en önde görünür.
+475|Satın alabileceğin araçlar henüz senin değil.
+476|“{tab}” sekmesine geç.
+477|Sende olmayanları göster
+478|Şu anda alabileceğin araç yok.
+479|Sürmeye devam et: Kilometreler yeni araçların kilidini açar, jetonlarla satın alırsın.
+480|Araç bulunamadı.
+481|{filter} – “{tab}” sekmesinde
+482|Seçili
+483|{distance} sonra
+484|Pass kademesi {tier}
+485|Yakında
+486|Özel görev
+487|Favori
+488|Hayalindeki araç
+489|{n} HP
+490|Mesafe
+491|Kıl payı
+492|Milimetrik
+493|Aradan geçiş
+494|Slalom
+495|Manevra serisi
+496|Nitro manevrası
+497|Çıkışlar
+498|Ters yönde 5 km
+499|Kontrol geri kazanıldı
+500|Her biri en az 1 km olan 100 sürüş bitir
+501|sürüş
+502|Tek sürüşte 9 çıkış geç
+503|çıkış
+504|Aynı araçla toplam 100 km sür
+505|500 kez kıl payı veya milimetrik geçiş yap
+506|manevra
+507|Tek bir sürüşte 25 km yap
+508|Tüm sürüşlerde toplam {points} puan topla
+509|puan
+510|Rakipler modunda OVERDOSE'u yen (satın alınamaz)
+511|galibiyet
+512|Ters yön modunda tek sürüşte beş dakika dayan
+513|saniye
+514|Uygula
+515|Uygulandı
+516|Satın al
+517|Doygunluk
+518|Parlaklık
+519|Renk çarkı: ton ve doygunluk
+520|Boya

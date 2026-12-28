@@ -1,0 +1,260 @@
+2348|Premiumin saa tällä hetkellä lahjakoodilla.
+2349|Sija {place}: {name}, {value}
+2350|Profiilin ansiomerkit
+2351|Ei vielä ansiomerkkejä. Saavutuksia avaat ajamalla.
+2352|Titteleitä saat Battle Passista, voitetuista rivaaleista, mestaruustasosta 5 alkaen ja saavutustasolla V.
+2353|Ei titteliä
+2354|Valittu ajoneuvo
+2355|Mestaruustaso {level}
+2356|Matka
+2357|Putki
+2358|Aiemmilla säännöillä
+2359|Pisteytys on uudistettu. Nämä ennätykset säilyvät sinulla, uudet ajot lasketaan erikseen.
+2360|{date} asti
+2361|ajettu {date}
+2362|Aika-ajo {track}
+2363|Rekisterikilpi
+2364|Rekisterikilven seuraava muutos: <b>{price}</b>. Kokeilu, satunnainen kilpi ja toinen kilpimuoto ovat ilmaisia.
+2365|Jokainen rekisterikilpi on ainutkertainen: varatut on lukittu.
+2366|Talli
+2367|Tulossa pian
+2368|Suodata ajoneuvoja
+2369|{tab}, {count, plural, one {# ajoneuvo} other {# ajoneuvoa}}
+2370|Edellinen auto
+2371|Seuraava auto
+2372|Viritä tätä autoa
+2373|Merkitse unelma-autoksi
+2374|Unelma-auto
+2375|vielä {km} km
+2376|puuttuu {price}
+2377|Merkitse suosikiksi
+2378|Poista suosikeista
+2379|Näkymä
+2380|Takaisin yleisnäkymään
+2381|Ostettu ja valittu.
+2382|Katso omistetut
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mestaruus · Taso {level}
+2386|Ylin taso
+2387|Seuraava palkinto: <em>{reward}</em>
+2388|{n} s 0–100
+2389|Erikoistehtävä: {task}
+2390|{progress} · Tehtävä suoritettu
+2391|{progress} · Tehtävä suoritettu – tallennettu
+2392|{progress} · sitten ilmainen
+2393|Vain Battle Passissa · Taso {level} (Premium)
+2394|Vain Battle Passissa · Taso {level} (Ilmainen)
+2395|Ei myynnissä kaupassa – avaa se Passissa.
+2396|Alkaen {km} km · {price}
+2397|Heti · {price}
+2398|Ajettu: {done} / {goal} km · vielä {left} km
+2399|Ajettu: {done} / {goal} km · matka täynnä
+2400|Hinnasta puuttuu {price}
+2401|Aja
+2402|Osta · {price}
+2403|Battle Pass · Taso {level}
+2404|Lukittu · vielä {km} km
+2405|Lukittu · puuttuu {price}
+2406|Koeajo · Video
+2407|{count, plural, one {yksi ajo · vielä #× tänään} other {yksi ajo · vielä #× tänään}}
+2408|Käytetty tältä päivältä
+2409|Video käynnissä…
+2410|Vahvista osto
+2411|Viritys
+2412|Ulkoasu
+2413|ei valittu
+2414|Asennettu
+2415|Ostettu
+2416|Vakio: lisää kiihtyvyyttä ja huippunopeutta saat vaiheesta I alkaen.
+2417|Vakio: madalluksen, pienemmän kallistelun ja vakaammat kaistanvaihdot saat vaiheesta I alkaen.
+2418|Vakio: suoremman ohjauksen, paremman pidon ja nopeammat kaistanvaihdot saat vaiheesta I alkaen.
+2419|Vakio: pidemmän ja voimakkaamman boostin saat vaiheesta I alkaen.
+2420|Ylin vaihe saavutettu. Kaikki vaiheet pysyvät ostettuina, ja voit vaihtaa niitä milloin tahansa.
+2421|Vaihe {level} asennettu
+2422|Vakio asennettu
+2423|Asenna vaihe {level}
+2424|Asenna vakio
+2425|Osta ensin vaihe {level}
+2426|Osta vaihe {level} · {price}
+2427|{area}, vaihe {level}
+2428|Takaisin: moottori, jousitus, ohjattavuus, nitro
+2429|Boosti
+2430|Tarrat
+2431|Bodykit
+2432|Lisät
+2433|Torvi
+2434|Savu
+2435|Pakoputki
+2436|Pass-taso {level}
+2437|Battle Pass
+2438|Esikatselu
+2439|Käytössä
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Valitse
+2443|Pakoputken ääni
+2444|Alkuperäinen ääni
+2445|Sport
+2446|Kaasulla matalampi
+2447|Race
+2448|Suora ja karhea
+2449|moottorin vaihe {level}
+2450|Kuuntele
+2451|Tehoste
+2452|Liekit nitron syttyessä ja loppuessa · Paukkeet kuuluvat lopussa ja Race-äänellä kaasua nostettaessa
+2453|Burnout lähdössä
+2454|Värillinen savu tuplakaistanvaihdoissa, pujotteluissa ja hallinnan menetyksissä
+2455|Kuuntele napauttamalla · ajon aikana torvipainikkeella
+2456|Henkilökohtainen rekisterikilpesi
+2457|Henkilökohtainen rekisterikilpesi – käytössä kaikissa autoissasi
+2458|Vaihda rekisterikilpi
+2459|Pikavalinta
+2460|Pinta: {part}
+2461|Osia ladataan…
+2462|Osiin ei juuri nyt saada yhteyttä. Ne tulevat näkyviin heti, kun olet taas verkossa.
+2463|Tälle ajoneuvolle ei ole bodykit-osia.
+2464|Ei saatavilla tälle mallille: {parts}.
+2465|Yksi osto avaa osan kaikki versiot ja pinnat. Vain ulkonäkö: ajettavuus ja osuma-alue pysyvät ennallaan.
+2466|Kolikot eivät riitä · {price}
+2467|Ota käyttöön · {price}
+2468|Showroom latautuu…
+2469|Takaisin tulostauluun
+2470|Valitse auto
+2471|Estä
+2472|Poista esto
+2473|Ilmianna
+2474|Muiden kuskiprofiilien katseluun tarvitset internetyhteyden.
+2475|Julkista kuskiprofiilia ei löytynyt.
+2476|Tämä kuskiprofiili on yksityinen.
+2477|Tämä showroom ei ole julkinen.
+2478|Sinulla ei ole vielä ajoneuvoa näytteillä. Valitse yksi autoistasi.
+2479|Tällä pelaajalla ei ole vielä ajoneuvoa näytteillä.
+2480|Tämä ajoneuvo ei ole vielä saatavilla nykyisessä peliversiossasi.
+2481|Ajoneuvoa ei voitu ladata.
+2482|Sija {rank}
+2483|Kaikkien ajoneuvojen tykkäykset
+2484|Tykkää
+2485|Omista ajoneuvoista ei voi tykätä
+2486|Luo ensin kuskiprofiili, jotta voit tykätä.
+2487|Tykkäystäsi ei voitu tallentaa. Yritä uudelleen.
+2488|Ajoneuvon tiedot
+2489|Teho
+2490|→ {value}
+2491|Ajettu tällä autolla
+2492|Vaihe {level}
+2493|Kuskin tilastot
+2494|Huippunopeus
+2495|Ajetut kilometrit
+2496|Ajoneuvot
+2497|Eniten ajettu
+2498|Suoritetut missiot
+2499|Saadut tykkäykset
+2500|Valo: päivä/yö ajovaloilla
+2501|Käynnistä moottori
+2502|Torvi
+2503|Boosti
+2504|Palauta kamera
+2505|Valitse reitti
+2506|Reitti
+2507|Saavutukset
+2508|/ {total} saavutusta
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Taso {stage}: {goal}
+2512|Kaikki tasot saavutettu · Titteli avattu
+2513|Palkinto tasoittain: ansiomerkki {stages} · tasolla V lisäksi titteli ”{title}”
+2514|{region} / {distance}
+2515|Alkuaika
+2516|Neljä väliporttia, kustakin +{bonus} s
+2517|Reitin kulku: portit 1–4 km:n kohdalla, maali 5 km:n kohdalla
+2518|Lähtöasetelma
+2519|Kaikille sama auto · Vakio
+2520|Paras aikasi
+2521|Ei nitroa, pelastusta eikä lisiä
+2522|Vaihda reittiä
+2523|Vastustaja
+2524|Vastustaja aika-ajossa
+2525|Ei haamua
+2526|Yksin kelloa vastaan
+2527|Ajaa mukana haamuna
+2528|Ladataan kavereiden jakamia ajoja…
+2529|Anna itsellesi nimi kuskiprofiilissa, niin kaverit voivat lähettää sinulle ajoja haamuina.
+2530|Tällä reitillä ei ole vielä yhtään kaverin jakamaa ajoa.
+2531|Jaettuja ajoja ei ole vielä otettu käyttöön palvelimella.
+2532|Jaettuihin ajoihin ei juuri nyt saada yhteyttä. Voit silti ajaa.
+2533|Jaettu ajo
+2534|Lähetä paras aika kavereille
+2535|Sinä valitset, kuka saa nähdä sen
+2536|Laina-auto latautuu…
+2537|Ladataan laina-autoa ja haamua…
+2538|Tulostaulu
+2539|Viikko
+2540|Kaikki
+2541|Kaverit
+2542|Aika-ajo
+2543|Showroom
+2544|Omat
+2545|Tämä viikko
+2546|Kukaan ei ole vielä saanut tykkäyksiä tällä viikolla.
+2547|Ei vielä ajoneuvoja näytteillä.
+2548|Showroom-listaan ei juuri nyt saada yhteyttä (offline?)
+2549|Klassinen · Pisteet
+2550|Vastavirtaan · Pisteet
+2551|Ei vielä kavereita, joilla on ennätys. Lisää kavereita valikosta.
+2552|Kaikki · Aika
+2553|Kaverit · Aika
+2554|Kukaan ei ole vielä ilmoittanut aikaa tällä reitillä.
+2555|Näytä sijoitukseni
+2556|Etsi kuski: #12345678 tai nimi
+2557|Etsi kuski
+2558|Hae
+2559|Haetaan…
+2560|Muiden kuskiprofiilien hakemiseen tarvitset internetyhteyden.
+2561|Sijasi: {rank}
+2562|yli {count}
+2563|Ei vielä pisteytettyä ajoa tällä viikolla
+2564|Ei vielä pisteytettyä ajoa
+2565|Anna itsellesi nimi kuskiprofiilissa, niin näet täällä kaverisi ja aika-ajot.
+2566|Valitse nimi ja tule mukaan
+2567|Ei vielä yhtään ajoa
+2568|Aiemmilla säännöillä · {date} asti
+2569|Tällä viikolla kukaan ei ole vielä ajanut – ole ensimmäinen!
+2570|Ei vielä tuloksia – ole ensimmäinen!
+2571|Tätä listaa ei ole vielä otettu käyttöön palvelimella.
+2572|Listaan ei juuri nyt saada yhteyttä (offline?)
+2573|Tulostauluun ei juuri nyt saada yhteyttä (offline?)
+2574|autona {car}
+2575|Profiiliin ei juuri nyt saada yhteyttä.
+2576|Oma showroom
+2577|Valitse auto ja katsele sitä
+2578|Kuskiprofiili
+2579|alkaen {date}
+2580|tästä lähtien
+2581|Kilven kehys
+2582|Ei kehystä
+2583|{count} / {total}
+2584|1v1 ja vertailu
+2585|Kopioi kuski-ID #{id}
+2586|Kuski-ID kopioitu
+2587|Kuski-ID: {id}
+2588|Omat ennätykset
+2589|Titteli
+2590|– enintään kolme
+2591|Banneri ja kehys
+2592|Napauta banneria tai kehystä.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} valittu – näkyy myös tulostaulussa, kaverilistassa ja 1v1-otteluissa.
+2596|Tapahtumat
+2597|Ajotilastot
+2598|– muut kuskit näkevät ajot, kilometrit ja ennätykset
+2599|– profiilisi ei ole julkinen
+2600|Tiukat ohitukset
+2601|Peliaika
+2602|Omat ajoneuvot
+2603|Valittu
+2604|– vain sinulle
+2605|Ansaittu yhteensä
+2606|Käytetty yhteensä
+2607|Valitse pelitila

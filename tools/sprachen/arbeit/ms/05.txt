@@ -1,0 +1,260 @@
+1041|Semburan api dari hujung ekzos apabila nitro dihidupkan dan apabila nitro tamat. Tuning → Penampilan → Ekstra → Ekzos.
+1042|Tiga letupan dengan api dan percikan apabila nitro tamat. Tuning → Penampilan → Ekstra → Ekzos.
+1043|Hon baharu untuk butang hon semasa memandu. Tuning → Penampilan → Ekstra → Hon.
+1044|Cat pas untuk semua kereta anda, percuma. Tuning → Penampilan → Cat → Cat pas.
+1045|Pratonton nombor plat
+1046|Belakang
+1047|Depan
+1048|Rawak
+1049|Set semula
+1050|Guna
+1051|Fon: GL-Nummernschild (percuma), D-DIN (OFL) · Bendera: flag-icons (MIT) · Jata kanton: ch-canton-symbols (CC BY-SA 4.0) · Kod bandar Jerman: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Nama atau kod
+1054|Cari bandar atau kod
+1055|Pilih negara
+1056|Nama, ISO atau kod (cth. FL)
+1057|Kod {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · nombor plat dari {country}
+1060|{codes} · tiada nombor plat kereta
+1061|{codes} · sedang disiapkan
+1062|{codes} · sama seperti {country}
+1063|Kegemaran: {country}
+1064|Kegemaran
+1065|Baru digunakan
+1066|{count, plural, other {# hasil}}
+1067|Semua negara A–Z
+1068|Semua
+1069|Eropah
+1070|Asia
+1071|Afrika
+1072|Amerika Utara
+1073|Amerika Selatan
+1074|Oceania
+1075|Albania
+1076|Austria
+1077|Bosnia dan Herzegovina
+1078|Belgium
+1079|Switzerland
+1080|Republik Czech
+1081|Jerman
+1082|Sepanyol
+1083|Perancis
+1084|United Kingdom
+1085|Greece
+1086|Croatia
+1087|Itali
+1088|Liechtenstein
+1089|Macedonia Utara
+1090|Belanda
+1091|Poland
+1092|Serbia
+1093|Türkiye
+1094|Kosovo
+1095|Nombor plat
+1096|Daerah
+1097|Jenis
+1098|Nombor dan huruf
+1099|Kanton
+1100|Nombor
+1101|Kraj
+1102|Digit pertama
+1103|Aksara selebihnya
+1104|Kod bandar
+1105|Huruf
+1106|Nombor
+1107|Matrícula
+1108|Département
+1109|Kod kawasan
+1110|Penanda usia
+1111|Huruf rawak
+1112|Bandar
+1113|Digit dan huruf
+1114|Awalan
+1115|Wilayah
+1116|Kenteken
+1117|Daerah
+1118|Siri
+1119|Tempat
+1120|Wilayah
+1121|Huruf dan nombor
+1122|Plat biasa
+1123|Plat pilihan
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Geneva
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Lucerne
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zurich
+1150|{code} Daerah {name}
+1151|{code} Warsaw ({name})
+1152|Warsaw Barat
+1153|Łódź Timur
+1154|{name} (bandar)
+1155|{name} (daerah)
+1156|Format belakang
+1157|Format depan
+1158|Satu baris {size}
+1159|Dua baris {size}
+1160|Format panjang {size}
+1161|Format tinggi {size}
+1162|Panjang {size}
+1163|Segi empat {size}
+1164|{size} dengan jalur UK
+1165|{size} dua baris
+1166|Negara atau negeri ini tidak menggunakan nombor plat depan.
+1167|Tiada nombor plat depan
+1168|Tiada nombor plat
+1169|Plat anda sekarang
+1170|Sudah diambil
+1171|Luar talian: sama ada nombor plat ini masih kosong akan disemak semasa menyimpan.
+1172|Nombor plat ini sudah dimiliki orang lain.
+1173|Nombor plat ini masih kosong.
+1174|Nombor plat tidak dapat dimuatkan sekarang. Semak sambungan anda.
+1175|Paling banyak {max, plural, other {# aksara}}, sekarang ada {n}.
+1176|Gabungan aksara ini tidak dibenarkan.
+1177|{field}: tidak wujud.
+1178|{field}: sila pilih.
+1179|{field}: sila isi.
+1180|{field}: yang dibenarkan ialah {list}.
+1181|{field}: gabungan ini tidak dikeluarkan.
+1182|{field}: tidak dikeluarkan.
+1183|{field}: tepat {count, plural, other {# digit}}.
+1184|{field}: tepat {count, plural, other {# aksara}}.
+1185|{field}: {min} hingga {max, plural, other {# digit}}.
+1186|{field}: {min} hingga {max, plural, other {# aksara}}.
+1187|{field}: digit sahaja.
+1188|{field}: tiada 0 di awal.
+1189|{field}: dari {value} ke atas.
+1190|{field}: paling tinggi {value}.
+1191|{field}: “{char}” tidak dibenarkan.
+1192|Ibu negeri: 4 hingga 6 aksara.
+1193|Daerah: 3 hingga 5 aksara.
+1194|Plat pilihan: huruf dahulu, kemudian digit (cth. ABC 1).
+1195|Plat biasa: digit dahulu (tanpa 0 di awal), kemudian huruf (cth. 123 AB).
+1196|Penanda usia: 02–26 atau 51–76.
+1197|Dua huruf, tiga digit, dua huruf, cth. AB 123 CD (tanpa O, Q, V, W, X, Y; tidak bermula dengan Z).
+1198|Format A12-B-345 dengan huruf A, E, O, J, K, M, T.
+1199|Format 1-ABC-123: digit 1–9, tiga huruf, tiga digit.
+1200|Selepas huruf kraj: satu digit, kemudian empat digit (cth. 1A2 3456).
+1201|Empat digit dan tiga konsonan, cth. 1234 BCD (tanpa vokal, tanpa Q, tanpa Ñ).
+1202|Format AA-123-AA (tanpa I, O, U; bukan SS, bukan WW di awal).
+1203|Tiga huruf (A B E Z H I K M N O P T Y X), sempang, empat digit.
+1204|Tiga atau empat digit, sempang, satu atau dua huruf, cth. 123-AB.
+1205|Dua huruf, tiga digit, dua huruf, cth. GH 123AB (tanpa I, O, Q, U).
+1206|Empat digit dan dua huruf, cth. 1234 AB (tanpa Q, W, X, Y).
+1207|Kenteken: nombor siri mengikut corak RDW, cth. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Siri tidak sepadan dengan kod daerah (2 huruf: 12345, 1234A, 123AC; 3 huruf: A123, 12AC).
+1209|Tiga atau empat digit, sempang, dua huruf, cth. 123-AB.
+1210|Selepas wilayah: 1 huruf + 4–5 digit, 2 huruf + 3–4 digit atau 3 huruf + 2–3 digit.
+1211|Tiga digit (101–999) dan dua huruf A–Q, cth. 234-AB.
+1212|520 × 112 mengikut DPSHTRR. Tiada kod wilayah. Huruf tanpa O, Q, V, X, Y, W; Z di awal hanya untuk kenderaan kerajaan.
+1213|520 × 120 atau 300 × 200, tinggi aksara 67 mm, jalur tepi merah-putih-merah (tinggi jalur 8 mm ialah anggaran). Jata negeri sangat dipermudah, dengan nama negeri. Fon: D-DIN sebagai penghampiran. Kod pihak berkuasa (BH, BP, FV, JW, kerajaan negeri) tidak boleh dipilih. Kod B = Bregenz (sumber turut menyebut B untuk kerajaan negeri Burgenland).
+1214|520 × 110, tanpa jalur negara, tanpa kaitan dengan tempat. Hanya huruf yang kelihatan sama dalam tulisan Latin dan Cyril: A E O J K M T.
+1215|520 × 110, aksara dan bingkai merah delima (RAL 3003). Format digit-tiga huruf-tiga digit.
+1216|Ukuran depan 300 × 80, belakang 500 × 110 atau 300 × 160 (Wikipedia/VTS). Fon: D-DIN sebagai penghampiran fon plat Switzerland. Paling banyak 6 digit; nombor maksimum setiap kanton tidak disahkan satu per satu. Bingkai dan tinggi aksara diambil daripada gambar rujukan.
+1217|520 × 110. Aksara kedua = huruf kraj, kemudian digit atau huruf, ruang, empat digit.
+1218|FE-Mittelschrift (GL-Nummernschild, percuma); jika gabungan terlalu panjang, Engschrift yang sempit seperti dalam FZV. Pelekat dilukis secara ringkas. Jalur Euro 44 mm sepanjang tinggi dalaman (sumber menyebut 45 × 88 mm, paparan mengikut foto rujukan).
+1219|500 × 110, nombor seluruh negara: empat digit dan tiga konsonan (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, nombor seluruh negara (tidak terikat pada tempat). Jalur kanan: nombor département boleh dipilih bebas. Huruf tanpa I, O, U; SS dan WW tidak dikeluarkan.
+1221|Putih di depan, kuning di belakang, tinggi aksara 79 mm, jarak antara kumpulan 33 mm. Fon yang diwajibkan (Charles Wright 2001) tidak percuma: D-DIN Bold sebagai penghampiran. Kod kawasan: huruf pertama mengikut kawasan DVLA (tanpa I, Q, Z), huruf kedua tanpa I, Q, Z (bukan semua gabungan benar-benar dikeluarkan). Format Ireland Utara belum disediakan.
+1222|520 × 110. Hanya Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (kelihatan sama seperti A B E Z H I K M N O P T Y X).
+1223|520 × 110. Jata Croatia antara kod bandar dan digit. Q, W, X, Y tidak digunakan.
+1224|Belakang 520 × 110, depan 360 × 110. Jalur kanan (tahun/wilayah) tidak wajib. Huruf tanpa I, O, Q, U.
+1225|Aksara putih atas hitam, jejari bucu 1 cm, jata negara kecil (dibahagi emas/merah, bergaris tepi hitam) antara FL dan nombor. Fon seperti di Switzerland: D-DIN sebagai penghampiran. Hingga 5 digit.
+1226|520 × 110, garis bingkai dengan jejari bucu 12. Jalur merah: kod wilayah dan dua huruf akhir dalam tulisan Cyril. Huruf tanpa Q, W, X, Y.
+1227|Fon kenteken tidak percuma: D-DIN Bold sebagai penghampiran. Susunan baris pada plat 340 × 210 tidak disahkan (andaian: kumpulan 1–2 di atas, kumpulan 3 di bawah).
+1228|520 × 110. Kod daerah dua huruf: 5 digit, 4 digit + huruf atau 3 digit + 2 huruf; tiga huruf: huruf + 3 digit atau 2 digit + 2 huruf. Tiada Q; B, D, I, O, Z tidak ada dalam siri.
+1229|520 × 110 (kotak maklumat; dalam teks 520.5 × 112.9). Antara kod tempat dan digit terdapat Salib Serbia pada perisai, di bawahnya kod tempat dalam tulisan Cyril. Sejak 2017 tiada Ć Č Š Ž Đ W Y dalam siri.
+1230|520 × 110, jalur TR biru tanpa bintang EU. Fon tidak dinyatakan: D-DIN Bold sebagai penghampiran. Huruf tanpa Ç Ğ İ Ö Ş Ü Q W X; paling banyak 6 aksara selepas kod wilayah.
+1231|520 × 110, putih memantul cahaya, bingkai hitam 4 mm, aksara hitam. Kod wilayah, jata, tiga digit (dari 101), sempang, dua huruf A–Q.
+1232|Pesaing
+1233|Kumpul reputasi dalam perjalanan biasa dan selesaikan tugasan pesaing seterusnya, barulah dia mencabar anda. Dalam perlumbaan, anda memandu kereta pinjam standard kilang.
+1234|Tempat {place}
+1235|“{text}”
+1236|Kereta pinjam anda
+1237|DIKALAHKAN
+1238|Reputasi anda
+1239|pesaing seterusnya: {n}
+1240|{count, plural, other {{n} syiling}}
+1241|{n} XP pas
+1242|{n} reputasi
+1243|Gelaran “{title}”
+1244|Cat + pelekat
+1245|Lawan semula
+1246|Lawan semula · ganjaran sedia
+1247|Cabar
+1248|Jarak
+1249|Masih berkunci. Penuhi kedua-duanya:
+1250|Reputasi {n} / {goal}
+1251|Mulakan pemanduan. Dia akan muncul dalam perjalanan anda yang seterusnya.
+1252|Cabaran · Tempat {place}
+1253|Lawan semula · Tempat {place}
+1254|Menang lawan tempat {place}
+1255|Kalah lawan tempat {place}
+1256|Kemalangan – kalah lawan tempat {place}
+1257|Ditahan polis – kalah lawan tempat {place}
+1258|VS
+1259|Kereta pinjam anda: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} hp · 0–100 dalam {time} s · {speed} km/j · standard kilang, tanpa tuning
+1261|Jarak: <b>{distance}</b>
+1262|Jarak: <b>{distance}</b> · lebih sukar sedikit daripada kali pertama
+1263|Jom mula
+1264|Memuatkan kereta…
+1265|Menang lawan semula. Ganjaran minggu ini sudah anda terima.
+1266|Cat “{paint}” untuk {car} anda
+1267|Baharu: gelaran “{title}” · {paints} · pelekat “{sticker}”
+1268|Baharu: gelaran “{title}” · {paints} · pelekat “{sticker}” · <b>{special}</b> dalam garaj anda
+1269|Pesaing seterusnya · Tempat {place}
+1270|{ruf} reputasi + {task}
+1271|Anda telah mengalahkan semua 10 pesaing. Anda kini nombor 1.
+1272|Beza {n} s!
+1273|Lagi sekali
+1274|Reputasi: +{n} (jumlah {total})
+1275|Pesaing {name}: {task}
+1276|Seorang pesaing menunggu anda. Mula memandu!
+1277|{name} terlanggar!
+1278|Polis memburu anda berdua!
+1279|Fasa 1: Trafik sesak
+1280|Fasa 2: Polis
+1281|Fasa 3: Ribut
+1282|PESAING DITEMUI
+1283|MENANG
+1284|{n} / {goal, plural, other {# perjalanan mod Klasik ditamatkan}}
+1285|{goal, plural, other {Tamatkan # perjalanan dalam mod Klasik}}
+1286|{n} / {goal} km di lorong kecemasan
+1287|{goal} km di lorong kecemasan
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Pengekor dielak
+1291|{goal}× Pengekor dielak
+1292|{n} / {goal} × Cucuk angin
+1293|{goal}× Cucuk angin
+1294|{n} / {goal} × Tukar dua lorong
+1295|{goal}× Tukar dua lorong
+1296|{n} / {goal} × Lepas daripada polis
+1297|{goal}× Lepas daripada polis
+1298|{n} / {goal} × Sipi-sipi
+1299|{goal}× Sipi-sipi
+1300|{n} / {goal} × Kawalan diperoleh semula

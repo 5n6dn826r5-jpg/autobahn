@@ -1,0 +1,20 @@
+119|{car} -kuski
+120|{car} -asiantuntija
+377|Sama lähtöliikenne molemmille, se reagoi ajotapaasi. Ei nitroa, pelastusta eikä lisiä. Haamu ei voi törmätä sinuun.
+526|Keskitumma
+859|Tasosta {n} alkaen
+860|Premium · tasosta {n} alkaen
+863|{xp} XP:n välein <b>{coins, plural, one {+# kolikko} other {+# kolikkoa}}</b>
+864|{xp} XP:n välein <b>{coins, plural, one {+# kolikko} other {+# kolikkoa}}</b> · <b>{count, plural, one {# laatikko} other {# laatikkoa}} valmiina</b>
+1031|{info}. Boostiajoja ei lasketa tulostaululle. Ota käyttöön passin välilehdellä ”{tab}”.
+1327|Perheauto jätti sinut taakse. Auts.
+1350|Okei… olet hyvä. Respektit.
+1388|Lainsuojattomat voittavat aina.
+1520|Boostiajo – ei lasketa tulostaululle
+1795|Vakiokuntoinen laina-auto · ei nitroa, pelastusta eikä lisiä
+1899|Hohdon kylläisyys
+2184|vaatii {km} km
+2395|Ei myynnissä kaupassa – avaa se passissa.
+2396|Vaatii {km} km · {price}
+2595|{name} valittu – näkyy myös tulostaululla, kaverilistassa ja 1v1-otteluissa.
+2610|Ohita, väistä ja pidä putki päällä.

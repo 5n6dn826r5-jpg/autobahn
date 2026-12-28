@@ -1,0 +1,260 @@
+2088|Prek Nitro poshtë djathtas
+2089|Prek Nitro poshtë djathtas: {sec, plural, one {# sekondë} other {# sekonda}} më shpejt dhe pikë të dyfishta. Këtu merr 2 bombola falas – të tjera gjen në dyqan dhe te shpërblimi ditor.
+2090|Butoni i rrumbullakët me bombolën, krejt poshtë djathtas. Pranë tij është boria – ajo është vetëm për qejf.
+2091|Nitroja u ndez!
+2092|Humbje kontrolli
+2093|Prek shpejt!
+2094|Tani do të të rrëshqasë pjesa e pasme! Koha ngadalësohet – prek sa më shpejt që mundesh, derisa rrethi të mbushet.
+2095|Më shpejt shkon duke prekur me dy gishta me radhë.
+2096|Tepër ngadalë – makina rrotullohet, në lojën e vërtetë xhiroja do të kishte mbaruar. Përsëri!
+2097|E rimore kontrollin!
+2098|Radarë & makina me defekt
+2099|Shmang makinën me defekt, kape radarin
+2100|Në korsinë e emergjencës ndonjëherë ka makina me defekt – mos u përplas me to! Radari, përkundrazi, sjell pikë: sa më shpejt, aq më shumë (nga {speed}).
+2101|Qëndro në tri korsitë e rrugës dhe del vetvetiu.
+2102|Të kapi radari!
+2103|Daljet
+2104|Kalo pranë daljes
+2105|Çdo dalje që e kalon jep pikë bonus. Nga shumëzuesi ×3 quhet “{bonus}” – dyfishi i pikëve!
+2106|Dalje!
+2107|Policia
+2108|Duro derisa të dorëzohet
+2109|3× kalim tepër i ngushtë ose tepër gjatë në korsinë e emergjencës? Atëherë vjen policia. Duro derisa të dorëzohet (zakonisht 30 sekonda, këtu vetëm 12) ose bëje të përplaset në trafik. Gjatë ndjekjes pikët vlejnë dyfish.
+2110|Kalo ngjitur me makinat – atëherë policia duhet t’u shmanget (“{bonus}”) dhe ndoshta përplaset.
+2111|I ike policisë!
+2112|Eventet
+2113|Ndërro korsinë para punimeve
+2114|Sa më shumë kilometra të bësh gjithsej, aq më shumë evente zhbllokohen: tunel, korridor i shpëtimit, stuhi … Këtu ka punime në rrugë – një korsi është e mbyllur.
+2115|Shiko tabelat paralajmëruese dhe ndërro korsinë me kohë.
+2116|I kalove punimet!
+2117|Përplasje
+2118|Majtas, në barrierën mbrojtëse
+2119|Përplasja e mbyll xhiron. Provoje: ngas majtas në barrierën mbrojtëse!
+2120|Pas përplasjes sheh pikët, monedhat dhe XP për Battle Pass. Në tutorial sigurisht që asgjë nuk llogaritet.
+2121|Xhiroja mbaroi!
+2122|Pikë
+2123|XP
+2124|Tutoriali u krye!
+2125|Je gati për autostradën.
+2126|Përveç Klasik ka edhe Kundër trafikut (i gjithë trafiku vjen drejt teje), Garë me kohën ({distance} kundër orës) dhe 1v1 kundër miqve – i zgjedh poshtë logos.
+2127|Shpërblimi yt
+2128|Shpërblimin e ke marrë tashmë.
+2129|Te turi i menysë
+2130|Gati
+2131|Garazhi
+2132|Këtu zgjedh makinën tënde dhe blen të reja.
+2133|Tuning & pamja
+2134|Tuningu e bën makinën tënde më të shpejtë (motori, nitroja …). Te Pamja ndryshon vetëm dukjen: bojën, fellnet, stickerat, neonin.
+2135|Showroom
+2136|Showroom-i yt është profili yt publik i shoferit: zgjidh këtu një nga makinat e tua. Të tjerët e shohin me bojën, tuningun dhe targën, bashkë me të dhënat e tua të shoferit, dhe mund t’i bëjnë like. Çfarë është publike e vendos te Cilësimet, nën “Llogaria”.
+2137|Targa
+2138|Te profili yt (lart majtas) vendos targën tënde.
+2139|Detyrat
+2140|Detyrat ditore dhe javore sjellin monedha shtesë.
+2141|Battle Pass
+2142|Me çdo xhiro mbledh XP dhe ngjitesh në nivele. Rreshtin falas e merr kushdo, Premium ka shpërblime shtesë.
+2143|Renditja & miqtë
+2144|Krahasohu me të tjerët, gjej miq dhe sfidoji në 1v1.
+2145|Modaliteti
+2146|Këtu zgjedh modalitetin: Klasik, Kundër trafikut, Garë me kohën ose 1v1.
+2147|Cilësimet
+2148|Këtu mund ta përsërisësh tutorialin kurdo.
+2149|Përfundo turin
+2150|Prek për të vazhduar
+2151|Modaliteti
+2152|Rekord
+2153|Koha rekord
+2154|Rekordi, {mode}: {points}
+2155|Koha më e mirë, Garë me kohën, {track}: {time}
+2156|Koha më e mirë, Garë me kohën, {track}: ende asnjë
+2157|Hap dyqanin
+2158|{count, plural, one {Posta, # i palexuar} other {Posta, # të palexuara}}
+2159|Rruga: {track}, {region}. Zgjidh rrugën
+2160|Hap profilin e shoferit
+2161|Garazhi
+2162|Detyrat
+2163|Pass
+2164|Renditja
+2165|Rivalët
+2166|Posta
+2167|Menyja
+2168|Cilësimet
+2169|Klasik
+2170|Trafik normal, polici dhe evente
+2171|Kundër trafikut
+2172|Të gjithë vijnë drejt teje. Sa gjatë do të durosh?
+2173|Garë me kohën
+2174|5 km, 5 porta: arri finishin para se të mbarojë koha
+2175|1v1 kundër miqve
+2176|Live kundër një miku, 3 raunde
+2177|{count, plural, one {monedhë} other {monedha}}
+2178|{name} (kyçur)
+2179|Ndrysho profilin
+2180|Zgjidh foton e profilit
+2181|Hiq foton e profilit
+2182|Emri yt në lojë
+2183|{count, plural, one {#× kaluar} other {#× kaluar}}
+2184|nga {km} km
+2185|Të humbura
+2186|E humbur · {done} / {goal}
+2187|E humbur · {done} / {goal} km
+2188|{count, plural, one {# monedhë e pamarrë} other {# monedha të pamarra}}
+2189|Rekord
+2190|Xhiro
+2191|Kilometra
+2192|Xhiroja më e gjatë
+2193|Shpejtësia max
+2194|Për një fije
+2195|Ikje nga policia
+2196|Përplasje të policisë
+2197|Të paduruar të shmangur
+2198|Nitro e ndezur
+2199|Shumëzuesi më i mirë
+2200|Koha e ngasjes
+2201|Seria më e gjatë
+2202|Detyra të kryera
+2203|Makina
+2204|Makina e preferuar
+2205|Të ndryshohet targa?
+2206|S’ke mjaft monedha
+2207|Targa e deritanishme
+2208|Targa e re
+2209|Gjendja aktuale
+2210|Kostoja e ndryshimit
+2211|Gjendja më pas
+2212|Ndryshimi tjetër
+2213|Për këtë ndryshim të targës të duhen {cost}.<br>Gjendja jote: {balance}.<br>Të mungojnë edhe {missing}.
+2214|{count, plural, one {Ndrysho për # monedhë} other {Ndrysho për # monedha}}
+2215|Këtë targë e ka tashmë dikush.
+2216|Këtë targë e ka tashmë dikush. Zgjidh një tjetër.
+2217|Çmimi ka ndryshuar. Nuk u zbrit asgjë. Kontrollo shumën e re.
+2218|Baneri “{name}”
+2219|Korniza “{name}”
+2220|Shpërblimet e sezonit të kaluar
+2221|Të arritura, por të pamarra. U shtuan tashmë: {items}.
+2222|Te Battle Pass
+2223|Battle Pass · niveli {level}, dhënë më vonë
+2224|{count}× {item}
+2225|Edhe {d} d {h} h
+2226|Edhe {h} h {m} min
+2227|Edhe {m} min
+2228|Showroom
+2229|Krijo së pari një profil shoferi, që të tjerët ta shohin makinën tënde.
+2230|Ekspozo një makinë
+2231|Prek një makinë nga garazhi yt. Të tjerët e shohin me bojën dhe tuningun tënd.
+2232|E ekspozuar
+2233|U ruajt, por ende nuk u ngarkua. Kjo bëhet automatikisht sapo serveri të jetë përsëri i arritshëm.
+2234|Raporto: {name}
+2235|Pse po e raporton këtë lojtar? Ne kontrollojmë çdo raportim.
+2236|Emër fyes
+2237|Targë ose automjet fyes
+2238|Mashtrim ose hile
+2239|Diçka tjetër
+2240|Opsionale: çfarë saktësisht? (maks. 300 karaktere)
+2241|Blloko edhe lojtarin
+2242|Dërgo raportimin
+2243|Ende nuk ke profil online.
+2244|Raportimi nuk është i mundur tani. Provo përsëri më vonë.
+2245|Faleminderit për raportimin
+2246|Do ta shqyrtojmë.
+2247|Do ta shqyrtojmë. Lojtari tani është i bllokuar për ty.
+2248|Lojtarë të bllokuar
+2249|Lojtar
+2250|Zhblloko
+2251|Nuk ke bllokuar askënd.
+2252|Lojtarët e bllokuar nuk i sheh në renditje dhe në showroom, dhe ftesat e tyre për 1v1 nuk shfaqen.
+2253|Gati
+2254|Përdor kodin
+2255|Shkruaj kodin tënd dhuratë për të marrë shpërblime ekskluzive.
+2256|Kodi dhuratë
+2257|Ngjit
+2258|Ngjit tekstin e kopjuar
+2259|Ngjitja nuk lejohet – mbaj gishtin gjatë mbi fushë dhe zgjidh “Ngjit”.
+2260|Përdor
+2261|Po kontrollohet…
+2262|Llogaria
+2263|Mysafir – pa kopje rezervë
+2264|Offline – ruhet më vonë
+2265|Ke hyrë · ruajtja në pritje
+2266|Ke hyrë · u ruajt
+2267|{date} {time}
+2268|asnjëherë
+2269|Ruajtja e fundit: <b>{at}</b>
+2270|Ruajtja e fundit: <b>{at}</b> · progres i ri në pritje
+2271|Llogari Highway Overdose
+2272|pa email
+2273|Llogaria jote
+2274|Ke hyrë me {provider}
+2275|Dil
+2276|Ruaj tani
+2277|Po ruhet…
+2278|U ruajt.
+2279|S’ka lidhje. Ruhet automatikisht sapo të jesh online.
+2280|Ruajtja dështoi.
+2281|Dole nga llogaria. Progresi yt mbetet në këtë pajisje.
+2282|Fshi llogarinë
+2283|Harrove fjalëkalimin?
+2284|Krijo llogari
+2285|Hyr
+2286|Shkruaj email-in tënd. Do të marrësh një link për të vendosur një fjalëkalim të ri.
+2287|Me llogari, progresi yt ruhet. Mund ta marrësh me vete në një telefon të ri dhe nuk humb asgjë nëse e fshin aplikacionin.
+2288|Si mysafir, progresi ruhet vetëm në këtë pajisje. Nëse fshihet aplikacioni, progresi humbet.
+2289|Hyr me {provider}
+2290|ose me llogari Highway Overdose
+2291|Email
+2292|Fjalëkalimi
+2293|Fjalëkalimi (min. 8 karaktere)
+2294|Përsërit fjalëkalimin
+2295|Dërgo linkun
+2296|Dërgo përsëri email-in
+2297|Dërgo përsëri pas {seconds} s
+2298|Kthehu te hyrja
+2299|Ke tashmë llogari? Hyr
+2300|Krijo llogari të re
+2301|Harrove fjalëkalimin?
+2302|Shkruaj një email të vlefshëm.
+2303|Fjalëkalimi duhet të ketë të paktën 8 karaktere.
+2304|Shkruaj fjalëkalimin.
+2305|Fjalëkalimet nuk përputhen.
+2306|Nëse ekziston një llogari me <b>{email}</b>, linku është rrugës. Shiko edhe te dosja Spam.
+2307|Edhe pak: të dërguam një email te <b>{email}</b>. Prek linkun në të dhe pastaj hyr këtu.
+2308|Hyre në llogari. Nga tani progresi yt ruhet automatikisht.
+2309|Email-i u konfirmua – ke hyrë.
+2310|Të fshihet llogaria?
+2311|Fshihen të dhënat e hyrjes, progresi në cloud dhe profili yt online (renditja, miqtë, showroom-i). Kjo <b>nuk mund të zhbëhet</b>.<br><br>Progresi në këtë pajisje mbetet si mysafir.
+2312|FSHI
+2313|Për konfirmim shkruaj {word}
+2314|Konfirmimi
+2315|Fshi përgjithmonë
+2316|Po fshihet…
+2317|Fshirja dështoi.
+2318|Llogaria jote u fshi.
+2319|Cilin progres do të mbash?
+2320|Në këtë pajisje dhe në llogarinë tënde ka progres të ndryshëm. Tjetri zëvendësohet – para kësaj ruajmë një kopje rezervë në pajisje.
+2321|Kjo pajisje
+2322|Llogaria (cloud)
+2323|{km} km · {runs, plural, one {# xhiro} other {# xhiro}}
+2324|{cars, plural, one {# makinë} other {# makina}} · {coins}
+2325|Bashkoji të dyja
+2326|Makinat, pjesët dhe rekordet nga të dyja. Emri dhe monedhat vijnë nga llogaria.
+2327|Fjalëkalim i ri
+2328|Fjalëkalim i ri (min. 8 karaktere)
+2329|Përsërite
+2330|Të paktën 8 karaktere.
+2331|Fjalëkalimi u ndryshua. Ke hyrë.
+2332|Autostrada
+2333|Gjermania
+2334|Ura pylli dhe turbina me erë
+2335|Qafa e Alpeve
+2336|Zvicra
+2337|Liqen mali dhe viadukte
+2338|Tokyo Bay
+2339|Japonia
+2340|Autostrada të ngritura nën dritën neon
+2341|Unaza e Dunave
+2342|Emiratet
+2343|Kreshta rëre në dritën e mbrëmjes
+2344|Red Canyon
+2345|SHBA
+2346|Shkëmbinj ranorë dhe ura çeliku
+2347|{item}: {detail}

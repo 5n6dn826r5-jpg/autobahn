@@ -1,0 +1,78 @@
+2608|Mod permainan
+2609|Mata tertinggi
+2610|Potong, elak dan kekalkan kombo anda.
+2611|Trafik bertentangan
+2612|Cari celah dalam trafik bertentangan.
+2613|{distance} · {gates, plural, other {# gerbang}}
+2614|Sampai ke penamat sebelum masa tamat.
+2615|Langsung · 3 pusingan
+2616|Kalian memandu serentak dalam trafik yang sama.
+2617|Rekod {points}
+2618|Masa terbaik {time}
+2619|Nitro, berlian, pakej
+2620|1v1, perbandingan, perjalanan dikongsi
+2621|{count, plural, other {# lencana dan gelaran}}
+2622|Sepanduk, bingkai, nombor plat
+2623|Berita dan hadiah
+2624|Grafik, bunyi, kawalan, akaun
+2625|Masukkan kod hadiah
+2626|Mel pemandu
+2627|{count, plural, other {# belum dibaca}}
+2628|Semua dibaca
+2629|Mesej
+2630|Hadiah
+2631|Hadiah sudah dilihat
+2632|Sudah dikreditkan pada {date}
+2633|Dikreditkan pada {date}
+2634|Dilihat pada {date}
+2635|Lihat
+2636|Sedang dibuka…
+2637|Permintaan kawan
+2638|{name} mahu berkawan dengan anda
+2639|Ke senarai kawan
+2640|{name} menghantar perjalanan
+2641|{track} · {time}
+2642|Lawan perjalanan ini
+2643|Notis
+2644|Berita
+2645|Tetapkan nama dalam profil pemandu untuk melihat permintaan kawan dan perjalanan yang dikongsi di sini.
+2646|Mesej kawan belum disediakan pada pelayan.
+2647|Mesej kawan tidak dapat dicapai sekarang.
+2648|Grafik
+2649|Bunyi
+2650|Kawalan
+2651|Kualiti grafik
+2652|Rendah: kurang hiasan, tiada bayang dan pantulan, resolusi lebih rendah
+2653|Automatik
+2654|Tinggi
+2655|Rendah
+2656|Pantulan
+2657|Cat, kaca dan jalan basah
+2658|dimatikan pada grafik rendah
+2659|Kurangkan gerakan
+2660|tanpa gerakan kamera, denyutan cahaya dan animasi kiraan
+2661|ikut tetapan sistem
+2662|Kamera stabil
+2663|kurang goyangan dan condongan
+2664|Kawalan semasa memandu
+2665|Sisi untuk nitro dan hon, meter kelajuan di sisi bertentangan
+2666|Tangan kanan
+2667|Tangan kiri
+2668|Bantuan
+2669|Ulang tutorial memandu
+2670|Ulang jelajah menu
+2671|{count, plural, other {# disekat}}
+2672|Privasi
+2673|Profil awam
+2674|Showroom kelihatan
+2675|Tunjuk nombor plat
+2676|Tunjuk statistik kenderaan
+2677|Nombor plat anda hanya dihantar jika “{option}” dihidupkan. Jika tidak, orang lain melihat plat neutral.
+2678|Gagal menyimpan
+2679|Peranti anda tiada ruang lagi untuk simpanan permainan. Apa yang anda peroleh mulai sekarang akan hilang selepas permainan ditutup. Kosongkan ruang storan.
+2680|Peranti anda tiada ruang lagi untuk simpanan permainan. Apa yang anda peroleh mulai sekarang akan hilang selepas permainan ditutup. Kosongkan ruang storan atau sandarkan simpanan anda dengan akaun.
+2681|Jarak
+2682|{points} · {distance}
+2683|Pembelian dibatalkan
+2684|Baki anda yang disahkan tidak cukup untuk pembelian ini. Barang telah dipulangkan dan baki anda kembali betul.
+2685|Harga telah berubah sebelum pembelian disahkan. Syiling anda sudah dikembalikan. Sila muat semula permainan untuk melihat harga semasa.

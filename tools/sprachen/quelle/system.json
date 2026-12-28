@@ -1,0 +1,20 @@
+{
+  "system.version": { "de": "Version {version}", "wo": "Hauptmenü oben rechts, klein: Stand des Spiels. version = Datum und Uhrzeit oder „dev“", "max": 26 },
+  "audio.group.engine": { "de": "Motor und Auspuff", "wo": "Einstellungen, Ton: Regler für die Lautstärke dieser Geräusche", "max": 30 },
+  "audio.group.turbo": { "de": "Turbo und Mechanik", "wo": "Einstellungen, Ton: Regler für Turbolader und mechanische Geräusche", "max": 30 },
+  "audio.group.wind": { "de": "Wind und Straße", "wo": "Einstellungen, Ton: Regler für Fahrtwind und Rollgeräusche", "max": 30 },
+  "audio.group.boost": { "de": "Nitro und Super Boost", "wo": "Einstellungen, Ton: Regler für die Geräusche von Nitro und Superboost", "max": 30 },
+  "audio.group.backfire": { "de": "Fehlzündungen", "wo": "Einstellungen, Ton: Regler für das Knallen aus dem Auspuff", "max": 30 },
+  "audio.group.traffic": { "de": "Verkehr und Umgebung", "wo": "Einstellungen, Ton: Regler für andere Autos, Regen, Sirenen", "max": 30 },
+  "audio.group.menu": { "de": "Menü und Meldungen", "wo": "Einstellungen, Ton: Regler für Knopftöne und Signaltöne", "max": 30 },
+  "system.layer.rival": { "de": "Rivale", "wo": "Vorleseprogramm, Name des Fensters: Vorstellung eines Computergegners" },
+  "system.layer.intro": { "de": "Einführung", "wo": "Vorleseprogramm, Name des Fensters: Fragen und Hinweise zum Tutorial" },
+  "system.layer.menuTour": { "de": "Menü-Tour", "wo": "Vorleseprogramm, Name des Fensters: Rundgang durch die Menüs" },
+  "system.layer.install": { "de": "Installation", "wo": "Vorleseprogramm, Name der Seite: Spiel als App auf den Startbildschirm legen" },
+  "system.layer.reward": { "de": "Belohnung", "wo": "Vorleseprogramm, Name des Fensters: Eine Belohnung aus dem Battle Pass wird gezeigt" },
+  "system.layer.delivery": { "de": "Lieferung", "wo": "Vorleseprogramm, Name des Fensters: Ein Geschenk wird als Lieferung enthüllt" },
+  "system.layer.driverProfile": { "de": "Fahrerprofil einrichten", "wo": "Vorleseprogramm, Name der Seite beim ersten Start: Name, Bild und Kennzeichen wählen" },
+  "system.layer.unlock": { "de": "Freischaltung", "wo": "Vorleseprogramm, Name des Fensters: Neues Auto, neuer Titel oder Ähnliches wurde freigeschaltet" },
+  "system.layer.controlRoom": { "de": "Leitstelle", "wo": "Vorleseprogramm, Name des Fensters: PIN-Abfrage des Verwaltungsmodus (nur für den Entwickler)" },
+  "system.layer.menu": { "de": "Menü", "wo": "Vorleseprogramm, Name einer Vollbild-Seite ohne eigene Überschrift" }
+}

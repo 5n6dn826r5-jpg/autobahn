@@ -1,0 +1,32 @@
+44|Tu navegador no le permite al juego guardar datos. Puedes manejar, pero al cerrar se pierde todo. Permite los datos del sitio para esta página o sal del modo privado.
+68|En la línea de salida
+85|{count, plural, one {# contrarreloj completada} many {# de contrarrelojes completadas} other {# contrarrelojes completadas}}
+232|Duplicación con video
+306|En el servidor hay otro mejor tiempo. Vuelve a marcar tu tiempo y luego compártelo.
+379|Contrarrelojes compartidas
+398|Invitación enviada. {name} tiene que aceptar. La solicitud vence en 2 minutos.
+399|Revancha solicitada. {name} tiene que aceptar. La solicitud vence en 2 minutos.
+433|{name} usa otra versión del juego. Recarguen ambos el juego y el duelo funcionará.
+505|Logra 500 maniobras por poco o por un pelo
+665|{coins, plural, one {+# moneda · nitro ×{nitro}} many {+# de monedas · nitro ×{nitro}} other {+# monedas · nitro ×{nitro}}}
+878|Pintura de temp.
+1517|¡Despertaste!
+1573|Ver video · restantes hoy: {left}
+1577|Para la próxima carrera · restantes hoy: {left}
+1631|Compra con dinero real a través de tu tienda de apps. Se aplica el precio que se muestra ahí.
+1669|Desbloquea la línea premium de esta temporada, también en los niveles que ya alcanzaste. Solo es válido para la temporada en curso.
+1692|Espacio insuficiente
+1693|En tu reserva caben como máximo {max} tanques. Ya tienes {have}. El paquete completo no cabe; por eso la compra está bloqueada.
+1694|En tu reserva caben como máximo {max} tanques. Ya tienes {have} y {free, plural, one {solo cabe # más} many {solo caben # más} other {solo caben # más}}. El paquete completo no cabe; por eso la compra está bloqueada.
+1934|Comprar color · {price}
+2094|¡La parte trasera de tu auto está a punto de derrapar! El tiempo pasa más lento: toca lo más rápido que puedas hasta llenar el círculo.
+2400|Te faltan {price}
+2407|{count, plural, one {una carrera · restantes hoy: #} many {una carrera · restantes hoy: #} other {una carrera · restantes hoy: #}}
+2416|De fábrica: a partir del nivel I obtienes más aceleración y velocidad máxima.
+2417|De fábrica: a partir del nivel I, el auto va más bajo, se balancea menos y es más estable al cambiar de carril.
+2418|De fábrica: a partir del nivel I obtienes una dirección más directa, más agarre y cambios de carril más rápidos.
+2419|De fábrica: a partir del nivel I obtienes un impulso más largo y más fuerte.
+2424|Volver a lo de fábrica
+2454|Humo de color al hacer dobles cambios de carril y zigzags, y al perder el control
+2456|Tu placa personal
+2457|Tu placa personal: vale para todos tus autos

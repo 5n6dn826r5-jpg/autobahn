@@ -1,0 +1,260 @@
+0|E-mailadres of wachtwoord onjuist.
+1|Tik eerst op de link in de bevestigingsmail.
+2|Er is al een account met dit e-mailadres. Log in.
+3|Het wachtwoord is te zwak (minstens 8 tekens, niet te simpel).
+4|Te veel pogingen. Probeer het over een paar minuten opnieuw.
+5|Dit e-mailadres is ongeldig.
+6|Registreren kan op dit moment niet.
+7|Het nieuwe wachtwoord moet anders zijn dan het oude.
+8|Dat is niet gelukt. Probeer het later opnieuw.
+9|Geen internetverbinding.
+10|De link is verlopen. Vraag “Wachtwoord vergeten” opnieuw aan.
+11|De link is verlopen of al gebruikt.
+12|Inloggen is niet gelukt.
+13|Je bent al ingelogd met een ander account. Log daar eerst uit en open de link dan opnieuw.
+14|Het account kan op dit moment niet worden verwijderd. Probeer het later opnieuw.
+15|Als dit adres nog niet is bevestigd, is er een nieuwe mail onderweg. Kijk ook in je spammap.
+16|De laatste mail is net pas verstuurd. Wacht nog even.
+17|Zonder naam
+18|Deze code is ongeldig. Controleer wat je hebt ingevoerd.
+19|Deze code is al ingewisseld.
+20|Deze code is helaas verlopen.
+21|Deze code is niet meer beschikbaar.
+22|Je hebt deze auto al.
+23|Te veel ongeldige pogingen. Wacht even.
+24|Je rijdersprofiel kon niet worden bevestigd.
+25|Je hebt een internetverbinding nodig om een code in te wisselen.
+26|Er kon geen verbinding met de server worden gemaakt. Probeer het later opnieuw.
+27|Deze code bevat diamanten. Die horen bij je spelaccount: log in en wissel hem dan in. De code blijft geldig.
+28|Cadeaucodes zijn nog niet ingesteld op de server.
+29|Dagelijkse back-up
+30|vóór de synchronisatie
+31|vóór een update
+32|zonder datum
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# rit} other {# ritten}} · {cars, plural, one {# auto} other {# auto’s}} · {coins, plural, one {# munt} other {# munten}}
+35|Back-up laden
+36|Kies de spelstand waarmee je verder wilt spelen. Je huidige blijft als back-up bewaard.
+37|Op dit apparaat staat geen leesbare back-up.
+38|Deze back-up kon niet worden geladen. Er is niets veranderd.
+39|Echt opnieuw beginnen?
+40|Je begint zonder auto’s, munten en records. De kopie van je oude spelstand blijft op dit apparaat staan.
+41|Opnieuw beginnen
+42|Dat is niet gelukt: de opslag van je apparaat is vol of geblokkeerd.
+43|Opslaan is geblokkeerd
+44|Je browser laat het spel niets opslaan. Je kunt rijden, maar na het sluiten is alles weg. Sta sitegegevens toe voor deze pagina of verlaat de privémodus.
+45|Begrepen
+46|Tweede venster open
+47|Het spel draait in een ander venster met een ander profiel. Om te voorkomen dat er iets wordt overschreven, slaat dit venster niets meer op.
+48|Opnieuw laden
+49|Spelstand hersteld
+50|Je laatste spelstand was beschadigd. Je speelt nu met de back-up van <b>{time}</b>. Wat je daarna hebt gereden of gekocht, ontbreekt. Het beschadigde bestand hebben we bewaard.
+51|Andere back-up kiezen
+52|Verder spelen
+53|Spelstand niet leesbaar
+54|Je spelstand op dit apparaat is beschadigd. We hebben niets overschreven. Tot je een keuze maakt, wordt er niets opgeslagen.
+55|Back-up laden ({count})
+56|Inloggen met account
+57|Spelstand
+58|Dit venster slaat niets op
+59|Niet leesbaar, er wordt niets opgeslagen
+60|Back-up van {time} geladen
+61|Afstand
+62|Rijkunst
+63|Verzameling
+64|Kilometervreter
+65|{km} km in totaal
+66|Lange adem
+67|{km} km in één rit
+68|Aan de start
+69|{count, plural, one {# rit} other {# ritten}}
+70|Volgende afrit
+71|{count, plural, one {# afrit gepasseerd} other {# afritten gepasseerd}}
+72|Tegen de stroom in
+73|{km} km als spookrijder
+74|Millimeterwerk
+75|{count, plural, one {# keer rakelings langs} other {# keer rakelings langs}}
+76|Zuigkracht
+77|{count, plural, one {# slipstreamboost} other {# slipstreamboosts}}
+78|Wegwerkexpert
+79|{count, plural, one {# wegwerkzone zonder contact} other {# wegwerkzones zonder contact}}
+80|Inhaalstrook
+81|{count, plural, one {# punt in één rit} other {# punten in één rit}}
+82|Trefzeker
+83|{count, plural, one {# poort in tijdritten} other {# poorten in tijdritten}}
+84|Op de seconde
+85|{count, plural, one {# tijdrit uitgereden} other {# tijdritten uitgereden}}
+86|In topvorm
+87|{count, plural, one {# eigen besttijd verbeterd} other {# eigen besttijden verbeterd}}
+88|Mijn verzameling
+89|{count, plural, one {# auto in bezit} other {# auto’s in bezit}}
+90|Veelzijdig
+91|{count, plural, one {# auto gereden} other {# verschillende auto’s gereden}}
+92|Favoriete auto
+93|{km} km met één auto
+94|Meesterstuk
+95|{count, plural, one {# auto op level 10} other {# auto’s op level 10}}
+96|Elke dag raak
+97|{count, plural, one {# dag op rij} other {# dagen op rij}}
+98|Volhouder
+99|{count, plural, one {# dagopdracht opgehaald} other {# dagopdrachten opgehaald}}
+100|Ontdekker
+101|{count, plural, one {# route met 5 km} other {# routes met 5 km}}
+102|Op het spoor
+103|{count, plural, one {# ghostrace uitgereden} other {# ghostraces uitgereden}}
+104|Tweestrijd
+105|{count, plural, one {# 1v1-duel afgerond} other {# 1v1-duels afgerond}}
+106|{count, plural, one {Prestatie: {list}} other {Prestaties: {list}}}
+107|{name} {tier}
+108|{name} {tier} (titel)
+109|Eerste meters
+110|Pro
+111|Badge “{name}”
+112|Titel “{title}”
+113|Profielkader “Staal”
+114|Profielkader “Meestergoud”
+115|Banner “Apex”
+116|Lak “Grafiet satijn”
+117|Exclusieve meesterlak
+118|Meesterschap {car}: level {level} · {reward}
+119|{car}-rijder
+120|{car}-expert
+121|Battle Pass
+122|Meesterschap
+123|Prestatie
+124|OK
+125|Verder
+126|Terug
+127|Sluiten
+128|Annuleren
+129|Bevestigen
+130|Opslaan
+131|Verwijderen
+132|Later
+133|Opnieuw proberen
+134|Ja
+135|Nee
+136|Gratis
+137|Vergrendeld
+138|In bezit
+139|Laden…
+140|Melding
+141|Even geen verbinding.
+142|Dat is niet gelukt. Probeer het later opnieuw.
+143|Munten
+144|Diamanten
+145|Nitro
+146|{count, plural, one {# munt} other {# munten}}
+147|{count, plural, one {# diamant} other {# diamanten}}
+148|{count, plural, one {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# punt} other {# punten}}
+151|{n} ptn.
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# dag} other {# dagen}}
+157|{count, plural, one {# uur} other {# uur}}
+158|{count, plural, one {# min} other {# min}}
+159|{count, plural, one {# sec} other {# sec}}
+160|{d, plural, one {# dag} other {# dagen}} {h} uur
+161|{h} uur {m} min
+162|Standaard
+163|Zeldzaam
+164|Episch
+165|Legendarisch
+166|Asfalt
+167|Vangrail
+168|Middenberm
+169|Nachtrit
+170|Zwaailicht
+171|Reddingsstrook
+172|Multiplier
+173|Tunnelvisie
+174|Carbon Red
+175|Duellist
+176|Phantom
+177|Eventjager
+178|Overdose
+179|Redline
+180|Champion
+181|Midnight
+182|Zilverpijl
+183|Skyline bij nacht
+184|Vollemaan boven de stad
+185|Vuurgloed
+186|Apex
+187|Simpel
+188|Zilveren rand
+189|Chroom
+190|Alarmlichten
+191|Sirene
+192|Racing Red
+193|Dubbele streep
+194|Opspattend water
+195|Platina
+196|Kroon
+197|Code Black
+198|Lantaarnlicht
+199|Midnight Run
+200|Gloed
+201|Goudkoorts
+202|Staal
+203|Meestergoud
+204|Vanaf het begin
+205|{km} km in totaal
+206|Record {points}
+207|{count}× politie afgeschud
+208|Multiplierrecord ×{n}
+209|{count, plural, one {# 1v1-zege} other {# 1v1-zeges}}
+210|{count, plural, one {# event voltooid} other {# events voltooid}}
+211|{count}× reddingsstrook gevormd
+212|{count}× noodweer doorstaan
+213|Alleen met cadeaucode
+214|Battle Pass seizoen {n}
+215|Meesterschap level {n} met één auto
+216|Ritresultaat
+217|Punten
+218|Punten totaal
+219|Afstand
+220|Record
+221|Nieuw record
+222|Ranglijst
+223|Tot de redding
+224|Voor de ranglijst telt je rit tot de redding bij {distance}. De punten daarna tellen alleen mee voor je ritresultaat.
+225|Beloningen
+226|{count, plural, one {Diamant} other {Diamanten}}
+227|Opdrachten
+228|Munten verdubbelen
+229|Video
+230|Munten verdubbeld
+231|Geen video – opnieuw
+232|Verdubbeld met video
+233|Ritdetails
+234|Ritdetails sluiten
+235|Terug de race in?
+236|Rij door met {points, plural, one {# punt} other {# punten}}. {note}
+237|Extra leven inzetten
+238|Stop je de rit, dan ben je je extra leven kwijt.
+239|Doorrijden?
+240|Bekijk een reclamevideo helemaal en rij door met <strong>{points, plural, one {# punt} other {# punten}}</strong>.
+241|Reclame bekijken en doorrijden
+242|RECLAME
+243|Video bekijken & doorrijden
+244|Geen beloning, je rit telt wel
+245|Rit stoppen
+246|LEVERING AANGEKOMEN
+247|{count, plural, one {# BELONING ONTVANGEN} other {# BELONINGEN ONTVANGEN}}
+248|TIK OM TE ONTHULLEN
+249|{done}/{total} ONTHULD
+250|Alles onthullen
+251|Beloning {n} onthullen
+252|Overslaan
+253|Standaard
+254|Sport
+255|Elite
+256|Legendarisch
+257|AUTO
+258|NIEUWE AUTO
+259|MUNTEN

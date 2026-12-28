@@ -1,0 +1,27 @@
+87|{count, plural, one {# megdöntött saját legjobb idő} other {# megdöntött saját legjobb idő}}
+99|{count, plural, one {# napi feladat jutalma átvéve} other {# napi feladat jutalma átvéve}}
+207|{count}× rendőrök lerázva
+279|Indulás most
+398|Meghívó elküldve. A meccs akkor indul, ha {name} elfogadja – a kérés 2 percig érvényes.
+399|Visszavágó kérve. A meccs akkor indul, ha {name} elfogadja – a kérés 2 percig érvényes.
+429|Megszakadt a kapcsolat – a meccs félbeszakadt, az eredmény nem számít.
+430|Nem sikerült kapcsolódni – a meccs félbeszakadt, az eredmény nem számít.
+432|{name} kilépett a meccsből – az eredmény nem számít.
+707|Útépítésen átjutva
+711|Adrenalinos lehajtó
+929|Rendőri haladék
+976|Elért Pass-szint: {n}!
+1019|Juss át {count, plural, one {# útépítésen} other {# útépítésen}}
+1271|Mind a 10 riválist legyőzted. Mostantól te vagy az 1. számú sofőr.
+1363|A sötétben el vagy veszve.
+1544|Nincs kapcsolat a bolttal. Semmit sem vontunk le.
+1545|Nem jött válasz a bolttól. Ellenőrizzük, megtörtént-e a levonás. Kétszer sosem vonjuk le.
+1614|Feldolgozás…
+1686|{n}× pont
+1813|A felvétel nem valószerű.
+1947|Újra
+2116|Útépítésen átjutva!
+2193|Csúcssebesség
+2268|még nem volt
+2329|Jelszó újra
+2494|Csúcssebesség

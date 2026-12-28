@@ -1,60 +1,61 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261226051401';
-import { freeToday, countAd } from './ads.js?v=20261226051401';
-import { ACTIONS } from './scoring.js?v=20261226051401';
-import { CARS } from './garage.js?v=20261226051401';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261226051401';
-import { customFor, selOf, writeSave, setFehlerHook, bestOf, alteRekorde } from './save.js?v=20261226051401';
-import { createWiederherstellung } from './wiederherstellung.js?v=20261226051401';
-import { reducedMotion } from './prefs.js?v=20261226051401';
-import { KLANGGRUPPEN } from './audio.js?v=20261226051401';
-import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached, postLegen, hatPost } from './mail.js?v=20261226051401';
-import { drawPlate } from './plates.js?v=20261226051401';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261226051401';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261226051401';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261226051401';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261226051401';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261226051401';
-import { PASS_PAINTS } from './optik.js?v=20261226051401';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261226051401';
-import { PLATE_FRAMES } from './plateframe.js?v=20261226051401';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261226051401';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261226051401';
-import * as P from './pass.js?v=20261226051401';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART } from './pass-config.js?v=20261226051401';
-import { createPassUI } from './passui.js?v=20261226051401';
-import { EVENTS } from './config.js?v=20261226051401';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, stagePrice, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261226051401';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261226051401';
-import { vehicleInfo } from './marken.js?v=20261226051401';
-import { createOptikUI } from './optikui.js?v=20261226051401';
-import { createGlowUI } from './glowui.js?v=20261226051401';
-import * as acc from './account.js?v=20261226051401';
-import { createShopUI, gem } from './shopui.js?v=20261226051401';
-import { refresh as shopRefresh } from './shop.js?v=20261226051401';
-import { rpc as rpcOnline } from './online.js?v=20261226051401';
-import { refreshMissions, claimable, dailyState, verpasstVon, verpasstGesehen, tagText } from './missions.js?v=20261226051401';
-import { createAufgaben } from './aufgaben.js?v=20261226051401';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261226051401';
-import { OPTIK_PREIS, KIT_PREIS } from './preise.js?v=20261226051401';
-import { zahle, kaufDialog } from './kauf.js?v=20261226051401';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261226051401';
-import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261226051401';
-import { TT, ttBest, ttAlt, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261226051401';
-import { loadOwnGhost } from './replay.js?v=20261226051401';
-import { masteryOf, MASTERY_KM, masteryBadges } from './mastery.js?v=20261226051401';
-import { KIT_PARTS, KIT_VARIANTEN, KIT_FINISHS, kitSets, kitVarianten, kitPlan, kitAussehen, kitStatus, sanitizeKit, pflegeKit, ladeTeile, spaeter } from './bodykit.js?v=20261226051401';
-import { GF_TABS, ANSICHTEN, createGarageListe } from './garageliste.js?v=20261226051401';
-import { createEbenen } from './ebenen.js?v=20261226051401';
-import { createMeldungen } from './meldungen.js?v=20261226051401';
-import { eigenerPlatz } from './leaderboard.js?v=20261226051401';
-import { freischaltungen, enqueueUnlocks, unlockQ } from './unlock.js?v=20261226051401';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261226051401';
-import { ownedTitles } from './titles.js?v=20261226051401';
-import { ROMAN as AROMAN, CATEGORIES, TOTAL, rowState, achvCount } from './achievements.js?v=20261226051401';
+import { createCrashView } from './crashview.js?v=20261228050039';
+import { freeToday, countAd } from './ads.js?v=20261228050039';
+import { ACTIONS } from './scoring.js?v=20261228050039';
+import { CARS } from './garage.js?v=20261228050039';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261228050039';
+import { customFor, selOf, writeSave, setFehlerHook, bestOf, alteRekorde } from './save.js?v=20261228050039';
+import { createWiederherstellung } from './wiederherstellung.js?v=20261228050039';
+import { reducedMotion } from './prefs.js?v=20261228050039';
+import { KLANGGRUPPEN } from './audio.js?v=20261228050039';
+import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached, postLegen, hatPost } from './mail.js?v=20261228050039';
+import { drawPlate } from './plates.js?v=20261228050039';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261228050039';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261228050039';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261228050039';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261228050039';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261228050039';
+import { PASS_PAINTS } from './optik.js?v=20261228050039';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261228050039';
+import { PLATE_FRAMES } from './plateframe.js?v=20261228050039';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261228050039';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261228050039';
+import * as P from './pass.js?v=20261228050039';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART, titelText, verbinde } from './pass-config.js?v=20261228050039';
+import { createPassUI } from './passui.js?v=20261228050039';
+import { EVENTS } from './config.js?v=20261228050039';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, stagePrice, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261228050039';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261228050039';
+import { vehicleInfo } from './marken.js?v=20261228050039';
+import { createOptikUI } from './optikui.js?v=20261228050039';
+import { createGlowUI } from './glowui.js?v=20261228050039';
+import * as acc from './account.js?v=20261228050039';
+import { createShopUI, gem } from './shopui.js?v=20261228050039';
+import { refresh as shopRefresh } from './shop.js?v=20261228050039';
+import { rpc as rpcOnline } from './online.js?v=20261228050039';
+import { refreshMissions, claimable, dailyState, verpasstVon, verpasstGesehen, tagText } from './missions.js?v=20261228050039';
+import { createAufgaben } from './aufgaben.js?v=20261228050039';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261228050039';
+import { OPTIK_PREIS, KIT_PREIS } from './preise.js?v=20261228050039';
+import { zahle, kaufDialog } from './kauf.js?v=20261228050039';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261228050039';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261228050039';
+import { TT, ttBest, ttAlt, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261228050039';
+import { loadOwnGhost } from './replay.js?v=20261228050039';
+import { masteryOf, MASTERY_KM, masteryBadges } from './mastery.js?v=20261228050039';
+import { KIT_PARTS, KIT_VARIANTEN, KIT_FINISHS, kitSets, kitVarianten, kitPlan, kitAussehen, kitStatus, sanitizeKit, pflegeKit, ladeTeile, spaeter } from './bodykit.js?v=20261228050039';
+import { GF_TABS, ANSICHTEN, createGarageListe } from './garageliste.js?v=20261228050039';
+import { createEbenen } from './ebenen.js?v=20261228050039';
+import { createMeldungen } from './meldungen.js?v=20261228050039';
+import { eigenerPlatz } from './leaderboard.js?v=20261228050039';
+import { freischaltungen, enqueueUnlocks, unlockQ } from './unlock.js?v=20261228050039';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261228050039';
+import { ownedTitles } from './titles.js?v=20261228050039';
+import { ROMAN as AROMAN, CATEGORIES, catName, TOTAL, rowState, achvCount } from './achievements.js?v=20261228050039';
+import { t, th, roh, zahl, dez, kmh, prozent, datum, uhrzeit, gross, gibts, beiWechsel } from './i18n.js?v=20261228050039';
 
-const fmt = (n) => Math.round(n).toLocaleString('de-DE');
-const km = (m) => (m / 1000).toFixed(1).replace('.', ',');
+const fmt = (n) => zahl(n);
+const km = (m) => dez(m / 1000, 1);
 
 const ICON = {
   info: '<path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5m0-9v.4"/>',
@@ -103,13 +104,16 @@ const ICON = {
 const svg = (name, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 // Spielwährung: Münzen (CR). Der alte Münz-Name bleibt intern, angezeigt wird überall „CR“.
+// Liefert HTML. In einem Satz als Wert: th('…', { cost: () => roh(crTxt(n)) })
 export const COIN = '<span class="cr" aria-hidden="true"></span>';
-export const crTxt = (n) => `${Math.round(n).toLocaleString('de-DE')}<span class="cru"> Münzen</span>`;
+export const crTxt = (n) => `${zahl(n)}<span class="cru"> ${th('page.coins.unit', { count: Math.round(n) })}</span>`;
+/** Betrag in Münzen als Wert für th() */
+const betrag = (n) => () => roh(crTxt(n));
 
 // iPhone-App (Capacitor-Hülle): keine angekündigten, noch nicht nutzbaren Funktionen (Apple 2.1), kein Freischalten per Code (3.1.1)
 const IOS_APP = /HighwayOverdoseApp/.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
-export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onTimeTrial, onShareGhost, onPrefs, onMail, onGift, onDuel, onTutorial, onOnboarded, onRivals, onErfolge, sound, garage, ads }) {
+export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTrial, onMode, onWorld, onTimeTrial, onShareGhost, onPrefs, onMail, onGift, onDuel, onTutorial, onOnboarded, onRivals, onErfolge, sprachmenue = null, sound, garage, ads }) {
   const $ = (s) => stage.querySelector(s);
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -119,14 +123,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     return (kind === 'banner' ? BANNERS : FRAMES).map((it) => {
       const ok = cosStatus(save, kind, it).ok;
       const prev = kind === 'banner' ? `<span class="cprev bn-${it.key}"></span>` : `<span class="cprev fprev">${framed(avatar(save.profile.name, save.profile.avatar, 'cav'), it.key)}</span>`;
-      return `<button class="cos rr-${it.r}${ok ? '' : ' lock'}${it.key === cur ? ' on' : ''}" data-k="${it.key}" aria-label="${esc(it.name)}${ok ? '' : ' (gesperrt)'}">${prev}<b>${esc(it.name)}</b><small>${ok ? RARITY[it.r] : esc(condText(it.c))}</small></button>`;
+      return `<button class="cos rr-${it.r}${ok ? '' : ' lock'}${it.key === cur ? ' on' : ''}" data-k="${it.key}" aria-label="${ok ? esc(it.name) : th('page.profile.cosmeticLocked', { name: () => it.name })}">${prev}<b>${esc(it.name)}</b><small>${esc(ok ? RARITY[it.r] : condText(it.c))}</small></button>`;
     }).join('');
   }
   function evOverview() {
     const kmNow = (save.career?.meters || 0) / 1000, done = save.career?.events || {};
     return Object.entries(EVENTS.list).map(([k, v]) => {
       const open = kmNow >= v.unlockKm;
-      return `<div class="srow ev${open ? '' : ' lock'}"><span>${open ? '' : svg('lock', 14)}${esc(v.name)}</span><b>${open ? `${done[k] || 0}× geschafft` : `ab ${v.unlockKm.toLocaleString('de-DE')} km`}</b></div>`;
+      return `<div class="srow ev${open ? '' : ' lock'}"><span>${open ? '' : svg('lock', 14)}${esc(v.name)}</span><b>${open ? th('page.events.done', { count: done[k] || 0 }) : th('page.events.unlockAt', { km: v.unlockKm })}</b></div>`;
     }).join('');
   }
   const avatar = (name, src, cls = '') => `<span class="av ${cls}">${avatarMarkup(name, src && (src.startsWith('av:') || src.startsWith('data:image/')) ? src : '')}</span>`;
@@ -148,7 +152,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     modalOpt = opt;
     karte.innerHTML = html; karte.scrollTop = 0;
     const h = karte.querySelector('h2,h3');
-    if (h) { h.id ||= 'mtitel'; karte.setAttribute('aria-labelledby', h.id); karte.removeAttribute('aria-label'); } else { karte.removeAttribute('aria-labelledby'); karte.setAttribute('aria-label', 'Hinweis'); }
+    if (h) { h.id ||= 'mtitel'; karte.setAttribute('aria-labelledby', h.id); karte.removeAttribute('aria-label'); } else { karte.removeAttribute('aria-labelledby'); karte.setAttribute('aria-label', t('common.notice')); }
     modalEl.classList.add('show');
     if (bind) bind(karte);
     if (ebenen) ebenen.pruefe();
@@ -175,12 +179,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const v = verpasstVon(save), regeln = body.querySelector('.aqrules');
     if (!v || !regeln) return;
     verpasstDa = true;
-    const wert = (x, n) => (x.id === 'meters' ? (n / 1000).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : fmt(n));
+    const wert = (x, n) => (x.id === 'meters' ? dez(n / 1000, 1) : fmt(n));
     const zeile = (x) => { const p = Math.min(x.prog, x.goal), j = x.kind === 'weekly' ? 3 : ({ near: 1, exits: 2 }[x.id] || 0);
       return `<li class="aqjob missed j${j}"><div class="aqmotif"><i></i></div><div class="aqcontent"><div class="aqgoal">${esc(x.text)}</div>
         <div class="aqbar" aria-hidden="true"><b style="width:${Math.min(100, (p / x.goal) * 100) || 0}%"></b></div>
-        <div class="aqrow"><span class="aqratio">${svg('close', 13)} Verpasst · ${wert(x, p)} / ${wert(x, x.goal)}${x.id === 'meters' ? ' km' : ''}</span><span class="aqreward" aria-label="${fmt(x.coins)} Münzen nicht erhalten"><i aria-hidden="true" class="sha it" style="--x:0%;--y:0%"></i>+${fmt(x.coins)}</span></div></div></li>`; };
-    regeln.before(el(`<div class="aqmiss"><div class="aqsec"><h3>Verpasst</h3><span class="aqtime">${esc([...new Set(v.liste.map((x) => tagText(x.raum)))].join(' · '))}</span></div><ol>${v.liste.map(zeile).join('')}</ol></div>`));
+        <div class="aqrow"><span class="aqratio">${svg('close', 13)} ${th(x.id === 'meters' ? 'page.tasks.missedProgressKm' : 'page.tasks.missedProgress', { done: () => wert(x, p), goal: () => wert(x, x.goal) })}</span><span class="aqreward" aria-label="${th('page.tasks.missedReward', { count: x.coins })}"><i aria-hidden="true" class="sha it" style="--x:0%;--y:0%"></i>+${fmt(x.coins)}</span></div></div></li>`; };
+    regeln.before(el(`<div class="aqmiss"><div class="aqsec"><h3>${th('page.tasks.missed')}</h3><span class="aqtime">${esc([...new Set(v.liste.map((x) => tagText(x.raum)))].join(' · '))}</span></div><ol>${v.liste.map(zeile).join('')}</ol></div>`));
   }
   function verpasstWeg() { if (verpasstDa) { verpasstDa = false; verpasstGesehen(save); } }
 
@@ -193,19 +197,20 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   // ---------- Spielmodus: Klassisch oder Geisterfahrer (gespeichert) ----------
   const MODES = [
-    { k: 'klassisch', n: 'Klassisch', d: 'Normaler Verkehr, Polizei und Events', ic: 'car' },
-    { k: 'geister', n: 'Geisterfahrer', d: 'Alle kommen dir entgegen. Wie lange hältst du durch?', ic: 'flame' },
-    { k: 'zeit', n: 'Zeitrennen', d: '5 km, 5 Tore: erreiche das Ziel vor Ablauf der Zeit', ic: 'flag' },
-    { k: 'duel', n: '1v1 gegen Freunde', d: 'Live gegen einen Freund, 3 Runden', ic: 'profile' },
+    { k: 'klassisch', get n() { return t('mode.classic.name'); }, get d() { return t('mode.classic.text'); }, ic: 'car' },
+    { k: 'geister', get n() { return t('mode.wrongway.name'); }, get d() { return t('mode.wrongway.text'); }, ic: 'flame' },
+    { k: 'zeit', get n() { return t('mode.timetrial.name'); }, get d() { return t('mode.timetrial.text'); }, ic: 'flag' },
+    { k: 'duel', get n() { return t('mode.duel.name'); }, get d() { return t('mode.duel.text'); }, ic: 'profile' },
   ];
+  const modusName = (k) => MODES.find((x) => x.k === k).n;
   const modesel = el(`<div id="modetab" data-ui>
-      <button class="mtab" aria-haspopup="dialog"><span class="mk">Modus</span><b id="mtabname"></b><i class="mchev"></i></button>
+      <button class="mtab" aria-haspopup="dialog"><span class="mk" data-t="home.mode.label">${th('home.mode.label')}</span><b id="mtabname"></b><i class="mchev"></i></button>
     </div>`);
   // Unter dem Logo: Modusauswahl (ca. 58 %) und Rekord des aktiven Modus nebeneinander (Vorlage HO-Nitro-Design)
   const homerow = el(`<div id="homerow">
-      <div class="hrec" role="group" aria-label="Rekord">
+      <div class="hrec" role="group" aria-label="${th('home.record.points')}">
         <svg class="hrico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v1c0 3 2 5 5 5M18 5h4v1c0 3-2 5-5 5M12 14v4m-5 3h10m-8 0 1-3h4l1 3"/></svg>
-        <span><small>Rekord</small><b id="ibest">0</b></span></div></div>`);
+        <span><small>${th('home.record.points')}</small><b id="ibest">0</b></span></div></div>`);
   $('#logo').after(homerow);
   homerow.prepend(modesel);
   // Oben rechts (unter der Versionsnummer): Postfach, Einstellungen, Menü (Punkt 39)
@@ -213,10 +218,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const GRID_I = '<path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/>';
   const icoS = (p) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const topIcons = el(`<div id="topicons" data-ui>
-      <button data-top="shop" aria-label="Shop öffnen">${svg('cart', 22)}</button>
-      <button data-top="mail" aria-label="Postfach">${icoS(MAIL_I)}<i class="tdot" hidden></i></button>
-      <button data-top="settings" aria-label="Einstellungen">${svg('settings', 22)}</button>
-      <button data-top="menu" aria-label="Menü">${icoS(GRID_I)}</button>
+      <button data-top="shop" data-t-label="home.shop.open" aria-label="${th('home.shop.open')}">${svg('cart', 22)}</button>
+      <button data-top="mail" aria-label="${th('page.mail.title')}">${icoS(MAIL_I)}<i class="tdot" hidden></i></button>
+      <button data-top="settings" data-t-label="settings.title" aria-label="${th('settings.title')}">${svg('settings', 22)}</button>
+      <button data-top="menu" data-t-label="page.menu.title" aria-label="${th('page.menu.title')}">${icoS(GRID_I)}</button>
     </div>`);
   $('#title').appendChild(topIcons);
   topIcons.addEventListener('click', (e) => {
@@ -231,7 +236,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function paintMailDot0() {
     const n = mailUnread(save), d = topIcons.querySelector('.tdot'), b = d.closest('button');
     d.hidden = !n;
-    b.setAttribute('aria-label', n ? `Postfach, ${n} ungelesen` : 'Postfach');
+    b.setAttribute('aria-label', n ? t('home.mail.unread', { count: n }) : t('page.mail.title'));
   }
   setTimeout(() => { loadFriendMail(save).then(paintMailDot).catch(() => {}); }, 5000);
   const mtab = modesel.querySelector('.mtab');
@@ -249,44 +254,44 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function showWorld() {
     const W = worldById(save.world);
     worldPill.querySelector('b').textContent = W.title;
-    worldPill.setAttribute('aria-label', `Strecke: ${W.title}, ${W.region}. Strecke wählen`);
+    worldPill.setAttribute('aria-label', t('home.track.label', { track: () => W.title, region: () => W.region }));
   }
   function showMode() {
     showWorld();
     const m = save.mode === 'geister' || save.mode === 'zeit' ? save.mode : 'klassisch';
-    modesel.querySelector('#mtabname').textContent = MODES.find((x) => x.k === m).n;
+    modesel.querySelector('#mtabname').textContent = modusName(m);
     paintMailDot();
     const bv = homerow.querySelector('#ibest'), lab = homerow.querySelector('.hrec small');
     if (m === 'zeit') {
-      const bt = ttBest(save, worldById(save.world).id), txt = bt ? fmtTime(bt.time) : '–';
+      const W = worldById(save.world), bt = ttBest(save, W.id), txt = bt ? fmtTime(bt.time) : '–';
       if (bv) bv.textContent = txt;
-      if (lab) lab.textContent = 'Bestzeit';
-      homerow.querySelector('.hrec').setAttribute('aria-label', `Bestzeit Zeitrennen ${worldById(save.world).title}: ${bt ? txt : 'noch keine'}`);
+      if (lab) lab.textContent = t('home.record.time');
+      homerow.querySelector('.hrec').setAttribute('aria-label', bt ? t('home.record.timeLabel', { track: () => W.title, time: () => fmtTime(bt.time) }) : t('home.record.timeLabelNone', { track: () => W.title }));
     } else {
       const best = bestOf(save) || 0;
       if (bv) bv.textContent = fmt(best);
-      if (lab) lab.textContent = 'Rekord';
-      homerow.querySelector('.hrec').setAttribute('aria-label', `Rekord ${m === 'geister' ? 'Geisterfahrer' : 'Klassisch'}: ${fmt(best)}`);
+      if (lab) lab.textContent = t('home.record.points');
+      homerow.querySelector('.hrec').setAttribute('aria-label', t('home.record.pointsLabel', { mode: () => modusName(m), points: () => fmt(best) }));
     }
   }
 
   // ---------- Leiste unten ----------
   const bar = el(`<nav id="menubar" data-ui>
-      <button data-sheet="garage">${svg('garage')}<span>Garage</span></button>
-      <button data-sheet="aufgaben">${svg('tasks')}<span>Aufgaben</span><i class="bdot" id="taskdot"></i></button>
-      <button data-sheet="pass">${svg('star')}<span>Pass</span><i class="bdot" id="passdot"></i></button>
-      <button data-sheet="liste">${svg('liste')}<span>Bestenliste</span></button>
-      <button data-rv>${svg('rival')}<span>Rivalen</span><i class="bdot" id="rvdot"></i></button>
+      <button data-sheet="garage">${svg('garage')}<span data-t="home.nav.garage">${th('home.nav.garage')}</span></button>
+      <button data-sheet="aufgaben">${svg('tasks')}<span data-t="home.nav.tasks">${th('home.nav.tasks')}</span><i class="bdot" id="taskdot"></i></button>
+      <button data-sheet="pass">${svg('star')}<span data-t="home.nav.pass">${th('home.nav.pass')}</span><i class="bdot" id="passdot"></i></button>
+      <button data-sheet="liste">${svg('liste')}<span data-t="home.nav.leaderboard">${th('home.nav.leaderboard')}</span></button>
+      <button data-rv>${svg('rival')}<span data-t="home.nav.rivals">${th('home.nav.rivals')}</span><i class="bdot" id="rvdot"></i></button>
     </nav>`);
   stage.appendChild(bar);
 
   // ---------- Vollbild-Seiten ----------
   const screen = el(`<div id="screen" data-ui>
       <header class="pd-wallet hw">
-        <button class="hback" hidden aria-label="Zurück">${svg('left', 22)}</button>
+        <button class="hback" hidden aria-label="${th('common.back')}">${svg('left', 22)}</button>
         <h2 id="screentitle"></h2>
         <div class="hslot"></div>
-        <button class="x" aria-label="Schließen">${svg('close', 24)}</button>
+        <button class="x" data-t-label="common.close" aria-label="${th('common.close')}">${svg('close', 24)}</button>
         <div class="hwal">${walletHTML()}</div>
       </header>
       <div id="screenbody"></div>
@@ -319,7 +324,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     showFrom = openName && openName !== 'showroom' ? { name: openName, scroll: grabScroll() } : showFrom;
     showTarget = String(driver); closeModal(); open('showroom');
   }
-  const nameFehlt = () => modal(`<h3>Showroom</h3><p class="note">Leg zuerst ein Fahrerprofil an, damit andere dein Auto sehen können.</p><button class="carbtn go wide" data-close>OK</button>`);
+  const nameFehlt = () => modal(`<h3>${th('showroom.title')}</h3><p class="note">${th('showroom.needProfile')}</p><button class="carbtn go wide" data-close>${th('common.ok')}</button>`);
   /** eigener Showroom (aus Bestenliste und Profil) */
   function meinShowroom() { sound.play('tap', { gain: 0.4 }); if (!save.profile.name) nameFehlt(); else openShowroom(save.profile.driverId); }
   /** Auswahl der eigenen Autos für den Showroom: ausgestelltes zuerst, dann Favoriten, dann wie in der Garage */
@@ -328,10 +333,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const jetzt = showroomOf(save).car, fav = save.cars.favs || [];
     const rang = (k) => (k === jetzt ? 0 : fav.includes(k) ? 1 : 2);
     const l = VEHICLES.filter((v) => canExhibit(save, v.key)).sort((a, b) => rang(a.key) - rang(b.key));
-    modal(`<h3>Auto ausstellen</h3><p class="note">Tippe auf ein Auto aus deiner Garage. Andere sehen es mit deinem Lack und Tuning.</p>
+    modal(`<h3>${th('showroom.choose.title')}</h3><p class="note">${th('showroom.choose.text')}</p>
       <p class="sherr" role="alert" hidden></p>
-      <div class="srwahl">${l.map((v) => `<button data-sr="${v.key}"${v.key === jetzt ? ' class="on" aria-current="true"' : ''}><img src="assets/cars/${v.key}.webp" alt="" loading="lazy" decoding="async"><small>${esc(v.brandName)}</small><b>${esc(v.model)}</b>${v.key === jetzt ? `<i>${svg('check', 14)}Ausgestellt</i>` : ''}</button>`).join('')}</div>
-      <button class="carbtn wide alt" data-close>Schließen</button>`, (m) => {
+      <div class="srwahl">${l.map((v) => `<button data-sr="${v.key}"${v.key === jetzt ? ' class="on" aria-current="true"' : ''}><img src="assets/cars/${v.key}.webp" alt="" loading="lazy" decoding="async"><small>${esc(v.brandName)}</small><b>${esc(v.model)}</b>${v.key === jetzt ? `<i>${svg('check', 14)}${th('showroom.choose.current')}</i>` : ''}</button>`).join('')}</div>
+      <button class="carbtn wide alt" data-close>${th('common.close')}</button>`, (m) => {
       let laeuft = false;
       m.querySelector('.srwahl').addEventListener('click', async (e) => {
         const b = e.target.closest('[data-sr]');
@@ -344,36 +349,58 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         b.classList.remove('laedt');
         if (ok) { sound.play('coins', { gain: 0.5 }); openShowroom(save.profile.driverId); return; }
         const f = m.querySelector('.sherr'); f.hidden = false; m.scrollTop = 0;
-        f.textContent = 'Gemerkt, aber noch nicht hochgeladen. Das passiert automatisch, sobald der Server wieder erreichbar ist.';
+        f.textContent = t('showroom.choose.notSent');
       });
     });
   }
   /** Showroom verlassen: Vorschau verwerfen, Garage wieder normal, nächstes Garagen-Bild mit eigenem Auto neu aufbauen */
   function leaveShowroom() { showReq++; if (showLeave) { showLeave(); showLeave = null; } garage.setShowroom(false); garage.empty(); }
 
+  // ---------- Sprachwechsel ----------
+  // Texte aus einem einzigen Aufruf stellt i18n.js an Ort und Stelle um, auch in offenen Fenstern. Hier folgt, was aus mehreren Angaben entsteht:
+  // Startseite, Kopf, Leiste und die offene Seite. Kein refresh(): ein Sprachwechsel prüft keine Aufgaben und Erfolge, spielt nichts ab und fragt keinen Server.
+  // Eine Seite mit eigener Auswahl, Eingaben oder Serverdaten zeichnet sich selbst neu, wenn sie in bind() body._neuText = () => … setzt;
+  // Seiten, die nur den Spielstand zeigen, werden wie bei „reopen“ still neu geöffnet.
+  const NEU_OEFFNEN = new Set(['settings', 'mehr', 'modus', 'welten', 'profil', 'aufgaben', 'tagesbelohnung', 'pass']);
+  beiWechsel(() => {
+    showMode(); showWish();
+    { const b = $('#taskdot').closest('button'), hb = screen.querySelector('.hback'); if (b.hasAttribute('aria-label')) b.setAttribute('aria-label', aufg.dotLabel); if (hb.hidden) hb.setAttribute('aria-label', t('common.back')); }
+    paintWallets();
+    const n = openName, body = $('#screenbody');
+    if (!n) return;
+    $('#screentitle').textContent = screens[n].title;
+    if (body._neuText) body._neuText();
+    else if (NEU_OEFFNEN.has(n)) {
+      const alle = () => [...$('#screenbody').querySelectorAll('*')], fokus = alle().indexOf(document.activeElement), sc = grabScroll();
+      open(n, { back: true, quiet: true }); putScroll(sc); requestAnimationFrame(() => { if (openName === n) putScroll(sc); });
+      if (fokus >= 0) { const e = alle()[fokus]; if (e) e.focus({ preventScroll: true }); }
+    }
+    if (body.isConnected && body._fit) body._fit();
+  });
+
   // Statistik als Kacheln (eigene oder von anderen aus der Online-Liste)
   function statsHTML(st, best) {
-    const dec = (n) => String(n ?? 0).replace('.', ',');
-    const time = (sec) => { const m = Math.floor((sec || 0) / 60); return m >= 60 ? `${Math.floor(m / 60)} Std. ${m % 60} Min.` : `${m} Min.`; };
+    const dec = (n) => dez(n, 0, 1);
+    const time = (sec) => { const m = Math.floor((sec || 0) / 60); return m >= 60 ? t('common.time.hoursMinutes', { h: Math.floor(m / 60), m: m % 60 }) : t('common.time.minutes', { count: m }); };
     const items = [
-      ['Rekord', best != null ? fmt(best) : null],
-      ['Fahrten', st.runs != null ? fmt(st.runs) : null],
-      ['Kilometer', st.km != null ? dec(st.km) : null],
-      ['Längste Fahrt', st.bestKm != null ? `${dec(st.bestKm)} km` : null],
-      ['Höchsttempo', st.topSpeed ? `${st.topSpeed} km/h` : null],
-      ['Haarscharf', st.haarscharf != null ? fmt(st.haarscharf) : null],
-      ['Polizei abgehängt', st.escapes != null ? fmt(st.escapes) : null],
-      ['Polizei gecrasht', st.policeCrashed != null ? fmt(st.policeCrashed) : null],
-      ['Drängler ausgewichen', st.draengler != null ? fmt(st.draengler) : null],
-      ['Nitro gezündet', st.nitro != null ? fmt(st.nitro) : null],
-      ['Bester Multiplikator', st.bestMult ? `×${st.bestMult}` : null],
-      ['Fahrzeit', st.playTime != null ? time(st.playTime) : null],
-      ['Längste Serie', st.streak != null ? `${st.streak} ${st.streak === 1 ? 'Tag' : 'Tage'}` : null],
-      ['Aufgaben geschafft', st.missions != null ? fmt(st.missions) : null],
-      ['Autos', st.cars != null ? `${st.cars} / ${CARS.length}` : null],
-      ['Lieblingsauto', st.fav ? carName(st.fav) : null],
+      ['page.stats.record', best != null ? fmt(best) : null],
+      ['page.stats.runs', st.runs != null ? fmt(st.runs) : null],
+      ['page.stats.kilometers', st.km != null ? dec(st.km) : null],
+      ['page.stats.longestRun', st.bestKm != null ? t('common.unit.km', { n: () => dec(st.bestKm) }) : null],
+      ['page.stats.topSpeed', st.topSpeed ? kmh(st.topSpeed) : null],
+      ['page.stats.closeCalls', st.haarscharf != null ? fmt(st.haarscharf) : null],
+      ['page.stats.policeEscaped', st.escapes != null ? fmt(st.escapes) : null],
+      ['page.stats.policeCrashed', st.policeCrashed != null ? fmt(st.policeCrashed) : null],
+      ['page.stats.tailgaters', st.draengler != null ? fmt(st.draengler) : null],
+      ['page.stats.nitro', st.nitro != null ? fmt(st.nitro) : null],
+      ['page.stats.multiplier', st.bestMult ? `×${st.bestMult}` : null],
+      ['page.stats.playTime', st.playTime != null ? time(st.playTime) : null],
+      ['page.stats.streak', st.streak != null ? t('common.time.days', { count: st.streak }) : null],
+      ['page.stats.tasks', st.missions != null ? fmt(st.missions) : null],
+      ['page.stats.cars', st.cars != null ? `${st.cars} / ${CARS.length}` : null],
+      ['page.stats.favorite', st.fav ? carName(st.fav) : null],
     ].filter((x) => x[1] != null);
-    return `<div class="stats">${items.map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span>${k}</span></div>`).join('')}</div>`;
+    return `<div class="stats">${items.map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span>${th(k)}</span></div>`).join('')}</div>`;
   }
 
   // Ziehen dreht das Auto in der 3D-Vorschau
@@ -480,14 +507,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function confirmPlate(np, back, hinweis = '') {
     return new Promise((resolve) => {
       const cost = nextPlateCost(save.profile.plateChanges), have = save.coins, ok = have >= cost;
-      modal(`<div class="pconf"><h3>${ok ? 'Kennzeichen ändern?' : 'Zu wenig Münzen'}</h3>
-          <span class="fl">Bisheriges Kennzeichen</span><canvas width="1024" height="300" id="pcold"></canvas>
-          <span class="fl">Neues Kennzeichen</span><canvas width="1024" height="300" id="pcnew"></canvas>
+      modal(`<div class="pconf"><h3>${th(ok ? 'page.plate.confirmTitle' : 'page.plate.notEnoughTitle')}</h3>
+          <span class="fl">${th('page.plate.current')}</span><canvas width="1024" height="300" id="pcold"></canvas>
+          <span class="fl">${th('page.plate.new')}</span><canvas width="1024" height="300" id="pcnew"></canvas>
           ${hinweis ? `<p class="tuinfo bneu" role="alert">${hinweis}</p>` : ''}
-          ${ok ? `<dl><dt>Aktuelles Guthaben</dt><dd>${crTxt(have)}</dd><dt>Änderungskosten</dt><dd data-preis="${cost}">${crTxt(cost)}</dd><dt>Verbleibendes Guthaben</dt><dd>${crTxt(have - cost)}</dd><dt>Nächste Änderung</dt><dd>${crTxt(nextPlateCost(save.profile.plateChanges + 1))}</dd></dl>`
-            : `<p class="tuinfo">Für diese Kennzeichenänderung benötigst du ${crTxt(cost)}.<br>Dein Guthaben beträgt ${crTxt(have)}.<br>Dir fehlen noch ${crTxt(cost - have)}.</p>`}
+          ${ok ? `<dl><dt>${th('page.plate.balance')}</dt><dd>${crTxt(have)}</dd><dt>${th('page.plate.cost')}</dt><dd data-preis="${cost}">${crTxt(cost)}</dd><dt>${th('page.plate.balanceAfter')}</dt><dd>${crTxt(have - cost)}</dd><dt>${th('page.plate.nextCost')}</dt><dd>${crTxt(nextPlateCost(save.profile.plateChanges + 1))}</dd></dl>`
+            : `<p class="tuinfo">${th('page.plate.notEnough', { cost: () => roh(crTxt(cost)), balance: () => roh(crTxt(have)), missing: () => roh(crTxt(cost - have)) })}</p>`}
           <p class="err" id="pcerr" role="alert"></p>
-          <div class="pbtns"><button class="carbtn" id="pcno">Abbrechen</button><button class="carbtn buy" id="pcyes" ${ok ? '' : 'disabled'}>Für ${cost.toLocaleString('de-DE')} Münzen ändern</button></div></div>`, (c) => {
+          <div class="pbtns"><button class="carbtn" id="pcno">${th('common.cancel')}</button><button class="carbtn buy" id="pcyes" ${ok ? '' : 'disabled'}>${th('page.plate.buy', { count: cost })}</button></div></div>`, (c) => {
         drawPlate(c.querySelector('#pcold'), save.plate);
         drawPlate(c.querySelector('#pcnew'), np);
         c.querySelector('#pcno').addEventListener('click', () => { closeModal(); resolve(false); });
@@ -497,11 +524,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           yes.disabled = true;                       // mehrfaches Tippen bucht nicht doppelt ab
           let weg = false; c.querySelector('#pcno').addEventListener('click', () => { weg = true; });
           if (navigator.onLine) {
-            try { if (!(await claimPlate(save, np))) { c.querySelector('#pcerr').textContent = 'Dieses Kennzeichen hat schon jemand.'; resolve('Dieses Kennzeichen hat schon jemand.'); return; } } catch { /* offline: später */ }
+            try { if (!(await claimPlate(save, np))) { const txt = t('page.plate.taken'); c.querySelector('#pcerr').textContent = txt; resolve(txt); return; } } catch { /* offline: später */ }
           }
           if (weg || !yes.isConnected || !modalEl.classList.contains('show')) return;         // während der Prüfung abgebrochen: nichts buchen
           const r = changePersonalPlate(save, np, { gezeigt: cost });
-          if (!r.ok && r.err === 'preis') { closeModal(); resolve(await confirmPlate(np, back, 'Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.')); return; }
+          if (!r.ok && r.err === 'preis') { closeModal(); resolve(await confirmPlate(np, back, th('page.plate.priceChanged'))); return; }
           if (!r.ok) { c.querySelector('#pcerr').textContent = r.msg; yes.disabled = false; return; }
           closeModal(); onCar(); refresh(); sound.play('coins', { gain: 0.7 });
           resolve(true); back();
@@ -511,15 +538,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
 
   // ---------- Fahrerprofil: Einrichtung, Profil-Chip oben links ----------
-  const chip = el('<button id="pchip" data-ui aria-label="Fahrerprofil öffnen"></button>');
+  const chip = el(`<button id="pchip" data-ui data-t-label="home.profile.open" aria-label="${th('home.profile.open')}"></button>`);
   $('#title').appendChild(chip);
   chip.addEventListener('click', () => open('profil'));
   function renderChip() {
     const p = save.profile;
     chip.hidden = !p.setup;
-    chip.innerHTML = `${avatarMarkup(p.name, p.avatar, 'chipav')}<span><b>${esc(p.name)}</b>${p.driverId ? `<small>#${esc(p.driverId)}</small>` : ''}</span>`;
+    chip.innerHTML = `${avatarMarkup(p.name, p.avatar, 'chipav')}<span translate="no"><b>${esc(p.name)}</b>${p.driverId ? `<small>#${esc(p.driverId)}</small>` : ''}</span>`;
   }
   function onboard() {
+    if (document.getElementById('onboard')) return;      // nie zwei Einrichtungen übereinander
     startOnboarding({
       stage, save, garage, sound, modal, closeModal,
       carName: (k) => (CARS.find((c) => c.key === k) || {}).name || k,
@@ -530,7 +558,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         try {
           save.profile.name = name;
           await pushProfile(save);
-          return (await claimPlate(save, p)) ? true : 'Dieses Kennzeichen hat schon jemand. Bitte ein anderes wählen.';
+          return (await claimPlate(save, p)) ? true : t('page.plate.takenChooseOther');
         } catch { return true; } finally { save.profile.name = was; }
       },
       sync: () => sync(save).catch(() => {}),
@@ -543,11 +571,11 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function editProfile(done, init = {}) {
     let av = init.av ?? save.profile.avatar;
     const nm = init.name ?? save.profile.name;
-    modal(`<div class="pedit"><h3>Profil bearbeiten</h3>
-        <button class="ob-av" id="peav" aria-label="Profilbild wählen">${avatarMarkup(nm, av, 'big')}<span class="cam">+</span></button>
-        ${av ? '<button class="glink" id="pedel">Profilbild entfernen</button>' : ''}
-        <div class="field"><input id="pename" class="pin" maxlength="24" value="${esc(nm)}" placeholder="Dein Spielername"><div class="ob-cnt"><span id="pemsg" role="status"></span><span id="pecnt"></span></div></div>
-        <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn go" id="pesave">Speichern</button></div></div>`, (c) => {
+    modal(`<div class="pedit"><h3>${th('page.profile.edit.title')}</h3>
+        <button class="ob-av" id="peav" aria-label="${th('page.profile.edit.photo')}">${avatarMarkup(nm, av, 'big')}<span class="cam">+</span></button>
+        ${av ? `<button class="glink" id="pedel">${th('page.profile.edit.removePhoto')}</button>` : ''}
+        <div class="field"><input id="pename" class="pin" maxlength="24" value="${esc(nm)}" placeholder="${th('page.profile.edit.namePlaceholder')}"><div class="ob-cnt"><span id="pemsg" role="status"></span><span id="pecnt"></span></div></div>
+        <div class="pbtns"><button class="carbtn" data-close>${th('common.cancel')}</button><button class="carbtn go" id="pesave">${th('common.save')}</button></div></div>`, (c) => {
       const inp = c.querySelector('#pename'), msg = c.querySelector('#pemsg'), btn = c.querySelector('#pesave');
       const upd = () => { const m = validName(inp.value); msg.textContent = m; btn.disabled = !!m; c.querySelector('#pecnt').textContent = `${[...cleanName(inp.value)].length}/16`; };
       inp.addEventListener('input', upd); upd();
@@ -565,26 +593,26 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
 
   // ---------- Code einlösen: Eingabe XXXX-XXXX-XXXX-XXXX, Prüfung nur auf dem Server ----------
   function redeemDialog(hint) {
-    modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
-        <div class="gic">${svg('gift', 34)}</div><h3>Code einlösen</h3>
-        <p class="gdesc">${hint ? esc(hint) : 'Gib deinen Geschenkcode ein, um exklusive Belohnungen zu erhalten.'}</p>
-        <div class="gfield"><input id="gcode" class="pin" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" maxlength="19" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Geschenkcode">
-          <button class="gpaste" id="gpaste" aria-label="Aus der Zwischenablage einfügen">Einfügen</button></div>
+    modal(`<div class="gift"><button class="gx" data-close aria-label="${th('common.close')}">${svg('close', 22)}</button>
+        <div class="gic">${svg('gift', 34)}</div><h3>${th('settings.gift.title')}</h3>
+        <p class="gdesc">${hint ? esc(hint) : th('settings.gift.text')}</p>
+        <div class="gfield"><input id="gcode" class="pin" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" maxlength="19" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="${th('settings.gift.inputLabel')}">
+          <button class="gpaste" id="gpaste" aria-label="${th('settings.gift.pasteLabel')}">${th('settings.gift.paste')}</button></div>
         <p class="err" id="gmsg" role="alert"></p>
-        <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn go" id="gredeem" disabled>Einlösen</button></div></div>`, (c) => {
+        <div class="pbtns"><button class="carbtn" data-close>${th('common.cancel')}</button><button class="carbtn go" id="gredeem" disabled>${th('settings.gift.redeem')}</button></div></div>`, (c) => {
       const inp = c.querySelector('#gcode'), btn = c.querySelector('#gredeem'), msg = c.querySelector('#gmsg');
       const fmt = (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16).replace(/(.{4})(?=.)/g, '$1-');
       const upd = () => { const v = fmt(inp.value); if (inp.value !== v) inp.value = v; btn.disabled = v.replace(/-/g, '').length < 16; msg.textContent = ''; };
       inp.addEventListener('input', upd);
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !btn.disabled) btn.click(); });
       inp.addEventListener('focus', () => setTimeout(() => inp.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300));   // Tastatur verdeckt nichts
-      c.querySelector('#gpaste').addEventListener('click', async () => { try { inp.value = await navigator.clipboard.readText(); upd(); inp.focus(); } catch { msg.textContent = 'Einfügen nicht erlaubt – bitte lange tippen und „Einfügen“ wählen.'; } });
+      c.querySelector('#gpaste').addEventListener('click', async () => { try { inp.value = await navigator.clipboard.readText(); upd(); inp.focus(); } catch { msg.textContent = t('settings.gift.pasteDenied'); } });
       btn.addEventListener('click', async () => {
         if (btn.disabled) return;
         btn.disabled = true; btn.classList.add('busy'); inp.disabled = true;
-        btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Prüfe …';
+        btn.innerHTML = `<span class="spin" aria-hidden="true"></span>${th('settings.gift.checking')}`;
         const r = await redeemGift(save, inp.value);
-        btn.classList.remove('busy'); inp.disabled = false; btn.textContent = 'Einlösen';
+        btn.classList.remove('busy'); inp.disabled = false; btn.textContent = t('settings.gift.redeem');
         if (!r.ok) { btn.disabled = false; msg.textContent = r.msg; c.querySelector('.gift').classList.remove('shake'); void c.offsetWidth; c.querySelector('.gift').classList.add('shake'); sound.play('tap', { gain: 0.5, rate: 0.6 }); return; }
         btn.classList.add('flash');
         refresh();
@@ -600,7 +628,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const wieder = createWiederherstellung({ save, modal, closeModal, esc, svg, sound,
     konto: acc.visible() ? () => accountDialog() : null, erneut: () => meldungen.anstossen() });
   // ---------- Spielerkonto (Anmeldung, Cloud-Spielstand) ----------
-  const PROV = [['google', 'Mit Google anmelden'], ['apple', 'Mit Apple anmelden'], ['facebook', 'Mit Facebook anmelden']];
+  const PROV = [['google', 'Google'], ['apple', 'Apple'], ['facebook', 'Facebook']];
   const PICO = {
     google: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>',
     apple: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.4-4.2zM13.9 5a4.3 4.3 0 0 0 1-3.2 4.5 4.5 0 0 0-2.9 1.5 4.2 4.2 0 0 0-1 3.1A3.7 3.7 0 0 0 13.9 5z"/></svg>',
@@ -608,64 +636,65 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   };
   const accState = () => {
     const u = acc.user();
-    if (!u) return { label: 'Konto', sub: 'Gast – nicht gesichert' };
+    if (!u) return { label: t('settings.account.label'), sub: t('settings.account.statusGuest') };
     const i = acc.syncInfo();
-    return { label: 'Konto', sub: i.err === 'offline' ? 'Offline – wird später gesichert' : i.dirty ? 'Angemeldet · Sicherung ausstehend' : 'Angemeldet · gesichert' };
+    return { label: t('settings.account.label'), sub: t(i.err === 'offline' ? 'settings.account.statusOffline' : i.dirty ? 'settings.account.statusPending' : 'settings.account.statusSaved') };
   };
-  const fmtAt = (t) => { if (!t) return 'noch nie'; const d = new Date(t); return `${d.toLocaleDateString('de-DE')} ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`; };
+  const fmtAt = (ms) => (ms ? t('settings.account.dateTime', { date: () => datum(ms), time: () => uhrzeit(ms) }) : t('settings.account.never'));
   /** opt.mail: Adresse einer eben angelegten Registrierung (Feld vorbelegen, Bestätigungsmail erneut anbieten) */
   function accountDialog(mode = 'login', note = '', opt = {}) {
     const u = acc.user();
     if (u) {
       const i = acc.syncInfo();
-      const prov = { email: 'Highway-Overdose-Konto', google: 'Google', apple: 'Apple', facebook: 'Facebook' }[u.provider] || u.provider;
-      modal(`<div class="gift acc"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
-        <div class="gic">${svg('profile', 34)}</div><h3>Dein Konto</h3>
-        <p class="gdesc"><b>${esc(u.email || 'ohne E-Mail')}</b><br>Angemeldet mit ${esc(prov)}</p>
-        <p class="acc-sync">${svg('check', 16)} Letzte Sicherung: <b>${fmtAt(i.at)}</b>${i.dirty ? ' · neue Fortschritte warten' : ''}</p>
+      const prov = u.provider === 'email' ? () => t('settings.account.providerOwn') : { google: 'Google', apple: 'Apple', facebook: 'Facebook' }[u.provider] || u.provider;
+      modal(`<div class="gift acc"><button class="gx" data-close aria-label="${th('common.close')}">${svg('close', 22)}</button>
+        <div class="gic">${svg('profile', 34)}</div><h3>${th('settings.account.title')}</h3>
+        <p class="gdesc"><b${u.email ? ' translate="no"' : ''}>${u.email ? esc(u.email) : th('settings.account.noEmail')}</b><br>${th('settings.account.signedInWith', { provider: prov })}</p>
+        <p class="acc-sync">${svg('check', 16)} <span style="display:contents">${th(i.dirty ? 'settings.account.lastBackupPending' : 'settings.account.lastBackup', { at: () => fmtAt(i.at) })}</span></p>
         ${note ? `<p class="acc-note">${note}</p>` : ''}
-        <div class="pbtns"><button class="carbtn" id="aout">Abmelden</button><button class="carbtn go" id="anow">Jetzt sichern</button></div>
-        <button class="acc-del" id="adel">Konto löschen</button>
+        <div class="pbtns"><button class="carbtn" id="aout">${th('settings.account.signOut')}</button><button class="carbtn go" id="anow">${th('settings.account.saveNow')}</button></div>
+        <button class="acc-del" id="adel">${th('settings.account.delete')}</button>
         <p class="err" id="amsg" role="alert"></p></div>`, (c) => {
         const msg = c.querySelector('#amsg');
         c.querySelector('#anow').addEventListener('click', async (e) => {
-          e.target.disabled = true; e.target.textContent = 'Sichere …';
+          e.target.disabled = true; e.target.textContent = t('settings.account.saving');
           const ok = await acc.saveNow();
-          if (ok) { accountDialog('login', 'Gesichert.'); return; }
-          e.target.disabled = false; e.target.textContent = 'Jetzt sichern';
+          if (ok) { accountDialog('login', th('settings.account.saved')); return; }
+          e.target.disabled = false; e.target.textContent = t('settings.account.saveNow');
           const er = acc.syncInfo() ? acc.syncInfo().err : '';
           if (er === 'conflict') { closeModal(); acc.sync(askSave); return; }
-          msg.textContent = er === 'offline' ? 'Keine Verbindung. Es wird automatisch gesichert, sobald du online bist.' : 'Sichern hat nicht geklappt.';
+          msg.textContent = t(er === 'offline' ? 'settings.account.saveOffline' : 'settings.account.saveFailed');
         });
-        c.querySelector('#aout').addEventListener('click', async () => { await acc.signOut(); accountDialog('login', 'Abgemeldet. Dein Spielstand bleibt auf diesem Gerät.'); refreshAcc(); });
+        c.querySelector('#aout').addEventListener('click', async () => { await acc.signOut(); accountDialog('login', th('settings.account.signedOut')); refreshAcc(); });
         c.querySelector('#adel').addEventListener('click', () => deleteDialog());
       });
       return;
     }
     const reg = mode === 'register', fgt = mode === 'forgot';
-    modal(`<div class="gift acc"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
-      <div class="gic">${svg('profile', 34)}</div><h3>${fgt ? 'Passwort vergessen' : reg ? 'Konto erstellen' : 'Anmelden'}</h3>
-      ${fgt ? '<p class="gdesc">Gib deine E-Mail ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.</p>'
-        : `<p class="gdesc">Mit Konto wird dein Spielstand gesichert. Du kannst ihn auf ein neues Handy mitnehmen und verlierst nichts, wenn du die App löschst.</p>
-      <p class="acc-guest">${svg('lock', 16)} Als Gast wird nur auf diesem Gerät gespeichert. Wird die App gelöscht, ist der Fortschritt weg.</p>
-      ${PROV.some(([k]) => acc.PROVIDERS[k]) ? `<div class="acc-prov">${PROV.filter(([k]) => acc.PROVIDERS[k]).map(([k, n]) => `<button class="acc-pbtn ${k}" data-prov="${k}">${PICO[k]}<span>${n}</span></button>`).join('')}</div>
-      <div class="acc-or"><span>oder mit Highway-Overdose-Konto</span></div>` : ''}`}
+    const goKey = fgt ? 'settings.account.sendLink' : reg ? 'settings.account.create' : 'settings.account.signIn';
+    modal(`<div class="gift acc"><button class="gx" data-close aria-label="${th('common.close')}">${svg('close', 22)}</button>
+      <div class="gic">${svg('profile', 34)}</div><h3>${th(fgt ? 'settings.account.forgotTitle' : goKey)}</h3>
+      ${fgt ? `<p class="gdesc">${th('settings.account.forgotText')}</p>`
+        : `<p class="gdesc">${th('settings.account.text')}</p>
+      <p class="acc-guest">${svg('lock', 16)} ${th('settings.account.guestNote')}</p>
+      ${PROV.some(([k]) => acc.PROVIDERS[k]) ? `<div class="acc-prov">${PROV.filter(([k]) => acc.PROVIDERS[k]).map(([k, n]) => `<button class="acc-pbtn ${k}" data-prov="${k}">${PICO[k]}<span>${th('settings.account.signInWith', { provider: n })}</span></button>`).join('')}</div>
+      <div class="acc-or"><span>${th('settings.account.orOwn')}</span></div>` : ''}`}
       ${note ? `<p class="acc-note">${note}</p>` : ''}
       <form class="acc-form" novalidate>
-        <input class="pin" id="aemail" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="E-Mail" aria-label="E-Mail" maxlength="120">
-        ${fgt ? '' : `<input class="pin" id="apw" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="Passwort${reg ? ' (mind. 8 Zeichen)' : ''}" aria-label="Passwort" maxlength="72">`}
-        ${reg ? '<input class="pin" id="apw2" type="password" autocomplete="new-password" placeholder="Passwort wiederholen" aria-label="Passwort wiederholen" maxlength="72">' : ''}
-        <button class="carbtn go" id="ago" type="submit">${fgt ? 'Link schicken' : reg ? 'Konto erstellen' : 'Anmelden'}</button>
+        <input class="pin" id="aemail" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="${th('settings.account.email')}" aria-label="${th('settings.account.email')}" maxlength="120">
+        ${fgt ? '' : `<input class="pin" id="apw" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="${th(reg ? 'settings.account.passwordMin' : 'settings.account.password')}" aria-label="${th('settings.account.password')}" maxlength="72">`}
+        ${reg ? `<input class="pin" id="apw2" type="password" autocomplete="new-password" placeholder="${th('settings.account.passwordRepeat')}" aria-label="${th('settings.account.passwordRepeat')}" maxlength="72">` : ''}
+        <button class="carbtn go" id="ago" type="submit">${th(goKey)}</button>
       </form>
       <p class="err" id="amsg" role="alert"></p>
-      <div class="acc-again" hidden><button class="carbtn wide" type="button" id="aagain">Mail erneut senden</button><p class="acc-note" role="status" hidden></p></div>
-      <div class="acc-links">${fgt ? '<button data-m="login">Zurück zur Anmeldung</button>'
-        : reg ? '<button data-m="login">Schon ein Konto? Anmelden</button>' : '<button data-m="register">Neues Konto erstellen</button><button data-m="forgot">Passwort vergessen?</button>'}</div></div>`, (c) => {
+      <div class="acc-again" hidden><button class="carbtn wide" type="button" id="aagain">${th('settings.account.resend')}</button><p class="acc-note" role="status" hidden></p></div>
+      <div class="acc-links">${fgt ? `<button data-m="login">${th('settings.account.backToSignIn')}</button>`
+        : reg ? `<button data-m="login">${th('settings.account.haveAccount')}</button>` : `<button data-m="register">${th('settings.account.newAccount')}</button><button data-m="forgot">${th('settings.account.forgotLink')}</button>`}</div></div>`, (c) => {
       const msg = c.querySelector('#amsg'), go = c.querySelector('#ago');
       // Bestätigungsmail noch einmal: nach der Registrierung und wenn die Adresse noch nicht bestätigt ist
       let anMail = '', uhr = 0;
       const nochmal = c.querySelector('#aagain'), info = c.querySelector('.acc-again .acc-note');
-      const takt = () => { const s = acc.resendWait(); if (!nochmal.isConnected) { clearInterval(uhr); return; } nochmal.disabled = s > 0; nochmal.textContent = s ? `Erneut senden in ${s} s` : 'Mail erneut senden'; if (!s) { clearInterval(uhr); uhr = 0; } };
+      const takt = () => { const s = acc.resendWait(); if (!nochmal.isConnected) { clearInterval(uhr); return; } nochmal.disabled = s > 0; nochmal.textContent = s ? t('settings.account.resendIn', { seconds: s }) : t('settings.account.resend'); if (!s) { clearInterval(uhr); uhr = 0; } };
       const zaehlen = () => { takt(); if (!uhr) uhr = setInterval(takt, 1000); };
       const erneutAnbieten = (mail) => { anMail = mail; info.hidden = true; c.querySelector('.acc-again').hidden = false; zaehlen(); };
       nochmal.addEventListener('click', async () => {
@@ -681,50 +710,51 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         e.preventDefault();
         const email = c.querySelector('#aemail').value.trim(), pw = c.querySelector('#apw') ? c.querySelector('#apw').value : '';
         msg.textContent = '';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Bitte eine gültige E-Mail eingeben.'; return; }
-        if (!fgt && reg && pw.length < 8) { msg.textContent = 'Das Passwort braucht mindestens 8 Zeichen.'; return; }
-        if (!fgt && !pw) { msg.textContent = 'Bitte das Passwort eingeben.'; return; }
-        if (reg && pw !== c.querySelector('#apw2').value) { msg.textContent = 'Die Passwörter sind nicht gleich.'; return; }
-        go.disabled = true; const t0 = go.textContent; go.textContent = '…';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = t('settings.account.emailInvalid'); return; }
+        if (!fgt && reg && pw.length < 8) { msg.textContent = t('settings.account.passwordShort'); return; }
+        if (!fgt && !pw) { msg.textContent = t('settings.account.passwordMissing'); return; }
+        if (reg && pw !== c.querySelector('#apw2').value) { msg.textContent = t('settings.account.passwordMismatch'); return; }
+        go.disabled = true; go.textContent = '…';
         const r = fgt ? await acc.recover(email) : reg ? await acc.signUp(email, pw) : await acc.signIn(email, pw);
-        go.disabled = false; go.textContent = t0;
+        go.disabled = false; go.textContent = t(goKey);
         if (!r.ok) { msg.textContent = r.msg; if (r.unbestaetigt) erneutAnbieten(email); else if (email !== anMail) c.querySelector('.acc-again').hidden = true; return; }
-        if (fgt) { accountDialog('login', `Wenn es ein Konto mit <b>${esc(email)}</b> gibt, ist ein Link unterwegs. Schau auch im Spam-Ordner nach.`); return; }
-        if (r.confirm) { accountDialog('login', `Fast geschafft: Wir haben dir eine Mail an <b>${esc(email)}</b> geschickt. Tippe auf den Link darin und melde dich dann hier an.`, { mail: email }); return; }
+        if (fgt) { accountDialog('login', th('settings.account.linkSent', { email })); return; }
+        if (r.confirm) { accountDialog('login', th('settings.account.confirmSent', { email }), { mail: email }); return; }
         closeModal(); refreshAcc();
         await acc.sync(askSave);
         refreshAcc();
-        accountDialog('login', 'Angemeldet. Dein Spielstand wird ab jetzt automatisch gesichert.');
+        accountDialog('login', th('settings.account.signedIn'));
       });
     });
   }
   function deleteDialog() {
-    modal(`<div class="gift acc"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button>
-      <h3>Konto löschen?</h3>
-      <p class="gdesc">Gelöscht werden deine Anmeldung, der Spielstand in der Cloud und dein Online-Profil (Bestenliste, Freunde, Showroom). Das lässt sich <b>nicht rückgängig</b> machen.<br><br>Der Spielstand auf diesem Gerät bleibt als Gast erhalten.</p>
-      <input class="pin" id="dconf" placeholder="Zum Bestätigen LÖSCHEN eingeben" autocapitalize="characters" spellcheck="false" aria-label="Bestätigung">
-      <div class="pbtns"><button class="carbtn" data-close>Abbrechen</button><button class="carbtn danger" id="dgo" disabled>Endgültig löschen</button></div>
+    modal(`<div class="gift acc"><button class="gx" data-close aria-label="${th('common.close')}">${svg('close', 22)}</button>
+      <h3>${th('settings.account.deleteTitle')}</h3>
+      <p class="gdesc">${th('settings.account.deleteText')}</p>
+      <input class="pin" id="dconf" placeholder="${th('settings.account.deletePlaceholder', { word: () => t('settings.account.deleteWord') })}" autocapitalize="characters" spellcheck="false" aria-label="${th('settings.account.deleteInputLabel')}">
+      <div class="pbtns"><button class="carbtn" data-close>${th('common.cancel')}</button><button class="carbtn danger" id="dgo" disabled>${th('settings.account.deleteFinal')}</button></div>
       <p class="err" id="dmsg" role="alert"></p></div>`, (c) => {
       const inp = c.querySelector('#dconf'), go = c.querySelector('#dgo');
-      inp.addEventListener('input', () => { go.disabled = inp.value.trim().toUpperCase() !== 'LÖSCHEN'; });
+      const wort = (x) => gross(x.normalize('NFC').trim());      // das angezeigte Wort der gewählten Sprache, Groß- und Kleinschreibung egal
+      inp.addEventListener('input', () => { go.disabled = wort(inp.value) !== wort(t('settings.account.deleteWord')); });
       go.addEventListener('click', async () => {
-        go.disabled = true; go.textContent = 'Lösche …';
+        go.disabled = true; go.textContent = t('settings.account.deleting');
         const r = await acc.deleteAccount();
-        if (!r.ok) { go.disabled = false; go.textContent = 'Endgültig löschen'; c.querySelector('#dmsg').textContent = r.msg || 'Löschen hat nicht geklappt.'; return; }
+        if (!r.ok) { go.disabled = false; go.textContent = t('settings.account.deleteFinal'); c.querySelector('#dmsg').textContent = r.msg || t('settings.account.deleteFailed'); return; }
         refreshAcc();
-        accountDialog('login', 'Dein Konto wurde gelöscht.');
+        accountDialog('login', th('settings.account.deleted'));
       });
     });
   }
   /** Auswahl, wenn Gerät und Konto unterschiedliche Spielstände haben */
   function askSave(local, cloud, opt = {}) {
     return new Promise((res) => {
-      const card = (t, s, k) => `<button class="acc-pick" data-pick="${k}"><b>${t}</b><span>${esc(s.name)}</span>
-        <span>${s.km.toLocaleString('de-DE')} km · ${s.runs === 1 ? '1 Fahrt' : `${s.runs.toLocaleString('de-DE')} Fahrten`}</span><span>${s.cars === 1 ? '1 Auto' : `${s.cars} Autos`} · ${crTxt(s.coins)}</span></button>`;
-      modal(`<div class="gift acc"><h3>Welchen Spielstand behalten?</h3>
-        <p class="gdesc">Auf diesem Gerät und in deinem Konto liegen unterschiedliche Spielstände. Der andere wird ersetzt – vorher legen wir eine Sicherung auf dem Gerät ab.</p>
-        <div class="acc-picks">${card('Dieses Gerät', local, 'local')}${card('Konto (Cloud)', cloud, 'cloud')}</div>
-        ${opt.beide ? '<button class="carbtn go wide" data-pick="beide">Beide zusammenführen</button><p class="gdesc" style="margin-top:10px">Autos, Teile und Rekorde aus beiden. Name und Münzen kommen aus dem Konto.</p>' : ''}</div>`, (c) => {
+      const card = (key, s, k) => `<button class="acc-pick" data-pick="${k}"><b>${th(key)}</b><span translate="no">${esc(s.name)}</span>
+        <span>${th('settings.account.saveDrives', { km: s.km, runs: s.runs })}</span><span>${th('settings.account.saveCars', { cars: s.cars, coins: () => roh(crTxt(s.coins)) })}</span></button>`;
+      modal(`<div class="gift acc"><h3>${th('settings.account.chooseTitle')}</h3>
+        <p class="gdesc">${th('settings.account.chooseText')}</p>
+        <div class="acc-picks">${card('settings.account.thisDevice', local, 'local')}${card('settings.account.cloud', cloud, 'cloud')}</div>
+        ${opt.beide ? `<button class="carbtn go wide" data-pick="beide">${th('settings.account.merge')}</button><p class="gdesc" style="margin-top:10px">${th('settings.account.mergeText')}</p>` : ''}</div>`, (c) => {
         c.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { closeModal(); res(b.dataset.pick); }));
       }, { fest: true });        // ohne Wahl bliebe der Abgleich für immer hängen
     });
@@ -746,30 +776,30 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   /** nach Rückkehr aus E-Mail-Link oder Anbieter-Anmeldung (Browser oder App) */
   async function afterAuth(r) {
     if (r.type === 'recovery') { meldungen.melde('konto', () => passwordDialog()); return; }
-    if (r.type === 'error') { meldungen.melde('konto', () => accountDialog('login', r.msg)); return; }
-    if (acc.user()) { await acc.sync(askSpaeter); meldungen.melde('konto', () => accountDialog('login', r.type === 'signup' ? 'E-Mail bestätigt – du bist angemeldet.' : '')); }
+    if (r.type === 'error') { meldungen.melde('konto', () => accountDialog('login', esc(r.msg))); return; }
+    if (acc.user()) { await acc.sync(askSpaeter); meldungen.melde('konto', () => accountDialog('login', r.type === 'signup' ? th('settings.account.emailConfirmed') : '')); }
   }
   function passwordDialog() {
-    modal(`<div class="gift acc"><h3>Neues Passwort</h3>
-      <form class="acc-form" novalidate><input class="pin" id="npw" type="password" autocomplete="new-password" placeholder="Neues Passwort (mind. 8 Zeichen)" maxlength="72" aria-label="Neues Passwort">
-      <input class="pin" id="npw2" type="password" autocomplete="new-password" placeholder="Wiederholen" maxlength="72" aria-label="Passwort wiederholen">
-      <button class="carbtn go" type="submit">Speichern</button></form><p class="err" id="nmsg" role="alert"></p></div>`, (c) => {
+    modal(`<div class="gift acc"><h3>${th('settings.account.newPassword')}</h3>
+      <form class="acc-form" novalidate><input class="pin" id="npw" type="password" autocomplete="new-password" placeholder="${th('settings.account.newPasswordMin')}" maxlength="72" aria-label="${th('settings.account.newPassword')}">
+      <input class="pin" id="npw2" type="password" autocomplete="new-password" placeholder="${th('settings.account.repeat')}" maxlength="72" aria-label="${th('settings.account.passwordRepeat')}">
+      <button class="carbtn go" type="submit">${th('common.save')}</button></form><p class="err" id="nmsg" role="alert"></p></div>`, (c) => {
       c.querySelector('form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const a = c.querySelector('#npw').value, b = c.querySelector('#npw2').value, m = c.querySelector('#nmsg');
-        if (a.length < 8) { m.textContent = 'Mindestens 8 Zeichen.'; return; }
-        if (a !== b) { m.textContent = 'Die Passwörter sind nicht gleich.'; return; }
+        if (a.length < 8) { m.textContent = t('settings.account.minLength'); return; }
+        if (a !== b) { m.textContent = t('settings.account.passwordMismatch'); return; }
         const r = await acc.newPassword(a);
         if (!r.ok) { m.textContent = r.msg; return; }
         await acc.sync(askSave);
-        accountDialog('login', 'Passwort geändert. Du bist angemeldet.');
+        accountDialog('login', th('settings.account.passwordChanged'));
       });
     });
   }
 
   // ---------- Battle Pass: Darstellung (Seltenheit nur optisch, Logik in pass.js) ----------
   const RC = { std: '#C9CED6', rare: '#3D8BFF', epic: '#A55CFF', leg: '#F2B530' };
-  const RN = { std: 'Standard', rare: 'Selten', epic: 'Episch', leg: 'Legendär' };
+  const RN = { get std() { return RARITY.standard; }, get rare() { return RARITY.selten; }, get epic() { return RARITY.episch; }, get leg() { return RARITY.legendaer; } };
   const COS_R = { standard: 'std', selten: 'rare', episch: 'epic', legendaer: 'leg' };
   const PASS_IMG = new Set(Object.keys(PASS_CARS));
   const carImg = (k) => (PASS_IMG.has(k) ? `assets/pass/car-${k}.webp` : '');
@@ -796,16 +826,28 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
   function labelOfR(r) {
     if (r.t === 'car') return vehicleInfo(r.k).name;
-    if (r.t === 'banner') return `Banner „${((BANNERS.find((b) => b.key === r.k) || {}).name || r.k)}“`;
-    if (r.t === 'frame') return `Rahmen „${((FRAMES.find((b) => b.key === r.k) || {}).name || r.k)}“`;
-    if (r.t === 'multi') return r.list.map(labelOfR).join(' + ');
+    if (r.t === 'banner') return t('page.pass.bannerReward', { name: () => (BANNERS.find((b) => b.key === r.k) || {}).name || r.k });
+    if (r.t === 'frame') return t('page.pass.frameReward', { name: () => (FRAMES.find((b) => b.key === r.k) || {}).name || r.k });
+    if (r.t === 'multi') return verbinde('pass.reward.both', r.list, labelOfR);
     return P.rewardText(r);
   }
+  /** Beschriftung einer Belohnung zum Speichern: { key, werte } statt Fertigtext (mail.js und unlock.js zeigen sie in der gewählten Sprache).
+   *  Ohne Schlüssel (Auto, Kennung aus einer anderen Version) der Text selbst */
+  const EXTRA_ART = { horn: 'horn', paint: 'paint', plate: 'plate', ug: 'glow', start: 'start' }, BOOST_ART = { cr: 'coins', puffer: 'police', chance: 'second' };      // Schlüssel wie in pass-config.js
+  function merkText(r) {
+    if (r.t === 'cr') return { key: 'common.amount.coins', werte: { count: r.n } };
+    if (r.t === 'boost') return { key: `pass.boost.${BOOST_ART[r.k] || r.k}.name` };
+    const name = { title: `pass.title.${r.k}`, soon: `pass.extra.${r.k}`, banner: `cosmetics.banner.${r.k}`, frame: `cosmetics.frame.${r.k}` }[r.t];
+    if (!name || !gibts(name)) return labelOfR(r);
+    const art = r.t === 'soon' ? (r.k === 'paint_season' ? 'seasonPaint' : EXTRA_ART[r.k.split('_')[0]]) : '';
+    const key = { title: 'pass.named.title', banner: 'page.pass.bannerReward', frame: 'page.pass.frameReward' }[r.t] || (art ? `pass.named.${art}` : '');
+    return key ? { key, werte: { name: { key: name } } } : { key: name };
+  }
   const artOpts = { avatar: (n, a, c) => avatar(n, a, c), framed: (h, f, c) => framed(h, f, c), carImg: (k) => carImg(k), esc: (x) => esc(x) };
-  const shortOfR = (r) => (r.t === 'cr' ? `+${r.n.toLocaleString('de-DE')} Münzen` : r.t === 'multi' ? r.list.map(shortOfR).join(' · ') : labelOfR(r));
+  const shortOfR = (r) => (r.t === 'cr' ? t('pass.reward.plusCoins', { count: r.n }) : r.t === 'multi' ? r.list.map(shortOfR).join(' · ') : labelOfR(r));
   const MICON = { km: 'car', exits: 'car', rechts: 'car', tunnel: 'car', baustelle: 'car', unwetter: 'smoke', schwer: 'car', knapp: 'flame', haarscharf: 'flame', draengler: 'flame', windschatten: 'flame', nitro: 'flame',
     abgehaengt: 'siren', blitzer: 'siren', rtw: 'siren', coins: 'gift', score: 'star', mult: 'star', events: 'star', duels: 'profile', runs: 'flag', days: 'clock', dailies: 'clock' };
-  const fmtLeft = (ms) => { const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000), mi = Math.floor((ms % 3600000) / 60000); return d ? `noch ${d} T ${h} Std` : h ? `noch ${h} Std ${mi} Min` : `noch ${mi} Min`; };
+  const fmtLeft = (ms) => { const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000), mi = Math.floor((ms % 3600000) / 60000); return d ? t('page.timeLeft.daysHours', { d, h }) : h ? t('page.timeLeft.hoursMinutes', { h, m: mi }) : t('page.timeLeft.minutes', { m: mi }); };
   function nextWeek() { const n = new Date(), t = new Date(n); t.setHours(PASS_RESET_H, 0, 0, 0); t.setDate(t.getDate() + ((8 - t.getDay()) % 7)); if (t <= n) t.setDate(t.getDate() + 7); return t - n; }
   const PASS_RESET_H = 4;
   function passLevelUp(n) { levelToast(n); sound.play('record', { gain: 0.6 }); }
@@ -818,12 +860,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const id = `saison:${n.saison}`, RK = { std: 'common', rare: 'rare', epic: 'epic', leg: 'legend' };
     if (!hatPost(save, id)) {                     // auf einem anderen Gerät schon gezeigt: nur aufräumen
       const da = n.posten.filter((r) => r.neu && ['car', 'title', 'banner', 'frame'].includes(r.t));
-      enqueueUnlocks(save, da.map((r) => ({ id: `p:${n.saison}:${r.stufe}:${r.spur}:${r.t}`, kind: r.t, ...(r.t === 'car' ? { car: r.k } : { ref: r.k }), name: labelOfR(r), ...(r.t === 'title' ? { text: P.rewardText(r).replace(/^Titel „|“$/g, '') } : {}),
-        rarity: RK[rarOf(r, r.stufe)] || 'rare', src: `Battle Pass · Stufe ${r.stufe}, nachgereicht` })));
-      const mz = n.posten.reduce((s, r) => s + (r.t === 'cr' ? r.n : 0), 0), zahl = new Map();
-      for (const r of n.posten) if (r.t !== 'cr' && (r.neu || !['car', 'title', 'banner', 'frame'].includes(r.t))) { const l = labelOfR(r); zahl.set(l, (zahl.get(l) || 0) + 1); }
-      const teile = [mz ? `${fmt(mz)} Münzen` : '', ...[...zahl].map(([l, k]) => (k > 1 ? `${k}× ${l}` : l))].filter(Boolean);
-      postLegen(save, { id, title: 'Belohnungen der letzten Saison', text: `Erreicht, aber nicht abgeholt. Schon gutgeschrieben: ${(teile.length ? teile : n.liste).join(', ')}.`, act: { screen: 'pass', label: 'Zum Battle Pass' } });
+      enqueueUnlocks(save, da.map((r) => ({ id: `p:${n.saison}:${r.stufe}:${r.spur}:${r.t}`, kind: r.t, ...(r.t === 'car' ? { car: r.k } : { ref: r.k }), name: merkText(r), ...(r.t === 'title' ? { text: gibts(`pass.title.${r.k}`) ? { key: `pass.title.${r.k}` } : titelText(r.k) } : {}),
+        rarity: RK[rarOf(r, r.stufe)] || 'rare', src: { key: 'page.pass.lateSource', werte: { level: r.stufe } } })));
+      const mz = n.posten.reduce((s, r) => s + (r.t === 'cr' ? r.n : 0), 0), anzahl = new Map();
+      for (const r of n.posten) if (r.t !== 'cr' && (r.neu || !['car', 'title', 'banner', 'frame'].includes(r.t))) { const l = labelOfR(r), a = anzahl.get(l); if (a) a.count++; else anzahl.set(l, { count: 1, item: merkText(r) }); }
+      const teile = [...(mz ? [merkText({ t: 'cr', n: mz })] : []), ...[...anzahl.values()].map((a) => (a.count > 1 ? { key: 'page.pass.lateTimes', werte: a } : a.item))];
+      postLegen(save, { id, title: { key: 'page.pass.lateTitle' }, text: { key: 'page.pass.lateText', werte: { items: { liste: teile.length ? teile : n.liste, mit: ', ' } } }, act: { screen: 'pass', label: { key: 'page.pass.lateAction' } } });
       meldungen.anstossen();
     }
     writeSave(save); paintMailDot();
@@ -849,33 +891,33 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       .map((g) => rpcOnline('autobahn_ghost_revoke', { ...a, p_key: g.key, p_viewer: String(driver) })))).catch(() => {});
   }
   function reportDialog(driver, name) {
-    const R = [['name', 'Anstößiger Name'], ['kennzeichen', 'Anstößiges Kennzeichen oder Fahrzeug'], ['betrug', 'Betrug oder Cheaten'], ['sonstiges', 'Etwas anderes']];
-    modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button><h3>${esc(name)} melden</h3>
-        <p class="gdesc">Warum meldest du diesen Spieler? Wir prüfen jede Meldung.</p>
-        <div class="rpreasons">${R.map(([k, t], i) => `<label class="rpr"><input type="radio" name="rpr" value="${k}" ${i === 0 ? 'checked' : ''}> ${t}</label>`).join('')}</div>
-        <textarea id="rpnote" maxlength="300" rows="3" placeholder="Optional: was genau? (max. 300 Zeichen)"></textarea>
+    const R = [['name', 'showroom.report.reasonName'], ['kennzeichen', 'showroom.report.reasonPlate'], ['betrug', 'showroom.report.reasonCheating'], ['sonstiges', 'showroom.report.reasonOther']];      // Kennung für den Server, Textschlüssel
+    modal(`<div class="gift"><button class="gx" data-close aria-label="${th('common.close')}">${svg('close', 22)}</button><h3>${th('showroom.report.title', { name: String(name ?? '') })}</h3>
+        <p class="gdesc">${th('showroom.report.text')}</p>
+        <div class="rpreasons">${R.map(([k, key], i) => `<label class="rpr"><input type="radio" name="rpr" value="${k}" ${i === 0 ? 'checked' : ''}> ${th(key)}</label>`).join('')}</div>
+        <textarea id="rpnote" maxlength="300" rows="3" placeholder="${th('showroom.report.notePlaceholder')}"></textarea>
         <p class="err" id="rpmsg" role="status"></p>
-        <label class="rpr"><input type="checkbox" id="rpblock" checked> Spieler auch blockieren</label>
-        <button class="carbtn buy wide" id="rpsend">Meldung senden</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
+        <label class="rpr"><input type="checkbox" id="rpblock" checked> ${th('showroom.report.alsoBlock')}</label>
+        <button class="carbtn buy wide" id="rpsend">${th('showroom.report.send')}</button><button class="carbtn wide" data-close>${th('common.cancel')}</button></div>`, (m) => {
       m.querySelector('#rpsend').addEventListener('click', async (e) => {
         const b = e.currentTarget; b.disabled = true;
         const reason = m.querySelector('input[name=rpr]:checked').value, note = m.querySelector('#rpnote').value.trim();
         let r = null;
         try { r = await rpcOnline('autobahn_report', { p_player: save.profile.pid, p_secret: save.profile.token, p_driver: driver, p_reason: reason, p_note: note || null }); } catch { r = null; }
-        if (!r || !r.ok) { m.querySelector('#rpmsg').textContent = r && r.err === 'auth' ? 'Dein Online-Profil fehlt noch.' : 'Meldung gerade nicht möglich. Bitte später erneut versuchen.'; b.disabled = false; return; }
+        if (!r || !r.ok) { m.querySelector('#rpmsg').textContent = t(r && r.err === 'auth' ? 'showroom.report.needProfile' : 'showroom.report.failed'); b.disabled = false; return; }
         if (m.querySelector('#rpblock').checked && !blockedSet().has(driver)) toggleBlock(driver, name);
-        m.innerHTML = `<div class="gift"><h3>Danke für deine Meldung</h3><p class="gdesc">Wir sehen sie uns an.${blockedSet().has(driver) ? ' Der Spieler ist für dich blockiert.' : ''}</p><button class="carbtn wide" data-close>OK</button></div>`;
+        m.innerHTML = `<div class="gift"><h3>${th('showroom.report.thanksTitle')}</h3><p class="gdesc">${th(blockedSet().has(driver) ? 'showroom.report.thanksBlocked' : 'showroom.report.thanks')}</p><button class="carbtn wide" data-close>${th('common.ok')}</button></div>`;
         if (openName === 'showroom') open('showroom');
       });
     });
   }
   function blockedDialog() {
     const list = save.blocked || [];
-    modal(`<div class="gift"><button class="gx" data-close aria-label="Schließen">${svg('close', 22)}</button><h3>Blockierte Spieler</h3>
-        ${list.length ? `<ul class="blist">${list.map((b) => `<li><span>${esc(b.name || 'Spieler')}<small>#${esc(b.driver)}</small></span><button class="carbtn" data-unb="${esc(b.driver)}">Aufheben</button></li>`).join('')}</ul>`
-          : '<p class="gdesc">Du hast niemanden blockiert.</p>'}
-        <p class="gdesc">Blockierte Spieler siehst du nicht in Bestenlisten und Showroom, und ihre 1v1-Einladungen werden nicht angezeigt.</p>
-        <button class="carbtn wide" data-close>Fertig</button></div>`, (m) => {
+    modal(`<div class="gift"><button class="gx" data-close aria-label="${th('common.close')}">${svg('close', 22)}</button><h3>${th('settings.blocked.title')}</h3>
+        ${list.length ? `<ul class="blist">${list.map((b) => `<li><span${b.name ? ' translate="no"' : ''}>${b.name ? esc(b.name) : th('settings.blocked.unnamed')}<small>#${esc(b.driver)}</small></span><button class="carbtn" data-unb="${esc(b.driver)}">${th('settings.blocked.remove')}</button></li>`).join('')}</ul>`
+          : `<p class="gdesc">${th('settings.blocked.none')}</p>`}
+        <p class="gdesc">${th('settings.blocked.text')}</p>
+        <button class="carbtn wide" data-close>${th('settings.blocked.done')}</button></div>`, (m) => {
       m.querySelectorAll('[data-unb]').forEach((b) => b.addEventListener('click', () => { toggleBlock(b.dataset.unb); blockedDialog(); }));
     });
   }
@@ -901,7 +943,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     headerSlot: () => screen.querySelector('.hslot'), menubar: bar, setLeave: (f) => { leaveHook = f; },
     rerender: () => { if (openName === 'pass') open('pass', { back: true, quiet: true }); },
     openShopTab: (t) => shopUI.openTab(t), premiumOpen: () => shopUI.premiumOpen(), premiumPrice: () => shopUI.premiumPrice(),
-    redeemDialog: () => redeemDialog(shopUI.premiumPrice() ? '' : 'Premium gibt es aktuell per Geschenkcode.'),
+    redeemDialog: () => redeemDialog(shopUI.premiumPrice() ? '' : t('page.pass.premiumByCode')),
     claim: (t, track) => { const r = P.claim(save, t, track); if (r) { writeSave(save); pushProfile(save).catch(() => {}); refreshPass(); refresh(); } return r; },
     claimBonus: () => { const got = P.claimBonus(save); if (got) { writeSave(save); refreshPass(); refresh(); } return got; },
     swapDaily: (i) => { const ok = P.swapDaily(save, i); if (ok) writeSave(save); return ok; },
@@ -930,9 +972,9 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const place = (r, n) => {
       if (!r) return `<div class="pdslot pd${n} empty" aria-hidden="true"><div class="pdbase"><b>${n}</b></div></div>`;
       const real = r.car && CARS.some((c) => c.key === r.car && c.model);
-      return `<button class="pdslot pd${n}${r.me || (r.id && r.id === save.profile.driverId) ? ' me' : ''}" data-p="${esc(r.id || '')}" aria-label="Platz ${n}: ${esc(r.name)}, ${esc(String(r.val))}">
+      return `<button class="pdslot pd${n}${r.me || (r.id && r.id === save.profile.driverId) ? ' me' : ''}" data-p="${esc(r.id || '')}" aria-label="${th('board.podium.label', { place: n, name: String(r.name ?? ''), value: String(r.val) })}">
           <div class="pdcar">${real ? `<img src="assets/cars/${esc(r.car)}.webp" alt="" loading="lazy" onerror="this.outerHTML=''">` : SIL}</div>
-          <span class="pdname">${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<b>${esc(r.name)}</b></span><em>${r.val}</em>
+          <span class="pdname">${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<b translate="no">${esc(r.name)}</b></span><em>${r.val}</em>
           <div class="pdbase"><b>${n}</b></div></button>`;
     };
     return `<div class="lbpodium">${place(rows[1], 2)}${place(rows[0], 1)}${place(rows[2], 3)}</div>`;
@@ -945,17 +987,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   }
   function badgesHTML() {
     const sel = (save.cosmetics?.badges || []).map((m) => badgeList().find((x) => x.r.metric === m)).filter(Boolean);
-    return sel.length ? `<div class="prbshow" aria-label="Abzeichen im Profil">${sel.map((x) => `<span class="prbadge t${x.tier}"><i>${x.z || AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</span>`).join('')}</div>` : '';
+    return sel.length ? `<div class="prbshow" aria-label="${th('page.profile.badges.label')}">${sel.map((x) => `<span class="prbadge t${x.tier}"><i>${x.z || AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</span>`).join('')}</div>` : '';
   }
   function badgePick() {
     const all = badgeList(), sel = save.cosmetics?.badges || [];
-    if (!all.length) return '<p class="pnote">Noch kein Abzeichen. Erfolge schaltest du beim Fahren frei.</p>';
+    if (!all.length) return `<p class="pnote">${th('page.profile.badges.none')}</p>`;
     return all.map((x) => `<button class="prbadge pick t${x.tier}" data-badge="${x.r.metric}" aria-pressed="${sel.includes(x.r.metric)}"><i>${x.z || AROMAN[x.tier - 1]}</i>${esc(x.r.name)}</button>`).join('');
   }
   function titlesHTML() {
     const list = ownedTitles(save), eq = save.cosmetics?.title || '';
-    if (!list.length) return '<p class="pnote">Titel gibt es im Battle Pass, für besiegte Rivalen, ab Meisterschaftsstufe 5 und auf Erfolgsstufe V.</p>';
-    return `<button class="prtitle" data-title="" aria-pressed="${!eq}">Ohne Titel</button>` + list.map((t) => `<button class="prtitle" data-title="${esc(t.key)}" aria-pressed="${t.key === eq}">${esc(t.text)}<small>${t.src}</small></button>`).join('');
+    if (!list.length) return `<p class="pnote">${th('page.profile.titles.none')}</p>`;
+    return `<button class="prtitle" data-title="" aria-pressed="${!eq}">${th('page.profile.titles.without')}</button>` + list.map((x) => `<button class="prtitle" data-title="${esc(x.key)}" aria-pressed="${x.key === eq}">${esc(x.text)}<small>${esc(x.src)}</small></button>`).join('');
   }
   /** eigenes Auto, wie es gebaut ist (autobild.js); solange es noch kein Bild gibt oder es nicht lädt, das Serienbild */
   function autoBild(ansicht, k = null) {
@@ -965,45 +1007,47 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function showcaseHTML() {
     const k = save.cars.selected, c = CARS.find((x) => x.key === k), M = masteryOf(save, k);
     if (!c) return '';
-    return `<div class="pshow">${autoBild('vorn', k)}<span><small>Ausgewähltes Fahrzeug</small><b>${esc(c.name)}</b><em>Meisterschaft Stufe ${M.lvl}</em></span></div>`;
+    return `<div class="pshow">${autoBild('vorn', k)}<span><small>${th('page.profile.showcase.selected')}</small><b>${esc(c.name)}</b><em>${th('page.profile.showcase.mastery', { level: M.lvl })}</em></span></div>`;
   }
   function bestCells() {
-    const km = (m) => `${(Math.round((m || 0) / 100) / 10).toLocaleString('de-DE')} km`;
+    const km = (m) => t('common.unit.km', { n: () => dez(Math.round((m || 0) / 100) / 10, 0, 1) });
     const times = WORLD_IDS.map((w) => ttBest(save, w)).filter(Boolean).map((b) => b.time);
-    const cells = [['Klassisch', fmt(save.best || 0)], ['Geisterfahrer', fmt(bestOf(save, 'geister') || 0)], ['Zeitrennen', times.length ? fmtTime(Math.min(...times)) : '–'],
-      ['Distanz', km(save.stats.meters)], ['Längste Fahrt', km(save.stats.bestMeters)], ['Serie', `${save.daily?.best || 0} ${save.daily?.best === 1 ? 'Tag' : 'Tage'}`]];
-    return cells.map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('');
+    const cells = [['mode.classic.name', fmt(save.best || 0)], ['mode.wrongway.name', fmt(bestOf(save, 'geister') || 0)], ['mode.timetrial.name', times.length ? fmtTime(Math.min(...times)) : '–'],
+      ['page.best.distance', km(save.stats.meters)], ['page.stats.longestRun', km(save.stats.bestMeters)], ['page.best.streak', t('common.time.days', { count: save.daily?.best || 0 })]];
+    return cells.map(([key, v]) => `<span><small>${th(key)}</small><b>${esc(v)}</b></span>`).join('');
   }
   /** Bestwerte früherer Regeln: bleiben sichtbar, zählen aber nicht gegen die heutigen */
-  const tagVon = (t) => (t ? new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
-  const alteBest = () => [['klassisch', 'Klassisch'], ['geister', 'Geisterfahrer']].flatMap(([m, n]) => alteRekorde(save, m).filter((a) => a.best > 0).map((a) => ({ m, n, ...a })));
+  const tagVon = (z) => (z ? datum(z, { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
+  const alteBest = () => [['klassisch', 'mode.classic.name'], ['geister', 'mode.wrongway.name']].flatMap(([m, key]) => alteRekorde(save, m).filter((a) => a.best > 0).map((a) => ({ m, n: t(key), ...a })));
   function alteBestHTML() {
-    const l = [...alteBest().map((a) => ({ n: a.n, tag: a.bis ? `bis ${tagVon(a.bis)}` : '', wert: fmt(a.best) })),
-      ...ttAlt(save).filter((a) => WORLD_IDS.includes(a.world)).map((a) => ({ n: `Zeitrennen ${worldById(a.world).title}`, tag: a.date ? `vom ${tagVon(a.date)}` : '', wert: fmtTime(a.time) }))];
+    const l = [...alteBest().map((a) => ({ n: a.n, tag: a.bis ? t('page.best.oldUntil', { date: () => tagVon(a.bis) }) : '', wert: fmt(a.best) })),
+      ...ttAlt(save).filter((a) => WORLD_IDS.includes(a.world)).map((a) => ({ n: t('page.best.oldTimeTrial', { track: () => worldById(a.world).title }), tag: a.date ? t('page.best.oldFrom', { date: () => tagVon(a.date) }) : '', wert: fmtTime(a.time) }))];
     if (!l.length) return '';
-    return `<div class="palt"><h4>Nach früheren Regeln</h4><p>Die Wertung wurde überarbeitet. Diese Rekorde bleiben dir erhalten, neue Fahrten zählen getrennt.</p>
-      <ul>${l.map((a) => `<li><span>${a.n}${a.tag ? `<small>${a.tag}</small>` : ''}</span><b>${a.wert}</b></li>`).join('')}</ul></div>`;
+    return `<div class="palt"><h4>${th('page.best.oldTitle')}</h4><p>${th('page.best.oldText')}</p>
+      <ul>${l.map((a) => `<li><span>${esc(a.n)}${a.tag ? `<small>${esc(a.tag)}</small>` : ''}</span><b>${esc(a.wert)}</b></li>`).join('')}</ul></div>`;
   }
+  /** Reiter der Tuning-Seite: [Kennung, Name] */
+  const tuneBereiche = () => [...TUNE_AREAS.map((a) => [a.key, a.name]), ['optik', t('garage.tuning.looks')]];
   const screens = {
     diamanten: shopUI.screen,
     garage: {
-      title: 'Garage',
+      get title() { return t('garage.title'); },
       body() {
         return `<div class="stagearea" id="carstage"></div>
-          <div class="phsym" id="phsym" hidden>${svg('car', 92)}<span>Demnächst verfügbar</span></div>
+          <div class="phsym" id="phsym" hidden>${svg('car', 92)}<span>${th('garage.soon')}</span></div>
           <div class="carpanel">
-            <div class="carfilt" id="carfilt" role="tablist" aria-label="Fahrzeuge filtern"><i class="cfind" aria-hidden="true"></i>${GF_TABS.map(([k, n]) => `<button role="tab" data-gf="${k}" aria-selected="false"><span class="cfn">${n}</span><span class="cfc"></span></button>`).join('')}</div>
-            <div class="cfaktiv" id="cfaktiv" hidden><span></span><button data-leerweg="reset">Zurücksetzen</button></div>
+            <div class="carfilt" id="carfilt" role="tablist" aria-label="${th('garage.filter.label')}"><i class="cfind" aria-hidden="true"></i>${GF_TABS.map(([k, n]) => `<button role="tab" data-gf="${k}" aria-selected="false"><span class="cfn">${esc(n)}</span><span class="cfc"></span></button>`).join('')}</div>
+            <div class="cfaktiv" id="cfaktiv" hidden><span></span><button data-leerweg="reset">${th('garageList.filter.reset')}</button></div>
             <div class="gneu" id="gneu" role="status" hidden></div>
             <div class="cfempty" id="cfempty" hidden></div>
             <div class="carrow">
-              <button class="arrow l" aria-label="Voriges Auto">${svg('left', 26)}</button>
+              <button class="arrow l" aria-label="${th('garage.car.previous')}">${svg('left', 26)}</button>
               <div class="carname" id="carname"></div>
-              <button class="arrow r" aria-label="Nächstes Auto">${svg('right', 26)}</button>
+              <button class="arrow r" aria-label="${th('garage.car.next')}">${svg('right', 26)}</button>
             </div>
             <div class="carspec" id="carspec"></div>
             <div class="unlock" id="unlock"></div>
-            <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="Als Wunschauto markieren">${svg('star', 22)}</button><button class="wishbtn fav" id="favbtn" aria-pressed="false" aria-label="Als Favorit markieren" hidden>${svg('heart', 22)}</button><button class="wishbtn tunego" id="tunego" aria-label="Dieses Auto tunen" hidden>${svg('tuning', 22)}<span>Tuning</span></button></div>
+            <div class="carbtns"><button class="carbtn" id="carbtn"></button><button class="wishbtn" id="wishbtn" aria-pressed="false" aria-label="${th('garage.wish.add')}">${svg('star', 22)}</button><button class="wishbtn fav" id="favbtn" aria-pressed="false" aria-label="${th('garage.favorite.add')}" hidden>${svg('heart', 22)}</button><button class="wishbtn tunego" id="tunego" aria-label="${th('garage.car.tune')}" hidden>${svg('tuning', 22)}<span>${th('garage.tuning.title')}</span></button></div>
             <button class="trialbtn" id="trialbtn" hidden></button>
           </div>${gl.html()}`;
       },
@@ -1012,7 +1056,6 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const trialBtn = body.querySelector('#trialbtn');
         const wishBtn = body.querySelector('#wishbtn');
         const favBtn = body.querySelector('#favbtn');
-        const dec = (n) => String(n).replace('.', ',');
         // Reihenfolge beim Blättern: Favoriten (gekaufte Autos) zuerst, dann alle anderen wie gewohnt
         const favs = () => (save.cars.favs ||= []);
         // Filter: Alle / Im Besitz / Nicht im Besitz – Besitz nach der bestehenden Spiellogik (carState), Probefahrten zählen nicht
@@ -1025,12 +1068,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             const on = b.dataset.gf === gf.f;
             b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on));
             b.querySelector('.cfc').textContent = cnt[b.dataset.gf];
-            b.setAttribute('aria-label', `${GF_TABS[n][1]}, ${cnt[b.dataset.gf]} ${cnt[b.dataset.gf] === 1 ? 'Fahrzeug' : 'Fahrzeuge'}`);
+            b.setAttribute('aria-label', t('garage.filter.tabLabel', { tab: () => GF_TABS[n][1], count: cnt[b.dataset.gf] }));
             if (on) filt.style.setProperty('--cfi', n);
           });
           const none = list().length === 0;
           empty.hidden = !none; panel.classList.toggle('cfnone', none);
-          if (none) { const t = gl.leer(); empty.innerHTML = `${svg(t.icon, 30)}<b>${esc(t.titel)}</b><span>${esc(t.text)}</span><button class="carbtn go" data-leerweg="${t.knopf[0]}">${t.knopf[1]}</button>`; }
+          if (none) { const x = gl.leer(); empty.innerHTML = `${svg(x.icon, 30)}<b>${esc(x.titel)}</b><span>${esc(x.text)}</span><button class="carbtn go" data-leerweg="${x.knopf[0]}">${esc(x.knopf[1])}</button>`; }
           const zus = gl.aktiv(), ca = body.querySelector('#cfaktiv');
           ca.hidden = !zus.length || none; ca.querySelector('span').textContent = zus.join(' · ');
           body.querySelectorAll('.arrow').forEach((a) => { a.disabled = list().length < 2; });
@@ -1056,12 +1099,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         // Übersicht (Raster, Liste) oder Einzelansicht in 3D: Umschalter im Kopf, beim Rollen immer sichtbar
         const sec = body.querySelector('#gliste'), slot = screen.querySelector('.hslot'), hback = screen.querySelector('.hback');
         const uebersicht = () => !sec.hidden;
-        slot.innerHTML = `<div class="gsicht" role="radiogroup" aria-label="Ansicht">${ANSICHTEN.map(([k, n, ic]) => `<button role="radio" data-gv="${k}" aria-label="${n}" title="${n}">${svg(ic, 21)}</button>`).join('')}</div>`;
+        slot.innerHTML = `<div class="gsicht" role="radiogroup" aria-label="${th('garage.view.label')}">${ANSICHTEN.map(([k, n, ic]) => `<button role="radio" data-gv="${k}" aria-label="${esc(n)}" title="${esc(n)}">${svg(ic, 21)}</button>`).join('')}</div>`;
         const ansicht = (an) => {
           (an ? sec.querySelector('.glplatz') : panel).prepend(filt);        // ein Besitzfilter, der mit der Ansicht umzieht
           body.classList.toggle('gueber', an);
           slot.querySelectorAll('[data-gv]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.gv === (an ? gf.ansicht : '3d'))));
-          hback.hidden = an || !gDetail; hback.setAttribute('aria-label', 'Zurück zur Übersicht'); hback.onclick = gDetail ? zurUebersicht : null;
+          hback.hidden = an || !gDetail; hback.setAttribute('aria-label', t('garage.view.back')); hback.onclick = gDetail ? zurUebersicht : null;
           gl.zeigen(an, VEHICLES[carIndex]?.key);
           paintFilt();
         };
@@ -1084,7 +1127,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const paintNeu = (key) => {
           if (gNeu && gNeu !== key) gNeu = null;
           neuEl.hidden = !gNeu;
-          if (gNeu) neuEl.innerHTML = `${svg('check', 18)}<span>Gekauft und ausgewählt.</span>${gf.f === 'not' ? '<button data-zumneuen>Im Besitz ansehen</button>' : ''}`;
+          if (gNeu) neuEl.innerHTML = `${svg('check', 18)}<span>${th('garage.bought.message')}</span>${gf.f === 'not' ? `<button data-zumneuen>${th('garage.bought.show')}</button>` : ''}`;
         };
         neuEl.addEventListener('click', (e) => {
           if (!e.target.closest('[data-zumneuen]') || !gNeu) return;
@@ -1092,16 +1135,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           gf.f = 'own'; if (!gl.passtJetzt(i)) gl.zuruecksetzen(); gfSave();
           sound.play('tap', { gain: 0.5 }); show(i, 0);
         });
-        const kmTxt = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+        const kmTxt = (m) => () => dez(m / 1000, 0, 1);       // Kilometer als Wert für t() und th()
         const bar = (v, g) => `<div class="ubar"><i style="width:${Math.round(100 * Math.min(1, v / Math.max(1, g)))}%"></i></div>`;
         // Meisterschaft: Stufe, Fortschritt bis zur nächsten, nächste Belohnung, Meisterlack auf Stufe 10
         const masteryHTML = (v) => {
-          const M = masteryOf(save, v.key), num = (x) => x.toLocaleString('de-DE', { maximumFractionDigits: 0 });
+          const M = masteryOf(save, v.key);
           const dots = MASTERY_KM.map((_, i) => { const l = i + 1; return l <= M.lvl ? '<i class="on"></i>' : l === M.lvl + 1 ? `<i class="cur" style="--p:${Math.round(M.frac * 100)}%"></i>` : '<i></i>'; }).slice(1).join('');
           return `<div class="mst">
-              <div class="mh"><b>Meisterschaft · Stufe ${M.lvl}</b><span>${M.max ? 'Höchste Stufe' : `${num(M.into)} / ${num(M.need)} km`}</span></div>
+              <div class="mh"><b>${th('garage.mastery.level', { level: M.lvl })}</b><span>${M.max ? th('garage.mastery.max') : th('garage.progress.km', { done: () => zahl(M.into), goal: () => zahl(M.need) })}</span></div>
               <div class="mdots">${dots}</div>
-              ${M.max ? '' : `<div class="mn">Nächste Belohnung: <em>${M.next.name(v.name)}</em></div>`}</div>`;
+              ${M.max ? '' : `<div class="mn">${th('garage.mastery.next', { reward: () => M.next.name(v.name) })}</div>`}</div>`;
         };
         const show = (i, dir) => {
           carIndex = (i + VEHICLES.length) % VEHICLES.length;
@@ -1115,46 +1158,56 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           else garage.empty();
           body.querySelector('#phsym').hidden = !!c;
           body.querySelector('.carpanel').classList.toggle('sel', st.status === 'selected');
+          beschriften();
+        };
+        /** Name, Werte, Freischaltung und Knöpfe des gezeigten Autos; auch nach einem Sprachwechsel */
+        const beschriften = () => {
+          const v = VEHICLES[carIndex], st = carState(save, v.key), c = v.car;
           // Hersteller-Emblem, Marke (+ Performance-Abteilung), Modell
           body.querySelector('#carname').innerHTML = `${logoImg(v.logo, 'blogo', 52)}<span class="bname"><span>${esc(v.brandName)}</span>${v.perfLogo ? `<img class="plogo" src="${v.perfLogo}" alt="${esc(v.perf)}" title="${esc(v.perfName)}" height="18" decoding="async">` : ''}</span><span class="mname">${esc(v.model)}</span>`;
           body.querySelector('#carname').setAttribute('aria-label', v.name);
           body.querySelector('#carspec').innerHTML = c
-            ? `<span class="cs"><b>${c.ps}</b> PS</span><i class="csep"></i><span class="cs"><b>${dec(c.t100)}</b> s auf 100</span><i class="csep"></i><span class="cs"><b>${c.vmax}</b> km/h</span>`
-            : `<span class="soon">${svg('clock', 15)}Demnächst verfügbar</span>`;
+            ? `<span class="cs">${th('car.unit.ps', { n: roh(`<b>${c.ps}</b>`) })}</span><i class="csep"></i><span class="cs">${th('garage.spec.sprint', { n: () => roh(`<b>${dez(c.t100, 0, 1)}</b>`) })}</span><i class="csep"></i><span class="cs">${th('common.unit.kmh', { n: roh(`<b>${c.vmax}</b>`) })}</span>`
+            : `<span class="soon">${svg('clock', 15)}${th('garage.soon')}</span>`;
           // Freischaltung: Preis, Kilometer (mit Fortschritt) oder Sonderaufgabe
           let u = '';
           if (v.special) {
             const p = st.prog, isKm = v.special.unit === 'km';
-            u = `<div class="ul">${svg('star', 15)}<span>Sonderaufgabe: ${esc(v.special.task)}</span></div>${bar(p.value, p.goal)}
-              <div class="us">${isKm ? `${kmTxt(p.value)} / ${kmTxt(p.goal)} km` : `${fmt(p.value)} / ${fmt(p.goal)} ${v.special.unit}`}${p.done ? ' · Aufgabe erfüllt' + (v.playable ? '' : ' – gespeichert') : ' · danach kostenlos'}</div>`;
+            const stand = () => (isKm ? t('garage.progress.km', { done: kmTxt(p.value), goal: kmTxt(p.goal) }) : t('garage.progress.unit', { done: () => fmt(p.value), goal: () => fmt(p.goal), unit: () => v.special.unit }));
+            u = `<div class="ul">${svg('star', 15)}<span>${th('garage.special.task', { task: () => v.special.task })}</span></div>${bar(p.value, p.goal)}
+              <div class="us">${th(!p.done ? 'garage.special.freeAfter' : v.playable ? 'garage.special.done' : 'garage.special.doneSaved', { progress: stand })}</div>`;
           } else if (v.pass && !st.owned) {
-            u = `<div class="ul">${svg('star', 15)}<span>Nur im Battle Pass · Stufe ${v.pass.tier} (${v.pass.track === 'p' ? 'Premium' : 'Gratis'})</span></div><div class="us">Nicht im Shop kaufbar – im Pass freispielen.</div>`;
+            u = `<div class="ul">${svg('star', 15)}<span>${th(v.pass.track === 'p' ? 'garage.unlock.passPremium' : 'garage.unlock.passFree', { level: v.pass.tier })}</span></div><div class="us">${th('garage.unlock.passOnly')}</div>`;
           } else if (st.owned) {
             u = masteryHTML(v);   // ausgewählt / Favorit zeigen schon die Knöpfe
           } else {
-            u = `<div class="ul">${svg(st.status === 'soon' ? 'clock' : st.kmOk ? 'cart' : 'lock', 15)}<span>${v.km ? `Ab ${fmt(v.km)} km` : 'Sofort'} · ${crTxt(v.price)}</span></div>`;
-            if (v.km) u += `${bar(st.kmDone, st.kmNeed)}<div class="us">Gefahren: ${kmTxt(Math.min(st.kmDone, st.kmNeed))} / ${fmt(v.km)} km${st.kmLeft > 0 ? ` · noch ${kmTxt(st.kmLeft)} km` : ' · Strecke erreicht'}</div>`;
-            if (st.missingCr > 0) u += `<div class="us">Noch ${crTxt(st.missingCr)} bis zum Preis</div>`;
+            u = `<div class="ul">${svg(st.status === 'soon' ? 'clock' : st.kmOk ? 'cart' : 'lock', 15)}<span>${v.km ? th('garage.unlock.fromKm', { km: v.km, price: betrag(v.price) }) : th('garage.unlock.now', { price: betrag(v.price) })}</span></div>`;
+            if (v.km) u += `${bar(st.kmDone, st.kmNeed)}<div class="us">${th(st.kmLeft > 0 ? 'garage.unlock.driven' : 'garage.unlock.drivenDone', { done: kmTxt(Math.min(st.kmDone, st.kmNeed)), goal: v.km, left: kmTxt(st.kmLeft) })}</div>`;
+            if (st.missingCr > 0) u += `<div class="us">${th('garage.unlock.missingCoins', { price: betrag(st.missingCr) })}</div>`;
           }
           if (save.career.wish === v.key && !st.owned) {
-            u += `<div class="uw">${svg('star', 14)}Wunschauto${st.status === 'soon' ? ' · Demnächst verfügbar' : ''}${!v.special && st.kmLeft > 0 ? ` · noch ${kmTxt(st.kmLeft)} km` : ''}${!v.special && st.missingCr > 0 ? ` · noch ${crTxt(st.missingCr)}` : ''}</div>`;
+            const angaben = [th('garage.wish.title')];
+            if (st.status === 'soon') angaben.push(th('garage.soon'));
+            if (!v.special && st.kmLeft > 0) angaben.push(th('garage.wish.kmLeft', { km: kmTxt(st.kmLeft) }));
+            if (!v.special && st.missingCr > 0) angaben.push(th('garage.wish.coinsLeft', { price: betrag(st.missingCr) }));
+            u += `<div class="uw">${svg('star', 14)}${angaben.join(' · ')}</div>`;
           }
           body.querySelector('#unlock').innerHTML = u;
           // Knopf: nur eingebaute Autos sind kaufbar oder auswählbar
           btn.className = 'carbtn';
           btn.disabled = false;
-          if (st.status === 'selected') { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
-          else if (st.status === 'owned') { btn.textContent = 'Fahren'; btn.classList.add('go'); }
-          else if (st.status === 'buy') { btn.innerHTML = `Kaufen · ${crTxt(v.price)}`; btn.classList.add('buy'); }
-          else if (st.status === 'soon') { btn.innerHTML = `${svg('clock', 18)}Demnächst verfügbar`; btn.disabled = true; }
-          else if (st.status === 'pass') { btn.innerHTML = `${svg('star', 18)}Battle Pass · Stufe ${v.pass.tier}`; btn.disabled = true; }
-          else if (st.status === 'km') { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${kmTxt(st.kmLeft)} km`; btn.disabled = true; }
-          else if (st.status === 'cr') { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(st.missingCr)}`; btn.disabled = true; }
-          else { btn.innerHTML = `${svg('star', 18)}Sonderaufgabe`; btn.disabled = true; }
+          if (st.status === 'selected') { btn.innerHTML = `${svg('check', 18)}${th('garageList.status.selected')}`; btn.classList.add('own'); btn.disabled = true; }
+          else if (st.status === 'owned') { btn.textContent = t('garage.button.drive'); btn.classList.add('go'); }
+          else if (st.status === 'buy') { btn.innerHTML = th('garage.button.buy', { price: betrag(v.price) }); btn.classList.add('buy'); }
+          else if (st.status === 'soon') { btn.innerHTML = `${svg('clock', 18)}${th('garage.soon')}`; btn.disabled = true; }
+          else if (st.status === 'pass') { btn.innerHTML = `${svg('star', 18)}${th('garage.button.pass', { level: v.pass.tier })}`; btn.disabled = true; }
+          else if (st.status === 'km') { btn.innerHTML = `${svg('lock', 18)}${th('garage.button.lockedKm', { km: kmTxt(st.kmLeft) })}`; btn.disabled = true; }
+          else if (st.status === 'cr') { btn.innerHTML = `${svg('lock', 18)}${th('garage.button.lockedCoins', { price: betrag(st.missingCr) })}`; btn.disabled = true; }
+          else { btn.innerHTML = `${svg('star', 18)}${th('garageList.status.specialTask')}`; btn.disabled = true; }
           // Probefahrt per Video: gesperrte, spielbare Autos (nur wenn die App Werbung kann)
           const tr = ads && ads.available() && v.playable && !st.owned && st.status !== 'soon' ? freeToday(save, 'trial') : null;
           trialBtn.hidden = !tr;
-          if (tr) { trialBtn.disabled = !tr.left; trialBtn.innerHTML = `${svg('play', 16)}<span>Probefahrt · Video<small>${tr.left ? `eine Fahrt · noch ${tr.left}× heute` : 'Für heute aufgebraucht'}</small></span>`; }
+          if (tr) { trialBtn.disabled = !tr.left; trialBtn.innerHTML = `${svg('play', 16)}<span>${th('garage.trial.title')}<small>${tr.left ? th('garage.trial.left', { count: tr.left }) : th('garage.trial.none')}</small></span>`; }
           wishBtn.hidden = st.owned;
           wishBtn.setAttribute('aria-pressed', String(save.career.wish === v.key));
           // Favorit nur bei gekauften Autos
@@ -1162,14 +1215,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           body.querySelector('#tunego').hidden = !(st.owned && c);
           const isFav = favs().includes(v.key);
           favBtn.setAttribute('aria-pressed', String(isFav));
-          favBtn.setAttribute('aria-label', isFav ? 'Favorit entfernen' : 'Als Favorit markieren');
+          favBtn.setAttribute('aria-label', t(isFav ? 'garage.favorite.remove' : 'garage.favorite.add'));
           fit3d(body);
         };
         trialBtn.addEventListener('click', async () => {
           const v = VEHICLES[carIndex];
           if (!ads || ads.busy || !freeToday(save, 'trial').left || !v.playable) return;
           sound.play('tap', { gain: 0.5 });
-          trialBtn.disabled = true; trialBtn.querySelector('small').textContent = 'Video läuft …';
+          trialBtn.disabled = true; trialBtn.querySelector('small').textContent = t('garage.trial.playing');
           const ok = await ads.show().catch(() => false);
           if (!ok) { show(carIndex, 0); return; }
           countAd(save, 'trial'); writeSave(save);
@@ -1187,7 +1240,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           } else if (st.status === 'buy') {
             // Kauf erst nach ausdrücklicher Bestätigung
             kaufDialog({ save, modal, closeModal, crTxt }, {
-              titel: 'Kauf bestätigen', name: esc(v.name), ids: `car:${v.key}`, knopf: 'Kaufen',
+              titel: () => th('garage.buy.title'), name: esc(v.name), ids: `car:${v.key}`, knopf: () => th('custom.button.buy'),
               buche: (preis) => buyCar(save, v.key, preis),
               fertig: () => { selectCar(save, v.key); gNeu = v.key; sound.play('coins'); refresh(); onCar(); show(carIndex, 0); },
             });
@@ -1217,19 +1270,25 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         gDetail = rueck ? rueck.detail : direkt && gf.ansicht !== '3d';
         ansicht(gf.ansicht !== '3d' && !direkt);
         if (list().length) show(carIndex, 1);
+        // Sprachwechsel: neu beschriften, ohne Auto, Filter oder Rollstand anzufassen (die Übersicht macht das selbst)
+        body._neuText = () => {
+          filt.querySelectorAll('.cfn').forEach((e, n) => { e.textContent = GF_TABS[n][1]; });
+          paintFilt(); paintNeu(VEHICLES[carIndex].key);
+          if (body.querySelector('#carname').firstChild && !(ads && ads.busy)) beschriften();
+        };
       },
     },
     tuning: {
-      title: 'Tuning',
+      get title() { return t('garage.tuning.title'); },
       body() {
         return `<div class="stagearea" id="carstage"></div>
           <div class="carpanel shoppanel tunepanel">
             <div class="carrow tucar">
-              <button class="arrow l" aria-label="Voriges Auto">${svg('left', 22)}</button>
+              <button class="arrow l" aria-label="${th('garage.car.previous')}">${svg('left', 22)}</button>
               <div class="carname small" id="tucar"></div>
-              <button class="arrow r" aria-label="Nächstes Auto">${svg('right', 22)}</button>
+              <button class="arrow r" aria-label="${th('garage.car.next')}">${svg('right', 22)}</button>
             </div>
-            <div class="cats" role="tablist">${[...TUNE_AREAS.map((a) => [a.key, a.name]), ['optik', 'Optik']].map(([k, n]) => `<button role="tab" data-area="${k}">${n}<sup></sup></button>`).join('')}</div>
+            <div class="cats" role="tablist">${tuneBereiche().map(([k, n]) => `<button role="tab" data-area="${k}">${esc(n)}<sup></sup></button>`).join('')}</div>
             <div class="tubody" id="tubody"></div>
             <button class="carbtn" id="tubtn"></button>
           </div>`;
@@ -1256,7 +1315,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         let glowCust = null;
         leaveHook = () => { stopEsPreview(); tuneStand = null; optik.leave(); glowUI.leave(); garage.hold = false; garage.ziel = null; };
         tuneStand = () => ({ car: car.key, area, lastArea, view, osub, ocat, pick, kit: kitFor === car.key && kitDraft ? kitAussehen(kitDraft) : null, optik: optik.entwurf(), glow: glowUI.entwurf() });
-        let custom, preview, t, pick;
+        let custom, preview, tu, pick;       // tu: Tuning dieses Autos
         const btn = body.querySelector('#tubtn');
         const tb = body.querySelector('#tubody');
         const priceOf = (k) => OPTIK_PREIS[k];
@@ -1267,30 +1326,30 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           custom = customFor(save, car.key, car.paint);
           optik.enter(car, custom);
           preview = selOf(custom);
-          t = tuneOf(save, car.key);
+          tu = tuneOf(save, car.key);
           tuneCar = car.key;
           garage.show(CARS.indexOf(car), dir, preview, plateOf(save, car.key), true);
-          garage.lower(steerOf(t).lower);
-          body.querySelector('#tucar').innerHTML = `${logoImg(vehicleInfo(car.key).logoSmall, 'tlogo', 26)}${esc(car.name)}${isSel() ? '' : ' <small>nicht gewählt</small>'}`;
+          garage.lower(steerOf(tu).lower);
+          body.querySelector('#tucar').innerHTML = `${logoImg(vehicleInfo(car.key).logoSmall, 'tlogo', 26)}${esc(car.name)}${isSel() ? '' : ` <small>${th('garage.tuning.notSelected')}</small>`}`;
           const many = owned().length > 1;
           body.querySelectorAll('.tucar .arrow').forEach((x) => { x.hidden = !many; });
           view = null;
           pick = custom[ocat] ? custom[ocat].sel : null;
         };
         const stageBtn = (a, n) => {
-          const s = t[a.key];
+          const s = tu[a.key];
           const cls = n === s.on ? 'inst' : n <= s.lvl ? 'own' : n === s.lvl + 1 ? 'next' : 'lock';
-          const sub = n === s.on ? 'Eingebaut' : n <= s.lvl ? 'Gekauft' : crTxt(stagePrice(car.key, a.key, n));
-          return `<button class="stg ${cls}${n === view ? ' on' : ''}" data-n="${n}" aria-pressed="${n === view}"><b>${ROMAN[n]}</b><small>${n === 0 && n !== s.on ? 'Gratis' : sub}</small></button>`;
+          const sub = n === s.on ? th('garage.tuning.stage.installed') : n <= s.lvl ? th('garage.tuning.stage.bought') : crTxt(stagePrice(car.key, a.key, n));
+          return `<button class="stg ${cls}${n === view ? ' on' : ''}" data-n="${n}" aria-pressed="${n === view}"><b>${esc(ROMAN[n])}</b><small>${n === 0 && n !== s.on ? th('common.free') : sub}</small></button>`;
         };
+        const SERIE_INFO = { motor: 'garage.tuning.stockInfo.engine', federung: 'garage.tuning.stockInfo.suspension', handling: 'garage.tuning.stockInfo.handling', nitro: 'garage.tuning.stockInfo.nitro' };
         const effTable = (a, n) => {
-          if (n === 0) return `<p class="tuinfo">Serienzustand: ${esc(a.info.toLowerCase())} gibt es ab Stufe I.</p>`;
-          // Vorher/Nachher mit Differenzbalken (40 % Änderung = voller Balken), echte Werte aus tuning.js
-          const num = (v) => { const m = /[−-]?\d+(?:[.,]\d+)?/.exec(String(v)); return m ? Number(m[0].replace('−', '-').replace(',', '.')) : null; };
-          const k = (x, y) => { const a1 = num(x), b1 = num(y); if (a1 !== null && b1 !== null && a1 !== 0) return Math.abs(b1 - a1) / Math.abs(a1); if (b1 !== null && /%/.test(y)) return Math.abs(b1) / 100; if (b1 !== null && /mm/.test(y)) return Math.abs(b1) / 60; return 0; };
-          const maxNote = t[a.key].lvl >= 3 ? '<p class="tuinfo tumax">Höchste Stufe erreicht. Alle Stufen bleiben gekauft und lassen sich jederzeit wechseln.</p>' : '';
-          return `<table class="tueff"><tbody>${effectRows(a.key, car, n).map(([l, x, y]) => `<tr><th>${l}</th><td>${x}</td><td class="to">${y}</td></tr><tr class="tubar"><td colspan="3"><i style="--w:${Math.min(100, Math.round(k(x, y) / 0.4 * 100))}%"></i></td></tr>`).join('')}</tbody></table>${maxNote}`;
+          if (n === 0) return `<p class="tuinfo">${th(SERIE_INFO[a.key])}</p>`;
+          // Vorher/Nachher mit Differenzbalken (40 % Änderung = voller Balken), echte Werte und Änderung (k) aus tuning.js
+          const maxNote = tu[a.key].lvl >= 3 ? `<p class="tuinfo tumax">${th('garage.tuning.maxReached')}</p>` : '';
+          return `<table class="tueff"><tbody>${effectRows(a.key, car, n).map(([l, x, y, k]) => `<tr><th>${esc(l)}</th><td>${esc(x)}</td><td class="to">${esc(y)}</td></tr><tr class="tubar"><td colspan="3"><i style="--w:${Math.min(100, Math.round(k / 0.4 * 100))}%"></i></td></tr>`).join('')}</tbody></table>${maxNote}`;
         };
+        const optikReiter = () => [['lack', t('custom.category.paint')], ['felgen', t('custom.category.rims')], ['boost', t('garage.optic.boost')], ['sticker', t('garage.optic.stickers')], ['bodykit', t('garage.optic.bodykit')], ['extras', t('garage.optic.extras')]];
         const render = () => {
           if (glowUI.active() && !(area === 'optik' && osub === 'extras' && ocat === 'glow' && glowCust === custom)) { glowUI.leave(); glowCust = null; }
           // Optik: kompaktes Panel, damit die 3D-Vorschau frei bleibt (Bereichsleiste ausgeblendet, Zurück-Pfeil in den Tabs)
@@ -1298,29 +1357,29 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           body.querySelectorAll('.cats button').forEach((b) => {
             b.setAttribute('aria-selected', String(b.dataset.area === area));
             const a = areaOf(b.dataset.area);
-            b.querySelector('sup').textContent = a && t[a.key].on ? ROMAN[t[a.key].on] : '';
+            b.querySelector('sup').textContent = a && tu[a.key].on ? ROMAN[tu[a.key].on] : '';
           });
           garage.nitroPreview(area === 'nitro');
           btn.className = 'carbtn';
           btn.disabled = false;
           if (area !== 'optik') {
-            const a = areaOf(area), s = t[area];
+            const a = areaOf(area), s = tu[area];
             if (view === null) view = s.lvl < 3 ? s.lvl + 1 : s.on;
-            garage.lower(steerOf(t, area === 'federung' ? view : t.federung.on).lower);
+            garage.lower(steerOf(tu, area === 'federung' ? view : tu.federung.on).lower);
             let h = `<div class="stages">${[0, 1, 2, 3].map((n) => stageBtn(a, n)).join('')}</div>${effTable(a, view)}`;
             tb.innerHTML = h;
             const preis = view ? stagePrice(car.key, a.key, view) : 0;
-            if (view === s.on) { btn.innerHTML = `${svg('check', 18)}${view ? `Stufe ${ROMAN[view]} eingebaut` : 'Serie eingebaut'}`; btn.classList.add('own'); btn.disabled = true; }
-            else if (view <= s.lvl) { btn.textContent = view ? `Stufe ${ROMAN[view]} einbauen` : 'Serie einbauen'; btn.classList.add('go'); }
-            else if (view > s.lvl + 1) { btn.innerHTML = `${svg('lock', 18)}Erst Stufe ${ROMAN[s.lvl + 1]} kaufen`; btn.disabled = true; }
-            else if (save.coins < preis) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(preis - save.coins)}`; btn.disabled = true; }
-            else { btn.innerHTML = `Stufe ${ROMAN[view]} kaufen · ${crTxt(preis)}`; btn.classList.add('buy'); }
+            if (view === s.on) { btn.innerHTML = `${svg('check', 18)}${view ? th('garage.tuning.button.installed', { level: ROMAN[view] }) : th('garage.tuning.button.stockInstalled')}`; btn.classList.add('own'); btn.disabled = true; }
+            else if (view <= s.lvl) { btn.textContent = view ? t('garage.tuning.button.install', { level: ROMAN[view] }) : t('garage.tuning.button.installStock'); btn.classList.add('go'); }
+            else if (view > s.lvl + 1) { btn.innerHTML = `${svg('lock', 18)}${th('garage.tuning.button.buyFirst', { level: ROMAN[s.lvl + 1] })}`; btn.disabled = true; }
+            else if (save.coins < preis) { btn.innerHTML = `${svg('lock', 18)}${th('garage.button.lockedCoins', { price: betrag(preis - save.coins) })}`; btn.disabled = true; }
+            else { btn.innerHTML = th('garage.tuning.button.buy', { level: ROMAN[view], price: betrag(preis) }); btn.classList.add('buy'); }
             fit3d(body);
             return;
           }
           // Optik: Lack, Sticker (optikui.js) – Extras: Tönung, Unterboden, Kennzeichen (wie bisher je Auto)
-          garage.lower(steerOf(t).lower);
-          const tabs = `<div class="chips tusub otabs" role="tablist"><button class="oback" data-oback aria-label="Zurück zu Motor, Federung, Handling, Nitro">${svg('left', 18)}</button>${[['lack', 'Lack'], ['felgen', 'Felgen'], ['boost', 'Boost'], ['sticker', 'Sticker'], ['bodykit', 'Bodykit'], ['extras', 'Extras']].map(([k, n]) => `<button role="tab" data-osub="${k}" aria-selected="${k === osub}" class="${k === osub ? 'on' : ''}">${k === 'boost' ? svg('flame', 15) : ''}${n}</button>`).join('')}</div>`;
+          garage.lower(steerOf(tu).lower);
+          const tabs = `<div class="chips tusub otabs" role="tablist"><button class="oback" data-oback aria-label="${th('garage.tuning.backToAreas')}">${svg('left', 18)}</button>${optikReiter().map(([k, n]) => `<button role="tab" data-osub="${k}" aria-selected="${k === osub}" class="${k === osub ? 'on' : ''}">${k === 'boost' ? svg('flame', 15) : ''}${esc(n)}</button>`).join('')}</div>`;
           if (osub === 'bodykit') { renderKit(tabs); return; }
           if (osub !== 'extras') {
             tb.innerHTML = `${tabs}<div class="obody" id="obody"></div>`;
@@ -1328,30 +1387,30 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             return;
           }
           garage.hold = false;
-          const sub = `${tabs}<div class="chips tusub2">${SHOP_CATS.filter((c) => c.key === 'tint' || c.key === 'glow').map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${c.name}</button>`).join('')}<button data-o="horn" class="${ocat === 'horn' ? 'on' : ''}">${svg('horn', 14)}Hupe</button><button data-o="smoke" class="${ocat === 'smoke' ? 'on' : ''}">Qualm</button><button data-o="exhaust" class="${ocat === 'exhaust' ? 'on' : ''}">Auspuff</button></div>`;
+          const sub = `${tabs}<div class="chips tusub2">${SHOP_CATS.filter((c) => c.key === 'tint' || c.key === 'glow').map((c) => `<button data-o="${c.key}" class="${c.key === ocat ? 'on' : ''}">${esc(c.name)}</button>`).join('')}<button data-o="horn" class="${ocat === 'horn' ? 'on' : ''}">${svg('horn', 14)}${th('garage.optic.horn')}</button><button data-o="smoke" class="${ocat === 'smoke' ? 'on' : ''}">${th('garage.optic.smoke')}</button><button data-o="exhaust" class="${ocat === 'exhaust' ? 'on' : ''}">${th('garage.optic.exhaust')}</button></div>`;
           // Pass-Extras (Qualm, Auspuff): Liste wie bei der Hupe; Antippen übernimmt sofort (gratis)
           const ownedK = (k) => k === 'std' || !!(save.pass && (save.pass.soon || []).includes(k));
           const passList = (defs, field, icon, hint) => `${sub}<div class="hornlist">${Object.entries(defs).map(([k, d]) => {
             const ok = ownedK(k), cur = (custom[field] || 'std') === k;
             const dot = d.rgb ? `<i class="smdot" style="--c:rgb(${d.rgb.map((x) => Math.round(x * 255)).join(',')})"></i>` : svg(ok ? icon : 'lock', 18);
-            return `<button class="hornbtn${cur ? ' on' : ''}" data-px="${field}:${k}" ${ok ? '' : 'disabled'}>${ok ? dot : svg('lock', 18)}<span>${d.name}</span>${ok ? '' : `<small>Pass-Stufe ${REWARDS.findIndex((r) => JSON.stringify(r).includes(`"${k}"`)) + 1}</small>`}</button>`; }).join('')}</div>${hint}`;
+            return `<button class="hornbtn${cur ? ' on' : ''}" data-px="${field}:${k}" ${ok ? '' : 'disabled'}>${ok ? dot : svg('lock', 18)}<span>${esc(d.name)}</span>${ok ? '' : `<small>${th('garage.optic.passLevel', { level: REWARDS.findIndex((r) => JSON.stringify(r).includes(`"${k}"`)) + 1 })}</small>`}</button>`; }).join('')}</div>${hint}`;
           // Auspuffsound (Serie/Sport/Race) je Auto: erst „Übernehmen“ speichert; Sport/Race über Motor-Tuning freigeschaltet
           const esoundHTML = () => {
             const tt = tuneOf(save, car.key), lvl = (tt.motor && tt.motor.on) || 0, cur = custom.esound || 'serie';
             if (esPending == null || esFor !== car.key) { esPending = cur; esFor = car.key; }
-            const modes = [['serie', 'Serie', 'Originalklang', 0], ['sport', 'Sport', 'Tiefer unter Last', 1], ['race', 'Race', 'Direkt und rau', 3]];
-            return `${sub}<h4 class="esh">Auspuffsound</h4><div class="esound" role="radiogroup" aria-label="Auspuffsound">${modes.map(([k, n, d, need]) => {
+            const modes = [['serie', 'tuning.stock', 'garage.exhaust.stockText', 0], ['sport', 'garage.exhaust.sport', 'garage.exhaust.sportText', 1], ['race', 'garage.exhaust.race', 'garage.exhaust.raceText', 3]];
+            return `${sub}<h4 class="esh">${th('garage.exhaust.title')}</h4><div class="esound" role="radiogroup" aria-label="${th('garage.exhaust.title')}">${modes.map(([k, n, d, need]) => {
               const ok = lvl >= need;
-              return `<button role="radio" data-es="${k}" aria-checked="${esPending === k}" ${ok ? '' : 'disabled'}>${ok ? '' : svg('lock', 14)}<b>${n}</b><small>${ok ? d : `ab Motor Stufe ${need === 1 ? 'I' : 'III'}`}</small></button>`; }).join('')}</div>
-              <div class="esrow"><button class="esplay" data-esplay>${svg('play', 16)}Anhören</button><button class="esapply" data-esapply ${esPending === cur ? 'hidden' : ''}>Übernehmen</button></div>
-              <h4 class="esh">Effekt</h4>`;
+              return `<button role="radio" data-es="${k}" aria-checked="${esPending === k}" ${ok ? '' : 'disabled'}>${ok ? '' : svg('lock', 14)}<b>${th(n)}</b><small>${ok ? th(d) : th('garage.exhaust.needEngine', { level: need === 1 ? 'I' : 'III' })}</small></button>`; }).join('')}</div>
+              <div class="esrow"><button class="esplay" data-esplay>${svg('play', 16)}${th('garage.exhaust.listen')}</button><button class="esapply" data-esapply ${esPending === cur ? 'hidden' : ''}>${th('custom.button.apply')}</button></div>
+              <h4 class="esh">${th('garage.exhaust.effect')}</h4>`;
           };
           if (ocat === 'smoke' || ocat === 'exhaust') {
             const burn = ownedK('start_burnout');
             tb.innerHTML = ocat === 'smoke'
-              ? passList(SMOKES, 'smoke', 'smoke', `${burn ? `<div class="set row burnrow"><span>Burnout beim Start</span><button class="toggle" role="switch" aria-label="Burnout beim Start" data-burn aria-checked="${custom.burnout !== false}"><i></i></button></div>` : ''}<div class="carname small" id="optname">Farbiger Qualm bei Doppel-, Slalom-Manövern und Kontrollverlust</div>`)
-              : esoundHTML() + passList(EXHAUSTS, 'exhaust', 'exhaust', '<div class="carname small" id="optname">Flammen beim Zünden und Ende von Nitro · Fehlzündungen knallen am Ende und in Race beim Gaswegnehmen</div>').replace(sub, '');
-            btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.className = 'carbtn own'; btn.disabled = true;
+              ? passList(SMOKES, 'smoke', 'smoke', `${burn ? `<div class="set row burnrow"><span>${th('garage.smoke.burnout')}</span><button class="toggle" role="switch" aria-label="${th('garage.smoke.burnout')}" data-burn aria-checked="${custom.burnout !== false}"><i></i></button></div>` : ''}<div class="carname small" id="optname">${th('garage.smoke.hint')}</div>`)
+              : esoundHTML() + passList(EXHAUSTS, 'exhaust', 'exhaust', `<div class="carname small" id="optname">${th('garage.exhaust.hint')}</div>`).replace(sub, '');
+            btn.innerHTML = `${svg('check', 18)}${th('custom.button.applied')}`; btn.className = 'carbtn own'; btn.disabled = true;
             fit3d(body);
             return;
           }
@@ -1360,19 +1419,19 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             const own = Object.keys(HORNS).filter((k) => k === 'std' || (save.pass && (save.pass.soon || []).includes(k)));
             tb.innerHTML = `${sub}<div class="hornlist">${Object.entries(HORNS).map(([k, h]) => {
               const ok = own.includes(k);
-              return `<button class="hornbtn${custom.horn === k ? ' on' : ''}" data-horn="${k}" ${ok ? '' : 'disabled'}>${svg(ok ? 'horn' : 'lock', 18)}<span>${h.name}</span>${ok ? '' : '<small>Battle Pass</small>'}</button>`; }).join('')}</div>
-              <div class="carname small" id="optname">Antippen zum Probehören · beim Fahren mit dem Hupen-Knopf</div>`;
-            btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.className = 'carbtn own'; btn.disabled = true;
+              return `<button class="hornbtn${custom.horn === k ? ' on' : ''}" data-horn="${k}" ${ok ? '' : 'disabled'}>${svg(ok ? 'horn' : 'lock', 18)}<span>${esc(h.name)}</span>${ok ? '' : `<small>${th('garage.optic.fromPass')}</small>`}</button>`; }).join('')}</div>
+              <div class="carname small" id="optname">${th('garage.horn.hint')}</div>`;
+            btn.innerHTML = `${svg('check', 18)}${th('custom.button.applied')}`; btn.className = 'carbtn own'; btn.disabled = true;
             fit3d(body);
             return;
           }
           if (ocat === 'plate') ocat = 'tint';     // Kennzeichen gibt es nur noch im Profil
           if (ocat === 'plate') {
             // ein persönliches Kennzeichen für alle eigenen Autos (Fahrerprofil); Format passt sich am Auto an
-            tb.innerHTML = `${sub}<canvas class="tuplate" id="tuplate" width="1024" height="228" aria-label="Dein persönliches Kennzeichen"></canvas>
-              <div class="carname small" id="optname">Dein persönliches Kennzeichen – gilt für alle deine Autos</div>`;
+            tb.innerHTML = `${sub}<canvas class="tuplate" id="tuplate" width="1024" height="228" aria-label="${th('garage.plate.label')}"></canvas>
+              <div class="carname small" id="optname">${th('garage.plate.text')}</div>`;
             drawPlate(tb.querySelector('#tuplate'), save.plate);
-            btn.textContent = 'Kennzeichen ändern'; btn.classList.add('go');
+            btn.textContent = t('garage.plate.change'); btn.classList.add('go');
             fit3d(body);
             return;
           }
@@ -1387,16 +1446,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           tb.innerHTML = `${sub}<div class="swatches" id="swatches">${cat.options.map(([k, name, hex]) => {
             const ow = custom[cat.key].owned.includes(k);
             const color = hex === null ? 'transparent' : `#${hex.toString(16).padStart(6, '0')}`;
-            return `<button class="sw${k === pick ? ' on' : ''}${hex === null ? ' none' : ''}" data-k="${k}" aria-label="${name}" style="--c:${color}">${ow ? '' : `<span class="lk">${svg('lock', 12)}</span>`}</button>`;
+            return `<button class="sw${k === pick ? ' on' : ''}${hex === null ? ' none' : ''}" data-k="${k}" aria-label="${esc(name)}" style="--c:${color}">${ow ? '' : `<span class="lk">${svg('lock', 12)}</span>`}</button>`;
           }).join('')}</div><div class="carname small" id="optname"></div>`;
           const opt = optionOf(cat.key, pick);
           const ow = custom[cat.key].owned.includes(pick);
-          const stt = !ow ? 'Vorschau' : custom[cat.key].sel === pick ? 'Ausgerüstet' : 'Im Besitz';
-          tb.querySelector('#optname').textContent = `${cat.name}: ${opt[1]} · ${stt}`;
-          if (ow && custom[cat.key].sel === pick) { btn.innerHTML = `${svg('check', 18)}Ausgewählt`; btn.classList.add('own'); btn.disabled = true; }
-          else if (ow) { btn.textContent = 'Auswählen'; btn.classList.add('go'); }
-          else if (save.coins < priceOf(cat.key)) { btn.innerHTML = `${svg('lock', 18)}Gesperrt · noch ${crTxt(priceOf(cat.key) - save.coins)}`; btn.disabled = true; }
-          else { btn.innerHTML = `Kaufen · ${crTxt(priceOf(cat.key))}`; btn.classList.add('buy'); }
+          const stt = !ow ? 'garage.optic.state.preview' : custom[cat.key].sel === pick ? 'garage.optic.state.equipped' : 'common.owned';
+          tb.querySelector('#optname').textContent = t('garage.optic.itemState', { category: () => cat.name, option: () => opt[1], state: () => t(stt) });
+          if (ow && custom[cat.key].sel === pick) { btn.innerHTML = `${svg('check', 18)}${th('garageList.status.selected')}`; btn.classList.add('own'); btn.disabled = true; }
+          else if (ow) { btn.textContent = t('garage.optic.select'); btn.classList.add('go'); }
+          else if (save.coins < priceOf(cat.key)) { btn.innerHTML = `${svg('lock', 18)}${th('garage.button.lockedCoins', { price: betrag(priceOf(cat.key) - save.coins) })}`; btn.disabled = true; }
+          else { btn.innerHTML = th('garage.button.buy', { price: betrag(priceOf(cat.key)) }); btn.classList.add('buy'); }
           preview[cat.key] = pick;
           garage.preview(preview);
           fit3d(body);
@@ -1420,25 +1479,25 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             ladeTeile(key).then((ok) => { kitLaedt = null; if (!ok) spaeter(tb, key, neu); if (ok || status === 'laedt') neu(); });
           }
           const wahl = plan.map((q) => `${q.p}:${q.v}`).join(), sets = da.length ? kitSets(key) : [];
-          const setHTML = sets.length < 2 ? '' : `<div class="kitsets" role="radiogroup" aria-label="Schnellauswahl">${sets.map((S) => {
-            return `<button role="radio" data-kset="${S.key}" aria-checked="${S.on.map((p) => `${p}:${S.v[p]}`).join() === wahl}"><b>${S.name}</b></button>`; }).join('')}</div>`;
+          const setHTML = sets.length < 2 ? '' : `<div class="kitsets" role="radiogroup" aria-label="${th('garage.bodykit.quickSelect')}">${sets.map((S) => {
+            return `<button role="radio" data-kset="${S.key}" aria-checked="${S.on.map((p) => `${p}:${S.v[p]}`).join() === wahl}"><b>${esc(S.name)}</b></button>`; }).join('')}</div>`;
           const teile = da.map((P) => {
             const own = custom.kit.owned.includes(P.key), q = plan.find((x) => x.p === P.key);
-            const knopf = (v, name) => `<button role="radio" data-kvar="${P.key}:${v}" aria-checked="${v === (q ? q.v : '')}">${name}</button>`;
-            return `<section class="kitp" data-kpart="${P.key}"><h4><b>${P.name}</b><small class="${own ? 'own' : ''}">${own ? 'Im Besitz' : `${fmt(KIT_PREIS[P.key])} Münzen`}</small></h4>
-              <div class="kitv" role="radiogroup" aria-label="${P.name}">${knopf('', 'Serie')}${kitVarianten(key, P.key).map((v) => knopf(v, KIT_VARIANTEN[v])).join('')}</div>
-              ${q ? `<div class="kitf" role="radiogroup" aria-label="Oberfläche ${P.name}">${KIT_FINISHS.map(([f, n]) => `<button role="radio" data-kfin="${P.key}:${f}" aria-checked="${f === q.f}"><i class="kf-${f}"></i>${n}</button>`).join('')}</div>` : ''}</section>`;
+            const knopf = (v, name) => `<button role="radio" data-kvar="${P.key}:${v}" aria-checked="${v === (q ? q.v : '')}">${esc(name)}</button>`;
+            return `<section class="kitp" data-kpart="${P.key}"><h4><b>${esc(P.name)}</b><small class="${own ? 'own' : ''}">${own ? th('common.owned') : th('common.amount.coins', { count: KIT_PREIS[P.key] })}</small></h4>
+              <div class="kitv" role="radiogroup" aria-label="${esc(P.name)}">${knopf('', t('tuning.stock'))}${kitVarianten(key, P.key).map((v) => knopf(v, KIT_VARIANTEN[v])).join('')}</div>
+              ${q ? `<div class="kitf" role="radiogroup" aria-label="${th('garage.bodykit.finishLabel', { part: () => P.name })}">${KIT_FINISHS.map(([f, n]) => `<button role="radio" data-kfin="${P.key}:${f}" aria-checked="${f === q.f}"><i class="kf-${f}"></i>${esc(n)}</button>`).join('')}</div>` : ''}</section>`;
           }).join('');
-          const stand = status === 'da' ? '' : `<p class="kitnote" role="status">${status === 'laedt' ? 'Teile werden geladen …' : 'Die Teile sind gerade nicht erreichbar. Sie erscheinen, sobald du wieder online bist.'}</p>`;
-          tb.innerHTML = `${tabs}<div class="kitwrap">${stand}${da.length ? `${setHTML}<div class="kitparts">${teile}</div>` : '<p class="kitnote">Für dieses Fahrzeug gibt es keine Bodykit-Teile.</p>'}
-            ${da.length && nicht.length ? `<p class="kitnote">Für dieses Modell nicht verfügbar: ${nicht.map((P) => P.name).join(', ')}.</p>` : ''}
-            <p class="kitnote">Ein Kauf schaltet alle Varianten und Oberflächen des Teils frei. Nur Optik: Fahrverhalten und Trefferfläche bleiben unverändert.</p>
-            ${kitSame() ? '' : '<button class="kitcancel" data-kcancel>Abbrechen</button>'}</div>`;
+          const stand = status === 'da' ? '' : `<p class="kitnote" role="status">${th(status === 'laedt' ? 'garage.bodykit.loading' : 'garage.bodykit.offline')}</p>`;
+          tb.innerHTML = `${tabs}<div class="kitwrap">${stand}${da.length ? `${setHTML}<div class="kitparts">${teile}</div>` : `<p class="kitnote">${th('garage.bodykit.none')}</p>`}
+            ${da.length && nicht.length ? `<p class="kitnote">${th('garage.bodykit.unavailable', { parts: () => nicht.map((P) => P.name).join(', ') })}</p>` : ''}
+            <p class="kitnote">${th('garage.bodykit.note')}</p>
+            ${kitSame() ? '' : `<button class="kitcancel" data-kcancel>${th('common.cancel')}</button>`}</div>`;
           const cost = plan.filter((q) => !custom.kit.owned.includes(q.p)).reduce((n, q) => n + KIT_PREIS[q.p], 0);
           btn.className = 'carbtn'; btn.disabled = false;
-          if (kitSame()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; }
-          else if (cost > save.coins) { btn.textContent = `Zu wenig Münzen · ${fmt(cost)}`; btn.disabled = true; }
-          else { btn.textContent = cost ? `Übernehmen · ${fmt(cost)} Münzen` : 'Übernehmen'; btn.classList.add('go'); }
+          if (kitSame()) { btn.innerHTML = `${svg('check', 18)}${th('custom.button.applied')}`; btn.classList.add('own'); btn.disabled = true; }
+          else if (cost > save.coins) { btn.textContent = t('garage.bodykit.tooExpensive', { price: () => fmt(cost) }); btn.disabled = true; }
+          else { btn.textContent = cost ? t('garage.bodykit.applyPrice', { price: () => t('common.amount.coins', { count: cost }) }) : t('custom.button.apply'); btn.classList.add('go'); }
           kitPreview();
           fit3d(body);
         };
@@ -1463,8 +1522,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (!neu.length) { uebernehmen(); sound.play('tap', { gain: 0.7 }); zeigen(); return; }
           const ids = neu.map((p) => `kit:${p}:${car.key}`);
           kaufDialog({ save, modal, closeModal, crTxt }, {
-            titel: 'Bodykit', name: esc(car.name), ids, knopf: 'Kaufen',
-            vor: `<ul class="bliste">${neu.map((p) => `<li><span>${KIT_PARTS.find((x) => x.key === p).name}</span><b>${crTxt(KIT_PREIS[p])}</b></li>`).join('')}</ul>`,
+            titel: () => th('garage.optic.bodykit'), name: esc(car.name), ids, knopf: () => th('custom.button.buy'),
+            vor: `<ul class="bliste">${neu.map((p) => `<li><span>${esc(KIT_PARTS.find((x) => x.key === p).name)}</span><b>${crTxt(KIT_PREIS[p])}</b></li>`).join('')}</ul>`,
             buche: (preis) => { const r = zahle(save, ids, preis); if (r.ok) uebernehmen(); return r; },
             fertig: () => { sound.play('coins'); zeigen(); },
           });
@@ -1522,8 +1581,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (ob) { resetPreview(); ocat = ob.dataset.o; pick = custom[ocat] && custom[ocat].sel !== undefined ? custom[ocat].sel : null; render(); sound.play('tap', { gain: 0.4 }); return; }
           const pl = e.target.closest('button[data-pl]');
           if (pl) {
-            if (pl.dataset.pl === 'profil') { delete t.plate; writeSave(save); garage.setPlate(plateOf(save, car.key)); apply(); render(); }
-            else if (!t.plate) { plateCar = car.key; open('plate'); return; }
+            if (pl.dataset.pl === 'profil') { delete tu.plate; writeSave(save); garage.setPlate(plateOf(save, car.key)); apply(); render(); }
+            else if (!tu.plate) { plateCar = car.key; open('plate'); return; }
             sound.play('tap', { gain: 0.4 });
             return;
           }
@@ -1535,15 +1594,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (area === 'optik' && osub !== 'extras') { optik.button(); return; }
           if (area === 'optik' && osub === 'extras' && ocat === 'glow') { glowUI.button(); return; }
           if (area !== 'optik') {
-            const a = areaOf(area), s = t[area];
+            const a = areaOf(area), s = tu[area];
             if (view <= s.lvl) { if (installStage(save, car.key, area, view)) { sound.play('tap', { gain: 0.6 }); apply(); render(); } return; }
             if (view !== s.lvl + 1) return;
             // Preis und Wirkung vor dem Kauf, abgebucht wird erst nach Bestätigung (einmal)
             const key = car.key, ar = area, n = view;
             kaufDialog({ save, modal, closeModal, crTxt }, {
-              titel: `${a.name} Stufe ${ROMAN[n]}`, name: esc(car.name), vor: effTable(a, n), ids: `tune:${key}:${ar}:${n}`, knopf: 'Kaufen',
+              titel: () => th('garage.tuning.buyTitle', { area: () => a.name, level: ROMAN[n] }), name: esc(car.name), vor: effTable(a, n), ids: `tune:${key}:${ar}:${n}`, knopf: () => th('custom.button.buy'),
               buche: (preis) => buyStage(save, key, ar, n, preis),
-              fertig: () => { sound.play('coins'); view = t[ar].lvl < 3 ? t[ar].lvl + 1 : t[ar].on; refresh(); apply(); render(); },
+              fertig: () => { sound.play('coins'); view = tu[ar].lvl < 3 ? tu[ar].lvl + 1 : tu[ar].on; refresh(); apply(); render(); },
             });
             return;
           }
@@ -1557,7 +1616,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             // Preis und Guthaben vor dem Kauf, abgebucht wird einmal nach Bestätigung
             const cat = SHOP_CATS.find((c) => c.key === ocat), item = pick, id = `optik:${ocat}:${item}:${car.key}`;
             kaufDialog({ save, modal, closeModal, crTxt }, {
-              titel: `${cat.name}: ${esc(optionOf(ocat, item)[1])}`, name: esc(car.name), ids: id, knopf: 'Kaufen',
+              titel: () => th('garage.optic.itemTitle', { category: () => cat.name, option: () => optionOf(cat.key, item)[1] }), name: esc(car.name), ids: id, knopf: () => th('custom.button.buy'),
               buche: (preis) => {
                 if (slot.owned.includes(item)) return { ok: false };
                 const r = zahle(save, id, preis);
@@ -1595,17 +1654,23 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (rueck.glow && area === 'optik' && osub === 'extras' && ocat === 'glow') { glowUI.enter(custom); glowCust = custom; glowUI.setzeEntwurf(rueck.glow); }
         }
         render();
+        // Sprachwechsel: Lack, Felgen, Boost, Sticker und Unterboden beschriften sich selbst (optikui.js, glowui.js); Vorschau und Auswahl bleiben
+        body._neuText = () => {
+          const namen = tuneBereiche(); body.querySelectorAll('.cats button').forEach((b, i) => { b.firstChild.nodeValue = namen[i][1]; });
+          if (area !== 'optik' || osub === 'bodykit' || (osub === 'extras' && ocat !== 'glow')) { const sc = grabScroll(); render(); putScroll(sc); return; }
+          const reiter = optikReiter(); tb.querySelectorAll('[data-osub]').forEach((b, i) => { b.lastChild.nodeValue = reiter[i][1]; });
+        };
       },
     },
     plate: {
-      title: 'Kennzeichen',
+      get title() { return t('page.plate.title'); },
       body() { return plateBody({}); },
       bind(body) {
         const back = () => { if (plateFrom === 'tuning') { tuneReturn = true; open('tuning'); } else open('profil'); };
         bindPlateEditor({
           body, cur: save.plate, modal, closeModal, sound, garage,
-          hint: `<p class="note pcost">Nächste Kennzeichenänderung: <b>${crTxt(nextPlateCost(save.profile.plateChanges))}</b>. Ausprobieren, Zufall und ein anderes Schildformat sind kostenlos.</p>`,
-          freeNote: 'Jedes Kennzeichen gibt es nur einmal: vergebene sind gesperrt.',
+          hint: `<p class="note pcost">${th('page.plate.nextChange', { price: betrag(nextPlateCost(save.profile.plateChanges)) })}</p>`,
+          get freeNote() { return t('page.plate.uniqueNote'); },
           checkFree: (p) => plateFree(save, p),
           onCancel: back,
           async onSave(p) {
@@ -1621,17 +1686,17 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     },
     pass: passUI,
     showroom: {
-      title: 'Showroom',
+      get title() { return t('showroom.title'); },
       body() {
         return `<div class="stagearea" id="carstage"></div>
           <div class="shtop" id="shtop"></div>
           <div class="shtools" id="shtools" hidden></div>
-          <div class="carpanel shpanel" id="shpanel"><div class="shload"><i></i><span>Showroom lädt …</span></div></div>`;
+          <div class="carpanel shpanel" id="shpanel"><div class="shload"><i></i><span>${th('showroom.loading')}</span></div></div>`;
       },
       bind(body) {
         // Zurück: in die Bestenliste (bzw. das Menü, aus dem der Showroom kam), gleicher Reiter und Scrollstand
         { const hb = screen.querySelector('.hback'), f = showFrom || { name: 'liste', scroll: [] };
-          hb.hidden = false; hb.setAttribute('aria-label', f.name === 'liste' ? 'Zurück zur Bestenliste' : 'Zurück');
+          hb.hidden = false; hb.setAttribute('aria-label', t(f.name === 'liste' ? 'showroom.backToBoard' : 'common.back'));
           hb.onclick = () => { sound.play('tap', { gain: 0.35 }); showFrom = null; open(f.name, { back: true }); const sc = f.scroll; [0, 60, 400, 900, 1500].forEach((ms) => setTimeout(() => { if (openName === f.name) putScroll(sc); }, ms)); }; }
         const driver = showTarget, my = ++showReq;
         const top = body.querySelector('#shtop'), tools = body.querySelector('#shtools'), panel = body.querySelector('#shpanel');
@@ -1651,32 +1716,32 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         st.addEventListener('pointerup', (e) => { const n = performance.now(); if (n - lastTap < 320) reset(); lastTap = n; });
         wake();
         fit3d(body);
-        const mein = driver === String(save.profile.driverId), WAHL = `<button class="carbtn go wide srknopf" data-srwahl>${svg('car', 18)}Auto auswählen</button>`;
-        const fail = (msg) => { if (my !== showReq) return; panel.innerHTML = `<div class="shmsg">${svg('car', 40)}<p>${msg}</p>${mein ? WAHL : ''}</div>`; fit3d(body); };
+        const mein = driver === String(save.profile.driverId), WAHL = () => `<button class="carbtn go wide srknopf" data-srwahl>${svg('car', 18)}${th('showroom.pickCar')}</button>`;
+        const fail = (key) => { if (my !== showReq) return; panel.innerHTML = `<div class="shmsg">${svg('car', 40)}<p>${th(key)}</p>${mein ? WAHL() : ''}</div>`; fit3d(body); };
         const modClick = (e) => {   // Melden/Blockieren (Elemente werden bei jedem Öffnen neu angelegt)
           if (e.target.closest('[data-srwahl]')) { sound.play('tap', { gain: 0.4 }); showroomAuswahl(); return; }
           const rp = e.target.closest('[data-report]'), bl = e.target.closest('[data-block]');
           if (rp) reportDialog(rp.dataset.report, rp.dataset.nm);
-          if (bl) { const on = toggleBlock(bl.dataset.block, bl.dataset.nm); bl.textContent = on ? 'Blockierung aufheben' : 'Blockieren'; sound.play('tap', { gain: 0.4 }); }
+          if (bl) { const on = toggleBlock(bl.dataset.block, bl.dataset.nm); bl.textContent = t(on ? 'showroom.block.remove' : 'showroom.block.add'); sound.play('tap', { gain: 0.4 }); }
         };
         top.addEventListener('click', modClick); panel.addEventListener('click', modClick);
-        if (!navigator.onLine) { fail('Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.'); return; }
+        if (!navigator.onLine) { fail('showroom.error.offline'); return; }
         publicProfile(save, driver).then((r) => {
           if (my !== showReq || openName !== 'showroom') return;
-          if (!r || r.error === 'missing') return fail('Kein öffentliches Fahrerprofil gefunden.');
-          if (r.error === 'private') return fail('Dieses Fahrerprofil ist privat.');
+          if (!r || r.error === 'missing') return fail('showroom.error.notFound');
+          if (r.error === 'private') return fail('showroom.error.private');
           const sh = r.showroom, stats = r.stats || {}, cos = safeCos(stats.cos);
           const plateShown = sh && sh.plate && typeof sh.plate === 'object' ? sh.plate : null;
           const idHtml = `<div class="shid bn-${cos.b}">${framed(avatar(r.name, r.avatar, 'md'), cos.f, 'frmd')}
-              <div class="shname"><b>${esc(r.name)}</b><small>#${esc(r.driver)}${plateShown && flagOf(plateShown.iso) ? ` · ${flagOf(plateShown.iso)}` : ''}</small>
-              ${r.rank ? `<small>Platz ${fmt(r.rank)}</small>` : ''}</div>
-              <span class="shtotal" title="Likes für alle Fahrzeuge">${svg('heart', 15)}${fmt(r.likes_total || 0)}</span>
-              ${r.me ? '' : `<span class="shmod"><button class="shmb" data-report="${esc(r.driver)}" data-nm="${esc(r.name)}">Melden</button><button class="shmb" data-block="${esc(r.driver)}" data-nm="${esc(r.name)}">${blockedSet().has(String(r.driver)) ? 'Blockierung aufheben' : 'Blockieren'}</button></span>`}</div>`;
+              <div class="shname"><b translate="no">${esc(r.name)}</b><small>#${esc(r.driver)}${plateShown && flagOf(plateShown.iso) ? ` · ${flagOf(plateShown.iso)}` : ''}</small>
+              ${r.rank ? `<small>${th('showroom.rank', { rank: () => fmt(r.rank) })}</small>` : ''}</div>
+              <span class="shtotal" title="${th('showroom.likes.total')}">${svg('heart', 15)}${fmt(r.likes_total || 0)}</span>
+              ${r.me ? '' : `<span class="shmod"><button class="shmb" data-report="${esc(r.driver)}" data-nm="${esc(r.name)}">${th('showroom.report.open')}</button><button class="shmb" data-block="${esc(r.driver)}" data-nm="${esc(r.name)}">${th(blockedSet().has(String(r.driver)) ? 'showroom.block.remove' : 'showroom.block.add')}</button></span>`}</div>`;
           top.innerHTML = idHtml;   // nur solange kein Auto steht (Meldungen); mit Auto wandert der Fahrer unten ins Feld
-          if (!sh) return fail(r.me ? 'Du hast noch kein Fahrzeug ausgestellt. Such dir eins deiner Autos aus.' : 'Dieser Spieler hat noch kein Fahrzeug ausgestellt.');
-          if (sh.hidden) return fail('Dieser Showroom ist nicht öffentlich.');
+          if (!sh) return fail(r.me ? 'showroom.error.noCarOwn' : 'showroom.error.noCar');
+          if (sh.hidden) return fail('showroom.error.hidden');
           const idx = CARS.findIndex((c) => c.key === sh.car);
-          if (idx < 0 || !CARS[idx].model) return fail('Dieses Fahrzeug ist in deiner aktuellen Spielversion noch nicht verfügbar.');
+          if (idx < 0 || !CARS[idx].model) return fail('showroom.error.carUnavailable');
           const cfg = sh.config && typeof sh.config === 'object' ? sh.config : {};
           const tune = cfg.tune && typeof cfg.tune === 'object' ? cfg.tune : {};
           try {
@@ -1684,41 +1749,43 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             garage.lower(steerOf(null, Math.min(3, Math.max(0, tune.federung | 0)), 0).lower);
           } catch (e) {
             console.warn('Showroom: Konfiguration fehlerhaft, Serienzustand gezeigt', e);
-            try { garage.show(idx, 1, null, NEUTRAL_PLATE, true); } catch { return fail('Das Fahrzeug konnte nicht geladen werden.'); }
+            try { garage.show(idx, 1, null, NEUTRAL_PLATE, true); } catch { return fail('showroom.error.loadFailed'); }
           }
           const vi = vehicleInfo(sh.car), base = CARS[idx], tc = tunedCar(base, null, Math.min(3, Math.max(0, tune.motor | 0)));
           const lv = (k) => Math.min(3, Math.max(0, tune[k] | 0));
-          const cmp = (name, a, b, better) => `<div class="shst"><span>${name}</span><b>${a}${b !== a ? ` <i class="${better ? 'up' : ''}">→ ${b}</i>` : ''}</b></div>`;
+          const cmp = (key, a, b, better) => `<div class="shst"><span>${th(key)}</span><b>${esc(a())}${b() !== a() ? ` <i class="${better ? 'up' : ''}">${th('showroom.data.tuned', { value: b })}</i>` : ''}</b></div>`;      // a, b: Werte ab Werk und mit Tuning als Funktion
+          const zeile = (key, wert) => `<div class="shst"><span>${th(key)}</span><b>${esc(wert)}</b></div>`;
+          const ps = () => t('car.unit.ps', { n: String(base.ps) }), sek = (n) => () => t('common.unit.seconds', { n: () => dez(n, 0, 1) }), kmWert = (n) => t('common.unit.km', { n: () => dez(n || 0, 0, 1) });
           const ug = cfg.sel && cfg.sel.ug && cfg.sel.ug.on;
           let liked = !!sh.liked, likes = sh.likes | 0, pending = false;
           panel.innerHTML = `<div class="shcar">${logoImg(vi.logo, 'blogo', 40)}<div class="shcn"><span>${esc(vi.brandName)}</span><b>${esc(vi.model)}</b></div>
-              <button class="shlike${liked ? ' on' : ''}" id="shlike" ${r.me ? 'disabled title="Eigene Fahrzeuge kannst du nicht liken"' : ''} aria-pressed="${liked}" aria-label="Gefällt mir">${svg('heart', 22)}<span>${fmt(likes)}</span></button></div>
-            ${mein ? WAHL : ''}<p class="sherr" id="sherr" hidden></p>
-            <div class="shsec open"><button class="shsum" aria-expanded="true">Fahrzeugdaten</button><div class="shin"><div class="shinner">
-              ${cmp('Leistung', `${base.ps} PS`, `${base.ps} PS`)}
-              ${cmp('Höchstgeschwindigkeit', `${base.vmax} km/h`, `${tc.vmax} km/h`, true)}
-              ${cmp('0–100 km/h', `${String(base.t100).replace('.', ',')} s`, `${String(tc.t100).replace('.', ',')} s`, true)}
-              ${r.stats_hidden && !r.me ? '' : `<div class="shst"><span>Mit diesem Auto gefahren</span><b>${String(cfg.km || 0).replace('.', ',')} km</b></div>`}
+              <button class="shlike${liked ? ' on' : ''}" id="shlike" ${r.me ? `disabled title="${th('showroom.likes.own')}"` : ''} aria-pressed="${liked}" aria-label="${th('showroom.likes.label')}">${svg('heart', 22)}<span>${fmt(likes)}</span></button></div>
+            ${mein ? WAHL() : ''}<p class="sherr" id="sherr" hidden></p>
+            <div class="shsec open"><button class="shsum" aria-expanded="true">${th('showroom.data.title')}</button><div class="shin"><div class="shinner">
+              ${cmp('showroom.data.power', ps, ps)}
+              ${cmp('tuning.effect.topSpeed', () => kmh(base.vmax), () => kmh(tc.vmax), true)}
+              ${cmp('tuning.effect.acceleration', sek(base.t100), sek(tc.t100), true)}
+              ${r.stats_hidden && !r.me ? '' : zeile('showroom.data.driven', kmWert(cfg.km))}
             </div></div></div>
-            <div class="shsec"><button class="shsum" aria-expanded="false">Tuning</button><div class="shin"><div class="shinner">
-              ${TUNE_AREAS.map((a) => `<div class="shst"><span>${esc(a.name)}</span><b>${lv(a.key) ? `Stufe ${ROMAN[lv(a.key)] || lv(a.key)}` : 'Serie'}</b></div>`).join('')}
+            <div class="shsec"><button class="shsum" aria-expanded="false">${th('garage.tuning.title')}</button><div class="shin"><div class="shinner">
+              ${TUNE_AREAS.map((a) => `<div class="shst"><span>${esc(a.name)}</span><b>${lv(a.key) ? th('showroom.data.stage', { level: ROMAN[lv(a.key)] || lv(a.key) }) : th('tuning.stock')}</b></div>`).join('')}
             </div></div></div>
-            ${r.stats_hidden && !r.me ? '' : `<div class="shsec"><button class="shsum" aria-expanded="false">Fahrerstatistik</button><div class="shin"><div class="shinner">
-              <div class="shst"><span>Rekord</span><b>${fmt(r.best || 0)}</b></div>
-              <div class="shst"><span>Höchstgeschwindigkeit</span><b>${fmt(stats.topSpeed || 0)} km/h</b></div>
-              <div class="shst"><span>Gefahrene Kilometer</span><b>${String(stats.km || 0).replace('.', ',')} km</b></div>
-              <div class="shst"><span>Fahrten</span><b>${fmt(stats.runs || 0)}</b></div>
-              <div class="shst"><span>Fahrzeuge</span><b>${fmt(stats.cars || 0)} / ${CARS.filter((c) => c.model).length}</b></div>
-              ${stats.fav ? `<div class="shst"><span>Meistgefahren</span><b>${esc(carName(stats.fav))}</b></div>` : ''}
-              ${Number.isFinite(stats.missions) ? `<div class="shst"><span>Abgeschlossene Missionen</span><b>${fmt(stats.missions)}</b></div>` : ''}
-              <div class="shst"><span>Erhaltene Likes</span><b>${fmt(r.likes_total || 0)}</b></div>
+            ${r.stats_hidden && !r.me ? '' : `<div class="shsec"><button class="shsum" aria-expanded="false">${th('showroom.stats.title')}</button><div class="shin"><div class="shinner">
+              ${zeile('page.stats.record', fmt(r.best || 0))}
+              ${zeile('showroom.stats.topSpeed', kmh(stats.topSpeed || 0))}
+              ${zeile('showroom.stats.kilometers', kmWert(stats.km))}
+              ${zeile('page.stats.runs', fmt(stats.runs || 0))}
+              <div class="shst"><span>${th('showroom.stats.cars')}</span><b>${fmt(stats.cars || 0)} / ${CARS.filter((c) => c.model).length}</b></div>
+              ${stats.fav ? zeile('showroom.stats.mostDriven', carName(stats.fav)) : ''}
+              ${Number.isFinite(stats.missions) ? zeile('showroom.stats.missions', fmt(stats.missions)) : ''}
+              ${zeile('showroom.stats.likes', fmt(r.likes_total || 0))}
             </div></div></div>`}`;
           top.innerHTML = '';
           panel.insertAdjacentHTML('afterbegin', idHtml);
           // Vorschau-Leiste (nur vorübergehend, ändert nichts am Fahrzeug des Besitzers)
           tools.hidden = false;
-          tools.innerHTML = [['light', 'light', 'Licht: Tag/Nacht mit Scheinwerfern'], ...(ug ? [['ug', 'smoke', 'Unterboden']] : []), ['engine', 'key', 'Motor starten'], ['horn', 'horn', 'Hupe'], ['boost', 'flame', 'Boost'], ['cam', 'swap', 'Kamera zurücksetzen']]
-            .map(([k, ic, n]) => `<button data-tool="${k}" aria-label="${n}" title="${n}">${svg(ic, 20)}</button>`).join('');
+          tools.innerHTML = [['light', 'light', 'showroom.tool.light'], ...(ug ? [['ug', 'smoke', 'custom.category.underglow']] : []), ['engine', 'key', 'showroom.tool.engine'], ['horn', 'horn', 'showroom.tool.horn'], ['boost', 'flame', 'showroom.tool.boost'], ['cam', 'swap', 'showroom.tool.camera']]
+            .map(([k, ic, key]) => `<button data-tool="${k}" aria-label="${th(key)}" title="${th(key)}">${svg(ic, 20)}</button>`).join('');
           let night = false, ugOn = true, boostT = null, showMotor = null;
           tools.addEventListener('click', (e) => {
             const b = e.target.closest('[data-tool]');
@@ -1750,7 +1817,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const lb = panel.querySelector('#shlike'), err = panel.querySelector('#sherr');
           lb.addEventListener('click', async () => {
             if (pending || r.me) return;
-            if (!save.profile.name || !save.profile.token) { err.hidden = false; err.textContent = 'Leg zuerst ein Fahrerprofil an, um Likes zu vergeben.'; return; }
+            if (!save.profile.name || !save.profile.token) { err.hidden = false; err.textContent = t('showroom.likes.needProfile'); return; }
             pending = true; err.hidden = true;
             const want = !liked;
             liked = want; likes = Math.max(0, likes + (want ? 1 : -1));
@@ -1758,21 +1825,21 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             paint();
             if (want) { lb.classList.remove('pop'); void lb.offsetWidth; lb.classList.add('pop'); sound.play('tap', { gain: 0.5 }); if (save.settings.vibration && navigator.vibrate) navigator.vibrate(12); }
             try { const n = await likeCar(save, r.driver, want); if (Number.isInteger(n)) { likes = Math.max(0, n); paint(); } }
-            catch { liked = !want; likes = Math.max(0, likes + (want ? -1 : 1)); paint(); err.hidden = false; err.textContent = 'Dein Like konnte nicht gespeichert werden. Versuche es erneut.'; }
+            catch { liked = !want; likes = Math.max(0, likes + (want ? -1 : 1)); paint(); err.hidden = false; err.textContent = t('showroom.likes.failed'); }
             pending = false;
           });
           fit3d(body);
-        }).catch(() => fail(navigator.onLine ? 'Das Fahrzeug konnte nicht geladen werden.' : 'Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.'));
+        }).catch(() => fail(navigator.onLine ? 'showroom.error.loadFailed' : 'showroom.error.offline'));
       },
     },
     welten: {
-      title: 'Strecke wählen',
+      get title() { return t('page.track.title'); },
       body() {
         const cur = worldById(save.world).id;
-        return `<div class="scroll wlist" role="radiogroup" aria-label="Strecke">${WORLD_IDS.map((id) => {
+        return `<div class="scroll wlist" role="radiogroup" aria-label="${th('page.track.label')}">${WORLD_IDS.map((id) => {
           const W = WORLDS[id], on = id === cur;
           return `<button class="wcard${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-world="${id}" style="background-image:url('assets/menus/welten/${id}.webp')">
-              <span class="wpx"><small>${W.region}</small><b>${W.title}</b><em>${W.landmarks}</em></span>
+              <span class="wpx"><small>${esc(W.region)}</small><b>${esc(W.title)}</b><em>${esc(W.landmarks)}</em></span>
               <i class="wck" aria-hidden="true">${on ? svg('check', 16) : svg('right', 22)}</i></button>`;
         }).join('')}</div>`;
       },
@@ -1788,28 +1855,36 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       },
     },
     erfolge: {
-      title: 'Erfolge',
-      body() {
+      get title() { return t('page.achievements.title'); },
+      neu: new Set(),
+      /** still (Sprachwechsel): nichts prüfen, dieselben Reihen bleiben als neu markiert */
+      body(still) {
         // neu: eben erreicht oder noch nicht in der Freischaltung gezeigt
-        const jetzt = onErfolge ? onErfolge() : [], fresh = new Set([...jetzt.map((x) => x.row.metric), ...unlockQ(save).map((x) => (/^a:ho\.([a-z]+)\./.exec(x.id) || [])[1]).filter(Boolean)]);
-        const n = achvCount(save), f = (v, unit) => (unit === 'm' ? `${(v / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} km` : Math.floor(v).toLocaleString('de-DE'));
+        if (!still) { const jetzt = onErfolge ? onErfolge() : []; screens.erfolge.neu = new Set([...jetzt.map((x) => x.row.metric), ...unlockQ(save).map((x) => (/^a:ho\.([a-z]+)\./.exec(x.id) || [])[1]).filter(Boolean)]); }
+        const fresh = screens.erfolge.neu;
+        const n = achvCount(save), f = (v, unit) => (unit === 'm' ? t('common.unit.km', { n: () => dez(v / 1000, 0, 1) }) : zahl(Math.floor(v)));
         const rowHTML = (r) => {
           const S = rowState(save, r);
           const tierTxt = S.tier ? AROMAN[S.tier - 1] : '–';
-          const ms = r.th.map((t, i) => { const got = save.achv.got[r.ids[i]]; return `<li class="${got ? 'ok' : ''}"><i class="abadge t${i + 1}${got ? '' : ' off'}">${AROMAN[i]}</i><span>${esc(r.targets[i])}</span><small>${got ? `${svg('check', 14)}${new Date(got).toLocaleDateString('de-DE')}` : i === S.tier ? `${f(S.v, r.unit)} / ${f(t, r.unit)}` : ''}</small></li>`; }).join('');
+          const ms = r.th.map((ziel, i) => { const got = save.achv.got[r.ids[i]]; return `<li class="${got ? 'ok' : ''}"><i class="abadge t${i + 1}${got ? '' : ' off'}">${AROMAN[i]}</i><span>${esc(r.targets[i])}</span><small>${got ? `${svg('check', 14)}${datum(got)}` : i === S.tier ? th('page.achievements.progress', { value: () => f(S.v, r.unit), goal: () => f(ziel, r.unit) }) : ''}</small></li>`; }).join('');
           return `<li class="arow${S.done ? ' done' : ''}${fresh.has(r.metric) ? ' new' : ''}">
               <button class="ahead" aria-expanded="false"><i class="abadge t${Math.max(1, S.tier)}${S.tier ? '' : ' off'}">${tierTxt}</i>
-                <span class="atx"><b>${esc(r.name)}</b><small>${S.done ? 'Alle Stufen erreicht · Titel freigeschaltet' : `Stufe ${AROMAN[S.tier] || 'I'}: ${esc(r.targets[S.tier])}`}</small>
+                <span class="atx"><b>${esc(r.name)}</b><small>${S.done ? th('page.achievements.allDone') : th('page.achievements.nextStage', { stage: AROMAN[S.tier] || 'I', goal: () => r.targets[S.tier] })}</small>
                 <span class="abar"><i style="width:${Math.round(S.frac * 100)}%"></i></span></span>
-                <span class="anum">${S.done ? svg('check', 18) : `${f(S.v, r.unit)}<em>/ ${f(S.next, r.unit)}</em>`}</span></button>
-              <div class="adet" hidden><ol>${ms}</ol><p>Belohnung je Stufe: Abzeichen ${AROMAN.join(' · ')} · Stufe V zusätzlich Titel „${esc(r.name)}“</p></div></li>`;
+                <span class="anum">${S.done ? svg('check', 18) : `${esc(f(S.v, r.unit))}<em>${th('page.achievements.goal', { goal: () => f(S.next, r.unit) })}</em>`}</span></button>
+              <div class="adet" hidden><ol>${ms}</ol><p>${th('page.achievements.reward', { stages: AROMAN.join(' · '), title: () => r.name })}</p></div></li>`;
         };
         return `<div class="scroll achv">
-            <div class="atotal"><b>${n}</b><span>von ${TOTAL} Erfolgen</span><div class="abar big"><i style="width:${Math.round(100 * n / TOTAL)}%"></i></div></div>
-            ${CATEGORIES.map((c) => `<h3 class="th">${c}</h3><ol class="arows">${ACHV_ROWS.filter((r) => r.cat === c).map(rowHTML).join('')}</ol>`).join('')}
+            <div class="atotal"><b>${n}</b><span>${th('page.achievements.total', { total: TOTAL })}</span><div class="abar big"><i style="width:${Math.round(100 * n / TOTAL)}%"></i></div></div>
+            ${CATEGORIES.map((c) => `<h3 class="th">${esc(catName(c))}</h3><ol class="arows">${ACHV_ROWS.filter((r) => r.cat === c).map(rowHTML).join('')}</ol>`).join('')}
           </div>`;
       },
       bind(body) {
+        body._neuText = () => neuZeichnen(body, () => {
+          const auf = [...body.querySelectorAll('.ahead')].map((h) => h.getAttribute('aria-expanded') === 'true');
+          body.innerHTML = screens.erfolge.body(true);
+          body.querySelectorAll('.ahead').forEach((h, i) => { if (auf[i]) { h.nextElementSibling.hidden = false; h.setAttribute('aria-expanded', 'true'); } });
+        });
         body.addEventListener('click', (e) => {
           const h = e.target.closest('.ahead');
           if (!h) return;
@@ -1820,26 +1895,26 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       },
     },
     zeitrennen: {
-      title: 'Zeitrennen',
+      get title() { return t('mode.timetrial.name'); },
       body() {
         const W = worldById(save.world), bt = ttBest(save, W.id), car = CARS.find((c) => c.key === TT.loaner), own = !!loadOwnGhost(ttKey(W.id));
-        const steps = Array.from({ length: TT.gates + 1 }, (_, i) => `<li class="${i === TT.gates ? 'fin' : ''}">${i === TT.gates ? svg('flag', 16) : PINS}<span>${i + 1} km</span></li>`).join('');
+        const steps = Array.from({ length: TT.gates + 1 }, (_, i) => `<li class="${i === TT.gates ? 'fin' : ''}">${i === TT.gates ? svg('flag', 16) : PINS}<span>${th('common.unit.km', { n: i + 1 })}</span></li>`).join('');
         return `<div class="scroll ttprep">
-            <div class="tthero" style="background-image:url('assets/menus/welten/${W.id}.webp')"><small>${W.region} / ${TT.lengthM / 1000} km</small><b>${W.title}<i>.</i></b></div>
-            <div class="ttrow"><span class="ttico">${CLOCK}</span><span><b>Startzeit</b><small>Vier Zwischentore geben je ${TT.bonusS} s</small></span><strong>${TT.startS} s</strong></div>
-            <ol class="ttroute" aria-label="Streckenverlauf: Tore bei 1 bis 4 km, Ziel bei 5 km">${steps}</ol>
-            <h3 class="ttsub">Startaufstellung</h3>
-            <div class="ttrow"><span class="ttico">${svg('garage', 20)}</span><span><b>${car ? car.name : 'Leihwagen'}</b><small>Einheitswagen · Serie</small></span><strong>${car ? car.vmax : ''} km/h</strong></div>
-            <div class="ttrow"><span class="ttico gold">${svg('liste', 20)}</span><span><b>Deine Bestzeit</b><small>Ohne Nitro, Rettung und Extras</small></span><strong>${bt ? fmtTime(bt.time) : '–'}</strong></div>
-            <button class="ttrow ttlink" data-tw><span class="ttico">${PIN_ICON}</span><span><b>Strecke wechseln</b><small>${W.title}</small></span>${svg('right', 20)}</button>
-            <h3 class="ttsub">Gegner</h3>
-            <div class="ttghosts" role="radiogroup" aria-label="Gegner im Zeitrennen">
-              <button class="ttrow ttopt" role="radio" data-g="none"><span class="ttico">${svg('clock', 20)}</span><span><b>Ohne Geist</b><small>Allein gegen die Uhr</small></span><i class="ttradio"></i></button>
-              ${own ? `<button class="ttrow ttopt" role="radio" data-g="own"><span class="ttico cyan">${svg('car', 20)}</span><span><b>Deine Bestzeit</b><small>Fährt als Geist mit</small></span><strong>${bt ? fmtTime(bt.time) : ''}</strong><i class="ttradio"></i></button>` : ''}
-              <div id="ttfr">${save.profile.token && save.profile.name ? '<p class="ttwait">Geteilte Fahrten von Freunden werden geladen …</p>' : '<p class="ttwait">Gib dir im Fahrerprofil einen Namen, dann können Freunde dir Fahrten als Geist schicken.</p>'}</div>
+            <div class="tthero" style="background-image:url('assets/menus/welten/${W.id}.webp')"><small>${th('page.timeTrial.track', { region: () => W.region, distance: () => t('common.unit.km', { n: TT.lengthM / 1000 }) })}</small><b>${esc(W.title)}<i>.</i></b></div>
+            <div class="ttrow"><span class="ttico">${CLOCK}</span><span><b>${th('page.timeTrial.startTime')}</b><small>${th('page.timeTrial.startTimeText', { bonus: TT.bonusS })}</small></span><strong>${th('common.unit.seconds', { n: TT.startS })}</strong></div>
+            <ol class="ttroute" aria-label="${th('page.timeTrial.routeLabel')}">${steps}</ol>
+            <h3 class="ttsub">${th('page.timeTrial.grid')}</h3>
+            <div class="ttrow"><span class="ttico">${svg('garage', 20)}</span><span><b>${car ? esc(car.name) : th('duel.ghost.loaner')}</b><small>${th('page.timeTrial.loanerText')}</small></span><strong>${th('common.unit.kmh', { n: car ? car.vmax : '' })}</strong></div>
+            <div class="ttrow"><span class="ttico gold">${svg('liste', 20)}</span><span><b>${th('page.timeTrial.yourBest')}</b><small>${th('page.timeTrial.noExtras')}</small></span><strong>${bt ? fmtTime(bt.time) : '–'}</strong></div>
+            <button class="ttrow ttlink" data-tw><span class="ttico">${PIN_ICON}</span><span><b>${th('page.timeTrial.changeTrack')}</b><small>${esc(W.title)}</small></span>${svg('right', 20)}</button>
+            <h3 class="ttsub">${th('page.timeTrial.opponent')}</h3>
+            <div class="ttghosts" role="radiogroup" aria-label="${th('page.timeTrial.opponentLabel')}">
+              <button class="ttrow ttopt" role="radio" data-g="none"><span class="ttico">${svg('clock', 20)}</span><span><b>${th('page.timeTrial.noGhost')}</b><small>${th('page.timeTrial.noGhostText')}</small></span><i class="ttradio"></i></button>
+              ${own ? `<button class="ttrow ttopt" role="radio" data-g="own"><span class="ttico cyan">${svg('car', 20)}</span><span><b>${th('page.timeTrial.yourBest')}</b><small>${th('page.timeTrial.ownGhostText')}</small></span><strong>${bt ? fmtTime(bt.time) : ''}</strong><i class="ttradio"></i></button>` : ''}
+              <div id="ttfr"><p class="ttwait">${th(save.profile.token && save.profile.name ? 'page.timeTrial.friendsLoading' : 'page.timeTrial.friendsNeedName')}</p></div>
             </div>
-            ${own && save.profile.token && save.profile.name ? `<button class="ttrow ttlink" data-share><span class="ttico">${svg('profile', 20)}</span><span><b>Bestzeit an Freunde senden</b><small>Du wählst, wer sie sehen darf</small></span>${svg('right', 20)}</button>` : ''}
-            <button class="ttstart" data-tt>Zeitrennen starten</button>
+            ${own && save.profile.token && save.profile.name ? `<button class="ttrow ttlink" data-share><span class="ttico">${svg('profile', 20)}</span><span><b>${th('page.timeTrial.shareBest')}</b><small>${th('page.timeTrial.shareBestText')}</small></span>${svg('right', 20)}</button>` : ''}
+            <button class="ttstart" data-tt>${th('duel.ghost.start')}</button>
           </div>`;
       },
       bind(body) {
@@ -1866,15 +1941,15 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             if (!fr.isConnected) return;
             list = (Array.isArray(list) ? list : []).filter((g) => g && g.id && !blockedSet().has(String(g.by && g.by.id)));
             if (ttChoice && ttChoice.kind === 'friend' && !list.some((g) => g.id === ttChoice.id)) { ttChoice = null; mark(); }      // zurückgezogen oder blockiert
-            if (!list.length) { fr.innerHTML = '<p class="ttwait">Noch keine geteilte Fahrt eines Freundes auf dieser Strecke.</p>'; return; }
+            if (!list.length) { fr.innerHTML = `<p class="ttwait">${th('page.timeTrial.friendsEmpty')}</p>`; return; }
             fr.innerHTML = list.map((g) => {
-              const t = g.time / 1000, d = bt ? t - bt.time : null, nm = (g.by && g.by.name) || 'Freund';
-              return `<button class="ttrow ttopt" role="radio" data-g="friend" data-id="${esc(g.id)}" data-name="${esc(nm)}"><span class="ttico cyan">${svg('profile', 20)}</span><span><b>${esc(nm)}</b><small>${d === null ? 'Geteilte Fahrt' : `${fmtDelta(d)} zu deiner Bestzeit`}</small></span><strong>${fmtTime(t)}</strong><i class="ttradio"></i></button>`;
+              const zeit = g.time / 1000, d = bt ? zeit - bt.time : null, nm = (g.by && g.by.name) || '';      // ohne Namen: Ersatzname nur in der Anzeige
+              return `<button class="ttrow ttopt" role="radio" data-g="friend" data-id="${esc(g.id)}" data-name="${esc(nm)}"><span class="ttico cyan">${svg('profile', 20)}</span><span><b${nm ? ' translate="no"' : ''}>${nm ? esc(nm) : th('run.ghost.friend')}</b><small>${d === null ? th('page.timeTrial.sharedRun') : th('duel.ghost.toYourBest', { delta: () => fmtDelta(d) })}</small></span><strong>${fmtTime(zeit)}</strong><i class="ttradio"></i></button>`;
             }).join('');
             mark();
           }).catch((e) => {
             if (!fr.isConnected) return;
-            fr.innerHTML = `<p class="ttwait">${e && e.status === 404 ? 'Geteilte Fahrten sind auf dem Server noch nicht eingerichtet.' : 'Geteilte Fahrten gerade nicht erreichbar. Du kannst trotzdem fahren.'}</p>`;
+            fr.innerHTML = `<p class="ttwait">${th(e && e.status === 404 ? 'page.timeTrial.friendsSetup' : 'page.timeTrial.friendsOffline')}</p>`;
             if (ttChoice && ttChoice.kind === 'friend') { ttChoice = null; mark(); }
           });
         }
@@ -1884,23 +1959,23 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const b = e.currentTarget;
           if (b.disabled) return;
           sound.play('tap', { gain: 0.7 });
-          b.disabled = true; b.textContent = ttChoice ? 'Leihwagen und Geist laden …' : 'Leihwagen lädt …';      // höchstens 6 s
+          b.disabled = true; b.textContent = t(ttChoice ? 'page.timeTrial.loadingGhost' : 'page.timeTrial.loading');      // höchstens 6 s
           if (onTimeTrial) onTimeTrial(ttChoice);
         });
       },
     },
-    aufgaben: { ...aufg.tasks, bind(body) { aufg.tasks.bind(body); verpasstZeigen(body); } },
+    aufgaben: { ...aufg.tasks, get title() { return aufg.tasks.title; }, bind(body) { aufg.tasks.bind(body); verpasstZeigen(body); } },
     tagesbelohnung: aufg.calendar,
     liste: {
-      title: 'Bestenliste',
+      get title() { return t('board.title'); },
       body() {
         return `<div class="scroll">
-            <div class="seg lbseg" role="tablist"><button data-t="week">Woche</button><button data-t="all">Gesamt</button><button data-t="friends">Freunde</button><button data-t="tt">Zeitrennen</button><button data-t="show">Showroom</button><button data-t="mine">Meine</button></div>
-            <div class="lbsub" id="lbsub" hidden><div class="seg"><button data-s="week">Diese Woche</button><button data-s="all">Gesamt</button></div><button class="carbtn wide alt" id="lbmysr">${svg('car', 18)}Mein Showroom</button></div>
-            <div class="lbsub" id="lbfm" hidden><div class="seg"><button data-fm="klassisch">Klassisch · Punkte</button><button data-fm="geister">Geisterfahrer · Punkte</button></div></div>
-            <div class="lbsub" id="lbtt" hidden><div class="seg lbworlds">${WORLD_IDS.map((w) => `<button data-tw="${w}">${worldById(w).title}</button>`).join('')}</div><div class="seg"><button data-ts="all">Gesamt · Zeit</button><button data-ts="friends">Freunde · Zeit</button></div></div>
-            <div id="lbpod"></div><button class="carbtn wide alt" id="lbme" hidden>Meine Position zeigen</button>
-            <form class="lbfind" id="lbfind"><input type="search" inputmode="search" maxlength="20" placeholder="Fahrer suchen: #12345678 oder Name" aria-label="Fahrer suchen"><button type="submit" aria-label="Suchen">${svg('search', 18)}</button></form>
+            <div class="seg lbseg" role="tablist">${[['week', 'board.tab.week'], ['all', 'board.tab.all'], ['friends', 'board.tab.friends'], ['tt', 'board.tab.timeTrial'], ['show', 'board.tab.showroom'], ['mine', 'board.tab.mine']].map(([k, key]) => `<button data-t="${k}">${th(key)}</button>`).join('')}</div>
+            <div class="lbsub" id="lbsub" hidden><div class="seg"><button data-s="week">${th('board.showroom.week')}</button><button data-s="all">${th('board.tab.all')}</button></div><button class="carbtn wide alt" id="lbmysr">${svg('car', 18)}${th('showroom.mine.title')}</button></div>
+            <div class="lbsub" id="lbfm" hidden><div class="seg"><button data-fm="klassisch">${th('board.friends.classic')}</button><button data-fm="geister">${th('board.friends.wrongway')}</button></div></div>
+            <div class="lbsub" id="lbtt" hidden><div class="seg lbworlds">${WORLD_IDS.map((w) => `<button data-tw="${w}">${esc(worldById(w).title)}</button>`).join('')}</div><div class="seg"><button data-ts="all">${th('board.timeTrial.all')}</button><button data-ts="friends">${th('board.timeTrial.friends')}</button></div></div>
+            <div id="lbpod"></div><button class="carbtn wide alt" id="lbme" hidden>${th('board.showMe')}</button>
+            <form class="lbfind" id="lbfind"><input type="search" inputmode="search" maxlength="20" placeholder="${th('board.search.placeholder')}" aria-label="${th('board.search.label')}"><button type="submit" aria-label="${th('board.search.submit')}">${svg('search', 18)}</button></form>
             <ol class="rows ranks lb" id="lb"></ol>
             <div id="lbown" role="status" hidden></div>
             <div id="lbjoin"></div>
@@ -1910,22 +1985,23 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         if (!lbTw) lbTw = worldById(save.world).id;
         const lb = body.querySelector('#lb'), join = body.querySelector('#lbjoin'), pod = body.querySelector('#lbpod'), meBtn = body.querySelector('#lbme'), own = body.querySelector('#lbown');
         let req = 0;
+        const leer = (key) => `<li class="empty">${th(key)}</li>`, kmText = (v) => th('common.unit.km', { n: () => (v == null ? '–' : dez(v, 0, 2)) });
         /** feste Zeile „Dein Platz“ (Woche, Gesamt): x = { rank, score, km }, rank null = hinter den geladenen, x null = keine gewertete Runde */
-        const zeigePlatz = (x, t, geladen) => {
+        const zeigePlatz = (x, reiter, geladen) => {
           own.hidden = false;
-          own.innerHTML = x ? `<span class="lbop">Dein Platz <b>${x.rank ? fmt(x.rank) : `hinter ${geladen}`}</b></span><span class="rn">${fmt(x.score)}</span>${x.km == null ? '' : `<span class="rv">${String(x.km).replace('.', ',')} km</span>`}`
-            : `<span class="lbop">Dein Platz <b>–</b></span><span class="lbon">${t === 'week' ? 'Diese Woche noch keine gewertete Runde' : 'Noch keine gewertete Runde'}</span>`;
+          own.innerHTML = x ? `<span class="lbop">${th('board.own.rank', { rank: () => roh(`<b>${x.rank ? fmt(x.rank) : th('board.own.behind', { count: geladen })}</b>`) })}</span><span class="rn">${fmt(x.score)}</span>${x.km == null ? '' : `<span class="rv">${kmText(x.km)}</span>`}`
+            : `<span class="lbop">${th('board.own.rank', { rank: () => roh('<b>–</b>') })}</span><span class="lbon">${th(reiter === 'week' ? 'board.own.noneWeek' : 'board.own.none')}</span>`;
         };
         meBtn.addEventListener('click', () => { const m = body.querySelector('#lbpod .me, #lb li.me'); if (m) { m.scrollIntoView({ block: 'center', behavior: reducedMotion(save) ? 'auto' : 'smooth' }); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); } });
         // Freunde (Punkte je Modus) und Zeitrennen (Zeit je Strecke): getrennt sortiert, Server-Funktionen aus der Migration
-        const showSocial = async (t, id) => {
+        const showSocial = async (reiter, id) => {
           const p = save.profile;
-          if (!p.token || !p.name) { lb.innerHTML = '<li class="empty">Gib dir im Fahrerprofil einen Namen, dann siehst du hier deine Freunde und Zeitrennen.</li>'; return; }
-          lb.innerHTML = '<li class="empty">Lädt …</li>';
+          if (!p.token || !p.name) { lb.innerHTML = leer('board.needName'); return; }
+          lb.innerHTML = leer('common.loading');
           const auth = { p_player: p.pid, p_secret: p.token };
           let rows;
           try {
-            if (t === 'friends') {
+            if (reiter === 'friends') {
               const list = await rpcOnline('autobahn_friends_board', auth);
               const k = lbFm === 'geister' ? 'gbest' : 'best';
               rows = (Array.isArray(list) ? list : []).filter((r) => (r[k] || 0) > 0 || r.me).sort((a, b) => (b[k] || 0) - (a[k] || 0)).map((r) => ({ ...r, val: (r[k] || 0) > 0 ? fmt(r[k]) : '–' }));
@@ -1935,14 +2011,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
               rows = (Array.isArray(list) ? list : []).map((r) => ({ ...r, me: r.me || r.id === p.driverId, val: fmtTime(r.time / 1000) }));
             }
           } catch (e) {
-            if (id === req) lb.innerHTML = `<li class="empty">${e.status === 404 ? 'Diese Liste ist auf dem Server noch nicht eingerichtet.' : 'Liste gerade nicht erreichbar (offline?)'}</li>`;
+            if (id === req) lb.innerHTML = leer(e.status === 404 ? 'board.error.setup' : 'board.error.list');
             return;
           }
           if (id !== req) return;
           rows = rows.filter((r) => notBlocked({ driver: r.id, driver_id: r.id }));
           const mit = Math.min(3, rows.filter((r) => r.val !== '–').length); pod.innerHTML = podiumHTML(rows.slice(0, mit));     // ohne Rekord kein Podestplatz
-          lb.innerHTML = rows.length ? rows.map((r, i) => i < mit ? '' : `<li class="lbbn bn-${safeCos(r.cos).b} ${r.me ? 'me' : ''}" data-p="${esc(r.id)}"><span class="rk">${r.val === '–' ? '–' : i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${esc(carName(r.car))}</small></span><span class="rn">${r.val}</span></li>`).join('')
-            : `<li class="empty">${t === 'friends' ? 'Noch keine Freunde mit Rekord. Füge Freunde über das Menü hinzu.' : 'Auf dieser Strecke hat noch niemand eine Zeit gemeldet.'}</li>`;
+          lb.innerHTML = rows.length ? rows.map((r, i) => i < mit ? '' : `<li class="lbbn bn-${safeCos(r.cos).b} ${r.me ? 'me' : ''}" data-p="${esc(r.id)}"><span class="rk">${r.val === '–' ? '–' : i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname" translate="no">${esc(r.name)}<small>${esc(carName(r.car))}</small></span><span class="rn">${r.val}</span></li>`).join('')
+            : leer(reiter === 'friends' ? 'board.friends.empty' : 'board.timeTrial.empty');
           meBtn.hidden = !rows.some((r) => r.me);
         };
         const markSeg = (sel, attr, v) => body.querySelectorAll(`${sel} [data-${attr}]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset[attr] === v)));
@@ -1950,55 +2026,55 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         markAll();
         body.querySelector('#lbfm').addEventListener('click', (e) => { const b = e.target.closest('[data-fm]'); if (b) { lbFm = b.dataset.fm; markAll(); sound.play('tap', { gain: 0.35 }); show('friends'); } });
         body.querySelector('#lbtt').addEventListener('click', (e) => { const b = e.target.closest('[data-tw],[data-ts]'); if (!b) return; if (b.dataset.tw) lbTw = b.dataset.tw; else lbTs = b.dataset.ts; markAll(); sound.play('tap', { gain: 0.35 }); show('tt'); });
-        const show = async (t) => {
-          lbTab = t;
-          body.querySelectorAll('.lbseg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t)));   // nur die Hauptreiter: Unterfilter behalten ihre Markierung
+        const show = async (reiter) => {
+          lbTab = reiter;
+          body.querySelectorAll('.lbseg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === reiter)));   // nur die Hauptreiter: Unterfilter behalten ihre Markierung
           const id = ++req;
-          join.innerHTML = save.profile.name ? '' : '<button class="carbtn go wide" id="lbname">Namen wählen, um mitzumachen</button>';
+          join.innerHTML = save.profile.name ? '' : `<button class="carbtn go wide" id="lbname">${th('board.join')}</button>`;
           const jb = join.querySelector('#lbname');
           if (jb) jb.addEventListener('click', () => open('profil'));
-          body.querySelector('#lbsub').hidden = t !== 'show';
-          body.querySelector('#lbfm').hidden = t !== 'friends';
-          body.querySelector('#lbtt').hidden = t !== 'tt';
+          body.querySelector('#lbsub').hidden = reiter !== 'show';
+          body.querySelector('#lbfm').hidden = reiter !== 'friends';
+          body.querySelector('#lbtt').hidden = reiter !== 'tt';
           pod.innerHTML = ''; meBtn.hidden = own.hidden = true;
-          if (t === 'friends' || t === 'tt') { await showSocial(t, id); return; }
-          if (t === 'show') {
-            lb.innerHTML = '<li class="empty">Lädt …</li>';
+          if (reiter === 'friends' || reiter === 'tt') { await showSocial(reiter, id); return; }
+          if (reiter === 'show') {
+            lb.innerHTML = leer('common.loading');
             try {
               const list = (await showroomBoard(lbShow)).filter(notBlocked);
               if (id !== req) return;
               lb.innerHTML = list.length ? list.map((r, i) => `<li class="lbbn shrow bn-${safeCos(r.cos).b} ${i < 3 ? `top${i + 1}` : ''} ${r.driver === save.profile.driverId ? 'me' : ''}" data-p="${esc(r.driver)}">
-                  <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
+                  <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname" translate="no">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
                   <img class="shthumb" src="assets/cars/${esc(r.car)}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="shlikes">${svg('heart', 15)}${fmt(r.likes)}</span></li>`).join('')
-                : `<li class="empty">${lbShow === 'week' ? 'Diese Woche hat noch niemand Likes bekommen.' : 'Noch keine ausgestellten Fahrzeuge.'}</li>`;
-            } catch { if (id === req) lb.innerHTML = '<li class="empty">Showroom-Liste gerade nicht erreichbar (offline?)</li>'; }
+                : leer(lbShow === 'week' ? 'board.showroom.emptyWeek' : 'board.showroom.empty');
+            } catch { if (id === req) lb.innerHTML = leer('board.showroom.offline'); }
             return;
           }
-          if (t === 'mine') {
+          if (reiter === 'mine') {
             lb.innerHTML = save.runs.length
-              ? save.runs.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
-              : '<li class="empty">Noch keine Runde gefahren</li>';
+              ? save.runs.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${kmText(r.km)}</span></li>`).join('')
+              : leer('board.mine.empty');
             const alt = alteBest().filter((a) => a.m === 'klassisch' && (a.runs || []).length);
-            lb.innerHTML += alt.map((a) => `<li class="lbalt">Nach früheren Regeln${a.bis ? ` · bis ${tagVon(a.bis)}` : ''}</li>${a.runs.map((r, i) => `<li class="alt"><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km ?? '–').replace('.', ',')} km</span></li>`).join('')}`).join('');
+            lb.innerHTML += alt.map((a) => `<li class="lbalt">${a.bis ? th('board.mine.oldRulesUntil', { date: () => tagVon(a.bis) }) : th('page.best.oldTitle')}</li>${a.runs.map((r, i) => `<li class="alt"><span class="rk">${i + 1}</span><span class="rn">${fmt(r.score)}</span><span class="rv">${kmText(r.km)}</span></li>`).join('')}`).join('');
             return;
           }
-          lb.innerHTML = '<li class="empty">Lädt …</li>';
+          lb.innerHTML = leer('common.loading');
           try {
-            const roh = await board(t), list = roh.filter(notBlocked);
+            const geladen = await board(reiter), list = geladen.filter(notBlocked);
             if (id !== req) return;
             const isMe = (r) => (r.driver_id ? r.driver_id === save.profile.driverId : r.player === save.profile.pid);
             pod.innerHTML = podiumHTML(list.map((r) => ({ id: r.driver_id || r.player, name: r.name, avatar: r.avatar, cos: r.cos, car: r.car, val: fmt(r.score) })));
             lb.innerHTML = list.length ? list.map((r, i) => i < 3 ? '' : `<li class="lbbn bn-${safeCos(r.cos).b} ${isMe(r) ? 'me' : ''}" data-p="${esc(r.driver_id || r.player)}">
-                <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
-                <span class="rn">${fmt(r.score)}</span><span class="rv">${String(r.km).replace('.', ',')} km</span></li>`).join('')
-              : `<li class="empty">${t === 'week' ? 'Diese Woche ist noch niemand gefahren – sei der Erste!' : 'Noch keine Einträge – sei der Erste!'}</li>`;
+                <span class="rk">${i + 1}</span>${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}<span class="rname" translate="no">${esc(r.name)}<small>${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}${esc(carName(r.car))}</small></span>
+                <span class="rn">${fmt(r.score)}</span><span class="rv">${kmText(r.km)}</span></li>`).join('')
+              : leer(reiter === 'week' ? 'board.emptyWeek' : 'board.empty');
             const ich = list.findIndex(isMe);
             meBtn.hidden = ich < 0;
             // eigener Platz: steht er nicht in der geladenen Liste, kennt ihn nur der Server; ohne Antwort bleibt die Zeile weg
-            if (ich >= 0) zeigePlatz({ rank: ich + 1, score: list[ich].score, km: list[ich].km }, t, roh.length);
-            else if (save.profile.name && save.profile.token) eigenerPlatz(save, t, roh.length).then((x) => { if (id === req) zeigePlatz(x, t, roh.length); }).catch(() => {});
+            if (ich >= 0) zeigePlatz({ rank: ich + 1, score: list[ich].score, km: list[ich].km }, reiter, geladen.length);
+            else if (save.profile.name && save.profile.token) eigenerPlatz(save, reiter, geladen.length).then((x) => { if (id === req) zeigePlatz(x, reiter, geladen.length); }).catch(() => {});
           } catch {
-            if (id === req) lb.innerHTML = '<li class="empty">Bestenliste gerade nicht erreichbar (offline?)</li>';
+            if (id === req) lb.innerHTML = leer('board.error.board');
           }
         };
         body.querySelector('.lbseg').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) { show(b.dataset.t); sound.play('tap', { gain: 0.4 }); } });
@@ -2015,14 +2091,14 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           if (q.replace(/[^0-9a-zäöüß]/gi, '').length < 2) return;
           const id = ++req;
           own.hidden = true;
-          lb.innerHTML = '<li class="empty">Sucht …</li>';
+          lb.innerHTML = leer('board.search.running');
           try {
             const list = (await findDrivers(q)).filter(notBlocked);
             if (id !== req) return;
             lb.innerHTML = list.length ? list.map((r) => `<li class="lbbn bn-${safeCos(r.cos).b}" data-p="${esc(r.driver)}">${framed(avatar(r.name, r.avatar, 'sm'), safeCos(r.cos).f, 'frsm')}
-                <span class="rname">${esc(r.name)}<small>#${esc(r.driver)}</small></span><span class="rv">${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}</span></li>`).join('')
-              : '<li class="empty">Kein öffentliches Fahrerprofil gefunden.</li>';
-          } catch { if (id === req) lb.innerHTML = '<li class="empty">Zum Suchen anderer Fahrerprofile benötigst du eine Internetverbindung.</li>'; }
+                <span class="rname" translate="no">${esc(r.name)}<small>#${esc(r.driver)}</small></span><span class="rv">${logoImg(r.car && vehicleInfo(r.car).logoSmall, 'rlogo', 14)}</span></li>`).join('')
+              : leer('showroom.error.notFound');
+          } catch { if (id === req) lb.innerHTML = leer('board.search.offline'); }
         });
         // Einträge auch per Tastatur öffnen
         new MutationObserver(() => lb.querySelectorAll('li[data-p]:not([tabindex])').forEach((li) => { li.tabIndex = 0; })).observe(lb, { childList: true });
@@ -2031,68 +2107,68 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const li = e.target.closest('li[data-p]');
           if (!li) return;
           if (/^[1-9][0-9]{7}$/.test(li.dataset.p)) { sound.play('tap', { gain: 0.4 }); openShowroom(li.dataset.p); return; }
-          modal('<p class="note">Lädt …</p>');
+          modal(`<p class="note">${th('common.loading')}</p>`);
           try {
             const p = await profileOf(li.dataset.p);
             if (!p) { closeModal(); return; }
-            modal(`<div class="mprof">${avatar(p.name, p.avatar, 'big')}<h3>${esc(p.name)}</h3><p class="msub">fährt ${esc(carName(p.car))}</p></div>
-              ${statsHTML(p.stats || {}, p.best)}<button class="carbtn wide" data-close>Schließen</button>`);
-          } catch { modal('<p class="note">Profil gerade nicht erreichbar.</p><button class="carbtn wide" data-close>Schließen</button>'); }
+            modal(`<div class="mprof">${avatar(p.name, p.avatar, 'big')}<h3 translate="no">${esc(p.name)}</h3><p class="msub">${th('board.profile.drives', { car: () => carName(p.car) })}</p></div>
+              ${statsHTML(p.stats || {}, p.best)}<button class="carbtn wide" data-close>${th('common.close')}</button>`);
+          } catch { modal(`<p class="note">${th('board.profile.offline')}</p><button class="carbtn wide" data-close>${th('common.close')}</button>`); }
         });
         show(lbTab);
       },
     },
     profil: {
-      title: 'Fahrerprofil',
+      get title() { return t('page.profile.title'); },
       body() {
-        const st = save.stats, km = (m) => `${(Math.round((m || 0) / 100) / 10).toLocaleString('de-DE')} km`;
-        const since = save.profile.statsFrom ? `seit ${monthYear(save.profile.statsFrom)}` : 'ab jetzt';
+        const st = save.stats, km = (m) => th('common.unit.km', { n: () => dez(Math.round((m || 0) / 100) / 10, 0, 1) });
+        const since = save.profile.statsFrom ? th('page.profile.since', { date: () => monthYear(save.profile.statsFrom) }) : th('page.profile.sinceNow');
         const playable = CARS.filter((c) => c.model);
         const cm = Object.entries(save.career?.carMeters || {}).sort((a, b) => b[1] - a[1])[0];
         const name = (k) => (CARS.find((c) => c.key === k) || {}).name || k;
-        const row = (k, v, note) => `<div class="srow"><span>${k}</span><b>${v}</b>${note ? `<small>${note}</small>` : ''}</div>`;
+        const row = (key, v, note) => `<div class="srow"><span>${th(key)}</span><b>${v}</b>${note ? `<small>${note}</small>` : ''}</div>`;
         const mins = Math.round((st.playTime || 0) / 60);
         return `<div class="scroll prof2">
             ${cardHTML(save)}
-            <div class="pbtns"><button class="carbtn" id="pedit">Profil bearbeiten</button><button class="carbtn" id="pplatebtn">Kennzeichen ändern</button></div>
-            ${Object.keys(PLATE_FRAMES).some((k) => (save.pass && (save.pass.soon || []).includes(k))) ? `<h3 class="th">Kennzeichen-Rahmen</h3>
-            <div class="hornlist pframes">${[['', 'Ohne Rahmen'], ...Object.entries(PLATE_FRAMES).map(([k, f]) => [k, f.name])].map(([k, n]) => { const ok = !k || (save.pass.soon || []).includes(k);
-              return `<button class="hornbtn${(save.plateFrame || '') === k ? ' on' : ''}" data-pframe="${k}" ${ok ? '' : 'disabled'}>${svg(ok ? 'plate' : 'lock', 18)}<span>${n}</span>${ok ? '' : '<small>Battle Pass</small>'}</button>`; }).join('')}</div>` : ''}
+            <div class="pbtns"><button class="carbtn" id="pedit">${th('page.profile.edit.title')}</button><button class="carbtn" id="pplatebtn">${th('garage.plate.change')}</button></div>
+            ${Object.keys(PLATE_FRAMES).some((k) => (save.pass && (save.pass.soon || []).includes(k))) ? `<h3 class="th">${th('page.profile.plateFrames')}</h3>
+            <div class="hornlist pframes">${[['', t('page.profile.plateFrameNone')], ...Object.entries(PLATE_FRAMES).map(([k, f]) => [k, f.name])].map(([k, n]) => { const ok = !k || (save.pass.soon || []).includes(k);
+              return `<button class="hornbtn${(save.plateFrame || '') === k ? ' on' : ''}" data-pframe="${k}" ${ok ? '' : 'disabled'}>${svg(ok ? 'plate' : 'lock', 18)}<span>${esc(n)}</span>${ok ? '' : `<small>${th('garage.optic.fromPass')}</small>`}</button>`; }).join('')}</div>` : ''}
             ${badgesHTML()}
-            <div class="pquick"><button class="achbtn" id="pach">${svg('badge', 22)}<span><b>Erfolge</b><small>${achvCount(save)} von ${TOTAL}</small></span>${svg('right', 20)}</button>
-            <button class="achbtn" id="pfriends">${svg('profile', 22)}<span><b>Freunde</b><small>1v1 und Vergleich</small></span>${svg('right', 20)}</button></div>
-            <button class="achbtn" id="pshow">${svg('car', 22)}<span><b>Mein Showroom</b><small>Auto auswählen und ansehen</small></span>${svg('right', 20)}</button>
-            <button class="carbtn wide alt" id="pcopy">Fahrer-ID #${esc(save.profile.driverId)} kopieren</button>
+            <div class="pquick"><button class="achbtn" id="pach">${svg('badge', 22)}<span><b>${th('page.achievements.title')}</b><small>${th('page.profile.countOf', { count: achvCount(save), total: TOTAL })}</small></span>${svg('right', 20)}</button>
+            <button class="achbtn" id="pfriends">${svg('profile', 22)}<span><b>${th('duel.friends.heading')}</b><small>${th('page.profile.friendsText')}</small></span>${svg('right', 20)}</button></div>
+            <button class="achbtn" id="pshow">${svg('car', 22)}<span><b>${th('showroom.mine.title')}</b><small>${th('showroom.mine.text')}</small></span>${svg('right', 20)}</button>
+            <button class="carbtn wide alt" id="pcopy">${th('page.profile.copyId', { id: String(save.profile.driverId ?? '') })}</button>
             ${showcaseHTML()}
-            <h3 class="th">Persönliche Bestwerte</h3>
+            <h3 class="th">${th('page.best.title')}</h3>
             <div class="pbest">${bestCells()}</div>
             ${alteBestHTML()}
-            <h3 class="th">Titel</h3>
+            <h3 class="th">${th('page.profile.titles.title')}</h3>
             <div class="prtitles">${titlesHTML()}</div>
-            <h3 class="th">Abzeichen im Profil <span class="thsub">– bis zu drei</span></h3>
+            <h3 class="th">${th('page.profile.badges.label')} <span class="thsub">${th('page.profile.badges.limit')}</span></h3>
             <div class="prbadges">${badgePick()}</div>
-            <h3 class="th">Banner &amp; Rahmen</h3>
+            <h3 class="th">${th('page.profile.cosmetics.title')}</h3>
             <div class="cosrow" data-kind="banner">${cosTiles('banner')}</div>
             <div class="cosrow" data-kind="frame">${cosTiles('frame')}</div>
-            <p class="cosinfo" id="cosinfo">Tippe auf ein Banner oder einen Rahmen.</p>
-            <h3 class="th">Events</h3>
+            <p class="cosinfo" id="cosinfo">${th('page.profile.cosmetics.hint')}</p>
+            <h3 class="th">${th('page.events.title')}</h3>
             <div class="evlist">${evOverview()}</div>
-            <h3 class="th">Fahrstatistiken <span class="thsub">– ${showroomOf(save).priv.profile ? 'Fahrten, Kilometer und Rekorde sehen andere Fahrer' : 'dein Profil ist nicht öffentlich'}</span></h3>
-            ${row('Gefahrene Kilometer', km(st.meters))}${row('Fahrten', (st.runs || 0).toLocaleString('de-DE'))}
-            ${row('Höchstgeschwindigkeit', `${Math.round(st.topSpeed || 0)} km/h`)}${row('Längste Fahrt', km(st.bestMeters))}
-            ${row('Rekord', Math.round(save.best || 0).toLocaleString('de-DE'))}
-            ${row('Knappe Überholmanöver', ((st.knapp || 0) + (st.haarscharf || 0)).toLocaleString('de-DE'))}
+            <h3 class="th">${th('page.profile.stats.title')} <span class="thsub">${th(showroomOf(save).priv.profile ? 'page.profile.stats.public' : 'page.profile.stats.private')}</span></h3>
+            ${row('showroom.stats.kilometers', km(st.meters))}${row('page.stats.runs', zahl(st.runs || 0))}
+            ${row('showroom.stats.topSpeed', esc(kmh(st.topSpeed || 0)))}${row('page.stats.longestRun', km(st.bestMeters))}
+            ${row('page.stats.record', fmt(save.best || 0))}
+            ${row('page.profile.stats.closePasses', zahl((st.knapp || 0) + (st.haarscharf || 0)))}
             
-            ${row('Spielzeit', mins >= 60 ? `${Math.floor(mins / 60)} Std. ${mins % 60} Min.` : `${mins} Min.`)}
-            <h3 class="th">Fahrzeuge</h3>
-            ${row('Eigene Fahrzeuge', `${save.cars.owned.length} von ${playable.length}`)}
+            ${row('page.profile.stats.playTime', mins >= 60 ? th('common.time.hoursMinutes', { h: Math.floor(mins / 60), m: mins % 60 }) : th('common.time.minutes', { count: mins }))}
+            <h3 class="th">${th('showroom.stats.cars')}</h3>
+            ${row('page.profile.cars.owned', th('page.profile.countOf', { count: save.cars.owned.length, total: playable.length }))}
             <div class="sbar"><i style="width:${Math.round(100 * save.cars.owned.length / Math.max(1, playable.length))}%"></i></div>
-            ${row('Meistgefahren', cm ? esc(name(cm[0])) : '–', cm ? km(cm[1]) : '')}
-            ${row('Ausgewählt', esc(name(save.cars.selected)))}
-            <h3 class="th">Münzen <span class="thsub">– nur für dich</span></h3>
-            ${row('Insgesamt verdient', crTxt(st.coinsEarned || 0))}${row('Insgesamt ausgegeben', crTxt(st.coinsSpent || 0), since)}
-            ${row('Aktuelles Guthaben', crTxt(save.coins))}
-            <button class="carbtn wide alt" id="psettings">${svg('settings', 18)}Einstellungen</button>
+            ${row('showroom.stats.mostDriven', cm ? esc(name(cm[0])) : '–', cm ? km(cm[1]) : '')}
+            ${row('page.profile.cars.selected', esc(name(save.cars.selected)))}
+            <h3 class="th">${th('common.currency.coins')} <span class="thsub">${th('page.profile.coins.onlyYou')}</span></h3>
+            ${row('page.profile.coins.earned', crTxt(st.coinsEarned || 0))}${row('page.profile.coins.spent', crTxt(st.coinsSpent || 0), since)}
+            ${row('page.plate.balance', crTxt(save.coins))}
+            <button class="carbtn wide alt" id="psettings">${svg('settings', 18)}${th('settings.title')}</button>
           </div>`;
       },
       bind(body) {
@@ -2125,7 +2201,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         }));
         body.querySelector('#psettings').addEventListener('click', () => open('settings'));
         body.querySelector('#pcopy').addEventListener('click', async (e) => {
-          try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = 'Fahrer-ID kopiert'; } catch { e.target.textContent = `Fahrer-ID: ${save.profile.driverId}`; }
+          try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = t('page.profile.idCopied'); } catch { e.target.textContent = t('page.profile.idShow', { id: String(save.profile.driverId ?? '') }); }
         });
         body.querySelector('#pedit').addEventListener('click', () => editProfile(() => open('profil')));
         body.querySelectorAll('.cosrow').forEach((rowEl) => rowEl.addEventListener('click', (e) => {
@@ -2134,7 +2210,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const kind = rowEl.dataset.kind, item = (kind === 'banner' ? BANNERS : FRAMES).find((x) => x.key === b.dataset.k);
           const stt = cosStatus(save, kind, item), info = body.querySelector('#cosinfo');
           if (!stt.ok) {
-            info.innerHTML = `${svg('lock', 14)} <b>${esc(item.name)}</b> (${RARITY[item.r]}): ${esc(condText(item.c))}${item.c && item.c[0] !== 'gift' ? ` – ${Math.floor((stt.p || 0) * 100)} %` : ''}`;
+            const w = { name: () => roh(`<b>${esc(item.name)}</b>`), rarity: () => RARITY[item.r], condition: () => condText(item.c) };
+            info.innerHTML = `${svg('lock', 14)} ${item.c && item.c[0] !== 'gift' ? th('page.profile.cosmetics.lockedProgress', { ...w, percent: () => prozent(Math.floor((stt.p || 0) * 100)) }) : th('page.profile.cosmetics.locked', w)}`;
             sound.play('tap', { gain: 0.3, rate: 0.8 });
             return;
           }
@@ -2146,23 +2223,23 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
           const cos = cosCurrent(save), card = body.querySelector('.dcard');
           card.className = card.className.replace(/\bbn-[a-z]+/, `bn-${cos.b}`);
           const fr = card.querySelector('.fr'); if (fr) fr.className = fr.className.replace(/\bfr-[a-z]+/, `fr-${cos.f}`);
-          info.innerHTML = `${svg('check', 14)} <b>${esc(item.name)}</b> ausgewählt – auch in Bestenliste, Freundesliste und im 1v1 sichtbar.`;
+          info.innerHTML = `${svg('check', 14)} ${th('page.profile.cosmetics.selected', { name: () => roh(`<b>${esc(item.name)}</b>`) })}`;
         }));
       },
     },
     modus: {
-      title: 'Modus wählen',
+      get title() { return t('mode.title'); },
       body() {
         const m = save.mode === 'geister' || save.mode === 'zeit' ? save.mode : 'klassisch', W = worldById(save.world);
         const bt = ttBest(save, W.id);
         const cards = [
-          { k: 'klassisch', eye: 'Höchstpunktzahl', n: 'Klassisch', d: 'Überhole, weiche aus und halte deine Serie.', img: 'assets/menus/tunnel.webp', rec: bestOf(save, 'klassisch') ? fmt(bestOf(save, 'klassisch')) : null },
-          { k: 'geister', eye: 'Gegenverkehr', n: 'Geisterfahrer', d: 'Finde die Lücke im Gegenverkehr.', img: 'assets/menus/gegenverkehr.webp', rec: bestOf(save, 'geister') ? fmt(bestOf(save, 'geister')) : null },
-          { k: 'zeit', eye: `${TT.lengthM / 1000} km · ${TT.gates + 1} Tore`, n: 'Zeitrennen', d: 'Erreiche das Ziel vor Ablauf der Zeit.', img: `assets/menus/welten/${W.id}.webp`, rec: bt ? fmtTime(bt.time) : null },
-          { k: 'duel', eye: 'Live · 3 Runden', n: '1v1 gegen Freunde', d: 'Ihr fahrt gleichzeitig mit demselben Verkehr.', img: 'assets/menus/duell.webp', rec: null },
+          { k: 'klassisch', eye: th('mode.classic.eyebrow'), n: th('mode.classic.name'), d: th('mode.classic.card'), img: 'assets/menus/tunnel.webp', rec: bestOf(save, 'klassisch') ? fmt(bestOf(save, 'klassisch')) : null },
+          { k: 'geister', eye: th('mode.wrongway.eyebrow'), n: th('mode.wrongway.name'), d: th('mode.wrongway.card'), img: 'assets/menus/gegenverkehr.webp', rec: bestOf(save, 'geister') ? fmt(bestOf(save, 'geister')) : null },
+          { k: 'zeit', eye: th('mode.timetrial.eyebrow', { distance: () => t('common.unit.km', { n: TT.lengthM / 1000 }), gates: TT.gates + 1 }), n: th('mode.timetrial.name'), d: th('mode.timetrial.card'), img: `assets/menus/welten/${W.id}.webp`, rec: bt ? fmtTime(bt.time) : null },
+          { k: 'duel', eye: th('mode.duel.eyebrow'), n: th('mode.duel.name'), d: th('mode.duel.card'), img: 'assets/menus/duell.webp', rec: null },
         ];
-        return `<div class="scroll modecards" role="radiogroup" aria-label="Spielmodus">${cards.map((c, i) => `<button class="modecard" role="radio" data-mode="${c.k}" aria-checked="${c.k === m}" style="--i:${i};background-image:linear-gradient(90deg,rgba(9,10,15,.92) 0%,rgba(9,10,15,.55) 55%,rgba(9,10,15,.15) 100%),url('${c.img}')">
-            <small>${c.eye}</small><b>${c.n}</b><span>${c.d}</span>${c.rec ? `<em>${c.k === 'zeit' ? 'Bestzeit' : 'Rekord'} ${c.rec}</em>` : ''}<i class="mck" aria-hidden="true">${c.k === m ? svg('check', 16) : svg('right', 18)}</i></button>`).join('')}</div>`;
+        return `<div class="scroll modecards" role="radiogroup" aria-label="${th('mode.label')}">${cards.map((c, i) => `<button class="modecard" role="radio" data-mode="${c.k}" aria-checked="${c.k === m}" style="--i:${i};background-image:linear-gradient(var(--zur-seite,90deg),rgba(9,10,15,.92) 0%,rgba(9,10,15,.55) 55%,rgba(9,10,15,.15) 100%),url('${c.img}')">
+            <small>${c.eye}</small><b>${c.n}</b><span>${c.d}</span>${c.rec ? `<em>${c.k === 'zeit' ? th('mode.record.time', { time: () => fmtTime(bt.time) }) : th('mode.record.points', { points: () => fmt(bestOf(save, c.k)) })}</em>` : ''}<i class="mck" aria-hidden="true">${c.k === m ? svg('check', 16) : svg('right', 18)}</i></button>`).join('')}</div>`;
       },
       bind(body) {
         body.querySelector('.modecards').addEventListener('click', (e) => {
@@ -2177,18 +2254,18 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       },
     },
     mehr: {
-      title: 'Menü',
+      get title() { return t('page.menu.title'); },
       body() {
-        const t = (k, ic, n, d) => `<button class="qtile" data-q="${k}">${ic}<b>${n}</b><small>${d}</small></button>`;
+        const kachel = (k, ic, n, d) => `<button class="qtile" data-q="${k}">${ic}<b>${n}</b><small>${d}</small></button>`;      // n, d: HTML
         return `<div class="scroll"><div class="qgrid">
-          ${t('shop', svg('cart', 26), 'Shop', 'Nitro, Diamanten, Pakete')}
-          ${t('freunde', svg('profile', 26), 'Freunde', '1v1, Vergleich, geteilte Fahrten')}
-          ${t('erfolge', svg('badge', 26), 'Erfolge', '105 Abzeichen und Titel')}
-          ${t('profil', svg('profile', 26), 'Fahrerprofil', 'Banner, Rahmen, Kennzeichen')}
-          ${t('welten', svg('flag', 26), 'Strecke wählen', worldById(save.world).title)}
-          ${t('postfach', icoS(MAIL_I), 'Postfach', 'Neuigkeiten und Geschenke')}
-          ${t('settings', svg('settings', 26), 'Einstellungen', 'Grafik, Sound, Steuerung, Konto')}
-          ${IOS_APP ? '' : t('code', svg('gift', 26), 'Code einlösen', 'Geschenkcode eingeben')}
+          ${kachel('shop', svg('cart', 26), th('shop.title'), th('page.menu.shopText'))}
+          ${kachel('freunde', svg('profile', 26), th('duel.friends.heading'), th('page.menu.friendsText'))}
+          ${kachel('erfolge', svg('badge', 26), th('page.achievements.title'), th('page.menu.achievementsText', { count: TOTAL }))}
+          ${kachel('profil', svg('profile', 26), th('page.profile.title'), th('page.menu.profileText'))}
+          ${kachel('welten', svg('flag', 26), th('page.track.title'), esc(worldById(save.world).title))}
+          ${kachel('postfach', icoS(MAIL_I), th('page.mail.title'), th('page.menu.mailText'))}
+          ${kachel('settings', svg('settings', 26), th('settings.title'), th('page.menu.settingsText'))}
+          ${IOS_APP ? '' : kachel('code', svg('gift', 26), th('settings.gift.title'), th('page.menu.giftText'))}
         </div></div>`;
       },
       bind(body) {
@@ -2202,34 +2279,39 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       },
     },
     postfach: {
-      title: 'Postfach',
+      get title() { return t('page.mail.title'); },
       body() {
         const items = mailItems(save), unread = items.filter((x) => !x.read && !x.claimed).length, W = worldById(save.world), fm = friendMailCached();
-        const fmtD = (d) => { const t = d ? new Date(d) : null; return t && !isNaN(t) ? t.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : ''; };
-        const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || esc(k);
-        const giftSum = (g) => [g.coins ? `${fmt(g.coins)} Münzen` : '', g.diamonds ? `${fmt(g.diamonds)} Diamanten` : '', ...(g.cars || []).map(carName), ...(g.items || []).map((x) => (x.startsWith('pass:') ? 'Premium-Pass' : x.startsWith('banner:') ? 'Banner' : 'Rahmen'))].filter(Boolean).join(' · ') || 'Belohnung';
+        const fmtD = (d) => { const z = d ? new Date(d) : null; return z && !isNaN(z) ? datum(z, { day: '2-digit', month: '2-digit' }) : ''; };
+        const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || k;
+        const giftSum = (g) => [g.coins ? t('common.amount.coins', { count: g.coins }) : '', g.diamonds ? t('common.amount.diamonds', { count: g.diamonds }) : '', ...(g.cars || []).map(carName), ...(g.items || []).map((x) => t(x.startsWith('pass:') ? 'shop.premium.name' : x.startsWith('banner:') ? 'shop.reward.banner' : 'shop.reward.frame'))].filter(Boolean).join(' · ') || t('shop.reward.other');
         const wName = (key) => worldById(String(key || '').split('|')[0]).title;
-        const row = (x) => {
+        const row = (x) => {      // title, sub, act: HTML
           let ic = svg('info', 22), title = x.title, sub = '', text = x.text || '', act = '';
-          if (x.kind === 'gift') { ic = svg('gift', 22); title = x.claimed ? 'Geschenk angesehen' : 'Geschenk'; sub = giftSum(x.gift); act = `<p class="mstate">${!x.claimed ? 'Schon gutgeschrieben' : x.gift.seit ? 'Gutgeschrieben' : 'Angesehen'} am ${fmtD(x.date)}</p>${x.claimed ? '' : `<button class="carbtn go mact" data-claim="${esc(x.gift.tx)}">Ansehen</button>`}`; }
-          else if (x.kind === 'friend') { ic = svg('profile', 22); title = 'Freundschaftsanfrage'; sub = `${esc(x.friend.name)} möchte mit dir befreundet sein`; act = '<button class="carbtn mact" data-friends>Zur Freundesliste</button>'; }
-          else if (x.kind === 'ghost') { ic = svg('flag', 22); title = `${esc(x.ghost.by && x.ghost.by.name || 'Freund')} hat dir eine Fahrt geschickt`; sub = `${wName(x.ghost.key)} · ${fmtTime(x.ghost.time / 1000)}`; act = `<button class="carbtn go mact" data-race="${esc(x.ghost.id)}">Dagegen fahren</button>`; }
-          else { ic = x.kind === 'system' ? svg('info', 22) : svg('star', 22); sub = x.kind === 'system' ? 'Hinweis' : 'Neuigkeit'; title = esc(title); if (x.act && screens[x.act.screen]) act = `<button class="carbtn mact" data-goto="${esc(x.act.screen)}">${esc(x.act.label)}</button>`; }
+          if (x.kind === 'gift') { ic = svg('gift', 22); title = th(x.claimed ? 'page.mail.giftSeen' : 'page.mail.gift'); sub = esc(giftSum(x.gift)); act = `<p class="mstate">${th(!x.claimed ? 'page.mail.creditedAlready' : x.gift.seit ? 'page.mail.credited' : 'page.mail.seen', { date: () => fmtD(x.date) })}</p>${x.claimed ? '' : `<button class="carbtn go mact" data-claim="${esc(x.gift.tx)}">${th('page.mail.open')}</button>`}`; }
+          else if (x.kind === 'friend') { ic = svg('profile', 22); title = th('page.mail.friendRequest'); sub = th('page.mail.friendRequestText', { name: String(x.friend.name ?? '') }); act = `<button class="carbtn mact" data-friends>${th('page.mail.toFriends')}</button>`; }
+          else if (x.kind === 'ghost') { ic = svg('flag', 22); title = th('page.mail.ghost', { name: () => (x.ghost.by && x.ghost.by.name) || t('run.ghost.friend') }); sub = th('page.mail.ghostText', { track: () => wName(x.ghost.key), time: () => fmtTime(x.ghost.time / 1000) }); act = `<button class="carbtn go mact" data-race="${esc(x.ghost.id)}">${th('page.mail.race')}</button>`; }
+          else { ic = x.kind === 'system' ? svg('info', 22) : svg('star', 22); sub = th(x.kind === 'system' ? 'page.mail.kindNotice' : 'page.mail.kindNews'); title = esc(title); if (x.act && screens[x.act.screen]) act = `<button class="carbtn mact" data-goto="${esc(x.act.screen)}">${esc(x.act.label)}</button>`; }
           return `<li class="mrow${x.read || x.claimed ? '' : ' unread'}" data-id="${esc(x.id)}">
               <button class="mhead" aria-expanded="false">${ic}<span><b>${title}</b><small>${sub}</small></span><time>${fmtD(x.kind === 'friend' ? x.friend.at : x.date)}</time></button>
               <div class="mbody" hidden>${text ? `<p>${esc(text)}</p>` : ''}${act}</div></li>`;
         };
-        const note = fm.err === 'profil' ? 'Gib dir im Fahrerprofil einen Namen, dann siehst du hier Freundschaftsanfragen und geteilte Fahrten.' : fm.err === 'setup' ? 'Freundesnachrichten sind auf dem Server noch nicht eingerichtet.' : fm.err === 'offline' ? 'Freundesnachrichten gerade nicht erreichbar.' : '';
+        const note = fm.err === 'profil' ? 'page.mail.needName' : fm.err === 'setup' ? 'page.mail.setup' : fm.err === 'offline' ? 'page.mail.offline' : '';
         return `<div class="scroll">
-            <div class="mhero" style="background-image:linear-gradient(180deg,rgba(9,10,15,.1),rgba(9,10,15,.85)),url('assets/menus/welten/${W.id}.webp')"><small>Fahrerpost</small><b>${unread ? `${unread} ungelesen` : 'Alles gelesen'}<i>.</i></b></div>
-            <h3 class="th">Nachrichten</h3>
+            <div class="mhero" style="background-image:linear-gradient(180deg,rgba(9,10,15,.1),rgba(9,10,15,.85)),url('assets/menus/welten/${W.id}.webp')"><small>${th('page.mail.hero')}</small><b>${unread ? th('page.mail.unread', { count: unread }) : th('page.mail.allRead')}<i>.</i></b></div>
+            <h3 class="th">${th('page.mail.messages')}</h3>
             <ul class="mlist">${items.map(row).join('')}</ul>
-            ${note ? `<p class="pnote">${note}</p>` : ''}
+            ${note ? `<p class="pnote">${th(note)}</p>` : ''}
           </div>`;
       },
       bind(body) {
         loadFriendMail(save).then(() => { if (openName === 'postfach' && !body.querySelector('.mrow .mbody:not([hidden])')) { const st = body.querySelector('.scroll')?.scrollTop || 0; body.innerHTML = screens.postfach.body(); screens.postfach.bind2(body); const sc = body.querySelector('.scroll'); if (sc) sc.scrollTop = st; } paintMailDot(); }).catch(() => {});
         screens.postfach.bind2(body);
+        body._neuText = () => neuZeichnen(body, () => {
+          const auf = new Set([...body.querySelectorAll('.mhead[aria-expanded="true"]')].map((h) => h.closest('.mrow').dataset.id));
+          body.innerHTML = screens.postfach.body(); screens.postfach.bind2(body);
+          body.querySelectorAll('.mrow').forEach((li) => { if (auf.has(li.dataset.id)) { li.querySelector('.mbody').hidden = false; li.querySelector('.mhead').setAttribute('aria-expanded', 'true'); } });
+        });
       },
       bind2(body) {
         body.querySelector('.mlist')?.addEventListener('click', (e) => {
@@ -2240,13 +2322,13 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             const bd = li.querySelector('.mbody'), on = bd.hidden;
             bd.hidden = !on; head.setAttribute('aria-expanded', String(on));
             sound.play('tap', { gain: 0.3 });
-            if (on && markRead(save, li.dataset.id)) { li.classList.remove('unread'); writeSave(save); paintMailDot(); const n = mailUnread(save), z = body.querySelector('.mhero b'); if (z) z.firstChild.data = n ? `${n} ungelesen` : 'Alles gelesen'; }
+            if (on && markRead(save, li.dataset.id)) { li.classList.remove('unread'); writeSave(save); paintMailDot(); const n = mailUnread(save), z = body.querySelector('.mhero b'); if (z) z.firstChild.data = n ? t('page.mail.unread', { count: n }) : t('page.mail.allRead'); }
             return;
           }
           const claim = e.target.closest('[data-claim]');
           if (claim) {
             if (claim.disabled) return;
-            claim.disabled = true; claim.textContent = 'Wird geöffnet …';   // gutgeschrieben ist es schon beim Eintreffen; doppeltes Tippen: nur eine Lieferung
+            claim.disabled = true; claim.textContent = t('page.mail.opening');   // gutgeschrieben ist es schon beim Eintreffen; doppeltes Tippen: nur eine Lieferung
             sound.play('tap', { gain: 0.5 });
             close();
             if (onMail) onMail({ kind: 'gift', tx: claim.dataset.claim });
@@ -2260,7 +2342,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
             const wid = String(g.key).split('|')[0];
             if (onMode && save.mode !== 'zeit') onMode('zeit');
             if (onWorld && save.world !== wid) onWorld(wid);
-            ttChoice = { kind: 'friend', id: g.id, name: (g.by && g.by.name) || 'Freund', key: g.key };
+            ttChoice = { kind: 'friend', id: g.id, name: (g.by && g.by.name) || null, key: g.key };      // ohne Namen setzt die Anzeige „Freund“ ein
             open('zeitrennen');
             return;
           }
@@ -2270,41 +2352,42 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
       },
     },
     settings: {
-      title: 'Einstellungen',
+      get title() { return t('settings.title'); },
       body() {
         const s = save.settings;
         const ac = accState();
-        const tabs = [['grafik', 'Grafik'], ['sound', 'Sound'], ['steuerung', 'Steuerung'], ['konto', 'Konto']];
-        const tg = (id, on, label, sub = '') => `<div class="set row"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><button id="${id}" class="toggle" role="switch" aria-checked="${on}" aria-label="${label}"><i></i></button></div>`;
-        const seg = (id, val, opts) => `<div class="setseg" role="radiogroup" id="${id}" aria-label="${id === 'setgfx' ? 'Grafikdetails' : 'Bedienung während der Fahrt'}">${opts.map(([k, n]) => `<button role="radio" data-v="${k}" aria-checked="${k === val}">${n}</button>`).join('')}</div>`;
+        const tabs = [['grafik', 'settings.tab.graphics'], ['sound', 'settings.tab.sound'], ['steuerung', 'settings.tab.controls'], ['konto', 'settings.account.label']];
+        const tg = (id, on, key, sub = '') => `<div class="set row"><span>${th(key)}${sub ? `<small>${th(sub)}</small>` : ''}</span><button id="${id}" class="toggle" role="switch" aria-checked="${on}" aria-label="${th(key)}"><i></i></button></div>`;
+        const seg = (id, val, opts) => `<div class="setseg" role="radiogroup" id="${id}" aria-label="${th(id === 'setgfx' ? 'settings.graphics.detail' : 'settings.controls.hand')}">${opts.map(([k, key]) => `<button role="radio" data-v="${k}" aria-checked="${k === val}">${th(key)}</button>`).join('')}</div>`;
         const panes = {
-          grafik: `<h3 class="th">Grafik</h3>
-            <div class="set"><span class="setl">Grafikdetails<small>Niedrig: weniger Deko, keine Schatten und Spiegelungen, geringere Auflösung</small></span>${seg('setgfx', s.gfx, [['auto', 'Automatisch'], ['hoch', 'Hoch'], ['niedrig', 'Niedrig']])}</div>
-            ${tg('setrefl', s.reflect, 'Spiegelungen', s.gfx === 'niedrig' ? 'bei niedriger Grafik aus' : 'Lack, Glas und nasse Fahrbahn')}
-            ${tg('setmotion', reducedMotion(save), 'Bewegung reduzieren', s.motion === null ? 'folgt der Systemeinstellung' : 'ohne Kamerafahrten, Lichtimpulse und Zählanimationen')}`,
-          sound: `<h3 class="th">Sound</h3>
-            <div class="set"><label for="setsound">Sound <output id="setsoundv">${s.sound} %</output></label><input id="setsound" type="range" min="0" max="100" step="5" value="${s.sound}"></div>
-            <div class="set"><label for="setmusic">Musik <output id="setmusicv">${s.music} %</output></label><input id="setmusic" type="range" min="0" max="100" step="5" value="${s.music}"></div>
-            ${Object.entries(KLANGGRUPPEN).map(([k, g]) => `<div class="set"><label for="setk_${k}">${g.name} <output id="setk_${k}v">${s.klang[k]} %</output></label><input id="setk_${k}" data-klang="${k}" type="range" min="0" max="100" step="5" value="${s.klang[k]}"></div>`).join('')}
-            ${tg('setvib', s.vibration, 'Vibration')}`,
-          steuerung: `<h3 class="th">Steuerung</h3>
-            ${tg('setcam', s.camStable, 'Stabilisierte Kamera', 'weniger Wackeln und Neigung')}
-            <div class="set"><span class="setl">Bedienung während der Fahrt<small>Seite von Nitro und Hupe, Tacho gegenüber</small></span>${seg('sethud', s.hud, [['rechts', 'Rechtshändig'], ['links', 'Linkshändig']])}</div>
-            <h3 class="th">Hilfen</h3>
-            <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>Fahrt-Tutorial wiederholen</span><i aria-hidden="true">${svg('right', 18)}</i></button>
-            <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>Menü-Tour wiederholen</span><i aria-hidden="true">${svg('right', 18)}</i></button></div>`,
-          konto: `<h3 class="th">Konto</h3>
-            ${wieder.zeile()}${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${ac.label}<small>${ac.sub}</small></span><i aria-hidden="true">${svg('right', 18)}</i></button>` : ''}<button class="set row giftrow" id="setblocked">${svg('lock', 22)}<span>Blockierte Spieler<small>${(save.blocked || []).length} blockiert</small></span><i aria-hidden="true">${svg('right', 18)}</i></button>${IOS_APP ? '' : `<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>Code einlösen</span><i aria-hidden="true">${svg('right', 18)}</i></button>`}
-            <h3 class="th">Privatsphäre</h3>
-            ${[['profile', 'Öffentliches Profil'], ['showroom', 'Showroom sichtbar'], ['plate', 'Kennzeichen anzeigen'], ['stats', 'Fahrzeugstatistiken anzeigen']].map(([k, n]) => `<div class="set row">
-              <span>${n}</span><button class="toggle" role="switch" aria-label="${n}" data-priv="${k}" aria-checked="${showroomOf(save).priv[k]}"><i></i></button></div>`).join('')}
-            <p class="pnote setnote">Dein Kennzeichen wird nur übertragen, wenn „Kennzeichen anzeigen“ an ist. Sonst sehen andere ein neutrales Schild.</p>`,
+          grafik: `<h3 class="th">${th('settings.tab.graphics')}</h3>
+            <div class="set"><span class="setl">${th('settings.graphics.detail')}<small>${th('settings.graphics.detailText')}</small></span>${seg('setgfx', s.gfx, [['auto', 'settings.graphics.auto'], ['hoch', 'settings.graphics.high'], ['niedrig', 'settings.graphics.low']])}</div>
+            ${tg('setrefl', s.reflect, 'settings.graphics.reflections', s.gfx === 'niedrig' ? 'settings.graphics.reflectionsOff' : 'settings.graphics.reflectionsText')}
+            ${tg('setmotion', reducedMotion(save), 'settings.graphics.reduceMotion', s.motion === null ? 'settings.graphics.reduceMotionSystem' : 'settings.graphics.reduceMotionText')}`,
+          sound: `<h3 class="th">${th('settings.tab.sound')}</h3>
+            <div class="set"><label for="setsound">${th('pause.sound')} <output id="setsoundv">${prozent(s.sound)}</output></label><input id="setsound" type="range" min="0" max="100" step="5" value="${s.sound}"></div>
+            <div class="set"><label for="setmusic">${th('pause.music')} <output id="setmusicv">${prozent(s.music)}</output></label><input id="setmusic" type="range" min="0" max="100" step="5" value="${s.music}"></div>
+            ${Object.entries(KLANGGRUPPEN).map(([k, g]) => `<div class="set"><label for="setk_${k}">${esc(g.name)} <output id="setk_${k}v">${prozent(s.klang[k])}</output></label><input id="setk_${k}" data-klang="${k}" type="range" min="0" max="100" step="5" value="${s.klang[k]}"></div>`).join('')}
+            ${tg('setvib', s.vibration, 'pause.vibration')}`,
+          steuerung: `<h3 class="th">${th('settings.tab.controls')}</h3>
+            ${tg('setcam', s.camStable, 'settings.controls.stableCamera', 'settings.controls.stableCameraText')}
+            <div class="set"><span class="setl">${th('settings.controls.hand')}<small>${th('settings.controls.handText')}</small></span>${seg('sethud', s.hud, [['rechts', 'settings.controls.right'], ['links', 'settings.controls.left']])}</div>
+            <h3 class="th">${th('settings.help.title')}</h3>
+            <div id="tutrows"><button class="set row giftrow" id="settutdrive">${svg('right', 22)}<span>${th('settings.help.tutorial')}</span><i aria-hidden="true">${svg('right', 18)}</i></button>
+            <button class="set row giftrow" id="settuttour">${svg('right', 22)}<span>${th('settings.help.menuTour')}</span><i aria-hidden="true">${svg('right', 18)}</i></button></div>`,
+          konto: `<h3 class="th">${th('settings.account.label')}</h3>
+            ${wieder.zeile()}${acc.visible() ? `<button class="set row giftrow accrow" id="setacc">${svg('profile', 22)}<span>${esc(ac.label)}<small>${esc(ac.sub)}</small></span><i aria-hidden="true">${svg('right', 18)}</i></button>` : ''}<button class="set row giftrow" id="setblocked">${svg('lock', 22)}<span>${th('settings.blocked.title')}<small>${th('settings.blocked.count', { count: (save.blocked || []).length })}</small></span><i aria-hidden="true">${svg('right', 18)}</i></button>${IOS_APP ? '' : `<button class="set row giftrow" id="setgift">${svg('gift', 22)}<span>${th('settings.gift.title')}</span><i aria-hidden="true">${svg('right', 18)}</i></button>`}
+            <h3 class="th">${th('settings.privacy.title')}</h3>
+            ${[['profile', 'settings.privacy.profile'], ['showroom', 'settings.privacy.showroom'], ['plate', 'settings.privacy.plate'], ['stats', 'settings.privacy.stats']].map(([k, key]) => `<div class="set row">
+              <span>${th(key)}</span><button class="toggle" role="switch" aria-label="${th(key)}" data-priv="${k}" aria-checked="${showroomOf(save).priv[k]}"><i></i></button></div>`).join('')}
+            <p class="pnote setnote">${th('settings.privacy.plateNote', { option: () => t('settings.privacy.plate') })}</p>`,
         };
-        return `<div class="settabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${k === setTab}">${n}</button>`).join('')}</div>
-          <div class="scroll setpane" role="tabpanel">${panes[setTab] || panes.grafik}</div>`;
+        return `<div class="settabs" role="tablist">${tabs.map(([k, key]) => `<button role="tab" data-tab="${k}" aria-selected="${k === setTab}">${th(key)}</button>`).join('')}</div>
+          <div class="scroll setpane" role="tabpanel">${sprachmenue ? sprachmenue.zeileHTML() : ''}${panes[setTab] || panes.grafik}</div>`;      // Sprache steht über jedem Bereich: der Rückweg muss ohne Lesen zu finden sein
       },
       bind(body) {
         const q = (sel) => body.querySelector(sel);
+        if (sprachmenue) sprachmenue.bindeZeile(body);
         body.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
           if (b.dataset.tab === setTab) return;
           setTab = b.dataset.tab; sound.play('tap', { gain: 0.35 }); open('settings', { back: true });
@@ -2332,12 +2415,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         const flip = (id, key, fn) => { const t = q(id); if (t) t.addEventListener('click', () => { const on = t.getAttribute('aria-checked') !== 'true'; t.setAttribute('aria-checked', String(on)); sound.play('tap', { gain: 0.35 }); fn(on); }); };
         flip('#setrefl', 'reflect', (on) => pref('reflect', on));
         flip('#setcam', 'camStable', (on) => pref('camStable', on));
-        flip('#setmotion', 'motion', (on) => { pref('motion', on); const sm = q('#setmotion')?.closest('.set')?.querySelector('small'); if (sm) sm.textContent = 'ohne Kamerafahrten, Lichtimpulse und Zählanimationen'; });
+        flip('#setmotion', 'motion', (on) => { pref('motion', on); const sm = q('#setmotion')?.closest('.set')?.querySelector('small'); if (sm) sm.textContent = t('settings.graphics.reduceMotionText'); });
         const r = q('#setsound');
-        r?.addEventListener('input', () => { save.settings.sound = Number(r.value); q('#setsoundv').textContent = `${r.value} %`; onSettings(); });
-        body.querySelectorAll('[data-klang]').forEach((x) => x.addEventListener('input', () => { save.settings.klang[x.dataset.klang] = Number(x.value); q(`#${x.id}v`).textContent = `${x.value} %`; onSettings(); }));
+        r?.addEventListener('input', () => { save.settings.sound = Number(r.value); q('#setsoundv').textContent = prozent(r.value); onSettings(); });
+        body.querySelectorAll('[data-klang]').forEach((x) => x.addEventListener('input', () => { save.settings.klang[x.dataset.klang] = Number(x.value); q(`#${x.id}v`).textContent = prozent(x.value); onSettings(); }));
         const mu = q('#setmusic');
-        mu?.addEventListener('input', () => { save.settings.music = Number(mu.value); q('#setmusicv').textContent = `${mu.value} %`; onSettings(); });
+        mu?.addEventListener('input', () => { save.settings.music = Number(mu.value); q('#setmusicv').textContent = prozent(mu.value); onSettings(); });
         const v = q('#setvib');
         v?.addEventListener('click', () => {
           save.settings.vibration = !save.settings.vibration;
@@ -2360,6 +2443,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   function putScroll(list) {
     const body = $('#screenbody'), all = [body, ...body.querySelectorAll('*')];
     list.forEach(([i, t, l]) => { const e = all[i]; if (e) { e.scrollTop = t; e.scrollLeft = l; } });
+  }
+  /** Seite mit eigenem Zustand nach einem Sprachwechsel neu zeichnen: Rollstand und Fokus bleiben */
+  function neuZeichnen(body, malen) {
+    const alle = () => [...body.querySelectorAll('*')], fokus = alle().indexOf(document.activeElement), sc = grabScroll();
+    malen(); putScroll(sc);
+    if (fokus >= 0) { const e = alle()[fokus]; if (e) e.focus({ preventScroll: true }); }
   }
   function dropShopBack() { const b = shopBack; shopBack = null; if (b && b.kind === 'ext' && b.drop) b.drop(); }
   /** Rückkehr aus dem Shop ins Ausgangsmenü (Schließen oder Zurück) */
@@ -2492,8 +2581,8 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   setFehlerHook(() => {
     if (vollGemeldet) return; vollGemeldet = true;
     meldungen.melde('wiederherstellung', () => {
-      modal(`<div class="wbox"><h3>Speichern fehlgeschlagen</h3><p class="note">Dein Gerät hat keinen Platz mehr für den Spielstand. Was du ab jetzt verdienst, ist nach dem Schließen weg. Gib Speicher frei${acc.visible() ? ' oder sichere deinen Stand mit einem Konto' : ''}.</p>
-        <button class="carbtn go wide" data-close>Verstanden</button></div>`);
+      modal(`<div class="wbox"><h3>${th('page.saveFailed.title')}</h3><p class="note">${th(acc.visible() ? 'page.saveFailed.textAccount' : 'page.saveFailed.text')}</p>
+        <button class="carbtn go wide" data-close>${th('restore.blocked.ok')}</button></div>`);
       return true;
     });
   });
@@ -2512,16 +2601,16 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   const crashView = createCrashView(stage, { ruhig: () => reducedMotion(save), auto: () => (spiel && spiel.autobild ? autoBild('hinten') : '') });
   /** r: state.result aus main.js (endRun). cont = bisherige Weiter-Aktion (genau einmal). */
   function showResult(r, cont) {
-    const { title, score, meters, stats, earned, distPts, coins, credits = [], record, best, missionsDone = [], bestKm = null, labels = null, adDouble = null, rated = null } = r;
+    const { title, titleId, score, meters, stats, earned, distPts, coins, credits = [], record, best, missionsDone = [], bestKm = null, labels = null, adDouble = null, rated = null } = r;
     const points = Object.keys(earned)
       .filter((k) => k !== 'meister' || earned[k] > 0)
       .sort((a, b) => earned[b] - earned[a])
-      .map((k) => ({ label: (labels && labels[k]) || ACTIONS[k].label, n: stats[k] || 0, value: earned[k] }));
-    points.push({ label: 'Strecke', n: 0, value: distPts });
+      .map((k) => ({ label: () => (labels && labels[k]) || ACTIONS[k].label, n: stats[k] || 0, value: earned[k] }));
+    points.push({ label: () => t('page.result.distance'), n: 0, value: distPts });
     let shownCoins = coins;
     crashView.show({
-      title, mode: r.modeLabel || 'Klassisch', score, meters, record: !!record, best: best ?? null,
-      bestText: bestKm !== null ? `${fmt(best)} · ${bestKm.toFixed(1).replace('.', ',')} km` : null,
+      title, titleId, mode: r.modeLabel || (() => t('mode.classic.name')), score, meters, record: !!record, best: best ?? null,
+      bestText: bestKm !== null ? () => t('page.result.best', { points: () => fmt(best), distance: () => t('common.unit.km', { n: () => dez(bestKm, 1) }) }) : null,
       ranked: rated ? { score: rated.score, meters: rated.meters } : null,
       excluded: r.excluded || null,
       points, credits: credits.map((c) => ({ label: c.label, n: c.n, cr: c.cr })),
@@ -2552,23 +2641,25 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     { const on = claimable(save) > 0 || !dailyState(save).claimed, tb = $('#taskdot'); tb.classList.toggle('on', on); const b = tb.closest('button'); if (on) b.setAttribute('aria-label', aufg.dotLabel); else b.removeAttribute('aria-label'); }
     refreshPass();
     showMode();
-    // Wunschauto: verbleibende Strecke und fehlende Münzen
+    showWish();
+    paintWallets();
+  }
+  /** Wunschauto: verbleibende Strecke und fehlende Münzen */
+  function showWish() {
     const w = save.career && save.career.wish && vehicle(save.career.wish);
     const wst = w && carState(save, w.key);
     wishEl.hidden = !w || wst.owned;
     if (w && !wst.owned) {
-      const kmL = (wst.kmLeft / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
-      wishEl.innerHTML = `${svg('star', 13)}<b>${esc(w.name)}</b>` + (wst.status === 'soon' ? ' · Demnächst verfügbar' : '')
-        + (!w.special && wst.kmLeft > 0 ? ` · noch ${kmL} km` : '') + (!w.special && wst.missingCr > 0 ? ` · noch ${crTxt(wst.missingCr)}` : '')
-        + (w.special ? ' · Sonderaufgabe' : '');
+      wishEl.innerHTML = `${svg('star', 13)}<b>${esc(w.name)}</b>` + (wst.status === 'soon' ? ` · ${th('garage.soon')}` : '')
+        + (!w.special && wst.kmLeft > 0 ? ` · ${th('garage.wish.kmLeft', { km: () => dez(wst.kmLeft / 1000, 0, 1) })}` : '') + (!w.special && wst.missingCr > 0 ? ` · ${th('garage.wish.coinsLeft', { price: betrag(wst.missingCr) })}` : '')
+        + (w.special ? ` · ${th('garageList.status.specialTask')}` : '');
     }
-    paintWallets();
   }
   refresh();
 
   renderChip();
   const showGarage = (key) => { focusKey = key || null; open('garage'); };
   /** Der Server hat einen Kauf wegen eines veralteten Preises abgelehnt (coins.js): Artikel und Münzen sind zurückgetauscht */
-  const kaufZurueck = (grund = 'preis') => { onCar(); refresh(); modal(`<div class="buyconf"><h3>Kauf zurückgenommen</h3><p class="tuinfo">${grund === 'funds' ? 'Dein bestätigtes Guthaben hat für diesen Kauf nicht gereicht. Der Artikel ist zurückgegeben, dein Guthaben stimmt wieder.' : 'Der Preis hatte sich geändert, bevor der Kauf bestätigt war. Du hast die Münzen zurück. Bitte lade das Spiel neu, damit du die aktuellen Preise siehst.'}</p><button class="carbtn go wide" data-close>OK</button></div>`); };
+  const kaufZurueck = (grund = 'preis') => { onCar(); refresh(); modal(`<div class="buyconf"><h3>${th('page.refund.title')}</h3><p class="tuinfo">${th(grund === 'funds' ? 'page.refund.funds' : 'page.refund.price')}</p><button class="carbtn go wide" data-close>${th('common.ok')}</button></div>`); };
   return { verbinde: (g) => { spiel = g; }, kaufZurueck, registerExtMenu, accountBoot, accountDialog, onboard, renderChip, showGarage, showIdle, refresh, refreshPass, passLevelUp, openShowroom, showResult, hideResult, close, showDaily, maybeDaily: () => meldungen.melde('tagesbonus', () => aufg.maybeDaily()), melde: meldungen.melde, meldeQuelle: meldungen.quelle, zurueck: ebenen.zurueck, frei: () => menueFrei('einladung'), get ebene() { return ebenen.oberste(); }, get dailyOpen() { return aufg.popOpen; }, open, get screen() { return openName; }, get sheetOpen() { return !!openName; }, get resultOpen() { return crashView.open; }, crashView };
 }

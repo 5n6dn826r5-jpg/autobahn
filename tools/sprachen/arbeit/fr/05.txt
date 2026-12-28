@@ -1,0 +1,260 @@
+1041|Jet de flammes aux sorties d’échappement quand la nitro s’allume et quand elle se termine. Tuning → Style → Extras → Échappement.
+1042|Trois détonations avec flammes et étincelles quand la nitro se termine. Tuning → Style → Extras → Échappement.
+1043|Nouveau klaxon pour le bouton de klaxon pendant la course. Tuning → Style → Extras → Klaxon.
+1044|Peinture du pass pour toutes tes voitures, gratuite. Tuning → Style → Peinture → Peintures du pass.
+1045|Aperçu de la plaque
+1046|Arrière
+1047|Avant
+1048|Au hasard
+1049|Réinitialiser
+1050|Appliquer
+1051|Polices : GL-Nummernschild (libre), D-DIN (OFL) · Drapeaux : flag-icons (MIT) · Armoiries des cantons : ch-canton-symbols (CC BY-SA 4.0) · Codes allemands : german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Nom ou code
+1054|Rechercher une ville ou un code
+1055|Choisir un pays
+1056|Nom, ISO ou code (p. ex. FL)
+1057|Code {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · plaques : {country}
+1060|{codes} · pas de plaques pour voitures
+1061|{codes} · en préparation
+1062|{codes} · mêmes plaques : {country}
+1063|Favori : {country}
+1064|Favoris
+1065|Utilisés récemment
+1066|{count, plural, one {# résultat} many {# de résultats} other {# résultats}}
+1067|Tous les pays A–Z
+1068|Tous
+1069|Europe
+1070|Asie
+1071|Afrique
+1072|Amérique du Nord
+1073|Amérique du Sud
+1074|Océanie
+1075|Albanie
+1076|Autriche
+1077|Bosnie-Herzégovine
+1078|Belgique
+1079|Suisse
+1080|République tchèque
+1081|Allemagne
+1082|Espagne
+1083|France
+1084|Royaume-Uni
+1085|Grèce
+1086|Croatie
+1087|Italie
+1088|Liechtenstein
+1089|Macédoine du Nord
+1090|Pays-Bas
+1091|Pologne
+1092|Serbie
+1093|Turquie
+1094|Kosovo
+1095|Plaque
+1096|District
+1097|Type
+1098|Chiffres et lettres
+1099|Canton
+1100|Numéro
+1101|Kraj
+1102|Premier chiffre
+1103|Reste
+1104|Code de la ville
+1105|Lettres
+1106|Chiffres
+1107|Matrícula
+1108|Département
+1109|Code de zone
+1110|Repère d’âge
+1111|Lettres aléatoires
+1112|Ville
+1113|Chiffres et lettres
+1114|Préfixe
+1115|Région
+1116|Kenteken
+1117|District
+1118|Série
+1119|Localité
+1120|Province
+1121|Lettres et chiffres
+1122|Plaque standard
+1123|Plaque personnalisée
+1124|Argovie
+1125|Appenzell Rhodes-Intérieures
+1126|Appenzell Rhodes-Extérieures
+1127|Berne
+1128|Bâle-Campagne
+1129|Bâle-Ville
+1130|Fribourg
+1131|Genève
+1132|Glaris
+1133|Grisons
+1134|Jura
+1135|Lucerne
+1136|Neuchâtel
+1137|Nidwald
+1138|Obwald
+1139|Saint-Gall
+1140|Schaffhouse
+1141|Soleure
+1142|Schwytz
+1143|Thurgovie
+1144|Tessin
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zoug
+1149|Zurich
+1150|{code} District {name}
+1151|{code} Varsovie ({name})
+1152|Varsovie-Ouest
+1153|Łódź-Est
+1154|{name} (ville)
+1155|{name} (district)
+1156|Format arrière
+1157|Format avant
+1158|Une ligne {size}
+1159|Deux lignes {size}
+1160|Format long {size}
+1161|Format haut {size}
+1162|Long {size}
+1163|Rectangulaire {size}
+1164|{size} avec bande UK
+1165|{size} sur deux lignes
+1166|Dans ce pays ou cet État, il n’y a pas de plaque avant.
+1167|Pas de plaque avant
+1168|Pas de plaque
+1169|Ta plaque actuelle
+1170|Déjà prise
+1171|Hors ligne : la disponibilité de la plaque sera vérifiée à l’enregistrement.
+1172|Cette plaque est déjà prise.
+1173|Cette plaque est disponible.
+1174|Impossible de charger la plaque pour le moment. Vérifie ta connexion.
+1175|Maximum {max, plural, one {# caractère} many {# de caractères} other {# caractères}}, il y en a {n} pour l’instant.
+1176|Cette suite de caractères n’est pas autorisée.
+1177|{field} : n’existe pas.
+1178|{field} : à choisir.
+1179|{field} : à remplir.
+1180|{field}, formats autorisés : {list}.
+1181|{field} : cette combinaison n’est pas attribuée.
+1182|{field} : pas attribué.
+1183|{field} : exactement {count, plural, one {# chiffre} many {# de chiffres} other {# chiffres}}.
+1184|{field} : exactement {count, plural, one {# caractère} many {# de caractères} other {# caractères}}.
+1185|{field} : {min} à {max, plural, one {# chiffre} many {# de chiffres} other {# chiffres}}.
+1186|{field} : {min} à {max, plural, one {# caractère} many {# de caractères} other {# caractères}}.
+1187|{field} : chiffres uniquement.
+1188|{field} : pas de 0 au début.
+1189|{field} : à partir de {value}.
+1190|{field} : {value} au maximum.
+1191|{field} : « {char} » n’est pas autorisé.
+1192|Capitale de Land : 4 à 6 caractères.
+1193|District : 3 à 5 caractères.
+1194|Plaque personnalisée : d’abord des lettres, puis des chiffres (p. ex. ABC 1).
+1195|Plaque standard : d’abord des chiffres (sans 0 au début), puis des lettres (p. ex. 123 AB).
+1196|Repère d’âge : 02–26 ou 51–76.
+1197|Deux lettres, trois chiffres, deux lettres, p. ex. AB 123 CD (sans O, Q, V, W, X, Y ; pas de Z au début).
+1198|Format A12-B-345 avec les lettres A, E, O, J, K, M, T.
+1199|Format 1-ABC-123 : un chiffre de 1 à 9, trois lettres, trois chiffres.
+1200|Après la lettre du kraj : un chiffre, puis quatre chiffres (p. ex. 1A2 3456).
+1201|Quatre chiffres et trois consonnes, p. ex. 1234 BCD (pas de voyelles, pas de Q, pas de Ñ).
+1202|Format AA-123-AA (sans I, O, U ; pas de SS, pas de WW au début).
+1203|Trois lettres (A B E Z H I K M N O P T Y X), un tiret, quatre chiffres.
+1204|Trois ou quatre chiffres, un tiret, une ou deux lettres, p. ex. 123-AB.
+1205|Deux lettres, trois chiffres, deux lettres, p. ex. GH 123AB (sans I, O, Q, U).
+1206|Quatre chiffres et deux lettres, p. ex. 1234 AB (sans Q, W, X, Y).
+1207|Kenteken : numéro de série selon un modèle RDW, p. ex. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|La série ne correspond pas au code du district (2 lettres : 12345, 1234A, 123AC ; 3 lettres : A123, 12AC).
+1209|Trois ou quatre chiffres, un tiret, deux lettres, p. ex. 123-AB.
+1210|Après la province : 1 lettre + 4–5 chiffres, 2 lettres + 3–4 chiffres ou 3 lettres + 2–3 chiffres.
+1211|Trois chiffres (101–999) et deux lettres A–Q, p. ex. 234-AB.
+1212|520 × 112 selon la DPSHTRR. Pas de code régional. Lettres sans O, Q, V, X, Y, W ; Z au début seulement pour les véhicules de l’État.
+1213|520 × 120 ou 300 × 200, hauteur des caractères 67 mm, bandes rouge-blanc-rouge au bord (hauteur de 8 mm estimée). Blason du Land très simplifié, avec le nom du Land. Police : D-DIN comme approximation. Codes des administrations (BH, BP, FV, JW, gouvernements des Länder) non sélectionnables. Code B = Bregenz (la source attribue aussi B au gouvernement du Burgenland).
+1214|520 × 110, sans bande de pays, sans lien avec un lieu. Uniquement les lettres identiques en alphabet latin et cyrillique : A E O J K M T.
+1215|520 × 110, caractères et bord rouge rubis (RAL 3003). Format : un chiffre-trois lettres-trois chiffres.
+1216|Dimensions : avant 300 × 80, arrière 500 × 110 ou 300 × 160 (Wikipédia/OAC). Police : D-DIN comme approximation de la police des plaques suisses. 6 chiffres au maximum ; les maximums par canton ne sont pas tous documentés. Bord et hauteurs des caractères déduits d’images de référence.
+1217|520 × 110. Deuxième caractère = lettre du kraj, puis un chiffre ou une lettre, une espace, quatre chiffres.
+1218|FE-Mittelschrift (GL-Nummernschild, libre) ; si la combinaison est trop longue, police étroite Engschrift comme dans la FZV. Vignettes dessinées de façon simplifiée. Bande euro de 44 mm sur la hauteur intérieure (la source indique 45 × 88 mm, représentation d’après des photos de référence).
+1219|500 × 110, numéro national : quatre chiffres et trois consonnes (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, numéro national (sans lien avec un lieu). Bande de droite : numéro de département au choix. Lettres sans I, O, U ; SS et WW non attribués.
+1221|Blanche à l’avant, jaune à l’arrière, hauteur des caractères 79 mm, écart entre les groupes 33 mm. La police obligatoire (Charles Wright 2001) n’est pas libre : D-DIN Bold comme approximation. Code de zone : première lettre selon les zones de la DVLA (sans I, Q, Z), deuxième sans I, Q, Z (toutes les combinaisons ne sont pas réellement attribuées). Le format d’Irlande du Nord reste à faire.
+1222|520 × 110. Uniquement Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (d’aspect identique à A B E Z H I K M N O P T Y X).
+1223|520 × 110. Armoiries croates entre le code de la ville et les chiffres. Q, W, X, Y ne sont pas utilisés.
+1224|Arrière 520 × 110, avant 360 × 110. La bande de droite (année/province) est facultative. Lettres sans I, O, Q, U.
+1225|Caractères blancs sur fond noir, rayon des coins 1 cm, petites armoiries nationales (coupées or/rouge, bordées de noir) entre FL et le numéro. Police comme en Suisse : D-DIN comme approximation. Jusqu’à 5 chiffres.
+1226|520 × 110, filet de bordure avec un rayon de coin de 12. Bande rouge : code régional et les deux lettres finales en cyrillique. Lettres sans Q, W, X, Y.
+1227|La police kenteken n’est pas libre : D-DIN Bold comme approximation. Répartition des lignes sur la plaque 340 × 210 non documentée (hypothèse : groupes 1–2 en haut, groupe 3 en bas).
+1228|520 × 110. Codes de district à deux lettres : 5 chiffres, 4 chiffres + lettre ou 3 chiffres + 2 lettres ; à trois lettres : lettre + 3 chiffres ou 2 chiffres + 2 lettres. Pas de Q ; B, D, I, O, Z absents de la série.
+1229|520 × 110 (infobox ; dans le texte 520,5 × 112,9). Entre le code de la localité et les chiffres, la croix serbe dans un écu, avec le code en cyrillique dessous. Depuis 2017, plus de Ć Č Š Ž Đ W Y dans la série.
+1230|520 × 110, bande TR bleue sans étoiles de l’UE. Police non précisée : D-DIN Bold comme approximation. Lettres sans Ç Ğ İ Ö Ş Ü Q W X ; 6 caractères au maximum après le code de la province.
+1231|520 × 110, blanc réfléchissant, bord noir 4 mm, caractères noirs. Code régional, armoiries, trois chiffres (à partir de 101), un tiret, deux lettres A–Q.
+1232|Rivaux
+1233|Gagne de la réputation dans tes courses normales et remplis le défi du prochain rival : il viendra alors t’affronter. Pour ce duel, tu conduis une voiture de prêt d’origine.
+1234|N° {place}
+1235|« {text} »
+1236|Ta voiture de prêt
+1237|K.O.
+1238|Ta réputation
+1239|prochain rival : {n}
+1240|{count, plural, one {{n} pièce} many {{n} de pièces} other {{n} pièces}}
+1241|{n} XP du pass
+1242|{n} réputation
+1243|Titre « {title} »
+1244|Peinture + sticker
+1245|Revanche
+1246|Revanche · récompense prête
+1247|Défier
+1248|Distance
+1249|Verrouillé. Remplis ces deux conditions :
+1250|Réputation {n} / {goal}
+1251|Lance-toi : ce rival apparaîtra dans ta prochaine course.
+1252|Défi · Rival n° {place}
+1253|Revanche · Rival n° {place}
+1254|Course gagnée · Rival n° {place}
+1255|Course perdue · Rival n° {place}
+1256|Crash, course perdue · Rival n° {place}
+1257|Stop de la police, course perdue · Rival n° {place}
+1258|VS
+1259|Ta voiture de prêt : <b>{car}</b><br><span>{specs}</span>
+1260|{ps} ch · 0–100 en {time} s · {speed} km/h · d’origine, sans tuning
+1261|Distance : <b>{distance}</b>
+1262|Distance : <b>{distance}</b> · un peu plus dur que la première fois
+1263|C’est parti
+1264|Chargement voiture…
+1265|Revanche gagnée. Tu as déjà la récompense de la semaine.
+1266|Peinture « {paint} » ({car})
+1267|Nouveau : titre « {title} » · {paints} · sticker « {sticker} »
+1268|Nouveau : titre « {title} » · {paints} · sticker « {sticker} » · <b>{special}</b> dans ton garage
+1269|Prochain rival · N° {place}
+1270|{ruf} réputation + {task}
+1271|Tu as battu les 10 rivaux. Le numéro 1, c’est toi.
+1272|À {n} s près !
+1273|Rejouer
+1274|Réputation : +{n} (total {total})
+1275|Rival {name} : {task}
+1276|Un rival t’attend. En route !
+1277|{name} : crash !
+1278|La police vous poursuit tous deux !
+1279|Phase 1 : trafic dense
+1280|Phase 2 : police
+1281|Phase 3 : orage
+1282|RIVAL REPÉRÉ
+1283|VICTOIRE
+1284|{n} / {goal, plural, one {# course terminée en mode Classique} many {# de courses terminées en mode Classique} other {# courses terminées en mode Classique}}
+1285|{goal, plural, one {# course terminée en mode Classique} many {# de courses terminées en mode Classique} other {# courses terminées en mode Classique}}
+1286|{n} / {goal} km sur la bande d’arrêt d’urgence
+1287|{goal} km sur la bande d’arrêt d’urgence
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Chauffard esquivé
+1291|{goal}× Chauffard esquivé
+1292|{n} / {goal} × Aspiration
+1293|{goal}× Aspiration
+1294|{n} / {goal} × Double déboîtement
+1295|{goal}× Double déboîtement
+1296|{n} / {goal} × Police semée
+1297|{goal}× Police semée
+1298|{n} / {goal} × À un cheveu
+1299|{goal}× À un cheveu
+1300|{n} / {goal} × Contrôle repris

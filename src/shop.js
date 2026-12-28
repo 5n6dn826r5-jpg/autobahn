@@ -2,13 +2,14 @@
 // Preise und Mengen: shop/katalog.json (zentral) → Server-Katalog. Hier nur Anzeige und Ablauf.
 // Sicherheit: Der Server prüft jeden Kauf beim Zahlungsanbieter und bucht Ausgaben in einer Transaktion.
 // Münzen und Pass-XP kommen als Gutschriften mit fester ID; jede wird genau einmal in den Spielstand übernommen.
-import { SHOP_FALLBACK } from './shop-katalog.js?v=20261226051401';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261226051401';
-import * as acc from './account.js?v=20261226051401';
-import { passOf, seasonInfo, levelOf } from './pass.js?v=20261226051401';
-import { PASS } from './pass-config.js?v=20261226051401';
-import { writeSave } from './save.js?v=20261226051401';
-import { earn } from './coins.js?v=20261226051401';
+import { SHOP_FALLBACK } from './shop-katalog.js?v=20261228050039';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261228050039';
+import * as acc from './account.js?v=20261228050039';
+import { passOf, seasonInfo, levelOf } from './pass.js?v=20261228050039';
+import { PASS } from './pass-config.js?v=20261228050039';
+import { writeSave } from './save.js?v=20261228050039';
+import { earn } from './coins.js?v=20261228050039';
+import { geld } from './i18n.js?v=20261228050039';
 
 const ua = navigator.userAgent;
 /** In einer Store-App (Capacitor-Hülle)? Dann nie auf die Website oder Webpreise verweisen. */
@@ -236,7 +237,8 @@ export function priceOf(item) {
   if (PLATFORM === 'web') return { text: euro(item.web_price_cents), value: item.web_price_cents / 100 };
   return storePrices[productId(item)] || null;
 }
-export const euro = (c) => `${(c / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+/** Cent-Betrag in der Schreibweise der Sprache. Die Währung steht im Katalog und hängt nie von der Sprache ab. */
+export const euro = (c) => geld(c / 100, cat.currency || SHOP_FALLBACK.currency);
 /** Paket mit dem niedrigsten tatsächlichen Preis pro Diamant (nur wenn alle Preise bekannt sind) */
 export function bestValue() {
   const packs = cat.items.filter((i) => i.kind === 'diamonds');

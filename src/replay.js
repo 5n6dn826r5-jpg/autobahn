@@ -2,8 +2,9 @@
 // Getrennt vom Geisterfahrer-Modus (ghost.js). Ein Geist ist nur mit derselben Konfiguration (ttKey: Welt, Strecken-,
 // Fahrzeug-, Verkehrs- und Regelversion) und demselben Seed kompatibel. Er hat keine Kollision und beeinflusst nichts.
 import * as THREE from 'three';
-import { TT, ttKey, ttSeed, fmtDelta } from './timetrial.js?v=20261226051401';
-import { disposeCar } from './cars.js?v=20261226051401';
+import { TT, ttKey, ttSeed, deltaBild } from './timetrial.js?v=20261228050039';
+import { t, sprache } from './i18n.js?v=20261228050039';
+import { disposeCar } from './cars.js?v=20261228050039';
 
 export const REPLAY = { v: 1, hz: 20, maxSamples: 90 * 20 + 2, maxStep: 6, maxX: 12, maxChars: 60000, maxBytes: 4 + 4096 + (90 * 20 + 2) * 6 };
 /** Bedingungen der Fahrt als einzelne Felder (zusätzlich zum Schlüssel; Wetter, Verkehr und Start folgen aus Seed und Version); ältere Aufzeichnungen ohne diese Angaben bleiben gültig */
@@ -102,30 +103,31 @@ export async function decodeRec(str) {
 
 /** Prüfung: passt die Aufzeichnung zu dieser Strecke und ist sie fahrbar? Gibt einen Fehlertext oder null zurück.
  *  serverMs: vom Server bestätigte Bestzeit (ms), falls bekannt */
-export function validateRec(rec, world, serverMs = null) {
-  if (!rec || typeof rec !== 'object' || rec.v !== REPLAY.v || rec.hz !== REPLAY.hz) return 'Anderes Aufzeichnungsformat.';
-  if (rec.key !== ttKey(world) || rec.seed !== ttSeed(world)) return 'Gehört zu einer anderen Strecke oder Regelversion.';
+export function validateRec(rec, world, serverMs = null) { const f = pruefe(rec, world, serverMs); return f === null ? null : f || '–'; }      // auch ohne Sprachpaket nie leer: ein leerer Text hieße „gültig“
+function pruefe(rec, world, serverMs) {
+  if (!rec || typeof rec !== 'object' || rec.v !== REPLAY.v || rec.hz !== REPLAY.hz) return t('ghost.error.format');
+  if (rec.key !== ttKey(world) || rec.seed !== ttSeed(world)) return t('ghost.error.otherTrack');
   if (rec.meta !== undefined) {
     const soll = umstand(world), ist = rec.meta && typeof rec.meta === 'object' ? rec.meta : {};
-    if (Object.keys(soll).some((k) => ist[k] !== soll[k])) return 'Gehört zu einer anderen Strecke oder Regelversion.';
+    if (Object.keys(soll).some((k) => ist[k] !== soll[k])) return t('ghost.error.otherTrack');
   }
-  if (![rec.d, rec.x, rec.yaw].every(Array.isArray)) return 'Aufzeichnung unvollständig.';
+  if (![rec.d, rec.x, rec.yaw].every(Array.isArray)) return t('ghost.error.incomplete');
   const n = rec.d.length;
-  if (n < 20 || n > REPLAY.maxSamples || rec.x.length !== n || rec.yaw.length !== n) return 'Aufzeichnung unvollständig.';
-  if (!(Number.isFinite(rec.time) && rec.time > 20 && rec.time <= TT.startS + TT.gates * TT.bonusS)) return 'Unmögliche Zeit.';
-  if (Math.abs((n - 1) / rec.hz - rec.time) > 0.12) return 'Zeit passt nicht zur Aufzeichnung.';
-  if (Number.isFinite(serverMs) && Math.abs(serverMs / 1000 - rec.time) > 0.01) return 'Zeit passt nicht zur gemeldeten Bestzeit.';
-  if (!Array.isArray(rec.splits) || rec.splits.length !== TT.gates + 1 || !rec.splits.every(Number.isFinite) || Math.abs(rec.splits[TT.gates] - rec.time) > 0.01) return 'Zwischenzeiten fehlen.';
+  if (n < 20 || n > REPLAY.maxSamples || rec.x.length !== n || rec.yaw.length !== n) return t('ghost.error.incomplete');
+  if (!(Number.isFinite(rec.time) && rec.time > 20 && rec.time <= TT.startS + TT.gates * TT.bonusS)) return t('ghost.error.impossibleTime');
+  if (Math.abs((n - 1) / rec.hz - rec.time) > 0.12) return t('ghost.error.timeMismatch');
+  if (Number.isFinite(serverMs) && Math.abs(serverMs / 1000 - rec.time) > 0.01) return t('ghost.error.serverMismatch');
+  if (!Array.isArray(rec.splits) || rec.splits.length !== TT.gates + 1 || !rec.splits.every(Number.isFinite) || Math.abs(rec.splits[TT.gates] - rec.time) > 0.01) return t('ghost.error.splitsMissing');
   for (let i = 0; i < n; i++) {
     const dd = i ? rec.d[i] - rec.d[i - 1] : 0;
-    if (!Number.isFinite(rec.d[i]) || dd < -0.02 || dd > REPLAY.maxStep * (20 / rec.hz) || !(Math.abs(rec.x[i]) <= REPLAY.maxX) || !Number.isFinite(rec.yaw[i])) return 'Aufzeichnung nicht plausibel.';
+    if (!Number.isFinite(rec.d[i]) || dd < -0.02 || dd > REPLAY.maxStep * (20 / rec.hz) || !(Math.abs(rec.x[i]) <= REPLAY.maxX) || !Number.isFinite(rec.yaw[i])) return t('ghost.error.implausible');
   }
-  if (rec.d[n - 1] < TT.lengthM - 8) return 'Die Fahrt endet vor dem Ziel.';
+  if (rec.d[n - 1] < TT.lengthM - 8) return t('ghost.error.endsEarly');
   for (let k = 0; k <= TT.gates; k++) {   // Zwischenzeiten müssen zur Strecke passen
     // Uhr: jedes Tor muss vor Ablauf erreicht sein, die Zeiten steigen
-    if (rec.splits[k] > TT.startS + k * TT.bonusS + 0.01 || !(rec.splits[k] > (k ? rec.splits[k - 1] : 0))) return 'Zwischenzeiten passen nicht zur Uhr.';
-    const t = timeAt(rec, (k + 1) * TT.gateEvery);
-    if (t === null || Math.abs(t - rec.splits[k]) > 0.12) return 'Zwischenzeiten passen nicht zur Fahrt.';
+    if (rec.splits[k] > TT.startS + k * TT.bonusS + 0.01 || !(rec.splits[k] > (k ? rec.splits[k - 1] : 0))) return t('ghost.error.splitsClock');
+    const zeit = timeAt(rec, (k + 1) * TT.gateEvery);
+    if (zeit === null || Math.abs(zeit - rec.splits[k]) > 0.12) return t('ghost.error.splitsRun');
   }
   return null;
 }
@@ -213,10 +215,19 @@ export class ReplayGhost {
     this.delta = tg === null ? null : t - tg;     // > 0: hinter dem Geist (an derselben Stelle der Strecke)
     return this.delta;
   }
+  /** wird in jedem Bild gelesen: neuer Text nur bei neuem Hundertstel, Zustand oder neuer Sprache. friend === false (setzt main.js): der Geist ist die eigene Bestzeit */
   label() {
-    if (this.delta === null) return `${this.name} im Ziel`;
-    const dd = this.delta;
-    return Math.abs(dd) < 0.005 ? `gleichauf mit ${this.name}` : `${fmtDelta(dd)} ${dd > 0 ? 'hinter' : 'vor'} ${this.name}`;
+    const dd = this.delta, eigen = this.friend === false, name = this.name;
+    const lage = dd === null ? 'ziel' : Math.abs(dd) < 0.005 ? 'gleich' : dd > 0 ? 'hinter' : 'vor';
+    const id = `${sprache()} ${eigen} ${lage} ${lage === 'hinter' || lage === 'vor' ? Math.round(dd * 100) : ''}`;
+    if (id === this.textId) return this.text;
+    const delta = () => deltaBild(dd);
+    this.textId = id;
+    this.text = lage === 'ziel' ? (eigen ? t('ghost.label.finishedOwn') : t('ghost.label.finished', { name }))
+      : lage === 'gleich' ? (eigen ? t('ghost.label.levelOwn') : t('ghost.label.level', { name }))
+        : lage === 'hinter' ? (eigen ? t('ghost.label.behindOwn', { delta }) : t('ghost.label.behind', { delta, name }))
+          : (eigen ? t('ghost.label.aheadOwn', { delta }) : t('ghost.label.ahead', { delta, name }));
+    return this.text;
   }
   dispose() {
     this.scene.remove(this.car.group);

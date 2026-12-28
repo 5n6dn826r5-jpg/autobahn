@@ -1,0 +1,260 @@
+1040|The wheels spin briefly when you set off, with smoke in your smoke color.
+1041|A burst of fire from the tailpipes when nitro kicks in and when it ends. Tuning → Looks → Extras → Exhaust.
+1042|Three bangs with flames and sparks when nitro ends. Tuning → Looks → Extras → Exhaust.
+1043|New horn for the horn button while driving. Tuning → Looks → Extras → Horn.
+1044|Pass paint for all your cars, free. Tuning → Looks → Paint → Pass paints.
+1045|License plate preview
+1046|Rear
+1047|Front
+1048|Random
+1049|Reset
+1050|Apply
+1051|Fonts: GL-Nummernschild (free), D-DIN (OFL) · Flags: flag-icons (MIT) · Swiss cantonal coats of arms: ch-canton-symbols (CC BY-SA 4.0) · German city codes: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Name or code
+1054|Search for city or code
+1055|Choose country
+1056|Name, ISO, or code (e.g. FL)
+1057|Code {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · license plates from {country}
+1060|{codes} · no car license plates
+1061|{codes} · in progress
+1062|{codes} · same as {country}
+1063|Favorite: {country}
+1064|Favorites
+1065|Recently used
+1066|{count, plural, one {# result} other {# results}}
+1067|All countries A–Z
+1068|All
+1069|Europe
+1070|Asia
+1071|Africa
+1072|North America
+1073|South America
+1074|Oceania
+1075|Albania
+1076|Austria
+1077|Bosnia and Herzegovina
+1078|Belgium
+1079|Switzerland
+1080|Czech Republic
+1081|Germany
+1082|Spain
+1083|France
+1084|United Kingdom
+1085|Greece
+1086|Croatia
+1087|Italy
+1088|Liechtenstein
+1089|North Macedonia
+1090|Netherlands
+1091|Poland
+1092|Serbia
+1093|Türkiye
+1094|Kosovo
+1095|License plate
+1096|District
+1097|Type
+1098|Numbers and letters
+1099|Canton
+1100|Number
+1101|Kraj
+1102|First digit
+1103|Remaining characters
+1104|City code
+1105|Letters
+1106|Numbers
+1107|Matrícula
+1108|Département
+1109|Area code
+1110|Age identifier
+1111|Random letters
+1112|City
+1113|Digits and letters
+1114|Prefix
+1115|Region
+1116|Kenteken
+1117|County
+1118|Series
+1119|Place
+1120|Province
+1121|Letters and numbers
+1122|Standard plate
+1123|Custom plate
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Geneva
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Lucerne
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zurich
+1150|{code} {name} County
+1151|{code} Warsaw ({name})
+1152|Warsaw West
+1153|Łódź East
+1154|{name} (city)
+1155|{name} (district)
+1156|Rear format
+1157|Front format
+1158|One line {size}
+1159|Two lines {size}
+1160|Long format {size}
+1161|Tall format {size}
+1162|Long {size}
+1163|Rectangular {size}
+1164|{size} with UK band
+1165|{size} two lines
+1166|This country or state doesn’t use front license plates.
+1167|No front license plate
+1168|No license plate
+1169|Your current plate
+1170|Already taken
+1171|Offline: whether the license plate is available will be checked when you save.
+1172|Someone already has this license plate.
+1173|This license plate is available.
+1174|The license plate can’t be loaded right now. Check your connection.
+1175|No more than {max, plural, one {# character} other {# characters}}. You have {n} right now.
+1176|This combination of characters isn’t allowed.
+1177|{field}: doesn’t exist.
+1178|{field}: please choose.
+1179|{field}: please fill in.
+1180|{field}: allowed formats are {list}.
+1181|{field}: this combination isn’t issued.
+1182|{field}: not issued.
+1183|{field}: exactly {count, plural, one {# digit} other {# digits}}.
+1184|{field}: exactly {count, plural, one {# character} other {# characters}}.
+1185|{field}: {min} to {max, plural, one {# digit} other {# digits}}.
+1186|{field}: {min} to {max, plural, one {# character} other {# characters}}.
+1187|{field}: digits only.
+1188|{field}: no 0 at the start.
+1189|{field}: {value} or higher.
+1190|{field}: {value} or lower.
+1191|{field}: “{char}” isn’t allowed.
+1192|State capital: 4 to 6 characters.
+1193|District: 3 to 5 characters.
+1194|Custom plate: letters first, then digits (e.g. ABC 1).
+1195|Standard plate: digits first (no 0 at the start), then letters (e.g. 123 AB).
+1196|Age identifier: 02–26 or 51–76.
+1197|Two letters, three digits, two letters, e.g. AB 123 CD (no O, Q, V, W, X, Y; not starting with Z).
+1198|Format A12-B-345 with the letters A, E, O, J, K, M, T.
+1199|Format 1-ABC-123: a digit from 1–9, three letters, three digits.
+1200|After the kraj letter: one digit, then four digits (e.g. 1A2 3456).
+1201|Four digits and three consonants, e.g. 1234 BCD (no vowels, no Q, no Ñ).
+1202|Format AA-123-AA (no I, O, U; no SS, no WW at the start).
+1203|Three letters (A B E Z H I K M N O P T Y X), hyphen, four digits.
+1204|Three or four digits, hyphen, one or two letters, e.g. 123-AB.
+1205|Two letters, three digits, two letters, e.g. GH 123AB (no I, O, Q, U).
+1206|Four digits and two letters, e.g. 1234 AB (no Q, W, X, Y).
+1207|Kenteken: serial number in an RDW pattern, e.g. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Series doesn’t match the county code (2 letters: 12345, 1234A, 123AC; 3 letters: A123, 12AC).
+1209|Three or four digits, hyphen, two letters, e.g. 123-AB.
+1210|After the province: 1 letter + 4–5 digits, 2 letters + 3–4 digits, or 3 letters + 2–3 digits.
+1211|Three digits (101–999) and two letters A–Q, e.g. 234-AB.
+1212|520 × 112 according to DPSHTRR. No regional code. Letters without O, Q, V, X, Y, W; Z at the start only for government vehicles.
+1213|520 × 120 or 300 × 200, character height 67 mm, red-white-red edge stripes (stripe height of 8 mm is an estimate). State coat of arms heavily simplified, with the state name. Font: D-DIN as an approximation. Codes for authorities (BH, BP, FV, JW, state governments) can’t be selected. Code B = Bregenz (the source also lists B for the Burgenland state government).
+1214|520 × 110, no country band, no link to a place. Only letters that look the same in Latin and Cyrillic: A E O J K M T.
+1215|520 × 110, characters and border in ruby red (RAL 3003). Format: digit-three letters-three digits.
+1216|Front 300 × 80, rear 500 × 110 or 300 × 160 (Wikipedia/VTS). Font: D-DIN as an approximation of the Swiss license plate font. No more than 6 digits; maximum numbers for each canton aren’t individually sourced. Border and character heights derived from reference images.
+1217|520 × 110. Second character = kraj letter, then a digit or letter, a space, four digits.
+1218|FE-Mittelschrift (GL-Nummernschild, free); if the combination is too long, the narrow Engschrift as set out in the FZV. Stickers drawn in simplified form. Euro band 44 mm across the inner height (the source says 45 × 88 mm; shown here based on reference photos).
+1219|500 × 110, nationwide number: four digits and three consonants (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, nationwide number (not tied to a place). Right band: département number can be chosen freely. Letters without I, O, U; SS and WW aren’t issued.
+1221|White at the front, yellow at the rear, character height 79 mm, group spacing 33 mm. The mandatory font (Charles Wright 2001) isn’t free: D-DIN Bold as an approximation. Area code: first letter by DVLA area (no I, Q, Z), second without I, Q, Z (not every combination is actually issued). Northern Ireland format still to come.
+1222|520 × 110. Only Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (which look the same as A B E Z H I K M N O P T Y X).
+1223|520 × 110. Croatian coat of arms between the city code and the digits. Q, W, X, Y aren’t used.
+1224|Rear 520 × 110, front 360 × 110. The right band (year/province) is optional. Letters without I, O, Q, U.
+1225|White characters on black, corner radius 1 cm, small national coat of arms (split gold/red, outlined in black) between FL and the number. Font as in Switzerland: D-DIN as an approximation. Up to 5 digits.
+1226|520 × 110, border line with a corner radius of 12. Red band: regional code and the two final letters in Cyrillic. Letters without Q, W, X, Y.
+1227|The kenteken font isn’t free: D-DIN Bold as an approximation. The line layout on the 340 × 210 plate isn’t sourced (assumed: groups 1–2 on top, group 3 below).
+1228|520 × 110. Two-letter county codes: 5 digits, 4 digits + letter, or 3 digits + 2 letters; three-letter codes: letter + 3 digits or 2 digits + 2 letters. No Q; B, D, I, O, Z aren’t used in the series.
+1229|520 × 110 (infobox; 520.5 × 112.9 in the text). Between the place code and the digits, the Serbian cross on a shield, with the place code in Cyrillic below it. Since 2017, no Ć Č Š Ž Đ W Y in the series.
+1230|520 × 110, blue TR band without EU stars. Font not specified: D-DIN Bold as an approximation. Letters without Ç Ğ İ Ö Ş Ü Q W X; no more than 6 characters after the province code.
+1231|520 × 110, reflective white, black border 4 mm, black characters. Regional code, coat of arms, three digits (from 101), hyphen, two letters A–Q.
+1232|Rivals
+1233|Earn reputation in normal runs and complete the next rival’s task, then they’ll challenge you. In the race, you drive a stock loaner car.
+1234|Place {place}
+1235|“{text}”
+1236|Your loaner car
+1237|DEFEATED
+1238|Your reputation
+1239|next rival at {n}
+1240|{count, plural, one {{n} coin} other {{n} coins}}
+1241|{n} pass XP
+1242|{n} reputation
+1243|“{title}” title
+1244|Paint + sticker
+1245|Rematch
+1246|Rematch · reward ready
+1247|Challenge
+1248|Distance
+1249|Still locked. Complete both:
+1250|Reputation {n} / {goal}
+1251|Start driving. They’ll show up in your next run.
+1252|Challenge · Place {place}
+1253|Rematch · Place {place}
+1254|Race won vs. place {place}
+1255|Race lost vs. place {place}
+1256|Crash – race lost vs. place {place}
+1257|Pulled over – race lost vs. place {place}
+1258|VS
+1259|Your loaner car: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} hp · 0–100 in {time} s · {speed} km/h · stock, no tuning
+1261|Distance: <b>{distance}</b>
+1262|Distance: <b>{distance}</b> · slightly tougher than the first time
+1263|Let’s go
+1264|Loading loaner car…
+1265|Rematch won. You already have this week’s reward.
+1266|“{paint}” paint for your {car}
+1267|New: “{title}” title · {paints} · “{sticker}” sticker
+1268|New: “{title}” title · {paints} · “{sticker}” sticker · <b>{special}</b> in your garage
+1269|Next rival · Place {place}
+1270|{ruf} reputation + {task}
+1271|You’ve beaten all 10 rivals. You’re number 1 now.
+1272|Only {n} s short!
+1273|Race again
+1274|Reputation: +{n} (total {total})
+1275|Rival {name}: {task}
+1276|A rival is waiting for you. Start driving!
+1277|{name} crashed!
+1278|The police are after both of you!
+1279|Phase 1: Heavy traffic
+1280|Phase 2: Police
+1281|Phase 3: Storm
+1282|RIVAL SPOTTED
+1283|VICTORY
+1284|{n} / {goal, plural, one {# run finished in Classic mode} other {# runs finished in Classic mode}}
+1285|{goal, plural, one {# run finished in Classic mode} other {# runs finished in Classic mode}}
+1286|{n} / {goal} km on the hard shoulder
+1287|{goal} km on the hard shoulder
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Tailgater dodged
+1291|{goal}× Tailgater dodged
+1292|{n} / {goal} × Slipstream
+1293|{goal}× Slipstream
+1294|{n} / {goal} × Double lane change
+1295|{goal}× Double lane change
+1296|{n} / {goal} × Escaped the police
+1297|{goal}× Escaped the police
+1298|{n} / {goal} × Razor-close
+1299|{goal}× Razor-close

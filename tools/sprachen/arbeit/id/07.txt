@@ -1,0 +1,260 @@
+1562|Premium Pass sedang tidak ada di toko.
+1563|Pembelian belum bisa dikonfirmasi. Akan diperiksa lagi saat game dibuka berikutnya.
+1564|Gagal. Tidak ada yang dipotong.
+1565|Tukar diamond
+1566|Toko web
+1567|Store
+1568|Boost
+1569|Satu stok untuk semua mobil
+1570|Season {no}
+1571|Gratis
+1572|Gratis: {coins, plural, other {# koin}} + {nitro} nitro
+1573|Tonton video · sisa {left}× hari ini
+1574|Jatah hari ini habis – besok lagi
+1575|XP Battle Pass ganda
+1576|Aktif untuk perjalanan berikutnya
+1577|Untuk perjalanan berikutnya · sisa {left}× hari ini
+1578|Roda hoki harian
+1579|Menangkan koin, nitro, atau Boost XP
+1580|Hari ini sudah diputar – besok lagi
+1581|+{coins, plural, other {# koin}} dan {nitro} nitro diterima.
+1582|XP Battle Pass ganda aktif untuk perjalanan berikutnya.
+1583|Video diputar …
+1584|Video tidak tersedia atau dibatalkan – tidak ada hadiah. Coba lagi sebentar lagi.
+1585|Video tidak tersedia atau dibatalkan. Coba lagi sebentar lagi.
+1586|Roda hoki
+1587|Putar 1× sehari – setelah video singkat.
+1588|Hari ini sudah diputar – besok lagi.
+1589|Putar · Video
+1590|Roda berputar …
+1591|Kamu dapat: <b>{prize}</b>
+1592|Kamu dapat: <b>{prize}</b> – aktifkan di Battle Pass bagian Boost.
+1593|Boost XP (3 perjalanan)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Tukar jadi koin
+1597|Sedang tidak ada penawaran tukar.
+1598|Pilih penukaran
+1599|{coins, plural, other {# koin}} seharga {diamonds, plural, other {# diamond}}
+1600|{coins, plural, other {# koin}} seharga {diamonds, plural, other {# diamond}} – diamond kurang
+1601|{percent}% lebih banyak koin per diamond
+1602|Kamu membayar dengan diamond dari saldomu – bukan uang asli, tidak bisa ditukar balik.
+1603|Dibayar dari saldomu. Tidak bisa ditukar balik.
+1604|Tukar {count, plural, other {# diamond}}
+1605|{count, plural, other {# koin}} ditambahkan.
+1606|Kamu dapat
+1607|Biaya
+1608|Saldo kamu
+1609|Sisa diamond
+1610|Koin setelahnya
+1611|Season
+1612|<b>Kamu kurang {count, plural, other {#{open} diamond{close}}}.</b>
+1613|Lihat paket diamond
+1614|Memproses …
+1615|Butuh pratinjau baru
+1616|Pakai {count, plural, other {# diamond}}
+1617|Sedang tidak ada paket diamond.
+1618|Paket
+1619|Paket diamond {name}, {count, plural, other {# diamond}}, {price} – {status}
+1620|Harga tidak tersedia
+1621|Belum tersedia
+1622|Tidak tersedia
+1623|Beli di toko web
+1624|Beli
+1625|Memuat harga …
+1626|Paket {name}
+1627|Paket {name} · {unit} per 100
+1628|Paket {name} · harga satuan terbaik
+1629|Paket {name} · {unit} per 100 · harga satuan terbaik
+1630|Pembelian dengan uang asli di toko web highwayoverdose.com. Setelah itu diamond otomatis muncul di game.
+1631|Pembelian dengan uang asli lewat store kamu. Harga yang tampil di sana yang berlaku.
+1632|Diamond tidak hangus, termasuk saat ganti season. Tidak bisa diuangkan, ditukar balik, atau diperdagangkan antarpemain.
+1633|Paket diamond
+1634|Driver
+1635|Tamu
+1636|Total harga
+1637|Pembelian dengan uang asli
+1638|Pembelian dengan uang asli · {price}
+1639|Pembelian dilakukan di toko web. Masuk di sana dengan akun game yang sama.
+1640|Store menampilkan harga akhir dan meminta konfirmasimu.
+1641|Buka toko web
+1642|Lanjut ke store
+1643|Toko web dibuka. Setelah pembelian, diamond muncul di sini.
+1644|{count, plural, other {# diamond}} ditambahkan.
+1645|Mode uji coba
+1646|Tidak ada uang asli yang dipotong.
+1647|Lewati tier
+1648|Dengan diamond · mulai {n}
+1649|Sedang tidak ada season. Tier tidak bisa dibeli.
+1650|Kamu sudah mencapai tier terakhir.
+1651|Sampai akhir
+1652|{count, plural, other {# tier}}
+1653|Tier {from} ke {to}
+1654|Tier {from} ke {to} · {percent}% lebih murah per tier
+1655|Kamu di tier {level} dari {tiers}. Tier membuka hadiah, yang lalu kamu klaim seperti biasa. Hadiah Premium hanya ada dengan Premium Pass – membeli tier tidak membukanya.
+1656|Hadiah ini jadi bisa diklaim:
+1657|Hadiah ini jadi bisa diklaim (Premium hanya dengan Premium Pass):
+1658|Tier
+1659|Gratis
+1660|Premium
+1661|Tier saat ini
+1662|Tier tujuan
+1663|Progresmu di dalam tier tetap tersimpan. Level driver dan papan peringkat tidak berubah.
+1664|Tier {level} tercapai. Klaim hadiahmu di Battle Pass.
+1665|Premium Pass
+1666|Sudah terbuka
+1667|Season ini
+1668|Buka Premium
+1669|Membuka jalur Premium season ini, termasuk untuk tier yang sudah tercapai. Hanya berlaku untuk season yang sedang berjalan.
+1670|Premium Pass terbuka. Klaim hadiah Premium kamu di Battle Pass.
+1671|Banner “{name}”
+1672|Banner
+1673|Bingkai “{name}”
+1674|Bingkai
+1675|Hadiah
+1676|{coins, plural, other {# koin}} dari toko sudah masuk.
+1677|{tiers, plural, other {# tier Battle Pass}} dari toko sudah masuk.
+1678|{coins, plural, other {# koin}} dan {tiers, plural, other {# tier Battle Pass}} dari toko sudah masuk.
+1679|Pilih tabung
+1680|{count, plural, other {# tabung}}
+1681|+{count, plural, other {# tabung}}
+1682|{count, plural, other {# koin}} per tabung
+1683|{count, plural, other {# tabung}} nitro seharga {price, plural, other {# koin}}, {each, plural, other {# koin}} per tabung
+1684|Hemat {percent}%
+1685|Poin ganda
+1686|Poin {n}×
+1687|Selama nitro aktif, poinmu dihitung dua kali lipat. Tabung berlaku untuk semua mobilmu.
+1688|Selama nitro aktif, poinmu dihitung ×{n}. Tabung berlaku untuk semua mobilmu.
+1689|Beli nitro
+1690|Beli seharga {price}
+1691|+{count, plural, other {# tabung nitro}}
+1692|Tempat tidak cukup
+1693|Stokmu maksimal {max} tabung. Kamu sudah punya {have}. Paket ini tidak muat seluruhnya – karena itu pembelian dikunci.
+1694|Stokmu maksimal {max} tabung. Kamu sudah punya {have}, {free, plural, other {hanya muat # lagi}}. Paket ini tidak muat seluruhnya – karena itu pembelian dikunci.
+1695|Koin kurang
+1696|Biaya: {cost, plural, other {# koin}}. Kamu kurang <b>{missing, plural, other {# koin}}</b>. Kamu bisa menukar diamond jadi koin – tidak ada yang terjadi otomatis.
+1697|Harga
+1698|Saldo
+1699|Setelahnya
+1700|Masih kurang
+1701|Beli
+1702|{action} · {price}
+1703|Gagal dibeli
+1704|Koinmu tidak cukup lagi. Tidak ada yang dipotong.
+1705|Ini sudah jadi milikmu. Tidak ada yang dipotong.
+1706|Data game kamu sedang tidak bisa disimpan. Tidak ada yang dipotong.
+1707|Pembelian sedang tidak bisa dilakukan. Tidak ada yang dipotong.
+1708|Harganya berubah. Tidak ada yang dipotong. Periksa jumlah yang baru.
+1709|Harga baru
+1710|Ada versi baru game dengan harga yang berubah. Tidak ada yang dipotong. Muat ulang gamenya.
+1711|Ada harga baru. Muat ulang gamenya.
+1712|Muat ulang
+1713|Koin: {n}
+1714|Koin: {n}. Tukar jadi koin
+1715|Diamond: {n}
+1716|Diamond: {n}. Beli diamond
+1717|Tabung nitro: {n}
+1718|Tabung nitro: {n}. Beli nitro
+1719|tidak tersedia
+1720|{n} jt
+1721|{n} M
+1722|Game sedang dimuat
+1723|Tips · Geser ke kiri atau kanan untuk pindah jalur.
+1724|Tips · Tetap di belakang mobil sampai indikator biru penuh, lalu pindah jalur: itulah slipstream.
+1725|Tips · Perbaikan jalan diumumkan {distance} sebelumnya. Pindah ke jalur terbuka sejak awal.
+1726|Tips · Di Adu waktu, masing-masing dari empat gate memberi 14 detik.
+1727|Tips · Manuver nyaris kena memberi poin ekstra, kontak menghapus kombomu.
+1728|Geser untuk mulai jalan
+1729|Jeda
+1730|Lanjut jalan
+1731|Akhiri perjalanan
+1732|Kalau diakhiri, perjalanan tetap dihitung: poin, kilometer, dan koin tetap milikmu.
+1733|Suara
+1734|Mesin
+1735|Musik
+1736|Getaran
+1737|Polisi
+1738|Hilang kendali
+1739|Ketuk cepat!
+1740|Kendali pulih
+1741|Bunyikan klakson
+1742|Nyalakan nitro
+1743|Bahu jalan
+1744|Crash
+1745|Versi {version}
+1746|Mesin dan knalpot
+1747|Turbo dan mekanik
+1748|Angin dan jalan
+1749|Nitro dan super boost
+1750|Letupan
+1751|Lalu lintas dan sekitar
+1752|Menu dan notifikasi
+1753|Rival
+1754|Pengenalan
+1755|Tur menu
+1757|Instalasi
+1758|Hadiah
+1759|Kiriman
+1760|Siapkan profil driver
+1763|Item baru terbuka
+1766|Ruang kendali
+1767|Menu
+1768|{time}
+1769|FINIS
+1770|GATE {gate}  +{bonus} DTK
+1771|Sisa waktu
+1772|Gate berikut
+1773|Finis
+1774|{n} M
+1775|{km} / {total} KM
+1776|Gate {gate} / {total}
+1777|Gate {gate}  +{bonus} dtk
+1778|Sektor {time}
+1779|{delta} dari terbaik
+1780|{world} / Adu waktu
+1781|Finis
+1782|Waktu habis
+1783|Crash
+1784|Menyerah
+1785|Terlalu lama di bahu jalan
+1786|Tidak selesai
+1787|{from} – {to} km
+1788|{from} – {to} km · Finis
+1789|Sektor
+1790|Waktu terbaik baru · {delta}
+1791|Waktu terbaik pertama di rute ini
+1792|{delta} dari waktu terbaik {time}
+1793|Waktu terbaik {time}
+1794|Tidak ada gate tercapai
+1795|Mobil pinjaman standar · tanpa nitro, revive, dan ekstra
+1796|Main lagi
+1797|Kirim ke teman sebagai ghost
+1798|{name} sudah finis
+1799|Ghost terbaikmu sudah finis
+1800|sejajar dengan {name}
+1801|sejajar dengan waktu terbaikmu
+1802|{delta} di belakang {name}
+1803|{delta} di belakang rekormu
+1804|{delta} di depan {name}
+1805|{delta} di depan rekormu
+1806|Format rekaman berbeda.
+1807|Milik rute atau versi aturan lain.
+1808|Rekaman tidak lengkap.
+1809|Waktunya mustahil.
+1810|Waktu tidak cocok dengan rekaman.
+1811|Waktu tidak cocok dengan waktu terbaik yang dikirim.
+1812|Waktu antara tidak ada.
+1813|Rekaman tidak masuk akal.
+1814|Perjalanan berakhir sebelum finis.
+1815|Waktu antara tidak cocok dengan jam.
+1816|Waktu antara tidak cocok dengan perjalanan.
+1817|Standar
+1818|Mesin
+1819|Akselerasi dan top speed lebih tinggi
+1820|Suspensi
+1821|Lebih ceper, limbung berkurang, pindah jalur lebih stabil
+1822|Handling
+1823|Setir lebih responsif, grip lebih kuat, pindah jalur lebih cepat
+1824|Nitro
+1825|Boost lebih lama dan lebih kuat
+1826|0–100 km/jam

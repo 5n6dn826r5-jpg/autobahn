@@ -1,9 +1,10 @@
 // HIGHWAY OVERDOSE – Tutorial: Willkommen, spielbare Fahrstunde (Klassik) und Menü-Tour.
-// Alle Texte stehen in tutorial-texte.js. Das Tutorial ändert keine Spielregeln: es setzt nur gezielt Verkehr,
+// Alle Texte stehen im Sprachkatalog (tutorial.…), Stationen und Menü-Tour ordnet tutorial-texte.js zu. Das Tutorial ändert keine Spielregeln: es setzt nur gezielt Verkehr,
 // bremst kurz die Zeit und fängt Crashs ab (Station neu statt Rundenende). Nichts davon wird gewertet.
-import { TUT_TEXT as T } from './tutorial-texte.js?v=20261226051401';
-import { burst, countUp, reduced } from './passfx.js?v=20261226051401';
-import { earn } from './coins.js?v=20261226051401';
+import { t, th, km } from './i18n.js?v=20261228050039';
+import { TUT_TEXT as T } from './tutorial-texte.js?v=20261228050039';
+import { burst, countUp, reduced } from './passfx.js?v=20261228050039';
+import { earn } from './coins.js?v=20261228050039';
 
 export const TUT_REWARD = { cr: 2500, nitro: 5 };
 const CAP = 150;                       // Tempo im Tutorial (km/h)
@@ -20,7 +21,6 @@ const ORDER = [
   ['polizei', 'polizei'], ['events', 'events'], ['crash', 'ende'],
 ];
 const N = ORDER.length;
-const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
 const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -182,11 +182,11 @@ export function createTutorial(G) {
     if (root && root.isConnected) return;
     root = h(`<div id="tut" data-ui aria-live="polite">
       <div class="tt-card" role="status">
-        <div class="tt-top"><span class="tt-st"></span><span class="tt-bar"><i></i></span><button class="tt-skip" type="button">${esc(T.bar.skip)}</button></div>
+        <div class="tt-top"><span class="tt-st"></span><span class="tt-bar"><i></i></span><button class="tt-skip" type="button">${th('tutorial.bar.skip')}</button></div>
         <div class="tt-body"><h3 class="tt-h"></h3><p class="tt-p"></p><p class="tt-tip"></p><p class="tt-fail"></p>
-          <div class="tt-acts"><button class="tt-next" type="button">${esc(T.bar.next)}</button><button class="tt-sskip" type="button">${esc(T.bar.skipStation)}</button></div></div>
+          <div class="tt-acts"><button class="tt-next" type="button">${th('common.next')}</button><button class="tt-sskip" type="button">${th('tutorial.bar.skipStation')}</button></div></div>
       </div>
-      <div class="tt-mini"><span class="tt-mst"></span><b class="tt-mh"></b><button class="tt-msk" type="button">${esc(T.bar.skipStationShort)}</button><button class="tt-skip" type="button">${esc(T.bar.skip)}</button><i class="tt-mbar"></i></div>
+      <div class="tt-mini"><span class="tt-mst"></span><b class="tt-mh"></b><button class="tt-msk" type="button">${th('tutorial.bar.skipStationShort')}</button><button class="tt-skip" type="button">${th('tutorial.bar.skip')}</button><i class="tt-mbar"></i></div>
       <div class="tt-finger" aria-hidden="true"><i class="tt-tr t3"></i><i class="tt-tr t2"></i><i class="tt-tr t1"></i><i class="tt-tip0"></i></div>
       <div class="tt-stamp" aria-hidden="true"><b>✓</b><span></span></div>
       <div class="tt-sec" aria-hidden="true"><span></span></div>
@@ -210,15 +210,15 @@ export function createTutorial(G) {
     root.querySelector('.tt-mini').classList.remove('show');
     if (!same) card.classList.remove('show');
     card.classList.toggle('mid', key === 'losfahren');
-    card.querySelector('.tt-st').textContent = fill(T.bar.station, { i: D.idx + 1, n: N });
+    card.querySelector('.tt-st').textContent = t('tutorial.bar.station', { i: D.idx + 1, n: N });
     card.querySelector('.tt-bar i').style.transform = `scaleX(${(D.idx + 1) / N})`;
     card.querySelector('.tt-h').textContent = s.title;
     card.querySelector('.tt-p').textContent = s.text;
     const tip = card.querySelector('.tt-tip');
-    tip.textContent = s.tip ? `${T.bar.tipLabel}: ${s.tip}` : '';
+    tip.textContent = s.tip ? t('tutorial.bar.tip', { text: () => s.tip }) : '';
     tip.classList.remove('show');
     const fl = card.querySelector('.tt-fail');
-    fl.textContent = D.failText || '';
+    fl.textContent = D.failText ? D.failText() : '';
     fl.classList.toggle('show', !!D.failText);
     card.querySelector('.tt-next').hidden = !S.info;
     card.querySelector('.tt-sskip').hidden = !!S.info || key === 'losfahren';
@@ -235,10 +235,12 @@ export function createTutorial(G) {
     D.cardKey = null;
     m.classList.add('show');
   }
+  /** Wörter eines Textes; Schriften ohne Wortabstand: zwei Zeichen (Thai: fünf) zählen wie ein Wort */
+  const woerter = (s) => s.split(/\s+/).length + (s.match(/[\u3040-\u30ff\u3400-\u9fff]/g) || []).length / 2 + (s.match(/[\u0e00-\u0e7f]/g) || []).length / 5;
   /** Lesezeit für den großen Hinweis (s) */
   const readTime = (key) => {
     const s = T.stations[key];
-    const words = `${s.text} ${D.failText || ''} ${D.tries >= 3 && s.tip ? s.tip : ''}`.split(/\s+/).length;
+    const words = woerter(`${s.text} ${D.failText ? D.failText() : ''} ${D.tries >= 3 && s.tip ? s.tip : ''}`);
     return Math.min(6, 1.6 + words * 0.17);
   };
   function showTip() {
@@ -251,11 +253,12 @@ export function createTutorial(G) {
     }
     t.classList.add('show');
   }
+  /** text: Funktion, die den Text in der aktuellen Sprache liefert */
   function showFail(text) {
     D.failText = text;
     setCard(cur());
     const f = card.querySelector('.tt-fail');
-    f.textContent = text;
+    f.textContent = text();
     f.classList.remove('show');
     void f.offsetWidth;
     f.classList.add('show');
@@ -332,7 +335,7 @@ export function createTutorial(G) {
     const key = cur(), s = ST[key], sec = ORDER[D.idx][1];
     D.phase = 'intro'; D.t = 0; D.live = 0; D.missT = 0; D.targets = []; D.f = {}; D.ts = 1; D.zone = null;
     if (!again) {
-      D.tries = 0; D.failText = ''; const t = tut(); t.drive.idx = D.idx; persist();
+      D.tries = 0; D.failText = null; const t = tut(); t.drive.idx = D.idx; persist();
       // nach der Polizei-Station: übrigen Verkehr weiter vorn wegnehmen (nahe Autos fahren noch vorbei)
       if (D.idx > 0 && ST[ORDER[D.idx - 1][0]].traffic) for (const e of G.traffic.cars.slice()) if (e.z < -45) { G.traffic.release(e); G.traffic.cars.splice(G.traffic.cars.indexOf(e), 1); }
     }
@@ -352,7 +355,7 @@ export function createTutorial(G) {
         if (!D.on || cur() !== key) return;
         if (key !== 'losfahren' && G.state.mode !== 'run') return;    // wartet auf respawn/Start
         if (!info) collapse(key);
-        D.failText = '';
+        D.failText = null;
         if (s.setup) s.setup();
         D.phase = 'live'; D.live = 0;
       });
@@ -390,7 +393,7 @@ export function createTutorial(G) {
     if (D.phase !== 'live') return;
     D.tries++;
     D.phase = 'retry';
-    showFail(text || T.fail.missed);
+    showFail(text || (() => t('tutorial.fail.missed')));
     if (D.tries >= 3) showTip();
     G.sound.play('tap', { gain: 0.5, rate: 0.7 });
     // übrig gebliebenen Verkehr dieser Station wegnehmen, dann neu aufbauen
@@ -412,7 +415,7 @@ export function createTutorial(G) {
       later(1.6, demoResult);
       return true;
     }
-    const failText = title === 'Kontrollverlust' && ST[cur()].failText ? ST[cur()].failText() : T.fail.crash;
+    const failText = title === 'Kontrollverlust' && ST[cur()].failText ? ST[cur()].failText : () => t('tutorial.fail.crash');
     D.tries++;
     D.phase = 'crashed';
     showFail(failText);
@@ -465,8 +468,8 @@ export function createTutorial(G) {
     D.confirm = true;
     const prev = G.admin.timeScale;
     G.admin.timeScale = 0;
-    modal(`<div class="tt-panel tt-small"><h2>${esc(T.confirm.title)}</h2><p>${esc(T.confirm.text)}</p>
-      <div class="tt-btns"><button class="tt-b red" data-a="yes">${esc(T.confirm.yes)}</button><button class="tt-b" data-a="no">${esc(T.confirm.no)}</button></div></div>`, (a) => {
+    modal(`<div class="tt-panel tt-small"><h2>${th('tutorial.confirm.title')}</h2><p>${th('tutorial.confirm.text')}</p>
+      <div class="tt-btns"><button class="tt-b red" data-a="yes">${th('tutorial.confirm.yes')}</button><button class="tt-b" data-a="no">${th('tutorial.confirm.no')}</button></div></div>`, (a) => {
       D.confirm = false;
       G.admin.timeScale = prev;
       if (a === 'yes') stopDrive({ skipped: true });
@@ -507,10 +510,10 @@ export function createTutorial(G) {
 
   function demoResult() {
     const pts = G.score.format();
-    modal(`<div class="tt-panel tt-result"><div class="tt-kick">${esc(T.stations.crash.title)}</div><h2>${esc(T.stations.crash.ok)}</h2>
-      <div class="tt-rows"><div><span>Punkte</span><b>${esc(pts)}</b></div><div><span>Münzen</span><b>–</b></div><div><span>XP</span><b>–</b></div></div>
-      <p>${esc(T.stations.crash.result)}</p>
-      <div class="tt-btns"><button class="tt-b red" data-a="ok">${esc(T.bar.next)}</button></div></div>`, () => finishDrive());
+    modal(`<div class="tt-panel tt-result"><div class="tt-kick">${th('tutorial.station.crash.title')}</div><h2>${th('tutorial.station.crash.ok')}</h2>
+      <div class="tt-rows"><div><span>${th('tutorial.result.points')}</span><b>${esc(pts)}</b></div><div><span>${th('common.currency.coins')}</span><b>–</b></div><div><span>${th('tutorial.result.xp')}</span><b>–</b></div></div>
+      <p>${th('tutorial.station.crash.result')}</p>
+      <div class="tt-btns"><button class="tt-b red" data-a="ok">${th('common.next')}</button></div></div>`, () => finishDrive());
   }
 
   function celebrate() {
@@ -524,11 +527,11 @@ export function createTutorial(G) {
       G.refreshNitro();
       G.ui.refresh && G.ui.refresh();
     }
-    const el = modal(`<div class="tt-panel tt-done"><div class="tt-check">✓</div><h2>${esc(T.done.title)}</h2><p>${esc(T.done.text)}</p>
-      ${give ? `<div class="tt-rew"><div class="tt-kick">${esc(T.done.reward)}</div><div class="tt-rewrow"><b class="tt-crn" data-n="${TUT_REWARD.cr}">0</b><span>Münzen</span><b class="tt-nin" data-n="${TUT_REWARD.nitro}">0</b><span>Nitro</span></div></div>`
-        : `<p class="tt-mute">${esc(T.done.already)}</p>`}
-      <p class="tt-modes">${esc(T.done.modes)}</p>
-      <div class="tt-btns"><button class="tt-b red" data-a="tour">${esc(T.done.tour)}</button><button class="tt-b" data-a="close">${esc(T.done.close)}</button></div></div>`, (a) => {
+    const el = modal(`<div class="tt-panel tt-done"><div class="tt-check">✓</div><h2>${th('tutorial.done.title')}</h2><p>${th('tutorial.done.text')}</p>
+      ${give ? `<div class="tt-rew"><div class="tt-kick">${th('tutorial.done.reward')}</div><div class="tt-rewrow"><b class="tt-crn" data-n="${TUT_REWARD.cr}">0</b><span>${th('common.currency.coins')}</span><b class="tt-nin" data-n="${TUT_REWARD.nitro}">0</b><span>${th('common.currency.nitro')}</span></div></div>`
+        : `<p class="tt-mute">${th('tutorial.done.already')}</p>`}
+      <p class="tt-modes">${th('tutorial.done.modes', { distance: () => km(5000, 0) })}</p>
+      <div class="tt-btns"><button class="tt-b red" data-a="tour">${th('tutorial.done.tour')}</button><button class="tt-b" data-a="close">${th('tutorial.done.close')}</button></div></div>`, (a) => {
       document.body.classList.remove('tt-fxtop');
       if (a === 'tour') startTour(); else G.showDaily && G.showDaily();
     });
@@ -569,9 +572,9 @@ export function createTutorial(G) {
     if (D.on || tour) return true;
     const t = tut();
     if (!t.seen) {
-      modal(`<div class="tt-panel tt-welcome"><div class="tt-logo">HIGHWAY<br>OVERDOSE</div><h2>${esc(T.welcome.title)}</h2><p>${esc(T.welcome.text)}</p>
-        <div class="tt-kick gold">${esc(fill(T.welcome.reward, { cr: TUT_REWARD.cr.toLocaleString('de-DE'), n: TUT_REWARD.nitro }))}</div>
-        <div class="tt-btns col"><button class="tt-b red big" data-a="start">${esc(T.welcome.start)}</button><button class="tt-b" data-a="skip">${esc(T.welcome.skip)}</button></div></div>`, (a) => {
+      modal(`<div class="tt-panel tt-welcome"><div class="tt-logo">HIGHWAY<br>OVERDOSE</div><h2>${th('tutorial.welcome.title')}</h2><p>${th('tutorial.welcome.text')}</p>
+        <div class="tt-kick gold">${th('tutorial.welcome.reward', { coins: TUT_REWARD.cr, nitro: TUT_REWARD.nitro })}</div>
+        <div class="tt-btns col"><button class="tt-b red big" data-a="start">${th('tutorial.welcome.start')}</button><button class="tt-b" data-a="skip">${th('tutorial.welcome.skip')}</button></div></div>`, (a) => {
         t.seen = true;
         if (a === 'skip') { t.drive.skipped = true; persist(); G.showDaily && G.showDaily(); }
         else startDrive(0);
@@ -581,8 +584,8 @@ export function createTutorial(G) {
     }
     const d = t.drive || {};
     if (d.idx > 0 && !d.done && !d.skipped && !d.later) {
-      modal(`<div class="tt-panel tt-small"><h2>${esc(T.resume.title)}</h2><p>${esc(fill(T.resume.text, { n: d.idx + 1 }))}</p>
-        <div class="tt-btns"><button class="tt-b red" data-a="yes">${esc(T.resume.yes)}</button><button class="tt-b" data-a="no">${esc(T.resume.no)}</button></div></div>`, (a) => {
+      modal(`<div class="tt-panel tt-small"><h2>${th('tutorial.resume.title')}</h2><p>${th('tutorial.resume.text', { n: d.idx + 1 })}</p>
+        <div class="tt-btns"><button class="tt-b red" data-a="yes">${th('tutorial.resume.yes')}</button><button class="tt-b" data-a="no">${th('common.later')}</button></div></div>`, (a) => {
         if (a === 'yes') startDrive(d.idx); else { d.later = true; persist(); G.showDaily && G.showDaily(); }
       });
       return true;
@@ -598,7 +601,7 @@ export function createTutorial(G) {
     endTour(true);
     tour = { i: 0, el: h(`<div id="ttour" data-ui>
       <div class="tt-spot"></div><div class="tt-ring"></div>
-      <div class="tt-bub"><div class="tt-bt"><span class="tt-bn"></span><button class="tt-bend" type="button">${esc(T.tourBar.end)}</button></div><h3></h3><p></p><small>${esc(T.tourBar.hint)}</small></div>
+      <div class="tt-bub"><div class="tt-bt"><span class="tt-bn"></span><button class="tt-bend" type="button">${th('tutorial.tourBar.end')}</button></div><h3></h3><p></p><small>${th('tutorial.tourBar.hint')}</small></div>
     </div>`) };
     document.body.appendChild(tour.el);
     tour.el.addEventListener('click', (e) => {
@@ -632,7 +635,7 @@ export function createTutorial(G) {
       const ring = tour.el.querySelector('.tt-ring');
       ring.style.transform = tf;
       ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go');
-      bub.querySelector('.tt-bn').textContent = fill(T.tourBar.step, { i: i + 1, n: steps.length });
+      bub.querySelector('.tt-bn').textContent = `${i + 1} / ${steps.length}`;
       bub.querySelector('h3').textContent = st.title;
       bub.querySelector('p').textContent = st.text;
       const below = r.top + r.height / 2 < innerHeight * 0.5;

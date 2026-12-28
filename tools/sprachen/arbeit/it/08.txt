@@ -1,0 +1,260 @@
+1827|Velocità massima
+1828|Ribassamento
+1829|Rollio
+1830|Stabilità nel cambio corsia
+1831|Risposta dello sterzo
+1832|Grip
+1833|Rapidità del cambio corsia
+1834|Durata della spinta
+1835|Velocità extra
+1836|Forza della spinta
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Alettone posteriore
+1841|Diffusore posteriore
+1842|Lip anteriore
+1843|Minigonne
+1844|Cofano
+1845|Widebody
+1846|Discreto
+1847|Sport
+1848|Race
+1849|Performance
+1850|Largo
+1851|Colore auto
+1852|Nero lucido
+1853|Nero opaco
+1854|Carbonio
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Luci sottoscocca accese
+1859|Anteprima
+1860|Giorno
+1861|Notte
+1862|Modalità
+1863|Fisso
+1864|Respiro
+1865|Arcobaleno
+1866|Onda
+1867|Bicolore
+1868|Velocità
+1869|Pulsazione
+1870|Cambio colore
+1871|Brace
+1872|Lampeggio polizia
+1873|Blu notte
+1875|Modifica colore
+1876|Colore 1
+1877|Colore 2
+1878|Davanti
+1879|Dietro
+1880|Colori neon
+1881|Intensità
+1882|spenta
+1883|{price} una tantum per questa auto, poi tutti i colori e le modalità sono gratis.
+1884|Sottoscocca · mancano {price}
+1885|Acquista sottoscocca · {price}
+1886|Luci sottoscocca
+1887|Finitura
+1888|Lucida
+1889|Riflessi nitidi e definiti
+1890|Opaca
+1891|Riflessi ampi e morbidi
+1892|Satinata
+1893|Leggera lucentezza setosa
+1894|Metallizzata
+1895|Riflessi metallici
+1896|Perlata
+1897|Secondo colore che cambia con l’angolazione
+1898|Colore perla
+1899|Saturazione perla
+1900|Intensità
+1901|Di fabbrica
+1902|Fabbrica · {hex}
+1903|Vernice personalizzata sbloccata per questa auto: tutti i colori e le finiture sono gratis.
+1904|Vernice personalizzata: {price} una tantum per questa auto, poi tutti i colori e le finiture sono gratis. La vernice di fabbrica è sempre gratis. Saldo: {balance}
+1905|Vernice personalizzata · mancano {price}
+1906|Acquista vernice · {price}
+1907|Vernice personalizzata
+1908|Vernici pass
+1909|Vernici speciali
+1910|Vernice pass dal Battle Pass – gratis per tutte le tue auto.
+1911|Bianco polare perlato
+1912|Nero carbonio
+1913|Ruggine industriale
+1914|Camaleonte
+1915|Cromo Racing Red
+1916|Bagliore neon
+1917|Midnight Run
+1918|Cromo argento
+1919|Grafite satinata
+1920|Vernice maestria
+1921|Cerchio cromatico: colore cerchi
+1922|Cerchio di serie
+1923|Colore cerchi sbloccato per questa auto: tutti i colori sono gratis.
+1924|Colore cerchi: {price} una tantum per questa auto, poi tutti i colori sono gratis. Il cerchio di serie è sempre gratis. Saldo: {balance}
+1925|Colore cerchi · mancano {price}
+1926|Acquista cerchi · {price}
+1927|Colore cerchi
+1928|Colori boost
+1929|Originale
+1930|Cerchio cromatico: colore boost
+1931|Colore boost sbloccato per questa auto: tutti i colori sono gratis. Solo estetica, la potenza del boost non cambia.
+1932|Colore boost: {price} una tantum per questa auto, poi tutti i colori sono gratis. L’originale è sempre gratis. Solo estetica, nessun aumento di prestazioni. Saldo: {balance}
+1933|Colore boost · mancano {price}
+1934|Acquista boost · {price}
+1935|Colore boost
+1936|Numeri
+1937|Strisce
+1938|Forme
+1939|Fiamme
+1940|Sponsor
+1941|Tag
+1942|Rivali
+1943|Modalità
+1944|Ruota
+1945|Posiziona
+1946|Annulla azione
+1947|Ripeti azione
+1948|{index} di {total}
+1949|+ Nuovo adesivo
+1950|Rotazione
+1951|Dimensioni
+1952|Duplica
+1953|Porta avanti
+1954|Porta indietro
+1955|Trascina per ruotare l’auto, su/giù per cambiare l’angolo di visuale, due dita per lo zoom. Per incollare scegli “{place}”.
+1956|Tocca un punto verniciato per incollare “{name}”.
+1957|Trascina l’adesivo per spostarlo o tocca un altro punto. Tocca un adesivo per selezionarlo.
+1958|Scegli un adesivo qui sopra o toccane uno già incollato.
+1959|{count, plural, one {Massimo # adesivo per auto.} many {Massimo # di adesivi per auto.} other {Massimo # adesivi per auto.}}
+1960|Qui niente adesivi: vetri, luci, pneumatici e targa sono protetti.
+1961|N. {n}
+1962|Doppia striscia
+1963|Doppia striscia nera
+1964|Striscia laterale
+1965|Tre strisce
+1966|Linee di velocità
+1967|Chevron
+1968|Bandiera a scacchi
+1969|Nido d’ape
+1970|Bersaglio
+1971|Barre oblique
+1972|Fiamme hot rod
+1973|Fiamme blu
+1974|Fiamme tribali
+1975|Acciaio & Fuoco
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|POSTO {place}
+1979|Classic
+1980|Arco
+1981|Neon
+1982|OLIO MOTORE PER STRADA E PISTA
+1983|GRIP SU OGNI ASFALTO
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Ti diamo il benvenuto in Highway Overdose
+1988|Ti va una breve lezione di guida? In pochi minuti conoscerai tutte le manovre, il nitro, la polizia e gli eventi – e alla fine ti aspetta una ricompensa.
+1989|Ricompensa: {coins, plural, one {# moneta} many {# di monete} other {# monete}} + {nitro} nitro
+1990|Inizia il tutorial
+1991|Ho già giocato
+1992|Continuare il tutorial?
+1993|L’ultima volta eri alla lezione {n}. Vuoi riprendere da lì?
+1994|Continua
+1995|Lezione {i} / {n}
+1996|Salta
+1997|Salta la lezione
+1998|Lezione ▸▸
+1999|Consiglio: {text}
+2000|Saltare il tutorial?
+2001|Puoi ripeterlo più tardi nelle impostazioni. La ricompensa si ottiene solo completando tutto il tutorial.
+2002|Sì, salta
+2003|Continua a provare
+2004|Schianto – nessun problema, nel tutorial si ricomincia subito.
+2005|Mancava pochissimo – riprova subito!
+2006|Si parte
+2007|Punti
+2008|Manovre
+2009|Nitro
+2010|Sbandata
+2011|Sulla strada
+2012|Polizia
+2013|Eventi
+2014|Fine della corsa
+2015|Si parte
+2016|La tua auto è già in movimento. Scorri una volta sullo schermo: si parte e la barra del menu scompare.
+2017|Andiamo!
+2018|Sterzare
+2019|Tutto a sinistra, poi tutto a destra
+2020|L’auto segue il tuo dito. Trascinala tutta a sinistra e poi tutta a destra.
+2021|Lascia il dito sullo schermo e fallo scivolare di lato: non servono colpetti rapidi.
+2022|Bella sterzata!
+2023|Corsia d’emergenza
+2024|Un attimo in corsia d’emergenza e rientra
+2025|A destra c’è la corsia d’emergenza: entraci un attimo e poi rientra. Se ci resti più di 3 secondi, arriva la polizia. Toccare il guardrail = schianto.
+2026|Trascina tutto a destra, resta un attimo e torna in corsia.
+2027|Dentro e subito fuori!
+2028|Punti e moltiplicatore
+2029|Ogni manovra dà punti. Se ne fai più di una entro 4 secondi, il moltiplicatore sale fino a ×5 (e arriva la “{combo}”). Conta anche ogni metro percorso.
+2030|Ho capito!
+2031|Sorpasso ravvicinato
+2032|Passa vicino – meno di 90 cm
+2033|Sorpassa l’auto davanti a te a meno di 90 cm di distanza.
+2034|Resta nella corsia accanto, ma avvicinati alla linea dal suo lato.
+2035|Sorpasso ravvicinato!
+2036|Per un pelo
+2037|Per un pelo – meno di 25 cm
+2038|Ora ancora più vicino: meno di 25 cm, quasi carrozzeria contro carrozzeria.
+2039|Portati proprio accanto all’auto mentre la superi. Un po’ di coraggio!
+2040|Per un pelo!
+2041|Nel varco
+2042|Dritto in mezzo al varco
+2043|Due auto affiancate: passa nel mezzo.
+2044|Resta nella corsia centrale.
+2045|Nel varco!
+2046|Doppio cambio corsia
+2047|Due corsie in un solo gesto
+2048|Attraversa due corsie in un solo gesto: da tutto a sinistra a tutto a destra o viceversa.
+2049|Un gesto lungo e veloce con il dito, senza fermarti.
+2050|Doppio cambio corsia!
+2051|Slalom
+2052|Sinistra – destra – sinistra, veloce
+2053|Sinistra, destra, sinistra: tre cambi di corsia in rapida successione.
+2054|Movimenti brevi e rapidi di qua e di là, tutti entro {sec, plural, one {# secondo} many {# di secondi} other {# secondi}}.
+2055|Slalom!
+2056|Sorpasso a destra
+2057|Passa vicino sulla destra
+2058|Sorpassa l’auto da vicino sul lato destro.
+2059|Resta alla sua destra e avvicinati alla linea.
+2060|Sorpasso a destra!
+2061|Scia
+2062|Attaccati al camion, poi esci
+2063|Resta vicinissimo dietro al camion (meno di {gap}), poi spostati di lato.
+2064|Avvicinati il più possibile, poi esci di lato prima di tamponarlo.
+2065|Scia!
+2066|Colonna
+2067|5 auto in 3 secondi
+2068|Sorpassa cinque auto in 3 secondi. La colonna davanti a te è perfetta: resta semplicemente nella corsia accanto.
+2069|Non entrare nella colonna: sfreccia nella corsia accanto.
+2070|Colonna!
+2071|Duello tra TIR
+2072|Supera i due TIR (sinistra libera)
+2073|Un TIR ne sorpassa un altro e insieme bloccano due corsie. Superali entrambi.
+2074|La corsia libera è quella tutta a sinistra.
+2075|Duello tra TIR superato!
+2076|Tallonatore
+2077|Evita il tallonatore e superalo
+2078|Tra poco qualcuno si butterà nella tua corsia senza riguardi. Schivalo e superalo.
+2079|Occhio alla freccia: poi spostati subito nella corsia da cui arriva.
+2080|Tallonatore evitato!
+2081|All’ultimo secondo
+2082|Schiva solo al segnale “{now}”
+2083|Vai verso l’auto lenta e cambia corsia solo all’ultimissimo momento.
+2084|Aspetta “{now}”: il gioco rallenta per un attimo.
+2085|Ora!
+2086|All’ultimo secondo!
+2087|Nitro

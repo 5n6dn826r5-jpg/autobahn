@@ -1,0 +1,260 @@
+521|Felger
+522|Toning
+523|Underglow
+524|Ingen
+525|Lett
+526|Middels
+527|Limo
+528|Av
+529|Standard
+530|Retro dobbelthorn
+531|Fabrikksirene
+532|Italo-fanfare
+533|Skipshorn
+534|Blå
+535|Rød
+536|Grønn
+537|Gul
+538|Oransje
+539|Fiolett
+540|Lilla
+541|Hvit
+542|Svart
+543|Sølv
+544|Gull
+545|Bronse
+546|Krom
+547|Rosa
+548|Cyan
+549|Magenta
+550|Turkis
+551|Babyblå
+552|Petrol
+553|Autobahnblå
+554|Polarhvit
+555|Nardogrå
+556|Neonblå
+557|Isblå
+558|Giftgrønn
+559|Gyllengul
+560|Neonrød
+561|Electric Blue
+562|Limegrønn
+563|Neonrosa
+564|Renhvit
+565|Varmhvit
+566|Racing Red
+567|Velg språk
+568|Søk etter språk
+569|Tøm søket
+570|Bruk språket på enheten
+571|Nåværende
+572|Passer til enheten din
+573|Alle språk
+574|Fant ingen språk som passer.
+575|Eksempel
+576|Én tur til?
+577|Bruk
+578|Dette språket må lastes ned først, men du har ingen forbindelse akkurat nå. Spillet fortsetter på {name}.
+579|{wanted} kunne ikke lastes ned uten forbindelse. Inntil videre er spillet på {name}.
+580|Språket er endret
+581|Angre: tilbake til {name}
+582|Språk
+583|Endre språk
+584|Språk: {name}. Velg språk
+585|Engelsk
+586|Tysk
+587|Tysk (Sveits)
+588|Sveitsertysk (Aargau)
+589|Fransk
+590|Italiensk
+591|Spansk (Spania)
+592|Spansk (Latin-Amerika)
+593|Portugisisk (Brasil)
+594|Portugisisk (Portugal)
+595|Nederlandsk
+596|Polsk
+597|Tyrkisk
+598|Russisk
+599|Ukrainsk
+600|Arabisk
+601|Japansk
+602|Koreansk
+603|Kinesisk (forenklet)
+604|Kinesisk (tradisjonell)
+605|Indonesisk
+606|Thai
+607|Vietnamesisk
+608|Hindi
+609|Malayisk
+610|Svensk
+611|Dansk
+612|Norsk
+613|Finsk
+614|Tsjekkisk
+615|Rumensk
+616|Gresk
+617|Ungarsk
+618|Albansk
+619|Kroatisk
+620|Serbisk (latinsk skrift)
+621|Ny modus: Tidsløp
+622|5 km mot klokken: Du starter med {start} s, og hver av de fire portene gir deg {bonus} s. Kjør alene, mot bestetiden din eller mot en tur som en venn har delt.
+623|Fem baner
+624|I tillegg til Autobahn kan du nå kjøre over Alpepasset, gjennom Tokyo Bay, rundt Dyneringen og gjennom Red Canyon.
+625|105 prestasjoner
+626|21 serier med fem nivåer hver. På nivå V får du en profiltittel. Tidligere turer teller også.
+627|Dragsug og veiarbeid
+628|Hold deg {min} til {max} m bak en bil til den blå måleren er full, og sving så ut i en ledig fil: opptil {plus} km/t ekstra en kort stund. Veiarbeid varsles {distance} på forhånd.
+629|Til tidsløp
+630|Velg bane
+631|Se prestasjoner
+632|Oppgaver
+633|Oppgaver, belønning tilgjengelig
+634|I dag
+635|I dag
+636|Denne uken
+637|Dag {n}
+638|Uke {n}
+639|Hent
+640|Hentet
+641|Teller i Klassisk, Mot trafikken og 1v1, men ikke i Tidsløp og mot rivaler.
+642|{count, plural, one {# dag igjen} other {# dager igjen}}
+643|{count, plural, one {# t igjen} other {# t igjen}}
+644|Slutter snart
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Kjør totalt {km} km
+649|Kjør {km} km denne uken
+650|Kjør {km} km på én eneste tur
+651|Kjør {km} km i modusen Mot trafikken
+652|{count, plural, one {Klar # tett eller hårfin forbikjøring} other {Klar # tette eller hårfine forbikjøringer}}
+653|{count, plural, one {Kjør hårfint forbi # gang} other {Kjør hårfint forbi # ganger}}
+654|{count, plural, one {Passer # avkjørsel} other {Passer # avkjørsler}}
+655|{count, plural, one {Nå multiplikator ×5 # gang} other {Nå multiplikator ×5 # ganger}}
+656|{count, plural, one {Fullfør # tur på minst {km} km} other {Fullfør # turer på minst {km} km}}
+657|Oppgave
+658|Oppgavebelønning etterbetalt
+659|{coins, plural, one {Ferdig, men ikke hentet ({days}): {tasks}. Den ene mynten er allerede satt inn på saldoen.} other {Ferdig, men ikke hentet ({days}): {tasks}. De # myntene er allerede satt inn på saldoen.}}
+660|{task} (+{coins})
+661|Til oppgavene
+662|{count, plural, one {mynt} other {mynter}}
+663|{count, plural, one {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# mynt} other {+# mynter}}
+665|{coins, plural, one {+# mynt · +{nitro} nitro} other {+# mynter · +{nitro} nitro}}
+666|Ny dag – listen er oppdatert
+667|Dagsbelønning
+668|7 dager
+669|Dag {from} til {to}
+670|Hent dag {n}
+671|Hentet i dag
+672|I morgen
+673|Mer i morgen
+674|{count, plural, one {Neste om # t} other {Neste om # t}}
+675|Neste kommer snart
+676|Tilbake til oppgaver
+677|Din rekke
+678|{count, plural, one {# dag} other {# dager}}
+679|{count, plural, one {# dag på rad} other {# dager på rad}}
+680|Start rekken din
+681|Hent hver dag og hold rekken i gang.
+682|+{percent} % på myntene dine
+683|Rekkebonus +{percent} %
+684|Går du glipp av en dag, starter rekken på nytt.
+685|Neste høydepunkt
+686|{coins, plural, one {# mynt + {nitro} nitro} other {# mynter + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Dag {n}, hentet
+689|Dag {n}, i dag
+690|DAG {n}
+691|SIKRET
+692|Dag {n} av 7
+693|Kan hentes under «Oppgaver» frem til midnatt.
+694|Saldoen din er oppdatert.
+695|Belønning mottatt
+696|Hent nå
+697|Nære på
+698|Hårfint
+699|Dobbelt filskifte
+700|Slalåm
+701|Gjennom luken
+702|Kolonne
+703|Forbi lastebilduellen
+704|I siste sekund
+705|Dragsug
+706|Forbi på høyre side
+707|Veiarbeid klart
+708|Redningskorridor dannet
+709|Holdt deg våken
+710|Avkjørsel
+711|Avkjørsel i fartsrus
+712|Kombomester
+713|Unna bilen på halen
+714|Ristet av politiet
+715|Politiet krasjet
+716|Lurte politiet
+717|Tatt i fotoboks
+718|Kontrollen gjenvunnet
+719|{action} {count}×
+720|Nitro
+721|Politi
+722|Boost
+723|Oppsett
+724|Trinn {step} av {total}
+725|Profil
+726|Bilskilt
+727|Førerkort
+728|VELKOMMEN TIL<br><span>HIGHWAY OVERDOSE</span>
+729|Opprett førerprofilen din. Det tar under ett minutt.
+730|Førernavn
+731|3 til 16 tegn
+732|Bilen din
+733|Din første bil
+734|Står allerede i garasjen din
+735|BILSKILTET DITT
+736|Det første er gratis. Senere endringer koster mynter.
+737|Bilskiltene du har hatt til nå. Hvilket blir ditt personlige?
+738|Profil
+739|Profil, {cars}
+740|Hvert bilskilt finnes bare én gang.
+741|FØRERKORTET DITT
+742|Stemmer alt? Du kan endre det senere i profilen.
+743|Endre
+744|Kjør i gang
+745|VELKOMMEN, {name}
+746|REISEN DIN STARTER NÅ.
+747|Hopp over
+748|Førerkortet ditt
+749|DRIVER CARD
+750|DRIVER ID
+751|Fører
+752|Bilskiltet ditt
+753|<i>MEDLEM SIDEN</i>{date}
+754|<i>KJØRT DISTANSE</i>{n} KM
+755|Profilbilde
+756|Velg profilbilde
+757|Velg bilde fra galleriet
+758|Dine egne bilder forblir private på denne enheten.
+759|Bruk initialer
+760|Velg utsnitt
+761|Zoom
+762|Bruk
+763|Dette er ikke en bildefil.
+764|Bildet er for stort (maks. 25 MB).
+765|Bildet er for lite.
+766|Denne nettleseren kan ikke åpne HEIC. Velg et JPG-bilde.
+767|Bildet kunne ikke leses.
+768|Svart racinghjelm
+769|Hvit racinghjelm
+770|Rød racinghjelm
+771|Gyllen racinghjelm
+772|Racerfører
+773|Turbolader
+774|Turteller
+775|Sportsbil forfra
+776|Sportsbil bakfra
+777|Målflagg
+778|Motorvei om natten
+779|Navnet inneholder usynlige kontrolltegn.
+780|Skriv inn et spillernavn.

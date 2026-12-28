@@ -1,0 +1,260 @@
+260|DIAMANTER
+261|BANNER
+262|PROFILRAMME
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> mynt</small>} other {+#<small> mynter</small>}}
+266|{count, plural, one {+#<small> diamant</small>} other {+#<small> diamanter</small>}}
+267|MYNTER MOTTATT
+268|DIAMANTER MOTTATT
+269|{count, plural, one {+ {n} <small> mynt</small>} other {+ {n} <small> mynter</small>}}
+270|{count, plural, one {+ {n} <small> diamant</small>} other {+ {n} <small> diamanter</small>}}
+271|{count, plural, one {SALDO {n} mynt} other {SALDO {n} mynter}}
+272|{count, plural, one {SALDO {n} diamant} other {SALDO {n} diamanter}}
+273|Effekt
+274|Toppfart
+275|Sveip for å rotere
+276|LEVERANSE FULLFØRT
+277|{count, plural, one {+ # MYNT} other {+ # MYNTER}}
+278|{count, plural, one {+ # DIAMANT} other {+ # DIAMANTER}}
+279|Kjør nå
+280|Til garasjen
+281|{kind} · <span>{rarity}</span>
+282|Kjøretøy
+283|Lakk
+284|Tittel
+285|Profilramme
+286|Banner
+287|Merke
+288|Belønning
+289|Vanlig
+290|Sjelden
+291|Episk
+292|Legendarisk
+293|Se i garasjen
+294|Se i profilen
+295|Ferdig
+296|Hopp over alle
+297|Opprett en førerprofil med navn først.
+298|Flere spillere heter det. Bruk fører-ID-en.
+299|Fant ingen spiller.
+300|Det er deg selv.
+301|Dere er allerede venner, eller forespørselen er sendt.
+302|For mange åpne forespørsler.
+303|Du kan bare invitere venner.
+304|Invitasjonen er utløpt.
+305|Nettprofilen din er ikke logget inn på denne enheten.
+306|Serveren har en annen bestetid. Kjør tiden på nytt, og del den etterpå.
+307|Opptaket er skadet eller for stort.
+308|Dette er ikke tilgjengelig akkurat nå. Prøv igjen senere.
+309|Ingen forbindelse akkurat nå. Prøv igjen.
+310|Det gikk ikke.
+311|Prøv igjen
+312|Sender …
+313|Sikker?
+314|Ferdig
+315|Bil
+316|1v1
+317|1v1 mot venner
+318|{rounds, plural, one {# runde} other {# runder}} · begge kjører samtidig i den samme trafikken · den som krasjer først, taper runden · uten politi og kontrolltap
+319|Din fører-ID
+320|Kopier
+321|Kopiert ✓
+322|Spillernavn eller fører-ID
+323|Legg til
+324|Skriv inn et spillernavn eller en fører-ID.
+325|Du har blokkert denne spilleren.
+326|Nå er dere venner!
+327|Forespørsel sendt.
+328|Venner
+329|– trykk for å invitere
+330|Ingen venner ennå. Legg til noen med navn eller fører-ID.
+331|{count, plural, one {# 1v1-seier} other {# 1v1-seire}}
+332|Blokker
+333|Blokker {name}
+334|Fjern {name}
+335|Blokkert
+336|blokkert
+337|Spilleren er blokkert.
+338|Venn lagt til.
+339|Venn fjernet. Delte spøkelser er ikke lenger synlige for noen av dere.
+340|Forespørsler
+341|Sendt
+342|Mottatt {date}
+343|Sendt {date}
+344|Godta
+345|Nei
+346|venter på svar
+347|Trekk tilbake
+348|Trekk tilbake forespørselen til {name}
+349|Forespørselen er trukket tilbake.
+350|Forespørselen er avslått.
+351|Denne forespørselen finnes ikke lenger.
+352|Sammenlign
+353|Sammenlign med {name}
+354|Sammenligning
+355|Du mot {name}
+356|Du
+357|Avstand
+358|Favorittbil
+359|Rekorder per modus
+360|Tidsløp per bane
+361|Tider teller bare med samme versjon av bane, kjøretøy og regler. En strek betyr at ingen tid er meldt inn ennå.
+362|Sammenligning er ikke mulig.
+363|Spøkelse
+364|Spøkelse
+365|Se spøkelset til {name} på {world}
+366|Tur delt av
+367|Lånebil
+368|Samme bil for begge, original
+369|Tid
+370|{delta} mot bestetiden din
+371|Du har ingen bestetid her ennå
+372|Verden
+373|Distanse
+374|{count, plural, one {# mellomport} other {# mellomporter}}, mål ved {km} km
+375|Regler
+376|{start} s starttid, {bonus} s ekstra per port
+377|Samme starttrafikk for begge, og den reagerer på kjøringen din. Uten nitro, redning og ekstrautstyr. Spøkelset kan ikke kjøre på deg.
+378|Start tidsløp
+379|Delte tidsløp
+380|– bare valgte venner ser dem
+381|{time} · til {count, plural, one {# venn} other {# venner}}
+382|Trekk tilbake
+383|Slette?
+384|Spøkelset er slettet. Ingen kan laste det lenger.
+385|Del spøkelse
+386|Du har ingen venner ennå. Legg først til noen med navn eller fører-ID.
+387|Åpne venner
+388|Valgte venner kan kjøre mot turen din. De ser bare tid og kjørelinje. Du kan trekke delingen tilbake når som helst. Venner som ikke er valgt, mister tilgangen.
+389|Send
+390|Tiden ble ikke godkjent.
+391|Delingen mislyktes.
+392|{count, plural, one {Delt med # venn.} other {Delt med # venner.}}
+393|Delingen er trukket tilbake for alle venner.
+394|Inviter til 1v1
+395|Inviter {name}
+396|Kunne ikke sende invitasjonen.
+397|Venter på {name} …
+398|Invitasjon sendt. {name} må godta. Forespørselen gjelder i 2 minutter.
+399|Du har bedt om revansj. {name} må godta. Forespørselen gjelder i 2 minutter.
+400|Ingen svar. Invitasjonen er utløpt.
+401|{name} takket nei.
+402|Invitasjonen er utløpt
+403|Invitasjonen fra {name} gjelder ikke lenger.
+404|{name} utfordrer deg
+405|Invitasjonen åpnes så snart du er ferdig her.
+406|{name} utfordrer deg!
+407|{name} vil ha revansj!
+408|1v1 · {rounds, plural, one {# runde} other {# runder}}
+409|Godta
+410|Avslå
+411|Invitasjonen gjelder ikke lenger.
+412|Kobler til {name} …
+413|Straks i gang.
+414|Runde {round} av {total}
+415|KJØR!
+416|Runden er vunnet!
+417|Runden er tapt
+418|Neste runde starter straks …
+419|Matchen er over
+420|Du vinner matchen!
+421|{name} vinner
+422|1v1-seire totalt: {count}
+423|Revansj?
+424|Krev revansj
+425|Nei, ferdig
+426|Revansjen kunne ikke startes. Inviter fra vennelisten.
+427|Matchen er avbrutt
+428|Matchen er avbrutt.
+429|Forbindelsen ble brutt. Matchen er avbrutt og teller ikke.
+430|Fikk ikke forbindelse. Matchen er avbrutt og teller ikke.
+431|{name} ble ikke med. Matchen er avbrutt.
+432|{name} forlot matchen. Den teller ikke.
+433|{name} har en annen versjon av spillet. Last inn spillet på nytt begge to, så går matchen i orden.
+434|{distance} m · {score} p
+435|Alle biler
+436|Alle
+437|Eies
+438|Eies ikke
+439|Enkeltvisning i 3D
+440|Rutenett
+441|Liste
+442|Sortering
+443|Snu rekkefølgen
+444|Opplåsing
+445|Pris
+446|Effekt (hk)
+447|Toppfart
+448|Navn
+449|Kategori
+450|Alle kategorier
+451|Biler til salgs
+452|Kan kjøpes nå
+454|Spesialoppgaver
+455|Merke
+456|Alle merker
+457|Bil eller merke
+458|Søk etter bil eller merke
+459|Filter
+460|Filter og sortering
+461|{count, plural, one {Filter og sortering, # aktivt} other {Filter og sortering, # aktive}}
+462|Favoritter
+463|«{text}»
+464|Nullstill
+465|{count, plural, one {# bil} other {# biler}}
+466|{count, plural, one {# bil} other {# biler}} · {filter}
+467|Nullstill filtre
+468|Du eier allerede alle tilgjengelige kjøretøy.
+469|Bytt til «{tab}» for å se dem.
+470|Vis alle biler
+471|Favoritter er alltid dine egne biler.
+472|En bil du fortsatt ønsker deg, merker du med stjernen som drømmebil.
+473|Du har ingen favoritter ennå.
+474|Trykk på hjertet på en av dine egne biler, så vises den her og helt foran i garasjen.
+475|Biler du kan kjøpe, eier du ikke ennå.
+476|Bytt til «{tab}».
+477|Vis biler du ikke eier
+478|Du kan ikke kjøpe noen bil akkurat nå.
+479|Kjør videre: Kilometer låser opp nye biler, og mynter betaler dem.
+480|Fant ingen bil.
+481|{filter} – under «{tab}»
+482|Valgt
+483|Fra {distance}
+484|Passnivå {tier}
+485|Kommer snart
+486|Spesialoppgave
+487|Favoritt
+488|Drømmebil
+489|{n} hk
+490|Distanse
+491|Nære på
+492|Hårfint forbi
+493|Gjennom luken
+494|Slalåm
+495|Manøverrekke
+496|Nitromanøver
+497|Avkjørsler
+498|Mot trafikken 5 km
+499|Kontrollen gjenvunnet
+500|Fullfør 100 turer på minst 1 km hver
+501|turer
+502|Passer 9 avkjørsler på én tur
+503|avkjørsler
+504|Kjør totalt 100 km med én og samme bil
+505|Kjør tett eller hårfint forbi 500 ganger
+506|manøvrer
+507|Kjør 25 km på én eneste tur
+508|Samle totalt {points} poeng over alle turer
+509|poeng
+510|Slå OVERDOSE i Rivaler-modus (kan ikke kjøpes)
+511|seier
+512|Hold ut i fem minutter på én tur i modusen Mot trafikken
+513|sekunder
+514|Bruk
+515|Tatt i bruk
+516|Kjøp
+517|Metning
+518|Lysstyrke
+519|Fargehjul: fargetone og metning
+520|Lakk

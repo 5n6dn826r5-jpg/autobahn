@@ -1,0 +1,260 @@
+1301|{goal}× E rimore kontrollin
+1302|{n} / {goal} × Mjeshtër kombosh
+1303|{goal}× Mjeshtër kombosh
+1304|Tacho-Tim
+1305|E gjelbra e Timit
+1306|Fillestar, gabon shpesh – i mirë për të nisur.
+1307|Zbutësi i Timit
+1308|Pra, ti qenke fytyra e re? Shihemi.
+1309|Shpresoj të kesh kohë sa të duash!
+1310|Hehe, të kalova!
+1311|Uf, për pak!
+1312|Ej, më prit pak!
+1313|I sheh dritat e mia të pasme?
+1314|Okej … ti di të ngasësh.
+1315|Ndoshta herën tjetër, fillestar.
+1316|Makina e familjes
+1317|Blu bebe familjare
+1318|Rival për qejf, çuditërisht i shpejtë, përdor shpesh korsinë e emergjencës.
+1319|Tmerri i familjes
+1320|Mami tha që sot mund të ngas shpejt!
+1321|Lidhni rripat, fëmijë!
+1322|Hapni rrugën, vjen familja!
+1323|Opa! Fëmijët po flenë!
+1324|Bëmë një pushim, në rregull?
+1325|Kush frenon, humb!
+1326|Okej … ti di të ngasësh. Fëmijët mbetën pa fjalë.
+1327|Të la pas një makinë familjare. Au.
+1328|Retro-Ralle
+1329|Portokalli retro Ralle
+1330|Bën vazhdimisht slallom dhe bllokon korsitë.
+1331|Spastruesi i Ralles
+1332|Dikur çdo gjë ishte më e mirë – edhe makinat.
+1333|Old school, baby!
+1334|Retro e mund modernen!
+1335|Opa, sa slallom i bukur!
+1336|Karburatorit tim i duhet pak kohë …
+1337|Majtas, djathtas, majtas – a e bën dot?
+1338|Okej … ti di të ngasësh. Gati si në vitet ’80.
+1339|Klasikët fitojnë, ja kështu.
+1340|I paduruari
+1341|E zezë mat e paduruar
+1342|Të ngjitet pas parakolpit, nxiton dhe të shtyn drejt trafikut.
+1343|Tmerri i të paduruarve
+1344|Korsia e majtë është korsia ime.
+1345|Hap rrugën, ose e hap unë!
+1346|Djathtas është bosh, breshkë!
+1347|Hiqu!
+1348|Po të fryj në zverk …
+1349|Do pak drita të gjata?
+1350|Okej … ti di të ngasësh. Respekt.
+1351|Të thashë: hap rrugën!
+1352|Skifteri i natës
+1353|Vjollcë skifteri nate
+1354|Garë natën. Ai është pak më i shpejtë – e arrin vetëm me slipstream.
+1355|Gjuetar skifterësh
+1356|Nata është e imja.
+1357|Mbahu pas dritave të mia të pasme.
+1358|Shumë ngadalë për natën.
+1359|Për pak. Por me stil.
+1360|Përdore slipstream-in tim sa të mundesh.
+1361|Në errësirë as që dukesh.
+1362|Okej … ti di të ngasësh. Tani nata është e jotja.
+1363|Në errësirë ti humbet.
+1364|Binjakët
+1365|Bruz binjak
+1366|Magenta binjake
+1367|Dy kundërshtarë njëherësh: duhet të mbërrish në finish para të dyve. Njëri të bllokon, tjetri ikën përpara.
+1368|Mposhtësi i binjakëve
+1369|Ne jemi dy. Ti jo.
+1370|Dy janë më mirë se një!
+1371|Njëri nga ne është gjithmonë përpara.
+1372|Opa – vëlla, kujdes!
+1373|Vëllai im e rregullon.
+1374|Hajde, na kalo … nëse mundesh.
+1375|Okej … ti di të ngasësh. Madje edhe kundër të dyve.
+1376|Dy kundër një – dihej.
+1377|Outlaw
+1378|E kuqe gjaku Outlaw
+1379|Përshpejton brutalisht, por dobësohet në shpejtësi të lartë. Policia ju ndjek të dyve.
+1380|Krahu i ligjit
+1381|Rregulla? S’kam dëgjuar kurrë.
+1382|I dëgjon sirenat? Janë për ne.
+1383|V8 të thotë lamtumirë!
+1384|Ha! Për pak!
+1385|Në shpejtësi të lartë më zihet fryma …
+1386|Policët do të kapin ty më parë!
+1387|Okej … ti di të ngasësh. Për dikë që i zbaton ligjet.
+1388|Të jashtëligjshmit fitojnë gjithmonë.
+1389|Profesori
+1390|Argjend profesori
+1391|Nget vija perfekte pa gabime. Mposhtet vetëm nëse e ndez nitron në çastin e duhur (merr 3 nitro për garën).
+1392|Mposhtësi i Profesorit
+1393|Interesante. Ta llogarisim këtë.
+1394|Vija ideale nuk gënjen kurrë.
+1395|Fizika është në anën time.
+1396|Me saktësi, si gjithmonë.
+1397|Një devijim i vogël. Po korrigjohet.
+1398|Vija jote është … joefikase.
+1399|Okej … ti di të ngasësh. Këtë s’e kisha llogaritur.
+1400|Siç e parashikova.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Në mes të garës vijnë edhe një stuhi dhe një tunel.
+1404|Përzënësi i djallit
+1405|Mirë se vjen në ferr.
+1406|Tani do të bëhet keq.
+1407|Digju!
+1408|Nxehtë, apo jo?
+1409|Stuhia është në anën time.
+1410|E ndien nxehtësinë?
+1411|Okej … ti di të ngasësh. Si djalli vetë.
+1412|Shko në djall.
+1413|OVERDOSE Black
+1414|Garë në 3 faza: trafik i dendur → polici → stuhi. Merr 3 nitro për garën.
+1415|Mposhtësi i OVERDOSE
+1416|S’e ke idenë ku po futesh.
+1417|Shumë ngadalë.
+1418|Kjo s’ndryshon asgjë.
+1419|Je vetëm një hije.
+1420|Okej … ti di të ngasësh. Tani Overdose je ti.
+1421|Kthehu kur të jesh gati.
+1422|km/h
+1423|Slipstream
+1424|gati
+1425|dil anash
+1426|Xhiro prove: {car} – vetëm një xhiro
+1427|Makina
+1428|Ke një dhuratë te Posta
+1429|Kalim i ngushtë
+1430|S’ka nitro
+1431|Nitroja mbaroi
+1432|S’ka nitro – blej në dyqan
+1433|Policia!
+1434|Përforcim!
+1435|Policia u përplas!
+1436|Policia dorëzohet
+1437|Shpëtove!
+1438|Policia u fik
+1439|Radar · {speed}
+1440|Shansi i dytë!
+1441|Vazhdojmë!
+1442|{sec, plural, one {{n} sekondë} other {{n} sekonda}}
+1443|+{count, plural, one {# pikë} other {# pikë}}
+1444|+{count, plural, one {# monedhë} other {# monedha}}
+1445|More një jetë shtesë
+1446|Superboost
+1447|XP e dyfishtë
+1448|+1 diamant
+1449|Makina e huazuar po përgatitet…
+1450|Finish!
+1451|Koha mbaroi
+1452|Fantazma: {name}
+1453|Fantazma: koha jote më e mirë
+1454|Mik
+1455|Xhiroja e ruajtur është e dëmtuar.
+1456|Fantazma nuk u ngarkua: {reason} Xhiro pa fantazmë.
+1457|Ndarja është tërhequr.
+1458|Fantazma është fshirë.
+1459|Nuk ke hyrë në profilin online.
+1460|Koha e pritjes mbaroi.
+1461|S’ka profil online.
+1462|Serveri e refuzoi.
+1463|Nuk ka asnjë regjistrim.
+1464|Regjistrimi është i dëmtuar.
+1465|Fantazmat ende nuk janë aktivizuar në server.
+1466|Në 1v1 nuk ka pauzë
+1467|Nëse përfundon, dorëzohesh: gara është e humbur.
+1468|Nëse përfundon, dorëzohesh: nuk llogaritet asnjë kohë.
+1469|Në tutorial asgjë nuk llogaritet. Mund të vazhdosh më vonë.
+1470|Rruga
+1471|Modaliteti
+1472|Distanca
+1473|Shpejtësia
+1474|Koha
+1475|Pikët
+1476|Rivalët
+1477|1v1
+1478|Të kapën!
+1479|Të ndaluan!
+1480|U dorëzove
+1481|Xhiroja mbaroi
+1482|E fitove raundin
+1483|{points, plural, one {# pikë} other {# pikë}} · {distance}
+1484|Fikur
+1485|Bardhë-argjend
+1486|Lejla
+1487|E kuqe
+1489|Flakë
+1490|Krisma
+1491|Bllokim trafiku
+1492|Punime në rrugë
+1493|Ngarkesë e rënë
+1494|Tunel
+1495|Korridori i shpëtimit
+1496|Transport i rëndë
+1497|Stuhi
+1498|Konvoj makinash sportive
+1499|Gjumë në timon
+1500|U zhbllokua një event i ri: {event}
+1501|BLLOKIM TRAFIKU
+1502|Katër sinjalet ndezur përpara
+1503|Punime në rrugë përpara
+1504|NGARKESË E RËNË
+1505|Në korsinë e majtë
+1506|Në korsinë e mesit
+1507|Në korsinë e djathtë
+1508|Sirenë! Hap korridorin e shpëtimit
+1509|KORRIDOR SHPËTIMI
+1510|Hap rrugën – ndërro korsinë
+1511|Korridori i shpëtimit u hap!
+1512|TRANSPORT I RËNDË
+1513|Shumë i gjerë – kaloje majtas
+1514|Konvoj makinash sportive!
+1515|ALARM PËR STUHI
+1516|Shi i dendur – dukshmëri e dobët
+1517|Zgjuar!
+1518|Hapi sytë!
+1519|Prek ekranin që të mos të zërë gjumi
+1520|Xhiro me boost – nuk vlen për renditjen
+1521|Raund 1v1 – nuk vlen për renditjen
+1522|Kjo xhiro nuk vlen për renditjen.
+1523|Për renditjen vlen vetëm xhiroja deri këtu.
+1524|Boost monedhash: +{count, plural, one {# monedhë} other {# monedha}}
+1525|Detyra speciale {car} – makina u zhbllokua
+1526|Detyra speciale {car} – u krye (makina vjen së shpejti)
+1527|Detyrë speciale · {task}
+1528|Mjeshtëria {car} · niveli {level}
+1529|Titulli “{title}”
+1530|{name} {tier}
+1531|Arritje · {goal}
+1532|Dyqani
+1533|Battle Pass
+1534|Diamante: hap dyqanin
+1535|{count, plural, one {#{open} diamant{close}} other {#{open} diamante{close}}}
+1536|Për diamantet duhet një llogari loje
+1537|Hyr në llogari për t’i blerë ose për t’i shpenzuar.
+1538|Hyr
+1539|Hyr në llogari, që diamantet t’i përkasin llogarisë sate të lojës.
+1540|S’ka lidhje me dyqanin
+1541|Po ngarkohet gjendja…
+1542|Pagesa po kontrollohet ({count}). Diamantet shfaqen pas konfirmimit.
+1543|Hyr me llogarinë tënde të lojës.
+1544|Nuk ka lidhje me dyqanin. Nuk u zbrit dhe nuk u shtua asgjë.
+1545|Mungon përgjigjja e dyqanit. Po kontrollojmë nëse veprimi u krye. Nuk zbritet kurrë dy herë.
+1546|Dyqani ende nuk është aktivizuar në server.
+1547|{count, plural, one {Të mungon # diamant.} other {Të mungojnë # diamante.}}
+1548|Çmimi ose oferta ka ndryshuar. Nuk u zbrit asgjë – kontrollo përsëri.
+1549|Sezoni ka ndryshuar ose ka mbaruar. Nuk u zbrit asgjë.
+1550|E ke arritur tashmë nivelin e fundit.
+1551|Nuk kanë mbetur më aq shumë nivele. Nuk u zbrit asgjë.
+1552|Progresi yt në Pass ende nuk është sinkronizuar. Nuk u zbrit asgjë. Prit pak dhe provo përsëri.
+1553|Blerja u anulua. Nuk u zbrit asgjë.
+1554|Pagesa ende po kontrollohet. Diamantet vijnë sapo ajo të konfirmohet.
+1555|Blerjet ende nuk janë aktivizuar.
+1556|Blerjet bëhen vetëm në aplikacionin nga App Store ose nga Google Play.
+1557|Këtu nuk mund të blihet.
+1558|Store-i nuk e përfundoi blerjen.
+1559|Premium Pass e ke tashmë.
+1560|Profili yt i shoferit ende nuk është lidhur online. Nuk u zbrit asgjë. Rinise lojën me internet dhe provo përsëri.
+1561|Së pari krijo një profil shoferi me emër. Premium Pass lidhet me profilin tënd. Nuk u zbrit asgjë.

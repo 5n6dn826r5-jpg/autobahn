@@ -1,6 +1,7 @@
 // Installations-Seite: Im Browser auf dem Handy muss Highway Overdose erst auf den Home-Bildschirm,
 // danach startet es dort wie eine echte App (Vollbild, offline). Aufbau wie bei ArrowAway.
 // In der installierten App (standalone) und in automatischen Tests erscheint die Seite nicht.
+import { t, th, datum, uhrzeit, sprachInfo, beiWechsel } from './i18n.js?v=20261228050039';
 
 const ua = navigator.userAgent;
 const standalone = matchMedia('(display-mode: standalone)').matches
@@ -23,44 +24,45 @@ function render(gate) {
   let body = '';
   if (isIOS) {
     body = `<ol class="gsteps">
-        ${step(1, 'Tippe unten auf <b>•••</b> oder auf das <b>Teilen</b>-Symbol', DOTS + SHARE)}
-        ${step(2, 'Wähle <b>Teilen</b> und dann <b>Zum Home-Bildschirm</b> (evtl. nach unten scrollen)', PLUS)}
-        ${step(3, 'Tippe oben rechts auf <b>Hinzufügen</b>')}
-        ${step(4, 'Starte <b>Highway Overdose</b> vom Home-Bildschirm', APP)}
+        ${step(1, th('install.ios.tapShare'), DOTS + SHARE)}
+        ${step(2, th('install.ios.addToHome'), PLUS)}
+        ${step(3, th('install.ios.add'))}
+        ${step(4, th('install.ios.start'), APP)}
       </ol>
-      <div class="ghint"><b>Link in WhatsApp, Instagram & Co. geöffnet?</b> Dann geht es dort nicht. Kopiere den Link und öffne ihn in <b>Safari</b>.</div>
-      <button class="gbtn alt" id="gCopy">Link kopieren</button>`;
+      <div class="ghint">${th('install.ios.inAppHint')}</div>
+      <button class="gbtn alt" id="gCopy">${th('install.copyLink')}</button>`;
   } else if (isAndroid) {
-    body = `<button class="gbtn" id="gInstall" ${deferred ? '' : 'hidden'}>App installieren</button>
+    body = `<button class="gbtn" id="gInstall" ${deferred ? '' : 'hidden'}>${th('install.android.install')}</button>
       <ol class="gsteps">
-        ${step(1, 'Tippe in Chrome oben rechts auf <b>⋮</b>', VERT)}
-        ${step(2, 'Wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>', PLUS)}
-        ${step(3, 'Bestätige mit <b>Installieren</b>')}
-        ${step(4, 'Starte <b>Highway Overdose</b> vom Startbildschirm', APP)}
+        ${step(1, th('install.android.tapMenu'), VERT)}
+        ${step(2, th('install.android.addToHome'), PLUS)}
+        ${step(3, th('install.android.confirm'))}
+        ${step(4, th('install.android.start'), APP)}
       </ol>
-      ${inApp ? '<div class="ghint">Du bist in einer App wie Instagram oder WhatsApp. Öffne den Link zuerst in <b>Chrome</b>.</div>' : ''}
-      <button class="gbtn alt" id="gCopy">Link kopieren</button>`;
+      ${inApp ? `<div class="ghint">${th('install.android.inAppHint')}</div>` : ''}
+      <button class="gbtn alt" id="gCopy">${th('install.copyLink')}</button>`;
   } else {
-    body = `<div class="ghint">Highway Overdose ist fürs Handy gemacht. Öffne diesen Link auf deinem iPhone oder Android-Handy und füge das Spiel zum Home-Bildschirm hinzu.</div>
-      <button class="gbtn alt" id="gCopy">Link kopieren</button>
-      <button class="glink" id="gSkip">Trotzdem hier im Browser spielen</button>`;
+    body = `<div class="ghint">${th('install.desktopHint')}</div>
+      <button class="gbtn alt" id="gCopy">${th('install.copyLink')}</button>
+      <button class="glink" id="gSkip">${th('install.playHere')}</button>`;
   }
   const v = new URL(import.meta.url).searchParams.get('v') || '';
   if (!gate.querySelector('.gver') && v.length >= 12) {
     const b = document.createElement('div');
     b.className = 'gver';
-    b.textContent = `Version ${v.slice(6, 8)}.${v.slice(4, 6)}. ${v.slice(8, 10)}:${v.slice(10, 12)}`;
+    const am = new Date(+v.slice(0, 4), +v.slice(4, 6) - 1, +v.slice(6, 8), +v.slice(8, 10), +v.slice(10, 12));
+    b.textContent = t('install.version', { date: () => datum(am, { day: '2-digit', month: '2-digit' }), time: () => uhrzeit(am) });
     gate.appendChild(b);
   }
   gate.querySelector('.gin').innerHTML = `
     <img class="glogo" src="brand/logo.svg" alt="HIGHWAY OVERDOSE">
-    <h2>Hol dir Highway Overdose</h2>
-    <p class="glead">Füge das Spiel zu deinem Home-Bildschirm hinzu – dann startet es wie eine echte App, im Vollbild, mit Ton und auch ohne Internet.</p>
+    <h2>${th('install.title')}</h2>
+    <p class="glead">${th('install.lead')}</p>
     ${body}`;
   const c = gate.querySelector('#gCopy');
   if (c) c.addEventListener('click', async () => {
     const url = location.href.split('#')[0].split('?')[0];
-    try { await navigator.clipboard.writeText(url); c.textContent = 'Link kopiert ✓'; } catch { c.textContent = url; }
+    try { await navigator.clipboard.writeText(url); c.textContent = t('install.linkCopied'); } catch { c.textContent = url; }
   });
   const i = gate.querySelector('#gInstall');
   if (i) i.addEventListener('click', async () => {
@@ -82,13 +84,17 @@ function render(gate) {
 
 function done(gate) {
   gate.querySelector('.gin').innerHTML = `<img class="glogo" src="brand/logo.svg" alt="HIGHWAY OVERDOSE">
-    <h2>Geschafft!</h2><p class="glead">Highway Overdose ist jetzt auf deinem Startbildschirm. Öffne es dort, um zu spielen.</p>`;
+    <h2>${th('install.done.title')}</h2><p class="glead">${th('install.done.text')}</p>`;
 }
 
 if (!standalone && !navigator.webdriver) {
   const gate = document.createElement('div');
   gate.id = 'gate';
-  gate.innerHTML = '<div class="gin"></div>';
+  // Sprachwahl: das Spiel lädt hinter dieser Seite schon und öffnet auf dieses Zeichen seine Sprachauswahl (sprachmenue.js)
+  gate.innerHTML = `<button type="button" class="glang" data-t-label="language.setting" aria-label="${th('language.setting')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><b translate="no">${sprachInfo().z}</b></button><div class="gin"></div>`;
+  const gl = gate.querySelector('.glang');
+  gl.addEventListener('click', () => { globalThis.__sprachwunsch = true; dispatchEvent(new Event('ho-sprache')); });
+  beiWechsel(() => { gl.querySelector('b').textContent = sprachInfo().z; });
   document.body.appendChild(gate);
   document.documentElement.classList.add('gated');
   addEventListener('beforeinstallprompt', (e) => {

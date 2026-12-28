@@ -1,0 +1,260 @@
+1301|{goal}× Kontrol geri kazanıldı
+1302|{n} / {goal} × Kombo ustası
+1303|{goal}× Kombo ustası
+1304|Tacho-Tim
+1305|Tim limon yeşili
+1306|Acemi, sık hata yapar. Isınmak için ideal.
+1307|Tacho terbiyecisi
+1308|Demek yeni gelen sensin? Görüşürüz.
+1309|Umarım bolca vaktin vardır!
+1310|Hehe, geçtim gitti!
+1311|Uf, kıl payıydı!
+1312|Dur, beni de bekle!
+1313|Stop lambalarımı görüyor musun?
+1314|Tamam… iyisin.
+1315|Belki bir dahaki sefere, acemi.
+1316|Aile Arabası
+1317|Aile bebek mavisi
+1318|Eğlencelik rakip, şaşırtıcı derecede hızlı, emniyet şeridini sever.
+1319|Ailenin korkulu rüyası
+1320|Annem bugün hızlı sürebilirsin dedi!
+1321|Kemerleri takın çocuklar!
+1322|Yol verin, aile geliyor!
+1323|Hop! Çocuklar uyuyor!
+1324|Mola verdik, tamam mı?
+1325|Frene basan kaybeder!
+1326|Tamam… iyisin. Çocuklar hayran kaldı.
+1327|Bir aile arabasına geçildin. Ah, acıdı.
+1328|Retro-Ralle
+1329|Ralle retro turuncusu
+1330|Sürekli slalom yapar ve şeritleri kapatır.
+1331|Ralle süpürücüsü
+1332|Eskiden her şey daha güzeldi, arabalar da.
+1333|Old school, baby!
+1334|Retro moderni döver!
+1335|Hoppa, güzel slalom!
+1336|Karbüratörüme bir saniye lazım…
+1337|Sol, sağ, sol. Sen yapabilir misin?
+1338|Tamam… iyisin. Neredeyse 80'lerdeki gibi.
+1339|Klasikler kazanır, o kadar.
+1340|Trafik Magandası
+1341|Maganda mat siyahı
+1342|Tamponuna yapışır, sıkıştırır ve seni trafiğe doğru iter.
+1343|Maganda avcısı
+1344|Sol şerit benim şeridim.
+1345|Yol ver, yoksa ben açarım!
+1346|Sağ şerit boş, kaplumbağa!
+1347|Çekil!
+1348|Ensendeyim…
+1349|Bir selektör ister misin?
+1350|Tamam… iyisin. Helal olsun.
+1351|Dedim sana: Çekil yoldan!
+1352|Gece Şahini
+1353|Gece Şahini moru
+1354|Gece yarışı. Rakibin biraz daha hızlı, onu ancak hava koridoruyla yakalarsın.
+1355|Şahin avcısı
+1356|Gece benim.
+1357|Stop lambalarıma tutun.
+1358|Gece için fazla yavaşsın.
+1359|Kıl payı. Ama zarif.
+1360|Fırsatın varken hava koridorumu kullan.
+1361|Karanlıkta görünmüyorsun bile.
+1362|Tamam… iyisin. Gece artık senin.
+1363|Karanlıkta kaybolursun.
+1364|İkizler
+1365|İkiz turkuaz
+1366|İkiz macenta
+1367|Aynı anda iki rakip: İkisinden de önce bitirmelisin. Biri önünü kapatır, diğeri kaçar.
+1368|İkizlerin belası
+1369|Biz iki kişiyiz. Sen değilsin.
+1370|Bir elin nesi var, iki elin sesi var!
+1371|Birimiz hep önde.
+1372|Hop! Kardeşim, dikkat et!
+1373|Kardeşim halleder.
+1374|Geçsene… geçebilirsen.
+1375|Tamam… iyisin. İkimize karşı bile.
+1376|İkiye bir, belliydi zaten.
+1377|Outlaw
+1378|Outlaw kan kırmızısı
+1379|Hızlanmada acımasız, yüksek hızda daha zayıf. Polis ikinizin de peşinde.
+1380|Kanun bekçisi
+1381|Kural mı? Hiç duymadım.
+1382|Sirenleri duyuyor musun? Bizim için çalıyor.
+1383|V8 güle güle diyor!
+1384|Ha! Az kalsın!
+1385|Yüksek hızda nefesim yetmiyor…
+1386|Aynasızlar önce seni yakalar!
+1387|Tamam… iyisin. Kanunlara uyan biri için.
+1388|Outlaw'lar hep kazanır.
+1389|Profesör
+1390|Profesör gümüşü
+1391|Kusursuz çizgilerle, hatasız sürer. Ancak iyi nitro zamanlamasıyla yenilir (yarış için 3 nitro verilir).
+1392|Profesörü yenen
+1393|İlginç. Hadi bunu hesaplayalım.
+1394|İdeal çizgi asla yalan söylemez.
+1395|Fizik benim tarafımda.
+1396|Her zamanki gibi hassas.
+1397|Küçük bir sapma. Düzeltiliyor.
+1398|Çizgin… verimsiz.
+1399|Tamam… iyisin. Bu hesapta yoktu.
+1400|Öngörüldüğü gibi.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Yarışın ortasında fırtına ve bir tünel devreye girer.
+1404|Şeytan çıkaran
+1405|Cehenneme hoş geldin.
+1406|Birazdan ortalık kızışacak.
+1407|Yan!
+1408|Sıcak, değil mi?
+1409|Fırtına benim tarafımda.
+1410|Sıcağı hissediyor musun?
+1411|Tamam… iyisin. Şeytan gibi iyisin.
+1412|Cehenneme kadar yolun var.
+1413|OVERDOSE Black
+1414|3 aşamalı yarış: yoğun trafik → polis → fırtına. Yarış için 3 nitro verilir.
+1415|OVERDOSE'u yenen
+1416|Neye bulaştığını hiç bilmiyorsun.
+1417|Fazla yavaş.
+1418|Bu hiçbir şeyi değiştirmez.
+1419|Sen sadece bir gölgesin.
+1420|Tamam… iyisin. Artık Overdose sensin.
+1421|Hazır olunca geri gel.
+1422|km/sa
+1423|Hava koridoru
+1424|hazır
+1425|yana çık
+1426|Test sürüşü: {car} – tek sürüş
+1427|Araç
+1428|Gelen kutusunda hediye var
+1429|Kıl payı
+1430|Nitro yok
+1431|Nitro bitti
+1432|Nitro yok – mağazadan satın al
+1433|Polis!
+1434|Takviye geldi!
+1435|Polis kaza yaptı!
+1436|Polis pes etti
+1437|Atlattın!
+1438|Polis kapalı
+1439|Radara yakalandın · {speed}
+1440|İkinci şans!
+1441|Devam!
+1442|{sec, plural, one {{n} saniye} other {{n} saniye}}
+1443|+{count, plural, one {# puan} other {# puan}}
+1444|+{count, plural, one {# jeton} other {# jeton}}
+1445|Ekstra can toplandı
+1446|Süper boost
+1447|Çift XP
+1448|+1 elmas
+1449|Ödünç araç hazırlanıyor…
+1450|Bitiş!
+1451|Süre doldu
+1452|Hayalet: {name}
+1453|En iyi sürenin hayaleti
+1454|Arkadaş
+1455|Kayıtlı sürüş bozuk.
+1456|Hayalet yüklenmedi: {reason} Sürüş hayaletsiz başlıyor.
+1457|Paylaşım geri çekildi.
+1458|Hayalet silindi.
+1459|Çevrimiçi profile giriş yapılmamış.
+1460|Zaman aşımı.
+1461|Çevrimiçi profil yok.
+1462|Sunucu reddetti.
+1463|Kayıt yok.
+1464|Kayıt bozuk.
+1465|Hayaletler sunucuda henüz kurulmadı.
+1466|1v1'de duraklatma yok
+1467|Bitirmek pes etmek demektir: Yarışı kaybedersin.
+1468|Bitirmek pes etmek demektir: Süre sayılmaz.
+1469|Eğitimde hiçbir şey sayılmaz. Daha sonra devam edebilirsin.
+1470|Parkur
+1471|Mod
+1472|Mesafe
+1473|Hız
+1474|Süre
+1475|Puan
+1476|Rakipler
+1477|1v1
+1478|Yakalandın!
+1479|Durduruldun!
+1480|Pes ettin
+1481|Sürüş bitti
+1482|Raunt kazanıldı
+1483|{points, plural, one {# puan} other {# puan}} · {distance}
+1484|Kapalı
+1485|Beyaz-gümüş
+1486|Mor
+1487|Kırmızı
+1489|Alevler
+1490|Patlamalar
+1491|Trafik kuyruğu
+1492|Yol çalışması
+1493|Dökülen yük
+1494|Tünel
+1495|Yaşam koridoru
+1496|Ağır nakliye
+1497|Fırtına
+1498|Spor araba konvoyu
+1499|Direksiyonda uyku
+1500|Yeni yol olayı açıldı: {event}
+1501|TRAFİK KUYRUĞU
+1502|İleride dörtlüler yanıyor
+1503|İleride yol çalışması
+1504|DÖKÜLEN YÜK
+1505|Yolun solunda
+1506|Yolun ortasında
+1507|Yolun sağında
+1508|Siren! Yaşam koridoru aç
+1509|YAŞAM KORİDORU
+1510|Yol ver – şerit değiştir
+1511|Yaşam koridoru açıldı!
+1512|AĞIR NAKLİYE
+1513|Çok geniş – soldan geç
+1514|Spor araba konvoyu!
+1515|FIRTINA UYARISI
+1516|Şiddetli yağmur – görüş kötü
+1517|Uyanıksın!
+1518|Gözlerini aç!
+1519|Uyanık kalmak için dokun
+1520|Boostlu sürüş – sıralamada sayılmaz
+1521|1v1 raundu – sıralamada sayılmaz
+1522|Bu sürüş sıralamada sayılmaz.
+1523|Sıralamada yalnızca buraya kadarki sürüş sayılır.
+1524|Jeton boostu: +{count, plural, one {# jeton} other {# jeton}}
+1525|Özel görev tamam – {car} açıldı
+1526|Özel görev tamam – {car} (araç yakında geliyor)
+1527|Özel görev · {task}
+1528|{car} ustalığı · Seviye {level}
+1529|“{title}” unvanı
+1530|{name} {tier}
+1531|Başarım · {goal}
+1532|Mağaza
+1533|Battle Pass
+1534|Elmaslar: Mağazayı aç
+1535|{count, plural, one {#{open} elmas{close}} other {#{open} elmas{close}}}
+1536|Elmas için oyun hesabı gerekiyor
+1537|Elmas satın almak veya harcamak için giriş yap.
+1538|Giriş yap
+1539|Giriş yap ki elmaslar oyun hesabına ait olsun.
+1540|Mağazaya ulaşılamıyor
+1541|Bakiye yükleniyor…
+1542|Ödeme kontrol ediliyor ({count}). Elmaslar onaydan sonra görünür.
+1543|Oyun hesabınla giriş yap.
+1544|Mağazayla bağlantı yok. Hiçbir işlem yapılmadı.
+1545|Mağazadan yanıt gelmedi. İşlemin yapılıp yapılmadığını kontrol ediyoruz. Asla iki kez ücret alınmaz.
+1546|Mağaza sunucuda henüz kurulmadı.
+1547|{count, plural, one {# elmasın eksik.} other {# elmasın eksik.}}
+1548|Fiyat veya teklif değişti. Hiçbir işlem yapılmadı. Tekrar kontrol et.
+1549|Sezon değişti veya bitti. Hiçbir işlem yapılmadı.
+1550|Son kademeye zaten ulaştın.
+1551|O kadar kademe kalmadı. Hiçbir işlem yapılmadı.
+1552|Pass ilerlemen henüz eşitlenmedi. Hiçbir işlem yapılmadı. Biraz bekle ve tekrar dene.
+1553|Satın alma iptal edildi. Hiçbir ücret alınmadı.
+1554|Ödeme hâlâ kontrol ediliyor. Onaylanınca elmaslar gelir.
+1555|Satın alma henüz açılmadı.
+1556|Satın alma yalnızca App Store veya Google Play'den indirilen uygulamada çalışır.
+1557|Burada satın alma yapılamıyor.
+1558|Mağaza uygulaması satın alma işlemini tamamlamadı.
+1559|Premium Pass zaten sende var.
+1560|Sürücü profilin henüz çevrimiçi giriş yapmadı. Hiçbir işlem yapılmadı. Oyunu internet bağlantısıyla yeniden başlat ve tekrar dene.
+1561|Önce isimli bir sürücü profili oluştur. Premium Pass profiline aittir. Hiçbir işlem yapılmadı.

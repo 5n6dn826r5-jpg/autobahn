@@ -1,0 +1,260 @@
+1041|Plameny z koncovek při zážehu a na konci nitra. Tuning → Vzhled → Doplňky → Výfuk.
+1042|Tři rány s plameny a jiskrami, když nitro skončí. Tuning → Vzhled → Doplňky → Výfuk.
+1043|Nový klakson pro tlačítko klaksonu při jízdě. Tuning → Vzhled → Doplňky → Klakson.
+1044|Lak z passu pro všechna tvoje auta, zdarma. Tuning → Vzhled → Lak → Laky z passu.
+1045|Náhled SPZ
+1046|Vzadu
+1047|Vpředu
+1048|Náhodně
+1049|Obnovit
+1050|Použít
+1051|Písma: GL-Nummernschild (volné), D-DIN (OFL) · Vlajky: flag-icons (MIT) · Znaky kantonů: ch-canton-symbols (CC BY-SA 4.0) · Kódy DE: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Název nebo zkratka
+1054|Hledat město nebo zkratku
+1055|Vybrat zemi
+1056|Název, ISO nebo značka (např. FL)
+1057|Značka {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · SPZ země {country}
+1060|{codes} · žádné SPZ pro osobní auta
+1061|{codes} · připravujeme
+1062|{codes} · stejné jako {country}
+1063|Oblíbené: {country}
+1064|Oblíbené
+1065|Naposledy použité
+1066|{count, plural, one {# výsledek} few {# výsledky} many {# výsledku} other {# výsledků}}
+1067|Všechny země A–Z
+1068|Všechny
+1069|Evropa
+1070|Asie
+1071|Afrika
+1072|Severní Amerika
+1073|Jižní Amerika
+1074|Oceánie
+1075|Albánie
+1076|Rakousko
+1077|Bosna a Hercegovina
+1078|Belgie
+1079|Švýcarsko
+1080|Česká republika
+1081|Německo
+1082|Španělsko
+1083|Francie
+1084|Spojené království
+1085|Řecko
+1086|Chorvatsko
+1087|Itálie
+1088|Lichtenštejnsko
+1089|Severní Makedonie
+1090|Nizozemsko
+1091|Polsko
+1092|Srbsko
+1093|Turecko
+1094|Kosovo
+1095|SPZ
+1096|Okres
+1097|Druh
+1098|Číslice a písmena
+1099|Kanton
+1100|Číslo
+1101|Kraj
+1102|První číslice
+1103|Zbytek
+1104|Zkratka města
+1105|Písmena
+1106|Čísla
+1107|Matrícula
+1108|Département
+1109|Kód oblasti
+1110|Údaj o stáří
+1111|Náhodná písmena
+1112|Město
+1113|Číslice a písmena
+1114|Značka
+1115|Region
+1116|Kenteken
+1117|Okres
+1118|Série
+1119|Místo
+1120|Provincie
+1121|Písmena a čísla
+1122|Běžná SPZ
+1123|SPZ na přání
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basilej-venkov
+1129|Basilej-město
+1130|Fribourg
+1131|Ženeva
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Lucern
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Curych
+1150|{code} okres {name}
+1151|{code} Varšava ({name})
+1152|Varšava-západ
+1153|Łódź-východ
+1154|{name} (město)
+1155|{name} (okres)
+1156|Formát vzadu
+1157|Formát vpředu
+1158|Jednořádková {size}
+1159|Dvouřádková {size}
+1160|Dlouhý formát {size}
+1161|Vysoký formát {size}
+1162|Dlouhá {size}
+1163|Obdélníková {size}
+1164|{size} s polem UK
+1165|{size} dvouřádková
+1166|V této zemi nebo státě se přední SPZ nepoužívá.
+1167|Žádná přední SPZ
+1168|Žádná SPZ
+1169|Tvoje současná SPZ
+1170|Už obsazená
+1171|Offline: jestli je SPZ volná, se ověří při uložení.
+1172|Tuto SPZ už někdo má.
+1173|Tato SPZ je volná.
+1174|SPZ teď nejde načíst. Zkontroluj připojení.
+1175|Nejvýš {max, plural, one {# znak} few {# znaky} many {# znaku} other {# znaků}}, teď jich je {n}.
+1176|Tato kombinace znaků není povolená.
+1177|{field}: neexistuje.
+1178|{field}: vyber ze seznamu.
+1179|{field}: vyplň pole.
+1180|{field}: povolené formáty jsou {list}.
+1181|{field}: tato kombinace se nevydává.
+1182|{field}: nevydává se.
+1183|{field}: přesně {count, plural, one {# číslice} few {# číslice} many {# číslice} other {# číslic}}.
+1184|{field}: přesně {count, plural, one {# znak} few {# znaky} many {# znaku} other {# znaků}}.
+1185|{field}: {min} až {max, plural, one {# číslice} few {# číslice} many {# číslice} other {# číslic}}.
+1186|{field}: {min} až {max, plural, one {# znak} few {# znaky} many {# znaku} other {# znaků}}.
+1187|{field}: jen číslice.
+1188|{field}: bez 0 na začátku.
+1189|{field}: nejméně {value}.
+1190|{field}: nejvýš {value}.
+1191|{field}: „{char}“ není povoleno.
+1192|Hlavní město spolkové země: 4 až 6 znaků.
+1193|Okres: 3 až 5 znaků.
+1194|SPZ na přání: nejdřív písmena, pak číslice (např. ABC 1).
+1195|Běžná SPZ: nejdřív číslice (bez 0 na začátku), pak písmena (např. 123 AB).
+1196|Údaj o stáří: 02–26 nebo 51–76.
+1197|Dvě písmena, tři číslice, dvě písmena, např. AB 123 CD (bez O, Q, V, W, X, Y; ne se Z).
+1198|Formát A12-B-345 s písmeny A, E, O, J, K, M, T.
+1199|Formát 1-ABC-123: číslice 1–9, tři písmena, tři číslice.
+1200|Po písmenu kraje: jedna číslice, pak čtyři číslice (např. 1A2 3456).
+1201|Čtyři číslice a tři souhlásky, např. 1234 BCD (žádné samohlásky, žádné Q ani Ñ).
+1202|Formát AA-123-AA (bez I, O, U; ne SS, ne WW na začátku).
+1203|Tři písmena (A B E Z H I K M N O P T Y X), pomlčka, čtyři číslice.
+1204|Tři nebo čtyři číslice, pomlčka, jedno nebo dvě písmena, např. 123-AB.
+1205|Dvě písmena, tři číslice, dvě písmena, např. GH 123AB (bez I, O, Q, U).
+1206|Čtyři číslice a dvě písmena, např. 1234 AB (bez Q, W, X, Y).
+1207|Kenteken: sériové číslo podle vzoru RDW, např. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Série neodpovídá kódu okresu (2 písmena: 12345, 1234A, 123AC; 3 písmena: A123, 12AC).
+1209|Tři nebo čtyři číslice, pomlčka, dvě písmena, např. 123-AB.
+1210|Po provincii: 1 písmeno + 4–5 číslic, 2 písmena + 3–4 číslice nebo 3 písmena + 2–3 číslice.
+1211|Tři číslice (101–999) a dvě písmena A–Q, např. 234-AB.
+1212|520 × 112 podle DPSHTRR. Žádný regionální kód. Písmena bez O, Q, V, X, Y, W; Z na začátku jen pro státní vozidla.
+1213|520 × 120, případně 300 × 200, výška písma 67 mm, červeno-bílo-červené okrajové pruhy (výška pruhu 8 mm je odhad). Znak spolkové země silně zjednodušený, s názvem země. Písmo: D-DIN jako přiblížení. Zkratky úřadů (BH, BP, FV, JW, zemské vlády) nelze vybrat. Zkratka B = Bregenz (zdroj uvádí B i pro zemskou vládu Burgenlandu).
+1214|520 × 110, bez pole země, bez vazby na místo. Jen písmena, která v latince i cyrilici vypadají stejně: A E O J K M T.
+1215|520 × 110, písmo a okraj rubínově červené (RAL 3003). Formát číslice-tři písmena-tři číslice.
+1216|Rozměry vpředu 300 × 80, vzadu 500 × 110 nebo 300 × 160 (Wikipedia/VTS). Písmo: D-DIN jako přiblížení švýcarskému písmu na SPZ. Nejvýš 6 číslic; nejvyšší čísla jednotlivých kantonů nejsou doložena. Okraj a výšky písma odvozeny z referenčních snímků.
+1217|520 × 110. Druhý znak = písmeno kraje, pak číslice nebo písmeno, mezera, čtyři číslice.
+1218|FE-Mittelschrift (GL-Nummernschild, volné), u příliš dlouhé kombinace Engschrift jako ve FZV. Známky nakresleny zjednodušeně. Europole 44 mm přes vnitřní výšku (zdroj uvádí 45 × 88 mm, zobrazení podle referenčních fotek).
+1219|500 × 110, celostátní číslo: čtyři číslice a tři souhlásky (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, číslo celostátní (bez vazby na místo). Pravé pole: číslo departementu lze zvolit libovolně. Písmena bez I, O, U; SS a WW se nevydávají.
+1221|Vpředu bílá, vzadu žlutá, výška znaků 79 mm, mezera mezi skupinami 33 mm. Předepsané písmo (Charles Wright 2001) není volné: D-DIN Bold jako přiblížení. Kód oblasti: první písmeno podle oblastí DVLA (bez I, Q, Z), druhé bez I, Q, Z (ne každá kombinace se skutečně vydává). Formát Severního Irska zatím chybí.
+1222|520 × 110. Jen Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (vypadají stejně jako A B E Z H I K M N O P T Y X).
+1223|520 × 110. Chorvatský znak mezi kódem města a číslicemi. Q, W, X, Y se nepoužívají.
+1224|Vzadu 520 × 110, vpředu 360 × 110. Pravé pole (rok/provincie) je dobrovolné. Písmena bez I, O, Q, U.
+1225|Bílé písmo na černé, poloměr rohů 1 cm, malý státní znak (dělený zlatá/červená, černě orámovaný) mezi FL a číslem. Písmo jako ve Švýcarsku: D-DIN jako přiblížení. Až 5 číslic.
+1226|520 × 110, rámová linka s poloměrem rohů 12. Červené pole: regionální kód a dvě koncová písmena v cyrilici. Písmena bez Q, W, X, Y.
+1227|Písmo Kenteken není volné: D-DIN Bold jako přiblížení. Rozdělení řádků na tabulce 340 × 210 není doloženo (předpoklad: skupiny 1–2 nahoře, skupina 3 dole).
+1228|520 × 110. Dvoupísmenné kódy okresů: 5 číslic, 4 číslice + písmeno nebo 3 číslice + 2 písmena; třípísmenné: písmeno + 3 číslice nebo 2 číslice + 2 písmena. Žádné Q; B, D, I, O, Z se v sérii nepoužívají.
+1229|520 × 110 (infobox; v textu 520,5 × 112,9). Mezi kódem místa a číslicemi srbský kříž ve štítu, pod ním kód místa v cyrilici. Od roku 2017 žádné Ć Č Š Ž Đ W Y v sérii.
+1230|520 × 110, modrý pruh TR bez hvězd EU. Písmo neuvedeno: D-DIN Bold jako přiblížení. Písmena bez Ç Ğ İ Ö Ş Ü Q W X; po kódu provincie nejvýš 6 znaků.
+1231|520 × 110, bílá reflexní, černý rámeček 4 mm, černé písmo. Regionální kód, znak, tři číslice (od 101), pomlčka, dvě písmena A–Q.
+1232|Rivalové
+1233|Sbírej reputaci v běžných jízdách a splň úkol dalšího rivala – pak tě vyzve. V závodě jedeš zapůjčeným autem v sériovém stavu.
+1234|{place}. místo
+1235|„{text}“
+1236|Zapůjčené auto
+1237|PORAŽEN
+1238|Tvoje reputace
+1239|další stupeň {n}
+1240|{count, plural, one {{n} mince} few {{n} mince} many {{n} mince} other {{n} mincí}}
+1241|{n} XP do passu
+1242|{n} reputace
+1243|Titul „{title}“
+1244|Lak + samolepka
+1245|Odveta
+1246|Odveta · odměna připravena
+1247|Vyzvat
+1248|Vzdálenost
+1249|Zatím zamčeno – splň obojí:
+1250|Reputace {n} / {goal}
+1251|Vyraž – rival se objeví v tvé příští jízdě.
+1252|Výzva · {place}. místo
+1253|Odveta · {place}. místo
+1254|Výhra nad rivalem · {place}. místo
+1255|Prohra s rivalem · {place}. místo
+1256|Bouračka – prohra s rivalem · {place}. místo
+1257|Zastaveno – prohra s rivalem · {place}. místo
+1258|VS
+1259|Tvoje zapůjčené auto: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} k · 0–100 za {time} s · {speed} km/h · sériové, bez tuningu
+1261|Vzdálenost: <b>{distance}</b>
+1262|Vzdálenost: <b>{distance}</b> · o něco těžší než poprvé
+1263|Jedeme
+1264|Auto se načítá…
+1265|Odveta vyhrána – odměnu za tento týden už máš.
+1266|Lak „{paint}“ pro tvé auto {car}
+1267|Nové: titul „{title}“ · {paints} · samolepka „{sticker}“
+1268|Nové: titul „{title}“ · {paints} · samolepka „{sticker}“ · <b>{special}</b> v tvé garáži
+1269|Další rival · {place}. místo
+1270|{ruf} reputace + {task}
+1271|Všech 10 rivalů je poraženo. Teď jsi číslo 1.
+1272|Jen o {n} s!
+1273|Znovu
+1274|Reputace: +{n} (celkem {total})
+1275|Rival {name}: {task}
+1276|Čeká na tebe rival – vyraž!
+1277|{name}: bouračka!
+1278|Policie honí vás oba!
+1279|Fáze 1: Hustý provoz
+1280|Fáze 2: Policie
+1281|Fáze 3: Bouřka
+1282|RIVAL OBJEVEN
+1283|VÝHRA
+1284|{n} / {goal, plural, one {# dokončená jízda v režimu Klasika} few {# dokončené jízdy v režimu Klasika} many {# dokončené jízdy v režimu Klasika} other {# dokončených jízd v režimu Klasika}}
+1285|{goal, plural, one {# dokončená jízda v režimu Klasika} few {# dokončené jízdy v režimu Klasika} many {# dokončené jízdy v režimu Klasika} other {# dokončených jízd v režimu Klasika}}
+1286|{n} / {goal} km po odstavném pruhu
+1287|{goal} km po odstavném pruhu
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Únik agresorovi
+1291|{goal}× Únik agresorovi
+1292|{n} / {goal} × Závětří
+1293|{goal}× Závětří
+1294|{n} / {goal} × Dvojitá změna pruhu
+1295|{goal}× Dvojitá změna pruhu
+1296|{n} / {goal} × Policie setřesena
+1297|{goal}× Policie setřesena
+1298|{n} / {goal} × O vlásek
+1299|{goal}× O vlásek
+1300|{n} / {goal} × Kontrola zpět

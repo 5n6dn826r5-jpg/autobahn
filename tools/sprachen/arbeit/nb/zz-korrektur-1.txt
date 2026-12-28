@@ -1,0 +1,28 @@
+198|Lyktelys
+207|Politiet ristet av {count}×
+357|Differanse
+479|Kjør videre: Du låser opp nye biler med kilometer og betaler dem med mynter.
+510|Slå OVERDOSE i modusen Rivaler (kan ikke kjøpes)
+714|Politiet ristet av
+772|Racerkjører
+1041|Flammestøt fra eksosrørene når nitroen tennes og når den tar slutt. Tuning → Utseende → Ekstra → Eksos.
+1051|Skrifter: GL-Nummernschild (fri), D-DIN (OFL) · Flagg: flag-icons (MIT) · Kantonvåpen: ch-canton-symbols (CC BY-SA 4.0) · Tyske stedskoder: german-license-plate-prefixes (CC BY 3.0)
+1218|FE-Mittelschrift (GL-Nummernschild, fri), ved for lang kombinasjon Engschrift som i FZV. Oblatene er tegnet forenklet. Eurofelt 44 mm over hele den indre høyden (kilden oppgir 45 × 88 mm, vist etter referansebilder).
+1296|{n} / {goal} × Politiet ristet av
+1297|{goal}× Politiet ristet av
+1949|+ Nytt klistremerke
+1953|Flytt fremover
+1954|Flytt bakover
+1963|Svarte doble striper
+2029|Hver manøver gir poeng. Klarer du flere i løpet av 4 sekunder, stiger multiplikatoren opp til ×5 (da får du «{combo}»). Hver meter du kjører, teller også.
+2054|Korte, raske drag frem og tilbake, alt i løpet av {sec, plural, one {# sekund} other {# sekunder}}.
+2098|Fotobokser og havarerte biler
+2100|På veiskulderen står det av og til havarerte biler. Ikke kjør på dem! Fotoboksen gir derimot poeng: jo fortere, desto flere (fra {speed}).
+2111|Politiet ristet av!
+2149|Avslutt omvisning
+2185|Ikke klart
+2195|Politiet ristet av
+2417|Original: Du får senking, mindre krenging og roligere filskifte fra trinn I.
+2419|Original: Du får lengre og sterkere boost fra trinn I.
+2519|Samme bil for alle · Original
+2521|Uten nitro, redning og ekstrautstyr

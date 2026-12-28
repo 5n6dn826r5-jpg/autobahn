@@ -1,0 +1,260 @@
+1301|{goal}× Control recăpătat
+1302|{n} / {goal} × Maestru al comboului
+1303|{goal}× Maestru al comboului
+1304|Tacho-Tim
+1305|Verde lime Tim
+1306|Începător, greșește des – numai bun de încălzire.
+1307|Îmblânzitor de Tacho
+1308|Deci tu ești cel nou? Ne mai vedem.
+1309|Sper că ai timp de pierdut!
+1310|Hehe, te-am lăsat în urmă!
+1311|Uf, a fost la limită!
+1312|Hei, așteaptă-mă și pe mine!
+1313|Îmi vezi stopurile?
+1314|Okay… ești bun.
+1315|Poate data viitoare, începătorule.
+1316|Rabla Familiei
+1317|Bleu de familie
+1318|Rival haios, surprinzător de rapid, îi place banda de urgență.
+1319|Spaima familiei
+1320|Mama a zis că azi am voie să conduc repede!
+1321|Puneți-vă centurile, copii!
+1322|Faceți loc, vine familia!
+1323|Ups! Dorm copiii!
+1324|Am făcut o pauză, da?
+1325|Cine frânează pierde!
+1326|Okay… ești bun. Copiii sunt impresionați.
+1327|Depășit de o mașină de familie. Au.
+1328|Retro-Ralle
+1329|Portocaliu retro Ralle
+1330|Merge mereu în slalom și blochează benzile.
+1331|Învingător al lui Ralle
+1332|Înainte totul era mai bun – chiar și mașinile.
+1333|Old school, baby!
+1334|Retro bate modern!
+1335|Hopa, frumos slalom!
+1336|Carburatorul meu are nevoie de o clipă…
+1337|Stânga, dreapta, stânga – poți și tu?
+1338|Okay… ești bun. Aproape ca în anii ’80.
+1339|Clasicele câștigă, asta e.
+1340|Agresivul
+1341|Negru mat Agresivul
+1342|Stă lipit de bara ta, te presează și te împinge spre trafic.
+1343|Spaima agresivilor
+1344|Banda stângă e banda mea.
+1345|Fă loc sau îmi fac singur!
+1346|În dreapta e liber, melcule!
+1347|Dă-te la o parte!
+1348|Îți suflu în ceafă…
+1349|Vrei un flash?
+1350|Okay… ești bun. Respect.
+1351|Ți-am zis eu: fă loc!
+1352|Șoimul Nopții
+1353|Violet Șoimul Nopții
+1354|Cursă de noapte. E puțin mai rapid – îl ajungi doar dacă folosești siajul.
+1355|Vânător de șoimi
+1356|Noaptea e a mea.
+1357|Ține-te de stopurile mele.
+1358|Prea lent pentru noapte.
+1359|La limită. Dar elegant.
+1360|Folosește-mi siajul cât mai poți.
+1361|Pe întuneric nici nu te vezi.
+1362|Okay… ești bun. Noaptea e acum a ta.
+1363|Pe întuneric ești pierdut.
+1364|Gemenii
+1365|Turcoaz Gemenii
+1366|Magenta Gemenii
+1367|Doi adversari deodată: trebuie să ajungi la sosire înaintea amândurora. Unul blochează, celălalt se distanțează.
+1368|Învingător al gemenilor
+1369|Noi suntem doi. Tu nu.
+1370|Doi sunt mai buni decât unul!
+1371|Unul dintre noi e mereu în față.
+1372|Hopa – frate, ai grijă!
+1373|Se ocupă fratele meu.
+1374|Hai, depășește-ne… dacă poți.
+1375|Okay… ești bun. Chiar și contra amândurora.
+1376|Doi contra unu – era clar.
+1377|Outlaw
+1378|Roșu sângeriu Outlaw
+1379|Accelerează brutal, dar e mai slab la viteză mare. Poliția vă urmărește pe amândoi.
+1380|Omul legii
+1381|Reguli? N-am auzit.
+1382|Auzi sirenele? Sunt pentru noi.
+1383|V8-ul zice pa!
+1384|Ha! Aproape!
+1385|La viteză mare rămân fără suflu…
+1386|Polițiștii te prind pe tine primul!
+1387|Okay… ești bun. Pentru un om care respectă legea.
+1388|Outlaw câștigă mereu.
+1389|Profesorul
+1390|Argintiu Profesorul
+1391|Merge pe linii perfecte, fără greșeli. Îl bați doar cu nitro folosit la momentul potrivit (primești 3 nitro pentru cursă).
+1392|Învingător al Profesorului
+1393|Interesant. Hai să calculăm.
+1394|Trasa ideală nu minte niciodată.
+1395|Fizica e de partea mea.
+1396|Precis, ca întotdeauna.
+1397|O mică abatere. Se corectează.
+1398|Trasa ta e… ineficientă.
+1399|Okay… ești bun. Asta nu era în calcule.
+1400|Conform previziunilor.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|În mijlocul cursei apar o furtună și un tunel.
+1404|Exorcist
+1405|Bun venit în iad.
+1406|Imediat devine neplăcut.
+1407|Arzi!
+1408|E fierbinte, nu?
+1409|Furtuna e de partea mea.
+1410|Simți căldura?
+1411|Okay… ești bun. Diabolic de bun.
+1412|Du-te în iad.
+1413|OVERDOSE Black
+1414|Cursă în 3 faze: trafic intens → poliție → furtună. Primești 3 nitro pentru cursă.
+1415|Învingător OVERDOSE
+1416|N-ai idee în ce te bagi.
+1417|Prea lent.
+1418|Asta nu schimbă nimic.
+1419|Ești doar o umbră.
+1420|Okay… ești bun. Acum tu ești Overdose.
+1421|Revino când ești pregătit.
+1422|km/h
+1423|Siaj
+1424|gata
+1425|ieși acum
+1426|Test drive: {car} – o cursă
+1427|Mașină
+1428|Cadou în Mesaje
+1429|La limită
+1430|Fără nitro
+1431|Nu mai ai nitro
+1432|Fără nitro – cumpără din magazin
+1433|Poliția!
+1434|Întăriri!
+1435|Poliție accidentată!
+1436|Poliția renunță
+1437|Ai scăpat!
+1438|Poliție oprită
+1439|Radar · {speed}
+1440|A doua șansă!
+1441|Mergem mai departe!
+1442|{sec, plural, one {{n} secundă} few {{n} secunde} other {{n} de secunde}}
+1443|+{count, plural, one {# punct} few {# puncte} other {# de puncte}}
+1444|+{count, plural, one {# monedă} few {# monede} other {# de monede}}
+1445|Ai luat o viață extra
+1446|Superboost
+1447|XP dublu
+1448|+1 diamant
+1449|Se pregătește mașina împrumutată…
+1450|Sosire!
+1451|Timpul a expirat
+1452|Fantomă: {name}
+1453|Fantoma celui mai bun timp
+1454|Prieten
+1455|Cursa salvată este deteriorată.
+1456|Fantoma nu s-a încărcat: {reason} Cursă fără fantomă.
+1457|Fantoma nu mai este distribuită.
+1458|Fantoma a fost ștearsă.
+1459|Profilul online nu este conectat.
+1460|Timpul de așteptare a expirat.
+1461|Niciun profil online.
+1462|Serverul a refuzat cererea.
+1463|Nu există nicio înregistrare.
+1464|Înregistrarea este deteriorată.
+1465|Fantomele nu sunt încă activate pe server.
+1466|În 1v1 nu există pauză
+1467|Dacă închei, abandonezi: cursa este pierdută.
+1468|Dacă închei, abandonezi: nu se înregistrează niciun timp.
+1469|În tutorial nu se punctează nimic. Poți continua mai târziu.
+1470|Traseu
+1471|Mod
+1472|Distanță
+1473|Viteză
+1474|Timp
+1475|Puncte
+1476|Rivali
+1477|1v1
+1478|Prins!
+1479|Oprit!
+1480|Ai abandonat
+1481|Cursă încheiată
+1482|Rundă câștigată
+1483|{points, plural, one {# punct} few {# puncte} other {# de puncte}} · {distance}
+1484|Oprit
+1485|Alb-argintiu
+1486|Mov
+1487|Roșu
+1489|Flăcări
+1490|Rateuri
+1491|Coadă de ambuteiaj
+1492|Zonă de lucrări
+1493|Marfă pierdută
+1494|Tunel
+1495|Culoar de urgență
+1496|Transport agabaritic
+1497|Furtună
+1498|Convoi de mașini sport
+1499|Ațipire la volan
+1500|Eveniment nou deblocat: {event}
+1501|AMBUTEIAJ ÎN FAȚĂ
+1502|Avarii aprinse în față
+1503|Lucrări în față
+1504|MARFĂ PIERDUTĂ
+1505|Pe banda din stânga
+1506|Pe banda din mijloc
+1507|Pe banda din dreapta
+1508|Sirenă! Formați un culoar de urgență
+1509|CULOAR DE URGENȚĂ
+1510|Fă loc – schimbă banda
+1511|Culoar de urgență format!
+1512|TRANSPORT AGABARITIC
+1513|Foarte lat – treci prin stânga
+1514|Convoi de mașini sport!
+1515|AVERTIZARE FURTUNĂ
+1516|Ploaie torențială, vezi mai prost
+1517|Treaz!
+1518|Deschide ochii!
+1519|Atinge ecranul ca să rămâi treaz
+1520|Cursă cu boost – nu contează pentru clasament
+1521|Rundă 1v1 – nu contează pentru clasament
+1522|Această cursă nu contează pentru clasament.
+1523|Pentru clasament contează doar cursa de până aici.
+1524|Boost de monede: +{count, plural, one {# monedă} few {# monede} other {# de monede}}
+1525|Obiectiv special {car} – deblocat
+1526|Obiectiv special {car} – îndeplinit (mașina vine în curând)
+1527|Obiectiv special · {task}
+1528|Măiestrie {car} · Nivelul {level}
+1529|Titlul „{title}”
+1530|{name} {tier}
+1531|Realizare · {goal}
+1532|Magazin
+1533|Battle Pass
+1534|Diamante: deschide magazinul
+1535|{count, plural, one {#{open} diamant{close}} few {#{open} diamante{close}} other {#{open} de diamante{close}}}
+1536|Pentru diamante ai nevoie de un cont de joc
+1537|Conectează-te ca să le cumperi sau să le cheltuiești.
+1538|Conectare
+1539|Conectează-te, ca diamantele să aparțină contului tău de joc.
+1540|Magazinul nu poate fi accesat
+1541|Se încarcă soldul…
+1542|Plata se verifică ({count}). Diamantele apar după confirmare.
+1543|Conectează-te cu contul tău de joc.
+1544|Fără conexiune la magazin. Nu s-a luat și nu s-a adăugat nimic.
+1545|Lipsește răspunsul magazinului. Verificăm dacă tranzacția s-a făcut. Nu ți se ia niciodată de două ori.
+1546|Magazinul nu este încă activat pe server.
+1547|Îți mai {count, plural, one {lipsește # diamant} few {lipsesc # diamante} other {lipsesc # de diamante}}.
+1548|Prețul sau oferta s-a schimbat. Nu ți s-a luat nimic din sold. Verifică din nou.
+1549|Sezonul s-a schimbat sau s-a încheiat. Nu ți s-a luat nimic din sold.
+1550|Ai atins deja ultimul nivel.
+1551|Nu au mai rămas atâtea niveluri. Nu ți s-a luat nimic din sold.
+1552|Progresul tău din pass nu este încă sincronizat. Nu ți s-a luat nimic din sold. Așteaptă puțin și încearcă din nou.
+1553|Cumpărare anulată. Nu ți s-au luat bani.
+1554|Plata se verifică încă. Primești diamantele imediat ce este confirmată.
+1555|Cumpărăturile nu sunt încă disponibile.
+1556|Cumpărăturile merg doar în aplicația din App Store sau Google Play.
+1557|Aici nu se pot face cumpărături.
+1558|Magazinul de aplicații nu a finalizat cumpărarea.
+1559|Ai deja Pass Premium.
+1560|Profilul tău de pilot nu este încă conectat online. Nu ți s-a luat nimic din sold. Repornește jocul cu internet și încearcă din nou.
+1561|Creează mai întâi un profil de pilot cu nume. Pass Premium ține de profilul tău. Nu ți s-a luat nimic din sold.

@@ -1,0 +1,260 @@
+1827|Prędkość maksymalna
+1828|Obniżenie
+1829|Przechyły nadwozia
+1830|Stabilność przy zmianie pasa
+1831|Reakcja na skręt
+1832|Przyczepność
+1833|Szybkość zmiany pasa
+1834|Czas trwania boostu
+1835|Dodatkowa prędkość
+1836|Siła boostu
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Tylny spoiler
+1841|Dyfuzor
+1842|Dokładka przednia
+1843|Progi
+1844|Maska
+1845|Widebody
+1846|Dyskretny
+1847|Sport
+1848|Race
+1849|Performance
+1850|Szerokie
+1851|Kolor auta
+1852|Czarny połysk
+1853|Czarny mat
+1854|Karbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Włącz neony podwozia
+1859|Podgląd
+1860|Dzień
+1861|Noc
+1862|Tryb
+1863|Stały
+1864|Oddech
+1865|Tęcza
+1866|Fala
+1867|Dwa kolory
+1868|Prędkość
+1869|Pulsowanie
+1870|Zmiana kolorów
+1871|Żar
+1872|Policyjne błyski
+1873|Nocny błękit
+1875|Edytuj kolor
+1876|Kolor 1
+1877|Kolor 2
+1878|Przód
+1879|Tył
+1880|Kolory neonów
+1881|Intensywność
+1882|wył.
+1883|Jednorazowo {price} za to auto, potem wszystkie kolory i tryby za darmo.
+1884|Neony · brakuje {price}
+1885|Kup neony · {price}
+1886|Neony podwozia
+1887|Wykończenie
+1888|Połysk
+1889|Czyste, ostre odbicia
+1890|Mat
+1891|Szerokie, miękkie refleksy
+1892|Satyna
+1893|Lekki jedwabisty połysk
+1894|Metalik
+1895|Metaliczny połysk
+1896|Perła
+1897|Drugi kolor, zmienia się z kątem patrzenia
+1898|Kolor perły
+1899|Nasycenie perły
+1900|Siła
+1901|Fabryczny
+1902|Fabryka · {hex}
+1903|Dowolny lakier dla tego auta odblokowany – wszystkie kolory i wykończenia za darmo.
+1904|Dowolny lakier: jednorazowo {price} za to auto, potem wszystkie kolory i wykończenia za darmo. Lakier fabryczny jest zawsze darmowy. Stan konta: {balance}
+1905|Dowolny lakier · brakuje {price}
+1906|Kup lakier · {price}
+1907|Dowolny lakier
+1908|Lakiery z Battle Passa
+1909|Lakiery specjalne
+1910|Lakier z Battle Passa – za darmo dla wszystkich twoich aut.
+1911|Perłowa polarna biel
+1912|Karbonowa czerń
+1913|Przemysłowa rdza
+1914|Kameleon
+1915|Chrom Racing Red
+1916|Neonowy blask
+1917|Midnight Run
+1918|Srebrny chrom
+1919|Satynowy grafit
+1920|Lakier mistrzowski
+1921|Koło barw: kolor felg
+1922|Seryjna felga
+1923|Kolor felg dla tego auta odblokowany – wszystkie kolory za darmo.
+1924|Kolor felg: jednorazowo {price} za to auto, potem wszystkie kolory za darmo. Seryjna felga jest zawsze darmowa. Stan konta: {balance}
+1925|Kolor felg · brakuje {price}
+1926|Kup kolor felg · {price}
+1927|Kolor felg
+1928|Kolory boostu
+1929|Oryginalny
+1930|Koło barw: kolor boostu
+1931|Kolor boostu dla tego auta odblokowany – wszystkie kolory za darmo. To tylko wygląd, siła boostu się nie zmienia.
+1932|Kolor boostu: jednorazowo {price} za to auto, potem wszystkie kolory za darmo. Oryginalny jest zawsze darmowy. To tylko wygląd, bez wzrostu osiągów. Stan konta: {balance}
+1933|Kolor boostu · brakuje {price}
+1934|Kup kolor boostu · {price}
+1935|Kolor boostu
+1936|Numery
+1937|Pasy
+1938|Kształty
+1939|Płomienie
+1940|Sponsorzy
+1941|Tagi
+1942|Rywale
+1943|Tryb
+1944|Obracaj
+1945|Umieść
+1946|Cofnij
+1947|Ponów
+1948|{index} z {total}
+1949|+ Nowa naklejka
+1950|Obrót
+1951|Rozmiar
+1952|Duplikuj
+1953|Przesuń do przodu
+1954|Przesuń do tyłu
+1955|Przeciąganie obraca auto, w górę/w dół zmienia kąt patrzenia, dwa palce to zoom. Aby nakleić, wybierz „{place}”.
+1956|Dotknij lakierowanego miejsca, aby nakleić „{name}”.
+1957|Przeciągnij naklejkę, aby ją przesunąć, lub dotknij innego miejsca. Dotknięcie naklejki ją zaznacza.
+1958|Wybierz naklejkę u góry lub dotknij już naklejonej.
+1959|{count, plural, one {Maksymalnie # naklejka na auto.} few {Maksymalnie # naklejki na auto.} many {Maksymalnie # naklejek na auto.} other {Maksymalnie # naklejki na auto.}}
+1960|Tu nie można nakleić: szyby, światła, opony i tablice są chronione.
+1961|Nr {n}
+1962|Podwójne pasy
+1963|Podwójne pasy, czarne
+1964|Pas boczny
+1965|Trzy pasy
+1966|Linie prędkości
+1967|Szewrony
+1968|Flaga w szachownicę
+1969|Plaster miodu
+1970|Tarcza
+1971|Ukośne pasy
+1972|Płomienie hot rod
+1973|Niebieskie płomienie
+1974|Płomienie tribal
+1975|Stal & Ogień
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|NR {place}
+1979|Classic
+1980|Łuk
+1981|Neon
+1982|OLEJ NA TOR I AUTOSTRADĘ
+1983|PRZYCZEPNOŚĆ NA KAŻDY TOR
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Witaj w Highway Overdose
+1988|Masz ochotę na krótką lekcję jazdy? W kilka minut poznasz wszystkie manewry, nitro, policję i wydarzenia – a na koniec czeka nagroda.
+1989|Nagroda: {coins, plural, one {# moneta} few {# monety} many {# monet} other {# monety}} + {nitro} nitro
+1990|Rozpocznij samouczek
+1991|Znam już tę grę
+1992|Kontynuować samouczek?
+1993|Ostatnio przerwano na lekcji {n}. Chcesz kontynuować od tego miejsca?
+1994|Kontynuuj
+1995|Lekcja {i} / {n}
+1996|Pomiń
+1997|Pomiń lekcję
+1998|Lekcja ▸▸
+1999|Wskazówka: {text}
+2000|Pominąć samouczek?
+2001|Możesz go później powtórzyć w ustawieniach. Nagrodę dostaniesz tylko za cały samouczek.
+2002|Tak, pomiń
+2003|Ćwicz dalej
+2004|Kraksa – nie szkodzi, w samouczku po prostu zaczynasz od nowa.
+2005|Było blisko – spróbuj jeszcze raz!
+2006|Ruszanie
+2007|Punkty
+2008|Manewry
+2009|Nitro
+2010|Poślizg
+2011|Na trasie
+2012|Policja
+2013|Wydarzenia
+2014|Koniec przejazdu
+2015|Ruszanie
+2016|Twoje auto już się toczy. Przesuń raz palcem po ekranie – wtedy ruszasz, a pasek menu znika.
+2017|Ruszamy!
+2018|Kierowanie
+2019|Do lewej, potem do prawej krawędzi
+2020|Auto podąża za twoim palcem. Przeciągnij je do lewej krawędzi, a potem do prawej.
+2021|Po prostu trzymaj palec na ekranie i przesuwaj go na boki – bez odrywania.
+2022|Czysta jazda!
+2023|Pas awaryjny
+2024|Na chwilę na pas awaryjny i z powrotem
+2025|Z prawej jest pas awaryjny – wjedź na niego na chwilę i zjedź z powrotem. Jeśli zostaniesz dłużej niż 3 sekundy, ruszy za tobą policja. Dotknięcie bariery = kraksa.
+2026|Przeciągnij do prawej krawędzi, zostań tam chwilę i wróć na swój pas.
+2027|Krótko i z powrotem!
+2028|Punkty i mnożnik
+2029|Każdy manewr daje punkty. Kilka manewrów w ciągu 4 sekund podnosi mnożnik aż do ×5 (wtedy dostajesz „{combo}”). Liczy się też każdy przejechany metr.
+2030|Rozumiem!
+2031|Wyprzedzanie na styk
+2032|Na styk – poniżej 90 cm
+2033|Wyprzedź auto przed tobą w odległości mniejszej niż 90 cm.
+2034|Zostań na sąsiednim pasie, ale podjedź blisko linii od strony tego auta.
+2035|Wyprzedzanie na styk!
+2036|O włos
+2037|O włos – poniżej 25 cm
+2038|Teraz jeszcze ciaśniej: poniżej 25 cm – prawie lakier w lakier.
+2039|Przysuń się tuż obok auta, gdy je mijasz. Trochę odwagi!
+2040|O włos!
+2041|Przez lukę
+2042|Środkiem przez lukę
+2043|Dwa auta obok siebie – przejedź środkiem między nimi.
+2044|Trzymaj się środkowego pasa.
+2045|Przez lukę!
+2046|Podwójna zmiana pasa
+2047|Dwa pasy jednym ruchem
+2048|Zmień dwa pasy jednym ruchem – od lewej krawędzi do prawej albo odwrotnie.
+2049|Jeden szybki, długi ruch palcem, bez zatrzymywania.
+2050|Podwójna zmiana pasa!
+2051|Slalom
+2052|Lewo – prawo – lewo, szybko
+2053|Lewo, prawo, lewo: trzy szybkie zmiany pasa jedna po drugiej.
+2054|Krótkie, szybkie ruchy tam i z powrotem – wszystko w ciągu {sec, plural, one {# sekundy} few {# sekund} many {# sekund} other {# sekundy}}.
+2055|Slalom!
+2056|Wyprzedzanie z prawej
+2057|Z prawej na styk
+2058|Wyprzedź auto na styk z prawej strony.
+2059|Zostań po prawej stronie i podjedź blisko linii.
+2060|Wyprzedzanie z prawej!
+2061|Cień aerodynamiczny
+2062|Tuż za ciężarówkę, potem w bok
+2063|Podjedź tuż za ciężarówkę (poniżej {gap}), a potem zjedź w bok.
+2064|Podjedź bardzo blisko, potem zjedź w bok – zanim w nią uderzysz.
+2065|Cień aerodynamiczny!
+2066|Kolumna
+2067|5 aut w 3 sekundy
+2068|Wyprzedź pięć aut w 3 sekundy. Kolumna przed tobą jest do tego idealna – po prostu jedź sąsiednim pasem.
+2069|Nie wjeżdżaj w kolumnę, po prostu przemknij obok sąsiednim pasem.
+2070|Kolumna!
+2071|Wyścig słoni
+2072|Miń obie ciężarówki (z lewej wolne)
+2073|Dwie ciężarówki się wyprzedzają i blokują dwa pasy. Wyprzedź obie.
+2074|Wolny pas jest przy lewej krawędzi.
+2075|Wyścig słoni wyprzedzony!
+2076|Poganiacz
+2077|Uniknij poganiacza i wyprzedź go
+2078|Zaraz ktoś bezwzględnie wjedzie na twój pas. Zrób unik i wyprzedź go.
+2079|Uważaj na kierunkowskaz – potem od razu ucieknij na pas, z którego zjeżdża.
+2080|Unik przed poganiaczem!
+2081|W ostatniej chwili
+2082|Unik dopiero na „{now}”
+2083|Jedź prosto na wolne auto i zmień pas dopiero w ostatniej chwili.
+2084|Czekaj na „{now}” – gra na moment zwolni.
+2085|Teraz!
+2086|W ostatniej chwili!
+2087|Nitro

@@ -1,0 +1,260 @@
+260|GYÉMÁNT
+261|BANNER
+262|PROFILKERET
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> érme</small>} other {+#<small> érme</small>}}
+266|{count, plural, one {+#<small> gyémánt</small>} other {+#<small> gyémánt</small>}}
+267|ÉRMÉK ÉRKEZTEK
+268|GYÉMÁNTOK ÉRKEZTEK
+269|{count, plural, one {+ {n} <small> érme</small>} other {+ {n} <small> érme</small>}}
+270|{count, plural, one {+ {n} <small> gyémánt</small>} other {+ {n} <small> gyémánt</small>}}
+271|{count, plural, one {EGYENLEG {n} érme} other {EGYENLEG {n} érme}}
+272|{count, plural, one {EGYENLEG {n} gyémánt} other {EGYENLEG {n} gyémánt}}
+273|Teljesítmény
+274|Végsebesség
+275|Húzd el a forgatáshoz
+276|SZÁLLÍTÁS TELJESÍTVE
+277|{count, plural, one {+ # ÉRME} other {+ # ÉRME}}
+278|{count, plural, one {+ # GYÉMÁNT} other {+ # GYÉMÁNT}}
+279|Vezetés most
+280|A garázsba
+281|{kind} · <span>{rarity}</span>
+282|Jármű
+283|Fényezés
+284|Cím
+285|Profilkeret
+286|Banner
+287|Jelvény
+288|Jutalom
+289|Átlagos
+290|Ritka
+291|Epikus
+292|Legendás
+293|Megnézem a garázsban
+294|Megnézem a profilban
+295|Kész
+296|Összes kihagyása
+297|Előbb hozz létre egy sofőrprofilt névvel.
+298|Több játékosnak is ez a neve – használd a sofőrazonosítót.
+299|Nincs ilyen játékos.
+300|Ez te vagy.
+301|Már barátok vagytok, vagy függőben van a kérés.
+302|Túl sok függőben lévő kérés.
+303|Csak barátokat lehet meghívni.
+304|A meghívó lejárt.
+305|Az online profilod nincs bejelentkezve ezen az eszközön.
+306|A szerveren más legjobb idő szerepel – érd el újra ezt az időt, és utána oszd meg.
+307|A felvétel sérült vagy túl nagy.
+308|Ez most nem elérhető. Próbáld újra később.
+309|Most nincs kapcsolat – próbáld újra.
+310|Nem sikerült.
+311|Próbáld újra
+312|Küldés…
+313|Biztos?
+314|Kész
+315|Autó
+316|1v1
+317|1v1 barátok ellen
+318|{rounds, plural, one {# kör} other {# kör}} · egyszerre vezettek, ugyanabban a forgalomban · aki előbb ütközik, elveszti a kört · rendőrség és megcsúszás nélkül
+319|Sofőrazonosítód
+320|Másolás
+321|Másolva ✓
+322|Játékosnév vagy azonosító
+323|Hozzáadás
+324|Írj be egy játékosnevet vagy sofőrazonosítót.
+325|Ezt a játékost letiltottad.
+326|Mostantól barátok vagytok!
+327|Kérés elküldve.
+328|Barátok
+329|– koppints a meghíváshoz
+330|Még nincsenek barátaid – adj hozzá valakit név vagy sofőrazonosító alapján.
+331|{count, plural, one {# 1v1 győzelem} other {# 1v1 győzelem}}
+332|Letiltás
+333|Letiltás: {name}
+334|Eltávolítás: {name}
+335|Letiltva
+336|letiltva
+337|Játékos letiltva.
+338|Barát hozzáadva.
+339|Barát eltávolítva. A megosztott szellemeket már egyikőtök sem látja.
+340|Kérések
+341|Elküldve
+342|Beérkezett: {date}
+343|Elküldve: {date}
+344|Elfogadás
+345|Nem
+346|válaszra vár
+347|Visszavonás
+348|Kérés visszavonása: {name}
+349|Kérés visszavonva.
+350|Kérés elutasítva.
+351|Ez a kérés már nem létezik.
+352|Összevetés
+353|Összehasonlítás: {name}
+354|Összehasonlítás
+355|Te és {name}
+356|Te
+357|Különbség
+358|Kedvenc autó
+359|Rekordok módonként
+360|Időfutamok pályánként
+361|Az idők csak azonos pálya-, jármű- és szabályverzióval számítanak. A vonás azt jelenti: még nincs beküldött idő.
+362|Az összehasonlítás nem lehetséges.
+363|Szellem
+364|Szellem
+365|Szellem megtekintése: {name}, pálya: {world}
+366|A futamot megosztotta:
+367|Kölcsönautó
+368|Egységes gyári autó, mindkettőtöknek ugyanaz
+369|Idő
+370|{delta} a legjobb idődhöz képest
+371|Itt még nincs legjobb időd
+372|Világ
+373|Táv
+374|{count, plural, one {# köztes kapu} other {# köztes kapu}}, cél: {km} km
+375|Szabályok
+376|{start} mp kezdőidő, kapunként +{bonus} mp
+377|Mindkettőtöknek azonos a kezdő forgalom, ami a vezetésedre reagál. Nincs nitró, folytatás és extra. A szellem nem tud neked ütközni.
+378|Időfutam indítása
+379|Megosztott időfutamok
+380|– csak a kiválasztott barátok látják
+381|{time} · {count, plural, one {# barát látja} other {# barát látja}}
+382|Visszavonás
+383|Törlöd?
+384|Szellem törölve. Már senki sem tudja betölteni.
+385|Szellem megosztása
+386|Még nincsenek barátaid. Előbb adj hozzá valakit név vagy sofőrazonosító alapján.
+387|Barátok megnyitása
+388|A kiválasztott barátok versenyezhetnek a futamod ellen. Csak az idődet és az íveidet látják. A megosztást bármikor visszavonhatod; akit nem választasz ki, elveszti a hozzáférést.
+389|Küldés
+390|Az időt a szerver nem fogadta el.
+391|A megosztás nem sikerült.
+392|{count, plural, one {Megosztva # baráttal.} other {Megosztva # baráttal.}}
+393|A megosztás minden barátnál visszavonva.
+394|Meghívás 1v1-re
+395|Meghívás: {name}
+396|A meghívás nem sikerült.
+397|Várakozás: {name}…
+398|Meghívó elküldve. {name} fogadhatja el – a kérés 2 percig érvényes.
+399|Visszavágó kérve. {name} fogadhatja el – a kérés 2 percig érvényes.
+400|Nincs válasz – a meghívó lejárt.
+401|{name} elutasította.
+402|Meghívó lejárt
+403|Ez a meghívó már nem érvényes. Küldte: {name}.
+404|{name} kihív téged
+405|A meghívó megnyílik, amint itt végeztél.
+406|{name} kihív téged!
+407|{name} visszavágót kér!
+408|1v1 · {rounds, plural, one {# kör} other {# kör}}
+409|Elfogadás
+410|Elutasítás
+411|A meghívó már nem érvényes.
+412|Kapcsolódás: {name}…
+413|Mindjárt kezdődik.
+414|{round}. kör / {total}
+415|RAJT!
+416|Megnyert kör!
+417|Elvesztett kör
+418|Mindjárt jön a következő kör…
+419|A meccs véget ért
+420|Megnyerted a meccset!
+421|{name} nyert
+422|1v1 győzelmek összesen: {count}
+423|Visszavágó?
+424|Visszavágót kérek
+425|Nem, végeztem
+426|A visszavágó nem sikerült – hívd meg a barátlistából.
+427|Meccs megszakítva
+428|Meccs megszakítva.
+429|Megszakadt a kapcsolat – a meccs félbeszakadt, nem számít bele.
+430|Nem sikerült kapcsolódni – a meccs félbeszakadt, nem számít bele.
+431|{name} nem csatlakozott – a meccs félbeszakadt.
+432|{name} kilépett a meccsből – nem számít bele.
+433|{name} más játékverziót használ. Töltsétek újra mindketten a játékot, és menni fog a meccs.
+434|{distance} m · {score} pont
+435|Összes autó
+436|Összes
+437|Megvan
+438|Még nincs meg
+439|Egy autó 3D-ben
+440|Rács
+441|Lista
+442|Rendezés
+443|Sorrend megfordítása
+444|Feloldás
+445|Ár
+446|Teljesítmény (LE)
+447|Végsebesség
+448|Név
+449|Kategória
+450|Minden kategória
+451|Megvehető autók
+452|Most megvehető
+454|Különleges feladatok
+455|Márka
+456|Minden márka
+457|Autó vagy márka
+458|Autó vagy márka keresése
+459|Szűrők
+460|Szűrők és rendezés
+461|{count, plural, one {Szűrők és rendezés, # aktív} other {Szűrők és rendezés, # aktív}}
+462|Kedvencek
+463|„{text}”
+464|Visszaállítás
+465|{count, plural, one {# autó} other {# autó}}
+466|{count, plural, one {# autó} other {# autó}} · {filter}
+467|Szűrők törlése
+468|Már minden elérhető jármű a tiéd.
+469|Válts erre a fülre, ha meg akarod nézni őket: „{tab}”.
+470|Összes autó mutatása
+471|Kedvenc csak a saját autód lehet.
+472|Ha egy autót még meg akarsz szerezni, a csillaggal jelöld meg álomautónak.
+473|Még nincsenek kedvenceid.
+474|Koppints egy saját autódon a szívre, és itt lesz, a garázsban pedig legelöl.
+475|A megvehető autók még nem a tieid.
+476|Válts erre a fülre: „{tab}”.
+477|Még nem saját autók
+478|Most egy autó sem vehető meg.
+479|Vezess tovább: a kilométerek új autókat oldanak fel, az érmékből pedig megveheted őket.
+480|Nincs találat.
+481|{filter} – itt: „{tab}”
+482|Kiválasztva
+483|{distance} után
+484|{tier}. Pass-szint
+485|Hamarosan
+486|Különleges feladat
+487|Kedvenc
+488|Álomautó
+489|{n} LE
+490|Táv
+491|Szoros előzés
+492|Hajszálnyi előzés
+493|Át a résen
+494|Szlalom
+495|Manőversorozat
+496|Nitrós manőver
+497|Lehajtók
+498|Szembeforgalom 5 km
+499|Irányítás visszaszerezve
+500|Fejezz be 100, egyenként legalább 1 km-es futamot
+501|futam
+502|Haladj el 9 lehajtó mellett egy futamban
+503|lehajtó
+504|Vezess összesen 100 km-t ugyanazzal az autóval
+505|Előzz 500-szor szorosan vagy hajszálnyira
+506|manőver
+507|Tegyél meg 25 km-t egyetlen futamban
+508|Gyűjts összesen {points} pontot az összes futamodban
+509|pont
+510|Győzd le OVERDOSE-t a Riválisok módban (nem megvehető)
+511|győzelem
+512|Bírj ki öt percet egy futamban Szembeforgalom módban
+513|másodperc
+514|Alkalmazás
+515|Alkalmazva
+516|Megveszem
+517|Telítettség
+518|Fényerő
+519|Színkör: színárnyalat és telítettség
+520|Fényezés

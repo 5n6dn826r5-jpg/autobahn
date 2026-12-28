@@ -1,0 +1,78 @@
+2608|Oyun modu
+2609|En yüksek puan
+2610|Solla, kaç ve serini bozma.
+2611|Karşıdan gelen trafik
+2612|Karşıdan gelen trafikte boşluğu bul.
+2613|{distance} · {gates, plural, one {# kapı} other {# kapı}}
+2614|Süre dolmadan bitişe ulaş.
+2615|Canlı · 3 raunt
+2616|İkiniz aynı anda, aynı trafikte sürersiniz.
+2617|Rekor {points}
+2618|En iyi süre {time}
+2619|Nitro, elmas, paketler
+2620|1v1, karşılaştırma, paylaşımlar
+2621|{count, plural, one {# rozet, ayrıca unvanlar} other {# rozet, ayrıca unvanlar}}
+2622|Banner, çerçeve, plaka
+2623|Yenilikler ve hediyeler
+2624|Grafik, ses, kontroller, hesap
+2625|Hediye kodu gir
+2626|Sürücü postası
+2627|{count, plural, one {# okunmamış} other {# okunmamış}}
+2628|Hepsi okundu
+2629|Mesajlar
+2630|Hediye
+2631|Hediye görüldü
+2632|Zaten eklendi: {date}
+2633|Eklendi: {date}
+2634|Görüldü: {date}
+2635|Göster
+2636|Açılıyor…
+2637|Arkadaşlık isteği
+2638|{name} seninle arkadaş olmak istiyor
+2639|Arkadaş listesine git
+2640|{name} sana bir sürüş gönderdi
+2641|{track} · {time}
+2642|Karşısına çık
+2643|Bilgi
+2644|Yenilik
+2645|Sürücü profilinde kendine bir ad ver, böylece burada arkadaşlık isteklerini ve paylaşılan sürüşleri görürsün.
+2646|Arkadaş mesajları sunucuda henüz kurulmadı.
+2647|Arkadaş mesajlarına şu anda ulaşılamıyor.
+2648|Grafik
+2649|Ses
+2650|Kontroller
+2651|Grafik kalitesi
+2652|Düşük: daha az dekor, gölge ve yansıma yok, daha düşük çözünürlük
+2653|Otomatik
+2654|Yüksek
+2655|Düşük
+2656|Yansımalar
+2657|Boya, cam ve ıslak yol
+2658|düşük grafikte kapalı
+2659|Hareketi azalt
+2660|kamera hareketi, ışık darbesi ve sayaç animasyonu yok
+2661|sistem ayarını izler
+2662|Sabit kamera
+2663|daha az sarsıntı ve eğim
+2664|Sürüş sırasında kontroller
+2665|Nitro ve korna bu tarafta, hız göstergesi karşı tarafta
+2666|Sağ elle
+2667|Sol elle
+2668|Yardım
+2669|Sürüş eğitimini tekrarla
+2670|Menü turunu tekrarla
+2671|{count, plural, one {# engellendi} other {# engellendi}}
+2672|Gizlilik
+2673|Herkese açık profil
+2674|Showroom görünür
+2675|Plakayı göster
+2676|Araç istatistiklerini göster
+2677|Plakan yalnızca “{option}” açıkken iletilir. Kapalıysa başkaları nötr bir plaka görür.
+2678|Kaydedilemedi
+2679|Cihazında oyun kaydı için yer kalmadı. Bundan sonra kazandıkların, oyunu kapatınca kaybolur. Yer aç.
+2680|Cihazında oyun kaydı için yer kalmadı. Bundan sonra kazandıkların, oyunu kapatınca kaybolur. Yer aç veya kaydını bir hesapla yedekle.
+2681|Mesafe
+2682|{points} · {distance}
+2683|Satın alma geri alındı
+2684|Onaylı bakiyen bu satın almaya yetmedi. Ürün iade edildi, bakiyen yeniden doğru.
+2685|Fiyat, satın alma onaylanmadan önce değişti. Jetonların geri verildi. Güncel fiyatları görmek için oyunu yeniden yükle.

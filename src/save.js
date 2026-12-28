@@ -1,10 +1,11 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261226051401';
-import { normalizePlate } from './platecore.js?v=20261226051401';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261226051401';
-import { cleanPrefs, cleanKlang } from './prefs.js?v=20261226051401';
+import { randomPlate } from './plates.js?v=20261228050039';
+import { normalizePlate } from './platecore.js?v=20261228050039';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261228050039';
+import { cleanPrefs, cleanKlang, cleanSprache } from './prefs.js?v=20261228050039';
+import { t } from './i18n.js?v=20261228050039';
 
 const KEY = 'autobahn.save';
 export const SAVE_KEY = KEY;
@@ -111,8 +112,8 @@ function migrate(d) {
       sound: Number.isFinite(d.settings?.sound) ? Math.max(0, Math.min(100, d.settings.sound)) : f.settings.sound,
       music: Number.isFinite(d.settings?.music) ? Math.max(0, Math.min(100, d.settings.music)) : f.settings.music,
       vibration: typeof d.settings?.vibration === 'boolean' ? d.settings.vibration : f.settings.vibration,
-      ...cleanPrefs(d.settings || {}),        // Grafik, Bewegung, Kamera, HUD-Seite (prefs.js)
-    }, d.settings),
+      ...cleanPrefs(d.settings || {}),        // Grafik, Bewegung, Kamera, HUD-Seite, Sprache (prefs.js)
+    }, d.settings, ['sprache']),
     plate: validPlate(d.plate) ? normalizePlate(d.plate) : f.plate,
     cars: mitFremden({
       owned: woerter(d.cars?.owned).includes('golf') ? woerter(d.cars.owned) : ['golf', ...woerter(d.cars?.owned)],   // Golf ergänzen, nie den Besitz ersetzen
@@ -266,7 +267,7 @@ function sichere(art, raw, behalten) {
 /** Stand vor einem Austausch sichern (Kontowechsel, Zusammenführen, Wiederherstellen) */
 export const sichereStand = (s) => sichere('vorKonto', JSON.stringify(s), 4);
 
-const ART_NAME = { auto: 'Tagessicherung', vorKonto: 'vor dem Abgleich', sicherung: 'vor einem Update' };
+const ART_NAME = { auto: 'save.backup.daily', vorKonto: 'save.backup.beforeSync', sicherung: 'save.backup.beforeUpdate' };
 /** wiederherstellbare Sicherungen für die Anzeige: [{ key, art, name, at, info: { name, km, runs, cars, coins } }], neueste zuerst */
 export function sicherungen() {
   const keys = [...kopien('auto').map((k) => ['auto', k]), ...kopien('vorKonto').map((k) => ['vorKonto', k])];
@@ -278,7 +279,7 @@ export function sicherungen() {
     try { d = JSON.parse(lies(key)); } catch { d = null; }
     if (!istStand(d)) continue;
     const st = d.stats || {}, m = /-(\d{10,})$/.exec(key);
-    out.push({ key, art, name: ART_NAME[art], at: m ? Number(m[1]) : Number(d.gespeichert) || 0,
+    out.push({ key, art, get name() { return t(ART_NAME[art]); }, at: m ? Number(m[1]) : Number(d.gespeichert) || 0,
       info: { name: d.profile?.name || '', km: Math.round((Number(d.career?.meters) || Number(st.meters) || 0) / 1000), runs: Number(st.runs) || 0, cars: (d.cars?.owned || []).length, coins: Math.max(0, Number(d.coins) || 0) } });
   }
   return out.sort((a, b) => b.at - a.at);
@@ -331,6 +332,7 @@ export function stelleWiederHer(s, key) {
   let d = null;
   try { d = JSON.parse(lies(key)); } catch { return false; }
   if (!sperre && !sichereStand(s)) return false;
+  behalteSprache(d, s);
   d.wiederhergestellt = Date.now();
   return importData(s, d);
 }
@@ -483,15 +485,31 @@ function passUndShop(A, B, basis) {
 function zaehlerDiff(a = {}, b = {}, z = {}) { const o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) o[k] = zaehler(a[k], b[k], zahl(z && z[k])); return o; }
 const offen = (s) => (s.coinQ || []).reduce((n, o) => n + (o.k === 'spend' || o.k === 'admin_zero' ? -1 : 1) * zahl(o.n), 0) + zahl(s.fahrtOffen && s.fahrtOffen.n);
 
+/** Sprache aus zwei Ständen: eine bewusste Wahl geht vor, sonst gilt die des Geräts, an dem gerade gespielt wird. null: keiner hat eine */
+function spracheAus(geraet, anderer) {
+  const x = cleanSprache(geraet && geraet.settings && geraet.settings.sprache), y = cleanSprache(anderer && anderer.settings && anderer.settings.sprache);
+  return x && x.m === 'manuell' ? x : y && y.m === 'manuell' ? y : x || y;
+}
+/** Sprache des Geräts in einen Stand übernehmen, der es gleich ersetzt (Cloud auf einem frischen Gerät, Sicherung) */
+export function behalteSprache(ziel, geraet) {
+  const x = spracheAus(geraet, ziel);
+  if (x) ziel.settings = { ...(objekt(ziel.settings) ? ziel.settings : {}), sprache: x };
+  return ziel;
+}
+
 /**
  * Vereinigung zweier geprüfter Stände. a ist der maßgebliche (neuere) für Auswahl, Einstellungen und Namen.
  * Besitz wird vereinigt, Zähler und Rekorde nehmen den höheren Wert, nichts wird addiert oder doppelt gutgeschrieben.
  * Münzen kommen vom Server: letzter bestätigter Stand plus offene Buchungen (je ID einmal).
  * basis: gemeinsamer Ausgangsstand (zweites Fenster). fremd: b gehört zu einem anderen Fahrer (Gast vor der Anmeldung) – dessen
- * Buchungen, Münzen und Online-Daten bleiben außen vor.
+ * Buchungen, Münzen und Online-Daten bleiben außen vor. geraet: der Stand (a oder b) des Geräts, an dem gerade gespielt wird – seine Sprache gilt.
  */
-export function vereinige(a, b, { basis = null, fremd = false } = {}) {
+export function vereinige(a, b, { basis = null, fremd = false, geraet = a } = {}) {
   const A = klon(a), B = klon(b), Z = basis ? klon(basis) : null, o = ergaenze(A, B);
+  // Sprache bei zwei Fenstern: Wer seit dem gemeinsamen Ausgangsstand gewechselt hat, gilt (bei beiden dieses Fenster)
+  const sa = cleanSprache(A.settings?.sprache), sb = cleanSprache(B.settings?.sprache), sz = Z && cleanSprache(Z.settings?.sprache);
+  const sprache = Z ? (sa && JSON.stringify(sa) !== JSON.stringify(sz) ? sa : sb || sa) : geraet === b ? spracheAus(B, A) : spracheAus(A, B);
+  if (objekt(o.settings)) { if (sprache) o.settings.sprache = sprache; else delete o.settings.sprache; }
   // Besitz
   o.cars = { ...ergaenze(A.cars, B.cars), owned: menge(A.cars.owned, B.cars.owned), fremd: menge(A.cars.fremd, B.cars.fremd), selected: A.cars.selected, favs: A.cars.favs };
   for (const k of Object.keys(o.custom || {})) {

@@ -1,0 +1,260 @@
+1827|Vitesse maximale
+1828|Rabaissement
+1829|Roulis
+1830|Stabilité en changeant de voie
+1831|Réactivité de la direction
+1832|Adhérence
+1833|Vitesse de changement de voie
+1834|Durée du boost
+1835|Vitesse supplémentaire
+1836|Puissance du boost
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Aileron
+1841|Diffuseur arrière
+1842|Lame avant
+1843|Bas de caisse
+1844|Capot
+1845|Widebody
+1846|Discret
+1847|Sport
+1848|Race
+1849|Performance
+1850|Large
+1851|Couleur voiture
+1852|Noir brillant
+1853|Noir mat
+1854|Carbone
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Néons allumés
+1859|Aperçu
+1860|Jour
+1861|Nuit
+1862|Mode
+1863|Fixe
+1864|Respiration
+1865|Arc-en-ciel
+1866|Vague
+1867|Bicolore
+1868|Vitesse
+1869|Pulsation
+1870|Cycle de couleurs
+1871|Braise
+1872|Flash police
+1873|Bleu nuit
+1875|Modifier la couleur
+1876|Couleur 1
+1877|Couleur 2
+1878|Avant
+1879|Arrière
+1880|Couleurs néon
+1881|Intensité
+1882|éteint
+1883|{price} une seule fois pour cette voiture, puis toutes les couleurs et tous les modes sont gratuits.
+1884|Néons · manque {price}
+1885|Acheter les néons · {price}
+1886|Néons
+1887|Finition
+1888|Brillant
+1889|Reflets clairs et nets
+1890|Mat
+1891|Reflets larges et doux
+1892|Satiné
+1893|Léger éclat soyeux
+1894|Métallisé
+1895|Éclat métallique
+1896|Nacré
+1897|Seconde couleur, varie selon l’angle de vue
+1898|Couleur nacrée
+1899|Saturation nacre
+1900|Force
+1901|Peinture usine
+1902|Usine · {hex}
+1903|Peinture au choix débloquée pour cette voiture : toutes les couleurs et finitions sont gratuites.
+1904|Peinture au choix : {price} une seule fois pour cette voiture, puis toutes les couleurs et finitions sont gratuites. La peinture d’usine est toujours gratuite. Solde : {balance}
+1905|Peinture au choix · manque {price}
+1906|Acheter la peinture · {price}
+1907|Peinture au choix
+1908|Peintures du pass
+1909|Peintures spéciales
+1910|Peinture du Battle Pass, gratuite pour toutes tes voitures.
+1911|Blanc polaire nacré
+1912|Noir carbone
+1913|Rouille industrielle
+1914|Caméléon
+1915|Chrome Racing Red
+1916|Éclat néon
+1917|Midnight Run
+1918|Chrome argent
+1919|Graphite satiné
+1920|Peinture de maîtrise
+1921|Cercle chromatique : couleur des jantes
+1922|Jante d’origine
+1923|Couleur des jantes débloquée pour cette voiture : toutes les couleurs sont gratuites.
+1924|Couleur des jantes : {price} une seule fois pour cette voiture, puis toutes les couleurs sont gratuites. La jante d’origine est toujours gratuite. Solde : {balance}
+1925|Couleur des jantes · manque {price}
+1926|Acheter la couleur · {price}
+1927|Couleur des jantes
+1928|Couleurs du boost
+1929|Original
+1930|Cercle chromatique : couleur du boost
+1931|Couleur du boost débloquée pour cette voiture : toutes les couleurs sont gratuites. Effet purement visuel, la puissance du boost ne change pas.
+1932|Couleur du boost : {price} une seule fois pour cette voiture, puis toutes les couleurs sont gratuites. L’original est toujours gratuit. Effet purement visuel, aucun gain de puissance. Solde : {balance}
+1933|Couleur du boost · manque {price}
+1934|Acheter la couleur · {price}
+1935|Couleur du boost
+1936|Numéros
+1937|Bandes
+1938|Formes
+1939|Flammes
+1940|Sponsors
+1941|Tags
+1942|Rivaux
+1943|Mode
+1944|Tourner
+1945|Placer
+1946|Annuler
+1947|Rétablir
+1948|{index} sur {total}
+1949|+ Nouveau sticker
+1950|Rotation
+1951|Taille
+1952|Dupliquer
+1953|Mettre en avant
+1954|Mettre en arrière
+1955|Glisse pour tourner la voiture, vers le haut/bas pour changer l’angle de vue, avec deux doigts pour zoomer. Pour coller un sticker, choisis « {place} ».
+1956|Appuie sur une zone peinte pour coller « {name} ».
+1957|Glisse le sticker pour le déplacer ou appuie à un autre endroit. Appuie sur un sticker pour le sélectionner.
+1958|Choisis un sticker en haut ou appuie sur un sticker déjà collé.
+1959|{count, plural, one {Maximum # sticker par voiture.} many {Maximum # de stickers par voiture.} other {Maximum # stickers par voiture.}}
+1960|Pas de sticker ici : les vitres, les feux, les pneus et les plaques sont protégés.
+1961|N° {n}
+1962|Double bande
+1963|Double bande noire
+1964|Bande latérale
+1965|Trois bandes
+1966|Lignes de vitesse
+1967|Chevrons
+1968|Drapeau à damier
+1969|Nid d’abeille
+1970|Cible
+1971|Barres obliques
+1972|Flammes hot rod
+1973|Flammes bleues
+1974|Flammes tribales
+1975|Stahl & Feuer
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|N° {place}
+1979|Classic
+1980|Arc
+1981|Neon
+1982|HUILE MOTEUR ROUTE & PISTE
+1983|DU GRIP SUR TOUTES LES PISTES
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Bienvenue dans Highway Overdose
+1988|Une petite leçon de conduite, ça te dit ? En quelques minutes, tu connaîtras toutes les manœuvres, la nitro, la police et les événements, avec une récompense à la clé.
+1989|Récompense : {coins, plural, one {# pièce} many {# de pièces} other {# pièces}} + {nitro} nitro
+1990|Lancer le tutoriel
+1991|J’ai déjà joué
+1992|Continuer le tutoriel ?
+1993|La dernière fois, tu étais à la leçon {n}. Tu veux reprendre à cet endroit ?
+1994|Reprendre
+1995|Leçon {i} / {n}
+1996|Passer
+1997|Passer la leçon
+1998|Leçon ▸▸
+1999|Astuce : {text}
+2000|Passer le tutoriel ?
+2001|Tu pourras le refaire plus tard dans les paramètres. La récompense n’est accordée que pour le tutoriel complet.
+2002|Oui, passer
+2003|M’entraîner encore
+2004|Crash ? Pas de problème, dans le tutoriel, on recommence, c’est tout.
+2005|Presque ! On recommence !
+2006|En route
+2007|Points
+2008|Manœuvres
+2009|Nitro
+2010|Dérapage
+2011|Sur la route
+2012|Police
+2013|Événements
+2014|Fin de la course
+2015|En route
+2016|Ta voiture roule déjà. Glisse une fois le doigt sur l’écran : c’est parti et la barre de menu disparaît.
+2017|C’est parti !
+2018|Direction
+2019|Tout à gauche, puis tout à droite
+2020|Ta voiture suit ton doigt. Glisse-le tout à gauche, puis tout à droite.
+2021|Garde simplement le doigt posé et déplace-le sur les côtés. Pas besoin de balayer l’écran.
+2022|Belle conduite !
+2023|Bande d’arrêt d’urgence
+2024|Bande d’arrêt : un instant, puis retour
+2025|À droite, c’est la bande d’arrêt d’urgence : roule dessus un instant, puis reviens. Si tu y restes plus de 3 secondes, la police arrive. Toucher la glissière = crash.
+2026|Glisse tout à droite, reste un instant, puis reviens sur ta voie.
+2027|Aller-retour réussi !
+2028|Points et multiplicateur
+2029|Chaque manœuvre rapporte des points. Si tu en réussis plusieurs en 4 secondes, le multiplicateur monte jusqu’à ×5 (tu obtiens alors « {combo} »). Chaque mètre parcouru compte aussi.
+2030|Compris !
+2031|Frôlement
+2032|Frôlement : moins de 90 cm
+2033|Double la voiture devant toi à moins de 90 cm.
+2034|Reste sur la voie d’à côté, mais serre la ligne de son côté.
+2035|Frôlement !
+2036|À un cheveu
+2037|À un cheveu : moins de 25 cm
+2038|Encore plus serré : moins de 25 cm, presque peinture contre peinture.
+2039|Serre la voiture au plus près en la doublant. Un peu de courage !
+2040|À un cheveu !
+2041|Entre deux voitures
+2042|Pile au milieu des deux voitures
+2043|Deux voitures côte à côte : passe au milieu, entre les deux.
+2044|Reste sur la voie du milieu.
+2045|Entre deux voitures !
+2046|Double déboîtement
+2047|Deux voies d’un seul geste
+2048|Traverse deux voies d’un seul geste, de tout à gauche à tout à droite ou l’inverse.
+2049|Un long geste rapide du doigt, sans t’arrêter.
+2050|Double déboîtement !
+2051|Slalom
+2052|Gauche – droite – gauche, vite
+2053|Gauche, droite, gauche : trois changements de voie coup sur coup.
+2054|Des gestes courts et rapides d’un côté à l’autre, le tout en {sec, plural, one {# seconde} many {# de secondes} other {# secondes}}.
+2055|Slalom !
+2056|Dépassement à droite
+2057|Frôlement par la droite
+2058|Double la voiture de très près par la droite.
+2059|Reste à sa droite et serre la ligne.
+2060|Dépassement à droite !
+2061|Aspiration
+2062|Colle le camion, puis déboîte
+2063|Roule tout près derrière le camion (à moins de {gap}), puis déboîte.
+2064|Approche-toi au maximum, puis écarte-toi avant de percuter le camion.
+2065|Aspiration !
+2066|Convoi doublé
+2067|5 voitures en 3 secondes
+2068|Double cinq voitures en 3 secondes. Le convoi devant toi est parfait pour ça : reste simplement à côté.
+2069|N’entre pas dans le convoi, file simplement sur la voie d’à côté.
+2070|Convoi doublé !
+2071|Duel de camions
+2072|Double les deux camions (gauche libre)
+2073|Deux camions se doublent et bloquent deux voies. Dépasse-les tous les deux.
+2074|La voie libre est tout à gauche.
+2075|Duel de camions doublé !
+2076|Chauffard
+2077|Esquive le chauffard et passe devant
+2078|Quelqu’un va se jeter sur ta voie sans faire attention. Esquive et passe devant.
+2079|Surveille le clignotant, puis passe aussitôt sur la voie que l’autre quitte.
+2080|Chauffard esquivé !
+2081|In extremis
+2082|N’esquive qu’à « {now} »
+2083|Fonce vers la voiture lente et ne change de voie qu’au tout dernier moment.
+2084|Attends « {now} » : le jeu ralentit un instant pour t’aider.
+2085|Maintenant !
+2086|In extremis !
+2087|Nitro

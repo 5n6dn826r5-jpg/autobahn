@@ -1,0 +1,260 @@
+0|Nesprávný e-mail nebo heslo.
+1|Nejdřív prosím klepni na odkaz v potvrzovacím e-mailu.
+2|K tomuto e-mailu už existuje účet. Přihlas se.
+3|Heslo je příliš slabé (aspoň 8 znaků, ne moc jednoduché).
+4|Příliš mnoho pokusů. Zkus to prosím znovu za pár minut.
+5|Tato e-mailová adresa není platná.
+6|Registrace teď není možná.
+7|Nové heslo se musí lišit od starého.
+8|Nepovedlo se to. Zkus to prosím znovu později.
+9|Žádné připojení k internetu.
+10|Platnost odkazu vypršela. Použij prosím znovu „Zapomenuté heslo“.
+11|Platnost odkazu vypršela nebo už byl použit.
+12|Přihlášení se nepovedlo.
+13|Už máš přihlášený jiný účet. Nejdřív se z něj odhlas a pak odkaz otevři znovu.
+14|Účet teď nejde smazat. Zkus to prosím znovu později.
+15|Pokud tato adresa ještě není potvrzená, nový e-mail je na cestě. Podívej se i do spamu.
+16|Poslední e-mail odešel teprve před chvilkou. Ještě prosím chvíli počkej.
+17|Beze jména
+18|Tento kód není platný. Zkontroluj, co je zadáno.
+19|Tento kód už byl uplatněn.
+20|Platnost tohoto kódu bohužel vypršela.
+21|Tento kód už není dostupný.
+22|Toto vozidlo už vlastníš.
+23|Příliš mnoho neplatných pokusů. Chvíli prosím počkej.
+24|Tvůj profil řidiče se nepodařilo ověřit.
+25|K uplatnění kódu potřebuješ připojení k internetu.
+26|Nepodařilo se připojit k serveru. Zkus to znovu později.
+27|Tento kód obsahuje diamanty. Ty patří k tvému hernímu účtu: přihlas se a pak kód uplatni. Kód zůstává platný.
+28|Dárkové kódy na serveru ještě nejsou nastavené.
+29|Denní záloha
+30|před synchronizací
+31|před aktualizací
+32|bez data
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}} · {cars, plural, one {# auto} few {# auta} many {# auta} other {# aut}} · {coins, plural, one {# mince} few {# mince} many {# mince} other {# mincí}}
+35|Načíst zálohu
+36|Vyber uloženou hru, ve které chceš pokračovat. Ta současná zůstane jako záloha.
+37|V tomto zařízení není žádná čitelná záloha.
+38|Tuto zálohu se nepodařilo načíst. Nic se nezměnilo.
+39|Opravdu začít znovu?
+40|Začneš bez aut, mincí a rekordů. Kopie tvé staré uložené hry zůstane v tomto zařízení.
+41|Začít znovu
+42|Nepovedlo se to: úložiště zařízení je plné nebo zablokované.
+43|Ukládání je blokováno
+44|Tvůj prohlížeč nedovoluje hře ukládat data. Jezdit můžeš, ale po zavření bude všechno pryč. Povol pro tuto stránku data webů nebo opusť anonymní režim.
+45|Rozumím
+46|Otevřené druhé okno
+47|Hra běží v jiném okně s jiným profilem. Aby se nic nepřepsalo, toto okno už neukládá.
+48|Načíst znovu
+49|Uložená hra obnovena
+50|Tvá poslední uložená hra byla poškozená. Teď hraješ ze zálohy: <b>{time}</b>. Všechno, co potom přibylo jízdou nebo nákupem, chybí. Poškozený soubor jsme uschovali.
+51|Vybrat jinou zálohu
+52|Hrát dál
+53|Uloženou hru nelze přečíst
+54|Tvá uložená hra v tomto zařízení je poškozená. Nic jsme nepřepsali. Dokud se nerozhodneš, nic se neukládá.
+55|Načíst zálohu ({count})
+56|Přihlásit se k účtu
+57|Uložená hra
+58|Toto okno neukládá
+59|Nelze přečíst, nic se neukládá
+60|Načtena záloha: {time}
+61|Vzdálenost
+62|Umění
+63|Sbírka
+64|Lovec kilometrů
+65|{km} km celkem
+66|Výdrž
+67|{km} km v jedné jízdě
+68|Na startu
+69|{count, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}}
+70|Odbočka
+71|{count, plural, one {# projetý sjezd} few {# projeté sjezdy} many {# projetého sjezdu} other {# projetých sjezdů}}
+72|Proti proudu
+73|{km} km v protisměru
+74|Na milimetr přesně
+75|{count, plural, one {# průjezd o vlásek} few {# průjezdy o vlásek} many {# průjezdu o vlásek} other {# průjezdů o vlásek}}
+76|V tahu
+77|{count, plural, one {# boost ze závětří} few {# boosty ze závětří} many {# boostu ze závětří} other {# boostů ze závětří}}
+78|Profík na stavby
+79|{count, plural, one {# stavba bez kontaktu} few {# stavby bez kontaktu} many {# stavby bez kontaktu} other {# staveb bez kontaktu}}
+80|Rychlý pruh
+81|{count, plural, one {# bod v jedné jízdě} few {# body v jedné jízdě} many {# bodu v jedné jízdě} other {# bodů v jedné jízdě}}
+82|Přesná muška
+83|{count, plural, one {# brána v časovce} few {# brány v časovce} many {# brány v časovce} other {# bran v časovce}}
+84|Na vteřinu přesně
+85|{count, plural, one {# dokončená časovka} few {# dokončené časovky} many {# dokončené časovky} other {# dokončených časovek}}
+86|Životní forma
+87|{count, plural, one {# zlepšený osobní čas} few {# zlepšené osobní časy} many {# zlepšeného osobního času} other {# zlepšených osobních časů}}
+88|Moje sbírka
+89|{count, plural, one {# vlastní auto} few {# vlastní auta} many {# vlastního auta} other {# vlastních aut}}
+90|Všestrannost
+91|{count, plural, one {# různé auto za volantem} few {Jízda v # různých autech} many {Jízda v # různého auta} other {Jízda v # různých autech}}
+92|Oblíbené auto
+93|{km} km s jedním autem
+94|Mistrovský kousek
+95|{count, plural, one {# auto na úrovni 10} few {# auta na úrovni 10} many {# auta na úrovni 10} other {# aut na úrovni 10}}
+96|Pán série
+97|{count, plural, one {# den v řadě} few {# dny v řadě} many {# dne v řadě} other {# dní v řadě}}
+98|Nepolevit
+99|{count, plural, one {# vyzvednutý denní úkol} few {# vyzvednuté denní úkoly} many {# vyzvednutého denního úkolu} other {# vyzvednutých denních úkolů}}
+100|Objevitel
+101|{count, plural, one {# trať s 5 km} few {# tratě s 5 km} many {# tratě s 5 km} other {# tratí s 5 km}}
+102|Po stopě
+103|{count, plural, one {# dokončený závod s duchem} few {# dokončené závody s duchem} many {# dokončeného závodu s duchem} other {# dokončených závodů s duchem}}
+104|Souboj
+105|{count, plural, one {# dokončený duel 1v1} few {# dokončené duely 1v1} many {# dokončeného duelu 1v1} other {# dokončených duelů 1v1}}
+106|{count, plural, one {Úspěch: {list}} few {Úspěchy: {list}} many {Úspěchy: {list}} other {Úspěchy: {list}}}
+107|{name} {tier}
+108|{name} {tier} (titul)
+109|První metry
+110|Profík
+111|Odznak „{name}“
+112|Titul „{title}“
+113|Rámeček profilu „Ocel“
+114|Rámeček profilu „Mistrovské zlato“
+115|Banner „Apex“
+116|Lak „Grafitový satén“
+117|Exkluzivní mistrovský lak
+118|Mistrovství {car}: úroveň {level} · {reward}
+119|Za volantem {car}
+120|Expert na {car}
+121|Battle Pass
+122|Mistrovství
+123|Úspěch
+124|OK
+125|Další
+126|Zpět
+127|Zavřít
+128|Zrušit
+129|Potvrdit
+130|Uložit
+131|Smazat
+132|Později
+133|Zkusit znovu
+134|Ano
+135|Ne
+136|Zdarma
+137|Zamčeno
+138|Vlastníš
+139|Načítání…
+140|Upozornění
+141|Momentálně bez připojení.
+142|Nepovedlo se to. Zkus to znovu později.
+143|Mince
+144|Diamanty
+145|Nitro
+146|{count, plural, one {# mince} few {# mince} many {# mince} other {# mincí}}
+147|{count, plural, one {# diamant} few {# diamanty} many {# diamantu} other {# diamantů}}
+148|{count, plural, one {# nitro} few {# nitro} many {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# bod} few {# body} many {# bodu} other {# bodů}}
+151|{n} b.
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# den} few {# dny} many {# dne} other {# dní}}
+157|{count, plural, one {# h} few {# h} many {# h} other {# h}}
+158|{count, plural, one {# min} few {# min} many {# min} other {# min}}
+159|{count, plural, one {# s} few {# s} many {# s} other {# s}}
+160|{d, plural, one {# den} few {# dny} many {# dne} other {# dní}} {h} h
+161|{h} h {m} min
+162|Standardní
+163|Vzácné
+164|Epické
+165|Legendární
+166|Asfalt
+167|Svodidla
+168|Středový pás
+169|Noční jízda
+170|Policejní majáky
+171|Záchranářská ulička
+172|Násobič
+173|Tunelové vidění
+174|Carbon Red
+175|Duelant
+176|Fantom
+177|Lovec událostí
+178|Overdose
+179|Červené pole
+180|Šampion
+181|Midnight
+182|Stříbrný šíp
+183|Noční panorama
+184|Úplněk nad městem
+185|Záře ohně
+186|Apex
+187|Jednoduchý
+188|Stříbrný okraj
+189|Chrom
+190|Výstražná světla
+191|Siréna
+192|Racing Red
+193|Dvojitý pruh
+194|Vodní tříšť
+195|Platina
+196|Koruna
+197|Code Black
+198|Světlo lucerny
+199|Midnight Run
+200|Žár
+201|Zlatá horečka
+202|Ocel
+203|Mistrovské zlato
+204|Od začátku
+205|{km} km celkem
+206|Rekord {points}
+207|{count}× setřesená policie
+208|Rekordní násobič ×{n}
+209|{count, plural, one {# výhra v 1v1} few {# výhry v 1v1} many {# výhry v 1v1} other {# výher v 1v1}}
+210|{count, plural, one {# splněná událost} few {# splněné události} many {# splněné události} other {# splněných událostí}}
+211|{count}× záchranářská ulička
+212|{count}× přežitá bouřka
+213|Jen přes dárkový kód
+214|Battle Pass, sezóna {n}
+215|Mistrovství úrovně {n} s jedním autem
+216|Výsledek jízdy
+217|Body
+218|Body celkem
+219|Vzdálenost
+220|Rekord
+221|Nový rekord
+222|Žebříček
+223|Do záchrany
+224|Do žebříčku se počítá jízda až do záchrany ve vzdálenosti {distance}. Body po ní se počítají jen do výsledku jízdy.
+225|Odměny
+226|{count, plural, one {diamant} few {diamanty} many {diamantu} other {diamantů}}
+227|Úkoly
+228|Zdvojnásobit mince
+229|Video
+230|Mince zdvojnásobeny
+231|Bez videa – znovu
+232|Zdvojnásobeno videem
+233|Podrobnosti jízdy
+234|Zavřít podrobnosti jízdy
+235|Zpátky do závodu?
+236|Pokračuj s {points, plural, one {# bodem} few {# body} many {# bodu} other {# body}}. {note}
+237|Použít život navíc
+238|Když jízdu ukončíš, o život navíc přijdeš.
+239|Jet dál?
+240|Podívej se na celé reklamní video a pokračuj s <strong>{points, plural, one {# bodem} few {# body} many {# bodu} other {# body}}</strong>.
+241|Zhlédnout reklamu a jet dál
+242|REKLAMA
+243|Zhlédnout video a jet dál
+244|Bez odměny, jízda se počítá
+245|Ukončit jízdu
+246|ZÁSILKA DORAZILA
+247|{count, plural, one {ZÍSKÁNA # ODMĚNA} few {ZÍSKÁNY # ODMĚNY} many {ZÍSKÁNO # ODMĚNY} other {ZÍSKÁNO # ODMĚN}}
+248|KLEPNUTÍM ODKRYJEŠ
+249|ODKRYTO {done}/{total}
+250|Odkrýt vše
+251|Odkrýt odměnu {n}
+252|Přeskočit
+253|Standard
+254|Sport
+255|Elita
+256|Legenda
+257|VOZIDLO
+258|NOVÉ VOZIDLO
+259|MINCE

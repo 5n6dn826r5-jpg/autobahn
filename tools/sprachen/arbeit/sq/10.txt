@@ -1,0 +1,160 @@
+2348|Premium aktualisht merret me kod dhuratë.
+2349|Vendi {place}: {name}, {value}
+2350|Distinktivët në profil
+2351|Ende asnjë distinktiv. Arritjet i zhbllokon duke ngarë makinën.
+2352|Titujt i merr në Battle Pass, për rivalët e mundur, nga niveli 5 i mjeshtërisë dhe në nivelin V të arritjeve.
+2353|Pa titull
+2354|Automjeti i zgjedhur
+2355|Mjeshtëria, niveli {level}
+2356|Distanca
+2357|Seria
+2358|Sipas rregullave të vjetra
+2359|Llogaritja e pikëve u ripunua. Këto rekorde të mbeten, xhirot e reja llogariten veçmas.
+2360|deri më {date}
+2361|më {date}
+2362|Garë me kohën, {track}
+2363|Targa
+2364|Ndryshimi tjetër i targës: <b>{price}</b>. Provat, targat e rastësishme dhe një format tjetër targe janë falas.
+2365|Çdo targë ekziston vetëm një herë: ato të zëna janë të bllokuara.
+2366|Garazhi
+2367|Së shpejti
+2368|Filtro automjetet
+2369|{tab}, {count, plural, one {# automjet} other {# automjete}}
+2370|Makina e mëparshme
+2371|Makina e radhës
+2372|Bëji tuning kësaj makine
+2373|Shëno si makinë të ëndrrave
+2374|Makina e ëndrrave
+2375|edhe {km} km
+2376|edhe {price}
+2377|Shto te të preferuarat
+2378|Hiq nga të preferuarat
+2379|Shfaqja
+2380|Kthehu te përmbledhja
+2381|U ble dhe u zgjodh.
+2382|Shiko makinat e mia
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mjeshtëria · niveli {level}
+2386|Niveli maksimal
+2387|Shpërblimi i radhës: <em>{reward}</em>
+2388|{n} s deri në 100
+2389|Detyrë speciale: {task}
+2390|{progress} · Detyra u krye
+2391|{progress} · Detyra u krye – u ruajt
+2392|{progress} · pastaj falas
+2393|Vetëm në Battle Pass · niveli {level} (Premium)
+2394|Vetëm në Battle Pass · niveli {level} (Falas)
+2395|Nuk blihet në dyqan – zhblloko në Pass.
+2396|Nga {km} km · {price}
+2397|Menjëherë · {price}
+2398|Bërë: {done} / {goal} km · edhe {left} km
+2399|Bërë: {done} / {goal} km · distanca u arrit
+2400|Edhe {price} deri te çmimi
+2401|Nisu
+2402|Bli · {price}
+2403|Battle Pass · niveli {level}
+2404|Kyçur · edhe {km} km
+2405|Kyçur · mungojnë {price}
+2406|Xhiro prove · Video
+2407|{count, plural, one {një xhiro · edhe #× sot} other {një xhiro · edhe #× sot}}
+2408|Për sot mbaroi
+2409|Video po luhet…
+2410|Konfirmo blerjen
+2411|Tuning
+2412|Pamja
+2413|e pazgjedhur
+2414|I montuar
+2415|I blerë
+2416|Gjendja origjinale: më shumë përshpejtim dhe shpejtësi maksimale ke nga Stage I.
+2417|Gjendja origjinale: makinë më të ulët, më pak lëkundje dhe ndërrim korsie më të qetë ke nga Stage I.
+2418|Gjendja origjinale: timon më preciz, më shumë kapje dhe ndërrim më të shpejtë korsie ke nga Stage I.
+2419|Gjendja origjinale: boost më të gjatë dhe më të fortë ke nga Stage I.
+2420|U arrit Stage më i lartë. Çdo Stage që ke blerë mbetet i yti dhe mund ta ndërrosh kurdo.
+2421|Stage {level} i montuar
+2422|Origjinali i montuar
+2423|Monto Stage {level}
+2424|Monto origjinalin
+2425|Së pari bli Stage {level}
+2426|Bli Stage {level} · {price}
+2427|{area} Stage {level}
+2428|Kthehu te Motori, Amortizatorët, Kontrolli, Nitro
+2429|Boost
+2430|Sticker
+2431|Bodykit
+2432|Ekstra
+2433|Boria
+2434|Tymi
+2435|Marmita
+2436|Pass, niveli {level}
+2437|Battle Pass
+2438|Pamje prove
+2439|Në përdorim
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Zgjidh
+2443|Zëri i marmitës
+2444|Zëri origjinal
+2445|Sport
+2446|Më i thellë me gaz
+2447|Race
+2448|Direkt dhe i ashpër
+2449|nga Motori Stage {level}
+2450|Dëgjo
+2451|Efekti
+2452|Flakë kur ndizet dhe kur mbaron nitroja · Krisma në fund dhe, me Race, edhe kur lëshon gazin
+2453|Burnout në nisje
+2454|Tym me ngjyrë te “Dy korsi njëherësh”, te “Slallom” dhe te humbja e kontrollit
+2455|Prek për ta dëgjuar · gjatë ngasjes me butonin e borisë
+2456|Targa jote personale
+2457|Targa jote personale – vlen për të gjitha makinat e tua
+2458|Ndrysho targën
+2459|Zgjedhje e shpejtë
+2460|Sipërfaqja: {part}
+2461|Pjesët po ngarkohen…
+2462|Pjesët nuk janë të arritshme tani. Do të shfaqen sapo të jesh përsëri online.
+2463|Për këtë automjet nuk ka pjesë bodykit.
+2464|Nuk ofrohen për këtë model: {parts}.
+2465|Një blerje zhbllokon të gjitha variantet dhe sipërfaqet e pjesës. Ndryshon vetëm pamja: sjellja në rrugë dhe zona e goditjes mbeten njësoj.
+2466|S’ke mjaft monedha · {price}
+2467|Apliko · {price}
+2468|Showroom-i po ngarkohet…
+2469|Kthehu te renditja
+2470|Zgjidh makinën
+2471|Blloko
+2472|Zhblloko
+2473|Raporto
+2474|Për të parë profilet e shoferëve të tjerë të duhet lidhje interneti.
+2475|Nuk u gjet asnjë profil publik shoferi.
+2476|Ky profil shoferi është privat.
+2477|Ky showroom nuk është publik.
+2478|Ende nuk ke ekspozuar asnjë automjet. Zgjidh një nga makinat e tua.
+2479|Ky lojtar ende nuk ka ekspozuar asnjë automjet.
+2480|Ky automjet nuk është ende i disponueshëm në versionin tënd aktual të lojës.
+2481|Automjeti nuk u ngarkua dot.
+2482|Vendi {rank}
+2483|Like për të gjitha automjetet
+2484|Më pëlqen
+2485|Automjeteve të tua nuk mund t’u bësh like
+2486|Krijo së pari një profil shoferi për të bërë like.
+2487|Like yt nuk u ruajt dot. Provo përsëri.
+2488|Të dhënat e automjetit
+2489|Fuqia
+2490|→ {value}
+2491|Bërë me këtë makinë
+2492|Stage {level}
+2493|Statistikat e shoferit
+2494|Shpejtësia maksimale
+2495|Kilometra të bëra
+2496|Automjetet
+2497|Makina më e përdorur
+2498|Misione të kryera
+2499|Like të marra
+2500|Drita: ditë/natë me fenerë
+2501|Ndiz motorin
+2502|Boria
+2503|Boost
+2504|Rivendos kamerën
+2505|Zgjidh rrugën
+2506|Rruga
+2507|Arritjet

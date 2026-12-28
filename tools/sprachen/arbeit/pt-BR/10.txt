@@ -1,0 +1,157 @@
+2348|No momento, o Premium está disponível por código de presente.
+2349|{place}º lugar: {name}, {value}
+2350|Emblemas no perfil
+2351|Nenhum emblema ainda. Você desbloqueia conquistas dirigindo.
+2352|Você ganha títulos no Battle Pass, ao vencer rivais, a partir do nível 5 de maestria e no nível V das conquistas.
+2353|Sem título
+2354|Veículo selecionado
+2355|Maestria nível {level}
+2356|Distância
+2357|Sequência
+2358|Pelas regras antigas
+2359|A pontuação foi reformulada. Estes recordes continuam seus, e as novas corridas contam separadamente.
+2360|até {date}
+2361|de {date}
+2362|Contrarrelógio {track}
+2363|Placa
+2364|Próxima mudança de placa: <b>{price}</b>. Testar, sortear e trocar o formato da placa é grátis.
+2365|Cada placa é única: as que já têm dono ficam bloqueadas.
+2366|Garagem
+2367|Em breve
+2368|Filtrar veículos
+2369|{tab}, {count, plural, one {# veículo} many {# de veículos} other {# veículos}}
+2370|Carro anterior
+2371|Próximo carro
+2372|Fazer tuning neste carro
+2373|Marcar como carro dos sonhos
+2374|Carro dos sonhos
+2375|faltam {km} km
+2376|faltam {price}
+2377|Marcar como favorito
+2378|Remover dos favoritos
+2379|Visualização
+2380|Voltar para a visão geral
+2381|Comprado e selecionado.
+2382|Ver meus carros
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Maestria · Nível {level}
+2386|Nível máximo
+2387|Próxima recompensa: <em>{reward}</em>
+2388|{n} s até 100
+2389|Tarefa especial: {task}
+2390|{progress} · Tarefa cumprida
+2391|{progress} · Tarefa cumprida, progresso salvo
+2392|{progress} · depois é grátis
+2393|Só no Battle Pass · Nível {level} (Premium)
+2394|Só no Battle Pass · Nível {level} (Grátis)
+2395|Não está à venda na loja: desbloqueie no passe.
+2396|A partir de {km} km · {price}
+2397|Disponível já · {price}
+2398|Percorridos: {done} / {goal} km · faltam {left} km
+2399|Percorridos: {done} / {goal} km · distância atingida
+2400|Faltam {price} para comprar
+2401|Dirigir
+2402|Comprar · {price}
+2403|Battle Pass · Nível {level}
+2404|Bloqueado · faltam {km} km
+2405|Bloqueado · faltam {price}
+2406|Test drive · Vídeo
+2407|{count, plural, one {uma corrida · mais #× hoje} many {uma corrida · mais #× hoje} other {uma corrida · mais #× hoje}}
+2408|Acabou por hoje
+2409|Vídeo em exibição…
+2410|Confirmar compra
+2411|Tuning
+2412|Visual
+2413|não selecionado
+2414|Instalado
+2415|Comprado
+2416|Original de fábrica: mais aceleração e velocidade máxima só a partir do estágio I.
+2417|Original de fábrica: carro rebaixado, menos inclinação e trocas de faixa mais firmes só a partir do estágio I.
+2418|Original de fábrica: volante mais direto, mais aderência e trocas de faixa mais rápidas só a partir do estágio I.
+2419|Original de fábrica: impulso mais longo e mais forte só a partir do estágio I.
+2420|Estágio máximo alcançado. Todos os estágios comprados continuam seus, e você pode trocar quando quiser.
+2421|Estágio {level} instalado
+2422|Original instalado
+2423|Instalar estágio {level}
+2424|Instalar original
+2425|Compre antes o estágio {level}
+2426|Comprar estágio {level} · {price}
+2427|{area} estágio {level}
+2428|Voltar para Motor, Suspensão, Direção, Nitro
+2429|Boost
+2430|Adesivos
+2431|Bodykit
+2432|Extras
+2433|Buzina
+2434|Fumaça
+2435|Escapamento
+2436|Nível {level} do passe
+2437|Battle Pass
+2438|Prévia
+2439|Equipado
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Equipar
+2443|Som do escapamento
+2444|Som original
+2445|Sport
+2446|Mais grave sob carga
+2447|Race
+2448|Direto e áspero
+2449|com motor estágio {level}
+2450|Ouvir
+2451|Efeito
+2452|Chamas ao acionar o nitro e quando ele acaba · Os pipocos estouram no fim do nitro e, no Race, ao tirar o pé do acelerador
+2453|Burnout na arrancada
+2454|Fumaça colorida em trocas duplas de faixa, no slalom e na perda de controle
+2455|Toque para ouvir · nas corridas, use o botão da buzina
+2456|Sua placa pessoal
+2457|Sua placa pessoal, válida para todos os seus carros
+2458|Mudar placa
+2459|Seleção rápida
+2460|Acabamento: {part}
+2461|Carregando peças…
+2462|As peças não estão acessíveis agora. Elas aparecem assim que você estiver online de novo.
+2463|Não há peças de bodykit para este veículo.
+2464|Não disponível para este modelo: {parts}.
+2465|Uma única compra desbloqueia todas as variantes e acabamentos da peça. É só visual: a dirigibilidade e a área de colisão não mudam.
+2466|Moedas insuficientes · {price}
+2467|Aplicar · {price}
+2468|Carregando Showroom…
+2469|Voltar para o ranking
+2470|Escolher carro
+2471|Bloquear
+2472|Desbloquear
+2473|Denunciar
+2474|Para ver o perfil de outros pilotos, você precisa de conexão com a internet.
+2475|Nenhum perfil de piloto público encontrado.
+2476|Este perfil de piloto é privado.
+2477|Este Showroom não é público.
+2478|Você ainda não tem nenhum veículo em exposição. Escolha um dos seus carros.
+2479|Este jogador ainda não tem nenhum veículo em exposição.
+2480|Este veículo ainda não está disponível na sua versão atual do jogo.
+2481|Não foi possível carregar o veículo.
+2482|{rank}º lugar
+2483|Curtidas em todos os veículos
+2484|Curtir
+2485|Você não pode curtir seus próprios veículos
+2486|Primeiro crie um perfil de piloto para poder curtir.
+2487|Não foi possível salvar sua curtida. Tente de novo.
+2488|Dados do veículo
+2489|Potência
+2490|→ {value}
+2491|Percorrido com este carro
+2492|Estágio {level}
+2493|Estatísticas do piloto
+2494|Velocidade máxima
+2495|Quilômetros percorridos
+2496|Veículos
+2497|Mais usado
+2498|Missões concluídas
+2499|Curtidas recebidas
+2500|Luz: dia/noite com faróis
+2501|Ligar motor
+2502|Buzina
+2503|Boost
+2504|Redefinir câmera

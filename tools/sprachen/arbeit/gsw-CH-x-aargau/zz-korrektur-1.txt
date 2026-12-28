@@ -1,0 +1,514 @@
+0|Mailadrässe oder Passwort stimmt ned.
+2|Für die Mailadrässe gits scho es Konto. Meld dich aa.
+4|Z viel Versüech. Probiers i es paar Minute nomol.
+5|Die Mailadrässe isch ungültig.
+18|Dä Code isch ungültig. Lueg nomol, was du iigäh hesch.
+19|Dä Code isch scho iiglöst worde.
+20|Dä Code isch leider abgloffe.
+21|Dä Code isch nümm verfüegbar.
+37|Uf dem Grät hets kei läsbari Sicherig.
+45|Alles klar
+50|Din letscht Spielstand isch beschädigt gsi. Du spielsch jetzt mit de Sicherig vom <b>{time}</b>. Was du nochher gfahre oder gchauft hesch, fählt. Di beschädigt Datei händ mir ufbhalte.
+75|{count, plural, one {# ganz knapps Manöver} other {# ganz knappi Manöver}}
+98|Dra bliibe
+224|Für d Ranglischte zellt d Fahrt bis zu de Rettig bi {distance}. D Pünkt, wo nochher chömed, zelled nur fürs Resultat vo de Rundi.
+231|Keis Video – nomol
+238|Wenn du d Rundi beändsch, isch dis Extraläbe weg.
+244|Kei Belohnig, d Fahrt zellt
+275|Zum Dräie zieh
+323|Hinzuefüege
+325|Dä Spieler hesch blockiert.
+330|No kei Fründe – füeg öpper über Name oder Fahrer-ID hinzue.
+361|Ziite zelled nur, wenn d Version vo Strecki, Auto und Regle gliich isch. En Strich heisst: no kei Ziit gmeldet.
+386|Du hesch no kei Fründe. Füeg zerscht öpper über Name oder Fahrer-ID hinzue.
+429|Verbindig verlore – Match abbroche, zellt ned.
+430|Kei Verbindig möglich – Match abbroche, zellt ned.
+432|{name} isch us em Match gange – de Match zellt ned.
+474|Tipp bi eim vo dine Autos ufs Härz, denn stohts do und i de Garage ganz vorne.
+475|Autos, wo du chasch chaufe, ghöred dir no ned.
+478|Grad chasch keis Auto chaufe.
+480|Keis Auto gfunde.
+499|Wider im Griff
+505|500-mol knapp oder ganz knapp verbiifahre
+510|OVERDOSE im Rivale-Modus schloh (s Auto chasch ned chaufe)
+512|Im Geischterfahrer-Modus föif Minute i einere Rundi durehalte
+537|Gäl
+559|Goldgäl
+569|Suechfäld lääre
+626|21 Reihe mit je föif Stufe. Uf Stufe V gits en Profiltitel. Dini bisherige Fahrte zelled mit.
+641|Zellt bi Klassisch, Geischterfahrer und 1v1, aber ned im Ziitrenne und ned gäge Rivale.
+652|{count, plural, one {Mach # knapps oder ganz knapps Manöver} other {Mach # knappi oder ganz knappi Manöver}}
+718|Wider im Griff
+753|<i>DERBII SIT</i>{date}
+766|HEIC cha dä Browser ned ufmache. Bitte nimm es JPG.
+786|Dä Name isch ned erlaubt. Bitte nimm en andere.
+787|Dä Name isch fürs Spiel reserviert.
+800|Highway Overdose isch fürs Handy gmacht. Mach dä Link uf dim iPhone oder Android-Handy uf und tue s Spiel uf de Home-Bildschirm.
+806|Tipp uf em Home-Bildschirm uf <b>Highway Overdose</b>
+807|<b>Link im WhatsApp, Instagram & Co. ufgmacht?</b> Det gohts ned. Kopier de Link und mach ihn im <b>Safari</b> uf.
+812|Tipp uf em Startbildschirm uf <b>Highway Overdose</b>
+946|«Zweiti Chance» isch en Pass-Boost. S Härz, wo du uf de Strecki iisammlisch, het nüt dermit z tue.
+948|{count, plural, one {Mit dem Boost zellt di nächscht Fahrt ned für d Ranglischte.} other {Mit dem Boost zelled di nächschte # Fahrte ned für d Ranglischte.}}
+961|Dermit chunsch a d Premium-Belohnige vo dere Saison. S Freischalte überspringt kei Stufe.
+975|Battle Pass: +{xp} XP (dervo {bonus} dur Doppelti XP)
+977|Mission gschafft: {mission} (+{xp} XP)
+978|Gschafft
+994|Hänk d Polizei {count}× ab
+995|Hänk d Polizei {count}× i einere Rundi ab
+1024|Schaff {count, plural, one {# Tagesmission} other {# Tagesmissione}}
+1031|{info}. Fahrte mit Boost zelled ned für d Ranglischte. Aktiviere chasch de Boost im Pass under «{tab}».
+1034|Stoht uf dinere Fahrercharte under dim Name. Uswähle chasch ihn im Pass under «{tab}».
+1037|Rahme für dis Nummereschild, für alli dini Autos. Uswähle chasch ihn im Profil under «Nummereschild-Rahme».
+1039|Farbige Pneurauch bi Doppel- und Slalom-Manöver und wenn du d Kontrolle verlürsch. Tuning → Optik → Extras → Rauch.
+1040|Bim Losfahre dräied d Räder churz dure – mit Rauch i dinere Rauchfarb.
+1166|I dem Land / Bundesstaat gits vorne keis Nummereschild.
+1167|Vorne keis Nummereschild
+1168|Keis Nummereschild
+1221|Vorne wiiss, hinde gäl, Zeichehöchi 79 mm, Gruppeabstand 33 mm. Di vorgschribe Schrift (Charles Wright 2001) isch ned frei: D-DIN Bold isch ähnlich. Ortscode: erschte Buechstabe noch DVLA-Gebiet (ohni I, Q, Z), zweite ohni I, Q, Z (ned jedi Kombination isch würklich vergäh). Nordirland-Format no offe.
+1223|520 × 110. Kroatischs Wappe zwüsche Stadtcode und Ziffere. Q, W, X, Y werded ned bruucht.
+1229|520 × 110 (Infobox; im Text 520.5 × 112.9). Zwüsche Ortscode und Ziffere s serbisch Chrüz im Wappeschild, drunder de Ortscode kyrillisch. Sit 2017 keis Ć Č Š Ž Đ W Y i de Serie.
+1233|Sammle Ruef bi normale Fahrte und schaff d Ufgab vom nächschte Rivale – denn forderet er dich use. Im Renne fahrsch en Leihwage ab Werk.
+1237|GSCHLAGE
+1239|nächschti Stufe {n}
+1249|No gsperrt – du muesch beides schaffe:
+1260|{ps} PS · 0–100 i {time} s · {speed} km/h · ab Werk, ohni Tuning
+1269|Nächschte Rivale · Platz {place}
+1271|Du hesch alli 10 Rivale gschlage. Du bisch jetzt d Nummere 1.
+1275|Rivale {name}: {task}
+1276|En Rivale wartet uf dich – fahr los!
+1282|RIVALE ENTDECKT
+1300|{n} / {goal} × Wider im Griff
+1301|{goal}× Wider im Griff
+1315|Villicht s nächscht Mol, Aafänger.
+1318|Spass-Rivale, überraschend schnäll, nimmt gärn de Pannestreife.
+1321|Aagurte, Chind!
+1323|Ui! D Chind schlofed!
+1326|Okay … du bisch guet. D Chind stuuned.
+1327|Vo emene Familieauto abghänkt. Aua.
+1330|Fahrt di ganz Ziit Slalom und blockiert derbii Spure.
+1354|Renne i de Nacht. Er isch e chli schnäller – nur mit Windschatte holsch ihn ii.
+1367|Zwei Gegner gliichziitig: Du muesch vor beidne is Ziel. Eine blockt, eine zieht dervo.
+1383|V8 seit Tschau!
+1391|Fahrt perfekti Linie ohni Fähler. Gwünne chasch nur mit guetem Nitro-Timing (3 Nitro fürs Renne sind derbii).
+1414|Renne i 3 Phase: dichte Verkehr → Polizei → Unwätter. 3 Nitro fürs Renne sind derbii.
+1442|{sec, plural, one {{n} Sekunde} other {{n} Sekunde}}
+1449|De Leihwage chunt grad …
+1453|Geischt: dini Beschtziit
+1468|Beände heisst ufgäh: D Ziit zellt denn ned.
+1469|Im Tutorial zellt nüt. Du chasch spöter wiitermache.
+1491|Ändi vom Stau
+1501|ÄNDI VOM STAU
+1520|Rundi mit Boost – zellt ned für d Ranglischte
+1521|1v1-Rundi – zellt ned für d Ranglischte
+1522|Die Rundi zellt ned für d Ranglischte.
+1523|Für d Ranglischte zellt nur d Fahrt bis do.
+1525|Spezialufgab {car} – freigschaltet
+1526|Spezialufgab {car} – gschafft (s Auto chunt bald)
+1527|Spezialufgab · {task}
+1539|Meld dich aa, denn ghöred d Diamante dim Spielkonto.
+1550|Du bisch scho uf de letschte Stufe.
+1580|Hüt scho dräit – morn wider
+1581|+{coins, plural, one {# Münze} other {# Münze}} und {nitro} Nitro übercho.
+1587|1× am Tag dräie – vorher lauft es churzes Video.
+1588|Hüt scho dräit – morn wider.
+1589|Dräie · Video
+1590|S Rad dräit …
+1606|Du überchunsch
+1609|Diamante nochher
+1610|Münze nochher
+1612|<b>Dir {count, plural, one {fählt no #{open} Diamant{close}} other {fähled no #{open} Diamante{close}}}.</b>
+1650|Du bisch uf de letschte Stufe.
+1664|Du bisch jetzt uf Stufe {level}. Hol dir dini Belohnige im Battle Pass.
+1669|Schaltet d Premium-Reihe vo dere Saison frei, au für Stufe, wo du scho hesch. Gilt nur für die Saison, wo grad lauft.
+1687|Solang Nitro aktiv isch, zelled dini Pünkt doppelt. D Kanischter gälted für alli dini Autos.
+1688|Solang Nitro aktiv isch, zelled dini Pünkt ×{n}. D Kanischter gälted für alli dini Autos.
+1699|Nochher
+1706|Din Spielstand cha grad ned gspeicheret werde. Es isch nüt abzoge worde.
+1725|Fahrtipp · {distance} vor enere Baustell wirsch gwarnt. Wächsle früeh uf e Spur, wo offe isch.
+1732|Au wenn du beändsch, zellt d Rundi: Pünkt, Kilometer und Münze bliibed.
+1740|Wider im Griff
+1753|Rivale
+1794|Keis Tor gschafft
+1799|Dini Beschtziit isch im Ziel
+1944|Dräie
+1955|Zieh, denn dräit sich s Auto. Ziehsch ufe oder abe, änderet de Blickwinkel, mit zwei Finger zoomsch. Zum Ufchläbe «{place}» uswähle.
+1988|Luscht uf e churzi Fahrstund? I es paar Minute kennsch alli Manöver, Nitro, Polizei und Events – und am Schluss gits e Belohnig.
+2004|Crash – keis Problem, im Tutorial gohts eifach nomol los.
+2025|Rechts isch de Pannestreife – fahr churz druf und wider weg. Bliibsch länger als 3 Sekunde, chunt d Polizei. Leitplanke berüehrt = Crash.
+2026|Zieh ganz uf rechts, bliib churz det und denn zrugg uf d Spur.
+2029|Jedes Manöver git Pünkt. Schaffsch mehreri innert 4 Sekunde, stiigt de Multiplikator bis ×5 (denn gits de «{combo}»). Jede Meter, wo du fahrsch, zellt au.
+2030|Alles klar!
+2034|Bliib uf de Spur dernäbe, aber zieh nöch a d Linie zu ihm ane.
+2042|Zmitzt dur d Lücke
+2044|Bliib uf de mittlere Spur.
+2054|Churzi, schnälli Züg hin und här – alles innert {sec, plural, one {# Sekunde} other {# Sekunde}}.
+2059|Bliib rechts dernäbe und zieh nöch a d Linie ane.
+2064|Ganz nöch ane, denn uf d Siite use – bevor du ihm hinde drifahrsch.
+2068|Überhol föif Autos i 3 Sekunde. D Kolonne vor dir isch perfekt derfür – bliib eifach dernäbe.
+2069|Ned i d Kolonne zieh, eifach uf de Spur dernäbe verbiirausche.
+2078|Jetzt zieht denn grad öpper rücksichtslos uf dini Spur. Wiich us und fahr a ihm verbii.
+2079|Lueg uf de Blinker – und wiich denn sofort uf die Spur us, wo er här chunt.
+2089|Tipp unde rechts uf Nitro: {sec, plural, one {# Sekunde} other {# Sekunde}} meh Tempo und doppelti Pünkt. Do überchunsch 2 Kanischter gratis – Nochschub gits im Shop und bi de Tagesbelohnig.
+2096|Z langsam – s Auto dräit weg. Im echte Spiel wär d Rundi jetzt verbii. Nomol!
+2097|Wider im Griff!
+2109|3× z knapp überholt oder z lang uf em Pannestreife? Denn chunt d Polizei. Halt dure, bis si ufgit (süsch 30 Sekunde, do nur 12), oder loh si in Verkehr ine crashe. Solang si dich jagt, zelled d Pünkt doppelt.
+2114|Je meh Kilometer du total fahrsch, umso meh Events werded freigschaltet: Tunnel, Rettigsgass, Unwätter … Do isch es e Baustell – ei Spur isch gsperrt.
+2120|Noch em Crash gsehsch dini Pünkt, Münze und XP für de Battle Pass. Im Tutorial zellt natürlich nüt dervo.
+2128|D Belohnig hesch scho übercho.
+2138|I dim Profil (obe links) richtisch dis eige Nummereschild ii.
+2142|Mit jedere Fahrt sammlisch XP und chunsch Stufe um Stufe wiiter. D Gratis-Reihe überchömed alli, Premium het zuesätzlichi Belohnige.
+2144|Vergliich dich mit andere, find Fründe und fordere si zum 1v1 use.
+2188|{count, plural, one {# Münze ned übercho} other {# Münze ned übercho}}
+2211|Guethabe nochher
+2214|{count, plural, one {Für # Münze ändere} other {Für # Münze ändere}}
+2221|Gschafft, aber ned abgholt. Scho guetgschribe: {items}.
+2235|Werum wotsch dä Spieler melde? Mir prüefed jedi Meldig.
+2252|Blockierti Spieler gsehsch i de Ranglischte und im Showroom ned, und ihri 1v1-Iiladige werded dir ned aazeigt.
+2255|Gib din Gschänkcode ii, denn überchunsch exklusivi Belohnige.
+2272|ohni Mailadrässe
+2286|Gib dini Mailadrässe ii. Du überchunsch en Link zum es neus Passwort setze.
+2291|Mailadrässe
+2302|Bitte gib e gültigi Mailadrässe ii.
+2309|Mailadrässe bestätigt – du bisch aagmeldet.
+2311|Glöscht werded dini Aameldig, de Spielstand i de Cloud und dis Online-Profil (Ranglischte, Fründe, Showroom). Das chasch <b>nümm rückgängig</b> mache.<br><br>De Spielstand uf dem Grät bliibt als Gascht.
+2320|Uf dem Grät und i dim Konto sind verschiedeni Spielständ. De ander wird ersetzt – vorher mached mir e Sicherig uf em Grät.
+2347|{item} {detail}
+2348|Premium gits im Moment mit emene Gschänkcode.
+2349|Platz {place}: {name}, {value}
+2350|Abzeiche im Profil
+2351|No keis Abzeiche. Erfölg schaltisch bim Fahre frei.
+2352|Titel gits im Battle Pass, wenn du en Rivale schlohsch, ab Meischterschaft Stufe 5 und uf Erfolgsstufe V.
+2353|Ohni Titel
+2354|Usgwählts Auto
+2355|Meischterschaft Stufe {level}
+2356|Distanz
+2357|Serie
+2358|Noch de alte Regle
+2359|D Wertig isch überarbeitet worde. Die Rekord bliibed dir, neui Fahrte zelled separat.
+2360|bis {date}
+2361|vom {date}
+2362|Ziitrenne {track}
+2363|Nummereschild
+2364|Nächschti Änderig am Nummereschild: <b>{price}</b>. Usprobiere, Zuefall und es anders Schildformat sind gratis.
+2365|Jedes Nummereschild gits nur eimol: Was scho vergäh isch, isch gsperrt.
+2366|Garage
+2367|Chunt bald
+2368|Autos filtere
+2369|{tab}, {count, plural, one {# Auto} other {# Autos}}
+2370|Vorherigs Auto
+2371|Nächschts Auto
+2372|Das Auto tune
+2373|Als Wunschauto markiere
+2374|Wunschauto
+2375|no {km} km
+2376|no {price}
+2377|Als Favorit markiere
+2378|Favorit entferne
+2379|Aasicht
+2380|Zrugg zu de Übersicht
+2381|Gchauft und usgwählt.
+2382|«Ghört dir» aaluege
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Meischterschaft · Stufe {level}
+2386|Höchschti Stufe
+2387|Nächschti Belohnig: <em>{reward}</em>
+2388|{n} s uf 100
+2389|Spezialufgab: {task}
+2390|{progress} · Ufgab gschafft
+2391|{progress} · Ufgab gschafft – gspeicheret
+2392|{progress} · nochher gratis
+2393|Nur im Battle Pass · Stufe {level} (Premium)
+2394|Nur im Battle Pass · Stufe {level} (Gratis)
+2395|Im Shop chasch das ned chaufe – spiels im Pass frei.
+2396|Ab {km} km · {price}
+2397|Sofort · {price}
+2398|Gfahre: {done} / {goal} km · no {left} km
+2399|Gfahre: {done} / {goal} km · Distanz gschafft
+2400|Dir fähled no {price}
+2401|Fahre
+2402|Chaufe · {price}
+2403|Battle Pass · Stufe {level}
+2404|Gsperrt · no {km} km
+2405|Gsperrt · no {price}
+2406|Probefahrt · Video
+2407|{count, plural, one {ei Fahrt · hüt no #×} other {ei Fahrt · hüt no #×}}
+2408|Für hüt ufbruucht
+2409|Video lauft …
+2410|Chauf bestätige
+2411|Tuning
+2412|Optik
+2413|ned usgwählt
+2414|Iibout
+2415|Gchauft
+2416|Ab Werk: Meh Beschleunigig und Höchschttempo gits ab Stufe I.
+2417|Ab Werk: Tüüferlegig, weniger Wanke und meh Rueh bim Spurwächsel gits ab Stufe I.
+2418|Ab Werk: Direkteri Länkig, meh Grip und schnällere Spurwächsel gits ab Stufe I.
+2419|Ab Werk: Längere und stärchere Schub gits ab Stufe I.
+2420|Du hesch di höchscht Stufe. Alli Stufe bliibed gchauft, und du chasch jederziit wächsle.
+2421|Stufe {level} iibout
+2422|Serie iibout
+2423|Stufe {level} iiboue
+2424|Serie iiboue
+2425|Zerscht Stufe {level} chaufe
+2426|Stufe {level} chaufe · {price}
+2427|{area} Stufe {level}
+2428|Zrugg zu Motor, Fäderig, Handling, Nitro
+2429|Boost
+2430|Sticker
+2431|Bodykit
+2432|Extras
+2433|Hupe
+2434|Rauch
+2435|Uspuff
+2436|Pass-Stufe {level}
+2437|Battle Pass
+2438|Vorschau
+2439|Montiert
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Uswähle
+2443|Uspuffsound
+2444|Originalsound
+2445|Sport
+2446|Tüüfer bim Gasgäh
+2447|Race
+2448|Direkt und ruuch
+2449|ab Motor Stufe {level}
+2450|Aalose
+2451|Effekt
+2452|Flamme bim Zünde und wenn s Nitro fertig isch · Fählzündige chlöpfed am Schluss und bi Race, wenn du vom Gas gohsch
+2453|Burnout bim Start
+2454|Farbige Rauch bi Doppel- und Slalom-Manöver und wenn du d Kontrolle verlürsch
+2455|Aatippe zum Probelose · bim Fahre mit em Hupe-Chnopf
+2456|Dis persönlich Nummereschild
+2457|Dis persönlich Nummereschild – gilt für alli dini Autos
+2458|Nummereschild ändere
+2459|Schnälluswahl
+2460|Oberflächi {part}
+2461|Teil am Lade …
+2462|D Teil sind grad ned erreichbar. Si chömed, sobald du wider online bisch.
+2463|Für das Auto gits kei Bodykit-Teil.
+2464|Für das Modell ned verfüegbar: {parts}.
+2465|Mit eim Chauf schaltisch alli Variante und Oberflächene vo dem Teil frei. Nur Optik: Fahrverhalte und Träfferflächi bliibed gliich.
+2466|Z wenig Münze · {price}
+2467|Übernäh · {price}
+2468|Showroom am Lade …
+2469|Zrugg zu de Ranglischte
+2470|Auto uswähle
+2471|Blockiere
+2472|Nümm blockiere
+2473|Melde
+2474|Zum anderi Fahrerprofil aaluege bruuchsch e Internetverbindig.
+2475|Keis öffentlichs Fahrerprofil gfunde.
+2476|Das Fahrerprofil isch privat.
+2477|Dä Showroom isch ned öffentlich.
+2478|Du hesch no keis Auto usgstellt. Suech dir eis vo dine Autos us.
+2479|Dä Spieler het no keis Auto usgstellt.
+2480|Das Auto gits i dinere Spielversion no ned.
+2481|Das Auto het ned chönne glade werde.
+2482|Platz {rank}
+2483|Likes für alli Autos
+2484|Gfallt mir
+2485|Dini eigene Autos chasch ned like
+2486|Mach zerscht es Fahrerprofil, denn chasch Likes gäh.
+2487|Dis Like het ned chönne gspeicheret werde. Probiers nomol.
+2488|Date zum Auto
+2489|Leischtig
+2490|→ {value}
+2491|Mit dem Auto gfahre
+2492|Stufe {level}
+2493|Fahrerstatistik
+2494|Höchschttempo
+2495|Gfahreni Kilometer
+2496|Autos
+2497|Am meischte gfahre
+2498|Gschaffti Missione
+2499|Likes übercho
+2500|Liecht: Tag/Nacht mit Schiinwerfer
+2501|Motor starte
+2502|Hupe
+2503|Boost
+2504|Kamera zruggsetze
+140|Hiiwiis
+2505|Strecki uswähle
+2506|Strecki
+2507|Erfölg
+2508|vo {total} Erfölg
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Stufe {stage}: {goal}
+2512|Alli Stufe gschafft · Titel freigschaltet
+2513|Belohnig pro Stufe: Abzeiche {stages} · uf Stufe V derzue de Titel «{title}»
+2514|{region} / {distance}
+2515|Startziit
+2516|Vier Zwüschetor gänd je {bonus} s
+2517|Verlauf vo de Strecki: Tor bi 1 bis 4 km, Ziel bi 5 km
+2518|Startufstellig
+2519|Gliichs Auto für alli · ab Werk
+2520|Dini Beschtziit
+2521|Ohni Nitro, Rettig und Extras
+2522|Strecki wächsle
+2523|Gegner
+2524|Gegner im Ziitrenne
+2525|Ohni Geischt
+2526|Elei gäge d Uhr
+2527|Fahrt als Geischt mit
+2528|Teilti Fahrte vo Fründe am Lade …
+2529|Gib dir im Fahrerprofil en Name, denn chöned dir Fründe Fahrte als Geischt schicke.
+2530|Uf dere Strecki het no kei Fründ e Fahrt teilt.
+2531|Teilti Fahrte sind uf em Server no ned iigrichtet.
+2532|Teilti Fahrte sind grad ned erreichbar. Fahre chasch trotzdem.
+2533|Teilti Fahrt
+2534|Beschtziit a Fründe schicke
+2535|Du wählsch us, wer si gseh darf
+2536|Leihwage am Lade …
+2537|Leihwage und Geischt am Lade …
+2538|Ranglischte
+2539|Wuche
+2540|Total
+2541|Fründe
+2542|Ziitrenne
+2543|Showroom
+2544|Mini
+2545|Die Wuche
+2546|Die Wuche het no niemer Likes übercho.
+2547|No kei Autos usgstellt.
+2548|Showroom-Lischte grad ned erreichbar (offline?)
+2549|Klassisch · Pünkt
+2550|Geischterfahrer · Pünkt
+2551|No kei Fründe mit Rekord. Füeg Fründe übers Menü hinzue.
+2552|Alli · Ziit
+2553|Fründe · Ziit
+2554|Uf dere Strecki het no niemer e Ziit gmeldet.
+2555|Mini Position zeige
+2556|Fahrer sueche: #12345678 oder Name
+2557|Fahrer sueche
+2558|Sueche
+2559|Am Sueche …
+2560|Zum anderi Fahrerprofil sueche bruuchsch e Internetverbindig.
+2561|Din Platz {rank}
+2562|hinder {count}
+2563|Die Wuche no kei Rundi, wo zellt
+2564|No kei Rundi, wo zellt
+2565|Gib dir im Fahrerprofil en Name, denn gsehsch do dini Fründe und d Ziitrenne.
+2566|Name uswähle und mitmache
+2567|No kei Rundi gfahre
+2568|Noch de alte Regle · bis {date}
+2569|Die Wuche isch no niemer gfahre – mach du de Aafang!
+2570|No kei Iiträg – mach du de Aafang!
+2571|Die Lischte isch uf em Server no ned iigrichtet.
+2572|Lischte grad ned erreichbar (offline?)
+2573|Ranglischte grad ned erreichbar (offline?)
+2574|fahrt {car}
+2575|Profil grad ned erreichbar.
+2576|Min Showroom
+2577|Auto uswähle und aaluege
+2578|Fahrerprofil
+2579|sit {date}
+2580|ab jetzt
+2581|Nummereschild-Rahme
+2582|Ohni Rahme
+2583|{count} vo {total}
+2584|1v1 und Vergliich
+2585|Fahrer-ID #{id} kopiere
+2586|Fahrer-ID kopiert
+2587|Fahrer-ID: {id}
+2588|Dini Beschtwärt
+2589|Titel
+2590|– bis zu drü
+2591|Banner & Rahme
+2592|Tipp uf es Banner oder en Rahme.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} usgwählt – gseht mer au i de Ranglischte, i de Fründelischte und im 1v1.
+2596|Events
+2597|Fahrstatistik
+2598|– Fahrte, Kilometer und Rekord chöned anderi Fahrer gseh
+2599|– dis Profil isch ned öffentlich
+2600|Knapp überholt
+2601|Spielziit
+2602|Eigeni Autos
+2603|Usgwählt
+2604|– nur für dich
+2605|Total verdient
+2606|Total usgäh
+2607|Modus uswähle
+2608|Spielmodus
+2609|Höchschti Punktzahl
+2610|Überhol, wiich us und bhalt dini Serie.
+2611|Gägeverkehr
+2612|Find d Lücke im Gägeverkehr.
+2613|{distance} · {gates, plural, one {# Tor} other {# Tor}}
+2614|Schaffs is Ziel, bevor d Ziit abgloffe isch.
+2615|Live · 3 Rundene
+2616|Ihr fahred gliichziitig im gliiche Verkehr.
+2617|Rekord {points}
+2618|Beschtziit {time}
+2619|Nitro, Diamante, Paket
+2620|1v1, Vergliich, teilti Fahrte
+2621|{count, plural, one {# Abzeiche und Titel} other {# Abzeiche und Titel}}
+2622|Banner, Rahme, Nummereschild
+2623|Neuigkeite und Gschänk
+2624|Grafik, Sound, Stüürig, Konto
+2625|Gschänkcode iigäh
+2626|Fahrerposcht
+2627|{count, plural, one {# ungläse} other {# ungläse}}
+2628|Alles gläse
+2629|Nochrichte
+2630|Gschänk
+2631|Gschänk aagluegt
+2632|Scho guetgschribe am {date}
+2633|Guetgschribe am {date}
+2634|Aagluegt am {date}
+2635|Aaluege
+2636|Am Ufmache …
+2637|Fründschaftsaafrog
+2638|{name} wett mit dir befründet sii
+2639|Zu de Fründelischte
+2640|{name} het dir e Fahrt gschickt
+2641|{track} · {time}
+2642|Dergäge fahre
+2643|Hiiwiis
+2644|Neuigkeit
+2645|Gib dir im Fahrerprofil en Name, denn gsehsch do Fründschaftsaafroge und teilti Fahrte.
+2646|Nochrichte vo Fründe sind uf em Server no ned iigrichtet.
+2647|Nochrichte vo Fründe sind grad ned erreichbar.
+2648|Grafik
+2649|Sound
+2650|Stüürig
+2651|Grafikdetails
+2652|Tüüf: weniger Deko, kei Schatte und kei Spieglige, gringeri Uflösig
+2653|Automatisch
+2654|Höch
+2655|Tüüf
+2656|Spieglige
+2657|Lack, Glas und nassi Fahrbahn
+2658|bi tüüfer Grafik us
+2659|Weniger Bewegig
+2660|ohni Kamerafahrte, Liechtimpuls und Zahle, wo ufezelled
+2661|so, wies im Grät iigstellt isch
+2662|Stabili Kamera
+2663|wacklet und neigt sich weniger
+2664|Bedienig bim Fahre
+2665|Siite vo Nitro und Hupe, de Tacho isch uf de andere
+2666|Rechtshändig
+2667|Linkshändig
+2668|Hilfe
+2669|Fahr-Tutorial nomol mache
+2670|Menü-Tour nomol mache
+2671|{count, plural, one {# blockiert} other {# blockiert}}
+2672|Privatsphäre
+2673|Öffentlichs Profil
+2674|Showroom sichtbar
+2675|Nummereschild aazeige
+2676|Autostatistik aazeige
+2677|Dis Nummereschild wird nur gschickt, wenn «{option}» aa isch. Süsch gsehnd anderi es neutrals Schild.
+2678|Speichere het ned funktioniert
+2679|Dis Grät het kei Platz meh für de Spielstand. Was du ab jetzt verdiensch, isch weg, sobald du zuemachsch. Mach Speicherplatz frei.
+2680|Dis Grät het kei Platz meh für de Spielstand. Was du ab jetzt verdiensch, isch weg, sobald du zuemachsch. Mach Speicherplatz frei oder sichere din Stand mit emene Konto.
+2681|Distanz
+2682|{points} · {distance}
+2683|Chauf zruggnoh
+2684|Dis bestätigt Guethabe het für dä Chauf ned glangt. Was du gchauft hesch, isch zrugggäh, und dis Guethabe stimmt wider.
+2685|De Priis het sich gänderet gha, bevor de Chauf bestätigt gsi isch. Du hesch d Münze zrugg. Bitte lad s Spiel neu, denn gsehsch di aktuelle Priis.

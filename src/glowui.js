@@ -1,8 +1,9 @@
 // HIGHWAY OVERDOSE – Unterboden im Optik-Menü (Extras → Unterboden): Ein/Aus, Modus, Farbkreis, Neon-Farben, Intensität,
 // Tag/Nacht nur für die Vorschau. Alles wirkt sofort am Auto in der Garage; gespeichert wird erst mit „Übernehmen“.
 // Kauf wie bisher einmal je Auto (Preis unverändert); danach alle Farben und Modi gratis. Wer früher eine Farbe hatte, hat sie frei.
-import { UG, sanitizeUg } from './underglow.js?v=20261226051401';
-import { zahle, kaufDialog } from './kauf.js?v=20261226051401';
+import { UG, sanitizeUg } from './underglow.js?v=20261228050039';
+import { zahle, kaufDialog } from './kauf.js?v=20261228050039';
+import { t, th, esc, roh, prozent, beiWechsel } from './i18n.js?v=20261228050039';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const hex6 = (n) => `#${n.toString(16).padStart(6, '0').toUpperCase()}`;
@@ -17,6 +18,9 @@ function hexToHsv(n) {
   if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
   return { h: ((h * 60) + 360) % 360, s: mx ? d / mx : 0, v: mx };
 }
+
+let offen = null;                         // Auffrischen des gerade sichtbaren Unterboden-Menüs (es gibt höchstens eines)
+beiWechsel(() => offen && offen());
 
 export function createGlowUI(h) {
   // h: { save, garage, crTxt, svg, modal, closeModal, sound, writeSave, refresh, onApply, price, carName }
@@ -38,6 +42,7 @@ export function createGlowUI(h) {
   const setzeEntwurf = (d) => { if (cust && d) { draft = sanitizeUg(d); live(); } };
   /** Unterboden verlassen (anderer Reiter, Menü zu): gespeicherter Stand und normale Garage */
   function leave() {
+    offen = null;
     if (!cust) return;
     cancelAnimationFrame(raf);
     draft = clone(saved);
@@ -50,26 +55,36 @@ export function createGlowUI(h) {
   const passModes = () => UG.passModes.filter((x) => save.pass && (save.pass.soon || []).includes(x[2]));
   const FIXED = new Set(UG.passModes.filter((x) => x[3]).map((x) => x[0]));
 
+  /** Preis als Wert für th() */
+  const preis = (n) => () => roh(crTxt(n));
+  /** nach einem Sprachwechsel neu beschriften; Entwurf, Auswahl und Blickwinkel bleiben */
+  function auffrischen() {
+    if (!cust || !tb || !tb.isConnected || !tb.querySelector('#uginfo')) return;
+    const { elev, hold } = garage;
+    render(tb, btn);
+    garage.elev = elev; garage.hold = hold;
+  }
+
   function render(target, button) {
-    tb = target; btn = button;
+    tb = target; btn = button; offen = auffrischen;
     const m = draft.mode;
     tb.innerHTML = `<div class="ugbox">
-      <div class="ugtop"><label class="ugon"><button class="toggle" role="switch" id="ugon" aria-checked="${draft.on}" aria-label="Unterbodenbeleuchtung ein"><i></i></button><span>Unterboden</span></label>
-        <div class="ugdn" role="radiogroup" aria-label="Vorschau">${['Tag', 'Nacht'].map((n, i) => `<button role="radio" data-ugdn="${i}" aria-checked="${garage.night === !!i}">${n}</button>`).join('')}</div></div>
-      <div class="chips ugmodes" role="radiogroup" aria-label="Modus">${UG.modes.map(([k, n]) => `<button role="radio" data-ugm="${k}" class="${k === m ? 'on' : ''}" aria-checked="${k === m}">${n}</button>`).join('')}${passModes().map(([k, n]) => `<button role="radio" data-ugm="${k}" class="ugpass${k === m ? ' on' : ''}" aria-checked="${k === m}" title="Battle Pass">${svg('star', 13)}${n}</button>`).join('')}</div>
+      <div class="ugtop"><label class="ugon"><button class="toggle" role="switch" id="ugon" aria-checked="${draft.on}" aria-label="${th('glow.toggle')}"><i></i></button><span>${th('custom.category.underglow')}</span></label>
+        <div class="ugdn" role="radiogroup" aria-label="${th('glow.preview.label')}">${[th('glow.preview.day'), th('glow.preview.night')].map((n, i) => `<button role="radio" data-ugdn="${i}" aria-checked="${garage.night === !!i}">${n}</button>`).join('')}</div></div>
+      <div class="chips ugmodes" role="radiogroup" aria-label="${th('glow.mode.label')}">${UG.modes.map(([k, n]) => `<button role="radio" data-ugm="${k}" class="${k === m ? 'on' : ''}" aria-checked="${k === m}">${esc(n)}</button>`).join('')}${passModes().map(([k, n]) => `<button role="radio" data-ugm="${k}" class="ugpass${k === m ? ' on' : ''}" aria-checked="${k === m}" title="${th('pass.name')}">${svg('star', 13)}${esc(n)}</button>`).join('')}</div>
       <div class="ugcol"${m === 'rainbow' || FIXED.has(m) ? ' hidden' : ''}>
-        ${m === 'dual' || m === 'cycle' ? `<div class="ugab" role="radiogroup" aria-label="Farbe bearbeiten">${(m === 'cycle' ? [['a', 'Farbe 1'], ['b', 'Farbe 2']] : [['a', 'Vorne'], ['b', 'Hinten']]).map(([k, n]) => `<button role="radio" data-uga="${k}" aria-checked="${edit === k}"><i style="--c:${hex6(k === 'a' ? draft.hex : draft.hex2)}"></i>${n}</button>`).join('')}</div>` : ''}
+        ${m === 'dual' || m === 'cycle' ? `<div class="ugab" role="radiogroup" aria-label="${th('glow.color.edit')}">${(m === 'cycle' ? [['a', th('glow.color.first')], ['b', th('glow.color.second')]] : [['a', th('glow.color.front')], ['b', th('glow.color.rear')]]).map(([k, n]) => `<button role="radio" data-uga="${k}" aria-checked="${edit === k}"><i style="--c:${hex6(k === 'a' ? draft.hex : draft.hex2)}"></i>${n}</button>`).join('')}</div>` : ''}
         <div class="paintrow">
-          <canvas class="cwheel" id="ugwheel" width="320" height="320" aria-label="Farbkreis: Farbton und Sättigung"></canvas>
+          <canvas class="cwheel" id="ugwheel" width="320" height="320" aria-label="${th('custom.colorWheel')}"></canvas>
           <div class="pcol">
             <div class="pfrow"><div class="pfield" id="ugfield"></div></div>
             <div class="phex" id="ughex"></div>
-            <label class="osl"><span>Sättigung</span><input type="range" id="ugsat" min="0" max="100" step="1"></label>
+            <label class="osl"><span>${th('custom.slider.saturation')}</span><input type="range" id="ugsat" min="0" max="100" step="1"></label>
           </div>
         </div>
-        <div class="ugpre" role="radiogroup" aria-label="Neonfarben">${UG.presets.map(([k, n, x]) => `<button role="radio" data-ugp="${x}" title="${n}" aria-label="${n}" style="--c:${hex6(x)}"></button>`).join('')}</div>
+        <div class="ugpre" role="radiogroup" aria-label="${th('glow.presets')}">${UG.presets.map(([k, n, x]) => `<button role="radio" data-ugp="${x}" title="${esc(n)}" aria-label="${esc(n)}" style="--c:${hex6(x)}"></button>`).join('')}</div>
       </div>
-      <label class="osl ugint"><span>Intensität <output id="ugintv"></output></span><input type="range" id="ugint" aria-label="Intensität" min="0" max="100" step="1" value="${draft.int}"></label>
+      <label class="osl ugint"><span>${th('glow.intensity')} <output id="ugintv"></output></span><input type="range" id="ugint" aria-label="${th('glow.intensity')}" min="0" max="100" step="1" value="${draft.int}"></label>
       <p class="pinfo" id="uginfo"></p></div>`;
     if (m !== 'rainbow') drawWheel();
     sync();
@@ -101,15 +116,15 @@ export function createGlowUI(h) {
     sync(); live(); setButton();
   }
   function onClick(e) {
-    const t = e.target;
-    if (t.closest('#ugon')) { draft.on = !draft.on; if (draft.on && draft.int === 0) draft.int = UG.defaultInt; tap(); return; }
-    const dn = t.closest('[data-ugdn]');
+    const z = e.target;
+    if (z.closest('#ugon')) { draft.on = !draft.on; if (draft.on && draft.int === 0) draft.int = UG.defaultInt; tap(); return; }
+    const dn = z.closest('[data-ugdn]');
     if (dn) { garage.setNight(dn.dataset.ugdn === '1'); tb.querySelectorAll('[data-ugdn]').forEach((b) => b.setAttribute('aria-checked', String(b === dn))); sound.play('tap', { gain: 0.4 }); return; }
-    const md = t.closest('[data-ugm]');
+    const md = z.closest('[data-ugm]');
     if (md) { draft.mode = md.dataset.ugm; if (draft.mode !== 'dual' && draft.mode !== 'cycle') edit = 'a'; if (!draft.on) draft.on = true; render(tb, btn); sound.play('tap', { gain: 0.4 }); return; }
-    const ab = t.closest('[data-uga]');
+    const ab = z.closest('[data-uga]');
     if (ab) { edit = ab.dataset.uga; render(tb, btn); sound.play('tap', { gain: 0.4 }); return; }
-    const p = t.closest('[data-ugp]');
+    const p = z.closest('[data-ugp]');
     if (p) { setHex(Number(p.dataset.ugp)); sound.play('tap', { gain: 0.4 }); }
   }
   function tap() { sync(); live(); setButton(); sound.play('tap', { gain: 0.4 }); }
@@ -145,22 +160,22 @@ export function createGlowUI(h) {
     tb.querySelectorAll('[data-uga] i').forEach((i, k) => i.style.setProperty('--c', hex6(k ? draft.hex2 : draft.hex)));
     if (q('#ugon')) q('#ugon').setAttribute('aria-checked', String(draft.on));
     if (q('#ugint')) q('#ugint').value = draft.on ? draft.int : 0;
-    if (q('#ugintv')) q('#ugintv').textContent = draft.on ? `${draft.int} %` : 'aus';
+    if (q('#ugintv')) q('#ugintv').textContent = draft.on ? prozent(draft.int) : t('glow.intensity.off');
     if (q('#uginfo')) {
       // kurz halten: das Menü soll den Bereich unter dem Auto (wo das Licht leuchtet) nicht verdecken
       q('#uginfo').hidden = !!cust.glowUnlock;
-      q('#uginfo').innerHTML = cust.glowUnlock ? '' : `Einmalig ${crTxt(h.price)} für dieses Auto, dann alle Farben und Modi gratis.`;
+      q('#uginfo').innerHTML = cust.glowUnlock ? '' : th('glow.offer', { price: preis(h.price) });
     }
   }
   function setButton() {
     btn.className = 'carbtn'; btn.disabled = false;
-    if (!dirty()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; return; }
+    if (!dirty()) { btn.innerHTML = `${svg('check', 18)}${th('custom.button.applied')}`; btn.classList.add('own'); btn.disabled = true; return; }
     if (needsPay()) {
-      if (save.coins < h.price) { btn.innerHTML = `${svg('lock', 18)}Unterboden · noch ${crTxt(h.price - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Unterboden kaufen · ${crTxt(h.price)}`; btn.classList.add('buy'); }
+      if (save.coins < h.price) { btn.innerHTML = `${svg('lock', 18)}${th('glow.button.missing', { price: preis(h.price - save.coins) })}`; btn.disabled = true; }
+      else { btn.innerHTML = th('glow.button.buy', { price: preis(h.price) }); btn.classList.add('buy'); }
       return;
     }
-    btn.textContent = 'Übernehmen'; btn.classList.add('go');
+    btn.textContent = t('custom.button.apply'); btn.classList.add('go');
   }
 
   function commit() {
@@ -177,10 +192,10 @@ export function createGlowUI(h) {
     if (!needsPay()) { commit(); sound.play('tap', { gain: 0.6 }); return; }
     const c = cust, id = `optik:unterboden:${h.carKey()}`;
     kaufDialog({ save, modal: h.modal, closeModal: h.closeModal, crTxt }, {
-      titel: 'Unterbodenbeleuchtung', name: h.carName(), ids: id, knopf: 'Kaufen',
-      buche: (preis) => {
+      titel: () => th('glow.purchase'), name: h.carName(), ids: id,
+      buche: (betrag) => {
         if (!c || c !== cust || c.glowUnlock) return { ok: false };
-        const r = zahle(save, id, preis);
+        const r = zahle(save, id, betrag);
         if (r.ok) c.glowUnlock = true;
         return r;
       },

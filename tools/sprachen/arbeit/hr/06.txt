@@ -1,0 +1,260 @@
+1301|{goal}× Kontrola vraćena
+1302|{n} / {goal} × Majstor komba
+1303|{goal}× Majstor komba
+1304|Tacho-Tim
+1305|Timova limeta
+1306|Početnik, često griješi – dobar za uhodavanje.
+1307|Krotitelj tahometra
+1308|Znači, novo lice na cesti? Vidimo se.
+1309|Nadam se da imaš vremena na bacanje!
+1310|Hehe, prošao sam!
+1311|Uf, to je bilo blizu!
+1312|Ej, čekaj malo!
+1313|Vidiš li moja stražnja svjetla?
+1314|Okej… dobro voziš.
+1315|Možda drugi put, žutokljunče.
+1316|Obiteljska kočija
+1317|Obiteljska svijetloplava
+1318|Zabavan rival, iznenađujuće brz, rado koristi zaustavnu traku.
+1319|Strah obitelji
+1320|Mama je rekla da danas smijem voziti brzo!
+1321|Vežite se, djeco!
+1322|Mjesta, stiže obitelj!
+1323|Ups! Djeca spavaju!
+1324|Imali smo pauzu, okej?
+1325|Tko koči, gubi!
+1326|Okej… dobro voziš. Djeca su zadivljena.
+1327|Obiteljski auto je ipak brži. Jao.
+1328|Retro-Ralle
+1329|Ralle retro narančasta
+1330|Stalno vozi slalom i pritom blokira trake.
+1331|Rušitelj Rallea
+1332|Nekad je sve bilo bolje – i auti.
+1333|Old school, baby!
+1334|Retro tuče moderno!
+1335|Opa, lijepo vijugaš!
+1336|Moj rasplinjač treba trenutak…
+1337|Lijevo, desno, lijevo – možeš li ti to?
+1338|Okej… dobro voziš. Skoro kao osamdesetih.
+1339|Klasici jednostavno pobjeđuju.
+1340|Nestrpljivac
+1341|Nestrpljivac mat crna
+1342|Lijepi ti se za branik, pritišće i gura te prema prometu.
+1343|Strah nestrpljivaca
+1344|Lijeva traka je moja traka.
+1345|Miči se ili ću te ja maknuti!
+1346|Desno je slobodno, pužu!
+1347|Miči se!
+1348|Dišem ti za vrat…
+1349|Hoćeš da ti blicnem?
+1350|Okej… dobro voziš. Svaka čast.
+1351|Lijepo sam rekao: miči se!
+1352|Noćni sokol
+1353|Noćni sokol ljubičasta
+1354|Utrka noću. Malo je brži – sustižeš ga samo uz zavjetrinu.
+1355|Lovac na sokola
+1356|Noć je moja.
+1357|Drži se mojih stražnjih svjetala.
+1358|Presporo za noć.
+1359|Tijesno. Ali elegantno.
+1360|Iskoristi moju zavjetrinu dok možeš.
+1361|U mraku te nitko ni ne vidi.
+1362|Okej… dobro voziš. Noć je sada tvoja.
+1363|U mraku nemaš šanse.
+1364|Blizanci
+1365|Blizanac tirkizna
+1366|Blizanac magenta
+1367|Dva protivnika odjednom: u cilj moraš prije obojice. Jedan blokira, drugi bježi.
+1368|Razbijač blizanaca
+1369|Nas je dvojica. Ti nemaš nikoga.
+1370|Dvojica su bolja od jednoga!
+1371|Jedan od nas uvijek je naprijed.
+1372|Opa – brate, pazi!
+1373|Moj brat to sređuje.
+1374|Samo prođi… ako možeš.
+1375|Okej… dobro voziš. Čak i protiv nas dvojice.
+1376|Dvojica na jednoga – jasna stvar.
+1377|Outlaw
+1378|Outlaw krvavo crvena
+1379|Brutalno ubrzava, slabiji je pri velikoj brzini. Policija vas lovi oboje.
+1380|Čuvar zakona
+1381|Pravila? Nikad čuo.
+1382|Čuješ li sirene? Dolaze po nas.
+1383|V8 kaže doviđenja!
+1384|Ha! Zamalo!
+1385|Pri vrhu mi ponestaje daha…
+1386|Murja će prvo tebe!
+1387|Okej… dobro voziš. Za nekoga tko poštuje zakon.
+1388|Outlawi uvijek pobjeđuju.
+1389|Profesor
+1390|Profesorska srebrna
+1391|Vozi savršene putanje bez greške. Pobijedit ćeš ga samo uz dobro tempiran nitro (za utrku dobivaš 3 nitra).
+1392|Krotitelj Profesora
+1393|Zanimljivo. Izračunajmo to.
+1394|Idealna putanja nikad ne laže.
+1395|Fizika je na mojoj strani.
+1396|Precizno kao i uvijek.
+1397|Malo odstupanje. Ispravlja se.
+1398|Tvoja putanja je… neučinkovita.
+1399|Okej… dobro voziš. To nije bilo u izračunu.
+1400|Kao što je predviđeno.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Usred utrke dolaze oluja i tunel.
+1404|Istjerivač đavola
+1405|Dobro došli u pakao.
+1406|Uskoro postaje neugodno.
+1407|Gori!
+1408|Vruće, zar ne?
+1409|Oluja je na mojoj strani.
+1410|Osjećaš li vrućinu?
+1411|Okej… dobro voziš. Vraški dobro.
+1412|Nosi se u pakao.
+1413|OVERDOSE Black
+1414|Utrka u 3 faze: gust promet → policija → oluja. Za utrku dobivaš 3 nitra.
+1415|Pobjednik nad OVERDOSE
+1416|Nemaš pojma u što se upuštaš.
+1417|Presporo.
+1418|To ništa ne mijenja.
+1419|Ti si samo sjena.
+1420|Okej… dobro voziš. Sada si ti Overdose.
+1421|Vrati se kad dođe tvoje vrijeme.
+1422|km/h
+1423|Zavjetrina
+1424|spremno
+1425|izađi u stranu
+1426|Probna vožnja: {car} – jedna vožnja
+1427|Auto
+1428|Poklon u pošti
+1429|Tijesan prolaz
+1430|Nema nitra
+1431|Nitro je potrošen
+1432|Nema nitra – kupi ga u trgovini
+1433|Policija!
+1434|Pojačanje!
+1435|Policija se sudarila!
+1436|Policija odustaje
+1437|Bijeg uspio!
+1438|Policija isključena
+1439|Radar · {speed}
+1440|Druga prilika!
+1441|Idemo dalje!
+1442|{sec, plural, one {{n} sekunda} few {{n} sekunde} other {{n} sekundi}}
+1443|+{count, plural, one {# bod} few {# boda} other {# bodova}}
+1444|+{count, plural, one {# novčić} few {# novčića} other {# novčića}}
+1445|Dodatni život skupljen
+1446|Superboost
+1447|Dvostruki XP
+1448|+1 dijamant
+1449|Priprema posuđenog auta…
+1450|Cilj!
+1451|Vrijeme je isteklo
+1452|Duh: {name}
+1453|Duh tvog najboljeg vremena
+1454|Prijatelj
+1455|Spremljena vožnja je oštećena.
+1456|Duh nije učitan: {reason} Vožnja bez duha.
+1457|Dijeljenje je povučeno.
+1458|Duh je izbrisan.
+1459|Online profil nije prijavljen.
+1460|Isteklo je vrijeme čekanja.
+1461|Nema online profila.
+1462|Poslužitelj je odbio zahtjev.
+1463|Nema snimke.
+1464|Snimka je oštećena.
+1465|Duhovi još nisu postavljeni na poslužitelju.
+1466|U 1v1 nema pauze
+1467|Završiti znači odustati: utrka je tada izgubljena.
+1468|Završiti znači odustati: vrijeme se ne računa.
+1469|U tutorijalu se ništa ne računa. Možeš nastaviti kasnije.
+1470|Staza
+1471|Način igre
+1472|Udaljenost
+1473|Brzina
+1474|Vrijeme
+1475|Bodovi
+1476|Rivali
+1477|1v1
+1478|Uhvaćeno!
+1479|Zaustavljeno!
+1480|Predaja
+1481|Vožnja završena
+1482|Runda dobivena
+1483|{points, plural, one {# bod} few {# boda} other {# bodova}} · {distance}
+1484|Isključeno
+1485|Bijelo-srebrna
+1486|Lila
+1487|Crvena
+1489|Plamen
+1490|Pucanje
+1491|Zastoj u prometu
+1492|Radovi na cesti
+1493|Izgubljeni teret
+1494|Tunel
+1495|Koridor za hitnu
+1496|Izvanredni prijevoz
+1497|Oluja
+1498|Konvoj sportskih auta
+1499|Mikrosan
+1500|Otključan novi događaj: {event}
+1501|ZASTOJ ISPRED
+1502|Žmigavci ispred
+1503|Radovi na cesti ispred
+1504|IZGUBLJENI TERET
+1505|U lijevoj traci
+1506|U srednjoj traci
+1507|U desnoj traci
+1508|Sirena! Otvori koridor za hitnu
+1509|KORIDOR ZA HITNU
+1510|Napravi mjesta – promijeni traku
+1511|Koridor za hitnu otvoren!
+1512|IZVANREDNI PRIJEVOZ
+1513|Preširoko – prođi slijeva
+1514|Konvoj sportskih auta!
+1515|UPOZORENJE: OLUJA
+1516|Jaka kiša – slaba vidljivost
+1517|Budnost!
+1518|Otvori oči!
+1519|Dodiruj da ne zaspiš
+1520|Vožnja s boostom – ne računa se za ljestvicu
+1521|1v1 runda – ne računa se za ljestvicu
+1522|Ova se vožnja ne računa za ljestvicu.
+1523|Za ljestvicu se računa samo vožnja dovde.
+1524|Boost za novčiće: +{count, plural, one {# novčić} few {# novčića} other {# novčića}}
+1525|Poseban zadatak {car} – otključano
+1526|Poseban zadatak {car} – ispunjeno (auto uskoro dostupan)
+1527|Poseban zadatak · {task}
+1528|Majstorstvo {car} · Razina {level}
+1529|Titula „{title}”
+1530|{name} {tier}
+1531|Postignuće · {goal}
+1532|Trgovina
+1533|Battle Pass
+1534|Dijamanti: otvori trgovinu
+1535|{count, plural, one {#{open} dijamant{close}} few {#{open} dijamanta{close}} other {#{open} dijamanata{close}}}
+1536|Za dijamante trebaš račun igre
+1537|Prijavi se da ih možeš kupiti ili potrošiti.
+1538|Prijavi se
+1539|Prijavi se da dijamanti pripadnu tvom računu igre.
+1540|Trgovina nije dostupna
+1541|Učitavanje stanja…
+1542|Uplata se provjerava ({count}). Dijamanti se pojavljuju nakon potvrde.
+1543|Prijavi se svojim računom igre.
+1544|Nema veze s trgovinom. Ništa nije naplaćeno ni pripisano.
+1545|Nedostaje odgovor trgovine. Provjeravamo je li provedena naplata. Nikad se ne naplaćuje dvaput.
+1546|Trgovina još nije postavljena na poslužitelju.
+1547|{count, plural, one {Nedostaje ti # dijamant} few {Nedostaju ti # dijamanta} other {Nedostaje ti # dijamanata}}.
+1548|Cijena ili ponuda se promijenila. Ništa nije naplaćeno – provjeri ponovno.
+1549|Sezona se promijenila ili je završila. Ništa nije naplaćeno.
+1550|Zadnja razina već je dosegnuta.
+1551|Toliko razina više nije preostalo. Ništa nije naplaćeno.
+1552|Tvoj napredak u passu još nije usklađen. Ništa nije naplaćeno. Pričekaj malo i pokušaj još jednom.
+1553|Kupnja je prekinuta. Ništa nije naplaćeno.
+1554|Uplata se još provjerava. Dijamanti stižu čim bude potvrđena.
+1555|Kupnje još nisu omogućene.
+1556|Kupnje rade samo u aplikaciji iz App Storea ili s Google Playa.
+1557|Kupnje ovdje nisu moguće.
+1558|Trgovina aplikacija nije dovršila kupnju.
+1559|Premium Pass već imaš.
+1560|Tvoj profil vozača još nije prijavljen online. Ništa nije naplaćeno. Ponovno pokreni igru s internetom i pokušaj još jednom.
+1561|Najprije izradi profil vozača s imenom. Premium Pass pripada tvom profilu. Ništa nije naplaćeno.

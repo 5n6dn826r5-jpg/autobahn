@@ -1,0 +1,260 @@
+2088|Ketik Nitro di kanan bawah
+2089|Ketik Nitro di kanan bawah: {sec, plural, other {# saat}} lebih laju dan mata berganda. Di sini anda dapat 2 tabung percuma – bekalan tambahan ada di kedai dan dalam ganjaran harian.
+2090|Butang bulat dengan botol, di kanan bawah sekali. Di sebelahnya ialah hon – itu hanya untuk suka-suka.
+2091|Nitro dihidupkan!
+2092|Tergelincir
+2093|Ketik cepat!
+2094|Sebentar lagi belakang kereta anda tergelincir! Masa jadi perlahan – ketik secepat mungkin sehingga bulatan penuh.
+2095|Paling pantas jika mengetik dengan dua jari silih berganti.
+2096|Terlalu perlahan – kereta berpusing hilang kawalan. Dalam permainan sebenar, perjalanan sudah tamat. Cuba lagi!
+2097|Kawalan diperoleh semula!
+2098|Kamera laju & kereta rosak
+2099|Elak kereta rosak, lalu kamera laju
+2100|Kadangkala ada kereta rosak di lorong kecemasan – jangan langgar! Kamera laju pula memberi mata: lebih laju, lebih banyak mata (dari {speed}).
+2101|Kekal di tiga lorong pemanduan, semuanya akan berjalan lancar.
+2102|Kena kamera laju!
+2103|Susur keluar
+2104|Pandu melepasi susur keluar
+2105|Setiap susur keluar yang anda lepasi memberi mata bonus. Dari pengganda ×3 ia menjadi “{bonus}” – dua kali ganda!
+2106|Susur keluar!
+2107|Polis
+2108|Bertahan sampai polis berputus asa
+2109|Sudah 3× potong terlalu rapat atau terlalu lama di lorong kecemasan? Polis akan datang. Bertahan sehingga mereka berputus asa (biasanya 30 saat, di sini hanya 12), atau biar mereka merempuh trafik. Semasa dikejar, mata dikira berganda.
+2110|Pandu rapat melepasi kereta lain – polis terpaksa mengelak (“{bonus}”) dan mungkin terlanggar.
+2111|Lepas daripada polis!
+2112|Acara
+2113|Tukar lorong sebelum kerja jalan
+2114|Lebih banyak kilometer yang anda pandu secara keseluruhan, lebih banyak acara dibuka: terowong, laluan penyelamat, ribut… Di sini ada kerja jalan – satu lorong ditutup.
+2115|Perhatikan papan amaran dan tukar lorong tepat pada masanya.
+2116|Lepas kerja jalan!
+2117|Kemalangan
+2118|Langgar penghadang jalan di kiri
+2119|Kemalangan menamatkan perjalanan. Cubalah: langgar penghadang jalan di sebelah kiri!
+2120|Selepas kemalangan anda melihat mata, syiling dan XP untuk Battle Pass. Dalam tutorial sudah tentu tiada apa-apa yang dikira.
+2121|Perjalanan tamat!
+2122|Mata
+2123|XP
+2124|Tutorial selesai!
+2125|Anda sudah bersedia untuk lebuh raya.
+2126|Selain Klasik, ada juga Lawan arus (semua trafik datang ke arah anda), Lumba masa ({distance} melawan masa) dan 1v1 lawan kawan anda – pilih di bawah logo.
+2127|Ganjaran anda
+2128|Anda sudah menerima ganjaran ini.
+2129|Ke jelajah menu
+2130|Selesai
+2131|Garaj
+2132|Di sini anda memilih kereta dan membeli yang baharu.
+2133|Tuning & penampilan
+2134|Tuning menjadikan kereta anda lebih laju (enjin, nitro…). Dalam Penampilan, anda hanya mengubah rupa: cat, rim, pelekat, neon bawah.
+2135|Showroom
+2136|Showroom ialah profil pemandu awam anda: pilih salah satu kereta anda di sini. Orang lain melihatnya dengan cat, tuning dan nombor plat, bersama maklumat pemandu anda, dan boleh menyukainya. Tentukan apa yang awam dalam tetapan di bawah “Akaun”.
+2137|Nombor plat
+2138|Dalam profil anda (kiri atas), sediakan nombor plat anda sendiri.
+2139|Tugasan
+2140|Tugasan harian dan mingguan memberi syiling tambahan.
+2141|Battle Pass
+2142|Setiap perjalanan memberi XP dan menaikkan tahap anda. Semua orang mendapat barisan percuma, Premium pula ada ganjaran tambahan.
+2143|Papan skor & kawan
+2144|Bandingkan diri dengan pemain lain, cari kawan dan cabar mereka dalam 1v1.
+2145|Mod
+2146|Di sini anda memilih mod: Klasik, Lawan arus, Lumba masa atau 1v1.
+2147|Tetapan
+2148|Di sini anda boleh mengulangi tutorial pada bila-bila masa.
+2149|Tamatkan jelajah
+2150|Ketik untuk teruskan
+2151|Mod
+2152|Rekod
+2153|Masa terbaik
+2154|Rekod {mode}: {points}
+2155|Masa terbaik Lumba masa {track}: {time}
+2156|Masa terbaik Lumba masa {track}: belum ada
+2157|Buka kedai
+2158|{count, plural, other {Peti masuk, # belum dibaca}}
+2159|Laluan: {track}, {region}. Pilih laluan
+2160|Buka profil pemandu
+2161|Garaj
+2162|Tugasan
+2163|Pas
+2164|Papan skor
+2165|Pesaing
+2166|Peti masuk
+2167|Menu
+2168|Tetapan
+2169|Klasik
+2170|Trafik biasa, polis dan acara
+2171|Lawan arus
+2172|Semua datang ke arah anda. Berapa lama anda boleh bertahan?
+2173|Lumba masa
+2174|5 km, 5 gerbang: sampai ke penamat sebelum masa tamat
+2175|1v1 lawan kawan
+2176|Secara langsung lawan kawan, 3 pusingan
+2177|{count, plural, other {syiling}}
+2178|{name} (berkunci)
+2179|Ubah profil
+2180|Pilih gambar profil
+2181|Buang gambar profil
+2182|Nama pemain anda
+2183|{count, plural, other {#× berjaya}}
+2184|dari {km} km
+2185|Terlepas
+2186|Terlepas · {done} / {goal}
+2187|Terlepas · {done} / {goal} km
+2188|{count, plural, other {# syiling tidak diterima}}
+2189|Rekod
+2190|Perjalanan
+2191|Kilometer
+2192|Perjalanan terjauh
+2193|Kelajuan maksimum
+2194|Sipi-sipi
+2195|Lepas daripada polis
+2196|Polis terlanggar
+2197|Pengekor dielak
+2198|Nitro digunakan
+2199|Pengganda terbaik
+2200|Masa memandu
+2201|Rentetan terpanjang
+2202|Tugasan selesai
+2203|Kereta
+2204|Kereta kegemaran
+2205|Tukar nombor plat?
+2206|Syiling tidak cukup
+2207|Nombor plat sekarang
+2208|Nombor plat baharu
+2209|Baki semasa
+2210|Kos pertukaran
+2211|Baki selepas ini
+2212|Pertukaran seterusnya
+2213|Pertukaran nombor plat ini memerlukan {cost}.<br>Baki anda {balance}.<br>Anda masih kekurangan {missing}.
+2214|{count, plural, other {Tukar dengan # syiling}}
+2215|Nombor plat ini sudah dimiliki orang lain.
+2216|Nombor plat ini sudah dimiliki orang lain. Sila pilih yang lain.
+2217|Harga telah berubah. Tiada apa-apa ditolak. Sila semak jumlah baharu.
+2218|Sepanduk “{name}”
+2219|Bingkai “{name}”
+2220|Ganjaran musim lepas
+2221|Dicapai tetapi tidak dituntut. Sudah dikreditkan: {items}.
+2222|Ke Battle Pass
+2223|Battle Pass · Tahap {level}, dikreditkan kemudian
+2224|{count}× {item}
+2225|{d} hari {h} jam lagi
+2226|{h} jam {m} min lagi
+2227|{m} min lagi
+2228|Showroom
+2229|Buat profil pemandu dahulu supaya orang lain dapat melihat kereta anda.
+2230|Pamerkan kereta
+2231|Ketik kereta dari garaj anda. Orang lain melihatnya dengan cat dan tuning anda.
+2232|Dipamerkan
+2233|Disimpan, tetapi belum dimuat naik. Ini berlaku secara automatik sebaik sahaja pelayan dapat dihubungi semula.
+2234|Laporkan {name}
+2235|Mengapa anda melaporkan pemain ini? Kami menyemak setiap laporan.
+2236|Nama yang menyinggung
+2237|Nombor plat atau kenderaan menyinggung
+2238|Penipuan atau cheat
+2239|Sebab lain
+2240|Pilihan: apa sebenarnya? (maks. 300 aksara)
+2241|Sekat pemain juga
+2242|Hantar laporan
+2243|Anda belum ada profil dalam talian.
+2244|Laporan tidak dapat dihantar sekarang. Sila cuba lagi nanti.
+2245|Terima kasih atas laporan anda
+2246|Kami akan menyemaknya.
+2247|Kami akan menyemaknya. Pemain ini kini anda sekat.
+2248|Pemain disekat
+2249|Pemain
+2250|Nyahsekat
+2251|Anda tidak menyekat sesiapa.
+2252|Pemain yang disekat tidak anda lihat di papan skor dan showroom, dan jemputan 1v1 mereka tidak dipaparkan.
+2253|Selesai
+2254|Tebus kod
+2255|Masukkan kod hadiah anda untuk mendapat ganjaran eksklusif.
+2256|Kod hadiah
+2257|Tampal
+2258|Tampal dari papan keratan
+2259|Tampal tidak dibenarkan – tekan lama dan pilih “Tampal”.
+2260|Tebus
+2261|Menyemak…
+2262|Akaun
+2263|Tetamu – tidak disandarkan
+2264|Luar talian – akan disandarkan nanti
+2265|Log masuk · sandaran belum selesai
+2266|Log masuk · disandarkan
+2267|{date} {time}
+2268|belum pernah
+2269|Sandaran terakhir: <b>{at}</b>
+2270|Sandaran terakhir: <b>{at}</b> · kemajuan baharu menunggu
+2271|Akaun Highway Overdose
+2272|tiada e-mel
+2273|Akaun anda
+2274|Log masuk dengan {provider}
+2275|Log keluar
+2276|Sandarkan kini
+2277|Menyandarkan…
+2278|Disandarkan.
+2279|Tiada sambungan. Sandaran dibuat secara automatik sebaik sahaja anda dalam talian.
+2280|Sandaran tidak berjaya.
+2281|Sudah log keluar. Simpanan anda kekal pada peranti ini.
+2282|Padam akaun
+2283|Lupa kata laluan
+2284|Buat akaun
+2285|Log masuk
+2286|Masukkan e-mel anda. Anda akan menerima pautan untuk menetapkan kata laluan baharu.
+2287|Dengan akaun, simpanan anda disandarkan. Anda boleh membawanya ke telefon baharu dan tidak kehilangan apa-apa jika apl dipadam.
+2288|Sebagai tetamu, kemajuan disimpan pada peranti ini sahaja. Jika apl dipadam, kemajuan anda hilang.
+2289|Log masuk dengan {provider}
+2290|atau dengan akaun Highway Overdose
+2291|E-mel
+2292|Kata laluan
+2293|Kata laluan (min. 8 aksara)
+2294|Ulang kata laluan
+2295|Hantar pautan
+2296|Hantar semula e-mel
+2297|Hantar semula dalam {seconds} s
+2298|Kembali ke log masuk
+2299|Sudah ada akaun? Log masuk
+2300|Buat akaun baharu
+2301|Lupa kata laluan?
+2302|Sila masukkan e-mel yang sah.
+2303|Kata laluan memerlukan sekurang-kurangnya 8 aksara.
+2304|Sila masukkan kata laluan.
+2305|Kata laluan tidak sama.
+2306|Jika ada akaun dengan <b>{email}</b>, pautan sedang dihantar. Semak folder spam juga.
+2307|Hampir siap: kami telah menghantar e-mel ke <b>{email}</b>. Ketik pautan di dalamnya, kemudian log masuk di sini.
+2308|Berjaya log masuk. Mulai sekarang, simpanan anda disandarkan secara automatik.
+2309|E-mel disahkan – anda sudah log masuk.
+2310|Padam akaun?
+2311|Yang akan dipadam ialah log masuk anda, simpanan dalam awan dan profil dalam talian anda (papan skor, kawan, showroom). Tindakan ini <b>tidak boleh dibatalkan</b>.<br><br>Simpanan pada peranti ini kekal sebagai tetamu.
+2312|PADAM
+2313|Taip {word} untuk mengesahkan
+2314|Pengesahan
+2315|Padam selamanya
+2316|Memadam…
+2317|Tidak berjaya memadam.
+2318|Akaun anda telah dipadam.
+2319|Simpanan mana mahu dikekalkan?
+2320|Simpanan pada peranti ini dan dalam akaun anda berbeza. Yang tidak dipilih akan diganti – sebelum itu kami membuat sandaran pada peranti.
+2321|Peranti ini
+2322|Akaun (awan)
+2323|{km} km · {runs, plural, other {# perjalanan}}
+2324|{cars, plural, other {# kereta}} · {coins}
+2325|Gabungkan kedua-duanya
+2326|Kereta, alat ganti dan rekod daripada kedua-duanya. Nama dan syiling daripada akaun.
+2327|Kata laluan baharu
+2328|Kata laluan baharu (min. 8 aksara)
+2329|Ulang
+2330|Sekurang-kurangnya 8 aksara.
+2331|Kata laluan ditukar. Anda sudah log masuk.
+2332|Autobahn
+2333|Jerman
+2334|Jambatan hutan dan turbin angin
+2335|Laluan Alps
+2336|Switzerland
+2337|Tasik gunung dan jejambat
+2338|Tokyo Bay
+2339|Jepun
+2340|Lebuh raya bertingkat dalam cahaya neon
+2341|Litar Gumuk
+2342|Emiriah
+2343|Permatang pasir dalam cahaya senja
+2344|Red Canyon
+2345|AS
+2346|Batu pasir dan jambatan keluli
+2347|{item}: {detail}

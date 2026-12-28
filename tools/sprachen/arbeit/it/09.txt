@@ -1,0 +1,260 @@
+2088|Tocca Nitro in basso a destra
+2089|Tocca Nitro in basso a destra: {sec, plural, one {# secondo} many {# di secondi} other {# secondi}} di velocità extra e punti doppi. Qui ricevi 2 bombole gratis – altre le trovi nel negozio e nella ricompensa giornaliera.
+2090|Il pulsante rotondo con la bombola, in fondo a destra. Accanto c’è il clacson – quello è solo per divertirsi.
+2091|Nitro attivato!
+2092|Sbandata
+2093|Tocca veloce!
+2094|Tra poco il retrotreno sbanda! Il tempo rallenta: tocca più veloce che puoi finché il cerchio è pieno.
+2095|Il modo più veloce è toccare alternando due dita.
+2096|Troppo piano – l’auto va in testacoda, nel gioco vero la corsa sarebbe finita. Riprova!
+2097|Controllo recuperato!
+2098|Autovelox e auto in panne
+2099|Evita l’auto in panne, prendi l’autovelox
+2100|Sulla corsia d’emergenza a volte ci sono auto in panne: non finirci contro! L’autovelox invece dà punti: più vai veloce, più ne ottieni (da {speed}).
+2101|Resta sulle tre corsie e verrà da sé.
+2102|Flash dell’autovelox!
+2103|Uscite
+2104|Passa oltre l’uscita
+2105|Ogni uscita che superi dà punti bonus. Dal moltiplicatore ×3 diventa “{bonus}”: il doppio dei punti!
+2106|Uscita!
+2107|Polizia
+2108|Resisti finché non si arrende
+2109|3 sorpassi troppo ravvicinati o troppo tempo in corsia d’emergenza? Allora arriva la polizia. Resisti finché non si arrende (di solito 30 secondi, qui solo 12) o falla schiantare nel traffico. Durante l’inseguimento i punti valgono doppio.
+2110|Passa vicino alle auto: la polizia dovrà schivarle (“{bonus}”) e forse si schianterà.
+2111|Polizia seminata!
+2112|Eventi
+2113|Cambia corsia prima del cantiere
+2114|Più chilometri percorri in totale, più eventi si sbloccano: tunnel, corridoio di soccorso, nubifragio… Qui c’è un cantiere: una corsia è chiusa.
+2115|Fai attenzione ai cartelli e cambia corsia in tempo.
+2116|Cantiere superato!
+2117|Schianto
+2118|Contro il guardrail a sinistra
+2119|Uno schianto termina la corsa. Provaci: vai contro il guardrail a sinistra!
+2120|Dopo lo schianto vedi i tuoi punti, le monete e gli XP per il Battle Pass. Naturalmente nel tutorial non conta nulla.
+2121|Corsa terminata!
+2122|Punti
+2123|XP
+2124|Tutorial completato!
+2125|Ora l’autostrada ti aspetta.
+2126|Oltre a Classica ci sono anche Contromano (tutto il traffico ti viene incontro), Prova a tempo ({distance} contro il cronometro) e 1v1 contro i tuoi amici – si scelgono sotto il logo.
+2127|La tua ricompensa
+2128|Hai già ricevuto la ricompensa.
+2129|Tour dei menu
+2130|Fatto
+2131|Garage
+2132|Qui scegli la tua auto e ne acquisti di nuove.
+2133|Tuning ed estetica
+2134|Il tuning rende la tua auto più veloce (motore, nitro…). In Estetica cambi solo l’aspetto: vernice, cerchi, adesivi, sottoscocca.
+2135|Showroom
+2136|Lo Showroom è il tuo profilo pilota pubblico: scegli qui una delle tue auto. Gli altri la vedono con vernice, tuning e targa, insieme ai tuoi dati pilota, e possono mettere un like. Cosa è pubblico lo decidi nelle impostazioni, alla voce “Account”.
+2137|Targa
+2138|Nel tuo profilo (in alto a sinistra) configuri la tua targa personale.
+2139|Incarichi
+2140|Gli incarichi giornalieri e settimanali danno monete extra.
+2141|Battle Pass
+2142|Con ogni corsa raccogli XP e sali di livello. Le ricompense gratis sono per tutti, Premium ne aggiunge altre.
+2143|Classifica e amici
+2144|Confrontati con gli altri, trova amici e sfidali in un 1v1.
+2145|Modalità
+2146|Qui scegli la modalità: Classica, Contromano, Prova a tempo o 1v1.
+2147|Impostazioni
+2148|Qui puoi ripetere il tutorial in qualsiasi momento.
+2149|Termina il tour
+2150|Tocca per continuare
+2151|Modalità
+2152|Record
+2153|Miglior tempo
+2154|Record {mode}: {points}
+2155|Prova a tempo {track}, miglior tempo: {time}
+2156|Prova a tempo {track}, miglior tempo: ancora nessuno
+2157|Apri il negozio
+2158|{count, plural, one {Posta, # messaggio non letto} many {Posta, # di messaggi non letti} other {Posta, # messaggi non letti}}
+2159|Percorso: {track}, {region}. Scegli il percorso
+2160|Apri il profilo pilota
+2161|Garage
+2162|Incarichi
+2163|Pass
+2164|Classifica
+2165|Rivali
+2166|Posta
+2167|Menu
+2168|Impostazioni
+2169|Classica
+2170|Traffico normale, polizia ed eventi
+2171|Contromano
+2172|Ti vengono tutti incontro. Quanto resisti?
+2173|Prova a tempo
+2174|5 km, 5 checkpoint: raggiungi il traguardo prima che scada il tempo
+2175|1v1 contro amici
+2176|Dal vivo contro un amico, 3 round
+2177|{count, plural, one {moneta} many {di monete} other {monete}}
+2178|{name} (da sbloccare)
+2179|Modifica profilo
+2180|Scegli immagine profilo
+2181|Rimuovi immagine profilo
+2182|Il tuo nome giocatore
+2183|{count, plural, one {#× superato} many {#× superato} other {#× superato}}
+2184|da {km} km
+2185|Non completati
+2186|Non completato · {done} / {goal}
+2187|Non completato · {done} / {goal} km
+2188|{count, plural, one {# moneta non ricevuta} many {# di monete non ricevute} other {# monete non ricevute}}
+2189|Record
+2190|Corse
+2191|Chilometri
+2192|Corsa più lunga
+2193|Velocità massima
+2194|Per un pelo
+2195|Polizia seminata
+2196|Schianti della polizia
+2197|Tallonatori evitati
+2198|Nitro usati
+2199|Miglior moltiplicatore
+2200|Tempo di guida
+2201|Serie più lunga
+2202|Incarichi completati
+2203|Auto
+2204|Auto preferita
+2205|Cambiare la targa?
+2206|Monete insufficienti
+2207|Targa attuale
+2208|Nuova targa
+2209|Saldo attuale
+2210|Costo del cambio
+2211|Saldo rimanente
+2212|Prossimo cambio
+2213|Per cambiare la targa ti servono {cost}.<br>Il tuo saldo è di {balance}.<br>Ti mancano ancora {missing}.
+2214|{count, plural, one {Cambia per # moneta} many {Cambia per # di monete} other {Cambia per # monete}}
+2215|Questa targa è già di qualcun altro.
+2216|Questa targa è già di qualcun altro. Scegline un’altra.
+2217|Il prezzo è cambiato. Non è stato addebitato nulla. Controlla il nuovo importo.
+2218|Banner “{name}”
+2219|Cornice “{name}”
+2220|Ricompense della scorsa stagione
+2221|Raggiunte ma non riscosse. Già accreditate: {items}.
+2222|Vai al Battle Pass
+2223|Battle Pass · Livello {level}, accreditata in seguito
+2224|{count}× {item}
+2225|ancora {d} g {h} h
+2226|ancora {h} h {m} min
+2227|ancora {m} min
+2228|Showroom
+2229|Crea prima un profilo pilota, così gli altri possono vedere la tua auto.
+2230|Esponi un’auto
+2231|Tocca un’auto del tuo garage. Gli altri la vedono con la tua vernice e il tuo tuning.
+2232|Esposta
+2233|Scelta salvata, ma non ancora caricata. Avverrà automaticamente appena il server sarà di nuovo raggiungibile.
+2234|Segnala {name}
+2235|Perché segnali questo giocatore? Controlliamo ogni segnalazione.
+2236|Nome offensivo
+2237|Targa o auto offensiva
+2238|Imbrogli o cheat
+2239|Altro
+2240|Facoltativo: cosa esattamente? (max 300 caratteri)
+2241|Blocca anche il giocatore
+2242|Invia segnalazione
+2243|Non hai ancora un profilo online.
+2244|Al momento non è possibile inviare segnalazioni. Riprova più tardi.
+2245|Grazie per la segnalazione
+2246|La esamineremo.
+2247|La esamineremo. Ora questo giocatore è bloccato per te.
+2248|Giocatori bloccati
+2249|Giocatore
+2250|Sblocca
+2251|Non hai bloccato nessuno.
+2252|Non vedi i giocatori bloccati nelle classifiche e nello Showroom, e i loro inviti 1v1 non vengono mostrati.
+2253|Fatto
+2254|Riscatta codice
+2255|Inserisci il tuo codice regalo per ottenere ricompense esclusive.
+2256|Codice regalo
+2257|Incolla
+2258|Incolla dagli appunti
+2259|Non è consentito incollare: tieni premuto e scegli “Incolla”.
+2260|Riscatta
+2261|Verifica…
+2262|Account
+2263|Ospite – nessun backup
+2264|Offline – backup più tardi
+2265|Connesso · backup in sospeso
+2266|Connesso · backup eseguito
+2267|{date} {time}
+2268|mai
+2269|Ultimo backup: <b>{at}</b>
+2270|Ultimo backup: <b>{at}</b> · nuovi progressi in attesa
+2271|Account Highway Overdose
+2272|senza e-mail
+2273|Il tuo account
+2274|Accesso con {provider}
+2275|Esci
+2276|Esegui backup
+2277|Backup in corso…
+2278|Backup eseguito.
+2279|Nessuna connessione. Il backup verrà eseguito automaticamente appena torni online.
+2280|Backup non riuscito.
+2281|Disconnessione effettuata. Il tuo salvataggio resta su questo dispositivo.
+2282|Elimina account
+2283|Password dimenticata
+2284|Crea account
+2285|Accedi
+2286|Inserisci la tua e-mail. Riceverai un link per impostare una nuova password.
+2287|Con un account viene fatto il backup dei tuoi progressi. Puoi portarli su un nuovo telefono e non perdi nulla se elimini l’app.
+2288|Come ospite, i progressi vengono salvati solo su questo dispositivo. Se l’app viene eliminata, vanno persi.
+2289|Accedi con {provider}
+2290|o con un account Highway Overdose
+2291|E-mail
+2292|Password
+2293|Password (min. 8 caratteri)
+2294|Ripeti la password
+2295|Invia link
+2296|Invia di nuovo l’e-mail
+2297|Nuovo invio tra {seconds} s
+2298|Torna all’accesso
+2299|Hai già un account? Accedi
+2300|Crea un nuovo account
+2301|Password dimenticata?
+2302|Inserisci un’e-mail valida.
+2303|La password deve avere almeno 8 caratteri.
+2304|Inserisci la password.
+2305|Le password non coincidono.
+2306|Se esiste un account con <b>{email}</b>, un link è in arrivo. Controlla anche la cartella dello spam.
+2307|Ci siamo quasi: abbiamo inviato un’e-mail a <b>{email}</b>. Tocca il link che contiene e poi accedi qui.
+2308|Accesso effettuato. D’ora in poi il backup dei tuoi progressi è automatico.
+2309|E-mail confermata – accesso effettuato.
+2310|Eliminare l’account?
+2311|Verranno eliminati il tuo accesso, il salvataggio nel cloud e il tuo profilo online (classifica, amici, Showroom). L’operazione <b>non si può annullare</b>.<br><br>Il salvataggio su questo dispositivo resta e continui a giocare come ospite.
+2312|ELIMINA
+2313|Scrivi {word} per confermare
+2314|Conferma
+2315|Elimina per sempre
+2316|Eliminazione…
+2317|Eliminazione non riuscita.
+2318|Il tuo account è stato eliminato.
+2319|Quale salvataggio vuoi tenere?
+2320|Su questo dispositivo e nel tuo account ci sono salvataggi diversi. L’altro verrà sostituito – prima ne creiamo un backup sul dispositivo.
+2321|Questo dispositivo
+2322|Account (cloud)
+2323|{km} km · {runs, plural, one {# corsa} many {# di corse} other {# corse}}
+2324|{cars, plural, one {# auto} many {# di auto} other {# auto}} · {coins}
+2325|Unisci entrambi
+2326|Auto, parti e record di entrambi. Nome e monete vengono dall’account.
+2327|Nuova password
+2328|Nuova password (min. 8 caratteri)
+2329|Ripeti
+2330|Almeno 8 caratteri.
+2331|Password modificata. Accesso effettuato.
+2332|Autobahn
+2333|Germania
+2334|Ponti nei boschi e pale eoliche
+2335|Passo alpino
+2336|Svizzera
+2337|Lago di montagna e viadotti
+2338|Tokyo Bay
+2339|Giappone
+2340|Sopraelevate tra le luci al neon
+2341|Anello delle dune
+2342|Emirati
+2343|Creste di sabbia nella luce della sera
+2344|Red Canyon
+2345|USA
+2346|Arenaria e ponti d’acciaio
+2347|{item}: {detail}

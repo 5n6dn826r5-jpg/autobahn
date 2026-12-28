@@ -1,0 +1,260 @@
+781|Používej prosím jen jednotlivé mezery.
+782|Povolená jsou písmena, číslice, mezery, _ . a -.
+783|Nejméně 3 znaky.
+784|Nejvýš 16 znaků.
+785|Přezdívka musí obsahovat aspoň jedno písmeno nebo číslici.
+786|Tato přezdívka není povolená. Vyber si prosím jinou.
+787|Tato přezdívka je vyhrazená pro hru.
+788|Ukládání…
+789|Cena se změnila. Zkontroluj prosím novou částku.
+790|Na tuto změnu SPZ potřebuješ {count, plural, one {# minci} few {# mince} many {# mince} other {# mincí}}.
+791|Máme nové ceny. Načti prosím hru znovu.
+792|Nic se neodečetlo.
+793|Uložení se nepovedlo – nic se neodečetlo.
+794|Pořiď si Highway Overdose
+795|Přidej si hru na plochu – pak se spouští jako opravdová aplikace, na celou obrazovku, se zvukem a i bez internetu.
+796|Verze {date} {time}
+797|Kopírovat odkaz
+798|Odkaz zkopírován ✓
+799|Přesto hrát tady v prohlížeči
+800|Highway Overdose je hra pro mobily. Otevři tento odkaz na svém iPhonu nebo telefonu s Androidem a přidej si hru na plochu.
+801|Hotovo!
+802|Highway Overdose teď máš na ploše. Otevři hru tam a hraj.
+803|Klepni dole na <b>•••</b> nebo na symbol <b>Sdílet</b>
+804|Vyber <b>Sdílet</b> a potom <b>Přidat na plochu</b> (případně sjeď dolů)
+805|Klepni vpravo nahoře na <b>Přidat</b>
+806|Spusť <b>Highway Overdose</b> z plochy
+807|<b>Máš odkaz otevřený ve WhatsAppu, Instagramu a podobně?</b> Tam to nepůjde. Zkopíruj odkaz a otevři ho v <b>Safari</b>.
+808|Nainstalovat aplikaci
+809|V Chromu klepni vpravo nahoře na <b>⋮</b>
+810|Vyber <b>Nainstalovat aplikaci</b> nebo <b>Přidat na plochu</b>
+811|Potvrď tlačítkem <b>Nainstalovat</b>
+812|Spusť <b>Highway Overdose</b> z plochy
+813|Tohle je okno aplikace jako Instagram nebo WhatsApp. Otevři odkaz nejdřív v <b>Chromu</b>.
+814|Battle Pass
+815|Odměny
+816|Mise
+817|Boosty
+818|Tituly
+819|{d} d {h} h
+820|{h} h {m} min
+821|{m} min
+822|Sezóna {n}
+823|Ještě {time}
+824|Premium
+825|Zdarma
+826|Úroveň {n}
+827|ÚROVEŇ
+828|Zobrazit úroveň {n}
+829|Vybrat úroveň
+830|Úrovně
+831|Max. úroveň
+832|Předchozí úrovně
+833|Další úrovně
+834|Ještě <b>{xp} XP</b> a čeká tě: {reward}
+835|K odemčení dosáhni úrovně {n}.
+836|Nová odměna k vyzvednutí
+837|Přeskočit úrovně
+838|Přeskočit
+839|Postup
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Chybí {xp} XP
+843|XP
+844|Zobrazit hlavní cenu {prize}
+845|Hlavní cena · úroveň {n}
+846|Vyzvednout
+847|Už vyzvednuto
+848|{count, plural, one {# odměna k vyzvednutí} few {# odměny k vyzvednutí} many {# odměny k vyzvednutí} other {# odměn k vyzvednutí}}
+849|Přejít tam
+850|nevyzvednuté odměny
+851|vyzvednuto
+852|vyzvednout
+853|k vyzvednutí
+854|vyžaduje Premium
+855|zamčeno
+856|Úroveň {n}, {track}, {reward}, {state}
+857|Úroveň {n} · {track}
+858|Úroveň {n} · {track} · k vyzvednutí
+859|Od úrovně {n}
+860|Premium · od úrovně {n}
+861|Bonusová bedna
+862|Zobrazit bonusovou bednu
+863|Za každých {xp} XP <b>{coins, plural, one {+# mince} few {+# mince} many {+# mince} other {+# mincí}}</b>
+864|Za každých {xp} XP <b>{coins, plural, one {+# mince} few {+# mince} many {+# mince} other {+# mincí}}</b> · <b>připraveno: {count, plural, one {# bedna} few {# bedny} many {# bedny} other {# beden}}</b>
+865|{count, plural, one {Vyzvednout bednu} few {Vyzvednout bedny ×#} many {Vyzvednout bedny ×#} other {Vyzvednout bedny ×#}}
+866|{count, plural, one {Vyzvednout bonusovou bednu} few {Vyzvednout bonusové bedny ×#} many {Vyzvednout bonusové bedny ×#} other {Vyzvednout bonusové bedny ×#}} · +{coins}
+867|Máš úroveň {n}. Za každých dalších {xp} XP dostaneš bonusovou bednu.
+868|Od úrovně {n} dostaneš za každých dalších {xp} XP bonusovou bednu.
+869|Přejít na mise
+870|{count, plural, one {+# mince} few {+# mince} many {+# mince} other {+# mincí}}
+871|{a} + {b}
+872|+ {extra}
+873|Titul
+874|Banner
+875|Rámeček
+876|Klakson
+877|Lak
+878|Sezónní lak
+879|SPZ
+880|Neony
+881|Startovní animace
+882|Extra
+883|Titul „{name}“
+884|Klakson „{name}“
+885|Lak „{name}“
+886|Sezónní lak „{name}“
+887|SPZ „{name}“
+888|Neony „{name}“
+889|Startovní animace „{name}“
+890|Retro dvojklakson
+891|Tovární siréna
+892|Italská fanfára
+893|Lodní houkačka
+894|Polární bílá perleť
+895|Karbonově černá
+896|Industriální rez
+897|Chameleon
+898|Chrom Racing Red
+899|Neonová záře
+900|Stříbrný chrom
+901|Midnight Run
+902|Černé retro
+903|Chromový rámeček
+904|Sezónní rámeček
+905|Pulzování
+906|Změna barev
+907|Žár
+908|Policejní blesk
+909|Noční modrá
+910|Bílostříbrný kouř
+911|Purpurový kouř z pneumatik
+912|Červený kouř z pneumatik
+913|Plameny z výfuku
+914|Střílení z výfuku
+915|Burnout
+916|Dálniční pirát
+917|Tunelová krysa
+918|Postrach policie
+919|Noční jestřáb
+920|Hvězda odstavného pruhu
+921|Highway Legend
+922|Zlaté ručičky
+923|Noční směna
+924|Hvězda asfaltu
+925|XP boost
+926|2× XP na {count, plural, one {# jízdu} few {# jízdy} many {# jízdy} other {# jízd}}
+927|Boost mincí
+928|2× mince na {count, plural, one {# jízdu} few {# jízdy} many {# jízdy} other {# jízd}}
+929|Policejní rezerva
+930|Policie až po 5 těsných předjetích místo 3 ({count, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}})
+931|Startovní násobič
+932|Všechny akce ×{factor} ({count, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}})
+933|Druhá šance
+934|1× jet dál po bouračce ({count, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}})
+935|×{n}
+936|{count, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}}
+937|{name} · {info}
+938|Aktivní · ještě {count, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}}
+939|Aktivní
+940|Aktivovat
+941|Přesto aktivovat
+942|Kde ho najdeš
+943|V této sezóně v passu není.
+944|K dispozici {ready} · aktivní {active}
+945|Boost z passu · ne srdce sbírané na trati
+946|Druhá šance je boost z passu. Srdce, které sbíráš na trati, s ní nesouvisí.
+947|{count, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}} mimo žebříček
+948|{count, plural, one {S tímto boostem se příští jízda nepočítá do žebříčku.} few {S tímto boostem se žádná z příštích # jízd nepočítá do žebříčku.} many {S tímto boostem se žádná z příštích # jízdy nepočítá do žebříčku.} other {S tímto boostem se žádná z příštích # jízd nepočítá do žebříčku.}}
+949|Nasazeno
+950|Vybrat titul
+951|{count, plural, one {# odemčený} few {# odemčené} many {# odemčeného} other {# odemčených}}
+952|Tvůj titul je vidět na kartě řidiče. První získáš v passu.
+953|Sundat titul
+954|V této sezóně
+955|Získat Premium
+956|Zobrazit Premium
+957|Premium za {price}
+958|Premium aktivní
+959|Premium Pass
+960|Prémiová řada je pro tuto sezónu odemčená.
+961|Získej přístup k prémiovým odměnám této sezóny. Odemčení nepřeskočí žádné úrovně.
+962|Dárkový kód
+963|Premium teď není k dispozici.
+964|Přehrát znovu
+965|Do garáže
+966|Úroveň {n} · teď v tvé garáži
+967|Vyzvednuto · {reward}
+968|Bonusová bedna · {count, plural, one {+# mince} few {+# mince} many {+# mince} other {+# mincí}}
+969|Nová denní mise
+970|Aktivováno: {boost}
+971|Titul nasazen: {title}
+972|Titul sundán
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP boost ×2)
+975|Battle Pass: +{xp} XP (z toho {bonus} díky Dvojitým XP)
+976|Úroveň passu {n} dosažena!
+977|Mise splněna: {mission} (+{xp} XP)
+978|Splněno
+979|Vyměnit
+980|Denní
+981|Týdenní
+982|Nové mise za
+983|Týdenní mise běží nezávisle na denních misích.
+984|Dnešní výměna je už využitá.
+985|Každý den můžeš vyměnit jednu nesplněnou misi.
+986|Vyměnit misi
+987|Vyměnit „{mission}“ za novou denní misi? Dosavadní postup v této misi propadne. Jedna výměna denně.
+988|Mise už není k dispozici
+989|Ujeď {count} km
+990|Předjeď {count}× těsně
+991|Předjeď {count}× těsně v jedné jízdě
+992|Zvládni {count}× „O vlásek“
+993|Zvládni {count}× „O vlásek“ v jedné jízdě
+994|Setřes {count}× policii
+995|Setřes policii {count}× v jedné jízdě
+996|Ujeď přes {count} km v jedné jízdě
+997|{count, plural, one {Dokonči # jízdu přes {min} km} few {Dokonči # jízdy přes {min} km} many {Dokonči # jízdy přes {min} km} other {Dokonči # jízd přes {min} km}}
+998|Dosáhni násobiče ×{count}
+999|{count, plural, one {# jízda s násobičem ×{min}} few {# jízdy s násobičem ×{min}} many {# jízdy s násobičem ×{min}} other {# jízd s násobičem ×{min}}}
+1000|Dosáhni násobiče ×{min} {count, plural, one {v # jízdě} few {ve # jízdách} many {v # jízdy} other {v # jízdách}}
+1001|Použij {count}× nitro
+1002|Ujeď {count} km v kuse bez bouračky
+1003|Projeď kolem {count, plural, one {# sjezdu} few {# sjezdů} many {# sjezdu} other {# sjezdů}} v jedné jízdě
+1004|{count, plural, one {V # jízdě} few {Ve # jízdách} many {V # jízdy} other {V # jízdách}} projeď vždy kolem {min, plural, one {# sjezdu} few {# sjezdů} many {# sjezdu} other {# sjezdů}}
+1005|Dokonči {count, plural, one {# událost} few {# události} many {# události} other {# událostí}}
+1006|Vytvoř {count}× záchranářskou uličku
+1007|Projeď {count, plural, one {# tunelem} few {# tunely} many {# tunelu} other {# tunely}}
+1008|Dosáhni {count} km/h
+1009|{count, plural, one {# jízda} few {# jízdy} many {# jízdy} other {# jízd}} nad {min} km/h
+1010|Dosáhni {min} km/h {count, plural, one {v # jízdě} few {ve # jízdách} many {v # jízdy} other {v # jízdách}}
+1011|{count, plural, one {# bod} few {# body} many {# bodu} other {# bodů}} v jedné jízdě
+1012|Nasbírej {count, plural, one {# bod} few {# body} many {# bodu} other {# bodů}}
+1013|{count}× závětří
+1014|Uhni {count, plural, one {# agresorovi} few {# agresorům} many {# agresora} other {# agresorům}}
+1015|Ujeď {count} km v režimu Protisměr
+1016|Odehraj {count, plural, one {# zápas 1v1} few {# zápasy 1v1} many {# zápasu 1v1} other {# zápasů 1v1}}
+1017|Vyhraj {count, plural, one {# zápas 1v1} few {# zápasy 1v1} many {# zápasu 1v1} other {# zápasů 1v1}}
+1018|{count}× „Předjetí zprava“
+1019|Zvládni {count, plural, one {# stavbu} few {# stavby} many {# stavby} other {# staveb}}
+1020|Nech se {count}× vyfotit radarem
+1021|Nasbírej {count, plural, one {# minci} few {# mince} many {# mince} other {# mincí}}
+1022|Nasbírej při jízdě {count, plural, one {# minci} few {# mince} many {# mince} other {# mincí}}
+1023|Jezdi {count, plural, one {# den} few {# různé dny} many {# dne} other {# různých dní}}
+1024|Splň {count, plural, one {# denní misi} few {# denní mise} many {# denní mise} other {# denních misí}}
+1025|Přežij {count}× bouřku
+1026|Projeď kolem {count, plural, one {# nadměrného nákladu} few {# nadměrných nákladů} many {# nadměrného nákladu} other {# nadměrných nákladů}}
+1027|Dokonči {count, plural, one {# jízdu} few {# jízdy} many {# jízdy} other {# jízd}}
+1028|{a} {b}
+1029|{info} Dorazí s aktualizací.
+1030|{info}. Aktivuješ v passu v záložce „{tab}“.
+1031|{info}. Jízdy s boostem se nepočítají do žebříčku. Aktivuješ v passu v záložce „{tab}“.
+1032|{count, plural, one {# mince ihned na účet.} few {# mince ihned na účet.} many {# mince ihned na účet.} other {# mincí ihned na účet.}}
+1033|Auto dorazí přímo do tvé garáže, včetně tuningu a vzhledu.
+1034|Zobrazí se na tvé kartě řidiče pod přezdívkou. Vybereš v passu v záložce „{tab}“.
+1035|Pozadí tvé karty řidiče a tvého záznamu v žebříčku.
+1036|Rámeček kolem tvého profilového obrázku – v profilu i v žebříčku.
+1037|Rámeček pro tvou SPZ, na všechna tvoje auta. Vybereš v profilu pod „Rámeček SPZ“.
+1038|Nový režim neonů. Tuning → Vzhled → Doplňky → Neony (auto musí mít namontované neony).
+1039|Barevný kouř z pneumatik při dvojité změně pruhu, slalomu a ztrátě kontroly. Tuning → Vzhled → Doplňky → Kouř.
+1040|Při rozjezdu se kola krátce protočí – s kouřem v tvé barvě.

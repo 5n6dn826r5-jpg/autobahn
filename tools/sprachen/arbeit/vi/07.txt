@@ -1,0 +1,260 @@
+1562|Premium Pass hiện không có trong cửa hàng.
+1563|Chưa thể xác nhận giao dịch mua. Giao dịch sẽ được kiểm tra lại vào lần mở game tiếp theo.
+1564|Không thành công. Chưa có gì bị trừ.
+1565|Đổi kim cương
+1566|Cửa hàng web
+1567|Cửa hàng ứng dụng
+1568|Boost
+1569|Một kho chung cho mọi xe
+1570|Mùa {no}
+1571|Miễn phí
+1572|Miễn phí: {coins, plural, other {# xu}} + {nitro} nitro
+1573|Xem video · hôm nay còn {left}×
+1574|Hôm nay đã hết lượt – mai có lại
+1575|Nhân đôi XP Battle Pass
+1576|Đang bật cho lượt chạy tiếp theo
+1577|Cho lượt chạy tới · hôm nay còn {left}×
+1578|Vòng quay hằng ngày
+1579|Trúng xu, nitro hoặc boost XP
+1580|Hôm nay đã quay – mai quay tiếp
+1581|Đã nhận +{coins, plural, other {# xu}} và {nitro} nitro.
+1582|Đã bật nhân đôi XP Battle Pass cho lượt chạy tiếp theo.
+1583|Đang phát video…
+1584|Không có video hoặc video bị hủy – chưa có phần thưởng. Hãy thử lại sau giây lát.
+1585|Không có video hoặc video bị hủy. Hãy thử lại sau giây lát.
+1586|Vòng quay may mắn
+1587|Quay 1× mỗi ngày – sau một video ngắn.
+1588|Hôm nay đã quay – mai quay tiếp.
+1589|Quay · Video
+1590|Vòng quay đang quay…
+1591|Trúng: <b>{prize}</b>
+1592|Trúng: <b>{prize}</b> – kích hoạt trong Battle Pass tại mục Boost.
+1593|Boost XP (3 lượt chạy)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Đổi lấy xu
+1597|Hiện không có gói đổi nào.
+1598|Chọn gói đổi
+1599|{coins, plural, other {# xu}} giá {diamonds, plural, other {# kim cương}}
+1600|{coins, plural, other {# xu}} giá {diamonds, plural, other {# kim cương}} – không đủ kim cương
+1601|Thêm {percent}% xu mỗi kim cương
+1602|Bạn trả bằng kim cương trong số dư – không dùng tiền thật, không đổi ngược lại được.
+1603|Trừ từ số dư của bạn. Không đổi ngược lại được.
+1604|Đổi {count, plural, other {# kim cương}}
+1605|Đã cộng {count, plural, other {# xu}}.
+1606|Bạn nhận
+1607|Chi phí
+1608|Số dư của bạn
+1609|Kim cương còn lại
+1610|Xu sau khi đổi
+1611|Mùa
+1612|<b>Bạn còn thiếu {count, plural, other {#{open} kim cương{close}}}.</b>
+1613|Đến các gói kim cương
+1614|Đang xử lý…
+1615|Cần mở lại bản xem trước
+1616|Tiêu {count, plural, other {# kim cương}}
+1617|Hiện không có gói kim cương nào.
+1618|Các gói
+1619|Gói kim cương {name}, {count, plural, other {# kim cương}}, {price} – {status}
+1620|Chưa có giá
+1621|Chưa được mở
+1622|Không có sẵn
+1623|Mua trên cửa hàng web
+1624|Mua
+1625|Đang tải giá…
+1626|Gói {name}
+1627|Gói {name} · {unit} mỗi 100
+1628|Gói {name} · đơn giá tốt nhất
+1629|Gói {name} · {unit} mỗi 100 · đơn giá tốt nhất
+1630|Mua bằng tiền thật trên cửa hàng web tại highwayoverdose.com. Sau đó kim cương tự động xuất hiện trong game.
+1631|Mua bằng tiền thật qua cửa hàng ứng dụng của bạn. Áp dụng giá hiển thị ở đó.
+1632|Kim cương không hết hạn, kể cả khi chuyển mùa. Không quy đổi thành tiền, không đổi ngược lại, không giao dịch giữa người chơi.
+1633|Gói kim cương
+1634|Tay đua
+1635|Khách
+1636|Tổng giá
+1637|Mua bằng tiền thật
+1638|Mua bằng tiền thật · {price}
+1639|Giao dịch diễn ra trên cửa hàng web. Hãy đăng nhập ở đó bằng cùng tài khoản game.
+1640|Cửa hàng ứng dụng sẽ hiện giá cuối cùng và yêu cầu bạn xác nhận.
+1641|Mở cửa hàng web
+1642|Đến cửa hàng ứng dụng
+1643|Đã mở cửa hàng web. Sau khi mua, kim cương sẽ xuất hiện ở đây.
+1644|Đã cộng {count, plural, other {# kim cương}}.
+1645|Chế độ thử
+1646|Không trừ tiền thật.
+1647|Bỏ qua cấp
+1648|Bằng kim cương · từ {n}
+1649|Hiện không có mùa nào đang diễn ra. Không thể mua cấp.
+1650|Bạn đã đạt cấp cuối cùng.
+1651|Đến cấp cuối
+1652|{count, plural, other {# cấp}}
+1653|Cấp {from} lên {to}
+1654|Cấp {from} lên {to} · rẻ hơn {percent}% mỗi cấp
+1655|Bạn đang ở cấp {level}/{tiers}. Các cấp mở khóa phần thưởng để bạn nhận như bình thường. Phần thưởng Premium chỉ có với Premium Pass – mua cấp không mở khóa Premium Pass.
+1656|Bạn sẽ nhận được các phần thưởng này:
+1657|Bạn sẽ nhận được các phần thưởng này (Premium chỉ khi có Premium Pass):
+1658|Cấp
+1659|Miễn phí
+1660|Premium
+1661|Cấp hiện tại
+1662|Cấp đích
+1663|Tiến độ trong cấp hiện tại được giữ nguyên. Cấp tay đua và bảng xếp hạng không thay đổi.
+1664|Đã đạt cấp {level}. Hãy nhận phần thưởng trong Battle Pass.
+1665|Premium Pass
+1666|Đã mở khóa
+1667|Mùa này
+1668|Mở khóa Premium
+1669|Mở khóa dãy phần thưởng Premium của mùa này, kể cả cho các cấp đã đạt. Chỉ có hiệu lực trong mùa hiện tại.
+1670|Đã mở khóa Premium Pass. Hãy nhận phần thưởng Premium trong Battle Pass.
+1671|Banner “{name}”
+1672|Banner
+1673|Khung “{name}”
+1674|Khung
+1675|Phần thưởng
+1676|Đã nhận {coins, plural, other {# xu}} từ cửa hàng.
+1677|Đã nhận {tiers, plural, other {# cấp Battle Pass}} từ cửa hàng.
+1678|Đã nhận {coins, plural, other {# xu}} và {tiers, plural, other {# cấp Battle Pass}} từ cửa hàng.
+1679|Chọn số bình
+1680|{count, plural, other {# bình}}
+1681|+{count, plural, other {# bình}}
+1682|{count, plural, other {# xu}} mỗi bình
+1683|{count, plural, other {# bình}} nitro giá {price, plural, other {# xu}}, {each, plural, other {# xu}} mỗi bình
+1684|Rẻ hơn {percent}%
+1685|Nhân đôi điểm
+1686|Điểm ×{n}
+1687|Khi nitro đang bật, điểm của bạn được nhân đôi. Các bình dùng được cho tất cả xe của bạn.
+1688|Khi nitro đang bật, điểm của bạn được tính ×{n}. Các bình dùng được cho tất cả xe của bạn.
+1689|Mua nitro
+1690|Mua với {price}
+1691|+{count, plural, other {# bình nitro}}
+1692|Không đủ chỗ
+1693|Kho của bạn chứa tối đa {max} bình. Bạn đã có {have}. Cả gói không vừa – vì vậy không thể mua.
+1694|Kho của bạn chứa tối đa {max} bình. Bạn đã có {have}, {free, plural, other {chỉ còn chỗ cho # bình}}. Cả gói không vừa – vì vậy không thể mua.
+1695|Không đủ xu
+1696|Chi phí: {cost, plural, other {# xu}}. Bạn còn thiếu <b>{missing, plural, other {# xu}}</b>. Bạn có thể đổi kim cương lấy xu – không có gì tự động diễn ra.
+1697|Giá
+1698|Số dư
+1699|Còn lại
+1700|Bạn còn thiếu
+1701|Mua
+1702|{action} · {price}
+1703|Chưa mua được
+1704|Bạn không còn đủ xu. Chưa có gì bị trừ.
+1705|Bạn đã sở hữu món này rồi. Chưa có gì bị trừ.
+1706|Hiện không thể lưu tiến trình của bạn. Chưa có gì bị trừ.
+1707|Hiện không thể mua. Chưa có gì bị trừ.
+1708|Giá đã thay đổi. Chưa có gì bị trừ. Vui lòng kiểm tra số tiền mới.
+1709|Giá mới
+1710|Đã có phiên bản game mới với giá thay đổi. Chưa có gì bị trừ. Vui lòng tải lại game.
+1711|Đã có giá mới. Vui lòng tải lại game.
+1712|Tải lại
+1713|Xu: {n}
+1714|Xu: {n}. Đổi lấy xu
+1715|Kim cương: {n}
+1716|Kim cương: {n}. Mua kim cương
+1717|Bình nitro: {n}
+1718|Bình nitro: {n}. Mua nitro
+1719|không có sẵn
+1720|{n} Tr
+1721|{n} Tỷ
+1722|Đang tải game
+1723|Mẹo lái · Kéo sang trái hoặc phải để đổi làn.
+1724|Mẹo lái · Bám sau một xe đến khi thanh xanh đầy rồi tách sang làn khác: đó là núp gió.
+1725|Mẹo lái · Công trường được báo trước {distance}. Hãy sớm đổi sang làn còn mở.
+1726|Mẹo lái · Trong Đua thời gian, mỗi cổng trong bốn cổng tặng 14 giây.
+1727|Mẹo lái · Vượt sát được thêm điểm, va chạm thì mất chuỗi.
+1728|Kéo để xuất phát
+1729|Tạm dừng
+1730|Chạy tiếp
+1731|Kết thúc lượt chạy
+1732|Kết thúc thì lượt chạy vẫn được tính: bạn giữ nguyên điểm, kilômét và xu.
+1733|Âm thanh
+1734|Động cơ
+1735|Nhạc
+1736|Rung
+1737|Cảnh sát
+1738|Mất lái
+1739|Nhấn thật nhanh!
+1740|Lấy lại tay lái
+1741|Bấm còi
+1742|Bật nitro
+1743|Làn khẩn cấp
+1744|Đâm xe
+1745|Phiên bản {version}
+1746|Động cơ và ống xả
+1747|Turbo và cơ khí
+1748|Gió và mặt đường
+1749|Nitro và siêu boost
+1750|Tiếng nổ ống xả
+1751|Giao thông và xung quanh
+1752|Menu và thông báo
+1753|Đối thủ
+1754|Giới thiệu
+1755|Tham quan menu
+1757|Cài đặt ứng dụng
+1758|Phần thưởng
+1759|Giao hàng
+1760|Thiết lập hồ sơ tay đua
+1763|Mở khóa mới
+1766|Phòng điều khiển
+1767|Menu
+1768|{time}
+1769|ĐÍCH
+1770|CỔNG {gate}  +{bonus} S
+1771|Còn lại
+1772|Cổng tiếp theo
+1773|Đích
+1774|{n} M
+1775|{km} / {total} KM
+1776|Cổng {gate} / {total}
+1777|Cổng {gate}  +{bonus} s
+1778|Chặng {time}
+1779|{delta} so với kỷ lục
+1780|{world} / Đua thời gian
+1781|Về đích
+1782|Hết giờ
+1783|Đâm xe
+1784|Đã bỏ cuộc
+1785|Chạy quá lâu trên làn khẩn cấp
+1786|Chưa hoàn thành
+1787|{from} – {to} km
+1788|{from} – {to} km · Đích
+1789|Các chặng
+1790|Thời gian tốt nhất mới · {delta}
+1791|Thời gian tốt nhất đầu tiên trên cung đường này
+1792|{delta} so với thời gian tốt nhất {time}
+1793|Thời gian tốt nhất {time}
+1794|Chưa qua cổng nào
+1795|Xe mượn nguyên bản · không nitro, cứu và vật phẩm
+1796|Chạy lại
+1797|Gửi bóng ma cho bạn bè
+1798|{name} đã về đích
+1799|Bóng ma kỷ lục đã về đích
+1800|ngang bằng {name}
+1801|ngang bằng kỷ lục của bạn
+1802|{delta} sau {name}
+1803|{delta} sau kỷ lục của bạn
+1804|{delta} trước {name}
+1805|{delta} trước kỷ lục của bạn
+1806|Định dạng bản ghi khác.
+1807|Thuộc về cung đường hoặc phiên bản luật khác.
+1808|Bản ghi không đầy đủ.
+1809|Thời gian không thể có.
+1810|Thời gian không khớp với bản ghi.
+1811|Thời gian không khớp với thời gian tốt nhất đã gửi.
+1812|Thiếu thời gian từng cổng.
+1813|Bản ghi không hợp lý.
+1814|Lượt chạy kết thúc trước đích.
+1815|Thời gian từng cổng không khớp với đồng hồ.
+1816|Thời gian từng cổng không khớp với lượt chạy.
+1817|Nguyên bản
+1818|Động cơ
+1819|Tăng tốc nhanh hơn và tốc độ tối đa cao hơn
+1820|Hệ thống treo
+1821|Hạ gầm, ít nghiêng hơn, êm hơn khi đổi làn
+1822|Điều khiển
+1823|Lái nhạy hơn, bám đường hơn, đổi làn nhanh hơn
+1824|Nitro
+1825|Lực đẩy lâu hơn và mạnh hơn
+1826|0–100 km/h

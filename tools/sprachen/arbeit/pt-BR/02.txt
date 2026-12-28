@@ -1,0 +1,260 @@
+260|DIAMANTES
+261|BANNER
+262|MOLDURA DE PERFIL
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> moeda</small>} many {+#<small> de moedas</small>} other {+#<small> moedas</small>}}
+266|{count, plural, one {+#<small> diamante</small>} many {+#<small> de diamantes</small>} other {+#<small> diamantes</small>}}
+267|MOEDAS RECEBIDAS
+268|DIAMANTES RECEBIDOS
+269|{count, plural, one {+ {n} <small> moeda</small>} many {+ {n} <small> de moedas</small>} other {+ {n} <small> moedas</small>}}
+270|{count, plural, one {+ {n} <small> diamante</small>} many {+ {n} <small> de diamantes</small>} other {+ {n} <small> diamantes</small>}}
+271|{count, plural, one {SALDO {n} moeda} many {SALDO {n} de moedas} other {SALDO {n} moedas}}
+272|{count, plural, one {SALDO {n} diamante} many {SALDO {n} de diamantes} other {SALDO {n} diamantes}}
+273|Potência
+274|Vel. máxima
+275|Deslize para girar
+276|ENTREGA CONCLUÍDA
+277|{count, plural, one {+ # MOEDA} many {+ # DE MOEDAS} other {+ # MOEDAS}}
+278|{count, plural, one {+ # DIAMANTE} many {+ # DE DIAMANTES} other {+ # DIAMANTES}}
+279|Correr agora
+280|Abrir garagem
+281|{kind} · <span>{rarity}</span>
+282|Veículo
+283|Pintura
+284|Título
+285|Moldura de perfil
+286|Banner
+287|Emblema
+288|Recompensa
+289|Comum
+290|Raro
+291|Épico
+292|Lendário
+293|Ver na garagem
+294|Ver no perfil
+295|Pronto
+296|Pular todas
+297|Primeiro crie um perfil de piloto com nome.
+298|Vários jogadores usam esse nome. Use o ID de piloto.
+299|Nenhum jogador encontrado.
+300|Esse perfil é o seu.
+301|Vocês já são amigos ou já existe um pedido.
+302|Pedidos pendentes demais.
+303|Só dá para convidar amigos.
+304|O convite expirou.
+305|Seu perfil online não está conectado neste aparelho.
+306|O servidor tem outro melhor tempo. Faça o tempo de novo e depois compartilhe.
+307|A gravação está corrompida ou é grande demais.
+308|Isto não está disponível agora. Tente de novo mais tarde.
+309|Sem conexão no momento. Tente de novo.
+310|Não deu certo.
+311|Tentar de novo
+312|Enviando…
+313|Certeza?
+314|Pronto
+315|Carro
+316|1v1
+317|1v1 com amigos
+318|{rounds, plural, one {# rodada} many {# de rodadas} other {# rodadas}} · os dois correm ao mesmo tempo no mesmo trânsito · quem bater primeiro perde a rodada · sem polícia e sem perda de controle
+319|Seu ID de piloto
+320|Copiar
+321|Copiado ✓
+322|Jogador ou ID de piloto
+323|Adicionar
+324|Digite um nome de jogador ou um ID de piloto.
+325|Você bloqueou este jogador.
+326|Agora vocês são amigos!
+327|Pedido enviado.
+328|Amigos
+329|– toque para convidar
+330|Nenhum amigo ainda. Adicione alguém pelo nome ou pelo ID de piloto.
+331|{count, plural, one {# vitória no 1v1} many {# de vitórias no 1v1} other {# vitórias no 1v1}}
+332|Bloquear
+333|Bloquear {name}
+334|Remover {name}
+335|Bloqueados
+336|bloqueado
+337|Jogador bloqueado.
+338|Amigo adicionado.
+339|Amigo removido. Os fantasmas compartilhados não ficam mais visíveis para nenhum dos dois.
+340|Pedidos
+341|Enviados
+342|Recebido em {date}
+343|Enviado em {date}
+344|Aceitar
+345|Recusar
+346|aguardando resposta
+347|Retirar
+348|Retirar pedido para {name}
+349|Pedido retirado.
+350|Pedido recusado.
+351|Este pedido não existe mais.
+352|Comparar
+353|Comparar com {name}
+354|Comparação
+355|Você contra {name}
+356|Você
+357|Diferença
+358|Carro preferido
+359|Recordes por modo
+360|Contrarrelógio por pista
+361|Os tempos só valem com a mesma versão de pista, veículo e regras. Um traço significa: nenhum tempo enviado ainda.
+362|Não foi possível comparar.
+363|Fantasma
+364|Fantasma
+365|Ver o fantasma de {name} em {world}
+366|Corrida compartilhada por
+367|Carro emprestado
+368|Mesmo carro para os dois, original de fábrica
+369|Tempo
+370|{delta} em relação ao seu melhor tempo
+371|Você ainda não tem melhor tempo aqui
+372|Pista
+373|Percurso
+374|{count, plural, one {# portal} many {# de portais} other {# portais}}, chegada no km {km}
+375|Regras
+376|{start} s no início, +{bonus} s por portal
+377|O trânsito inicial é igual para os dois e reage ao seu jeito de dirigir. Sem nitro, continuação nem extras. O fantasma não pode bater em você.
+378|Iniciar contrarrelógio
+379|Fantasmas compartilhados
+380|– só os amigos escolhidos podem ver
+381|{time} · com {count, plural, one {# amigo} many {# de amigos} other {# amigos}}
+382|Retirar
+383|Excluir?
+384|Fantasma excluído. Ninguém mais pode carregá-lo.
+385|Enviar fantasma
+386|Você ainda não tem amigos. Primeiro adicione alguém pelo nome ou pelo ID de piloto.
+387|Abrir amigos
+388|Os amigos escolhidos podem disputar contra a sua corrida. Eles só veem o tempo e o traçado. Você pode retirar o acesso quando quiser; amigos não escolhidos perdem o acesso.
+389|Enviar
+390|O tempo não foi aceito.
+391|Não foi possível compartilhar.
+392|{count, plural, one {Compartilhado com # amigo.} many {Compartilhado com # de amigos.} other {Compartilhado com # amigos.}}
+393|Acesso retirado para todos os amigos.
+394|Convidar para 1v1
+395|Convidar {name}
+396|Não foi possível enviar o convite.
+397|Aguardando {name}…
+398|Convite enviado. {name} precisa aceitar: o convite vale por 2 minutos.
+399|Revanche pedida. {name} precisa aceitar: o pedido vale por 2 minutos.
+400|Sem resposta. O convite expirou.
+401|{name} recusou.
+402|Convite expirado
+403|O convite de {name} não vale mais.
+404|{name} desafiou você
+405|O convite abre assim que você terminar aqui.
+406|{name} desafiou você!
+407|{name} quer revanche!
+408|1v1 · {rounds, plural, one {# rodada} many {# de rodadas} other {# rodadas}}
+409|Aceitar
+410|Recusar
+411|O convite não vale mais.
+412|Conectando com {name}…
+413|Já vai começar.
+414|Rodada {round} de {total}
+415|VAI!
+416|Rodada vencida!
+417|Rodada perdida
+418|Próxima rodada em instantes…
+419|Fim da partida
+420|Você venceu a partida!
+421|{name} venceu
+422|Total de vitórias no 1v1: {count}
+423|Revanche?
+424|Pedir revanche
+425|Não, chega
+426|Não deu para pedir revanche. Convide pela lista de amigos.
+427|Partida cancelada
+428|Partida cancelada.
+429|Conexão perdida. A partida foi cancelada e não conta.
+430|Não foi possível conectar. A partida foi cancelada e não conta.
+431|{name} não entrou. Partida cancelada.
+432|{name} saiu da partida. Ela não conta.
+433|{name} está com outra versão do jogo. Recarreguem o jogo nos dois aparelhos, aí a partida funciona.
+434|{distance} m · {score} pts
+435|Todos os carros
+436|Todos
+437|Meus carros
+438|Não adquiridos
+439|Ver um carro em 3D
+440|Grade
+441|Lista
+442|Ordenar
+443|Inverter ordem
+444|Desbloqueio
+445|Preço
+446|Potência (cv)
+447|Velocidade máxima
+448|Nome
+449|Categoria
+450|Todas as categorias
+451|Carros à venda
+452|Já posso comprar
+454|Tarefas especiais
+455|Marca
+456|Todas as marcas
+457|Carro ou marca
+458|Buscar carro ou marca
+459|Filtros
+460|Filtros e ordenação
+461|{count, plural, one {Filtros e ordenação, # ativo} many {Filtros e ordenação, # ativos} other {Filtros e ordenação, # ativos}}
+462|Favoritos
+463|“{text}”
+464|Limpar
+465|{count, plural, one {# carro} many {# de carros} other {# carros}}
+466|{count, plural, one {# carro} many {# de carros} other {# carros}} · {filter}
+467|Limpar filtros
+468|Você já tem todos os veículos disponíveis.
+469|Vá para “{tab}” para ver sua coleção.
+470|Ver todos os carros
+471|Favoritos são sempre carros seus.
+472|Quer um carro que ainda não é seu? Marque com a estrela como carro dos sonhos.
+473|Você ainda não tem favoritos.
+474|Toque no coração de um carro seu: ele aparece aqui e em primeiro lugar na garagem.
+475|Carros que dá para comprar ainda não são seus.
+476|Vá para “{tab}”.
+477|Ver não adquiridos
+478|Nenhum carro para comprar agora.
+479|Continue correndo: os quilômetros desbloqueiam carros novos, as moedas pagam por eles.
+480|Nenhum carro encontrado.
+481|{filter} – em “{tab}”
+482|Selecionado
+483|Após {distance}
+484|Nível {tier} do passe
+485|Em breve
+486|Tarefa especial
+487|Favorito
+488|Carro dos sonhos
+489|{n} cv
+490|Distância
+491|Passou raspando
+492|Por um triz
+493|Pela brecha
+494|Slalom
+495|Sequência de manobras
+496|Manobra com nitro
+497|Saídas
+498|Contramão 5 km
+499|Retomou o controle
+500|Concluir 100 corridas de pelo menos 1 km cada
+501|corridas
+502|Passar por 9 saídas em uma corrida
+503|saídas
+504|Percorrer 100 km no total com um mesmo carro
+505|Passar raspando ou por um triz 500 vezes
+506|manobras
+507|Fazer 25 km em uma única corrida
+508|Somar {points} de pontos em todas as corridas
+509|pontos
+510|Vencer OVERDOSE no modo Rivais (não está à venda)
+511|vitória
+512|Aguentar cinco minutos em uma corrida no modo Contramão
+513|segundos
+514|Aplicar
+515|Aplicado
+516|Comprar
+517|Saturação
+518|Brilho
+519|Círculo de cores: matiz e saturação
+520|Pintura

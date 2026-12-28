@@ -1,0 +1,41 @@
+207|Cắt đuôi cảnh sát {count} lần
+211|Mở làn cứu hộ {count} lần
+212|Vượt qua giông bão {count} lần
+223|Trước khi hồi sinh
+224|Bảng xếp hạng tính lượt chạy đến lúc hồi sinh ở {distance}. Điểm sau đó chỉ tính vào kết quả lượt chạy.
+306|Máy chủ đang lưu một thời gian tốt nhất khác – hãy chạy lại để đạt thời gian này rồi chia sẻ.
+318|{rounds, plural, other {# hiệp}} · cả hai chạy cùng lúc với cùng luồng xe · ai đâm xe trước thì thua hiệp đó · không có cảnh sát, không bị mất lái
+377|Luồng xe ban đầu giống nhau cho cả hai và phản ứng theo cách lái của bạn. Không có nitro, hồi sinh và vật phẩm. Bóng ma không thể tông bạn.
+379|Đua thời gian đã chia sẻ
+556|Xanh dương neon
+558|Xanh lá độc
+591|Tiếng Tây Ban Nha (Châu Âu)
+594|Tiếng Bồ Đào Nha (Châu Âu)
+674|{count, plural, other {Nhận tiếp sau # giờ}}
+675|Sắp được nhận tiếp
+691|ĐÃ BỎ TÚI
+711|Lối ra cực phiêu
+781|Không dùng nhiều dấu cách liền nhau.
+837|Nhảy cấp
+838|Nhảy cấp
+934|Chạy tiếp 1 lần sau khi đâm xe ({count, plural, other {# lượt chạy}})
+949|Đã trang bị
+961|Nhận quyền lấy các phần thưởng Premium của mùa này. Mở khóa Premium không giúp bạn nhảy cấp.
+971|Đã trang bị {title}
+1018|“Vượt bên phải” {count} lần
+1061|{codes} · đang hoàn thiện
+1372|Ối – người anh em, cẩn thận!
+1373|Người anh em của tôi sẽ lo vụ này.
+1416|Bạn không biết mình đang dính vào chuyện gì đâu.
+1573|Xem video · hôm nay còn {left} lần
+1577|Cho lượt chạy tới · hôm nay còn {left} lần
+1587|Quay 1 lần mỗi ngày – sau một video ngắn.
+1647|Nhảy cấp
+1656|Bạn sẽ có thể nhận các phần thưởng này:
+1657|Bạn sẽ có thể nhận các phần thưởng này (Premium chỉ khi có Premium Pass):
+1795|Xe mượn nguyên bản · không nitro, hồi sinh và vật phẩm
+2109|Vượt quá sát 3 lần hoặc ở làn dừng khẩn cấp quá lâu? Cảnh sát sẽ tới. Hãy trụ đến khi họ bỏ cuộc (bình thường 30 giây, ở đây chỉ 12), hoặc để họ đâm vào dòng xe. Trong lúc rượt đuổi, điểm được nhân đôi.
+2183|{count, plural, other {Đã qua # lần}}
+2436|Cấp Pass {level}
+2519|Cùng mẫu xe · Nguyên bản
+2521|Không nitro, hồi sinh và vật phẩm

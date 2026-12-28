@@ -1,0 +1,260 @@
+521|Jante
+522|Folie geamuri
+523|Neoane
+524|Fără
+525|Ușoară
+526|Medie
+527|Limuzină
+528|Oprit
+529|Standard
+530|Claxon dublu retro
+531|Sirenă de fabrică
+532|Fanfară italiană
+533|Sirenă de vapor
+534|Albastru
+535|Roșu
+536|Verde
+537|Galben
+538|Portocaliu
+539|Violet
+540|Mov
+541|Alb
+542|Negru
+543|Argintiu
+544|Auriu
+545|Bronz
+546|Crom
+547|Roz
+548|Cyan
+549|Magenta
+550|Turcoaz
+551|Bleu
+552|Albastru petrol
+553|Albastru Autobahn
+554|Alb polar
+555|Gri Nardo
+556|Albastru neon
+557|Albastru glacial
+558|Verde toxic
+559|Galben auriu
+560|Roșu neon
+561|Electric Blue
+562|Lime Green
+563|Roz neon
+564|Alb pur
+565|Alb cald
+566|Racing Red
+567|Alege limba
+568|Caută o limbă
+569|Golește căutarea
+570|Folosește limba dispozitivului
+571|Actuală
+572|Potrivite pentru dispozitivul tău
+573|Toate limbile
+574|Nicio limbă găsită.
+575|Previzualizare
+576|Încă o cursă?
+577|Aplică
+578|Această limbă trebuie mai întâi descărcată, dar acum nu există conexiune. Rămâne {name}.
+579|{wanted}: limba nu a putut fi încărcată fără conexiune. Până atunci, limba jocului este {name}.
+580|Limbă schimbată
+581|Anulează: înapoi la {name}
+582|Limbă
+583|Schimbă limba
+584|Limbă: {name}. Alege limba
+585|Engleză
+586|Germană
+587|Germană (Elveția)
+588|Germană elvețiană (Aargau)
+589|Franceză
+590|Italiană
+591|Spaniolă (Spania)
+592|Spaniolă (America Latină)
+593|Portugheză (Brazilia)
+594|Portugheză (Portugalia)
+595|Neerlandeză
+596|Poloneză
+597|Turcă
+598|Rusă
+599|Ucraineană
+600|Arabă
+601|Japoneză
+602|Coreeană
+603|Chineză (simplificată)
+604|Chineză (tradițională)
+605|Indoneziană
+606|Thailandeză
+607|Vietnameză
+608|Hindi
+609|Malaieză
+610|Suedeză
+611|Daneză
+612|Norvegiană
+613|Finlandeză
+614|Cehă
+615|Română
+616|Greacă
+617|Maghiară
+618|Albaneză
+619|Croată
+620|Sârbă (alfabet latin)
+621|Mod nou: Contratimp
+622|5 km contra cronometru: pornești cu {start} s, iar fiecare dintre cele patru porți îți dă {bonus} s. Condu singur, contra celui mai bun timp al tău sau contra cursei distribuite de un prieten.
+623|Cinci trasee
+624|Pe lângă Autobahn, acum conduci și prin Pasul Alpin, Tokyo Bay, Inelul Dunelor și Red Canyon.
+625|105 realizări
+626|21 de serii cu câte cinci niveluri. La nivelul V primești un titlu de profil. Cursele de până acum contează și ele.
+627|Siaj și zone de lucrări
+628|Rămâi la {min}–{max} m în spatele unei mașini până se umple indicatorul albastru, apoi ieși pe o bandă liberă: pentru scurt timp ai până la {plus} km/h în plus. Zonele de lucrări sunt anunțate cu {distance} înainte.
+629|La Contratimp
+630|Alege traseul
+631|Vezi realizările
+632|Obiective
+633|Obiective, recompensă disponibilă
+634|Azi
+635|Azi
+636|Săptămâna asta
+637|Ziua {n}
+638|Săptămâna {n}
+639|Revendică
+640|Revendicat
+641|Contează în Clasic, Contrasens și 1v1, nu în Contratimp și nici contra rivalilor.
+642|{count, plural, one {Încă # zi} few {Încă # zile} other {Încă # de zile}}
+643|{count, plural, one {Încă # h} few {Încă # h} other {Încă # h}}
+644|Expiră curând
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Condu în total {km} km
+649|Condu {km} km săptămâna asta
+650|Condu {km} km într-o singură cursă
+651|Condu {km} km în modul Contrasens
+652|{count, plural, one {Fă # manevră la limită sau la milimetru} few {Fă # manevre la limită sau la milimetru} other {Fă # de manevre la limită sau la milimetru}}
+653|{count, plural, one {Treci o dată la milimetru} few {Treci de # ori la milimetru} other {Treci de # de ori la milimetru}}
+654|{count, plural, one {Treci de # ieșire} few {Treci de # ieșiri} other {Treci de # de ieșiri}}
+655|{count, plural, one {Atinge o dată multiplicatorul ×5} few {Atinge de # ori multiplicatorul ×5} other {Atinge de # de ori multiplicatorul ×5}}
+656|{count, plural, one {Fă # cursă de cel puțin {km} km} few {Fă # curse de cel puțin {km} km} other {Fă # de curse de cel puțin {km} km}}
+657|Obiectiv
+658|Recompense restante adăugate
+659|{coins, plural, one {Terminate, dar nerevendicate ({days}): {tasks}. # monedă a fost deja adăugată.} few {Terminate, dar nerevendicate ({days}): {tasks}. Cele # monede au fost deja adăugate.} other {Terminate, dar nerevendicate ({days}): {tasks}. Cele # de monede au fost deja adăugate.}}
+660|{task} (+{coins})
+661|La obiective
+662|{count, plural, one {monedă} few {monede} other {de monede}}
+663|{count, plural, one {+ # nitro} few {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# monedă} few {+# monede} other {+# de monede}}
+665|{coins, plural, one {+# monedă · +{nitro} nitro} few {+# monede · +{nitro} nitro} other {+# de monede · +{nitro} nitro}}
+666|Zi nouă – listă actualizată
+667|Recompensă zilnică
+668|7 zile
+669|Zilele {from}–{to}
+670|Revendică ziua {n}
+671|Revendicat azi
+672|Mâine
+673|Mâine continuăm
+674|{count, plural, one {Următoarea în # h} few {Următoarea în # h} other {Următoarea în # h}}
+675|Urmează imediat
+676|Înapoi la obiective
+677|Seria ta
+678|{count, plural, one {# zi} few {# zile} other {# de zile}}
+679|{count, plural, one {Serie de # zi} few {Serie de # zile} other {Serie de # de zile}}
+680|Începe-ți seria
+681|Revendică zilnic și păstrează-ți seria.
+682|+{percent}% la monedele tale
+683|Bonus de serie +{percent}%
+684|Dacă ratezi o zi, seria o ia de la capăt.
+685|Următorul punct forte
+686|{coins, plural, one {# monedă + {nitro} nitro} few {# monede + {nitro} nitro} other {# de monede + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Ziua {n}, revendicat
+689|Ziua {n}, azi
+690|ZIUA {n}
+691|ASIGURAT
+692|Ziua {n} din 7
+693|O poți revendica din „Obiective” până la miezul nopții.
+694|Soldul tău a fost actualizat.
+695|Recompensă primită
+696|Revendică acum
+697|La limită
+698|La milimetru
+699|Schimb dublu de bandă
+700|Slalom
+701|Printre mașini
+702|Coloană
+703|Camioane depășite
+704|În ultima clipă
+705|Siaj
+706|Depășire pe dreapta
+707|Lucrări trecute cu bine
+708|Culoar de urgență format
+709|Treaz la volan
+710|Ieșire
+711|Ieșire cu adrenalină
+712|Maestru al comboului
+713|Șofer agresiv evitat
+714|Ai scăpat de poliție
+715|Poliție accidentată
+716|Poliție păcălită
+717|Prins de radar
+718|Control recăpătat
+719|{action} {count}×
+720|Nitro
+721|Poliție
+722|Boost
+723|Configurare
+724|Pasul {step} din {total}
+725|Profil
+726|Număr
+727|Card de pilot
+728|BUN VENIT ÎN<br><span>HIGHWAY OVERDOSE</span>
+729|Creează-ți profilul de pilot. Durează mai puțin de un minut.
+730|Nume de pilot
+731|3–16 caractere
+732|Mașina ta
+733|Prima ta mașină
+734|Te așteaptă deja în garaj
+735|NUMĂRUL TĂU
+736|Primul este gratuit. Modificările ulterioare costă monede.
+737|Numerele tale de înmatriculare de până acum. Care devine cel personal?
+738|Profil
+739|Profil, {cars}
+740|Fiecare număr de înmatriculare există o singură dată.
+741|CARDUL TĂU DE PILOT
+742|Totul e corect? Îl poți modifica mai târziu în profil.
+743|Modifică
+744|La drum
+745|BUN VENIT, {name}
+746|CĂLĂTORIA TA ÎNCEPE ACUM.
+747|Sari peste
+748|Cardul tău de pilot
+749|DRIVER CARD
+750|DRIVER ID
+751|Pilot
+752|Numărul tău de înmatriculare
+753|<i>MEMBRU DIN</i>{date}
+754|<i>DISTANȚĂ PARCURSĂ</i>{n} KM
+755|Poză de profil
+756|Alege poza de profil
+757|Alege o poză din galerie
+758|Pozele tale rămân private pe acest dispozitiv.
+759|Folosește inițialele
+760|Decupează poza
+761|Zoom
+762|Aplică
+763|Acesta nu este un fișier imagine.
+764|Poza este prea mare (maximum 25 MB).
+765|Poza este prea mică.
+766|Acest browser nu poate deschide HEIC. Alege o poză JPG.
+767|Poza nu a putut fi citită.
+768|Cască de curse neagră
+769|Cască de curse albă
+770|Cască de curse roșie
+771|Cască de curse aurie
+772|Pilot de curse
+773|Turbosuflantă
+774|Turometru
+775|Mașină sport, din față
+776|Mașină sport, din spate
+777|Steag în carouri
+778|Autostradă noaptea
+779|Numele conține caractere de control invizibile.
+780|Introdu un nume de jucător.

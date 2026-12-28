@@ -2,19 +2,9 @@
 // Alle drei Abholwege nutzen claimDaily / claimMission aus missions.js und denselben Spielstand.
 // Vor jeder Buchung wird das Datum erneut geprüft: hat der Tag gewechselt, wird zuerst die Anzeige aktualisiert.
 
-import { refreshMissions, textOf, rewardOf, claimMission, dailyState, dailyReward, claimDaily, dayKey } from './missions.js?v=20261226051401';
+import { refreshMissions, textOf, rewardOf, claimMission, dailyState, dailyReward, claimDaily, dayKey, restText } from './missions.js?v=20261228050039';
 
-// Texte an einer Stelle (zum Übersetzen)
-const T = {
-  tasks: 'Aufgaben', daily: 'Tagesbelohnung', today: 'Heute', week: 'Diese Woche', day: 'Tag', of7: 'von 7',
-  claim: 'Abholen', claimNow: 'Jetzt abholen', later: 'Später', claimed: 'Abgeholt', tomorrowGo: 'Morgen geht’s weiter',
-  days7: '7 Tage', yourStreak: 'Deine Serie', keep: 'Täglich abholen und die Serie halten.', boostOn: (b) => `+${b} % auf deine Münzen`,
-  dayN: (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'}`, inRow: (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'} in Serie`, startRow: 'Starte deine Serie', bonus: (b) => `Serienbonus +${b} %`,
-  until: 'Bis Mitternacht unter „Aufgaben“ abholbar.', secured: 'Gesichert', got: 'Belohnung erhalten', updated: 'Dein Guthaben wurde aktualisiert.',
-  range: (a, b) => `Tag ${a} bis ${b}`, claimDay: (n) => `Tag ${n} abholen`, gotToday: 'Heute abgeholt', tomorrow: 'Morgen', peak: 'Nächster Höhepunkt', missed: 'Verpasst du einen Tag, beginnt die Serie von vorn.',
-  rules: 'Zählt in Klassisch, Geisterfahrer und 1v1, nicht im Zeitrennen und gegen Rivalen.', coins: 'Münzen', nitro: 'Nitro', left: (h) => (h >= 48 ? `Noch ${Math.floor(h / 24)} Tage` : h >= 1 ? `Noch ${h} Std.` : 'Endet bald'),
-  nextIn: (h) => (h >= 1 ? `Morgen in ${h} Std.` : 'Gleich geht’s weiter'), back: 'Zurück zu Aufgaben', dot: 'Aufgaben, Belohnung verfügbar', newDay: 'Neuer Tag – Anzeige aktualisiert',
-};
+import { t, th, esc, zahl, dez, plus } from './i18n.js?v=20261228050039';
 
 const PATHS = {
   check: 'm5 12 4 4L19 6', arr: 'm9 5 7 7-7 7', double: 'm4 6 6 6-6 6m9-12 6 6-6 6',
@@ -28,8 +18,8 @@ const PATHS = {
 const I = (k) => `<svg class="ai ${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[k]}"/></svg>`;
 // Symbole aus den vorhandenen Atlanten (wie im Shop): 0 Münzstapel, 6 Münze, 7 Nitro
 const art = (k) => `<i aria-hidden="true" class="sha${k >= 6 ? ' it' : ''}" style="--x:${(k % 3) * 50}%;--y:${k % 6 >= 3 ? 100 : 0}%"></i>`;
-const num = (n) => Math.round(n).toLocaleString('de-DE');
-const km1 = (m) => (m / 1000).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const left = (kind) => esc(restText(hoursLeft(kind)));
+const nextIn = (h) => (h >= 1 ? th('tasks.daily.nextInHours', { count: h }) : th('tasks.daily.nextSoon'));
 function hoursLeft(kind) {
   const now = new Date(), end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   if (kind === 'week') end.setDate(end.getDate() + ((8 - end.getDay()) % 7));
@@ -55,54 +45,54 @@ export function createAufgaben(ctx) {
 
   function pay(day, words = false) {
     const r = dailyReward(day);
-    return `<span class="aqpay"><span class="aqamt" aria-label="${num(r.coins)} ${T.coins}">${art(6)}+${num(r.coins)}${words ? ` <small>${T.coins}</small>` : ''}</span>${r.nitro ? `<span class="aqamt nit" aria-label="${r.nitro} ${T.nitro}">${art(7)}+${r.nitro}${words ? ` <small>${T.nitro}</small>` : ''}</span>` : ''}</span>`;
+    return `<span class="aqpay"><span class="aqamt" aria-label="${th('common.amount.coins', { count: r.coins })}">${art(6)}${plus(r.coins)}${words ? ` <small>${th('tasks.reward.coinsUnit', { count: r.coins })}</small>` : ''}</span>${r.nitro ? `<span class="aqamt nit" aria-label="${th('common.amount.nitro', { count: r.nitro })}">${art(7)}${plus(r.nitro)}${words ? ` <small>${th('common.currency.nitro')}</small>` : ''}</span>` : ''}</span>`;
   }
   const goldBtn = (attr, html) => `<button type="button" class="aqgold" ${attr}>${html}</button>`;
 
   // ---------- Aufgabenliste ----------
-  function mission(kind, t, i) {
-    const j = kind === 'weekly' ? 3 : (MOTIF[t.id] ?? 0);
-    const isKm = t.id === 'meters';
-    const prog = Math.min(t.prog, t.goal);
-    const ratio = isKm ? `${km1(prog)} / ${km1(t.goal)} km` : `${num(prog)} / ${num(t.goal)}`;
-    const title = textOf(kind, t), coins = rewardOf(kind, t).coins;
-    return `<li class="aqjob j${j}${t.done ? ' done' : ''}${t.claimed ? ' paid' : ''}"><div class="aqmotif"><i></i></div><div class="aqcontent"><div class="aqgoal">${title}</div>
-      <div class="aqbar" role="progressbar" aria-label="${title}" aria-valuenow="${Math.round(prog)}" aria-valuemin="0" aria-valuemax="${t.goal}"><b style="width:${Math.min(100, (prog / t.goal) * 100)}%"></b></div>
-      <div class="aqrow"><span class="aqratio">${t.claimed ? `${I('check')} ${T.claimed}` : ratio}</span><span class="aqreward" aria-label="${num(coins)} ${T.coins}">${art(6)}+${num(coins)}</span></div></div>
-      ${t.done && !t.claimed ? goldBtn(`data-mission="${kind}:${i}"`, T.claim) : ''}</li>`;
+  function mission(kind, m, i) {
+    const j = kind === 'weekly' ? 3 : (MOTIF[m.id] ?? 0);
+    const isKm = m.id === 'meters';
+    const prog = Math.min(m.prog, m.goal);
+    const ratio = isKm ? th('tasks.progress.km', { done: () => dez(prog / 1000), goal: () => dez(m.goal / 1000) }) : th('tasks.progress.count', { done: Math.round(prog), goal: Math.round(m.goal) });
+    const title = esc(textOf(kind, m)), coins = rewardOf(kind, m).coins;
+    return `<li class="aqjob j${j}${m.done ? ' done' : ''}${m.claimed ? ' paid' : ''}"><div class="aqmotif"><i></i></div><div class="aqcontent"><div class="aqgoal">${title}</div>
+      <div class="aqbar" role="progressbar" aria-label="${title}" aria-valuenow="${Math.round(prog)}" aria-valuemin="0" aria-valuemax="${m.goal}"><b style="width:${Math.min(100, (prog / m.goal) * 100)}%"></b></div>
+      <div class="aqrow"><span class="aqratio">${m.claimed ? `${I('check')} ${th('tasks.claimed')}` : ratio}</span><span class="aqreward" aria-label="${th('common.amount.coins', { count: coins })}">${art(6)}${plus(coins)}</span></div></div>
+      ${m.done && !m.claimed ? goldBtn(`data-mission="${kind}:${i}"`, th('tasks.claim')) : ''}</li>`;
   }
   function summary() {
     const { st, day } = view();
-    return `<div class="aqpromo${st.claimed ? ' received' : ''}"><div class="aqshine"></div><div class="aqeyebrow">${I('gift')}${T.daily}</div>
-      <div class="aqtoday">${T.day} ${day}${st.claimed ? ` <span>${I('check')} ${T.claimed}</span>` : ''}</div>${pay(day)}
-      <div class="aqactions">${st.claimed ? `<span class="aqtomorrow">${I('clock')} ${T.tomorrowGo}</span>` : goldBtn('data-claim', T.claim)}<button type="button" class="aqall" data-week>${I('cal')}${T.days7} ${I('arr')}</button></div></div>`;
+    return `<div class="aqpromo${st.claimed ? ' received' : ''}"><div class="aqshine"></div><div class="aqeyebrow">${I('gift')}${th('tasks.daily.title')}</div>
+      <div class="aqtoday">${th('tasks.day', { n: day })}${st.claimed ? ` <span>${I('check')} ${th('tasks.claimed')}</span>` : ''}</div>${pay(day)}
+      <div class="aqactions">${st.claimed ? `<span class="aqtomorrow">${I('clock')} ${th('tasks.daily.tomorrowContinues')}</span>` : goldBtn('data-claim', th('tasks.claim'))}<button type="button" class="aqall" data-week>${I('cal')}${th('tasks.daily.overview')} ${I('arr')}</button></div></div>`;
   }
   function tasksBody() {
     refreshMissions(save);
     renderedDay = dayKey();
     const m = save.missions;
     return `<div class="aq"><div class="aqpane"><div class="aqquests">${summary()}
-      <div class="aqsec"><h3>${T.today}</h3>${time(T.left(hoursLeft('day')))}</div><ol>${m.daily.map((t, i) => mission('daily', t, i)).join('')}</ol>
-      <div class="aqsec"><h3>${T.week}</h3>${time(T.left(hoursLeft('week')))}</div><ol>${m.weekly.map((t, i) => mission('weekly', t, i)).join('')}</ol>
-      <p class="aqrules">${I('info')}${T.rules}</p></div></div><div class="aqtoast" role="status" hidden></div></div>`;
+      <div class="aqsec"><h3>${th('tasks.today')}</h3>${time(left('day'))}</div><ol>${m.daily.map((x, i) => mission('daily', x, i)).join('')}</ol>
+      <div class="aqsec"><h3>${th('tasks.thisWeek')}</h3>${time(left('week'))}</div><ol>${m.weekly.map((x, i) => mission('weekly', x, i)).join('')}</ol>
+      <p class="aqrules">${I('info')}${th('tasks.rules')}</p></div></div><div class="aqtoast" role="status" hidden></div></div>`;
   }
 
   // ---------- 7-Tage-Übersicht ----------
   function tile(d, i, st) {
     const done = d <= st.streak, today = d === st.next && !done, r = dailyReward(d);
-    const cap = `<div class="aqcap"><b>${T.day} ${d}</b>${done ? `<i aria-label="${T.claimed}">${I('check')}</i>` : today ? `<strong>${T.today}</strong>` : I('lock')}</div>`;
+    const cap = `<div class="aqcap"><b>${th('tasks.day', { n: d })}</b>${done ? `<i aria-label="${th('tasks.claimed')}">${I('check')}</i>` : today ? `<strong>${th('tasks.tile.today')}</strong>` : I('lock')}</div>`;
     if (i === 6) return `<li class="aqtile final${done ? ' paid' : today ? ' active' : ''}"${today ? ' aria-current="date"' : ''}>${cap}<div class="aqfinalpay">${pay(d, true)}</div></li>`;
-    return `<li class="aqtile${done ? ' paid' : today ? ' active' : ''}"${today ? ' aria-current="date"' : ''}>${cap}<div class="aqprize">${art(i < 2 ? 6 : 0)}${r.nitro ? art(7) : ''}</div><div class="aqvalue">${num(r.coins)}${r.nitro ? `<span> + ${r.nitro} ${T.nitro}</span>` : ''}</div></li>`;
+    return `<li class="aqtile${done ? ' paid' : today ? ' active' : ''}"${today ? ' aria-current="date"' : ''}>${cap}<div class="aqprize">${art(i < 2 ? 6 : 0)}${r.nitro ? art(7) : ''}</div><div class="aqvalue">${zahl(r.coins)}${r.nitro ? `<span> ${th('tasks.reward.andNitro', { count: r.nitro })}</span>` : ''}</div></li>`;
   }
   function calendarBody() {
     renderedDay = dayKey();
     const { st, day, r } = view(), f = first(day);
     let tiles = '';
     for (let i = 0; i < 7; i++) tiles += tile(f + i, i, st);
-    return `<div class="aq"><div class="aqpane"><div class="aqdaily"><div class="aqintro"><span class="aqeyebrow">${I('fire')}${T.yourStreak}</span><div class="aqtoday">${T.dayN(st.streak)}</div><p>${r.bonus ? T.boostOn(r.bonus) : T.keep}</p></div>
-      <div class="aqsec"><h3>${T.range(f, f + 6)}</h3>${time(st.claimed ? T.nextIn(hoursLeft('day')) : T.left(hoursLeft('day')))}</div><ol class="aqtiles">${tiles}</ol>${peakHTML(day)}
-      <div class="aqfoot">${st.claimed ? `<div class="aqgot">${I('check')}${T.gotToday}</div><div class="aqnext">${T.tomorrow} ${pay(day + 1)}</div>`
-        : `${goldBtn('data-claim', `${T.claimDay(day)} ${I('double')}`)}<p>${T.missed}</p>`}</div></div></div><div class="aqtoast" role="status" hidden></div></div>`;
+    return `<div class="aq"><div class="aqpane"><div class="aqdaily"><div class="aqintro"><span class="aqeyebrow">${I('fire')}${th('tasks.streak.title')}</span><div class="aqtoday">${th('tasks.streak.days', { count: st.streak })}</div><p>${r.bonus ? th('tasks.streak.boostActive', { percent: r.bonus }) : th('tasks.streak.keep')}</p></div>
+      <div class="aqsec"><h3>${th('tasks.daily.range', { from: f, to: f + 6 })}</h3>${time(st.claimed ? nextIn(hoursLeft('day')) : left('day'))}</div><ol class="aqtiles">${tiles}</ol>${peakHTML(day)}
+      <div class="aqfoot">${st.claimed ? `<div class="aqgot">${I('check')}${th('tasks.daily.claimedToday')}</div><div class="aqnext">${th('tasks.daily.tomorrow')} ${pay(day + 1)}</div>`
+        : `${goldBtn('data-claim', `${th('tasks.daily.claimDay', { n: day })} ${I('double')}`)}<p>${th('tasks.streak.missWarning')}</p>`}</div></div></div><div class="aqtoast" role="status" hidden></div></div>`;
   }
 
   // ---------- Buchung (gemeinsam) ----------
@@ -124,7 +114,7 @@ export function createAufgaben(ctx) {
     n.innerHTML = html; n.hidden = false;
     clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 2100);
   }
-  const gotText = (r) => `${I('check')} +${num(r.coins)} ${T.coins}${r.nitro ? ` · +${r.nitro} ${T.nitro}` : ''}`;
+  const gotText = (r) => `${I('check')} ${r.nitro ? th('tasks.toast.coinsNitro', { coins: r.coins, nitro: r.nitro }) : th('tasks.toast.coins', { count: r.coins })}`;
 
   function bindCommon(body, name) {
     const root = body.querySelector('.aq');
@@ -132,7 +122,7 @@ export function createAufgaben(ctx) {
       const r = bookDaily();
       ctx.reopen(name);
       const nr = ctx.body().querySelector('.aq');
-      if (r === 'stale') toast(nr, T.newDay);
+      if (r === 'stale') toast(nr, th('tasks.toast.newDay'));
       else if (r) toast(nr, gotText(r));
     }));
     return root;
@@ -142,21 +132,21 @@ export function createAufgaben(ctx) {
     body.querySelectorAll('[data-mission]').forEach((b) => b.addEventListener('click', () => {
       if (busy) return;
       const [kind, i] = b.dataset.mission.split(':');
-      if (dayKey() !== renderedDay) { ctx.reopen('aufgaben'); toast(ctx.body().querySelector('.aq'), T.newDay); return; }
+      if (dayKey() !== renderedDay) { ctx.reopen('aufgaben'); toast(ctx.body().querySelector('.aq'), th('tasks.toast.newDay')); return; }
       busy = true;
       let r = null;
       try { r = claimMission(save, kind, Number(i)); } finally { busy = false; }
       if (!r) return;
       sound.play('coins'); vib(); ctx.refresh();
       ctx.reopen('aufgaben');
-      toast(ctx.body().querySelector('.aq'), `${I('check')} +${num(r.coins)} ${T.coins}`);
+      toast(ctx.body().querySelector('.aq'), `${I('check')} ${th('tasks.toast.coins', { count: r.coins })}`);
     }));
     const wk = body.querySelector('[data-week]');
     if (wk) wk.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); aufScroll = ctx.grabScroll(); ctx.open('tagesbelohnung'); });
   }
   function calendarBind(body) {
     bindCommon(body, 'tagesbelohnung');
-    ctx.setBack(T.back, () => {
+    ctx.setBack(t('tasks.daily.backToTasks'), () => {
       sound.play('tap', { gain: 0.35 });
       const sc = aufScroll; aufScroll = null;
       ctx.open('aufgaben', { back: true });
@@ -172,7 +162,9 @@ export function createAufgaben(ctx) {
   }
   function peakHTML(day) {
     const h = peak(day);
-    return h ? `<div class="aqpeak"><small>${T.peak}</small><b>${T.day} ${h.d}</b><span>${num(h.r.coins)} ${T.coins}${h.r.nitro ? ` + ${h.r.nitro} ${T.nitro}` : ''}${h.r.bonus > dailyReward(day).bonus ? ` · ${T.bonus(h.r.bonus)}` : ''}</span></div>` : '';
+    if (!h) return '';
+    const lohn = () => (h.r.nitro ? t('tasks.peak.coinsNitro', { coins: h.r.coins, nitro: h.r.nitro }) : t('common.amount.coins', { count: h.r.coins }));
+    return `<div class="aqpeak"><small>${th('tasks.peak.title')}</small><b>${th('tasks.day', { n: h.d })}</b><span>${h.r.bonus > dailyReward(day).bonus ? th('tasks.peak.withBonus', { reward: lohn, bonus: () => t('tasks.streak.bonus', { percent: h.r.bonus }) }) : esc(lohn())}</span></div>`;
   }
 
   // ---------- Meldung am Tagesanfang ----------
@@ -182,16 +174,16 @@ export function createAufgaben(ctx) {
     let steps = '';
     for (let d = f; d < f + 7; d++) {
       const prev = d <= streak, now = d === day;
-      steps += `<li class="${prev ? 'prev' : now ? 'now' : ''}" aria-label="${T.day} ${d}${prev ? `, ${T.claimed}` : now ? `, ${T.today}` : ''}"><span>${prev ? I('check') : d}</span></li>`;
+      steps += `<li class="${prev ? 'prev' : now ? 'now' : ''}" aria-label="${prev ? th('tasks.step.claimed', { n: d }) : now ? th('tasks.step.today', { n: d }) : th('tasks.day', { n: d })}"><span>${prev ? I('check') : d}</span></li>`;
     }
-    const head = r.bonus ? T.bonus(r.bonus) : streak === 0 ? T.startRow : T.inRow(streak);
+    const head = r.bonus ? th('tasks.streak.bonus', { percent: r.bonus }) : streak === 0 ? th('tasks.streak.start') : th('tasks.streak.daysInRow', { count: streak });
     return `<div class="dpop" role="dialog" aria-modal="true" aria-labelledby="dp-title" tabindex="-1"><div class="dpbody">
-      <div class="dpkicker"><i></i>${I(got ? 'check' : 'gift')}${got ? T.claimed : T.daily}<i></i></div>
-      <h2 id="dp-title">${got ? T.secured.toUpperCase() : `${T.day.toUpperCase()} ${day}`}<em>.</em></h2>
+      <div class="dpkicker"><i></i>${I(got ? 'check' : 'gift')}${got ? th('tasks.claimed') : th('tasks.daily.title')}<i></i></div>
+      <h2 id="dp-title">${got ? th('tasks.popup.secured') : th('tasks.popup.day', { n: day })}<em>.</em></h2>
       <div class="dpcase"><div class="aqshine"></div></div>${pay(day, true)}
-      <div class="dpseq"><div class="dprow"><b>${I('fire')}${head}</b><small>${T.day} ${((day - 1) % 7) + 1} ${T.of7}</small></div><ol class="dpsteps">${steps}</ol></div>${peakHTML(day)}
-      <p>${got ? T.updated : T.until}</p></div>
-      <div class="dpactions">${got ? `<div class="aqgot">${I('check')}${T.got}</div>` : `${goldBtn('data-claim', `${T.claimNow} ${I('double')}`)}<button type="button" class="dplater" data-later>${T.later}</button>`}</div></div>`;
+      <div class="dpseq"><div class="dprow"><b>${I('fire')}${head}</b><small>${th('tasks.popup.dayOfSeven', { n: ((day - 1) % 7) + 1 })}</small></div><ol class="dpsteps">${steps}</ol></div>${peakHTML(day)}
+      <p>${got ? th('tasks.popup.balanceUpdated') : th('tasks.popup.claimUntilMidnight')}</p></div>
+      <div class="dpactions">${got ? `<div class="aqgot">${I('check')}${th('tasks.popup.received')}</div>` : `${goldBtn('data-claim', `${th('tasks.popup.claimNow')} ${I('double')}`)}<button type="button" class="dplater" data-later>${th('common.later')}</button>`}</div></div>`;
   }
   function ensurePop() {
     if (pop) return pop;
@@ -246,8 +238,9 @@ export function createAufgaben(ctx) {
   function maybeDaily() { return dayKey() !== shownDay && showDaily(); }
 
   return {
-    tasks: { title: T.tasks, body: tasksBody, bind: tasksBind },
-    calendar: { title: T.daily, body: calendarBody, bind: calendarBind },
-    showDaily, maybeDaily, get popOpen() { return popOpen(); }, dotLabel: T.dot,
+    // title als Getter: nach einem Sprachwechsel neu lesen, nicht mit { ...tasks } einfrieren
+    tasks: { get title() { return t('tasks.title'); }, body: tasksBody, bind: tasksBind },
+    calendar: { get title() { return t('tasks.daily.title'); }, body: calendarBody, bind: calendarBind },
+    showDaily, maybeDaily, get popOpen() { return popOpen(); }, get dotLabel() { return t('tasks.dotLabel'); },
   };
 }

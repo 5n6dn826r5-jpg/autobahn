@@ -1,0 +1,261 @@
+1561|Skapa först en förarprofil med namn. Premiumpasset hör till din profil. Inget har dragits.
+1562|Premiumpasset finns inte i butiken just nu.
+1563|Köpet kunde inte bekräftas än. Det kontrolleras igen nästa gång du startar spelet.
+1564|Det fungerade inte. Inget har dragits.
+1565|Växla diamanter
+1566|Webbutik
+1567|Appbutik
+1568|Boost
+1569|Ett förråd för alla bilar
+1570|Säsong {no}
+1571|Gratis
+1572|Gratis: {coins, plural, one {# mynt} other {# mynt}} + {nitro} nitro
+1573|Se video · {left}× kvar i dag
+1574|Slut för i dag – tillbaka i morgon
+1575|Dubbel Battle Pass-XP
+1576|Aktiv för din nästa körning
+1577|För nästa körning · {left}× kvar i dag
+1578|Dagligt lyckohjul
+1579|Vinn mynt, nitro eller XP-boost
+1580|Redan snurrat i dag – igen i morgon
+1581|Du fick +{coins, plural, one {# mynt} other {# mynt}} och {nitro} nitro.
+1582|Dubbel Battle Pass-XP är aktiv för din nästa körning.
+1583|Videon spelas …
+1584|Ingen video tillgänglig eller så avbröts den – ingen belöning. Försök igen om en stund.
+1585|Ingen video tillgänglig eller så avbröts den. Försök igen om en stund.
+1586|Lyckohjul
+1587|Snurra 1× om dagen – efter en kort video.
+1588|Redan snurrat i dag – igen i morgon.
+1589|Snurra · Video
+1590|Hjulet snurrar …
+1591|Du vann: <b>{prize}</b>
+1592|Du vann: <b>{prize}</b> – aktivera i Battle Pass under Boostar.
+1593|XP-boost (3 körningar)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Växla till mynt
+1597|Det finns inga växlingserbjudanden just nu.
+1598|Välj växling
+1599|{coins, plural, one {# mynt} other {# mynt}} för {diamonds, plural, one {# diamant} other {# diamanter}}
+1600|{coins, plural, one {# mynt} other {# mynt}} för {diamonds, plural, one {# diamant} other {# diamanter}} – för få diamanter
+1601|{percent} % fler mynt per diamant
+1602|Du betalar med diamanter från ditt saldo – inga riktiga pengar, går inte att växla tillbaka.
+1603|Betalas från ditt saldo. Går inte att växla tillbaka.
+1604|Växla {count, plural, one {# diamant} other {# diamanter}}
+1605|{count, plural, one {# mynt har satts in.} other {# mynt har satts in.}}
+1606|Du får
+1607|Kostnad
+1608|Ditt saldo
+1609|Diamanter efteråt
+1610|Mynt efteråt
+1611|Säsong
+1612|<b>Du saknar {count, plural, one {#{open} diamant{close}} other {#{open} diamanter{close}}}.</b>
+1613|Till diamantpaketen
+1614|Genomförs …
+1615|Ny förhandsvisning krävs
+1616|Använd {count, plural, one {# diamant} other {# diamanter}}
+1617|Det finns inga diamantpaket just nu.
+1618|Paket
+1619|Diamantpaketet {name}, {count, plural, one {# diamant} other {# diamanter}}, {price} – {status}
+1620|Pris ej tillgängligt
+1621|Inte tillgängligt än
+1622|Ej tillgängligt
+1623|Köp i webbutiken
+1624|Köp
+1625|Laddar pris …
+1626|Paketet {name}
+1627|Paketet {name} · {unit} per 100
+1628|Paketet {name} · bästa styckpris
+1629|Paketet {name} · {unit} per 100 · bästa styckpris
+1630|Köp med riktiga pengar i webbutiken på highwayoverdose.com. Därefter visas diamanterna automatiskt i spelet.
+1631|Köp med riktiga pengar via din appbutik. Priset som visas där gäller.
+1632|Diamanter förfaller inte, inte ens vid säsongsbyte. Ingen utbetalning, ingen växling tillbaka, ingen handel mellan spelare.
+1633|Diamantpaket
+1634|Förare
+1635|Gäst
+1636|Totalpris
+1637|Köp med riktiga pengar
+1638|Köp med riktiga pengar · {price}
+1639|Köpet görs i webbutiken. Logga in där med samma spelkonto.
+1640|Appbutiken visar det slutliga priset och ber dig bekräfta.
+1641|Öppna webbutiken
+1642|Vidare till appbutiken
+1643|Webbutiken har öppnats. Efter köpet visas diamanterna här.
+1644|{count, plural, one {# diamant har satts in.} other {# diamanter har satts in.}}
+1645|Testläge
+1646|Inga riktiga pengar dras.
+1647|Hoppa över nivåer
+1648|Med diamanter · från {n}
+1649|Ingen säsong pågår just nu. Nivåer kan inte köpas.
+1650|Du har nått den sista nivån.
+1651|Till sista nivån
+1652|{count, plural, one {# nivå} other {# nivåer}}
+1653|Nivå {from} till {to}
+1654|Nivå {from} till {to} · {percent} % billigare per nivå
+1655|Du är på nivå {level} av {tiers}. Nivåer låser upp belöningarna, som du sedan hämtar som vanligt. Premiumbelöningar finns bara med Premiumpasset – ett nivåköp låser inte upp det.
+1656|De här belöningarna kan du sedan hämta:
+1657|De här belöningarna kan du sedan hämta (Premium bara med Premiumpass):
+1658|Nivå
+1659|Gratis
+1660|Premium
+1661|Nuvarande nivå
+1662|Målnivå
+1663|Dina framsteg inom nivån finns kvar. Förarnivån och topplistan ändras inte.
+1664|Nivå {level} nådd. Hämta dina belöningar i Battle Pass.
+1665|Premiumpass
+1666|Redan upplåst
+1667|Den här säsongen
+1668|Lås upp Premium
+1669|Låser upp säsongens premiumrad, även för nivåer du redan har nått. Gäller bara den pågående säsongen.
+1670|Premiumpasset är upplåst. Hämta dina premiumbelöningar i Battle Pass.
+1671|Bannern ”{name}”
+1672|Banner
+1673|Ramen ”{name}”
+1674|Ram
+1675|Belöning
+1676|{coins, plural, one {# mynt har hämtats från butiken.} other {# mynt har hämtats från butiken.}}
+1677|{tiers, plural, one {# Battle Pass-nivå har hämtats från butiken.} other {# Battle Pass-nivåer har hämtats från butiken.}}
+1678|{coins, plural, one {# mynt} other {# mynt}} och {tiers, plural, one {# Battle Pass-nivå} other {# Battle Pass-nivåer}} har hämtats från butiken.
+1679|Välj flaskor
+1680|{count, plural, one {# flaska} other {# flaskor}}
+1681|+{count, plural, one {# flaska} other {# flaskor}}
+1682|{count, plural, one {# mynt} other {# mynt}} per styck
+1683|{count, plural, one {# flaska} other {# flaskor}} nitro för {price, plural, one {# mynt} other {# mynt}}, {each, plural, one {# mynt} other {# mynt}} per styck
+1684|{percent} % billigare
+1685|Dubbla poäng
+1686|{n}× poäng
+1687|Så länge nitron är aktiv räknas dina poäng dubbelt. Flaskorna gäller för alla dina bilar.
+1688|Så länge nitron är aktiv räknas dina poäng ×{n}. Flaskorna gäller för alla dina bilar.
+1689|Köp nitro
+1690|Köp för {price}
+1691|+{count, plural, one {# nitroflaska} other {# nitroflaskor}}
+1692|Inte tillräckligt med plats
+1693|Ditt förråd rymmer högst {max} flaskor. Du har redan {have}. Hela paketet får inte plats – därför är köpet spärrat.
+1694|Ditt förråd rymmer högst {max} flaskor. Du har redan {have}, {free, plural, one {bara # till får plats} other {bara # till får plats}}. Hela paketet får inte plats – därför är köpet spärrat.
+1695|För få mynt
+1696|Kostnad: {cost, plural, one {# mynt} other {# mynt}}. Du saknar <b>{missing, plural, one {# mynt} other {# mynt}}</b>. Du kan växla diamanter till mynt – inget sker automatiskt.
+1697|Pris
+1698|Saldo
+1699|Efteråt
+1700|Du saknar
+1701|Köp
+1702|{action} · {price}
+1703|Köpet misslyckades
+1704|Dina mynt räcker inte längre. Inget har dragits.
+1705|Du äger redan det här. Inget har dragits.
+1706|Din sparfil kan inte sparas just nu. Inget har dragits.
+1707|Köpet är inte möjligt just nu. Inget har dragits.
+1708|Priset har ändrats. Inget har dragits. Kontrollera det nya beloppet.
+1709|Nya priser
+1710|Det finns en ny version av spelet med ändrade priser. Inget har dragits. Ladda om spelet.
+1711|Det finns nya priser. Ladda om spelet.
+1712|Ladda om
+1713|Mynt: {n}
+1714|Mynt: {n}. Växla till mynt
+1715|Diamanter: {n}
+1716|Diamanter: {n}. Köp diamanter
+1717|Nitroflaskor: {n}
+1718|Nitroflaskor: {n}. Köp nitro
+1719|ej tillgängligt
+1720|{n} mn
+1721|{n} md
+1722|Spelet laddas
+1723|Körtips · Dra åt vänster eller höger för att byta fil.
+1724|Körtips · Håll dig bakom en bil tills den blå mätaren är full och sväng sedan ut: slipstream.
+1725|Körtips · Vägarbeten skyltas {distance} i förväg. Byt till en öppen fil i god tid.
+1726|Körtips · I Tidslopp ger var och en av de fyra portarna 14 sekunder.
+1727|Körtips · Tajta omkörningar ger extrapoäng, kontakt kostar dig multiplikatorn.
+1728|Dra för att köra
+1729|Paus
+1730|Kör vidare
+1731|Avsluta körningen
+1732|Körningen räknas om du avslutar: du behåller poäng, kilometer och mynt.
+1733|Ljud
+1734|Motor
+1735|Musik
+1736|Vibration
+1737|Polis
+1738|Sladd
+1739|Tryck snabbt!
+1740|Kontrollen återtagen
+1741|Tuta
+1742|Använd nitro
+1743|Vägren
+1744|Krasch
+1745|Version {version}
+1746|Motor och avgassystem
+1747|Turbo och mekanik
+1748|Vind och väg
+1749|Nitro och superboost
+1750|Baktändningar
+1751|Trafik och omgivning
+1752|Meny och meddelanden
+1753|Rival
+1754|Introduktion
+1755|Menytur
+1757|Installation
+1758|Belöning
+1759|Leverans
+1760|Skapa förarprofil
+1763|Nytt upplåst
+1766|Ledningscentral
+1767|Meny
+1768|{time}
+1769|MÅL
+1770|PORT {gate}  +{bonus} S
+1771|Tid kvar
+1772|Nästa port
+1773|Mål
+1774|{n} M
+1775|{km} / {total} KM
+1776|Port {gate} / {total}
+1777|Port {gate}  +{bonus} s
+1778|Sektor {time}
+1779|{delta} mot bästa tid
+1780|{world} / Tidslopp
+1781|I mål
+1782|Tiden är ute
+1783|Krasch
+1784|Du gav upp
+1785|För länge på vägrenen
+1786|Ej i mål
+1787|{from} – {to} km
+1788|{from} – {to} km · Mål
+1789|Sektorer
+1790|Ny bästa tid · {delta}
+1791|Första bästa tid på den här banan
+1792|{delta} mot bästa tiden {time}
+1793|Bästa tid {time}
+1794|Ingen port nådd
+1795|Lånebil i originalskick · utan nitro, räddning och extrasaker
+1796|Kör igen
+1797|Skicka till vänner som spöke
+1798|{name} är i mål
+1799|Ditt spöke är i mål
+1800|jämsides med {name}
+1801|jämsides med din bästa tid
+1802|{delta} efter {name}
+1803|{delta} efter din bästa tid
+1804|{delta} före {name}
+1805|{delta} före din bästa tid
+1806|Annat inspelningsformat.
+1807|Hör till en annan bana eller regelversion.
+1808|Inspelningen är ofullständig.
+1809|Omöjlig tid.
+1810|Tiden stämmer inte med inspelningen.
+1811|Tiden stämmer inte med den rapporterade bästa tiden.
+1812|Mellantider saknas.
+1813|Inspelningen är inte rimlig.
+1814|Körningen slutar före målet.
+1815|Mellantiderna stämmer inte med klockan.
+1816|Mellantiderna stämmer inte med körningen.
+1817|Original
+1818|Motor
+1819|Mer acceleration och högre toppfart
+1820|Fjädring
+1821|Sänkt chassi, mindre krängning, stabilare filbyten
+1822|Väghållning
+1823|Direktare styrning, bättre grepp, snabbare filbyten
+1824|Nitro
+1825|Längre och starkare boost
+1826|0–100 km/h

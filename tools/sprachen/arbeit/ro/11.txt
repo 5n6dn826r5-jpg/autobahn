@@ -1,0 +1,78 @@
+2608|Mod de joc
+2609|Punctaj maxim
+2610|Depășește, evită și păstrează-ți seria.
+2611|Trafic din sens opus
+2612|Găsește spațiul liber în traficul din sens opus.
+2613|{distance} · {gates, plural, one {# poartă} few {# porți} other {# de porți}}
+2614|Ajunge la sosire până nu expiră timpul.
+2615|Live · 3 runde
+2616|Conduceți simultan, în același trafic.
+2617|Record {points}
+2618|Timp record {time}
+2619|Nitro, diamante, pachete
+2620|1v1, comparație, curse partajate
+2621|{count, plural, one {# insignă și titluri} few {# insigne și titluri} other {# de insigne și titluri}}
+2622|Banner, ramă, număr
+2623|Noutăți și cadouri
+2624|Grafică, sunet, comenzi, cont
+2625|Introdu codul cadou
+2626|Poșta pilotului
+2627|{count, plural, one {# necitit} few {# necitite} other {# necitite}}
+2628|Toate citite
+2629|Mesaje
+2630|Cadou
+2631|Cadou văzut
+2632|Adăugat deja pe {date}
+2633|Adăugat pe {date}
+2634|Văzut pe {date}
+2635|Vezi
+2636|Se deschide…
+2637|Cerere de prietenie
+2638|{name} vrea să fiți prieteni
+2639|La lista de prieteni
+2640|{name} ți-a trimis o cursă
+2641|{track} · {time}
+2642|Concurează
+2643|Notificare
+2644|Noutate
+2645|Alege-ți un nume în profilul de pilot, apoi vezi aici cererile de prietenie și cursele partajate.
+2646|Mesajele de la prieteni nu sunt încă activate pe server.
+2647|Mesajele de la prieteni nu pot fi accesate momentan.
+2648|Grafică
+2649|Sunet
+2650|Comenzi
+2651|Detalii grafice
+2652|Scăzut: mai puțin decor, fără umbre și reflexii, rezoluție mai mică
+2653|Automat
+2654|Ridicat
+2655|Scăzut
+2656|Reflexii
+2657|Vopsea, geamuri și carosabil ud
+2658|dezactivate la grafică scăzută
+2659|Reducerea mișcării
+2660|fără mișcări de cameră, pulsații de lumină și animații de numărare
+2661|urmează setarea sistemului
+2662|Cameră stabilizată
+2663|mai puțin tremur și mai puțină înclinare
+2664|Comenzi în timpul cursei
+2665|Partea pe care stau nitro și claxonul, vitezometrul e pe cealaltă
+2666|Mâna dreaptă
+2667|Mâna stângă
+2668|Ajutor
+2669|Reia tutorialul de condus
+2670|Reia turul meniului
+2671|{count, plural, one {# blocat} few {# blocați} other {# blocați}}
+2672|Confidențialitate
+2673|Profil public
+2674|Showroom vizibil
+2675|Afișează numărul
+2676|Afișează statisticile mașinii
+2677|Numărul tău de înmatriculare se transmite doar dacă „{option}” este activ. Altfel, ceilalți văd o plăcuță neutră.
+2678|Salvare nereușită
+2679|Dispozitivul tău nu mai are spațiu pentru progresul salvat. Ce câștigi de acum înainte se pierde după închidere. Eliberează spațiu de stocare.
+2680|Dispozitivul tău nu mai are spațiu pentru progresul salvat. Ce câștigi de acum înainte se pierde după închidere. Eliberează spațiu de stocare sau salvează-ți progresul cu un cont.
+2681|Distanță
+2682|{points} · {distance}
+2683|Cumpărare anulată
+2684|Soldul tău confirmat nu a ajuns pentru această cumpărare. Articolul a fost returnat, iar soldul tău este din nou corect.
+2685|Prețul s-a schimbat înainte ca această cumpărare să fie confirmată. Ai primit monedele înapoi. Reîncarcă jocul ca să vezi prețurile actuale.

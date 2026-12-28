@@ -1,0 +1,260 @@
+521|Felnik
+522|Sötétítés
+523|Neon
+524|Nincs
+525|Enyhe
+526|Közepes
+527|Limuzin
+528|Ki
+529|Alap
+530|Retró kettős kürt
+531|Gyári sziréna
+532|Olasz fanfár
+533|Hajókürt
+534|Kék
+535|Piros
+536|Zöld
+537|Sárga
+538|Narancs
+539|Ibolya
+540|Lila
+541|Fehér
+542|Fekete
+543|Ezüst
+544|Arany
+545|Bronz
+546|Króm
+547|Rózsaszín
+548|Cián
+549|Magenta
+550|Türkiz
+551|Babakék
+552|Petrolkék
+553|Autópályakék
+554|Sarki fehér
+555|Nardo szürke
+556|Neonkék
+557|Jégkék
+558|Méregzöld
+559|Aranysárga
+560|Neonpiros
+561|Electric Blue
+562|Lime Green
+563|Neonrózsaszín
+564|Tiszta fehér
+565|Meleg fehér
+566|Racing Red
+567|Nyelv választása
+568|Nyelv keresése
+569|Keresés törlése
+570|Az eszköz nyelve
+571|Jelenlegi
+572|Az eszközödhöz ajánlott
+573|Minden nyelv
+574|Nincs ilyen nyelv.
+575|Előnézet
+576|Még egy futam?
+577|Alkalmazás
+578|Ezt a nyelvet előbb le kell tölteni, de most nincs kapcsolat. A nyelv marad: {name}.
+579|Kapcsolat nélkül nem sikerült betölteni: {wanted}. Addig a játék nyelve: {name}.
+580|Nyelv megváltoztatva
+581|Visszavonás, előző nyelv: {name}
+582|Nyelv
+583|Nyelv módosítása
+584|Nyelv: {name}. Nyelv választása
+585|Angol
+586|Német
+587|Német (Svájc)
+588|Svájci német (Aargau)
+589|Francia
+590|Olasz
+591|Spanyol (Spanyolország)
+592|Spanyol (Latin-Amerika)
+593|Portugál (Brazília)
+594|Portugál (Portugália)
+595|Holland
+596|Lengyel
+597|Török
+598|Orosz
+599|Ukrán
+600|Arab
+601|Japán
+602|Koreai
+603|Kínai (egyszerűsített)
+604|Kínai (hagyományos)
+605|Indonéz
+606|Thai
+607|Vietnámi
+608|Hindi
+609|Maláj
+610|Svéd
+611|Dán
+612|Norvég
+613|Finn
+614|Cseh
+615|Román
+616|Görög
+617|Magyar
+618|Albán
+619|Horvát
+620|Szerb (latin betűs)
+621|Új mód: Időfutam
+622|5 km az óra ellen: {start} mp-cel indulsz, és a négy kapu mindegyike további {bonus} mp-et ad. Vezess egyedül, a legjobb időd ellen vagy egy barátod megosztott futama ellen.
+623|Öt pálya
+624|Az Autobahn mellett már az Alpesi hágón, a Tokyo Bay pályán, a Dűnegyűrűn és a Red Canyonban is vezethetsz.
+625|105 trófea
+626|21 sorozat, egyenként öt szinttel. Az V. szintért profilcím jár. Az eddigi futamaid is számítanak.
+627|Szélárnyék és útépítések
+628|Maradj {min}–{max} m-re egy autó mögött, amíg a kék jelző megtelik, aztán húzódj ki egy szabad sávba: rövid ideig akár {plus} km/h-val gyorsabb leszel. Az útépítést előre jelzik, ennyivel előtte: {distance}.
+629|Az időfutamhoz
+630|Pálya választása
+631|Trófeák megtekintése
+632|Feladatok
+633|Feladatok, átvehető jutalom
+634|Ma
+635|Ma
+636|Ezen a héten
+637|{n}. nap
+638|{n}. hét
+639|Átvétel
+640|Átvéve
+641|A Klasszikus, a Szembeforgalom és az 1v1 módban számít, az Időfutamban és a riválisok ellen nem.
+642|{count, plural, one {Még # nap} other {Még # nap}}
+643|{count, plural, one {Még # óra} other {Még # óra}}
+644|Hamarosan lejár
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Vezess összesen {km} km-t
+649|Vezess ezen a héten {km} km-t
+650|Vezess {km} km-t egyetlen futamban
+651|Vezess {km} km-t Szembeforgalom módban
+652|{count, plural, one {Előzz # alkalommal szorosan vagy hajszálnyira} other {Előzz # alkalommal szorosan vagy hajszálnyira}}
+653|{count, plural, one {Előzz # alkalommal hajszálnyira} other {Előzz # alkalommal hajszálnyira}}
+654|{count, plural, one {Haladj el # lehajtó mellett} other {Haladj el # lehajtó mellett}}
+655|{count, plural, one {Érd el # alkalommal az ×5 szorzót} other {Érd el # alkalommal az ×5 szorzót}}
+656|{count, plural, one {Teljesíts # futamot, legalább {km} km-rel} other {Teljesíts # futamot, egyenként legalább {km} km-rel}}
+657|Feladat
+658|Utólag jóváírt feladatjutalom
+659|{coins, plural, one {Kész, de nem vetted át ({days}): {tasks}. A jutalmat (# érme) már jóváírtuk.} other {Kész, de nem vetted át ({days}): {tasks}. A jutalmat (# érme) már jóváírtuk.}}
+660|{task} (+{coins})
+661|A feladatokhoz
+662|{count, plural, one {érme} other {érme}}
+663|{count, plural, one {+ # nitró} other {+ # nitró}}
+664|{count, plural, one {+# érme} other {+# érme}}
+665|{coins, plural, one {+# érme · +{nitro} nitró} other {+# érme · +{nitro} nitró}}
+666|Új nap – a lista frissült
+667|Napi jutalom
+668|7 nap
+669|{from}–{to}. nap
+670|{n}. nap átvétele
+671|Ma átvéve
+672|Holnap
+673|Holnap folytatódik
+674|{count, plural, one {Új: # óra múlva} other {Új: # óra múlva}}
+675|Mindjárt folytatódik
+676|Vissza a feladatokhoz
+677|Sorozatod
+678|{count, plural, one {# nap} other {# nap}}
+679|{count, plural, one {# napos sorozat} other {# napos sorozat}}
+680|Kezdj sorozatot
+681|Vedd át minden nap, hogy megmaradjon.
+682|+{percent}% az érméidre
+683|Sorozatbónusz +{percent}%
+684|Ha kihagysz egy napot, a sorozat elölről kezdődik.
+685|Következő nagy jutalom
+686|{coins, plural, one {# érme + {nitro} nitró} other {# érme + {nitro} nitró}}
+687|{reward} · {bonus}
+688|{n}. nap, átvéve
+689|{n}. nap, ma
+690|{n}. NAP
+691|MEGVAN
+692|{n}. nap a 7-ből
+693|Éjfélig átveheted a „Feladatok” menüben.
+694|Az egyenleged frissült.
+695|Jutalom átvéve
+696|Átveszem most
+697|Szoros előzés
+698|Hajszálnyi előzés
+699|Dupla sávváltás
+700|Szlalom
+701|Át a résen
+702|Kocsisor
+703|Kamionosok lehagyva
+704|Utolsó pillanat
+705|Szélárnyék
+706|Előzés jobbról
+707|Útépítés teljesítve
+708|Mentőfolyosó nyitva
+709|Ébren maradtál
+710|Lehajtó
+711|Lehajtó mámorban
+712|Kombómester
+713|Tolakodó kikerülve
+714|Rendőrök lerázva
+715|Rendőrautó összetörve
+716|Rendőrök kijátszva
+717|Bemért a traffipax
+718|Irányítás visszaszerezve
+719|{action} {count}×
+720|Nitró
+721|Rendőrség
+722|Boost
+723|Beállítás
+724|{step}. lépés, összesen {total}
+725|Profil
+726|Rendszám
+727|Sofőrkártya
+728|ÜDVÖZÖL A<br><span>HIGHWAY OVERDOSE</span>
+729|Hozd létre a sofőrprofilodat. Egy percig sem tart.
+730|Sofőrnév
+731|3–16 karakter
+732|Az autód
+733|Az első autód
+734|Már a garázsodban áll
+735|A RENDSZÁMOD
+736|Az első ingyenes. A későbbi módosítás érmébe kerül.
+737|Az eddigi rendszámaid – melyik legyen a személyes rendszámod?
+738|Profil
+739|Profil, {cars}
+740|Minden rendszám csak egyszer létezik.
+741|A SOFŐRKÁRTYÁD
+742|Minden stimmel? Később a profilodban módosíthatod.
+743|Módosítás
+744|Indulás
+745|ÜDV, {name}
+746|MOST KEZDŐDIK AZ UTAD.
+747|Kihagyás
+748|A sofőrkártyád
+749|DRIVER CARD
+750|DRIVER ID
+751|Sofőr
+752|A rendszámod
+753|<i>TAGSÁG KEZDETE</i>{date}
+754|<i>MEGTETT TÁV</i>{n} KM
+755|Profilkép
+756|Profilkép választása
+757|Kép választása a galériából
+758|A saját képeid privátak maradnak ezen az eszközön.
+759|Kezdőbetűk használata
+760|Képkivágás
+761|Nagyítás
+762|Alkalmazás
+763|Ez nem képfájl.
+764|A kép túl nagy (legfeljebb 25 MB lehet).
+765|A kép túl kicsi.
+766|Ez a böngésző nem tudja megnyitni a HEIC-képeket. Válassz JPG-t.
+767|A képet nem sikerült beolvasni.
+768|Fekete versenysisak
+769|Fehér versenysisak
+770|Piros versenysisak
+771|Arany versenysisak
+772|Autóversenyző
+773|Turbófeltöltő
+774|Fordulatszámmérő
+775|Sportautó elölről
+776|Sportautó hátulról
+777|Kockás zászló
+778|Autópálya éjszaka
+779|A név láthatatlan vezérlőkaraktereket tartalmaz.
+780|Írj be egy játékosnevet.

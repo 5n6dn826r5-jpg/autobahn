@@ -1,0 +1,78 @@
+2608|Spiltilstand
+2609|Højeste pointtal
+2610|Overhal, undvig, og hold din combo i gang.
+2611|Modkørende trafik
+2612|Find hullet i den modkørende trafik.
+2613|{distance} · {gates, plural, one {# port} other {# porte}}
+2614|Nå målet, før tiden løber ud.
+2615|Live · 3 runder
+2616|I kører samtidig i den samme trafik.
+2617|Rekord {points}
+2618|Bedste tid {time}
+2619|Nitro, diamanter, pakker
+2620|1v1, sammenligning, delte ture
+2621|{count, plural, one {# emblem og titler} other {# emblemer og titler}}
+2622|Banner, ramme, nummerplade
+2623|Nyheder og gaver
+2624|Grafik, lyd, styring, konto
+2625|Skriv gavekode
+2626|Kørerpost
+2627|{count, plural, one {# ulæst} other {# ulæste}}
+2628|Alt er læst
+2629|Beskeder
+2630|Gave
+2631|Gave set
+2632|Allerede sat ind den {date}
+2633|Sat ind den {date}
+2634|Set den {date}
+2635|Se
+2636|Åbner …
+2637|Venneanmodning
+2638|{name} vil gerne være venner med dig
+2639|Til vennelisten
+2640|{name} har sendt dig en tur
+2641|{track} · {time}
+2642|Kør mod den
+2643|Bemærk
+2644|Nyhed
+2645|Vælg et navn i din kørerprofil, så ser du venneanmodninger og delte ture her.
+2646|Beskeder fra venner er ikke sat op på serveren endnu.
+2647|Ingen forbindelse til beskeder fra venner lige nu.
+2648|Grafik
+2649|Lyd
+2650|Styring
+2651|Grafikdetaljer
+2652|Lav: færre detaljer langs vejen, ingen skygger og spejlinger, lavere opløsning
+2653|Automatisk
+2654|Høj
+2655|Lav
+2656|Spejlinger
+2657|Lak, glas og våd vej
+2658|slået fra ved lav grafik
+2659|Reducer bevægelse
+2660|uden kamerabevægelser, lysglimt og tælleanimationer
+2661|følger systemindstillingen
+2662|Stabiliseret kamera
+2663|mindre rysten og hældning
+2664|Betjening under kørslen
+2665|Side for nitro og horn, speedometer i modsatte side
+2666|Højrehåndet
+2667|Venstrehåndet
+2668|Hjælp
+2669|Gentag køretutorial
+2670|Gentag menurundtur
+2671|{count, plural, one {# blokeret} other {# blokerede}}
+2672|Privatliv
+2673|Offentlig profil
+2674|Synligt showroom
+2675|Vis nummerplade
+2676|Vis bilstatistik
+2677|Din nummerplade bliver kun sendt, når ”{option}” er slået til. Ellers ser andre en neutral plade.
+2678|Kunne ikke gemme
+2679|Din enhed har ikke mere plads til dit gemte spil. Det, du tjener fra nu af, er væk, når du lukker spillet. Frigør lagerplads.
+2680|Din enhed har ikke mere plads til dit gemte spil. Det, du tjener fra nu af, er væk, når du lukker spillet. Frigør lagerplads, eller tag backup med en konto.
+2681|Distance
+2682|{points} · {distance}
+2683|Køb annulleret
+2684|Din bekræftede saldo rakte ikke til dette køb. Varen er returneret, og din saldo passer igen.
+2685|Prisen var ændret, før købet blev bekræftet. Du har fået mønterne tilbage. Genindlæs spillet for at se de aktuelle priser.

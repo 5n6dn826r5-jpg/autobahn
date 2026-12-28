@@ -1,0 +1,27 @@
+71|{count, plural, one {# prođen izlaz} few {# prođena izlaza} other {# prođenih izlaza}}
+91|{count, plural, one {vožnja u # različitom autu} few {vožnja u # različita auta} other {vožnja u # različitih auta}}
+553|Autocestna plava
+563|Neonsko ružičasta
+652|{count, plural, one {Prođi # put tijesno ili za dlaku} few {Prođi # puta tijesno ili za dlaku} other {Prođi # puta tijesno ili za dlaku}}
+772|Vozač utrka
+948|{count, plural, =1 {S ovim boostom sljedeća se vožnja ne računa za ljestvicu.} one {S ovim boostom sljedeća se # vožnja ne računa za ljestvicu.} few {S ovim boostom sljedeće # vožnje ne računaju se za ljestvicu.} other {S ovim boostom sljedećih # vožnji ne računa se za ljestvicu.}}
+961|Ostvari pristup Premium nagradama ove sezone. Otključavanje ne preskače razine.
+975|Battle Pass: +{xp} XP (od toga {bonus} uz Dvostruki XP)
+1307|Krotitelj brzinomjera
+1369|Nas je dvojica. Ti voziš solo.
+1370|Udvoje je bolje!
+1517|Budnost vraćena!
+1588|Kolo je danas već iskorišteno – sutra ponovno.
+1727|Savjet za vožnju · Tijesni prolazi donose dodatne bodove, a dodir prekida niz.
+1819|Bolje ubrzanje i veća krajnja brzina
+1919|Grafit satin
+2175|1v1 protiv prijatelja
+2180|Odaberi profilnu sliku
+2181|Ukloni profilnu sliku
+2288|Kao gostu igra ti se sprema samo na ovom uređaju. Ako se aplikacija izbriše, napredak nestaje.
+2306|Ako postoji račun s adresom <b>{email}</b>, poveznica je na putu. Pogledaj i u mapu s neželjenom poštom.
+2399|Prijeđeno: {done} / {goal} km · udaljenost dosegnuta
+2416|Serijsko stanje: bolje ubrzanje i veća krajnja brzina dostupni su od razine I.
+2541|Prijatelji
+2569|Ovaj tjedan još nitko nije vozio – prvo mjesto čeka!
+2570|Još nema unosa – prvo mjesto čeka!

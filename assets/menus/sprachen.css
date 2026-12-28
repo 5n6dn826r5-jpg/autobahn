@@ -1,0 +1,194 @@
+/* Sprachen: Schriften je Schriftsystem, Sprachauswahl, Hinweis beim ersten Start, Schreibrichtung.
+   Die Spielschrift Barlow kennt nur westeuropäische Buchstaben. Alle anderen Sprachen bekommen EINE vollständige Schrift des Geräts,
+   nie ein Gemisch einzelner Buchstaben. Ziffern bleiben überall in der Spielschrift (kleiner Ausschnitt, dieselbe Datei). */
+@font-face { font-family: 'HO Ziffern'; font-weight: 600; src: url(../../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0030-0039, U+002B, U+002C, U+002E, U+003A, U+00D7, U+2212, U+2019; }
+@font-face { font-family: 'HO Ziffern'; font-weight: 700; src: url(../../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0030-0039, U+002B, U+002C, U+002E, U+003A, U+00D7, U+2212, U+2019; }
+/* Lateinische Namen (Fahrer, Autos, Battle Pass) stehen auch neben arabischer, japanischer … Schrift in der Spielschrift */
+@font-face { font-family: 'HO Latein'; font-weight: 600; font-style: normal; src: url(../../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0020, U+0026, U+0041-005A, U+0061-007A, U+00C0-00FF; }
+@font-face { font-family: 'HO Latein'; font-weight: 600; font-style: italic; src: url(../../fonts/barlow-condensed-latin-600-italic.woff2) format('woff2'); font-display: swap; unicode-range: U+0020, U+0026, U+0041-005A, U+0061-007A, U+00C0-00FF; }
+@font-face { font-family: 'HO Latein'; font-weight: 700; font-style: normal; src: url(../../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0020, U+0026, U+0041-005A, U+0061-007A, U+00C0-00FF; }
+@font-face { font-family: 'HO Latein'; font-weight: 700; font-style: italic; src: url(../../fonts/barlow-condensed-latin-700-italic.woff2) format('woff2'); font-display: swap; unicode-range: U+0020, U+0026, U+0041-005A, U+0061-007A, U+00C0-00FF; }
+:root[data-schrift="latein-ext"], :root[data-schrift="kyrillisch"], :root[data-schrift="griechisch"] {
+  --fam-cond: 'HO Ziffern', 'Roboto Condensed', 'sans-serif-condensed', 'Avenir Next Condensed', 'Bahnschrift', 'Arial Narrow', system-ui, sans-serif;
+  --fam-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:root[data-schrift="arabisch"] { --fam-cond: 'HO Ziffern', 'HO Latein', 'Noto Sans Arabic', 'Noto Naskh Arabic UI', 'SF Arabic', 'Geeza Pro', 'Segoe UI', system-ui, sans-serif; --fam-body: 'Noto Sans Arabic', 'SF Arabic', 'Geeza Pro', 'Segoe UI', system-ui, sans-serif; }
+:root[data-schrift="devanagari"] { --fam-cond: 'HO Ziffern', 'HO Latein', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', system-ui, sans-serif; --fam-body: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', system-ui, sans-serif; }
+:root[data-schrift="thai"] { --fam-cond: 'HO Ziffern', 'HO Latein', 'Noto Sans Thai', 'Thonburi', 'Leelawadee UI', system-ui, sans-serif; --fam-body: 'Noto Sans Thai', 'Thonburi', 'Leelawadee UI', system-ui, sans-serif; }
+:root[data-schrift="japanisch"] { --fam-cond: 'HO Ziffern', 'HO Latein', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', system-ui, sans-serif; --fam-body: 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', system-ui, sans-serif; }
+:root[data-schrift="koreanisch"] { --fam-cond: 'HO Ziffern', 'HO Latein', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif; --fam-body: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif; }
+:root[data-schrift="chinesisch-hans"] { --fam-cond: 'HO Ziffern', 'HO Latein', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif; --fam-body: 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif; }
+:root[data-schrift="chinesisch-hant"] { --fam-cond: 'HO Ziffern', 'HO Latein', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif; --fam-body: 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif; }
+/* keine künstlich schräg gestellten Zeichen, keine Sperrung verbundener Schriften */
+:root:not([data-schrift="latein"]):not([data-schrift="latein-ext"]):not([data-schrift="kyrillisch"]):not([data-schrift="griechisch"]) { font-synthesis: weight; }
+:root[data-schrift="arabisch"] *, :root[data-schrift="devanagari"] *, :root[data-schrift="thai"] * { letter-spacing: 0 !important; }
+:root[data-schrift="japanisch"], :root[data-schrift="chinesisch-hans"], :root[data-schrift="chinesisch-hant"] { line-break: strict; word-break: normal; }
+:root[data-schrift="japanisch"] { word-break: auto-phrase; }
+:root[data-schrift="koreanisch"] { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---------- Schreibrichtung: Strasse, Instrumente, Logo und Fahrzeuge bleiben, die Bedienung spiegelt sich ---------- */
+[dir="rtl"] #hud, [dir="rtl"] #dash, [dir="rtl"] #kvok, [dir="rtl"] #logo, [dir="rtl"] #ldlogo { direction: ltr; }
+[dir="rtl"] input[type="range"] { direction: rtl; }
+[dir="rtl"] .tueff td.to::before { content: '← '; }
+/* Richtungspfeile (weiter, zurück) spiegeln; die Fahranzeigen bleiben links-nach-rechts */
+[dir="rtl"] path:is([d="M9 5l7 7-7 7"], [d="m9 5 7 7-7 7"], [d="M15 5l-7 7 7 7"], [d="m3 5 6 7-6 7M12 5l6 7-6 7"], [d="m4 5 6 7-6 7m9-14 6 7-6 7"]) { transform: scaleX(-1); transform-origin: 12px 12px; }
+[dir="rtl"] :is(#hud, #dash) path { transform: none; }
+/* Titelbilder mit dem Motiv rechts: bei Schrift von rechts nach links ganz gespiegelt, damit der Text auf der dunklen Seite steht */
+[dir="rtl"] { --zur-seite: 270deg; }
+/* Fortschrittsbalken füllen sich von rechts */
+[dir="rtl"] :is(.pass .pxbar i, .pass .pm .pbar i, .tt-bar i, .tt-mbar, .rv-meter i, #contoffer .co-bar, .aqbar b, .tueff .tubar i, #tthud .ttbar i) { transform-origin: right; }
+[dir="rtl"] :is(.ho-inner, .ho-detail)::before { transform-origin: right top; }
+[dir="rtl"] .toggle[aria-checked="true"] i { transform: translateX(-22px); }
+[dir="rtl"] .tt-panel .tt-logo { padding-inline-start: 38px; }
+[dir="rtl"] #screen.view3d .carfilt .cfind { transform: translateX(calc(var(--cfi, 0) * (-100% - 4px))); }
+[dir="rtl"] :is(.bp .bpbanner, .bp .bpsmall, .bpgrand, .aqintro, .shhero.purple, .shhero.blue) { background: #090816; }
+[dir="rtl"] :is(.bp .bpbanner, .bp .bpsmall, .bpgrand, .aqintro, .shhero.purple, .shhero.blue)::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: scaleX(-1); -webkit-mask-image: none; mask-image: none; background: linear-gradient(0deg, #090816f2 0%, transparent 35%), linear-gradient(90deg, #09051f73, transparent 55%), var(--art) center / cover no-repeat; }
+[dir="rtl"] #screen .bp .bpsmall::before { background: linear-gradient(90deg, #0c071df7 3%, #160b31d9 35%, #25104a55 75%), linear-gradient(0deg, #0b0c13b3, transparent 55%), var(--art) 50% 56% / cover no-repeat; }
+[dir="rtl"] #screen .aqintro::before { background: linear-gradient(90deg, #18141afc, #0c0c14de 31%, #130d1077 53%, transparent 69%), url("../pass/midnight.webp") center / cover; }
+[dir="rtl"] #screen .shhero.purple::before { background: linear-gradient(90deg, #09081999, transparent 70%), url("../pass/midnight.webp") center / cover no-repeat; }
+[dir="rtl"] #screen .shhero.blue::before { background: #030711 url("nitro-shop.webp") center / cover no-repeat; }
+
+/* ---------- Knopf im Hauptmenü (gleiche Bauart wie die Streckenwahl darunter) ---------- */
+#sprachpille {
+  position: fixed; inset-inline-start: calc(var(--stage-x) + var(--safe-l) + 14px); bottom: calc(var(--safe-b) + var(--bar-h) + 130px);
+  display: flex; align-items: center; gap: 8px; height: var(--ho-hit); padding-block: 0; padding-inline: 16px 18px; border: 0;
+  background: rgba(14, 16, 21, 0.86); color: var(--ho-white); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  font: italic 700 17px/1 var(--fam-cond); letter-spacing: 0.04em; pointer-events: none; cursor: pointer;
+}
+#title.show #sprachpille { pointer-events: auto; }
+#sprachpille svg { color: var(--ho-red); flex: none; }
+#sprachpille b { font-weight: 600; unicode-bidi: isolate; }
+#sprachpille i { width: 8px; height: 8px; border-radius: 50%; background: var(--ho-red); }
+#sprachpille:active { transform: scale(0.97); }
+#sprachpille:focus-visible { outline: 2px solid var(--ho-red); outline-offset: 3px; }
+
+/* ---------- Eintrag in den Einstellungen ---------- */
+.sprachzeile { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; margin: 0 0 12px; padding: 8px 14px; border: 1px solid var(--ho-rule); border-radius: var(--ho-r-s); background: linear-gradient(100deg, #1d2027, #14161b); color: var(--ho-white); text-align: start; cursor: pointer; }
+.sprachzeile > svg:first-child { color: var(--ho-red); flex: none; }
+.sprachzeile > span { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.sprachzeile small { font: 600 13px/1.2 var(--fam-body); color: var(--ho-text-3); }
+.sprachzeile b { font: italic 700 20px/1.15 var(--fam-cond); overflow-wrap: anywhere; }
+.sprachzeile > svg:last-child { flex: none; opacity: 0.8; }
+.sprachzeile:active { background: var(--ho-anth-2); }
+
+/* ---------- Sprachauswahl ---------- */
+#sprachmenue { position: absolute; inset: 0; z-index: 470; display: flex; flex-direction: column; background: var(--ho-black); color: var(--ho-white); font-family: var(--fam-body); animation: smauf var(--ho-mid) var(--ho-ease); }
+#sprachmenue[hidden] { display: none; }
+@keyframes smauf { from { opacity: 0; transform: translateY(14px); } }
+#sprachmenue .smkopf { flex: none; display: flex; align-items: center; gap: 10px; padding-block: calc(var(--safe-t) + 10px) 10px; padding-inline: calc(var(--safe-l) + 16px) calc(var(--safe-r) + 10px); background: linear-gradient(110deg, #17191e 55%, rgba(255, 43, 67, 0.32)); border-bottom: 1px solid var(--ho-rule); }
+:where([dir="rtl"]) #sprachmenue .smkopf{background:linear-gradient(250deg, #17191e 55%, rgba(255, 43, 67, 0.32))}/*rtl*/
+#sprachmenue .smkopf > svg { color: var(--ho-red); flex: none; }
+#sprachmenue h2 { flex: 1; min-width: 0; margin: 0; font: italic 700 clamp(22px, 6.6vw, 28px)/1.1 var(--fam-cond); text-transform: uppercase; overflow-wrap: anywhere; }
+#sprachmenue .smzu { flex: none; width: var(--ho-hit); height: var(--ho-hit); display: grid; place-items: center; border: 1px solid var(--ho-rule); border-radius: var(--ho-r-s); background: #0a0d17d9; color: #fff; cursor: pointer; }
+#sprachmenue .smsuche { flex: none; position: relative; margin-block: 12px 4px; margin-inline: calc(var(--safe-l) + 16px) calc(var(--safe-r) + 16px); }
+#sprachmenue .smsuche > svg { position: absolute; inset-inline-start: 12px; top: 13px; color: var(--ho-text-3); pointer-events: none; }
+#sprachmenue .smsuche input { box-sizing: border-box; width: 100%; height: 48px; padding-block: 0; padding-inline: 44px 48px; border: 1px solid var(--ho-rule-2); border-radius: var(--ho-r-s); background: var(--ho-anth); color: #fff; font: 500 16px/1.3 var(--fam-body); appearance: none; -webkit-appearance: none; }
+#sprachmenue .smsuche input::-webkit-search-cancel-button { display: none; }
+#sprachmenue .smsuche input::placeholder { color: var(--ho-text-3); opacity: 1; }
+#sprachmenue .smleer { position: absolute; inset-inline-end: 2px; top: 2px; width: var(--ho-hit); height: var(--ho-hit); display: grid; place-items: center; border: 0; background: none; color: var(--ho-text-2); cursor: pointer; }
+#sprachmenue .smleer[hidden] { display: none; }
+#sprachmenue .smliste { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-block: 4px calc(var(--safe-b) + 20px); padding-inline: calc(var(--safe-l) + 16px) calc(var(--safe-r) + 16px); }
+#sprachmenue h3 { margin: 16px 0 6px; font: 600 13px/1.3 var(--fam-body); color: var(--ho-text-3); }
+#sprachmenue .smz { width: 100%; min-height: 58px; display: flex; align-items: center; gap: 12px; margin: 0 0 6px; padding: 8px 14px; border: 1px solid var(--ho-rule); border-inline-start: 3px solid transparent; border-radius: var(--ho-r-s); background: var(--ho-anth); color: #fff; text-align: start; cursor: pointer; transition: background var(--ho-fast), border-color var(--ho-fast); }
+#sprachmenue .smz > svg { flex: none; color: var(--ho-text-2); }
+#sprachmenue .smn { flex: 1; min-width: 0; display: grid; gap: 2px; }
+#sprachmenue .smn b { font: 600 18px/1.3 var(--sm-schrift, var(--fam-body)); overflow-wrap: anywhere; }
+#sprachmenue .smn small { font: 500 13px/1.35 var(--fam-body); color: var(--ho-text-3); overflow-wrap: anywhere; }
+#sprachmenue .smh { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--ho-red); color: #fff; }
+#sprachmenue .smz[aria-checked="true"] { border-color: rgba(255, 43, 67, 0.65); background: linear-gradient(90deg, rgba(255, 43, 67, 0.2), var(--ho-anth) 70%); }
+:where([dir="rtl"]) #sprachmenue .smz[aria-checked="true"]{background:linear-gradient(270deg, rgba(255, 43, 67, 0.2), var(--ho-anth) 70%)}/*rtl*/
+[dir="rtl"] #sprachmenue .smz[aria-checked="true"] { background: linear-gradient(270deg, rgba(255, 43, 67, 0.2), var(--ho-anth) 70%); }
+#sprachmenue .smz.wahl { border-color: var(--ho-white); }
+#sprachmenue .smz:not(.wahl)[aria-checked="true"] { border-inline-start-color: var(--ho-red); }
+#sprachmenue .smnix { padding: 26px 8px; text-align: center; color: var(--ho-text-2); font: 500 16px/1.45 var(--fam-body); }
+#sprachmenue .smvor { flex: none; padding-block: 12px calc(var(--safe-b) + 14px); padding-inline: calc(var(--safe-l) + 16px) calc(var(--safe-r) + 16px); background: var(--ho-anth); border-top: 2px solid var(--ho-red); box-shadow: 0 -14px 28px rgba(0, 0, 0, 0.5); }
+#sprachmenue .smvor[hidden] { display: none; }
+#sprachmenue .smvor > small { display: block; margin-bottom: 4px; font: 600 13px/1.3 var(--fam-body); color: var(--ho-text-3); }
+#sprachmenue .smsatz { min-height: 58px; display: grid; align-content: center; gap: 3px; margin-bottom: 10px; }
+#sprachmenue .smsatz b { font: 600 19px/1.35 var(--sm-schrift, var(--fam-body)); overflow-wrap: anywhere; }
+#sprachmenue .smsatz span { font: 500 16px/1.4 var(--sm-schrift, var(--fam-body)); color: var(--ho-text-2); overflow-wrap: anywhere; }
+#sprachmenue .smsatz .smfehl { color: var(--ho-warn); font: 500 15px/1.4 var(--fam-body); }
+#sprachmenue .smkn { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; }
+.smknopf { min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: var(--ho-r-s); background: var(--ho-anth-2); color: #fff; font: 600 17px/1.2 var(--sm-schrift, var(--fam-body)); cursor: pointer; overflow-wrap: anywhere; }
+.smknopf svg { flex: none; }
+.smknopf.go { background: var(--ho-red); }
+.smknopf.go:active { background: var(--ho-red-press); }
+.smknopf:disabled { background: var(--ho-anth-2); color: rgba(217, 221, 227, 0.6); }
+#sprachmenue :focus-visible, #sprachhinweis :focus-visible, #sprachrueck :focus-visible, .sprachzeile:focus-visible { outline: var(--ho-focus); outline-offset: 2px; }
+
+/* ---------- Platz für längere und kürzere Wörter als im Deutschen ---------- */
+:root:not([data-sprache="de"]) .fins { grid-template-columns: repeat(5, minmax(max-content, auto)); }
+:root:not([data-sprache="de"]) #screen :is(.cats, .bptbar, .fins) button { min-width: var(--ho-hit); }
+@media (max-width: 359px) { :root:not([data-sprache="de"]) .fins button { font-size: 12px !important; } :root:not([data-sprache="de"]) #screen .seg button { padding-inline: 3px; font-size: 14px; letter-spacing: 0; } }
+
+/* ---------- einmaliger Hinweis beim ersten Start ---------- */
+#sprachmenue.fest, #sprachrueck.fest { position: fixed; }
+#gate .glang { position: absolute; z-index: 1; top: calc(var(--safe-t, env(safe-area-inset-top, 0px)) + 34px); inset-inline-end: 34px; display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--ho-r-s); background: rgba(255, 255, 255, 0.12); color: #fff; font: 700 17px/1 var(--fam-cond); cursor: pointer; }
+#gate .glang + .gin { padding-top: 66px; }
+#sprachhinweis { position: absolute; inset: 0; z-index: 469; display: grid; align-items: end; padding-block: 16px calc(var(--safe-b) + 16px); padding-inline: calc(var(--safe-l) + 14px) calc(var(--safe-r) + 14px); background: linear-gradient(transparent 40%, rgba(5, 6, 8, 0.78)); }
+#sprachhinweis .shk { padding: 14px; border: 1px solid var(--ho-rule-2); border-radius: var(--ho-r-m); background: var(--ho-anth); color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); animation: smauf var(--ho-mid) var(--ho-ease); }
+#sprachhinweis .sht { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+#sprachhinweis .sht > svg { flex: none; color: var(--ho-red); }
+#sprachhinweis .sht span { display: grid; gap: 2px; min-width: 0; }
+#sprachhinweis small { font: 500 14px/1.35 var(--fam-body); color: var(--ho-text-2); }
+#sprachhinweis b { font: 600 19px/1.25 var(--fam-body); }
+#sprachhinweis .shb { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+#sprachhinweis .smknopf { font-family: var(--fam-body); }
+
+/* ---------- Rückgängig nach dem Wechsel ---------- */
+#sprachhinweis .shb > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+#sprachrueck { position: absolute; z-index: 468; inset-inline: 14px; bottom: calc(var(--safe-b) + 84px); display: flex; align-items: center; gap: 10px; padding-block: 8px; padding-inline: 14px 8px; border: 1px solid var(--ho-rule-2); border-radius: var(--ho-r-m); background: var(--ho-anth); color: #fff; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55); animation: smauf var(--ho-mid) var(--ho-ease); }
+#sprachrueck > span { flex: 1; min-width: 0; font: 500 15px/1.35 var(--fam-body); overflow-wrap: anywhere; }
+#sprachrueck .smknopf { min-height: var(--ho-hit); font-size: 16px; background: var(--ho-anth-2); }
+[dir="rtl"] #sprachrueck .smknopf svg { transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) { #sprachmenue, #sprachhinweis .shk, #sprachrueck { animation: none; } }
+.rm #sprachmenue, .rm #sprachhinweis .shk, .rm #sprachrueck { animation: none; }
+@media (max-height: 560px) { #sprachmenue .smz { min-height: 50px; padding-block: 4px; } #sprachmenue .smsatz { min-height: 0; margin-bottom: 8px; } }
+
+/* Profil: lange Wörter in den Zeilen Erfolge, Freunde und Autosammlung schieben den Pfeil nicht aus dem Bild; Fahrer-ID mit Luft am Rand */
+:root:not([data-sprache="de"]) #screen .prof2 .pquick, :root:not([data-sprache="de"]) #screen .prof2 .achbtn { min-width: 0; max-width: 100%; }
+:root:not([data-sprache="de"]) #screen .prof2 .achbtn > span { min-width: 0; overflow-wrap: anywhere; }
+:root:not([data-sprache="de"]) #screen .prof2 .achbtn > svg { flex: none; }
+:root:not([data-sprache="de"]) #screen .prof2 .pquick { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr)); }
+@media (max-width: 359px) { :root:not([data-sprache="de"]) #screen .prof2 #pcopy { font-size: 15px; letter-spacing: 0; padding-inline: 10px; } }
+@media (max-width: 429px) {
+  :root:not([data-sprache="de"]) #screen .prof2 .pquick .achbtn { gap: 6px; padding-inline: 8px; }
+  :root:not([data-sprache="de"]) #screen .prof2 .pquick .achbtn b { font-size: 16px; letter-spacing: 0; }
+  :root:not([data-sprache="de"]) #screen .prof2 .pbtns button { font-size: 15px; letter-spacing: 0; padding-inline: 10px; }
+}
+
+/* ---------- Sprachen, deren Buchstaben die schmale Spielschrift nicht hat: die Geräteschrift läuft breiter ---------- */
+@media (max-width: 519px) {
+  :root:not([data-sprache="de"]) #screen .stg b { font-size: 17px; }
+  :root:not([data-sprache="de"]) #screen .bptxt b { font-size: 11px; letter-spacing: -0.01em; }
+  :root:not([data-sprache="de"]) #screen .prof2 .pquick { grid-template-columns: minmax(0, 1fr); }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #menubar button span { font-size: 9.5px; letter-spacing: -0.02em; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .stg b { font-size: 13px; max-width: 100%; overflow-wrap: normal; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .stg small { font-size: 10px; letter-spacing: -0.02em; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .stages .stg b { letter-spacing: -0.03em; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .chips { display: flex; flex-wrap: wrap; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .chips button { flex: 1 1 auto; min-width: 50px !important; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .fins { display: flex; flex-wrap: wrap; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .fins button { flex: 1 1 auto; min-width: 50px !important; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .chips button { font-size: 14px; letter-spacing: 0; padding-inline: 8px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .seg button { font-size: 12px; letter-spacing: -0.02em; padding-inline: 4px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .fins button { font-size: 12px !important; letter-spacing: -0.02em; padding-inline: 6px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen #tubtn { font-size: 16px; padding-inline: 10px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .bplvl small { font-size: 7.5px; letter-spacing: 0; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .qtile { padding-inline: 10px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .qtile b { font-size: 15px; letter-spacing: 0; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .dc-name { font-size: 14px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .prof2 .pquick { grid-template-columns: minmax(0, 1fr); }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .prof2 #pcopy { font-size: 14px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .bptxt b { font-size: 10.5px; letter-spacing: -0.02em; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .mhero b { font-size: 27px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .settabs button { font-size: 13px; letter-spacing: 0; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .ttstart, :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen #psave { font-size: 17px; letter-spacing: 0; padding-inline: 12px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) .ttcard .ttback { font-size: 14px; letter-spacing: 0; padding-inline: 12px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #gredeem, :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) .pbtns button.carbtn { font-size: 14px; letter-spacing: 0; padding-inline: 10px; }
+  :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #title #pchip b { font-size: 11px; letter-spacing: -0.02em; }
+}
+:root:not([data-sprache="de"]) .shtabs button, :root:not([data-sprache="de"]) #screen .settabs button, :root:not([data-sprache="de"]) #screen .fins button { min-width: 46px; }
+@media (min-width: 380px) and (max-width: 519px) { :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #menubar button span { font-size: 10.5px; } :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .dc-name { font-size: 17px; } }
+@media (max-width: 359px) { :root:is([data-schrift="latein-ext"], [data-schrift="kyrillisch"], [data-schrift="griechisch"]) #screen .fins button { font-size: 11px !important; } }

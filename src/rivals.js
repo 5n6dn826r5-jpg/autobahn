@@ -6,22 +6,23 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261226051401';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261226051401';
-import { loadModel } from './glbcar.js?v=20261226051401';
-import { CARS } from './garage.js?v=20261226051401';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261226051401';
-import { selOf } from './save.js?v=20261226051401';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261226051401';
-import { laneX, ROADX } from './world.js?v=20261226051401';
-import { passOf } from './pass.js?v=20261226051401';
-import { TITLES } from './pass-config.js?v=20261226051401';
-import { checkSpecials } from './career.js?v=20261226051401';
-import { burst, reduced } from './passfx.js?v=20261226051401';
-import { earn } from './coins.js?v=20261226051401';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261228050039';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261228050039';
+import { loadModel } from './glbcar.js?v=20261228050039';
+import { CARS } from './garage.js?v=20261228050039';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261228050039';
+import { selOf } from './save.js?v=20261228050039';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261228050039';
+import { laneX, ROADX } from './world.js?v=20261228050039';
+import { passOf } from './pass.js?v=20261228050039';
+import { TITLES } from './pass-config.js?v=20261228050039';
+import { checkSpecials } from './career.js?v=20261228050039';
+import { burst, reduced } from './passfx.js?v=20261228050039';
+import { earn } from './coins.js?v=20261228050039';
+import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261228050039';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
-for (const r of RIVALS) TITLES[`rv_${r.id}`] = r.title;
+for (const r of RIVALS) Object.defineProperty(TITLES, `rv_${r.id}`, { get: () => r.title, enumerable: true, configurable: true });
 
 // Lackteile für Splitter (nie null – sonst bricht das Zeichnen ab)
 const FALLBACK_MAT = new THREE.MeshStandardMaterial({ color: 0x202226, roughness: 0.5 });
@@ -55,13 +56,15 @@ export function statusOf(save, r) {
   return rvOf(save).found.includes(r.id) ? 'ready' : 'next';
 }
 export const hasReady = (save) => { const n = nextRival(save); return !!n && statusOf(save, n) === 'ready'; };
-export function fmtTask(save, r) {
-  const n = taskCount(save, r), g = r.task.goal;
-  if (r.task.km) return `${(Math.min(n, g) / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} / ${(g / 1000).toLocaleString('de-DE')} ${r.task.label}`;
-  return `${Math.min(n, g).toLocaleString('de-DE')} / ${g.toLocaleString('de-DE')} ${r.task.label}`;
+/** Aufgabe eines Rivalen in Worten: mit Stand n („3 / 15 × Slalom“) oder nur das Ziel („15× Slalom“) */
+export function taskText(r, n = null) {
+  const { kind, goal, km } = r.task, wert = (v) => (km ? () => dez(v / 1000, 0, 1) : v);
+  if (n === null) return t(`rivals.task.${kind}.goal`, { goal: wert(goal) });
+  return t(`rivals.task.${kind}.progress`, { n: wert(Math.min(n, goal)), goal: wert(goal) });
 }
+export const fmtTask = (save, r) => taskText(r, taskCount(save, r));
 /** Lack eines Rivalen (für dessen Auto) */
-export function paintsOf(r) { const o = [{ car: r.car, ...r.paint }]; if (r.car2) o.push({ car: r.car2, ...r.paint2 }); return o; }
+export function paintsOf(r) { const lack = (car, p) => ({ car, get name() { return p.name; }, fx: p.fx }), o = [lack(r.car, r.paint)]; if (r.car2) o.push(lack(r.car2, r.paint2)); return o; }
 
 /** fertiges Rivalen-Auto (eigene Lackierung; OVERDOSE als schwarzer Schatten, solange unbesiegt) */
 function rivalCar(scene, key, paint, shadow) {
@@ -110,6 +113,7 @@ export function createRivals(G) {
   let run = null;        // normale Fahrt: { ruf, lastMult, taskN0, disc }
   let R = null;          // Rennen
   const dom = mountDom(G.stage);
+  beiWechsel(() => { if (R) R.finishGrp.userData.beschriften(); });      // Sprachwechsel in der Pause: Zielportal neu beschriften
 
   // ---------------------------------------------------------------- normale Fahrten: Ruf + Aufgaben
   function trackTask(r) { const s = S(); if (s.task.id !== r.id) s.task = { id: r.id, n: 0 }; }
@@ -159,12 +163,12 @@ export function createRivals(G) {
     dom.leer(); bub = null;                                // nichts davon steht noch über der Crash-Ansicht
     const lines = [];
     const s = S();
-    if (run.ruf > 0) lines.push(`Ruf: +${Math.round(run.ruf).toLocaleString('de-DE')} (gesamt ${Math.round(s.ruf).toLocaleString('de-DE')})`);
+    if (run.ruf > 0) lines.push(t('rivals.end.ruf', { n: Math.round(run.ruf), total: Math.round(s.ruf) }));
     const n = run.next ? rivalById(run.next) : null;
     if (n && !isWon(save, n.id)) {
       const now = taskCount(save, n);
-      if (now > run.task0) lines.push(`Rivale ${n.name}: ${fmtTask(save, n)}`);
-      if (!run.met0 && condMet(save, n) && !s.found.includes(n.id)) lines.push(`Ein Rivale wartet auf dich – fahr los!`);
+      if (now > run.task0) lines.push(t('rivals.end.taskProgress', { name: () => n.name, task: () => taskText(n, now) }));
+      if (!run.met0 && condMet(save, n) && !s.found.includes(n.id)) lines.push(t('rivals.end.waiting'));
     }
     run = null;
     G.writeSave(save);
@@ -481,7 +485,7 @@ export function createRivals(G) {
     G.sound.play('crash', { gain: 0.7 });
     G.fx.impact(a.x, 0.5, -(a.d - G.state.distance), a.v, 0.8, paintMatOf(a.car));
     if (e) e.hit = true;
-    G.banner(`${nameOf(a.r)} ist gecrasht!`);
+    G.banner(t('rivals.race.rivalCrashed', { name: () => nameOf(a.r) }));
   }
 
   function raceTick(dt) {
@@ -511,13 +515,13 @@ export function createRivals(G) {
   function script() {
     const r = R.r, f = G.state.distance / R.D, E = R.events, ctx = G.evDir.lastCtx;
     const go = (k) => { if (!E[k] && ctx && !G.evDir.cur) { E[k] = true; try { G.evDir.cur = G.evDir.begin(k, ctx); } catch (e) { console.warn('Event', k, e); } } };
-    if (r.police && !E.police && R.t > 18) { E.police = true; R.allowPolice = true; G.startChase(); G.banner('Die Polizei jagt euch beide!'); }
+    if (r.police && !E.police && R.t > 18) { E.police = true; R.allowPolice = true; G.startChase(); G.banner(t('rivals.race.policeChase')); }
     if (r.storm) { if (f > 0.3) go('unwetter'); if (f > 0.62 && !E.tunnel && ctx && !G.evDir.tun) { E.tunnel = true; try { G.evDir.tun = G.evDir.begin('tunnel', ctx); if (G.evDir.tun.skip) G.evDir.tun = null; } catch { /* */ } } }
     if (r.phases) {
       const ph = f < 1 / 3 ? 1 : f < 2 / 3 ? 2 : 3;
       if (ph !== R.phase) {
         R.phase = ph;
-        dom.phase(ph, ['', 'Phase 1: Dichter Verkehr', 'Phase 2: Polizei', 'Phase 3: Unwetter'][ph]);
+        dom.phase(ph, t(['', 'rivals.phase.traffic', 'rivals.phase.police', 'rivals.phase.storm'][ph]));
         if (ph === 2) { R.allowPolice = true; G.startChase(); }
         if (ph === 3) go('unwetter');
       }
@@ -629,10 +633,16 @@ export function createRivals(G) {
     const g = new THREE.Group();
     const c = document.createElement('canvas'); c.width = 1024; c.height = 128;
     const x = c.getContext('2d');
-    for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? '#111317' : '#f4f6f9'; x.fillRect(i * 32, j * 32, 32, 32); }
-    x.fillStyle = '#c8102e'; x.fillRect(352, 14, 320, 100);
-    x.fillStyle = '#fff'; x.font = 'italic 800 84px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ZIEL', 512, 66);
+    const male = () => {
+      for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? '#111317' : '#f4f6f9'; x.fillRect(i * 32, j * 32, 32, 32); }
+      x.fillStyle = '#c8102e'; x.fillRect(352, 14, 320, 100);
+      const text = t('timeTrial.gate.finish'), breit = (px) => { x.font = `italic 800 ${px}px ${schrift()}`; return x.measureText(text).width; };
+      for (let px = 84; breit(px) > 300 && px > 28; px -= 4);      // längere Wörter anderer Sprachen: kleiner, damit sie ins rote Feld passen
+      x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 512, 66);
+    };
+    male();
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    g.userData.beschriften = () => { male(); tex.needsUpdate = true; };
     const w = ROADX.RAIL_R - ROADX.RAIL_L + 1;
     const beam = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 8), new THREE.MeshBasicMaterial({ map: tex }));
     beam.position.set((ROADX.RAIL_R + ROADX.RAIL_L) / 2, 6.2, 0);
@@ -667,11 +677,13 @@ function mountDom(stage) {
   root.innerHTML = `<div class="rv-bar" hidden><div class="rv-track"><i class="rv-me"></i><i class="rv-op"></i><i class="rv-op2"></i><b class="rv-flag"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/></svg></b></div><span class="rv-gap"></span></div>
     <div class="rv-arrow" hidden><span></span></div>
     <div class="rv-bub" hidden><b></b><span></span></div>
-    <div class="rv-found" hidden><small>RIVALE ENTDECKT</small><b></b></div>
+    <div class="rv-found" hidden><small data-t="rivals.hud.discovered">${th('rivals.hud.discovered')}</small><b></b></div>
     <div class="rv-phase" hidden></div>
-    <div class="rv-win" hidden><b>SIEG</b></div>`;
+    <div class="rv-win" hidden><b data-t="rivals.hud.victory">${th('rivals.hud.victory')}</b></div>`;
   stage.appendChild(root);
   const q = (s) => root.querySelector(s);
+  let gapAlt = null, weitAlt = null;                    // zuletzt gezeigter Abstand: neuer Text nur bei neuem Wert
+  beiWechsel(() => { gapAlt = weitAlt = null; });
   const anim = (el, cls, ms) => { el.hidden = false; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; el.classList.remove(cls); }, ms); };
   return {
     bubble(text, who) {
@@ -713,14 +725,16 @@ function mountDom(stage) {
       const gapEl = q('.rv-gap');
       if (best) {
         const s = (st.distance - best.d) / Math.max(10, st.speed);
-        gapEl.textContent = `${s >= 0 ? '+' : '−'}${Math.abs(s).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`;
+        const vz = s >= 0 ? '+' : '−', gap = vz + Math.abs(s).toFixed(1);
+        if (gap !== gapAlt) { gapAlt = gap; gapEl.textContent = t('common.unit.seconds', { n: () => `${vz}${dez(Math.abs(s), 1)}` }); }
         gapEl.classList.toggle('behind', s < 0);
         // Pfeil am Rand, wenn der Rivale außer Sicht ist
         const z = -(best.d - st.distance), ar = q('.rv-arrow');
         if (z < -150 || z > 8) {
           ar.hidden = false;
           ar.classList.toggle('down', z > 0);
-          ar.querySelector('span').textContent = `${Math.round(Math.abs(z)).toLocaleString('de-DE')} m`;
+          const weit = Math.round(Math.abs(z));
+          if (weit !== weitAlt) { weitAlt = weit; ar.querySelector('span').textContent = t('common.unit.m', { n: weit }); }
         } else ar.hidden = true;
       }
     },

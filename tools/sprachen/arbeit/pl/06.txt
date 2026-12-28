@@ -1,0 +1,260 @@
+1301|{goal}× Kontrola odzyskana
+1302|{n} / {goal} × Mistrz combo
+1303|{goal}× Mistrz combo
+1304|Tacho-Tim
+1305|Limonka Tima
+1306|Nowicjusz, często popełnia błędy – dobry na początek.
+1307|Pogromca Tacho-Tima
+1308|Nowa twarz na trasie? Jeszcze się zobaczymy.
+1309|Mam nadzieję, że masz dużo czasu!
+1310|Hehe, pa pa!
+1311|Uff, ale blisko!
+1312|Ej, zaczekaj!
+1313|Widzisz moje tylne światła?
+1314|Okej… dobrze jeździsz.
+1315|Może następnym razem, żółtodziobie.
+1316|Rodzinna Bryka
+1317|Rodzinny błękit
+1318|Rywal na wesoło, zaskakująco szybki, chętnie korzysta z pasa awaryjnego.
+1319|Postrach rodziny
+1320|Mama pozwoliła mi dziś szybko jechać!
+1321|Zapinać pasy, dzieciaki!
+1322|Z drogi, rodzina jedzie!
+1323|Ojej! Dzieci śpią!
+1324|Mieliśmy postój, okej?
+1325|Kto hamuje, ten przegrywa!
+1326|Okej… dobrze jeździsz. Dzieciaki są pod wrażeniem.
+1327|Przegrana z rodzinnym autem. Auć.
+1328|Retro-Ralle
+1329|Retropomarańcz Rallego
+1330|Ciągle jeździ slalomem i blokuje przy tym pasy.
+1331|Pogromca Rallego
+1332|Kiedyś wszystko było lepsze – auta też.
+1333|Old school, baby!
+1334|Retro bije nowoczesność!
+1335|Hopla, ładny slalom!
+1336|Mój gaźnik potrzebuje chwili…
+1337|Lewo, prawo, lewo – też tak umiesz?
+1338|Okej… dobrze jeździsz. Prawie jak w latach 80.
+1339|Klasyki po prostu wygrywają.
+1340|Poganiacz
+1341|Czarny mat Poganiacza
+1342|Siedzi ci na zderzaku, pogania i spycha cię w stronę innych aut.
+1343|Postrach poganiaczy
+1344|Lewy pas to mój pas.
+1345|Zrób miejsce albo sam je sobie zrobię!
+1346|Prawy pas wolny, ślimaku!
+1347|Zjeżdżaj!
+1348|Siedzę ci na ogonie…
+1349|Mignąć ci długimi?
+1350|Okej… dobrze jeździsz. Szacun.
+1351|Mówiłem przecież: z drogi!
+1352|Nocny Jastrząb
+1353|Fiolet Nocnego Jastrzębia
+1354|Wyścig nocą. Rywal jest trochę szybszy – dogonisz go tylko dzięki cieniowi aerodynamicznemu.
+1355|Łowca jastrzębi
+1356|Noc należy do mnie.
+1357|Trzymaj się moich tylnych świateł.
+1358|Za wolno jak na noc.
+1359|Blisko. Ale z klasą.
+1360|Korzystaj z mojego cienia, póki możesz.
+1361|W ciemności w ogóle cię nie widać.
+1362|Okej… dobrze jeździsz. Teraz noc należy do ciebie.
+1363|W ciemności nie masz szans.
+1364|Bliźniacy
+1365|Turkus Bliźniaka
+1366|Magenta Bliźniaka
+1367|Dwóch rywali naraz: musisz dojechać na metę przed oboma. Jeden blokuje, drugi ucieka.
+1368|Pogromca Bliźniaków
+1369|Nas jest dwóch. Ty jedziesz solo.
+1370|Co dwóch, to nie jeden!
+1371|Jeden z nas zawsze jest z przodu.
+1372|Ej, brachu, uważaj!
+1373|Mój brat to załatwi.
+1374|No, wyprzedź nas… jeśli potrafisz.
+1375|Okej… dobrze jeździsz. Nawet przeciw nam obu.
+1376|Dwóch na jednego – to było jasne.
+1377|Outlaw
+1378|Krwista czerwień Outlawa
+1379|Brutalne przyspieszenie, słabszy przy dużej prędkości. Policja ściga i jego, i ciebie.
+1380|Stróż prawa
+1381|Zasady? Nie słyszałem.
+1382|Słyszysz syreny? To po nas.
+1383|V8 mówi pa!
+1384|Ha! Prawie!
+1385|Przy dużej prędkości brak mi tchu…
+1386|Gliny najpierw dorwą ciebie!
+1387|Okej… dobrze jeździsz. Jak na kogoś, kto przestrzega prawa.
+1388|Wyjęci spod prawa zawsze wygrywają.
+1389|Profesor
+1390|Srebro Profesora
+1391|Jeździ idealnym torem, bez błędów. Pokonasz go tylko dobrym wyczuciem nitro (na wyścig dostajesz 3 nitro).
+1392|Pogromca Profesora
+1393|Interesujące. Obliczmy to.
+1394|Idealny tor jazdy nigdy nie kłamie.
+1395|Fizyka jest po mojej stronie.
+1396|Precyzyjnie jak zawsze.
+1397|Niewielkie odchylenie. Trwa korekta.
+1398|Twój tor jazdy jest… nieefektywny.
+1399|Okej… dobrze jeździsz. Tego nie było w obliczeniach.
+1400|Zgodnie z przewidywaniami.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|W środku wyścigu dochodzą jeszcze nawałnica i tunel.
+1404|Egzorcysta
+1405|Witaj w piekle.
+1406|Zaraz zrobi się nieprzyjemnie.
+1407|Płoń!
+1408|Gorąco, co?
+1409|Nawałnica jest po mojej stronie.
+1410|Czujesz ten żar?
+1411|Okej… dobrze jeździsz. Diabelnie dobrze.
+1412|Do piekła z tobą.
+1413|OVERDOSE Black
+1414|Wyścig w 3 fazach: gęsty ruch → policja → nawałnica. Na wyścig dostajesz 3 nitro.
+1415|Pogromca OVERDOSE
+1416|Nie masz pojęcia, w co się pakujesz.
+1417|Za wolno.
+1418|To niczego nie zmienia.
+1419|Jesteś tylko cieniem.
+1420|Okej… dobrze jeździsz. Teraz to ty jesteś Overdose.
+1421|Wróć, gdy nadejdzie twój czas.
+1422|km/h
+1423|Cień aero
+1424|gotowy
+1425|zjedź w bok
+1426|Jazda próbna: {car} – jeden przejazd
+1427|Auto
+1428|Prezent czeka w poczcie
+1429|Na styk
+1430|Brak nitro
+1431|Nitro się skończyło
+1432|Brak nitro – kup w sklepie
+1433|Policja!
+1434|Posiłki!
+1435|Policja rozbita!
+1436|Policja odpuszcza
+1437|Policja zgubiona!
+1438|Policja wyłączona
+1439|Fotoradar · {speed}
+1440|Druga szansa!
+1441|Jedziemy dalej!
+1442|{sec, plural, one {{n} sekunda} few {{n} sekundy} many {{n} sekund} other {{n} sekundy}}
+1443|+{count, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}
+1444|+{count, plural, one {# moneta} few {# monety} many {# monet} other {# monety}}
+1445|Dodatkowe życie zebrane
+1446|Superboost
+1447|Podwójne XP
+1448|+1 diament
+1449|Przygotowujemy wypożyczone auto…
+1450|Meta!
+1451|Koniec czasu
+1452|Duch: {name}
+1453|Duch twojego najlepszego czasu
+1454|Znajomy
+1455|Zapisany przejazd jest uszkodzony.
+1456|Nie wczytano ducha. {reason} Jedziesz bez ducha.
+1457|Udostępnienie zostało wycofane.
+1458|Duch został usunięty.
+1459|Profil online nie jest zalogowany.
+1460|Przekroczono limit czasu.
+1461|Brak profilu online.
+1462|Serwer odrzucił żądanie.
+1463|Brak nagrania.
+1464|Nagranie jest uszkodzone.
+1465|Duchy nie są jeszcze skonfigurowane na serwerze.
+1466|W 1v1 nie ma pauzy
+1467|Zakończenie oznacza poddanie się: wyścig będzie przegrany.
+1468|Zakończenie oznacza poddanie się: żaden czas się nie liczy.
+1469|W samouczku nic się nie liczy. Możesz wrócić do niego później.
+1470|Trasa
+1471|Tryb
+1472|Dystans
+1473|Prędkość
+1474|Czas
+1475|Punkty
+1476|Rywale
+1477|1v1
+1478|Wpadka!
+1479|Zatrzymanie!
+1480|Rezygnacja
+1481|Koniec przejazdu
+1482|Runda wygrana
+1483|{points, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}} · {distance}
+1484|Wyłączone
+1485|Biało-srebrny
+1486|Purpurowy
+1487|Czerwony
+1489|Płomienie
+1490|Strzały z wydechu
+1491|Korek
+1492|Roboty drogowe
+1493|Zgubiony ładunek
+1494|Tunel
+1495|Korytarz życia
+1496|Transport ponadgabarytowy
+1497|Nawałnica
+1498|Konwój sportowych aut
+1499|Mikrosen
+1500|Nowe wydarzenie odblokowane: {event}
+1501|KOREK PRZED TOBĄ
+1502|Światła awaryjne przed tobą
+1503|Uwaga, roboty drogowe
+1504|ZGUBIONY ŁADUNEK
+1505|Na lewym pasie
+1506|Na środkowym pasie
+1507|Na prawym pasie
+1508|Syrena! Utwórz korytarz życia
+1509|KORYTARZ ŻYCIA
+1510|Zrób miejsce – zmień pas
+1511|Korytarz życia utworzony!
+1512|PONADGABARYT
+1513|Bardzo szeroki – omiń z lewej
+1514|Konwój sportowych aut!
+1515|UWAGA, NAWAŁNICA
+1516|Ulewa – słaba widoczność
+1517|Sen odpędzony!
+1518|Otwórz oczy!
+1519|Dotknij ekranu, aby nie zasnąć
+1520|Przejazd z boostem – nie liczy się do rankingu
+1521|Runda 1v1 – nie liczy się do rankingu
+1522|Ten przejazd nie liczy się do rankingu.
+1523|Do rankingu liczy się tylko przejazd do tego miejsca.
+1524|Boost monet: +{count, plural, one {# moneta} few {# monety} many {# monet} other {# monety}}
+1525|Zadanie specjalne: {car} – odblokowano
+1526|Zadanie specjalne: {car} – ukończone (auto wkrótce dostępne)
+1527|Zadanie specjalne · {task}
+1528|Mistrzostwo {car} · poziom {level}
+1529|Tytuł „{title}”
+1530|{name} {tier}
+1531|Osiągnięcie · {goal}
+1532|Sklep
+1533|Battle Pass
+1534|Diamenty: otwórz sklep
+1535|{count, plural, one {#{open} diament{close}} few {#{open} diamenty{close}} many {#{open} diamentów{close}} other {#{open} diamentu{close}}}
+1536|Diamenty wymagają konta w grze
+1537|Zaloguj się, aby je kupować lub wydawać.
+1538|Zaloguj się
+1539|Zaloguj się, aby diamenty należały do twojego konta w grze.
+1540|Sklep jest nieosiągalny
+1541|Wczytywanie stanu konta…
+1542|Sprawdzanie płatności ({count}). Diamenty pojawią się po potwierdzeniu.
+1543|Zaloguj się na swoje konto w grze.
+1544|Brak połączenia ze sklepem. Nie wykonano żadnej transakcji.
+1545|Brak odpowiedzi ze sklepu. Sprawdzamy, czy transakcja doszła do skutku. Nigdy nie pobieramy opłaty podwójnie.
+1546|Sklep nie jest jeszcze skonfigurowany na serwerze.
+1547|Brakuje ci {count, plural, one {# diamentu} few {# diamentów} many {# diamentów} other {# diamentu}}.
+1548|Cena lub oferta się zmieniła. Nic nie zostało pobrane – sprawdź jeszcze raz.
+1549|Sezon się zmienił lub zakończył. Nic nie zostało pobrane.
+1550|Masz już ostatni poziom.
+1551|Nie zostało już tyle poziomów. Nic nie zostało pobrane.
+1552|Twój postęp w Battle Passie nie jest jeszcze zsynchronizowany. Nic nie zostało pobrane. Poczekaj chwilę i spróbuj ponownie.
+1553|Zakup przerwany. Nic nie zostało pobrane.
+1554|Płatność jest jeszcze sprawdzana. Diamenty dostaniesz, gdy tylko zostanie potwierdzona.
+1555|Zakupy nie są jeszcze dostępne.
+1556|Zakupy działają tylko w aplikacji z App Store lub Google Play.
+1557|Zakupy nie są tutaj możliwe.
+1558|Sklep z aplikacjami nie sfinalizował zakupu.
+1559|Masz już Premium Pass.
+1560|Twój profil kierowcy nie jest jeszcze zalogowany online. Nic nie zostało pobrane. Uruchom grę ponownie z dostępem do internetu i spróbuj jeszcze raz.
+1561|Najpierw utwórz profil kierowcy z nickiem. Premium Pass jest przypisany do twojego profilu. Nic nie zostało pobrane.

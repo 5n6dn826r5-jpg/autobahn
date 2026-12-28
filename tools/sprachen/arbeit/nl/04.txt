@@ -1,0 +1,260 @@
+781|Gebruik alleen enkele spaties.
+782|Letters, cijfers, spaties, _ . en - zijn toegestaan.
+783|Minstens 3 tekens.
+784|Maximaal 16 tekens.
+785|De naam moet minstens één letter of cijfer bevatten.
+786|Deze naam is niet toegestaan. Kies een andere.
+787|Deze naam is gereserveerd voor het spel.
+788|Bezig met opslaan…
+789|De prijs is veranderd. Controleer het nieuwe bedrag.
+790|Voor deze kentekenwijziging heb je {count, plural, one {# munt} other {# munten}} nodig.
+791|Er zijn nieuwe prijzen. Laad het spel opnieuw.
+792|Er is niets afgeschreven.
+793|Opslaan mislukt – er is niets afgeschreven.
+794|Haal Highway Overdose
+795|Zet het spel op je beginscherm – dan start het als een echte app, op volledig scherm, met geluid en ook zonder internet.
+796|Versie {date} {time}
+797|Link kopiëren
+798|Link gekopieerd ✓
+799|Toch hier in de browser spelen
+800|Highway Overdose is gemaakt voor je telefoon. Open deze link op je iPhone of Android-telefoon en zet het spel op je beginscherm.
+801|Gelukt!
+802|Highway Overdose staat nu op je startscherm. Open het daar om te spelen.
+803|Tik onderaan op <b>•••</b> of op het symbool <b>Deel</b>
+804|Kies <b>Deel</b> en dan <b>Zet op beginscherm</b> (scrol eventueel naar beneden)
+805|Tik rechtsboven op <b>Voeg toe</b>
+806|Start <b>Highway Overdose</b> vanaf je beginscherm
+807|<b>Link geopend in WhatsApp, Instagram of een andere app?</b> Daar werkt het niet. Kopieer de link en open hem in <b>Safari</b>.
+808|App installeren
+809|Tik in Chrome rechtsboven op <b>⋮</b>
+810|Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>
+811|Bevestig met <b>Installeren</b>
+812|Start <b>Highway Overdose</b> vanaf je startscherm
+813|Je zit in een app zoals Instagram of WhatsApp. Open de link eerst in <b>Chrome</b>.
+814|Battle Pass
+815|Beloningen
+816|Missies
+817|Boosts
+818|Titels
+819|{d} d {h} u
+820|{h} u {m} min
+821|{m} min
+822|Seizoen {n}
+823|Nog {time}
+824|Premium
+825|Gratis
+826|Level {n}
+827|LEVEL
+828|Level {n} tonen
+829|Level kiezen
+830|Levels
+831|Max. level
+832|Vorige levels
+833|Volgende levels
+834|Nog <b>{xp} XP</b> tot {reward}
+835|Bereik level {n} om dit te ontgrendelen.
+836|Nieuwe beloning klaar
+837|Levels overslaan
+838|Overslaan
+839|Voortgang
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Nog {xp} XP nodig
+843|XP
+844|Hoofdprijs {prize} bekijken
+845|Hoofdprijs · Level {n}
+846|Ophalen
+847|Al opgehaald
+848|{count, plural, one {# beloning klaar} other {# beloningen klaar}}
+849|Ga erheen
+850|openstaande beloningen
+851|opgehaald
+852|ophalen
+853|op te halen
+854|Premium nodig
+855|vergrendeld
+856|Level {n}, {track}, {reward}, {state}
+857|Level {n} · {track}
+858|Level {n} · {track} · nu op te halen
+859|Vanaf level {n}
+860|Premium · vanaf level {n}
+861|Bonuskist
+862|Bonuskist bekijken
+863|Per {xp} XP <b>{coins, plural, one {+# munt} other {+# munten}}</b>
+864|Per {xp} XP <b>{coins, plural, one {+# munt} other {+# munten}}</b> · <b>{count, plural, one {# kist} other {# kisten}} klaar</b>
+865|{count, plural, one {Bonuskist ophalen} other {# bonuskisten ophalen}}
+866|{count, plural, one {Bonuskist ophalen} other {# bonuskisten ophalen}} · +{coins}
+867|Je hebt level {n} bereikt. Voor elke {xp} XP extra krijg je een bonuskist.
+868|Vanaf level {n} krijg je voor elke {xp} XP extra een bonuskist.
+869|Naar de missies
+870|{count, plural, one {+# munt} other {+# munten}}
+871|{a} + {b}
+872|+ {extra}
+873|Titel
+874|Banner
+875|Kader
+876|Claxon
+877|Lak
+878|Seizoenslak
+879|Kenteken
+880|Underglow
+881|Startanimatie
+882|Extra
+883|Titel “{name}”
+884|Claxon “{name}”
+885|Lak “{name}”
+886|Seizoenslak “{name}”
+887|Kenteken “{name}”
+888|Underglow “{name}”
+889|Startanimatie “{name}”
+890|Dubbele retrohoorn
+891|Fabriekssirene
+892|Italiaanse fanfare
+893|Scheepshoorn
+894|Poolwit parelmoer
+895|Carbonzwart
+896|Industriële roest
+897|Kameleon
+898|Chroom Racing Red
+899|Neonglow
+900|Chroom zilver
+901|Midnight Run
+902|Retro zwart
+903|Chromen kader
+904|Seizoenskader
+905|Pulseren
+906|Kleurwissel
+907|Gloed
+908|Politieflits
+909|Nachtblauw
+910|Bandenrook wit-zilver
+911|Bandenrook paars
+912|Bandenrook rood
+913|Uitlaatvlammen
+914|Uitlaatknallen
+915|Burn-out
+916|Snelwegduivel
+917|Tunnelrat
+918|Schrik van de politie
+919|Nachtvalk
+920|Baas van de vluchtstrook
+921|Highway Legend
+922|Sleutelaar
+923|Nachtdienst
+924|Baas van het asfalt
+925|XP-boost
+926|2× XP voor {count, plural, one {# rit} other {# ritten}}
+927|Muntenboost
+928|2× munten voor {count, plural, one {# rit} other {# ritten}}
+929|Politiebuffer
+930|Politie pas na 5 in plaats van 3 krappe inhaalacties ({count, plural, one {# rit} other {# ritten}})
+931|Startmultiplier
+932|Alle acties ×{factor} ({count, plural, one {# rit} other {# ritten}})
+933|Tweede kans
+934|1× doorrijden na een crash ({count, plural, one {# rit} other {# ritten}})
+935|×{n}
+936|{count, plural, one {# rit} other {# ritten}}
+937|{name} · {info}
+938|Actief · nog {count, plural, one {# rit} other {# ritten}}
+939|Actief
+940|Activeren
+941|Toch activeren
+942|Vindplaatsen
+943|Dit seizoen niet in de Pass.
+944|{ready} beschikbaar · {active} actief
+945|Pass-boost · niet het hart dat je onderweg oppakt
+946|Tweede kans is een Pass-boost. Het hart dat je onderweg oppakt, staat daar los van.
+947|{count, plural, one {# rit} other {# ritten}} zonder ranglijst
+948|{count, plural, one {Met deze boost telt je volgende rit niet mee voor de ranglijst.} other {Met deze boost telt geen van je volgende # ritten mee voor de ranglijst.}}
+949|In gebruik
+950|Titel kiezen
+951|{count, plural, one {# ontgrendeld} other {# ontgrendeld}}
+952|Je titel staat op je rijderskaart. Haal je eerste titel in de Pass.
+953|Titel niet meer tonen
+954|In dit seizoen
+955|Premium halen
+956|Premium bekijken
+957|Premium voor {price}
+958|Premium actief
+959|Premium Pass
+960|Het Premium-deel is ontgrendeld voor dit seizoen.
+961|Krijg toegang tot de Premium-beloningen van dit seizoen. Met ontgrendelen sla je geen levels over.
+962|Cadeaucode
+963|Premium is nu niet beschikbaar.
+964|Nog eens beluisteren
+965|Naar garage
+966|Level {n} · nu in je garage
+967|Opgehaald · {reward}
+968|Bonuskist · {count, plural, one {+# munt} other {+# munten}}
+969|Nieuwe dagmissie
+970|{boost} geactiveerd
+971|{title} gekozen
+972|Titel wordt niet meer getoond
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP-boost ×2)
+975|Battle Pass: +{xp} XP (waarvan {bonus} door Dubbele XP)
+976|Pass-level {n} bereikt!
+977|Missie voltooid: {mission} (+{xp} XP)
+978|Voltooid
+979|Ruilen
+980|Dagelijks
+981|Wekelijks
+982|Nieuwe missies over
+983|Weekmissies staan los van de dagmissies.
+984|Je hebt je ruil van vandaag al gebruikt.
+985|Je kunt per dag één openstaande missie ruilen.
+986|Missie ruilen
+987|“{mission}” ruilen voor een nieuwe dagmissie? De voortgang van deze missie vervalt. Eén ruil per dag.
+988|Missie niet meer beschikbaar
+989|Rijd {count} km
+990|Haal {count}× krap in
+991|Haal {count}× krap in tijdens één rit
+992|Scoor {count}× “Rakelings”
+993|Scoor {count}× “Rakelings” in één rit
+994|Schud {count}× de politie af
+995|Schud {count}× de politie af in één rit
+996|Rijd meer dan {count} km in één rit
+997|{count, plural, one {Rijd # rit van meer dan {min} km} other {Rijd # ritten van meer dan {min} km}}
+998|Haal multiplier ×{count}
+999|{count, plural, one {# rit met multiplier ×{min}} other {# ritten met multiplier ×{min}}}
+1000|Haal in {count, plural, one {# rit} other {# ritten}} multiplier ×{min}
+1001|Gebruik {count}× nitro
+1002|Rijd {count} km achter elkaar zonder crash
+1003|Passeer {count, plural, one {# afrit} other {# afritten}} in één rit
+1004|Passeer {min, plural, one {# afrit} other {# afritten}} in {count, plural, one {# rit} other {elk van # ritten}}
+1005|Voltooi {count, plural, one {# event} other {# events}}
+1006|Vorm {count}× een reddingsstrook
+1007|Rijd door {count, plural, one {# tunnel} other {# tunnels}}
+1008|Haal {count} km/h
+1009|{count, plural, one {# rit} other {# ritten}} boven {min} km/h
+1010|Haal in {count, plural, one {# rit} other {# ritten}} {min} km/h
+1011|{count, plural, one {# punt} other {# punten}} in één rit
+1012|Verzamel {count, plural, one {# punt} other {# punten}}
+1013|{count}× slipstream
+1014|Ontwijk {count, plural, one {# bumperklever} other {# bumperklevers}}
+1015|Rijd {count} km in de modus Spookrijder
+1016|Speel {count, plural, one {# 1v1-match} other {# 1v1-matches}}
+1017|Win {count, plural, one {# 1v1-match} other {# 1v1-matches}}
+1018|{count}× “Rechts ingehaald”
+1019|Doorsta {count, plural, one {# wegwerkzone} other {# wegwerkzones}}
+1020|Laat je {count}× flitsen
+1021|Verzamel {count, plural, one {# munt} other {# munten}}
+1022|Verzamel {count, plural, one {# munt} other {# munten}} tijdens ritten
+1023|Rijd op {count, plural, one {# dag} other {# verschillende dagen}}
+1024|Voltooi {count, plural, one {# dagmissie} other {# dagmissies}}
+1025|Doorsta {count}× noodweer
+1026|Passeer {count, plural, one {# zwaar transport} other {# zware transporten}}
+1027|Rijd {count, plural, one {# rit} other {# ritten}}
+1028|{a} {b}
+1029|{info} Komt met een update.
+1030|{info}. Activeer in de Pass bij “{tab}”.
+1031|{info}. Ritten met deze boost tellen niet mee voor de ranglijst. Activeer in de Pass bij “{tab}”.
+1032|{count, plural, one {# munt direct op je saldo.} other {# munten direct op je saldo.}}
+1033|De auto komt direct in je garage, inclusief tuning en looks.
+1034|Staat op je rijderskaart onder je naam. Kies hem in de Pass bij “{tab}”.
+1035|Achtergrond van je rijderskaart en van je plek in de ranglijst.
+1036|Kader om je profielfoto – in je profiel en in de ranglijst.
+1037|Kader voor je kenteken, voor al je auto’s. Kies het in je profiel bij “Kentekenkader”.
+1038|Nieuwe underglowmodus. Tuning → Looks → Extra’s → Underglow (de auto moet underglow hebben).
+1039|Gekleurde bandenrook bij dubbele baanwissels, slaloms en controleverlies. Tuning → Looks → Extra’s → Rook.
+1040|Bij het wegrijden spinnen de wielen even door – met rook in jouw rookkleur.

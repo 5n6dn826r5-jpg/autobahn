@@ -1,0 +1,78 @@
+2608|Mode de jeu
+2609|Meilleur score
+2610|Double, esquive et garde ta série.
+2611|Trafic de face
+2612|Trouve la brèche dans le trafic de face.
+2613|{distance} · {gates, plural, one {# porte} many {# de portes} other {# portes}}
+2614|Atteins l’arrivée avant la fin du temps.
+2615|En direct · 3 manches
+2616|Vous roulez en même temps, dans le même trafic.
+2617|Record {points}
+2618|Meilleur temps {time}
+2619|Nitro, diamants, packs
+2620|1v1, comparaison, courses partagées
+2621|{count, plural, one {# badge et titre} many {# de badges et titres} other {# badges et titres}}
+2622|Bannière, cadre, plaque
+2623|Nouveautés et cadeaux
+2624|Graphismes, son, commandes, compte
+2625|Saisir un code cadeau
+2626|Courrier du pilote
+2627|{count, plural, one {# non lu} many {# non lus} other {# non lus}}
+2628|Tout est lu
+2629|Messages
+2630|Cadeau
+2631|Cadeau déjà vu
+2632|Déjà crédité le {date}
+2633|Crédité le {date}
+2634|Vu le {date}
+2635|Voir
+2636|Ouverture…
+2637|Demande d’ami
+2638|{name} veut faire partie de tes amis
+2639|Voir la liste d’amis
+2640|{name} t’a envoyé une course
+2641|{track} · {time}
+2642|Affronter ce temps
+2643|Information
+2644|Nouveauté
+2645|Choisis un nom dans ton profil pilote pour voir ici les demandes d’ami et les courses partagées.
+2646|Les messages d’amis ne sont pas encore configurés sur le serveur.
+2647|Messages d’amis inaccessibles pour le moment.
+2648|Graphismes
+2649|Son
+2650|Commandes
+2651|Détails graphiques
+2652|Faible : moins de décor, pas d’ombres ni de reflets, résolution réduite
+2653|Automatique
+2654|Élevé
+2655|Faible
+2656|Reflets
+2657|Peinture, vitres et chaussée mouillée
+2658|désactivés avec « Faible »
+2659|Réduire les animations
+2660|sans mouvements de caméra, flashs lumineux ni compteurs animés
+2661|suit le réglage du système
+2662|Caméra stabilisée
+2663|moins de secousses et d’inclinaison
+2664|Commandes pendant la conduite
+2665|Côté de la nitro et du klaxon, compteur de l’autre côté
+2666|Main droite
+2667|Main gauche
+2668|Aide
+2669|Refaire le tutoriel de conduite
+2670|Refaire la visite des menus
+2671|{count, plural, one {# joueur bloqué} many {# de joueurs bloqués} other {# joueurs bloqués}}
+2672|Confidentialité
+2673|Profil public
+2674|Showroom visible
+2675|Afficher la plaque
+2676|Afficher les stats de voiture
+2677|Ta plaque n’est transmise que si « {option} » est activé. Sinon, les autres voient une plaque neutre.
+2678|Échec de l’enregistrement
+2679|Ton appareil n’a plus de place pour ta progression. Tout ce que tu gagnes maintenant sera perdu à la fermeture. Libère de l’espace.
+2680|Ton appareil n’a plus de place pour ta progression. Tout ce que tu gagnes maintenant sera perdu à la fermeture. Libère de l’espace ou sauvegarde ta progression avec un compte.
+2681|Distance
+2682|{points} · {distance}
+2683|Achat annulé
+2684|Ton solde confirmé ne suffisait pas pour cet achat. L’article a été rendu, ton solde est de nouveau correct.
+2685|Le prix avait changé avant la confirmation de l’achat. Tes pièces t’ont été rendues. Recharge le jeu pour voir les prix actuels.

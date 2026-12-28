@@ -2,9 +2,10 @@
 // Aufgaben werden aus dem Datum gewürfelt: Wer dieselbe Könnensstufe hat, bekommt am selben Tag dieselben.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave, weekKey } from './save.js?v=20261226051401';
-import { earn } from './coins.js?v=20261226051401';
-import { postLegen } from './mail.js?v=20261226051401';
+import { writeSave, weekKey } from './save.js?v=20261228050039';
+import { earn } from './coins.js?v=20261228050039';
+import { postLegen } from './mail.js?v=20261228050039';
+import { t, datum, sprache } from './i18n.js?v=20261228050039';
 
 
 // Drei Tagesaufgaben (Strecke, Manöver, Fahrt) und eine Wochenaufgabe zu 7.500 Münzen. Jede zahlt einmal pro Tag bzw. Woche (abholen).
@@ -12,7 +13,9 @@ import { postLegen } from './mail.js?v=20261226051401';
 // und Belohnung nach dem Können (weiteste Fahrt und gefahrene Kilometer – nie nach Käufen, Werbung oder Guthaben) und wechseln täglich.
 // Ziel, Text und Belohnung stehen in der Aufgabe selbst: Eine begonnene Aufgabe ändert sich nicht mehr, auch nicht durch ein Update.
 // id bleibt eine der drei bekannten Kennungen (Bild und ältere Spielversionen), m sagt, was gezählt wird; max: bester Wert einer Fahrt.
-const kmText = (g) => (g / 1000).toLocaleString('de-DE');
+// TEXT ist nur der deutsche Text im Spielstand (Feld text, für ältere Spielversionen). Gezeigt wird immer textOf(): ZIEL in der gewählten Sprache.
+const DE = new Intl.NumberFormat('de-DE');
+const kmText = (g) => DE.format(g / 1000);
 const TEXT = {
   meters: (g) => `Fahre insgesamt ${kmText(g)}\u00a0km`,
   near: (g) => `Schaffe ${g} knappe oder sehr knappe Manöver`,
@@ -23,6 +26,17 @@ const TEXT = {
   haarscharf: (g) => `Fahre ${g}-mal haarscharf vorbei`,
   meister: (g) => `Erreiche ${g}-mal den Multiplikator ×5`,
   runden: (g, min) => `Schaffe ${g} Fahrten mit mindestens ${kmText(min)}\u00a0km`,
+};
+const ZIEL = {
+  meters: (g) => t('tasks.goal.distance', { km: g / 1000 }),
+  near: (g) => t('tasks.goal.closePasses', { count: g }),
+  exits: (g) => t('tasks.goal.exits', { count: g }),
+  woche: (g) => t('tasks.goal.distanceWeek', { km: g / 1000 }),
+  lauf: (g) => t('tasks.goal.distanceOneRun', { km: g / 1000 }),
+  geister: (g) => t('tasks.goal.distanceWrongWay', { km: g / 1000 }),
+  haarscharf: (g) => t('tasks.goal.veryClosePasses', { count: g }),
+  meister: (g) => t('tasks.goal.multiplier', { count: g }),
+  runden: (g, min) => t('tasks.goal.runs', { count: g, km: min / 1000 }),
 };
 const DAILY = [
   { id: 'meters', goal: 7500, reward: 750 },
@@ -82,8 +96,10 @@ export function timeLeft(kind) {
   const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   if (kind === 'week') end.setDate(end.getDate() + ((8 - end.getDay()) % 7));
   const h = Math.max(0, Math.floor((end - now) / 3600000));
-  return h >= 48 ? `noch ${Math.floor(h / 24)} Tage` : h >= 1 ? `noch ${h} Std.` : 'endet bald';
+  return restText(h);
 }
+/** Restzeit einer Aufgabe aus vollen Stunden */
+export const restText = (h) => (h >= 48 ? t('tasks.left.days', { count: Math.floor(h / 24) }) : h >= 1 ? t('tasks.left.hours', { count: h }) : t('tasks.left.soon'));
 
 const texten = (p) => (p.text || TEXT[p.m || p.id] || (() => 'Aufgabe'))(p.goal, p.min);
 const fresh = (pool) => pool.map((p, tier) => ({ id: p.id, tier, goal: p.goal, prog: 0, done: false, claimed: false,
@@ -144,8 +160,9 @@ function schliesse(save, kind, raum, liste, erg, vorwaerts = true) {
   einfrieren(kind, liste);
   for (const t of liste) {
     if (t.claimed) continue;
-    if (t.done) { const r = bezahle(save, kind, raum, t); if (r) erg.lohn.push({ raum, text: textOf(kind, t), coins: r.coins }); }
-    else if (vorwaerts) erg.verpasst.push({ kind, raum, id: t.id, text: textOf(kind, t), prog: Math.max(0, Number(t.prog) || 0), goal: t.goal, coins: rewardOf(kind, t).coins });
+    const art = { ...(t.m ? { m: t.m } : {}), ...(t.min ? { min: t.min } : {}) };      // daraus entsteht der Text in der gewählten Sprache
+    if (t.done) { const r = bezahle(save, kind, raum, t); if (r) erg.lohn.push({ kind, raum, id: t.id, text: t.text, goal: t.goal, coins: r.coins, ...art }); }
+    else if (vorwaerts) erg.verpasst.push({ kind, raum, id: t.id, text: t.text, prog: Math.max(0, Number(t.prog) || 0), goal: t.goal, coins: rewardOf(kind, t).coins, ...art });
   }
 }
 /** Liste eines Tages, der schon einmal dran war (verstellte Uhr, Zeitzone): Bezahltes gilt weiter als abgeholt */
@@ -154,19 +171,30 @@ function schonBezahlt(m, kind) {
   for (const t of m[kind]) if (b[belegVon(kind, m[RAUM[kind]], t)]) { t.prog = t.goal; t.done = t.claimed = true; }
 }
 /** „22.12.“ oder „Woche 51“ */
-export const tagText = (raum) => { const x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raum); return x ? `${x[3]}.${x[2]}.` : `Woche ${String(raum).split('-W')[1] || ''}`.trim(); };
-/** nachgereichter Lohn: eine Nachricht im Postfach (roter Punkt), je Wechsel genau eine */
+export const tagText = (raum) => { const x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raum); return x ? datum(new Date(+x[1], x[2] - 1, +x[3]), { day: '2-digit', month: '2-digit' }) : t('tasks.week', { n: String(raum).split('-W')[1] || '' }).trim(); };
+const tagDe = (raum) => { const x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raum); return x ? `${x[3]}.${x[2]}.` : `Woche ${String(raum).split('-W')[1] || ''}`.trim(); };
+/** dieselbe Nachricht in der gewählten Sprache: lohn = Feld lohn der Nachricht im Postfach → { title, text, label }; null = Nachricht von früher, nur mit fertigem Text */
+export const lohnPost = (lohn) => (!Array.isArray(lohn) || !lohn.length ? null : {
+  title: t('tasks.mail.title'), label: t('tasks.mail.action'),
+  text: t('tasks.mail.text', {
+    days: () => [...new Set(lohn.map((x) => x.raum))].map(tagText).reduce((a, b) => t('tasks.list.comma', { a, b })),
+    tasks: () => lohn.map((x) => t('tasks.mail.item', { task: textOf(x.kind, x), coins: x.coins })).join(' · '),
+    coins: lohn.reduce((n, x) => n + x.coins, 0),
+  }),
+});
+/** nachgereichter Lohn: eine Nachricht im Postfach (roter Punkt), je Wechsel genau eine. title, text und label deutsch für ältere Spielversionen */
 function meldeLohn(save, lohn) {
   const raeume = [...new Set(lohn.map((x) => x.raum))], summe = lohn.reduce((n, x) => n + x.coins, 0);
   postLegen(save, {
     id: `aufg:${raeume.join('+')}`, title: 'Aufgabenlohn nachgereicht',
-    text: `Fertig, aber nicht abgeholt (${raeume.map(tagText).join(', ')}): ${lohn.map((x) => `${x.text} (+${x.coins.toLocaleString('de-DE')})`).join(' · ')}. Die ${summe.toLocaleString('de-DE')} Münzen sind schon gutgeschrieben.`,
-    act: { screen: 'aufgaben', label: 'Zu den Aufgaben' },
+    text: `Fertig, aber nicht abgeholt (${raeume.map(tagDe).join(', ')}): ${lohn.map((x) => `${x.text} (+${DE.format(x.coins)})`).join(' · ')}. Die ${DE.format(summe)} Münzen sind schon gutgeschrieben.`,
+    act: { screen: 'aufgaben', label: 'Zu den Aufgaben' }, lohn,
   });
 }
-/** verpasste Aufgaben des letzten Wechsels: { liste: [{ kind, raum, id, text, prog, goal, coins }] } oder null; einmal unter „Aufgaben“ gezeigt */
-export const verpasstVon = (save) => { const v = save.missions && save.missions.verpasst; return v && Array.isArray(v.liste) && v.liste.length ? v : null; };
-export function verpasstGesehen(save) { if (!verpasstVon(save)) return false; save.missions.verpasst = null; writeSave(save); return true; }
+const verpasstRoh = (save) => { const v = save.missions && save.missions.verpasst; return v && Array.isArray(v.liste) && v.liste.length ? v : null; };
+/** verpasste Aufgaben des letzten Wechsels: { liste: [{ kind, raum, id, text, prog, goal, coins }] } oder null; einmal unter „Aufgaben“ gezeigt. text in der gewählten Sprache */
+export const verpasstVon = (save) => { const v = verpasstRoh(save); return v && { ...v, liste: v.liste.map((x) => ({ ...x, text: textOf(x.kind, x) })) }; };
+export function verpasstGesehen(save) { if (!verpasstRoh(save)) return false; save.missions.verpasst = null; writeSave(save); return true; }
 
 /** neue Aufgaben bei neuem Tag/neuer Woche */
 export function refreshMissions(save) {
@@ -180,7 +208,7 @@ export function refreshMissions(save) {
   if (m.day !== d) { const alt = m.day; if (alt) schliesse(save, 'daily', alt, m.daily, erg, d > alt); m.day = d; m.daily = fresh(tagesliste(d, koennen(save))); schonBezahlt(m, 'daily'); changed = true; }
   if (m.week !== w) { const alt = m.week; if (alt) schliesse(save, 'weekly', alt, m.weekly, erg, w > alt); m.week = w; m.weekly = fresh(WEEKLY); schonBezahlt(m, 'weekly'); changed = true; }
   if (erg.verpasst.length) {
-    const neu = new Set(erg.verpasst.map((x) => x.kind)), v = verpasstVon(save);
+    const neu = new Set(erg.verpasst.map((x) => x.kind)), v = verpasstRoh(save);
     m.verpasst = { liste: [...erg.verpasst, ...(v ? v.liste.filter((x) => !neu.has(x.kind)) : [])] };      // je Art nur der letzte Wechsel
   }
   if (erg.lohn.length) meldeLohn(save, erg.lohn);
@@ -191,8 +219,22 @@ export function refreshMissions(save) {
 }
 
 export const defOf = (kind, id) => (kind === 'daily' ? DAILY : WEEKLY).find((p) => p.id === id);
-// Text und Belohnung kommen aus der Aufgabe selbst; eine unbekannte Kennung bringt nie etwas zum Absturz
-export const textOf = (kind, t) => { if (typeof t.text === 'string') return t.text; const d = defOf(kind, t.id); return d ? texten({ ...d, m: t.m, goal: t.goal, min: t.min }) : 'Aufgabe'; };
+/** Was eine gespeicherte Aufgabe zählt: [Schlüssel in TEXT und ZIEL, Mindeststrecke] oder null. „Verpasst“-Einträge von früher haben kein m: dort entscheidet der deutsche Text */
+function zaehlart(kind, a) {
+  if (!defOf(kind, a.id)) return null;
+  if (kind === 'weekly') return ['woche'];
+  if (a.m) return ZIEL[a.m] ? [a.m, a.min || 0] : null;
+  const min = (parseFloat((/mindestens ([\d,]+)\u00a0km$/.exec(a.text) || [])[1]?.replace(',', '.')) || 0) * 1000;
+  const k = Object.keys(TEXT).find((x) => x !== 'woche' && TEXT[x](a.goal, min) === a.text);
+  return k ? [k, min] : [a.id];
+}
+/** Text einer Aufgabe in der gewählten Sprache, erzeugt aus Kennung und Ziel; eine unbekannte Kennung bringt nie etwas zum Absturz */
+export function textOf(kind, a) {
+  const z = zaehlart(kind, a), da = typeof a.text === 'string';
+  if (da && sprache() === 'de' && (!z || TEXT[z[0]](a.goal, z[1]) !== a.text)) return a.text;     // abweichender deutscher Text einer anderen Spielversion bleibt
+  return z ? ZIEL[z[0]](a.goal, z[1]) : t('tasks.goal.unknown');
+}
+// Die Belohnung kommt aus der Aufgabe selbst
 export const rewardOf = (kind, t) => ({ coins: Number.isFinite(t.reward) ? t.reward : (defOf(kind, t.id) || (kind === 'weekly' ? WEEKLY : DAILY)[0]).reward });
 export const claimable = (save) => [...save.missions.daily, ...save.missions.weekly].filter((t) => t.done && !t.claimed).length;
 

@@ -1,0 +1,260 @@
+1041|Lửa phụt ra từ ống xả khi bật nitro và khi nitro kết thúc. Độ xe → Ngoại hình → Phụ kiện → Ống xả.
+1042|Ba tiếng nổ kèm lửa và tia lửa khi nitro kết thúc. Độ xe → Ngoại hình → Phụ kiện → Ống xả.
+1043|Còi mới cho nút còi khi lái. Độ xe → Ngoại hình → Phụ kiện → Còi.
+1044|Sơn của Pass cho tất cả xe của bạn, miễn phí. Độ xe → Ngoại hình → Sơn → Sơn của Pass.
+1045|Xem trước biển số
+1046|Phía sau
+1047|Phía trước
+1048|Ngẫu nhiên
+1049|Đặt lại
+1050|Áp dụng
+1051|Phông chữ: GL-Nummernschild (miễn phí), D-DIN (OFL) · Cờ: flag-icons (MIT) · Huy hiệu các bang Thụy Sĩ: ch-canton-symbols (CC BY-SA 4.0) · Mã địa phương Đức: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Tên hoặc mã
+1054|Tìm thành phố hoặc mã
+1055|Chọn quốc gia
+1056|Tên, ISO hoặc ký hiệu (ví dụ FL)
+1057|Ký hiệu {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · biển số của {country}
+1060|{codes} · không có biển số ô tô
+1061|{codes} · đang thực hiện
+1062|{codes} · giống {country}
+1063|Yêu thích: {country}
+1064|Yêu thích
+1065|Dùng gần đây
+1066|{count, plural, other {# kết quả}}
+1067|Tất cả quốc gia A–Z
+1068|Tất cả
+1069|Châu Âu
+1070|Châu Á
+1071|Châu Phi
+1072|Bắc Mỹ
+1073|Nam Mỹ
+1074|Châu Đại Dương
+1075|Albania
+1076|Áo
+1077|Bosnia và Herzegovina
+1078|Bỉ
+1079|Thụy Sĩ
+1080|Cộng hòa Séc
+1081|Đức
+1082|Tây Ban Nha
+1083|Pháp
+1084|Vương quốc Anh
+1085|Hy Lạp
+1086|Croatia
+1087|Ý
+1088|Liechtenstein
+1089|Bắc Macedonia
+1090|Hà Lan
+1091|Ba Lan
+1092|Serbia
+1093|Thổ Nhĩ Kỳ
+1094|Kosovo
+1095|Biển số
+1096|Quận
+1097|Loại
+1098|Số và chữ cái
+1099|Bang
+1100|Số
+1101|Kraj
+1102|Chữ số đầu tiên
+1103|Phần còn lại
+1104|Mã địa phương
+1105|Chữ cái
+1106|Phần số
+1107|Matrícula
+1108|Département
+1109|Mã vùng
+1110|Mã đời xe
+1111|Chữ cái ngẫu nhiên
+1112|Thành phố
+1113|Chữ số và chữ cái
+1114|Ký hiệu
+1115|Vùng
+1116|Kenteken
+1117|Huyện
+1118|Sê-ri
+1119|Địa phương
+1120|Tỉnh
+1121|Chữ cái và số
+1122|Biển số thường
+1123|Biển số tự chọn
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Genève
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Luzern
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zürich
+1150|{code} Huyện {name}
+1151|{code} Warszawa ({name})
+1152|Tây Warszawa
+1153|Đông Łódź
+1154|{name} (thành phố)
+1155|{name} (quận)
+1156|Kiểu biển sau
+1157|Kiểu biển trước
+1158|Một dòng {size}
+1159|Hai dòng {size}
+1160|Kiểu dài {size}
+1161|Kiểu cao {size}
+1162|Dài {size}
+1163|Chữ nhật {size}
+1164|{size} có dải UK
+1165|{size} hai dòng
+1166|Quốc gia / bang này không dùng biển số trước.
+1167|Không có biển số trước
+1168|Không có biển số
+1169|Đang là biển số của bạn
+1170|Đã có người dùng
+1171|Ngoại tuyến: khi lưu, game sẽ kiểm tra biển số còn trống hay không.
+1172|Biển số này đã có người dùng.
+1173|Biển số này còn trống.
+1174|Hiện không thể tải biển số. Hãy kiểm tra kết nối.
+1175|Tối đa {max, plural, other {# ký tự}}, hiện đang có {n}.
+1176|Chuỗi ký tự này không được phép.
+1177|{field}: không tồn tại.
+1178|{field}: hãy chọn.
+1179|{field}: hãy nhập.
+1180|{field}: cho phép {list}.
+1181|{field}: tổ hợp này không được cấp.
+1182|{field}: không được cấp.
+1183|{field}: đúng {count, plural, other {# chữ số}}.
+1184|{field}: đúng {count, plural, other {# ký tự}}.
+1185|{field}: {min} đến {max, plural, other {# chữ số}}.
+1186|{field}: {min} đến {max, plural, other {# ký tự}}.
+1187|{field}: chỉ dùng chữ số.
+1188|{field}: không có số 0 ở đầu.
+1189|{field}: từ {value} trở lên.
+1190|{field}: tối đa {value}.
+1191|{field}: không được dùng “{char}”.
+1192|Thủ phủ bang: 4 đến 6 ký tự.
+1193|Quận: 3 đến 5 ký tự.
+1194|Biển số tự chọn: chữ cái trước, chữ số sau (ví dụ ABC 1).
+1195|Biển số thường: chữ số trước (không có số 0 ở đầu), chữ cái sau (ví dụ 123 AB).
+1196|Mã đời xe: 02–26 hoặc 51–76.
+1197|Hai chữ cái, ba chữ số, hai chữ cái, ví dụ AB 123 CD (không có O, Q, V, W, X, Y; không bắt đầu bằng Z).
+1198|Dạng A12-B-345 với các chữ cái A, E, O, J, K, M, T.
+1199|Dạng 1-ABC-123: chữ số 1–9, ba chữ cái, ba chữ số.
+1200|Sau chữ cái Kraj: một chữ số, rồi bốn chữ số (ví dụ 1A2 3456).
+1201|Bốn chữ số và ba phụ âm, ví dụ 1234 BCD (không có nguyên âm, không có Q, không có Ñ).
+1202|Dạng AA-123-AA (không có I, O, U; không có SS, không có WW ở đầu).
+1203|Ba chữ cái (A B E Z H I K M N O P T Y X), dấu gạch, bốn chữ số.
+1204|Ba hoặc bốn chữ số, dấu gạch, một hoặc hai chữ cái, ví dụ 123-AB.
+1205|Hai chữ cái, ba chữ số, hai chữ cái, ví dụ GH 123AB (không có I, O, Q, U).
+1206|Bốn chữ số và hai chữ cái, ví dụ 1234 AB (không có Q, W, X, Y).
+1207|Kenteken: số sê-ri theo mẫu RDW, ví dụ GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Sê-ri không khớp với mã huyện (2 chữ cái: 12345, 1234A, 123AC; 3 chữ cái: A123, 12AC).
+1209|Ba hoặc bốn chữ số, dấu gạch, hai chữ cái, ví dụ 123-AB.
+1210|Sau mã tỉnh: 1 chữ cái + 4–5 chữ số, 2 chữ cái + 3–4 chữ số hoặc 3 chữ cái + 2–3 chữ số.
+1211|Ba chữ số (101–999) và hai chữ cái A–Q, ví dụ 234-AB.
+1212|520 × 112 theo DPSHTRR. Không có mã vùng. Chữ cái không gồm O, Q, V, X, Y, W; Z ở đầu chỉ dành cho xe nhà nước.
+1213|520 × 120 hoặc 300 × 200, chiều cao chữ 67 mm, sọc viền đỏ-trắng-đỏ (chiều cao sọc 8 mm là ước tính). Huy hiệu bang được giản lược nhiều, kèm tên bang. Phông chữ: D-DIN gần giống. Không thể chọn mã cơ quan (BH, BP, FV, JW, chính quyền bang). Mã B = Bregenz (nguồn cũng ghi B cho chính quyền bang Burgenland).
+1214|520 × 110, không có dải quốc gia, không gắn với địa phương. Chỉ dùng các chữ cái trông giống nhau trong chữ Latinh và Kirin: A E O J K M T.
+1215|520 × 110, chữ và viền màu đỏ ruby (RAL 3003). Dạng chữ số-ba chữ cái-ba chữ số.
+1216|Kích thước trước 300 × 80, sau 500 × 110 hoặc 300 × 160 (Wikipedia/VTS). Phông chữ: D-DIN gần giống chữ trên biển số Thụy Sĩ. Tối đa 6 chữ số; mức tối đa của từng bang chưa có nguồn riêng. Viền và chiều cao chữ suy ra từ ảnh tham khảo.
+1217|520 × 110. Ký tự thứ hai = chữ cái Kraj, sau đó là chữ số hoặc chữ cái, dấu cách, bốn chữ số.
+1218|FE-Mittelschrift (GL-Nummernschild, miễn phí), tổ hợp quá dài thì dùng chữ hẹp Engschrift theo FZV. Tem được vẽ đơn giản hóa. Dải Euro 44 mm trên chiều cao bên trong (nguồn ghi 45 × 88 mm, hình vẽ theo ảnh tham khảo).
+1219|500 × 110, số dùng toàn quốc: bốn chữ số và ba phụ âm (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, số dùng toàn quốc (không gắn với địa phương). Dải bên phải: tự do chọn số département. Chữ cái không gồm I, O, U; SS và WW không được cấp.
+1221|Trước màu trắng, sau màu vàng, chiều cao ký tự 79 mm, khoảng cách nhóm 33 mm. Phông chữ bắt buộc (Charles Wright 2001) không miễn phí: D-DIN Bold gần giống. Mã vùng: chữ cái đầu theo khu vực DVLA (không có I, Q, Z), chữ thứ hai không có I, Q, Z (không phải tổ hợp nào cũng thực sự được cấp). Dạng biển Bắc Ireland chưa có.
+1222|520 × 110. Chỉ có Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (trông giống A B E Z H I K M N O P T Y X).
+1223|520 × 110. Quốc huy Croatia nằm giữa mã thành phố và các chữ số. Không dùng Q, W, X, Y.
+1224|Sau 520 × 110, trước 360 × 110. Dải bên phải (năm/tỉnh) là tùy chọn. Chữ cái không gồm I, O, Q, U.
+1225|Chữ trắng trên nền đen, bán kính góc 1 cm, quốc huy nhỏ (chia vàng/đỏ, viền đen) giữa FL và số. Phông chữ như ở Thụy Sĩ: D-DIN gần giống. Tối đa 5 chữ số.
+1226|520 × 110, đường viền có bán kính góc 12. Dải đỏ: mã vùng và hai chữ cái cuối bằng chữ Kirin. Chữ cái không gồm Q, W, X, Y.
+1227|Phông chữ Kenteken không miễn phí: D-DIN Bold gần giống. Cách chia dòng trên biển 340 × 210 chưa có nguồn (giả định: nhóm 1–2 ở trên, nhóm 3 ở dưới).
+1228|520 × 110. Mã huyện hai chữ cái: 5 chữ số, 4 chữ số + chữ cái hoặc 3 chữ số + 2 chữ cái; mã ba chữ cái: chữ cái + 3 chữ số hoặc 2 chữ số + 2 chữ cái. Không có Q; B, D, I, O, Z không có trong sê-ri.
+1229|520 × 110 (Infobox; trong bài viết là 520,5 × 112,9). Giữa mã địa phương và chữ số là thập tự Serbia trên khiên, bên dưới là mã địa phương bằng chữ Kirin. Từ 2017 không còn Ć Č Š Ž Đ W Y trong sê-ri.
+1230|520 × 110, dải TR màu xanh không có sao EU. Phông chữ không được nêu tên: D-DIN Bold gần giống. Chữ cái không gồm Ç Ğ İ Ö Ş Ü Q W X; sau mã tỉnh tối đa 6 ký tự.
+1231|520 × 110, trắng phản quang, viền đen 4 mm, chữ đen. Mã vùng, huy hiệu, ba chữ số (từ 101), dấu gạch, hai chữ cái A–Q.
+1232|Đối thủ
+1233|Tích lũy uy tín trong các lượt chạy thường, hoàn thành nhiệm vụ của đối thủ tiếp theo – rồi họ sẽ thách đấu bạn. Trong cuộc đua, bạn lái một chiếc xe mượn nguyên bản.
+1234|Hạng {place}
+1235|“{text}”
+1236|Xe mượn của bạn
+1237|ĐÃ HẠ
+1238|Uy tín của bạn
+1239|mốc tiếp theo {n}
+1240|{count, plural, other {{n} xu}}
+1241|{n} XP Pass
+1242|{n} uy tín
+1243|Danh hiệu “{title}”
+1244|Sơn + nhãn dán
+1245|Tái đấu
+1246|Tái đấu · có phần thưởng
+1247|Thách đấu
+1248|Quãng đường
+1249|Vẫn đang khóa – hoàn thành cả hai:
+1250|Uy tín {n} / {goal}
+1251|Lên đường đi – đối thủ sẽ xuất hiện trong lượt chạy tới.
+1252|Thách đấu · Hạng {place}
+1253|Tái đấu · Hạng {place}
+1254|Thắng cuộc đua · Đối thủ hạng {place}
+1255|Thua cuộc đua · Đối thủ hạng {place}
+1256|Đâm xe – thua cuộc đua · Đối thủ hạng {place}
+1257|Bị chặn lại – thua cuộc đua · Đối thủ hạng {place}
+1258|VS
+1259|Xe mượn của bạn: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} PS · 0–100 trong {time} s · {speed} km/h · nguyên bản, không độ
+1261|Quãng đường: <b>{distance}</b>
+1262|Quãng đường: <b>{distance}</b> · mạnh hơn lần đầu một chút
+1263|Bắt đầu
+1264|Đang tải xe mượn…
+1265|Thắng trận tái đấu – phần thưởng tuần này bạn đã nhận rồi.
+1266|Sơn “{paint}” cho {car} của bạn
+1267|Mới: Danh hiệu “{title}” · {paints} · Nhãn dán “{sticker}”
+1268|Mới: Danh hiệu “{title}” · {paints} · Nhãn dán “{sticker}” · <b>{special}</b> trong gara của bạn
+1269|Đối thủ tiếp theo · Hạng {place}
+1270|{ruf} uy tín + {task}
+1271|Bạn đã hạ cả 10 đối thủ. Giờ bạn là số 1.
+1272|Chỉ thiếu {n} s!
+1273|Đua lại
+1274|Uy tín: +{n} (tổng {total})
+1275|Đối thủ {name}: {task}
+1276|Một đối thủ đang chờ bạn – lên đường đi!
+1277|{name} đã đâm xe!
+1278|Cảnh sát đang đuổi cả hai!
+1279|Chặng 1: Xe cộ đông đúc
+1280|Chặng 2: Cảnh sát
+1281|Chặng 3: Giông bão
+1282|PHÁT HIỆN ĐỐI THỦ
+1283|THẮNG
+1284|{n} / {goal, plural, other {# lượt chạy hoàn thành ở chế độ Cổ điển}}
+1285|{goal, plural, other {Hoàn thành # lượt chạy ở chế độ Cổ điển}}
+1286|{n} / {goal} km trên làn dừng khẩn cấp
+1287|Chạy {goal} km trên làn dừng khẩn cấp
+1288|{n} / {goal} × Lạng lách
+1289|{goal}× Lạng lách
+1290|{n} / {goal} × Né xe bám đuôi
+1291|{goal}× Né xe bám đuôi
+1292|{n} / {goal} × Núp gió
+1293|{goal}× Núp gió
+1294|{n} / {goal} × Chuyển hai làn
+1295|{goal}× Chuyển hai làn
+1296|{n} / {goal} × Cắt đuôi cảnh sát
+1297|{goal}× Cắt đuôi cảnh sát
+1298|{n} / {goal} × Siêu sát
+1299|{goal}× Siêu sát
+1300|{n} / {goal} × Lấy lại tay lái

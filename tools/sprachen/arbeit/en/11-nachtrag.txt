@@ -1,0 +1,158 @@
+2347|{item}: {detail}
+2348|Premium is currently available by gift code.
+2349|Place {place}: {name}, {value}
+2350|Profile badges
+2351|No badges yet. You unlock achievements by driving.
+2352|You get titles in the Battle Pass, for beating rivals, from mastery level 5, and at achievement level V.
+2353|No title
+2354|Selected vehicle
+2355|Mastery level {level}
+2356|Distance
+2357|Streak
+2358|Under previous rules
+2359|Scoring has been reworked. You keep these records, and new runs are counted separately.
+2360|until {date}
+2361|on {date}
+2362|{track} time trial
+2363|License plate
+2364|Next license plate change: <b>{price}</b>. Trying things out, random plates, and switching the plate format are free.
+2365|Each license plate exists only once: taken ones are locked.
+2366|Garage
+2367|Coming soon
+2368|Filter vehicles
+2369|{tab}, {count, plural, one {# vehicle} other {# vehicles}}
+2370|Previous car
+2371|Next car
+2372|Tune this car
+2373|Mark as dream car
+2374|Dream car
+2375|{km} km to go
+2376|{price} to go
+2377|Mark as favorite
+2378|Remove from favorites
+2379|View
+2380|Back to overview
+2381|Bought and selected.
+2382|View owned cars
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mastery · Level {level}
+2386|Max level
+2387|Next reward: <em>{reward}</em>
+2388|{n} s to 100
+2389|Special task: {task}
+2390|{progress} · Task completed
+2391|{progress} · Task completed – saved
+2392|{progress} · then it’s free
+2393|Battle Pass only · Tier {level} (Premium)
+2394|Battle Pass only · Tier {level} (Free)
+2395|Not for sale in the shop – unlock it in the pass.
+2396|From {km} km · {price}
+2397|Available now · {price}
+2398|Driven: {done} / {goal} km · {left} km to go
+2399|Driven: {done} / {goal} km · distance reached
+2400|{price} still needed
+2401|Drive
+2402|Buy · {price}
+2403|Battle Pass · Tier {level}
+2404|Locked · {km} km to go
+2405|Locked · {price} short
+2406|Test drive · Video
+2407|{count, plural, one {one run · #× left today} other {one run · #× left today}}
+2408|Used up for today
+2409|Video playing…
+2410|Confirm purchase
+2411|Tuning
+2412|Looks
+2413|not selected
+2414|Installed
+2415|Bought
+2416|Stock: you get more acceleration and top speed from stage I.
+2417|Stock: you get a lowered ride, less body roll, and steadier lane changes from stage I.
+2418|Stock: you get more direct steering, more grip, and faster lane changes from stage I.
+2419|Stock: you get a longer and stronger boost from stage I.
+2420|Highest stage reached. You keep every stage you’ve bought and can switch between them at any time.
+2421|Stage {level} installed
+2422|Stock installed
+2423|Install stage {level}
+2424|Install stock
+2425|Buy stage {level} first
+2426|Buy stage {level} · {price}
+2427|{area} stage {level}
+2428|Back to engine, suspension, handling, nitro
+2429|Boost
+2430|Stickers
+2431|Body kit
+2432|Extras
+2433|Horn
+2434|Smoke
+2435|Exhaust
+2436|Pass tier {level}
+2437|Battle Pass
+2438|Preview
+2439|Equipped
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Equip
+2443|Exhaust sound
+2444|Original sound
+2445|Sport
+2446|Deeper under load
+2447|Race
+2448|Direct and raw
+2449|needs engine stage {level}
+2450|Listen
+2451|Effect
+2452|Flames when nitro kicks in and when it ends · Backfires bang when nitro ends and, with Race, when you let off the gas
+2453|Burnout at launch
+2454|Colored smoke during double lane changes, slaloms, and loss of control
+2455|Tap to listen · use the horn button while driving
+2456|Your personal license plate
+2457|Your personal license plate – applies to all your cars
+2458|Change license plate
+2459|Quick select
+2460|{part} finish
+2461|Loading parts…
+2462|The parts can’t be reached right now. They’ll appear as soon as you’re back online.
+2463|There are no body kit parts for this vehicle.
+2464|Not available for this model: {parts}.
+2465|One purchase unlocks all variants and finishes of the part. Looks only: handling and hitbox stay the same.
+2466|Not enough coins · {price}
+2467|Apply · {price}
+2468|Loading showroom…
+2469|Back to leaderboard
+2470|Choose car
+2471|Block
+2472|Unblock
+2473|Report
+2474|You need an internet connection to view other driver profiles.
+2475|No public driver profile found.
+2476|This driver profile is private.
+2477|This showroom isn’t public.
+2478|You don’t have a vehicle on display yet. Pick one of your cars.
+2479|This player doesn’t have a vehicle on display yet.
+2480|This vehicle isn’t available in your current game version yet.
+2481|The vehicle couldn’t be loaded.
+2482|Place {rank}
+2483|Likes for all vehicles
+2484|Like
+2485|You can’t like your own vehicles
+2486|Create a driver profile first to give likes.
+2487|Your like couldn’t be saved. Try again.
+2488|Vehicle specs
+2489|Power
+2490|→ {value}
+2491|Driven with this car
+2492|Stage {level}
+2493|Driver stats
+2494|Top speed
+2495|Kilometers driven
+2496|Vehicles
+2497|Most driven
+2498|Missions completed
+2499|Likes received
+2500|Light: day/night with headlights
+2501|Start engine
+2502|Horn
+2503|Boost
+2504|Reset camera

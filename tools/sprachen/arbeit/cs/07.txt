@@ -1,0 +1,260 @@
+1562|Premium Pass teď v obchodě není.
+1563|Nákup se zatím nepodařilo potvrdit. Při příštím spuštění se ověří znovu.
+1564|Nepovedlo se to. Nic se neodečetlo.
+1565|Výměna diamantů
+1566|Webový obchod
+1567|Obchod s aplikacemi
+1568|Boost
+1569|Jedna zásoba pro všechna auta
+1570|Sezóna {no}
+1571|Zdarma
+1572|Zdarma: {coins, plural, one {# mince} few {# mince} many {# mince} other {# mincí}} + {nitro} nitro
+1573|Zhlédnout video · dnes ještě {left}×
+1574|Pro dnešek vyčerpáno – zítra znovu
+1575|Dvojité XP do Battle Passu
+1576|Aktivní pro tvou příští jízdu
+1577|Na příští jízdu · dnes ještě {left}×
+1578|Denní kolo štěstí
+1579|Vyhraj mince, nitro nebo XP boost
+1580|Dnes už roztočeno – zítra znovu
+1581|Získáno: +{coins, plural, one {# mince} few {# mince} many {# mince} other {# mincí}} a {nitro} nitro.
+1582|Dvojité XP do Battle Passu jsou aktivní pro tvou příští jízdu.
+1583|Video běží…
+1584|Video není k dispozici nebo bylo přerušeno – tentokrát bez odměny. Zkus to za chvilku znovu.
+1585|Video není k dispozici nebo bylo přerušeno. Zkus to za chvilku znovu.
+1586|Kolo štěstí
+1587|Točíš 1× denně – po krátkém videu.
+1588|Dnes už roztočeno – zítra znovu.
+1589|Roztočit · video
+1590|Kolo se točí…
+1591|Výhra: <b>{prize}</b>
+1592|Výhra: <b>{prize}</b> – aktivuješ v Battle Passu v záložce Boosty.
+1593|XP boost (3 jízdy)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Vyměnit za mince
+1597|Teď nejsou žádné nabídky výměny.
+1598|Vybrat výměnu
+1599|{coins, plural, one {# mince} few {# mince} many {# mince} other {# mincí}} za {diamonds, plural, one {# diamant} few {# diamanty} many {# diamantu} other {# diamantů}}
+1600|{coins, plural, one {# mince} few {# mince} many {# mince} other {# mincí}} za {diamonds, plural, one {# diamant} few {# diamanty} many {# diamantu} other {# diamantů}} – nedostatek diamantů
+1601|O {percent} % více mincí za diamant
+1602|Platíš diamanty ze svého zůstatku – žádné skutečné peníze, žádná zpětná výměna.
+1603|Platí se z tvého zůstatku. Zpětná výměna není možná.
+1604|Vyměnit {count, plural, one {# diamant} few {# diamanty} many {# diamantu} other {# diamantů}}
+1605|{count, plural, one {Připsána # mince.} few {Připsány # mince.} many {Připsáno # mince.} other {Připsáno # mincí.}}
+1606|Dostaneš
+1607|Cena
+1608|Tvůj zůstatek
+1609|Diamanty poté
+1610|Mince poté
+1611|Sezóna
+1612|<b>Chybí ti {count, plural, one {#{open} diamant{close}} few {#{open} diamanty{close}} many {#{open} diamantu{close}} other {#{open} diamantů{close}}}.</b>
+1613|Na balíčky diamantů
+1614|Zpracovává se…
+1615|Je třeba nový náhled
+1616|Utratit {count, plural, one {# diamant} few {# diamanty} many {# diamantu} other {# diamantů}}
+1617|Teď nejsou žádné balíčky diamantů.
+1618|Balíčky
+1619|Balíček diamantů {name}, {count, plural, one {# diamant} few {# diamanty} many {# diamantu} other {# diamantů}}, {price} – {status}
+1620|Cena není k dispozici
+1621|Zatím není spuštěno
+1622|Není k dispozici
+1623|Koupit ve webovém obchodě
+1624|Koupit
+1625|Cena se načítá…
+1626|Balíček {name}
+1627|Balíček {name} · {unit} za 100
+1628|Balíček {name} · nejlepší cena za kus
+1629|Balíček {name} · {unit} za 100 · nejlepší cena za kus
+1630|Nákup za skutečné peníze ve webovém obchodě na highwayoverdose.com. Diamanty se pak ve hře objeví automaticky.
+1631|Nákup za skutečné peníze přes tvůj obchod s aplikacemi. Platí cena, která je tam uvedená.
+1632|Diamanty nepropadnou, ani při změně sezóny. Žádné vyplacení, žádná zpětná výměna, žádné obchodování mezi hráči.
+1633|Balíček diamantů
+1634|Řidič
+1635|Host
+1636|Celková cena
+1637|Nákup za skutečné peníze
+1638|Nákup za skutečné peníze · {price}
+1639|Nákup probíhá ve webovém obchodě. Přihlas se tam ke stejnému hernímu účtu.
+1640|Obchod s aplikacemi ti ukáže konečnou cenu a požádá tě o potvrzení.
+1641|Otevřít web
+1642|Přejít do obchodu
+1643|Webový obchod otevřen. Po nákupu se diamanty objeví tady.
+1644|{count, plural, one {Připsán # diamant.} few {Připsány # diamanty.} many {Připsáno # diamantu.} other {Připsáno # diamantů.}}
+1645|Testovací režim
+1646|Žádné skutečné peníze se nestrhnou.
+1647|Přeskočit úrovně
+1648|Za diamanty · od {n}
+1649|Teď neběží žádná sezóna. Úrovně nelze koupit.
+1650|Máš poslední úroveň.
+1651|Až do konce
+1652|{count, plural, one {# úroveň} few {# úrovně} many {# úrovně} other {# úrovní}}
+1653|Z úrovně {from} na {to}
+1654|Z úrovně {from} na {to} · každá o {percent} % levnější
+1655|Jsi na úrovni {level} z {tiers}. Úrovně odemykají odměny, které si pak vyzvedneš jako obvykle. Prémiové odměny jsou jen s Premium Passem – nákup úrovní ho neodemkne.
+1656|Tyto odměny si budeš moct vyzvednout:
+1657|Tyto odměny si budeš moct vyzvednout (prémiové jen s Premium Passem):
+1658|Úroveň
+1659|Zdarma
+1660|Premium
+1661|Aktuální úroveň
+1662|Cílová úroveň
+1663|Tvůj postup v rámci úrovně zůstane zachován. Úroveň řidiče a žebříček se nemění.
+1664|Úroveň {level} dosažena. Vyzvedni si odměny v Battle Passu.
+1665|Premium Pass
+1666|Už odemčeno
+1667|Tato sezóna
+1668|Odemknout Premium
+1669|Odemkne prémiovou řadu této sezóny, i pro už dosažené úrovně. Platí jen pro probíhající sezónu.
+1670|Premium Pass odemčen. Vyzvedni si prémiové odměny v Battle Passu.
+1671|Banner „{name}“
+1672|Banner
+1673|Rámeček „{name}“
+1674|Rámeček
+1675|Odměna
+1676|{coins, plural, one {Z obchodu převzata # mince.} few {Z obchodu převzaty # mince.} many {Z obchodu převzato # mince.} other {Z obchodu převzato # mincí.}}
+1677|{tiers, plural, one {Z obchodu převzata # úroveň Battle Passu.} few {Z obchodu převzaty # úrovně Battle Passu.} many {Z obchodu převzato # úrovně Battle Passu.} other {Z obchodu převzato # úrovní Battle Passu.}}
+1678|Převzato z obchodu: {coins, plural, one {# mince} few {# mince} many {# mince} other {# mincí}} a {tiers, plural, one {# úroveň Battle Passu} few {# úrovně Battle Passu} many {# úrovně Battle Passu} other {# úrovní Battle Passu}}.
+1679|Vybrat láhve
+1680|{count, plural, one {# láhev} few {# láhve} many {# láhve} other {# lahví}}
+1681|+{count, plural, one {# láhev} few {# láhve} many {# láhve} other {# lahví}}
+1682|{count, plural, one {# mince} few {# mince} many {# mince} other {# mincí}} za kus
+1683|{count, plural, one {# láhev} few {# láhve} many {# láhve} other {# lahví}} nitra za {price, plural, one {# minci} few {# mince} many {# mince} other {# mincí}}, {each, plural, one {# mince} few {# mince} many {# mince} other {# mincí}} za kus
+1684|O {percent} % levněji
+1685|Dvojnásobné body
+1686|Body ×{n}
+1687|Dokud je nitro aktivní, počítají se tvoje body dvojnásobně. Láhve platí pro všechna tvoje auta.
+1688|Dokud je nitro aktivní, počítají se tvoje body ×{n}. Láhve platí pro všechna tvoje auta.
+1689|Koupit nitro
+1690|Koupit za {price}
+1691|+{count, plural, one {# láhev nitra} few {# láhve nitra} many {# láhve nitra} other {# lahví nitra}}
+1692|Nedostatek místa
+1693|Do zásoby se vejde nejvýš {max} lahví. Už máš {have}. Celý balíček se nevejde – proto je nákup zablokovaný.
+1694|Do zásoby se vejde nejvýš {max} lahví. Už máš {have}, {free, plural, one {vejde se už jen #} few {vejdou se už jen #} many {vejde se už jen #} other {vejde se už jen #}}. Celý balíček se nevejde – proto je nákup zablokovaný.
+1695|Nedostatek mincí
+1696|Cena: {cost, plural, one {# mince} few {# mince} many {# mince} other {# mincí}}. Chybí ti <b>{missing, plural, one {# mince} few {# mince} many {# mince} other {# mincí}}</b>. Můžeš vyměnit diamanty za mince – nic se nestane automaticky.
+1697|Cena
+1698|Zůstatek
+1699|Poté
+1700|Chybí ti
+1701|Koupit
+1702|{action} · {price}
+1703|Nekoupeno
+1704|Už nemáš dost mincí. Nic se neodečetlo.
+1705|Tohle už ti patří. Nic se neodečetlo.
+1706|Tvoji hru teď nejde uložit. Nic se neodečetlo.
+1707|Nákup teď není možný. Nic se neodečetlo.
+1708|Cena se změnila. Nic se neodečetlo. Zkontroluj prosím novou částku.
+1709|Nové ceny
+1710|Je tu nová verze hry se změněnými cenami. Nic se neodečetlo. Načti prosím hru znovu.
+1711|Máme nové ceny. Načti prosím hru znovu.
+1712|Načíst znovu
+1713|Mince: {n}
+1714|Mince: {n}. Vyměnit za mince
+1715|Diamanty: {n}
+1716|Diamanty: {n}. Koupit diamanty
+1717|Láhve nitra: {n}
+1718|Láhve nitra: {n}. Koupit nitro
+1719|není k dispozici
+1720|{n} mil.
+1721|{n} mld.
+1722|Hra se načítá
+1723|Tip k jízdě · Pruh změníš tažením doleva nebo doprava.
+1724|Tip k jízdě · Drž se za autem, dokud se modrý ukazatel nenaplní, pak vyjeď do strany: to je závětří.
+1725|Tip k jízdě · Stavby jsou ohlášené {distance} předem. Přejeď včas do volného pruhu.
+1726|Tip k jízdě · V časovce ti každá ze čtyř bran přidá 14 sekund.
+1727|Tip k jízdě · Těsná předjetí dávají body navíc, kontakt tě stojí sérii.
+1728|Tažením vyrazíš
+1729|Pauza
+1730|Jet dál
+1731|Ukončit jízdu
+1732|Ukončená jízda se počítá: body, kilometry i mince ti zůstanou.
+1733|Zvuk
+1734|Motor
+1735|Hudba
+1736|Vibrace
+1737|Policie
+1738|Ztráta kontroly
+1739|Rychle klepej!
+1740|Kontrola zpět
+1741|Zatroubit
+1742|Zapálit nitro
+1743|Odstavný pruh
+1744|Bouračka
+1745|Verze {version}
+1746|Motor a výfuk
+1747|Turbo a mechanika
+1748|Vítr a silnice
+1749|Nitro a superboost
+1750|Střílení z výfuku
+1751|Provoz a okolí
+1752|Nabídky a hlášení
+1753|Rival
+1754|Úvod
+1755|Prohlídka nabídek
+1757|Instalace
+1758|Odměna
+1759|Zásilka
+1760|Nastavit profil řidiče
+1763|Odemčení
+1766|Dispečink
+1767|Nabídka
+1768|{time}
+1769|CÍL
+1770|BRÁNA {gate}  +{bonus} S
+1771|Zbývá
+1772|Další brána
+1773|Cíl
+1774|{n} M
+1775|{km} / {total} KM
+1776|Brána {gate} / {total}
+1777|Brána {gate}  +{bonus} s
+1778|Úsek {time}
+1779|{delta} k nejlepšímu
+1780|{world} / Časovka
+1781|Cíl
+1782|Čas vypršel
+1783|Bouračka
+1784|Vzdáno
+1785|Moc dlouho v odstavném pruhu
+1786|Nedokončeno
+1787|{from} – {to} km
+1788|{from} – {to} km · cíl
+1789|Úseky
+1790|Nový nejlepší čas · {delta}
+1791|První nejlepší čas na této trati
+1792|{delta} k nejlepšímu času {time}
+1793|Nejlepší čas {time}
+1794|Žádná brána nedosažena
+1795|Sériové zapůjčené auto · bez nitra, záchrany a extra bonusů
+1796|Jet znovu
+1797|Poslat přátelům jako ducha
+1798|{name} v cíli
+1799|Tvůj nejlepší čas už je v cíli
+1800|nastejno: {name}
+1801|nastejno s tvým nejlepším časem
+1802|{name}: ztráta {delta}
+1803|{delta} za tvým nejlepším časem
+1804|{name}: náskok {delta}
+1805|{delta} před nejlepším časem
+1806|Jiný formát záznamu.
+1807|Patří k jiné trati nebo verzi pravidel.
+1808|Záznam je neúplný.
+1809|Nemožný čas.
+1810|Čas neodpovídá záznamu.
+1811|Čas neodpovídá nahlášenému nejlepšímu času.
+1812|Chybí mezičasy.
+1813|Záznam není věrohodný.
+1814|Jízda končí před cílem.
+1815|Mezičasy neodpovídají hodinám.
+1816|Mezičasy neodpovídají jízdě.
+1817|Sériové
+1818|Motor
+1819|Vyšší zrychlení a maximální rychlost
+1820|Podvozek
+1821|Snížení, menší náklony, klidnější změna pruhu
+1822|Řízení
+1823|Přímější řízení, lepší přilnavost, rychlejší změna pruhu
+1824|Nitro
+1825|Delší a silnější boost
+1826|0–100 km/h

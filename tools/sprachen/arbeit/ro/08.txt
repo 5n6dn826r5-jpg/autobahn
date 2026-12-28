@@ -1,0 +1,260 @@
+1827|Viteză maximă
+1828|Coborâre
+1829|Ruliu
+1830|Stabilitate la schimbul benzii
+1831|Răspunsul direcției
+1832|Aderență
+1833|Viteza schimbului de bandă
+1834|Durata impulsului
+1835|Viteză extra
+1836|Forța impulsului
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Eleron spate
+1841|Difuzor spate
+1842|Lip față
+1843|Praguri laterale
+1844|Capotă
+1845|Widebody
+1846|Discret
+1847|Sport
+1848|Race
+1849|Performance
+1850|Lat
+1851|Culoarea mașinii
+1852|Negru lucios
+1853|Negru mat
+1854|Carbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Neoane pornite
+1859|Previzualizare
+1860|Zi
+1861|Noapte
+1862|Mod
+1863|Static
+1864|Respirație
+1865|Curcubeu
+1866|Val
+1867|Două culori
+1868|Viteză
+1869|Pulsație
+1870|Schimb de culori
+1871|Jar
+1872|Girofar
+1873|Albastru nocturn
+1875|Editează culoarea
+1876|Culoarea 1
+1877|Culoarea 2
+1878|Față
+1879|Spate
+1880|Culori neon
+1881|Intensitate
+1882|oprit
+1883|O singură plată de {price} pentru această mașină, apoi toate culorile și modurile sunt gratuite.
+1884|Neoane · lipsesc {price}
+1885|Cumpără neoane · {price}
+1886|Neoane
+1887|Finisaj
+1888|Lucios
+1889|Reflexii clare și precise
+1890|Mat
+1891|Reflexii largi și difuze
+1892|Satinat
+1893|Luciu mătăsos discret
+1894|Metalizat
+1895|Strălucire metalică
+1896|Perlat
+1897|A doua culoare, se schimbă după unghi
+1898|Culoare perlată
+1899|Saturație perlat
+1900|Intensitate
+1901|Din fabrică
+1902|Fabrică · {hex}
+1903|Vopsea la alegere deblocată pentru această mașină: toate culorile și finisajele sunt gratuite.
+1904|Vopsea la alegere: o singură plată de {price} pentru această mașină, apoi toate culorile și finisajele sunt gratuite. Vopseaua din fabrică este mereu gratuită. Sold: {balance}
+1905|Vopsea · lipsesc {price}
+1906|Cumpără vopsea · {price}
+1907|Vopsea la alegere
+1908|Vopsele din pass
+1909|Vopsele speciale
+1910|Vopsea din Battle Pass, gratuită pentru toate mașinile tale.
+1911|Alb polar perlat
+1912|Negru carbon
+1913|Rugină industrială
+1914|Cameleon
+1915|Crom Racing Red
+1916|Strălucire neon
+1917|Midnight Run
+1918|Crom argintiu
+1919|Grafit satinat
+1920|Vopsea de maestru
+1921|Cerc cromatic: culoarea jantelor
+1922|Jantă de serie
+1923|Culoarea jantelor deblocată pentru această mașină: toate culorile sunt gratuite.
+1924|Culoarea jantelor: o singură plată de {price} pentru această mașină, apoi toate culorile sunt gratuite. Janta de serie este mereu gratuită. Sold: {balance}
+1925|Jante · lipsesc {price}
+1926|Cumpără jante · {price}
+1927|Culoarea jantelor
+1928|Culori de boost
+1929|Original
+1930|Cerc cromatic: culoarea boostului
+1931|Culoarea boostului deblocată pentru această mașină: toate culorile sunt gratuite. Doar aspect, boostul rămâne la fel de puternic.
+1932|Culoarea boostului: o singură plată de {price} pentru această mașină, apoi toate culorile sunt gratuite. Originalul este mereu gratuit. Doar aspect, fără performanță în plus. Sold: {balance}
+1933|Boost · lipsesc {price}
+1934|Cumpără boost · {price}
+1935|Culoarea boostului
+1936|Numere
+1937|Dungi
+1938|Forme
+1939|Flăcări
+1940|Sponsori
+1941|Taguri
+1942|Rivali
+1943|Mod
+1944|Rotește
+1945|Plasează
+1946|Anulează ultimul pas
+1947|Refă
+1948|{index} din {total}
+1949|+ Sticker nou
+1950|Rotație
+1951|Mărime
+1952|Duplică
+1953|Adu în față
+1954|Trimite în spate
+1955|Trage ca să rotești mașina, în sus sau în jos ca să schimbi unghiul, cu două degete ca să faci zoom. Ca să lipești, alege „{place}”.
+1956|Atinge un loc vopsit ca să lipești „{name}”.
+1957|Trage stickerul ca să-l muți sau atinge alt loc. Atinge un sticker ca să-l selectezi.
+1958|Alege un sticker de mai sus sau atinge unul deja lipit.
+1959|{count, plural, one {Maximum # sticker pe mașină.} few {Maximum # stickere pe mașină.} other {Maximum # de stickere pe mașină.}}
+1960|Aici nu merg stickere: geamurile, farurile, anvelopele și numărul de înmatriculare sunt protejate.
+1961|Nr. {n}
+1962|Dungi duble
+1963|Dungi duble negre
+1964|Dungă laterală
+1965|Trei dungi
+1966|Linii de viteză
+1967|Chevron
+1968|Steag în carouri
+1969|Fagure
+1970|Țintă
+1971|Dungi oblice
+1972|Flăcări hot rod
+1973|Flăcări albastre
+1974|Flăcări tribale
+1975|Oțel & Foc
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|LOCUL {place}
+1979|Clasic
+1980|Arc
+1981|Neon
+1982|ULEI DE MOTOR PENTRU PISTĂ
+1983|ADERENȚĂ PE ORICE PISTĂ
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Bun venit în Highway Overdose
+1988|Vrei o scurtă lecție de condus? În câteva minute știi toate manevrele, nitro, poliția și evenimentele, iar la final primești o recompensă.
+1989|Recompensă: {coins, plural, one {# monedă} few {# monede} other {# de monede}} + {nitro} nitro
+1990|Începe tutorialul
+1991|Am mai jucat
+1992|Continui tutorialul?
+1993|Data trecută ai ajuns la lecția {n}. Vrei să continui de acolo?
+1994|Continuă
+1995|Lecția {i} / {n}
+1996|Sari peste
+1997|Sari peste lecție
+1998|Lecția ▸▸
+1999|Sfat: {text}
+2000|Sari peste tutorial?
+2001|Îl poți relua mai târziu din setări. Recompensa se primește doar pentru tutorialul complet.
+2002|Da, sari peste
+2003|Mai exersez
+2004|Accident – nicio problemă, în tutorial o iei pur și simplu de la capăt.
+2005|Cât pe ce – încă o dată!
+2006|La drum
+2007|Puncte
+2008|Manevre
+2009|Nitro
+2010|Derapaj
+2011|Pe drum
+2012|Poliție
+2013|Evenimente
+2014|Finalul cursei
+2015|La drum
+2016|Mașina ta rulează deja. Glisează o dată pe ecran: pornești, iar bara de meniu dispare.
+2017|Să mergem!
+2018|Direcție
+2019|Tot în stânga, apoi tot în dreapta
+2020|Mașina ta îți urmează degetul. Trage-o până la capăt în stânga, apoi până la capăt în dreapta.
+2021|Ține degetul pe ecran și mută-l lateral. Nu trebuie să glisezi.
+2022|Direcție perfectă!
+2023|Bandă de urgență
+2024|Scurt pe banda de urgență și înapoi
+2025|În dreapta este banda de urgență: intră scurt pe ea și ieși. Dacă stai mai mult de 3 secunde, vine poliția. Dacă atingi parapetul, faci accident.
+2026|Trage tot în dreapta, stai puțin, apoi înapoi pe bandă.
+2027|Scurt acolo și înapoi!
+2028|Puncte și multiplicator
+2029|Fiecare manevră aduce puncte. Dacă faci mai multe în 4 secunde, multiplicatorul crește până la ×5 (atunci primești „{combo}”). Contează și fiecare metru parcurs.
+2030|Am înțeles!
+2031|La limită
+2032|La limită – sub 90 cm
+2033|Depășește mașina din față la mai puțin de 90 cm distanță.
+2034|Rămâi pe banda alăturată, dar trage aproape de linia dinspre ea.
+2035|La limită!
+2036|La milimetru
+2037|La milimetru – sub 25 cm
+2038|Acum și mai strâns: sub 25 cm, aproape vopsea pe vopsea.
+2039|Trage chiar lângă ea în timp ce o depășești. Puțin curaj!
+2040|La milimetru!
+2041|Printre mașini
+2042|Drept printre mașini
+2043|Două mașini una lângă alta: treci prin mijloc, printre ele.
+2044|Rămâi pe banda din mijloc.
+2045|Printre mașini!
+2046|Schimb dublu de bandă
+2047|Două benzi dintr-o mișcare
+2048|Treci peste două benzi dintr-o singură mișcare, din capătul stâng în cel drept sau invers.
+2049|O mișcare lungă și rapidă cu degetul, fără oprire.
+2050|Schimb dublu de bandă!
+2051|Slalom
+2052|Stânga – dreapta – stânga, rapid
+2053|Stânga, dreapta, stânga: trei schimbări de bandă rapide, una după alta.
+2054|Mișcări scurte și rapide dintr-o parte în alta, toate în {sec, plural, one {# secundă} few {# secunde} other {# de secunde}}.
+2055|Slalom!
+2056|Depășire pe dreapta
+2057|La limită pe dreapta
+2058|Depășește mașina la limită, pe partea dreaptă.
+2059|Rămâi în dreapta ei și trage aproape de linie.
+2060|Depășire pe dreapta!
+2061|Siaj
+2062|Aproape în spatele camionului, apoi ieși
+2063|Mergi aproape în spatele camionului (sub {gap}), apoi ieși pe altă bandă.
+2064|Foarte aproape, apoi ieși lateral, înainte să intri în el.
+2065|Siaj!
+2066|Coloană
+2067|5 mașini în 3 secunde
+2068|Depășește cinci mașini în 3 secunde. Coloana din fața ta e perfectă pentru asta: rămâi pur și simplu pe banda de lângă ea.
+2069|Nu trage spre coloană, treci în viteză pe banda de lângă ea.
+2070|Coloană!
+2071|Cursa camioanelor
+2072|Pe lângă ambele camioane (stânga liberă)
+2073|Un camion îl depășește pe altul și blochează două benzi. Treci de amândouă.
+2074|Banda liberă este cea mai din stânga.
+2075|Camioane depășite!
+2076|Șofer agresiv
+2077|Evită șoferul agresiv și treci de el
+2078|Imediat cineva va intra fără jenă pe banda ta. Evită-l și treci de el.
+2079|Fii atent la semnalizare, apoi mută-te imediat pe banda de pe care vine.
+2080|Șofer agresiv evitat!
+2081|În ultima clipă
+2082|Evită abia la „{now}”
+2083|Mergi spre mașina lentă și schimbă banda abia în ultimul moment.
+2084|Așteaptă „{now}”: jocul încetinește puțin atunci.
+2085|Acum!
+2086|În ultima clipă!
+2087|Nitro

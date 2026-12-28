@@ -1,4 +1,4 @@
-import { offensive } from './wortfilter.js?v=20261226051401';
+import { offensive } from './wortfilter.js?v=20261228050039';
 // HIGHWAY OVERDOSE – weltweites Kennzeichensystem: Länderprofile, Eingaberegeln, Zufall, Text, Migration.
 // Eingabe und Zufallsgenerator benutzen dieselben Regeln (validate). Länderprofile liegen in data/plates/<ISO>.json
 // und werden erst geladen, wenn ein Land gebraucht wird. Gezeichnet wird mit platedraw.js.
@@ -6,7 +6,8 @@ import { offensive } from './wortfilter.js?v=20261226051401';
 // Ein Kennzeichen: { iso: 'DE', f: { Feldwerte }, rear: 'Variante', front: 'Variante' | 'none' }
 // Deutsche Kennzeichen behalten zusätzlich die alten Felder { country: 'D', code, letters, number }
 // (gleicher Online-Schlüssel wie früher, reservierte Kennzeichen bleiben gültig).
-import { drawLayout, fertig, ready as assetsReady } from './platedraw.js?v=20261226051401';
+import { drawLayout, fertig, ready as assetsReady } from './platedraw.js?v=20261228050039';
+import { t, gibts } from './i18n.js?v=20261228050039';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '1';
 const BASE = new URL('../', import.meta.url).href;
@@ -15,8 +16,13 @@ const getJSON = (path) => fetch(`${BASE}${path}?v=${V}`).then((r) => { if (!r.ok
 // ---------------------------------------------------------------- Länderliste und Profile
 let index = null, indexP = null;
 export function loadIndex() {
-  if (!indexP) indexP = getJSON('data/plates/index.json').then((d) => { index = d; return d; });
+  if (!indexP) indexP = getJSON('data/plates/index.json').then((d) => { for (const c of d.countries) landesname(c); index = d; return d; });
   return indexP;
+}
+/** Ländername: de ist ab jetzt der Name in der Sprache des Spiels, deutsch der Eintrag aus der Liste (für die Suche) */
+function landesname(c) {
+  c.deutsch = c.de;
+  Object.defineProperty(c, 'de', { enumerable: true, configurable: true, get: () => { const k = `plate.country.${c.iso}`; return gibts(k) ? t(k) : c.deutsch; } });
 }
 export const indexSync = () => index;
 export const countryOf = (iso) => index?.countries.find((c) => c.iso === iso) || null;
@@ -60,6 +66,44 @@ export function fieldsOf(prof, p) {
 }
 const testWhen = (w, p) => Object.entries(w).every(([k, v]) => (Array.isArray(v) ? v.includes(p.f?.[k]) : p.f?.[k] === v));
 
+// ---------------------------------------------------------------- Beschriftungen in der Sprache des Spiels
+// Die Profile (data/plates) nennen Felder, Formate und Hinweise auf Deutsch. Diese Texte sind hier die Kennung für den Sprachkatalog;
+// Unbekanntes (neue Länder) erscheint, wie es im Profil steht. Ortsnamen bleiben in der amtlichen Schreibweise.
+const FELD = {
+  Kennzeichen: 'plate.field.plate', Bezirk: 'plate.field.district', Art: 'plate.field.kind', 'Zahlen und Buchstaben': 'plate.field.numbersLetters', Kanton: 'plate.field.canton',
+  Nummer: 'plate.field.number', Kraj: 'plate.field.kraj', 'Erste Ziffer': 'plate.field.firstDigit', Rest: 'plate.field.rest', 'Ortskürzel': 'plate.field.cityCode',
+  Buchstaben: 'plate.field.letters', Zahlen: 'plate.field.numbers', 'Matrícula': 'plate.field.matricula', 'Département': 'plate.field.departement', Ortskennung: 'plate.field.areaCode',
+  Altersangabe: 'plate.field.age', Zufallsbuchstaben: 'plate.field.randomLetters', Stadt: 'plate.field.city', 'Ziffern und Buchstaben': 'plate.field.digitsLetters', Kennung: 'plate.field.prefix',
+  Region: 'plate.field.region', Kenteken: 'plate.field.kenteken', Kreis: 'plate.field.county', Serie: 'plate.field.series', Ort: 'plate.field.place', Provinz: 'plate.field.province',
+  'Buchstaben und Zahlen': 'plate.field.lettersNumbers',
+};
+export const feldName = (f) => (FELD[f.label] ? t(FELD[f.label]) : f.label);
+/** Platzhalter im Suchfeld einer langen Auswahlliste */
+export const feldHinweis = (f) => (!f.hint ? t('plate.search.code') : f.hint === 'Stadt oder Kürzel suchen' ? t('plate.search.city') : f.hint);
+// polnische Kreise, deren Name im Profil selbst deutsch ist
+const ORT = { 'Warschau-West': 'plate.region.warsawWest', 'Łódź-Ost': 'plate.region.lodzEast' };
+/** Name eines Eintrags (Kanton, Kreis, Art des Kennzeichens); o.n aus dem Profil bleibt für das Schild selbst unverändert */
+export function optionName(prof, f, o) {
+  const n = o.n;
+  if (prof.iso === 'CH' && f.k === 'canton') { const k = `plate.canton.${o.id}`; return gibts(k) ? t(k) : n; }
+  if (prof.iso === 'AT' && f.k === 'kind') return o.id === 'wunsch' ? t('plate.kind.custom') : o.id === 'normal' ? t('plate.kind.standard') : n;
+  if (prof.iso !== 'PL' && prof.iso !== 'AT') return n;
+  let m = /^(\S+) Kreis (.+)$/.exec(n);
+  if (m) { const ort = ORT[m[2]]; return t('plate.region.county', { code: m[1], name: ort ? () => t(ort) : m[2] }); }
+  m = /^(\S+) Warschau \((.+)\)$/.exec(n);
+  if (m) return t('plate.region.warsaw', { code: m[1], name: m[2] });
+  m = /^(.+) \((Stadt|Bezirk)\)$/.exec(n);
+  return m ? t(m[2] === 'Stadt' ? 'plate.region.city' : 'plate.region.district', { name: m[1] }) : n;
+}
+const FORMAT = { Einzeilig: 'plate.format.oneLine', Zweizeilig: 'plate.format.twoLine', Langformat: 'plate.format.long', Hochformat: 'plate.format.tall', Lang: 'plate.format.wide', Rechteckig: 'plate.format.square', 'mit UK-Feld': 'plate.format.ukBand', zweizeilig: 'plate.format.sizeTwoLine' };
+/** Schildformat, z. B. „Einzeilig 520 × 110“; reine Maße bleiben */
+export function formatName(o) {
+  const m = /^(\D*?) ?(\d+ × \d+) ?(.*)$/.exec(o.n), k = m && FORMAT[m[1] || m[3]];
+  return k ? t(k, { size: m[2] }) : o.n;
+}
+/** Anmerkung zum Schild des Landes */
+export function profilNotiz(prof) { const k = `plate.notes.${prof.iso}`; return prof.notes && gibts(k) ? t(k) : prof.notes || ''; }
+
 // ---------------------------------------------------------------- Zeichenklassen und Formate
 const CLASS = { 'A-Z': 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '0-9': '0123456789' };
 export function charset(spec) {
@@ -94,7 +138,9 @@ export const formatsOf = (prof, p, f) => { const r = regionOf(prof, p); return (
 
 // ---------------------------------------------------------------- Prüfung (Eingabe und Zufall gleich)
 /** gibt '' (gültig) oder einen verständlichen Fehlertext zurück */
-export function validate(prof, p) {
+export function validate(prof, p) { const m = pruefe(prof, p); return m ? m() || '–' : ''; }
+/** null (gültig) oder eine Funktion, die den Fehlertext liefert. Der Zufall prüft damit, ohne Texte zu bauen */
+function pruefe(prof, p) {
   const fs = fieldsOf(prof, p);
   for (const f of fs) {
     const v = p.f?.[f.k] ?? '';
@@ -103,51 +149,51 @@ export function validate(prof, p) {
   }
   if (prof.total) {
     const n = prof.total.of.reduce((a, k) => a + String(p.f?.[k] || '').length, 0);
-    if (n > prof.total.max) return `Höchstens ${prof.total.max} Zeichen, gerade sind es ${n}.`;
+    if (n > prof.total.max) return () => t('plate.error.total', { max: prof.total.max, n });
   }
   const hook = HOOKS[prof.iso];
-  if (hook && hook.validate) { const m = hook.validate(prof, p); if (m) return m; }
+  if (hook && hook.validate) { const k = hook.validate(prof, p); if (k) return () => t(k); }
   // anstößige Buchstaben- oder Zahlenfolgen (einzeln und zusammen geprüft)
   const alle = fs.map((f) => String(p.f?.[f.k] ?? ''));
   const parts = alle.filter((x, i) => !(fs[i].type === 'list' && offensive(x)));       // amtliche Ortskürzel wie HH (Hamburg) sind für sich erlaubt
   const code = parts.length < alle.length && parts.some((x) => /^(14|18|28|88|1488)$/.test(x));      // aber nicht zusammen mit einschlägigen Zahlen
-  if (code || parts.some((x) => offensive(x)) || offensive(parts.join(' '))) return 'Diese Zeichenfolge ist nicht erlaubt.';
-  return '';
+  if (code || parts.some((x) => offensive(x)) || offensive(parts.join(' '))) return () => t('plate.error.notAllowed');
+  return null;
 }
 function checkField(prof, p, f, v) {
-  const name = f.label;
+  const field = () => feldName(f), fehler = (key, werte) => () => t(key, { field, ...werte });
   if (f.type === 'list' || f.type === 'region' || f.type === 'choice') {
     const os = optionsOf(prof, f, p);
-    if (!os.length) return '';
-    if (!os.some((o) => o.id === v)) return f.type === 'list' ? `${name}: gibt es nicht.` : `${name} auswählen.`;
-    return '';
+    if (!os.length) return null;
+    if (!os.some((o) => o.id === v)) return fehler(f.type === 'list' ? 'plate.error.unknown' : 'plate.error.choose');
+    return null;
   }
-  if (f.type === 'fixed') return '';
+  if (f.type === 'fixed') return null;
   if (f.type === 'serial') {
     const fmts = formatsOf(prof, p, f);
-    if (!v) return `${name} eingeben.`;
+    if (!v) return fehler('plate.error.enter');
     const fm = fmts.find((fmt) => matchFormat(f, v, fmt));
-    if (!fm) return f.msg || `${name}: erlaubt sind ${fmts.map((x) => x.p).join(', ')}.`;
-    for (const b of [...(f.block || []), ...(fm.block || [])]) if (new RegExp(b).test(v)) return `${name}: Diese Kombination wird nicht vergeben.`;
-    return '';
+    if (!fm) return () => { const k = `plate.rule.${prof.iso}`; return f.msg ? (gibts(k) ? t(k) : f.msg) : t('plate.error.formats', { field, list: fmts.map((x) => x.p).join(', ') }); };
+    for (const b of [...(f.block || []), ...(fm.block || [])]) if (new RegExp(b).test(v)) return fehler('plate.error.combination');
+    return null;
   }
   const min = f.min ?? 1, max = f.max ?? 9;
   if (v.length < min || v.length > max) {
-    if (!v && min) return `${name} eingeben.`;
-    return min === max ? `${name}: genau ${min} ${f.type === 'num' ? 'Ziffern' : 'Zeichen'}.` : `${name}: ${min} bis ${max} ${f.type === 'num' ? 'Ziffern' : 'Zeichen'}.`;
+    if (!v && min) return fehler('plate.error.enter');
+    return min === max ? fehler(f.type === 'num' ? 'plate.error.digitsExact' : 'plate.error.charsExact', { count: min }) : fehler(f.type === 'num' ? 'plate.error.digitsRange' : 'plate.error.charsRange', { min, max });
   }
   if (f.type === 'num') {
-    if (!/^[0-9]*$/.test(v)) return `${name}: nur Ziffern.`;
-    if (v && f.lead0 !== true && v[0] === '0') return `${name}: keine 0 am Anfang.`;
-    if (f.minVal && Number(v) < f.minVal) return `${name}: ab ${f.minVal}.`;
-    if (f.maxVal && Number(v) > f.maxVal) return `${name}: höchstens ${f.maxVal}.`;
+    if (!/^[0-9]*$/.test(v)) return fehler('plate.error.digitsOnly');
+    if (v && f.lead0 !== true && v[0] === '0') return fehler('plate.error.leadingZero');
+    if (f.minVal && Number(v) < f.minVal) return fehler('plate.error.min', { value: String(f.minVal) });
+    if (f.maxVal && Number(v) > f.maxVal) return fehler('plate.error.max', { value: String(f.maxVal) });
   } else {
     const ok = chars(f, 'l');
     const bad = [...v].find((c) => !ok.includes(c));
-    if (bad) return `${name}: „${bad}“ ist nicht erlaubt.`;
+    if (bad) return fehler('plate.error.char', { char: bad });
   }
-  for (const b of f.block || []) if (new RegExp(`^(${b})$`).test(v)) return `${name}: wird nicht vergeben.`;
-  return '';
+  for (const b of f.block || []) if (new RegExp(`^(${b})$`).test(v)) return fehler('plate.error.notIssued');
+  return null;
 }
 
 // ---------------------------------------------------------------- Zufall (gleiche Regeln wie die Eingabe)
@@ -175,7 +221,7 @@ export function randomOf(prof, keep = {}, seed = null) {
       }
       const hook = HOOKS[prof.iso];
       if (hook && hook.random) hook.random(prof, p, { pick, rnd });
-      if (!validate(prof, p)) return withLegacy(p);
+      if (!pruefe(prof, p)) return withLegacy(p);
     }
     return withLegacy({ iso: prof.iso, f: { ...(prof.example || {}) }, rear: defRear(prof), front: defFront(prof) });
   } finally { rnd = old; }
@@ -360,7 +406,7 @@ const withLegacy = (p) => deSync(p);
 export const normalizePlate = (p) => deSync(migratePlate(p) || p);
 
 // ---------------------------------------------------------------- Besonderheiten einzelner Länder
-// validate: zusätzliche Regeln · random: Zufall nachbessern · show: Anzeige eines Feldes · layout: Schild anpassen · vars: weitere Platzhalter
+// validate: zusätzliche Regeln (Schlüssel des Fehlertexts oder '') · random: Zufall nachbessern · show: Anzeige eines Feldes · layout: Schild anpassen · vars: weitere Platzhalter
 // Lateinisch → Kyrillisch (Nordmazedonien/Serbien, nur Buchstaben auf Kennzeichen)
 const CYR = { A: 'А', B: 'Б', C: 'Ц', D: 'Д', E: 'Е', F: 'Ф', G: 'Г', H: 'Х', I: 'И', J: 'Ј', K: 'К', L: 'Л', M: 'М', N: 'Н', O: 'О', P: 'П', R: 'Р', S: 'С', T: 'Т', U: 'У', V: 'В', Z: 'З', 'Ć': 'Ћ', 'Č': 'Ч', 'Š': 'Ш', 'Ž': 'Ж', 'Đ': 'Ђ' };
 const toCyr = (s) => [...String(s || '')].map((c) => CYR[c] || c).join('');
@@ -375,11 +421,11 @@ export const HOOKS = {
       const s = p.f.serial || '', kind = p.f.kind;
       const capital = (regionOf(prof, p)?.cap) === true;
       const min = capital ? 4 : 3, max = capital ? 6 : 5;
-      if (s.length < min || s.length > max) return capital ? 'Landeshauptstadt: 4 bis 6 Zeichen.' : 'Bezirk: 3 bis 5 Zeichen.';
+      if (s.length < min || s.length > max) return capital ? 'plate.error.at.capital' : 'plate.error.at.district';
       if (kind === 'wunsch') {
-        if (!/^[A-PR-Z]{1,5}[0-9]{1,5}$/.test(s)) return 'Wunschkennzeichen: zuerst Buchstaben, dann Ziffern (z. B. ABC 1).';
+        if (!/^[A-PR-Z]{1,5}[0-9]{1,5}$/.test(s)) return 'plate.error.at.custom';
       } else {
-        if (!/^[1-9][0-9]{0,4}[A-PR-Z]{1,3}$/.test(s)) return 'Normalkennzeichen: zuerst Ziffern (ohne 0 am Anfang), dann Buchstaben (z. B. 123 AB).';
+        if (!/^[1-9][0-9]{0,4}[A-PR-Z]{1,3}$/.test(s)) return 'plate.error.at.standard';
       }
       return '';
     },
@@ -404,7 +450,7 @@ export const HOOKS = {
     // Altersangabe: März–August = Jahr (02…26), September–Februar = Jahr + 50 (51…76); Stand Dezember 2026
     validate(prof, p) {
       const a = Number(p.f.age);
-      if (!/^[0-9]{2}$/.test(p.f.age || '') || !((a >= 2 && a <= 26) || (a >= 51 && a <= 76))) return 'Altersangabe: 02–26 oder 51–76.';
+      if (!/^[0-9]{2}$/.test(p.f.age || '') || !((a >= 2 && a <= 26) || (a >= 51 && a <= 76))) return 'plate.error.gb.age';
       return '';
     },
     random(prof, p, { rnd: r }) {

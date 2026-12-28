@@ -1,0 +1,45 @@
+114|Bingkai profil “Emas penguasaan”
+305|Profil dalam talian anda belum log masuk pada peranti ini.
+306|Pelayan menyimpan masa terbaik yang lain. Catat masa anda sekali lagi, kemudian kongsi.
+318|{rounds, plural, other {# pusingan}} · kedua-duanya memandu serentak dalam trafik yang sama · sesiapa yang kemalangan dahulu kalah pusingan itu · tanpa polis dan hilang kawalan
+342|Permintaan pada {date}
+444|Turutan buka kunci
+483|Mulai {distance}
+563|Merah jambu neon
+692|Hari {n}/7
+715|Polis kemalangan
+716|Polis diperdaya
+859|Mulai tahap {n}
+860|Premium · mulai tahap {n}
+1231|520 × 110, putih memantul cahaya, bingkai hitam 4 mm, aksara hitam. Kod wilayah, jata, tiga digit (mulai 101), sempang, dua huruf A–Q.
+1277|{name} kemalangan!
+1425|keluar ke tepi
+1434|Polis tambahan!
+1435|Polis kemalangan!
+1438|Polis dimatikan
+1459|Profil dalam talian belum log masuk.
+1513|Muatan lebar – potong di kiri
+1560|Profil pemandu anda belum log masuk dalam talian. Tiada apa-apa ditolak. Mulakan semula permainan dengan internet dan cuba lagi.
+1648|Dengan berlian · mulai {n}
+1772|Gerbang berikut
+1899|Ketepuan mutiara
+1952|Salin pelekat
+2079|Perhatikan lampu signalnya – kemudian terus elak ke lorong asalnya.
+2100|Kadangkala ada kereta rosak di lorong kecemasan – jangan langgar! Kamera laju pula memberi mata: lebih laju, lebih banyak mata (mulai {speed}).
+2105|Setiap susur keluar yang anda lepasi memberi mata bonus. Mulai pengganda ×3 ia menjadi “{bonus}” – dua kali ganda!
+2110|Pandu rapat melepasi kereta lain – polis terpaksa mengelak (“{bonus}”) dan mungkin kemalangan.
+2114|Semakin banyak kilometer yang anda pandu secara keseluruhan, semakin banyak acara dibuka: terowong, laluan penyelamat, ribut… Di sini ada kerja jalan – satu lorong ditutup.
+2184|mulai {km} km
+2196|Polis kemalangan
+2240|Tidak wajib: apa sebenarnya? (maks. 300 aksara)
+2247|Kami akan menyemaknya. Pemain ini kini disekat untuk anda.
+2252|Anda tidak nampak pemain yang disekat di papan skor dan showroom, dan jemputan 1v1 mereka tidak dipaparkan.
+2265|Sudah log masuk · sandaran belum selesai
+2266|Sudah log masuk · disandarkan
+2274|Sudah log masuk dengan {provider}
+2352|Gelaran diperoleh dalam Battle Pass, dengan menewaskan pesaing, mulai tahap penguasaan 5 dan pada tahap pencapaian V.
+2396|Mulai {km} km · {price}
+2419|Standard: pecutan nitro yang lebih lama dan lebih kuat bermula dari tahap I.
+2465|Satu pembelian membuka semua varian dan kemasan alat ganti itu. Penampilan sahaja: cara kereta dipandu dan kawasan pelanggaran tidak berubah.
+2616|Anda berdua memandu serentak dalam trafik yang sama.
+2640|{name} menghantar perjalanan kepada anda

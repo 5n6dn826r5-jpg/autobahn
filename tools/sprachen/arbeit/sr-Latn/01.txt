@@ -1,0 +1,260 @@
+0|Pogrešan imejl ili lozinka.
+1|Prvo dodirni link u imejlu za potvrdu.
+2|Za ovaj imejl već postoji nalog. Prijavi se.
+3|Lozinka je preslaba (najmanje 8 znakova, ne previše jednostavna).
+4|Previše pokušaja. Pokušaj ponovo za nekoliko minuta.
+5|Ova imejl adresa nije ispravna.
+6|Registracija trenutno nije moguća.
+7|Nova lozinka mora da se razlikuje od stare.
+8|Nije uspelo. Pokušaj ponovo kasnije.
+9|Nema internet veze.
+10|Link je istekao. Ponovo zatraži „Zaboravljena lozinka“.
+11|Link je istekao ili je već iskorišćen.
+12|Prijava nije uspela.
+13|Već je prijavljen drugi nalog. Prvo se odjavi sa njega, pa ponovo otvori link.
+14|Nalog trenutno ne može da se obriše. Pokušaj ponovo kasnije.
+15|Ako ova adresa još nije potvrđena, novi imejl je na putu. Proveri i neželjenu poštu.
+16|Poslednji imejl je tek poslat. Sačekaj još malo.
+17|Bez imena
+18|Ovaj kod nije ispravan. Proveri unos.
+19|Ovaj kod je već iskorišćen.
+20|Ovaj kod je nažalost istekao.
+21|Ovaj kod više nije dostupan.
+22|Ovo vozilo već imaš.
+23|Previše neispravnih pokušaja. Sačekaj trenutak.
+24|Tvoj profil vozača nije mogao da se potvrdi.
+25|Za korišćenje koda potrebna ti je internet veza.
+26|Povezivanje sa serverom nije uspelo. Pokušaj ponovo kasnije.
+27|Ovaj kod sadrži dijamante. Oni pripadaju tvom nalogu u igri: prijavi se, pa onda iskoristi kod. Kod i dalje važi.
+28|Poklon kodovi još nisu podešeni na serveru.
+29|Dnevna kopija
+30|pre usklađivanja
+31|pre ažuriranja
+32|bez datuma
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# vožnja} few {# vožnje} other {# vožnji}} · {cars, plural, one {# auto} few {# auta} other {# auta}} · {coins, plural, one {# novčić} few {# novčića} other {# novčića}}
+35|Učitaj rezervnu kopiju
+36|Izaberi sačuvanu igru kojom želiš da nastaviš. Sadašnja ostaje kao rezervna kopija.
+37|Na ovom uređaju nema čitljive rezervne kopije.
+38|Ova rezervna kopija nije mogla da se učita. Ništa nije promenjeno.
+39|Zaista početi iznova?
+40|Počinješ bez automobila, novčića i rekorda. Kopija tvoje stare sačuvane igre ostaje na ovom uređaju.
+41|Počni iznova
+42|Nije uspelo: memorija uređaja je puna ili zaključana.
+43|Čuvanje je blokirano
+44|Tvoj pregledač ne dozvoljava igri da čuva podatke. Možeš da voziš, ali posle zatvaranja sve nestaje. Dozvoli podatke sajta za ovu stranicu ili izađi iz privatnog režima.
+45|Razumem
+46|Otvoren je drugi prozor
+47|Igra radi u drugom prozoru sa drugim profilom. Da se ništa ne bi prepisalo, ovaj prozor više ne čuva napredak.
+48|Učitaj ponovo
+49|Sačuvana igra je vraćena
+50|Tvoja poslednja sačuvana igra je bila oštećena. Sada igraš sa rezervnom kopijom od <b>{time}</b>. Nedostaju vožnje i kupovine posle toga. Oštećenu datoteku smo zadržali.
+51|Izaberi drugu kopiju
+52|Nastavi igru
+53|Sačuvana igra nije čitljiva
+54|Tvoja sačuvana igra na ovom uređaju je oštećena. Ništa nismo prepisali. Dok ne odlučiš, ništa se ne čuva.
+55|Učitaj rezervnu kopiju ({count})
+56|Prijavi se na nalog
+57|Sačuvana igra
+58|Ovaj prozor ne čuva napredak
+59|Nije čitljiva, ništa se ne čuva
+60|Učitana rezervna kopija od {time}
+61|Pređeni put
+62|Veština
+63|Kolekcija
+64|Lovac na kilometre
+65|Ukupno {km} km
+66|Izdržljivost
+67|{km} km u jednoj vožnji
+68|Na startu
+69|{count, plural, one {# vožnja} few {# vožnje} other {# vožnji}}
+70|Sledeći izlaz
+71|{count, plural, one {# izlaz pored puta} few {# izlaza pored puta} other {# izlaza pored puta}}
+72|Protiv struje
+73|{km} km u kontra smeru
+74|U milimetar
+75|{count, plural, one {# manevar za dlaku} few {# manevra za dlaku} other {# manevara za dlaku}}
+76|U vrtlogu
+77|{count, plural, one {# nalet iz zavetrine} few {# naleta iz zavetrine} other {# naleta iz zavetrine}}
+78|Majstor za radove
+79|{count, plural, one {# deonica radova bez dodira} few {# deonice radova bez dodira} other {# deonica radova bez dodira}}
+80|Brza traka
+81|{count, plural, one {# poen u jednoj vožnji} few {# poena u jednoj vožnji} other {# poena u jednoj vožnji}}
+82|Pravo u metu
+83|{count, plural, one {# kapija u trci na vreme} few {# kapije u trci na vreme} other {# kapija u trci na vreme}}
+84|U sekundu tačno
+85|{count, plural, one {# završena trka na vreme} few {# završene trke na vreme} other {# završenih trka na vreme}}
+86|Životna forma
+87|{count, plural, one {# oboren lični rekord} few {# oborena lična rekorda} other {# oborenih ličnih rekorda}}
+88|Moja kolekcija
+89|{count, plural, one {# auto u vlasništvu} few {# auta u vlasništvu} other {# auta u vlasništvu}}
+90|Svestranost
+91|{count, plural, one {Vožnja u # različitom autu} few {Vožnja u # različita auta} other {Vožnja u # različitih auta}}
+92|Omiljeni auto
+93|{km} km jednim autom
+94|Remek-delo
+95|{count, plural, one {# auto na nivou 10} few {# auta na nivou 10} other {# auta na nivou 10}}
+96|Kralj niza
+97|{count, plural, one {# dan zaredom} few {# dana zaredom} other {# dana zaredom}}
+98|Bez odustajanja
+99|{count, plural, one {# preuzet dnevni zadatak} few {# preuzeta dnevna zadatka} other {# preuzetih dnevnih zadataka}}
+100|Istraživač
+101|{count, plural, one {# staza sa po 5 km} few {# staze sa po 5 km} other {# staza sa po 5 km}}
+102|Na tragu
+103|{count, plural, one {# završena trka s duhom} few {# završene trke s duhom} other {# završenih trka s duhom}}
+104|Oči u oči
+105|{count, plural, one {# završen 1v1 duel} few {# završena 1v1 duela} other {# završenih 1v1 duela}}
+106|{count, plural, one {Dostignuće: {list}} few {Dostignuća: {list}} other {Dostignuća: {list}}}
+107|{name} {tier}
+108|{name} {tier} (titula)
+109|Prvi metri
+110|Profi
+111|Značka „{name}“
+112|Titula „{title}“
+113|Okvir profila „Čelik“
+114|Okvir profila „Majstorsko zlato“
+115|Baner „Apex“
+116|Lak „Grafit saten“
+117|Ekskluzivni majstorski lak
+118|Majstorstvo {car}: nivo {level} · {reward}
+119|Vozač: {car}
+120|Ekspert: {car}
+121|Battle Pass
+122|Majstorstvo
+123|Dostignuće
+124|OK
+125|Dalje
+126|Nazad
+127|Zatvori
+128|Otkaži
+129|Potvrdi
+130|Sačuvaj
+131|Obriši
+132|Kasnije
+133|Pokušaj ponovo
+134|Da
+135|Ne
+136|Besplatno
+137|Zaključano
+138|Već imaš
+139|Učitavanje…
+140|Obaveštenje
+141|Trenutno nema veze.
+142|Nije uspelo. Pokušaj ponovo kasnije.
+143|Novčići
+144|Dijamanti
+145|Nitro
+146|{count, plural, one {# novčić} few {# novčića} other {# novčića}}
+147|{count, plural, one {# dijamant} few {# dijamanta} other {# dijamanata}}
+148|{count, plural, one {# nitro} few {# nitra} other {# nitra}}
+149|{n} XP
+150|{count, plural, one {# poen} few {# poena} other {# poena}}
+151|{n} p.
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# dan} few {# dana} other {# dana}}
+157|{count, plural, one {# h} few {# h} other {# h}}
+158|{count, plural, one {# min} few {# min} other {# min}}
+159|{count, plural, one {# s} few {# s} other {# s}}
+160|{d, plural, one {# dan} few {# dana} other {# dana}} {h} h
+161|{h} h {m} min
+162|Standardno
+163|Retko
+164|Epski
+165|Legendarno
+166|Asfalt
+167|Zaštitna ograda
+168|Razdelna traka
+169|Noćna vožnja
+170|Policijska rotacija
+171|Spasilački koridor
+172|Množilac
+173|Tunelski vid
+174|Carbon Red
+175|Duelista
+176|Fantom
+177|Lovac na događaje
+178|Overdose
+179|Crvena linija
+180|Šampion
+181|Midnight
+182|Srebrna strela
+183|Noćna panorama
+184|Pun mesec nad gradom
+185|Odsjaj vatre
+186|Apex
+187|Jednostavno
+188|Srebrna ivica
+189|Hrom
+190|Sva četiri migavca
+191|Policijska sirena
+192|Racing Red
+193|Dvostruke pruge
+194|Vodena prašina
+195|Platina
+196|Kruna
+197|Code Black
+198|Svetlost fenjera
+199|Midnight Run
+200|Žar
+201|Zlatna groznica
+202|Čelik
+203|Majstorsko zlato
+204|Od samog početka
+205|Ukupno {km} km
+206|Rekord {points}
+207|Umakni policiji {count}×
+208|Rekordni množilac ×{n}
+209|{count, plural, one {# 1v1 pobeda} few {# 1v1 pobede} other {# 1v1 pobeda}}
+210|{count, plural, one {# završen događaj} few {# završena događaja} other {# završenih događaja}}
+211|Spasilački koridor {count}×
+212|Preživi nevreme {count}×
+213|Samo uz poklon kod
+214|Battle Pass sezona {n}
+215|Majstorstvo nivo {n} s jednim autom
+216|Rezultat vožnje
+217|Poeni
+218|Ukupno poena
+219|Razdaljina
+220|Rekord
+221|Novi rekord
+222|Rang-lista
+223|Do spasavanja
+224|Računa se vožnja do spasavanja na {distance}. Poeni posle toga ulaze samo u rezultat vožnje.
+225|Nagrade
+226|{count, plural, one {dijamant} few {dijamanta} other {dijamanata}}
+227|Zadaci
+228|Udvostruči novčiće
+229|Video
+230|Novčići udvostručeni
+231|Nema videa – ponovo
+232|Udvostručeno uz video
+233|Detalji vožnje
+234|Zatvori detalje vožnje
+235|Nazad u trku?
+236|Nastavi vožnju sa {points, plural, one {# poenom} few {# poena} other {# poena}}. {note}
+237|Iskoristi dodatni život
+238|Ako završiš vožnju, gubiš dodatni život.
+239|Voziš dalje?
+240|Pogledaj reklamu do kraja i nastavi vožnju sa <strong>{points, plural, one {# poenom} few {# poena} other {# poena}}</strong>.
+241|Pogledaj reklamu i vozi dalje
+242|REKLAMA
+243|Pogledaj video i vozi dalje
+244|Bez nagrade, vožnja se računa
+245|Završi vožnju
+246|DOSTAVA JE STIGLA
+247|{count, plural, one {# NAGRADA PRIMLJENA} few {# NAGRADE PRIMLJENE} other {# NAGRADA PRIMLJENO}}
+248|DODIRNI DA OTKRIJEŠ
+249|OTKRIVENO {done}/{total}
+250|Otkrij sve
+251|Otkrij nagradu {n}
+252|Preskoči
+253|Standard
+254|Sport
+255|Elita
+256|Legendarno
+257|VOZILO
+258|NOVO VOZILO
+259|NOVČIĆI

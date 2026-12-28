@@ -1,0 +1,260 @@
+1827|Top speed
+1828|Penurunan bodi
+1829|Limbung
+1830|Stabilitas pindah jalur
+1831|Respons setir
+1832|Grip
+1833|Kecepatan pindah jalur
+1834|Durasi boost
+1835|Kecepatan ekstra
+1836|Kekuatan boost
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Spoiler belakang
+1841|Diffuser belakang
+1842|Lip depan
+1843|Side skirt
+1844|Kap mesin
+1845|Widebody
+1846|Kalem
+1847|Sport
+1848|Race
+1849|Performance
+1850|Lebar
+1851|Warna mobil
+1852|Hitam glossy
+1853|Hitam doff
+1854|Karbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Nyalakan lampu kolong
+1859|Pratinjau
+1860|Siang
+1861|Malam
+1862|Mode
+1863|Statis
+1864|Bernapas
+1865|Pelangi
+1866|Gelombang
+1867|Dua warna
+1868|Kecepatan
+1869|Denyut
+1870|Ganti warna
+1871|Bara
+1872|Strobo polisi
+1873|Biru malam
+1875|Edit warna
+1876|Warna 1
+1877|Warna 2
+1878|Depan
+1879|Belakang
+1880|Warna neon
+1881|Intensitas
+1882|mati
+1883|Sekali bayar {price} untuk mobil ini, lalu semua warna dan mode gratis.
+1884|Lampu kolong · kurang {price}
+1885|Beli lampu kolong · {price}
+1886|Lampu kolong
+1887|Finishing
+1888|Glossy
+1889|Pantulan jernih dan tajam
+1890|Doff
+1891|Pantulan cahaya lebar dan lembut
+1892|Satin
+1893|Kilau sutra yang halus
+1894|Metalik
+1895|Kilau metalik
+1896|Mutiara
+1897|Warna kedua, berubah sesuai sudut pandang
+1898|Warna mutiara
+1899|Saturasi mutiara
+1900|Kekuatan
+1901|Cat pabrik
+1902|Pabrik · {hex}
+1903|Cat bebas untuk mobil ini sudah terbuka – semua warna dan finishing gratis.
+1904|Cat bebas: sekali bayar {price} untuk mobil ini, setelah itu semua warna dan finishing gratis. Cat pabrik selalu gratis. Saldo: {balance}
+1905|Cat bebas · kurang {price}
+1906|Beli cat · {price}
+1907|Cat bebas
+1908|Cat pass
+1909|Cat spesial
+1910|Cat pass dari Battle Pass – gratis untuk semua mobilmu.
+1911|Putih kutub mutiara
+1912|Hitam karbon
+1913|Karat industri
+1914|Bunglon
+1915|Krom Racing Red
+1916|Neon glow
+1917|Midnight Run
+1918|Krom perak
+1919|Grafit Satin
+1920|Cat Master
+1921|Roda warna: warna velg
+1922|Velg standar
+1923|Warna velg untuk mobil ini sudah terbuka – semua warna gratis.
+1924|Warna velg: sekali bayar {price} untuk mobil ini, setelah itu semua warna gratis. Velg standar selalu gratis. Saldo: {balance}
+1925|Warna velg · kurang {price}
+1926|Beli warna velg · {price}
+1927|Warna velg
+1928|Warna boost
+1929|Orisinal
+1930|Roda warna: warna boost
+1931|Warna boost untuk mobil ini sudah terbuka – semua warna gratis. Hanya tampilan, kekuatan boost tetap sama.
+1932|Warna boost: sekali bayar {price} untuk mobil ini, setelah itu semua warna gratis. Orisinal selalu gratis. Hanya tampilan, tanpa tambahan performa. Saldo: {balance}
+1933|Warna boost · kurang {price}
+1934|Beli warna boost · {price}
+1935|Warna boost
+1936|Nomor
+1937|Garis
+1938|Bentuk
+1939|Api
+1940|Sponsor
+1941|Tag
+1942|Rival
+1943|Mode
+1944|Putar
+1945|Tempel
+1946|Urungkan
+1947|Ulangi langkah
+1948|{index} dari {total}
+1949|+ Stiker baru
+1950|Rotasi
+1951|Ukuran
+1952|Duplikat
+1953|Maju ke depan
+1954|Mundur ke belakang
+1955|Geser untuk memutar mobil, geser ke atas/bawah untuk mengubah sudut pandang, dua jari untuk zoom. Untuk menempel stiker, pilih “{place}”.
+1956|Ketuk bagian yang dicat untuk menempel “{name}”.
+1957|Geser stiker untuk memindahkannya atau ketuk tempat lain. Ketuk sebuah stiker untuk memilihnya.
+1958|Pilih stiker di atas atau ketuk yang sudah tertempel.
+1959|{count, plural, other {Maksimal # stiker per mobil.}}
+1960|Stiker tidak bisa di sini: kaca, lampu, ban, dan pelat nomor dilindungi.
+1961|No. {n}
+1962|Garis ganda
+1963|Garis ganda hitam
+1964|Garis samping
+1965|Tiga garis
+1966|Speed lines
+1967|Chevron
+1968|Bendera finis
+1969|Sarang lebah
+1970|Papan sasaran
+1971|Garis miring
+1972|Api hot rod
+1973|Api biru
+1974|Api tribal
+1975|Stahl & Feuer
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|POSISI {place}
+1979|Classic
+1980|Lengkung
+1981|Neon
+1982|OLI MESIN UNTUK JALAN & TREK
+1983|GRIP UNTUK SEMUA TREK
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Selamat datang di Highway Overdose
+1988|Mau latihan nyetir sebentar? Dalam beberapa menit kamu kenal semua manuver, nitro, polisi, dan event – dan di akhir ada hadiahnya.
+1989|Hadiah: {coins, plural, other {# koin}} + {nitro} nitro
+1990|Mulai tutorial
+1991|Sudah pernah main
+1992|Lanjutkan tutorial?
+1993|Terakhir kamu sampai di pelajaran {n}. Mau lanjut dari sana?
+1994|Lanjutkan
+1995|Pelajaran {i} / {n}
+1996|Lewati
+1997|Lewati pelajaran
+1998|Lewati ▸▸
+1999|Tips: {text}
+2000|Lewati tutorial?
+2001|Kamu bisa mengulangnya nanti di pengaturan. Hadiah hanya diberikan untuk tutorial yang lengkap.
+2002|Ya, lewati
+2003|Lanjut latihan
+2004|Crash – santai, di tutorial kamu tinggal mulai lagi.
+2005|Hampir berhasil – coba lagi!
+2006|Mulai jalan
+2007|Poin
+2008|Manuver
+2009|Nitro
+2010|Selip
+2011|Di jalan
+2012|Polisi
+2013|Event
+2014|Akhir perjalanan
+2015|Mulai jalan
+2016|Mobilmu sudah melaju. Usap layar sekali – lalu perjalanan dimulai dan bilah menu menghilang.
+2017|Gas!
+2018|Menyetir
+2019|Paling kiri, lalu paling kanan
+2020|Mobil mengikuti jarimu. Geser sampai paling kiri, lalu sampai paling kanan.
+2021|Biarkan jarimu di layar dan geser ke samping – tidak perlu mengusap.
+2022|Setirannya mulus!
+2023|Bahu jalan
+2024|Sebentar ke bahu jalan, lalu kembali
+2025|Di kanan ada bahu jalan – masuk sebentar, lalu keluar lagi. Kalau lebih dari 3 detik, polisi datang. Menyentuh pagar pembatas = crash.
+2026|Geser sampai paling kanan, tahan sebentar, lalu kembali ke jalur.
+2027|Masuk sebentar, keluar lagi!
+2028|Poin & multiplier
+2029|Setiap manuver memberi poin. Lakukan beberapa dalam 4 detik, dan multiplier naik sampai ×5 (saat itu kamu dapat “{combo}”). Setiap meter yang kamu tempuh juga dihitung.
+2030|Mengerti!
+2031|Nyaris kena
+2032|Nyaris kena – di bawah 90 cm
+2033|Salip mobil di depanmu dengan jarak kurang dari 90 cm.
+2034|Tetap di jalur sebelahnya, tapi geser dekat ke garis di sisi mobil itu.
+2035|Nyaris kena!
+2036|Setipis rambut
+2037|Setipis rambut – di bawah 25 cm
+2038|Sekarang lebih rapat lagi: di bawah 25 cm – bodi hampir bersentuhan.
+2039|Geser tepat ke sampingnya saat kamu menyalip. Yang berani!
+2040|Setipis rambut!
+2041|Lewat celah
+2042|Tepat di tengah celah
+2043|Dua mobil berdampingan – lewat di tengah, di antara keduanya.
+2044|Tetap di jalur tengah.
+2045|Lewat celah!
+2046|Pindah dua jalur
+2047|Dua jalur dalam satu gerakan
+2048|Lewati dua jalur dalam satu gerakan – dari paling kiri ke paling kanan atau sebaliknya.
+2049|Satu geseran jari yang cepat dan panjang, tanpa berhenti.
+2050|Pindah dua jalur!
+2051|Slalom
+2052|Kiri – kanan – kiri, cepat
+2053|Kiri, kanan, kiri: tiga kali pindah jalur dengan cepat berurutan.
+2054|Geseran pendek dan cepat bolak-balik – semuanya dalam {sec, plural, other {# detik}}.
+2055|Slalom!
+2056|Salip kanan
+2057|Nyaris kena dari kanan
+2058|Salip mobil itu dengan rapat dari sisi kanan.
+2059|Tetap di sebelah kanannya dan geser dekat ke garis.
+2060|Salip kanan!
+2061|Slipstream
+2062|Rapat di belakang truk, lalu keluar
+2063|Jalan rapat di belakang truk (di bawah {gap}), lalu pindah jalur.
+2064|Dekati sampai rapat, lalu keluar ke samping – sebelum kamu menabraknya.
+2065|Slipstream!
+2066|Iring-iringan
+2067|5 mobil dalam 3 detik
+2068|Salip lima mobil dalam 3 detik. Iring-iringan di depanmu pas banget – tetap saja di jalur sebelahnya.
+2069|Jangan masuk ke iring-iringan, melesat saja di jalur sebelahnya.
+2070|Iring-iringan!
+2071|Balap truk
+2072|Lewati kedua truk (kiri kosong)
+2073|Dua truk saling menyalip dan menutup dua jalur. Lewati keduanya.
+2074|Jalur yang kosong ada di paling kiri.
+2075|Balap truk disalip!
+2076|Tukang mepet
+2077|Hindari tukang mepet, lalu lewati
+2078|Sebentar lagi ada yang memotong ke jalurmu seenaknya. Hindari dan lewati dia.
+2079|Perhatikan lampu seinnya – lalu langsung menghindar ke jalur asalnya.
+2080|Tukang mepet dihindari!
+2081|Detik terakhir
+2082|Menghindar saat muncul “{now}”
+2083|Melajulah ke arah mobil lambat itu dan pindah jalur di detik paling akhir.
+2084|Tunggu “{now}” – game akan melambat sebentar.
+2085|Sekarang!
+2086|Detik terakhir!
+2087|Nitro

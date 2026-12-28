@@ -1,17 +1,18 @@
 // HIGHWAY OVERDOSE – Fahr-Effekte aus dem Battle Pass: farbiger Reifenqualm, Burnout beim Start, Auspuff-Flammen und Fehlzündungen.
 // Auswahl je Auto im Tuning (Optik → Extras), gespeichert in custom[<auto>].smoke / .exhaust / .burnout.
 import * as THREE from 'three';
+import { t } from './i18n.js?v=20261228050039';
 
 export const SMOKES = {
-  std: { name: 'Aus', rgb: null },
-  smoke_white: { name: 'Weiß-Silber', rgb: [0.94, 0.95, 0.98] },
-  smoke_lila: { name: 'Lila', rgb: [0.68, 0.34, 1.0] },
-  smoke_red: { name: 'Rot', rgb: [1.0, 0.22, 0.26] },
+  std: { get name() { return t('run.smoke.off'); }, rgb: null },
+  smoke_white: { get name() { return t('run.smoke.white'); }, rgb: [0.94, 0.95, 0.98] },
+  smoke_lila: { get name() { return t('run.smoke.purple'); }, rgb: [0.68, 0.34, 1.0] },
+  smoke_red: { get name() { return t('run.smoke.red'); }, rgb: [1.0, 0.22, 0.26] },
 };
 export const EXHAUSTS = {
-  std: { name: 'Serie' },
-  exhaust_flame: { name: 'Flammen' },
-  exhaust_backfire: { name: 'Fehlzündungen' },
+  std: { get name() { return t('tuning.stock'); } },
+  exhaust_flame: { get name() { return t('run.exhaust.flames'); } },
+  exhaust_backfire: { get name() { return t('run.exhaust.backfire'); } },
 };
 /** Reifenqualm-Farbe des gewählten Autos oder null (kein farbiger Qualm) */
 export const smokeRgb = (c) => (c && SMOKES[c.smoke] ? SMOKES[c.smoke].rgb : null);

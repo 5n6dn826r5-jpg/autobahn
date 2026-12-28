@@ -1,0 +1,260 @@
+1827|Tốc độ tối đa
+1828|Hạ gầm
+1829|Độ nghiêng thân xe
+1830|Độ ổn định khi đổi làn
+1831|Độ nhạy lái
+1832|Độ bám đường
+1833|Tốc độ đổi làn
+1834|Thời gian đẩy
+1835|Tốc độ cộng thêm
+1836|Lực đẩy
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Cánh gió sau
+1841|Khuếch tán gió sau
+1842|Líp cản trước
+1843|Ốp sườn
+1844|Nắp ca-pô
+1845|Widebody
+1846|Nhẹ nhàng
+1847|Thể thao
+1848|Đường đua
+1849|Hiệu năng
+1850|Rộng
+1851|Màu xe
+1852|Đen bóng
+1853|Đen mờ
+1854|Carbon
+1855|Thể thao
+1856|Hiệu năng
+1857|Widebody
+1858|Bật đèn gầm
+1859|Xem trước
+1860|Ngày
+1861|Đêm
+1862|Chế độ
+1863|Tĩnh
+1864|Nhịp thở
+1865|Cầu vồng
+1866|Sóng
+1867|Hai màu
+1868|Tốc độ
+1869|Nhịp sáng
+1870|Đổi màu
+1871|Than hồng
+1872|Chớp cảnh sát
+1873|Xanh đêm
+1875|Chỉnh màu
+1876|Màu 1
+1877|Màu 2
+1878|Phía trước
+1879|Phía sau
+1880|Màu neon
+1881|Cường độ
+1882|tắt
+1883|Trả một lần {price} cho xe này, sau đó mọi màu và chế độ đều miễn phí.
+1884|Đèn gầm · còn thiếu {price}
+1885|Mua đèn gầm · {price}
+1886|Đèn gầm
+1887|Bề mặt
+1888|Bóng
+1889|Phản chiếu rõ nét, sắc sảo
+1890|Mờ
+1891|Ánh sáng phản chiếu rộng, dịu
+1892|Satin
+1893|Bóng nhẹ như lụa
+1894|Ánh kim
+1895|Lấp lánh ánh kim loại
+1896|Ngọc trai
+1897|Màu thứ hai, đổi theo góc nhìn
+1898|Màu ngọc trai
+1899|Bão hòa ngọc trai
+1900|Độ mạnh
+1901|Sơn gốc
+1902|Gốc · {hex}
+1903|Đã mở khóa tự chọn màu sơn cho xe này – mọi màu và bề mặt đều miễn phí.
+1904|Tự chọn màu sơn: trả một lần {price} cho xe này, sau đó mọi màu và bề mặt đều miễn phí. Sơn gốc luôn miễn phí. Số dư: {balance}
+1905|Tự chọn sơn · còn thiếu {price}
+1906|Mua sơn · {price}
+1907|Tự chọn màu sơn
+1908|Sơn của Pass
+1909|Sơn đặc biệt
+1910|Sơn của Pass từ Battle Pass – miễn phí cho tất cả xe của bạn.
+1911|Trắng Bắc Cực ngọc trai
+1912|Đen carbon
+1913|Gỉ công nghiệp
+1914|Tắc kè hoa
+1915|Chrome Racing Red
+1916|Neon phát sáng
+1917|Midnight Run
+1918|Chrome bạc
+1919|Than chì satin
+1920|Sơn bậc thầy
+1921|Vòng màu: màu mâm
+1922|Mâm nguyên bản
+1923|Đã mở khóa màu mâm cho xe này – mọi màu đều miễn phí.
+1924|Màu mâm: trả một lần {price} cho xe này, sau đó mọi màu đều miễn phí. Mâm nguyên bản luôn miễn phí. Số dư: {balance}
+1925|Màu mâm · còn thiếu {price}
+1926|Mua màu mâm · {price}
+1927|Màu mâm
+1928|Màu boost
+1929|Gốc
+1930|Vòng màu: màu boost
+1931|Đã mở khóa màu boost cho xe này – mọi màu đều miễn phí. Chỉ là ngoại hình, boost vẫn mạnh như cũ.
+1932|Màu boost: trả một lần {price} cho xe này, sau đó mọi màu đều miễn phí. Màu gốc luôn miễn phí. Chỉ là ngoại hình, không tăng hiệu năng. Số dư: {balance}
+1933|Màu boost · còn thiếu {price}
+1934|Mua màu boost · {price}
+1935|Màu boost
+1936|Số
+1937|Sọc
+1938|Hình khối
+1939|Ngọn lửa
+1940|Nhà tài trợ
+1941|Tags
+1942|Đối thủ
+1943|Chế độ
+1944|Xoay
+1945|Đặt
+1946|Hoàn tác
+1947|Làm lại
+1948|{index}/{total}
+1949|+ Nhãn dán mới
+1950|Góc xoay
+1951|Kích thước
+1952|Nhân bản
+1953|Đưa ra trước
+1954|Đưa ra sau
+1955|Kéo để xoay xe, kéo lên/xuống để đổi góc nhìn, dùng hai ngón để thu phóng. Để dán, hãy chọn “{place}”.
+1956|Nhấn vào chỗ có sơn để dán “{name}”.
+1957|Kéo nhãn dán để di chuyển hoặc nhấn vào chỗ khác. Nhấn vào một nhãn dán để chọn.
+1958|Chọn một nhãn dán ở trên hoặc nhấn vào nhãn đã dán.
+1959|{count, plural, other {Tối đa # nhãn dán mỗi xe.}}
+1960|Không dán được ở đây: kính, đèn, lốp và biển số được bảo vệ.
+1961|Số {n}
+1962|Sọc đôi
+1963|Sọc đôi đen
+1964|Sọc hông xe
+1965|Ba sọc
+1966|Vạch tốc độ
+1967|Chữ V
+1968|Cờ đích
+1969|Tổ ong
+1970|Hồng tâm
+1971|Vạch chéo
+1972|Lửa hot rod
+1973|Lửa xanh
+1974|Lửa tribal
+1975|Thép & Lửa
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|HẠNG {place}
+1979|Cổ điển
+1980|Uốn cong
+1981|Neon
+1982|DẦU NHỚT CHO MỌI ĐƯỜNG ĐUA
+1983|BÁM MỌI MẶT ĐƯỜNG
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Chào mừng đến với Highway Overdose
+1988|Học lái nhanh một chút nhé? Chỉ vài phút là bạn biết hết các thao tác, nitro, cảnh sát và sự kiện – và cuối cùng còn có phần thưởng.
+1989|Phần thưởng: {coins, plural, other {# xu}} + {nitro} nitro
+1990|Bắt đầu hướng dẫn
+1991|Tôi đã từng chơi
+1992|Tiếp tục hướng dẫn?
+1993|Lần trước bạn dừng ở bài {n}. Bạn muốn học tiếp từ đó không?
+1994|Tiếp tục
+1995|Bài {i} / {n}
+1996|Bỏ qua
+1997|Bỏ qua bài này
+1998|Bài ▸▸
+1999|Mẹo: {text}
+2000|Bỏ qua hướng dẫn?
+2001|Bạn có thể học lại sau trong phần Cài đặt. Chỉ khi hoàn thành toàn bộ hướng dẫn mới có phần thưởng.
+2002|Có, bỏ qua
+2003|Luyện tiếp
+2004|Đâm xe rồi – không sao, trong hướng dẫn cứ chạy lại thôi.
+2005|Suýt được rồi – làm lại ngay nào!
+2006|Lên đường
+2007|Điểm
+2008|Thao tác
+2009|Nitro
+2010|Văng đuôi
+2011|Trên đường
+2012|Cảnh sát
+2013|Sự kiện
+2014|Kết thúc lượt
+2015|Lên đường
+2016|Xe của bạn đang lăn bánh rồi. Vuốt một lần trên màn hình – thế là xuất phát và thanh menu biến mất.
+2017|Đi thôi!
+2018|Đánh lái
+2019|Hết bên trái, rồi hết bên phải
+2020|Xe đi theo ngón tay bạn. Kéo xe hết sang trái rồi hết sang phải.
+2021|Cứ giữ ngón tay trên màn hình và trượt sang ngang – không cần vuốt.
+2022|Lái mượt lắm!
+2023|Làn dừng khẩn cấp
+2024|Vào làn khẩn cấp một chút rồi quay lại
+2025|Bên phải là làn dừng khẩn cấp – chạy vào một chút rồi ra ngay. Ở quá 3 giây là cảnh sát tới. Chạm hộ lan = đâm xe.
+2026|Kéo hết sang phải, ở lại một chút, rồi về làn.
+2027|Vào nhanh, ra nhanh!
+2028|Điểm & hệ số nhân
+2029|Mỗi thao tác đều cho điểm. Làm nhiều thao tác trong vòng 4 giây, hệ số nhân tăng đến ×5 (lúc đó bạn nhận “{combo}”). Mỗi mét chạy được cũng tính điểm.
+2030|Đã hiểu!
+2031|Vượt sát
+2032|Vượt sát – dưới 90 cm
+2033|Vượt chiếc xe phía trước với khoảng cách dưới 90 cm.
+2034|Ở làn bên cạnh, nhưng kéo sát vạch phía xe đó.
+2035|Vượt sát!
+2036|Siêu sát
+2037|Vượt siêu sát – dưới 25 cm
+2038|Giờ sát hơn nữa: dưới 25 cm – gần như sơn chạm sơn.
+2039|Kéo sát ngay cạnh xe đó khi vượt qua. Can đảm lên nào!
+2040|Siêu sát!
+2041|Lách qua khe
+2042|Chạy thẳng qua giữa khe
+2043|Hai xe chạy song song – lái qua khoảng giữa hai xe.
+2044|Giữ xe ở làn giữa.
+2045|Lách qua khe!
+2046|Chuyển hai làn
+2047|Hai làn trong một lần kéo
+2048|Chuyển qua hai làn trong một lần kéo – từ hết bên trái sang hết bên phải hoặc ngược lại.
+2049|Kéo ngón tay một đường dài và nhanh, không dừng lại.
+2050|Chuyển hai làn!
+2051|Lạng lách
+2052|Trái – phải – trái, thật nhanh
+2053|Trái, phải, trái: đổi làn ba lần liên tiếp thật nhanh.
+2054|Kéo qua kéo lại ngắn và nhanh – tất cả trong vòng {sec, plural, other {# giây}}.
+2055|Lạng lách!
+2056|Vượt bên phải
+2057|Vượt sát bên phải
+2058|Vượt sát chiếc xe ở phía bên phải.
+2059|Ở bên phải xe đó và kéo sát vạch.
+2060|Vượt bên phải!
+2061|Núp gió
+2062|Bám sát sau xe tải rồi tách ra
+2063|Chạy sát sau xe tải (dưới {gap}) rồi tách sang làn khác.
+2064|Áp thật sát rồi tách sang bên – trước khi tông đuôi xe tải.
+2065|Núp gió!
+2066|Đoàn xe
+2067|5 xe trong 3 giây
+2068|Vượt năm xe trong 3 giây. Đoàn xe phía trước rất hợp để thử – cứ ở làn bên cạnh.
+2069|Đừng kéo vào đoàn xe, cứ lướt qua ở làn bên cạnh.
+2070|Đoàn xe!
+2071|Xe tải đua nhau
+2072|Vượt cả hai xe tải (bên trái trống)
+2073|Hai xe tải đang vượt nhau và chắn hai làn. Hãy vượt qua cả hai.
+2074|Làn trống ở ngoài cùng bên trái.
+2075|Vượt xe tải đua nhau!
+2076|Xe bám đuôi
+2077|Né xe bám đuôi rồi vượt qua
+2078|Sắp có người tạt bừa vào làn của bạn. Hãy né và vượt qua xe đó.
+2079|Để ý đèn xi nhan – rồi né ngay sang làn mà xe đó vừa rời đi.
+2080|Né xe bám đuôi!
+2081|Giây cuối cùng
+2082|Chỉ né khi thấy “{now}”
+2083|Lao về phía chiếc xe chậm và chỉ đổi làn vào khoảnh khắc cuối cùng.
+2084|Chờ “{now}” – game sẽ chậm lại một chút.
+2085|Ngay!
+2086|Giây cuối cùng!
+2087|Nitro

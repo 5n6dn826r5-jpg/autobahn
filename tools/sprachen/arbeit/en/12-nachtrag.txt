@@ -1,0 +1,181 @@
+2505|Choose route
+2506|Route
+2507|Achievements
+2508|of {total} achievements
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Level {stage}: {goal}
+2512|All levels reached · Title unlocked
+2513|Reward per level: badge {stages} · Level V also gives the title “{title}”
+2514|{region} / {distance}
+2515|Starting time
+2516|Four gates add {bonus} s each
+2517|Route overview: gates at 1 to 4 km, finish at 5 km
+2518|Starting grid
+2519|Same car for all · Stock
+2520|Your best time
+2521|No nitro, rescue, or extras
+2522|Change route
+2523|Opponent
+2524|Opponent in the time trial
+2525|No ghost
+2526|Alone against the clock
+2527|Races along as a ghost
+2528|Loading runs shared by friends…
+2529|Set a name in your driver profile so friends can send you runs as ghosts.
+2530|No runs shared by friends on this route yet.
+2531|Shared runs aren’t set up on the server yet.
+2532|Can’t reach shared runs right now. You can still drive.
+2533|Shared run
+2534|Send best time to friends
+2535|You choose who can see it
+2536|Loading loaner car…
+2537|Loading loaner car and ghost…
+2538|Leaderboard
+2539|Week
+2540|All-time
+2541|Friends
+2542|Time trial
+2543|Showroom
+2544|Mine
+2545|This week
+2546|No one has received any likes this week yet.
+2547|No vehicles on display yet.
+2548|Can’t reach the showroom list right now (offline?)
+2549|Classic · Points
+2550|Wrong way · Points
+2551|No friends with a record yet. Add friends from the menu.
+2552|All players · Time
+2553|Friends · Time
+2554|No one has submitted a time on this route yet.
+2555|Show my position
+2556|Find driver: #12345678 or name
+2557|Find driver
+2558|Search
+2559|Searching…
+2560|You need an internet connection to search for other driver profiles.
+2561|Your place: {rank}
+2562|below {count}
+2563|No ranked runs this week yet
+2564|No ranked runs yet
+2565|Set a name in your driver profile to see your friends and time trials here.
+2566|Choose a name to join in
+2567|No runs yet
+2568|Under previous rules · until {date}
+2569|No one has driven this week yet – be the first!
+2570|No entries yet – be the first!
+2571|This list isn’t set up on the server yet.
+2572|Can’t reach the list right now (offline?)
+2573|Can’t reach the leaderboard right now (offline?)
+2574|drives the {car}
+2575|Can’t reach the profile right now.
+2576|My showroom
+2577|Choose and view a car
+2578|Driver profile
+2579|since {date}
+2580|from now on
+2581|License plate frame
+2582|No frame
+2583|{count} of {total}
+2584|1v1 and comparison
+2585|Copy driver ID #{id}
+2586|Driver ID copied
+2587|Driver ID: {id}
+2588|Personal bests
+2589|Title
+2590|– up to three
+2591|Banner & frame
+2592|Tap a banner or a frame.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} selected – also visible on the leaderboard, in the friends list, and in 1v1.
+2596|Events
+2597|Driving stats
+2598|– other drivers can see runs, kilometers, and records
+2599|– your profile isn’t public
+2600|Near misses
+2601|Play time
+2602|Vehicles owned
+2603|Selected
+2604|– only visible to you
+2605|Total earned
+2606|Total spent
+2607|Choose mode
+2608|Game mode
+2609|High score
+2610|Overtake, dodge, and keep your combo going.
+2611|Oncoming traffic
+2612|Find the gap in oncoming traffic.
+2613|{distance} · {gates, plural, one {# gate} other {# gates}}
+2614|Reach the finish before time runs out.
+2615|Live · 3 rounds
+2616|You both drive at the same time in the same traffic.
+2617|Record {points}
+2618|Best time {time}
+2619|Nitro, diamonds, packs
+2620|1v1, comparison, shared runs
+2621|{count, plural, one {# badge plus titles} other {# badges plus titles}}
+2622|Banner, frame, license plate
+2623|News and gifts
+2624|Graphics, sound, controls, account
+2625|Enter gift code
+2626|Driver mail
+2627|{count, plural, one {# unread} other {# unread}}
+2628|All read
+2629|Messages
+2630|Gift
+2631|Gift viewed
+2632|Already credited on {date}
+2633|Credited on {date}
+2634|Viewed on {date}
+2635|View
+2636|Opening…
+2637|Friend request
+2638|{name} wants to be friends with you
+2639|Go to friends list
+2640|{name} sent you a run
+2641|{track} · {time}
+2642|Race against it
+2643|Notice
+2644|News
+2645|Set a name in your driver profile to see friend requests and shared runs here.
+2646|Messages from friends aren’t set up on the server yet.
+2647|Can’t reach messages from friends right now.
+2648|Graphics
+2649|Sound
+2650|Controls
+2651|Graphics quality
+2652|Low: less scenery, no shadows or reflections, lower resolution
+2653|Automatic
+2654|High
+2655|Low
+2656|Reflections
+2657|Paint, glass, and wet road
+2658|off when graphics are set to low
+2659|Reduce motion
+2660|no camera moves, light pulses, or counting animations
+2661|follows the system setting
+2662|Stabilized camera
+2663|less shake and tilt
+2664|Controls while driving
+2665|Side for nitro and horn, speedometer on the opposite side
+2666|Right-handed
+2667|Left-handed
+2668|Help
+2669|Replay driving tutorial
+2670|Replay menu tour
+2671|{count, plural, one {# blocked} other {# blocked}}
+2672|Privacy
+2673|Public profile
+2674|Showroom visible
+2675|Show license plate
+2676|Show vehicle stats
+2677|Your license plate is only transmitted if “{option}” is on. Otherwise, others see a neutral plate.
+2678|Saving failed
+2679|Your device has no space left for your saved progress. Anything you earn from now on will be gone once you close the game. Free up some storage.
+2680|Your device has no space left for your saved progress. Anything you earn from now on will be gone once you close the game. Free up some storage or back up your progress with an account.
+2681|Distance
+2682|{points} · {distance}
+2683|Purchase reversed
+2684|Your confirmed balance wasn’t enough for this purchase. The item has been returned, and your balance is correct again.
+2685|The price changed before the purchase was confirmed. You’ve got your coins back. Please reload the game to see the current prices.

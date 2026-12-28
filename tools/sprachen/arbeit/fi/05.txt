@@ -1,0 +1,260 @@
+1041|Tulenlieska pakoputkista, kun nitro syttyy ja kun se loppuu. Viritys → Ulkoasu → Lisät → Pakoputki.
+1042|Kolme pamausta liekkien ja kipinöiden kera, kun nitro loppuu. Viritys → Ulkoasu → Lisät → Pakoputki.
+1043|Uusi torvi ajon aikaiseen torvipainikkeeseen. Viritys → Ulkoasu → Lisät → Torvi.
+1044|Pass-maalaus kaikkiin autoihisi, ilmaiseksi. Viritys → Ulkoasu → Maalaus → Pass-maalaukset.
+1045|Rekisterikilven esikatselu
+1046|Takana
+1047|Edessä
+1048|Arvo
+1049|Nollaa
+1050|Ota käyttöön
+1051|Fontit: GL-Nummernschild (vapaa), D-DIN (OFL) · Liput: flag-icons (MIT) · Kantonien vaakunat: ch-canton-symbols (CC BY-SA 4.0) · Saksan paikkakuntatunnukset: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Nimi tai tunnus
+1054|Etsi kaupunkia tai tunnusta
+1055|Valitse maa
+1056|Nimi, ISO tai tunnus (esim. FL)
+1057|Tunnus {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · käyttää maan kilpiä: {country}
+1060|{codes} · ei henkilöautojen kilpiä
+1061|{codes} · työn alla
+1062|{codes} · sama kuin {country}
+1063|Suosikki: {country}
+1064|Suosikit
+1065|Viimeksi käytetyt
+1066|{count, plural, one {# osuma} other {# osumaa}}
+1067|Kaikki maat A–Ö
+1068|Kaikki
+1069|Eurooppa
+1070|Aasia
+1071|Afrikka
+1072|Pohjois-Amerikka
+1073|Etelä-Amerikka
+1074|Oseania
+1075|Albania
+1076|Itävalta
+1077|Bosnia ja Hertsegovina
+1078|Belgia
+1079|Sveitsi
+1080|Tšekki
+1081|Saksa
+1082|Espanja
+1083|Ranska
+1084|Yhdistynyt kuningaskunta
+1085|Kreikka
+1086|Kroatia
+1087|Italia
+1088|Liechtenstein
+1089|Pohjois-Makedonia
+1090|Alankomaat
+1091|Puola
+1092|Serbia
+1093|Turkki
+1094|Kosovo
+1095|Rekisterikilpi
+1096|Piiri
+1097|Tyyppi
+1098|Numerot ja kirjaimet
+1099|Kantoni
+1100|Numero
+1101|Kraj
+1102|Ensimmäinen numero
+1103|Loput merkit
+1104|Paikkakuntatunnus
+1105|Kirjaimet
+1106|Numerot
+1107|Matrícula
+1108|Département
+1109|Aluetunnus
+1110|Ikätunnus
+1111|Satunnaiset kirjaimet
+1112|Kaupunki
+1113|Numerot ja kirjaimet
+1114|Tunnus
+1115|Alue
+1116|Kenteken
+1117|Piirikunta
+1118|Sarja
+1119|Paikkakunta
+1120|Maakunta
+1121|Kirjaimet ja numerot
+1122|Tavallinen kilpi
+1123|Erityiskilpi
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Geneve
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Luzern
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zürich
+1150|{code} piirikunta {name}
+1151|{code} Varsova ({name})
+1152|Länsi-Varsova
+1153|Itä-Łódź
+1154|{name} (kaupunki)
+1155|{name} (piiri)
+1156|Takakilven muoto
+1157|Etukilven muoto
+1158|Yksirivinen {size}
+1159|Kaksirivinen {size}
+1160|Pitkä {size}
+1161|Korkea {size}
+1162|Pitkä {size}
+1163|Suorakulmainen {size}
+1164|{size}, UK-kenttä
+1165|{size}, kaksirivinen
+1166|Tässä maassa tai osavaltiossa ei käytetä etukilpeä.
+1167|Ei etukilpeä
+1168|Ei rekisterikilpeä
+1169|Nykyinen kilpesi
+1170|Jo varattu
+1171|Ei yhteyttä: kilven vapaus tarkistetaan tallennettaessa.
+1172|Tämä rekisterikilpi on jo jollakulla.
+1173|Tämä rekisterikilpi on vapaana.
+1174|Rekisterikilpeä ei voi juuri nyt ladata. Tarkista yhteytesi.
+1175|Enintään {max, plural, one {# merkki} other {# merkkiä}}, nyt niitä on {n}.
+1176|Tämä merkkiyhdistelmä ei ole sallittu.
+1177|{field}: ei ole olemassa.
+1178|{field}: tee valinta.
+1179|{field}: täytä kenttä.
+1180|{field}: sallitut muodot ovat {list}.
+1181|{field}: tätä yhdistelmää ei myönnetä.
+1182|{field}: ei myönnetä.
+1183|{field}: tasan {count, plural, one {# numero} other {# numeroa}}.
+1184|{field}: tasan {count, plural, one {# merkki} other {# merkkiä}}.
+1185|{field}: {min}–{max, plural, one {# numero} other {# numeroa}}.
+1186|{field}: {min}–{max, plural, one {# merkki} other {# merkkiä}}.
+1187|{field}: vain numeroita.
+1188|{field}: ei nollaa (0) alkuun.
+1189|{field}: vähintään {value}.
+1190|{field}: enintään {value}.
+1191|{field}: ”{char}” ei ole sallittu.
+1192|Osavaltion pääkaupunki: 4–6 merkkiä.
+1193|Piiri: 3–5 merkkiä.
+1194|Erityiskilpi: ensin kirjaimet, sitten numerot (esim. ABC 1).
+1195|Tavallinen kilpi: ensin numerot (ei 0 alkuun), sitten kirjaimet (esim. 123 AB).
+1196|Ikätunnus: 02–26 tai 51–76.
+1197|Kaksi kirjainta, kolme numeroa, kaksi kirjainta, esim. AB 123 CD (ei O, Q, V, W, X, Y; ei Z alkuun).
+1198|Muoto A12-B-345, kirjaimet A, E, O, J, K, M, T.
+1199|Muoto 1-ABC-123: numero 1–9, kolme kirjainta, kolme numeroa.
+1200|Kraj-kirjaimen jälkeen: yksi numero, sitten neljä numeroa (esim. 1A2 3456).
+1201|Neljä numeroa ja kolme konsonanttia, esim. 1234 BCD (ei vokaaleja, ei Q, ei Ñ).
+1202|Muoto AA-123-AA (ei I, O, U; ei SS, ei WW alkuun).
+1203|Kolme kirjainta (A B E Z H I K M N O P T Y X), yhdysviiva, neljä numeroa.
+1204|Kolme tai neljä numeroa, yhdysviiva, yksi tai kaksi kirjainta, esim. 123-AB.
+1205|Kaksi kirjainta, kolme numeroa, kaksi kirjainta, esim. GH 123AB (ei I, O, Q, U).
+1206|Neljä numeroa ja kaksi kirjainta, esim. 1234 AB (ei Q, W, X, Y).
+1207|Kenteken: sarjanumero RDW-kaavan mukaan, esim. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Sarja ei sovi piirikunnan tunnukseen (2 kirjainta: 12345, 1234A, 123AC; 3 kirjainta: A123, 12AC).
+1209|Kolme tai neljä numeroa, yhdysviiva, kaksi kirjainta, esim. 123-AB.
+1210|Maakunnan jälkeen: 1 kirjain + 4–5 numeroa, 2 kirjainta + 3–4 numeroa tai 3 kirjainta + 2–3 numeroa.
+1211|Kolme numeroa (101–999) ja kaksi kirjainta A–Q, esim. 234-AB.
+1212|520 × 112, DPSHTRR:n mukaan. Ei aluekoodia. Kirjaimet ilman O, Q, V, X, Y, W; Z alussa vain valtion ajoneuvoilla.
+1213|520 × 120 tai 300 × 200, merkkikorkeus 67 mm, puna-valko-punaiset reunaraidat (raidan korkeus 8 mm on arvio). Osavaltion vaakuna vahvasti yksinkertaistettu, mukana osavaltion nimi. Fontti: D-DIN likimääräisenä vastineena. Viranomaistunnuksia (BH, BP, FV, JW, osavaltioiden hallitukset) ei voi valita. Tunnus B = Bregenz (lähde mainitsee B:n myös Burgenlandin osavaltiohallitukselle).
+1214|520 × 110, ei maakenttää, ei paikkasidosta. Vain kirjaimet, jotka näyttävät samalta latinalaisina ja kyrillisinä: A E O J K M T.
+1215|520 × 110, merkit ja reunus rubiininpunaiset (RAL 3003). Muoto: numero-kolme kirjainta-kolme numeroa.
+1216|Mitat edessä 300 × 80, takana 500 × 110 tai 300 × 160 (Wikipedia/VTS). Fontti: D-DIN likimääräisenä vastineena Sveitsin kilpifontille. Enintään 6 numeroa; kantonikohtaisille enimmäisarvoille ei ole erillistä lähdettä. Reunus ja merkkikorkeudet päätelty vertailukuvista.
+1217|520 × 110. Toinen merkki = kraj-kirjain, sitten numero tai kirjain, välilyönti, neljä numeroa.
+1218|FE-Mittelschrift (GL-Nummernschild, vapaa), liian pitkissä yhdistelmissä kapea Engschrift kuten FZV:ssä. Tarrat piirretty yksinkertaistettuina. Eurokenttä 44 mm sisäkorkeudelta (lähde mainitsee 45 × 88 mm, esitys vertailukuvien mukaan).
+1219|500 × 110, valtakunnallinen numero: neljä numeroa ja kolme konsonanttia (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, valtakunnallinen numero (ei sidottu paikkaan). Oikea kenttä: departementin numeron voi valita vapaasti. Kirjaimet ilman I, O, U; SS ja WW eivät ole käytössä.
+1221|Edessä valkoinen, takana keltainen, merkkikorkeus 79 mm, ryhmäväli 33 mm. Määrätty fontti (Charles Wright 2001) ei ole vapaa: D-DIN Bold likimääräisenä vastineena. Aluetunnus: ensimmäinen kirjain DVLA-alueiden mukaan (ilman I, Q, Z), toinen ilman I, Q, Z (kaikki yhdistelmät eivät ole oikeasti käytössä). Pohjois-Irlannin muoto puuttuu vielä.
+1222|520 × 110. Vain Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (näyttävät samalta kuin A B E Z H I K M N O P T Y X).
+1223|520 × 110. Kroatian vaakuna kaupunkitunnuksen ja numeroiden välissä. Kirjaimia Q, W, X, Y ei käytetä.
+1224|Takana 520 × 110, edessä 360 × 110. Oikea kenttä (vuosi/maakunta) on vapaaehtoinen. Kirjaimet ilman I, O, Q, U.
+1225|Valkoiset merkit mustalla, kulmien säde 1 cm, pieni valtionvaakuna (jaettu kulta/punainen, mustat ääriviivat) FL:n ja numeron välissä. Fontti kuten Sveitsissä: D-DIN likimääräisenä vastineena. Enintään 5 numeroa.
+1226|520 × 110, reunaviivan kulmien säde 12. Punainen kenttä: aluekoodi ja kaksi viimeistä kirjainta kyrillisinä. Kirjaimet ilman Q, W, X, Y.
+1227|Kenteken-fontti ei ole vapaa: D-DIN Bold likimääräisenä vastineena. Rivijaolle 340 × 210 -kilvessä ei ole lähdettä (oletus: ryhmät 1–2 ylhäällä, ryhmä 3 alhaalla).
+1228|520 × 110. Kaksikirjaimiset piirikuntatunnukset: 5 numeroa, 4 numeroa + kirjain tai 3 numeroa + 2 kirjainta; kolmikirjaimiset: kirjain + 3 numeroa tai 2 numeroa + 2 kirjainta. Ei Q:ta; B, D, I, O, Z eivät esiinny sarjassa.
+1229|520 × 110 (tietolaatikko; tekstissä 520,5 × 112,9). Paikkakuntatunnuksen ja numeroiden välissä Serbian risti kilvessä, sen alla paikkakuntatunnus kyrillisin kirjaimin. Vuodesta 2017 sarjassa ei ole Ć Č Š Ž Đ W Y.
+1230|520 × 110, sininen TR-raita ilman EU-tähtiä. Fonttia ei ole nimetty: D-DIN Bold likimääräisenä vastineena. Kirjaimet ilman Ç Ğ İ Ö Ş Ü Q W X; maakuntatunnuksen jälkeen enintään 6 merkkiä.
+1231|520 × 110, heijastava valkoinen, musta reunus 4 mm, mustat merkit. Aluekoodi, vaakuna, kolme numeroa (alkaen 101), yhdysviiva, kaksi kirjainta A–Q.
+1232|Rivaalit
+1233|Kerää mainetta tavallisilla ajoilla ja suorita seuraavan rivaalin tehtävä, niin saat haasteen. Kisassa ajat vakiokuntoisella laina-autolla.
+1234|Sija {place}
+1235|”{text}”
+1236|Laina-autosi
+1237|VOITETTU
+1238|Maineesi
+1239|seuraava raja {n}
+1240|{count, plural, one {{n} kolikko} other {{n} kolikkoa}}
+1241|{n} pass-XP
+1242|{n} mainetta
+1243|Titteli ”{title}”
+1244|Maalaus + tarra
+1245|Revanssi
+1246|Revanssi · palkinto valmiina
+1247|Haasta
+1248|Matka
+1249|Vielä lukittu – täytä molemmat:
+1250|Maine {n} / {goal}
+1251|Lähde ajamaan – rivaali ilmestyy seuraavalla ajollasi.
+1252|Haaste · Sija {place}
+1253|Revanssi · Sija {place}
+1254|Kisa voitettu · Rivaalin sija {place}
+1255|Kisa hävitty · Rivaalin sija {place}
+1256|Kolari – kisa hävitty · Rivaalin sija {place}
+1257|Pysäytetty – kisa hävitty · Rivaalin sija {place}
+1258|VS
+1259|Laina-autosi: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} hv · 0–100 {time} s · {speed} km/h · vakio, ei viritystä
+1261|Matka: <b>{distance}</b>
+1262|Matka: <b>{distance}</b> · hieman kovempi kuin ensimmäisellä kerralla
+1263|Menoksi
+1264|Laina-auto latautuu…
+1265|Revanssi voitettu – viikon palkinto on jo sinulla.
+1266|Maalaus ”{paint}”, autoon {car}
+1267|Uutta: titteli ”{title}” · {paints} · tarra ”{sticker}”
+1268|Uutta: titteli ”{title}” · {paints} · tarra ”{sticker}” · <b>{special}</b> tallissasi
+1269|Seuraava rivaali · Sija {place}
+1270|{ruf} mainetta + {task}
+1271|Olet voittanut kaikki 10 rivaalia. Olet nyt ykkönen.
+1272|Vain {n} s!
+1273|Uudelleen
+1274|Maine: +{n} (yhteensä {total})
+1275|Rivaali {name}: {task}
+1276|Rivaali odottaa sinua – lähde ajamaan!
+1277|Kolari: {name}!
+1278|Poliisi jahtaa teitä molempia!
+1279|Vaihe 1: Tiheä liikenne
+1280|Vaihe 2: Poliisi
+1281|Vaihe 3: Rajuilma
+1282|RIVAALI LÖYTYI
+1283|VOITTO
+1284|{n} / {goal, plural, one {# ajo Klassinen-tilassa} other {# ajoa Klassinen-tilassa}}
+1285|{goal, plural, one {# ajo Klassinen-tilassa} other {# ajoa Klassinen-tilassa}}
+1286|{n} / {goal} km pientareella
+1287|{goal} km pientareella
+1288|{n} / {goal} × Pujottelu
+1289|{goal}× Pujottelu
+1290|{n} / {goal} × Perässäroikkuja väistetty
+1291|{goal}× Perässäroikkuja väistetty
+1292|{n} / {goal} × Peesi
+1293|{goal}× Peesi
+1294|{n} / {goal} × Tuplakaistanvaihto
+1295|{goal}× Tuplakaistanvaihto
+1296|{n} / {goal} × Poliisi karistettu
+1297|{goal}× Poliisi karistettu
+1298|{n} / {goal} × Hiuksenhieno ohitus
+1299|{goal}× Hiuksenhieno ohitus
+1300|{n} / {goal} × Auto taas hallinnassa

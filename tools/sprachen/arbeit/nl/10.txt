@@ -1,0 +1,260 @@
+2348|Premium is op dit moment verkrijgbaar via een cadeaucode.
+2349|Plaats {place}: {name}, {value}
+2350|Badges in je profiel
+2351|Nog geen badges. Je ontgrendelt prestaties door te rijden.
+2352|Titels krijg je in de Battle Pass, voor verslagen rivalen, vanaf meesterschapslevel 5 en op prestatielevel V.
+2353|Zonder titel
+2354|Gekozen auto
+2355|Meesterschap level {level}
+2356|Afstand
+2357|Reeks
+2358|Volgens eerdere regels
+2359|De puntentelling is vernieuwd. Deze records houd je, nieuwe ritten tellen apart.
+2360|tot {date}
+2361|van {date}
+2362|Tijdrit {track}
+2363|Kenteken
+2364|Volgende kentekenwijziging: <b>{price}</b>. Uitproberen, Willekeurig en een ander plaatformaat zijn gratis.
+2365|Elk kenteken bestaat maar één keer: kentekens die al bezet zijn, kun je niet kiezen.
+2366|Garage
+2367|Binnenkort beschikbaar
+2368|Auto’s filteren
+2369|{tab}, {count, plural, one {# auto} other {# auto’s}}
+2370|Vorige auto
+2371|Volgende auto
+2372|Deze auto tunen
+2373|Als droomauto markeren
+2374|Droomauto
+2375|nog {km} km
+2376|nog {price} nodig
+2377|Als favoriet markeren
+2378|Favoriet verwijderen
+2379|Weergave
+2380|Terug naar overzicht
+2381|Gekocht en gekozen.
+2382|Bekijk “In bezit”
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Meesterschap · Level {level}
+2386|Hoogste level
+2387|Volgende beloning: <em>{reward}</em>
+2388|{n} s naar 100
+2389|Speciale opdracht: {task}
+2390|{progress} · Opdracht voltooid
+2391|{progress} · Opdracht voltooid – opgeslagen
+2392|{progress} · daarna gratis
+2393|Alleen in de Battle Pass · Level {level} (Premium)
+2394|Alleen in de Battle Pass · Level {level} (Gratis)
+2395|Niet te koop in de shop – speel hem vrij in de pass.
+2396|Vanaf {km} km · {price}
+2397|Direct · {price}
+2398|Gereden: {done} / {goal} km · nog {left} km
+2399|Gereden: {done} / {goal} km · afstand bereikt
+2400|Nog {price} nodig
+2401|Rijden
+2402|Kopen · {price}
+2403|Battle Pass · Level {level}
+2404|Vergrendeld · nog {km} km
+2405|Vergrendeld · nog {price} nodig
+2406|Proefrit · Video
+2407|{count, plural, one {één rit · vandaag nog #×} other {één rit · vandaag nog #×}}
+2408|Voor vandaag opgebruikt
+2409|Video wordt afgespeeld…
+2410|Aankoop bevestigen
+2411|Tuning
+2412|Looks
+2413|niet gekozen
+2414|Ingebouwd
+2415|Gekocht
+2416|Standaard: vanaf stage I krijg je meer acceleratie en een hogere topsnelheid.
+2417|Standaard: vanaf stage I krijg je verlaging, minder overhellen en meer rust bij baanwissels.
+2418|Standaard: vanaf stage I krijg je directere besturing, meer grip en snellere baanwissels.
+2419|Standaard: vanaf stage I krijg je een langere en sterkere boost.
+2420|Hoogste stage bereikt. Alle gekochte stages blijven van jou en je kunt er altijd tussen wisselen.
+2421|Stage {level} ingebouwd
+2422|Standaard ingebouwd
+2423|Stage {level} inbouwen
+2424|Standaard inbouwen
+2425|Koop eerst stage {level}
+2426|Stage {level} kopen · {price}
+2427|{area} stage {level}
+2428|Terug naar motor, vering, handling, nitro
+2429|Boost
+2430|Stickers
+2431|Bodykit
+2432|Extra’s
+2433|Claxon
+2434|Rook
+2435|Uitlaat
+2436|Pass-level {level}
+2437|Battle Pass
+2438|Voorbeeld
+2439|In gebruik
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Kiezen
+2443|Uitlaatgeluid
+2444|Origineel geluid
+2445|Sport
+2446|Dieper bij gas geven
+2447|Race
+2448|Direct en rauw
+2449|vanaf motor stage {level}
+2450|Beluisteren
+2451|Effect
+2452|Vlammen als nitro ontbrandt en stopt · Knallen klinken aan het eind en bij Race als je gas loslaat
+2453|Burn-out bij de start
+2454|Gekleurde rook bij dubbele baanwissels, slaloms en controleverlies
+2455|Tik om te beluisteren · tijdens het rijden met de claxonknop
+2456|Je persoonlijke kenteken
+2457|Je persoonlijke kenteken – geldt voor al je auto’s
+2458|Kenteken wijzigen
+2459|Snelkeuze
+2460|Afwerking {part}
+2461|Onderdelen laden…
+2462|De onderdelen zijn nu niet bereikbaar. Ze verschijnen zodra je weer online bent.
+2463|Voor deze auto zijn er geen bodykitonderdelen.
+2464|Niet beschikbaar voor dit model: {parts}.
+2465|Met één aankoop ontgrendel je alle varianten en afwerkingen van het onderdeel. Alleen looks: rijgedrag en hitbox blijven gelijk.
+2466|Te weinig munten · {price}
+2467|Toepassen · {price}
+2468|Showroom laden…
+2469|Terug naar de ranglijst
+2470|Auto kiezen
+2471|Blokkeren
+2472|Deblokkeren
+2473|Melden
+2474|Je hebt een internetverbinding nodig om andere rijdersprofielen te bekijken.
+2475|Geen openbaar rijdersprofiel gevonden.
+2476|Dit rijdersprofiel is privé.
+2477|Deze showroom is niet openbaar.
+2478|Je hebt nog geen auto tentoongesteld. Kies een van je auto’s.
+2479|Deze speler heeft nog geen auto tentoongesteld.
+2480|Deze auto is nog niet beschikbaar in jouw huidige spelversie.
+2481|De auto kon niet worden geladen.
+2482|Plaats {rank}
+2483|Likes voor alle auto’s
+2484|Liken
+2485|Je kunt je eigen auto’s niet liken
+2486|Maak eerst een rijdersprofiel aan om likes te geven.
+2487|Je like kon niet worden opgeslagen. Probeer het opnieuw.
+2488|Autogegevens
+2489|Vermogen
+2490|→ {value}
+2491|Met deze auto gereden
+2492|Stage {level}
+2493|Rijdersstatistieken
+2494|Topsnelheid
+2495|Gereden kilometers
+2496|Auto’s
+2497|Meest gereden
+2498|Voltooide missies
+2499|Ontvangen likes
+2500|Licht: dag/nacht met koplampen
+2501|Motor starten
+2502|Claxon
+2503|Boost
+2504|Camera resetten
+2505|Route kiezen
+2506|Route
+2507|Prestaties
+2508|van {total} prestaties
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Level {stage}: {goal}
+2512|Alle levels bereikt · Titel ontgrendeld
+2513|Beloning per level: badge {stages} · Bij level V ook de titel “{title}”
+2514|{region} / {distance}
+2515|Starttijd
+2516|Vier tussenpoorten geven elk {bonus} s extra
+2517|Routeverloop: poorten bij 1 tot en met 4 km, finish bij 5 km
+2518|Startopstelling
+2519|Zelfde auto voor iedereen · Standaard
+2520|Je besttijd
+2521|Zonder nitro, redding en extra’s
+2522|Andere route kiezen
+2523|Tegenstander
+2524|Tegenstander in de tijdrit
+2525|Zonder ghost
+2526|Alleen tegen de klok
+2527|Rijdt mee als ghost
+2528|Gedeelde ritten van vrienden laden…
+2529|Kies een naam in je rijdersprofiel, dan kunnen vrienden je ritten als ghost sturen.
+2530|Nog geen gedeelde rit van een vriend op deze route.
+2531|Gedeelde ritten zijn nog niet ingesteld op de server.
+2532|Gedeelde ritten zijn nu niet bereikbaar. Je kunt wel gewoon rijden.
+2533|Gedeelde rit
+2534|Besttijd naar vrienden sturen
+2535|Jij kiest wie hem mag zien
+2536|Leenauto laden…
+2537|Leenauto en ghost laden…
+2538|Ranglijst
+2539|Week
+2540|Totaal
+2541|Vrienden
+2542|Tijdrit
+2543|Showroom
+2544|Mijn
+2545|Deze week
+2546|Deze week heeft nog niemand likes gekregen.
+2547|Nog geen tentoongestelde auto’s.
+2548|Showroomlijst nu niet bereikbaar (offline?)
+2549|Klassiek · Punten
+2550|Spookrijder · Punten
+2551|Nog geen vrienden met een record. Voeg vrienden toe via het menu.
+2552|Iedereen · Tijd
+2553|Vrienden · Tijd
+2554|Op deze route heeft nog niemand een tijd neergezet.
+2555|Mijn positie tonen
+2556|Zoek rijder: #12345678 of naam
+2557|Rijder zoeken
+2558|Zoeken
+2559|Zoeken…
+2560|Je hebt een internetverbinding nodig om andere rijdersprofielen te zoeken.
+2561|Je plaats {rank}
+2562|onder {count}
+2563|Deze week nog geen rit die meetelt
+2564|Nog geen rit die meetelt
+2565|Kies een naam in je rijdersprofiel, dan zie je hier je vrienden en tijdritten.
+2566|Kies een naam om mee te doen
+2567|Nog geen rit gereden
+2568|Volgens eerdere regels · tot {date}
+2569|Deze week heeft nog niemand gereden – wees de eerste!
+2570|Nog niets te zien – wees de eerste!
+2571|Deze lijst is nog niet ingesteld op de server.
+2572|Lijst nu niet bereikbaar (offline?)
+2573|Ranglijst nu niet bereikbaar (offline?)
+2574|rijdt {car}
+2575|Profiel nu niet bereikbaar.
+2576|Mijn showroom
+2577|Auto kiezen en bekijken
+2578|Rijdersprofiel
+2579|sinds {date}
+2580|vanaf nu
+2581|Kentekenkader
+2582|Zonder kader
+2583|{count} van {total}
+2584|1v1 en vergelijken
+2585|Rijders-ID #{id} kopiëren
+2586|Rijders-ID gekopieerd
+2587|Rijders-ID: {id}
+2588|Persoonlijke records
+2589|Titel
+2590|– maximaal drie
+2591|Banner & kader
+2592|Tik op een banner of een kader.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} gekozen – ook zichtbaar in de ranglijst, vriendenlijst en 1v1.
+2596|Events
+2597|Rijstatistieken
+2598|– andere rijders zien je ritten, kilometers en records
+2599|– je profiel is niet openbaar
+2600|Krappe inhaalacties
+2601|Speeltijd
+2602|Eigen auto’s
+2603|Gekozen
+2604|– alleen voor jou
+2605|Totaal verdiend
+2606|Totaal uitgegeven
+2607|Modus kiezen

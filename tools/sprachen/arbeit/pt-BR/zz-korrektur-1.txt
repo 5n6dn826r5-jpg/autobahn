@@ -1,0 +1,25 @@
+371|Você ainda não tem tempo registrado aqui
+388|Os amigos escolhidos podem correr contra o seu fantasma. Eles só veem o tempo e o traçado. Você pode retirar o acesso quando quiser; amigos não escolhidos perdem o acesso.
+475|Os carros à venda ainda não são seus.
+552|Azul-petróleo
+557|Azul-gelo
+559|Amarelo-ouro
+629|Ir para o contrarrelógio
+641|Conta no Clássico, na Contramão e no 1v1, mas não no Contrarrelógio nem contra rivais.
+904|Moldura sazonal
+1262|Distância: <b>{distance}</b> · um pouco mais difícil que na primeira vez
+1378|Vermelho-sangue Outlaw
+1478|Te pegaram!
+1648|Diamantes · a partir de {n}
+1727|Dica · Ultrapassar raspando rende pontos extras, mas encostar acaba com a sequência.
+1779|{delta} vs. melhor tempo
+1791|Seu primeiro tempo nesta pista
+1957|Arraste o adesivo para mover ou toque em outro ponto. Para selecionar um adesivo, toque nele.
+2019|Tudo à esquerda, depois tudo à direita
+2142|A cada corrida, você ganha XP e sobe de nível. A trilha grátis é para todo mundo, e a Premium tem recompensas a mais.
+2144|Compare-se com os outros, encontre amigos e desafie a galera para um 1v1.
+2184|após {km} km
+2277|Fazendo backup…
+2315|Excluir permanentemente
+2562|abaixo do {count}º
+2642|Correr contra o fantasma

@@ -1,0 +1,263 @@
+{
+  "delivery.intro.arrived": {
+    "de": "LIEFERUNG EINGETROFFEN",
+    "wo": "Szene „Belohnung wird geliefert“: Geschenke aus Codes, dargestellt als Lieferung in eine nächtliche Garage. Grosser Titel zu Beginn. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 28
+  },
+  "delivery.cards.received": {
+    "de": "{count, plural, one {# BELOHNUNG ERHALTEN} other {# BELOHNUNGEN ERHALTEN}}",
+    "wo": "Szene „Belohnung wird geliefert“: Geschenke aus Codes, dargestellt als Lieferung in eine nächtliche Garage. Überschrift über verdeckten Karten. count = Zahl der Karten. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 32
+  },
+  "delivery.cards.tapToReveal": {
+    "de": "ZUM AUFDECKEN TIPPEN",
+    "wo": "Hinweis unter den verdeckten Karten: auf eine Karte tippen dreht sie um. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 34
+  },
+  "delivery.cards.progress": {
+    "de": "{done}/{total} AUFGEDECKT",
+    "wo": "Unter den Karten: so viele sind schon umgedreht. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 24
+  },
+  "delivery.cards.revealAll": {
+    "de": "Alle aufdecken",
+    "wo": "Knopf: alle übrigen Karten umdrehen",
+    "max": 22
+  },
+  "delivery.cards.revealOne": {
+    "de": "Belohnung {n} aufdecken",
+    "wo": "Vorgelesen (aria-label) für eine verdeckte Karte. n = Nummer der Karte"
+  },
+  "delivery.skip": {
+    "de": "Überspringen",
+    "wo": "Knopf: Szene überspringen, direkt zur Übersicht",
+    "max": 16
+  },
+  "delivery.tier.standard": {
+    "de": "Standard",
+    "wo": "Seltenheit/Rang einer gelieferten Belohnung, niedrigste von vier Stufen: Standard, Sport, Elite, Legendär",
+    "max": 12,
+    "gleich": true
+  },
+  "delivery.tier.sport": {
+    "de": "Sport",
+    "wo": "Rang einer gelieferten Belohnung, zweite von vier Stufen",
+    "max": 12,
+    "gleich": true
+  },
+  "delivery.tier.elite": {
+    "de": "Elite",
+    "wo": "Rang einer gelieferten Belohnung, dritte von vier Stufen",
+    "max": 12,
+    "gleich": true
+  },
+  "delivery.tier.legendary": {
+    "de": "Legendär",
+    "wo": "Rang einer gelieferten Belohnung, höchste von vier Stufen",
+    "max": 12
+  },
+  "delivery.category.vehicle": {
+    "de": "FAHRZEUG",
+    "wo": "Kopfzeile der umgedrehten Karte: Art der Belohnung. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 16
+  },
+  "delivery.category.newVehicle": {
+    "de": "NEUES FAHRZEUG",
+    "wo": "Kopfzeile über Marke und Modell des gelieferten Autos. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 20
+  },
+  "delivery.category.coins": {
+    "de": "MÜNZEN",
+    "wo": "Kopfzeile der umgedrehten Karte: Spielwährung Münzen. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 16
+  },
+  "delivery.category.diamonds": {
+    "de": "DIAMANTEN",
+    "wo": "Kopfzeile der umgedrehten Karte: Spielwährung Diamanten. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 16
+  },
+  "delivery.category.banner": {
+    "de": "BANNER",
+    "wo": "Kopfzeile der umgedrehten Karte: Hintergrundbild für die Fahrerkarte. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 16,
+    "gleich": true
+  },
+  "delivery.category.frame": {
+    "de": "PROFILRAHMEN",
+    "wo": "Kopfzeile der umgedrehten Karte: Zierrahmen um das Profilbild. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 18
+  },
+  "delivery.category.battlePass": {
+    "de": "BATTLE PASS",
+    "wo": "Kopfzeile der umgedrehten Karte: Saison-Pass mit Belohnungen. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 16,
+    "gleich": true
+  },
+  "delivery.item.passPremium": {
+    "de": "Premium {season}",
+    "wo": "Name der Belohnung: Premium-Zugang zum Battle Pass. season = Kennung der Saison",
+    "max": 24,
+    "gleich": true
+  },
+  "delivery.card.coins": {
+    "de": "{count, plural, other {+#<small> Münzen</small>}}",
+    "wo": "Umgedrehte Karte, Betrag in der Spielwährung Münzen, Einheit klein dahinter. count = Anzahl, in der Sprache formatiert (#)",
+    "max": 18
+  },
+  "delivery.card.diamonds": {
+    "de": "{count, plural, other {+#<small> Diamanten</small>}}",
+    "wo": "Umgedrehte Karte, Betrag in der Spielwährung Diamanten, Einheit klein dahinter. count = Anzahl, in der Sprache formatiert (#)",
+    "max": 18
+  },
+  "delivery.reveal.coinsHead": {
+    "de": "MÜNZEN ERHALTEN",
+    "wo": "Kopfzeile über dem hochzählenden Betrag. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 24
+  },
+  "delivery.reveal.diamondsHead": {
+    "de": "DIAMANTEN ERHALTEN",
+    "wo": "Kopfzeile über dem hochzählenden Betrag. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 24
+  },
+  "delivery.reveal.coins": {
+    "de": "{count, plural, other {+ {n} <small> Münzen</small>}}",
+    "wo": "Grosser Betrag, zählt sichtbar hoch. n = laufende Zahl, count = Endbetrag nur für die Mehrzahlform. Leerzeichen vor und in <small> beibehalten",
+    "max": 18
+  },
+  "delivery.reveal.diamonds": {
+    "de": "{count, plural, other {+ {n} <small> Diamanten</small>}}",
+    "wo": "Grosser Betrag, zählt sichtbar hoch. n = laufende Zahl, count = Endbetrag nur für die Mehrzahlform. Leerzeichen vor und in <small> beibehalten",
+    "max": 18
+  },
+  "delivery.balance.coins": {
+    "de": "{count, plural, other {GUTHABEN {n} Münzen}}",
+    "wo": "Unter dem Betrag: neuer Kontostand in Münzen. n = Zahl, fett, zählt hoch; count = Endstand nur für die Mehrzahlform. GUTHABEN in GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 34
+  },
+  "delivery.balance.diamonds": {
+    "de": "{count, plural, other {GUTHABEN {n} Diamanten}}",
+    "wo": "Unter dem Betrag: neuer Kontostand in Diamanten. n = Zahl, fett, zählt hoch; count = Endstand nur für die Mehrzahlform. GUTHABEN in GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 34
+  },
+  "delivery.hero.power": {
+    "de": "Leistung",
+    "wo": "Fahrzeugdaten unter dem gelieferten Auto, Etikett: Motorleistung",
+    "max": 14
+  },
+  "delivery.hero.topSpeed": {
+    "de": "Spitze",
+    "wo": "Fahrzeugdaten unter dem gelieferten Auto, Etikett: Höchstgeschwindigkeit; daneben „250 km/h“",
+    "max": 14
+  },
+  "delivery.hero.swipe": {
+    "de": "Wischen zum Drehen",
+    "wo": "Hinweis unter dem Auto: mit dem Finger wischen dreht die Ansicht",
+    "max": 34
+  },
+  "delivery.summary.title": {
+    "de": "LIEFERUNG ABGESCHLOSSEN",
+    "wo": "Überschrift der Übersicht am Ende. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 28
+  },
+  "delivery.summary.coins": {
+    "de": "{count, plural, other {+ # MÜNZEN}}",
+    "wo": "Übersicht am Ende: alle erhaltenen Münzen. count = Anzahl, in der Sprache formatiert (#). GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 24
+  },
+  "delivery.summary.diamonds": {
+    "de": "{count, plural, other {+ # DIAMANTEN}}",
+    "wo": "Übersicht am Ende: alle erhaltenen Diamanten. count = Anzahl, in der Sprache formatiert (#). GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 24
+  },
+  "delivery.summary.driveNow": {
+    "de": "Jetzt fahren",
+    "wo": "Knopf neben dem gelieferten Auto: sofort eine Fahrt damit starten",
+    "max": 16
+  },
+  "delivery.summary.toGarage": {
+    "de": "Zur Garage",
+    "wo": "Knopf: Garage mit den eigenen Autos öffnen",
+    "max": 16
+  },
+  "unlock.kindRarity": {
+    "de": "{kind} · <span>{rarity}</span>",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), kleine Zeile oben. kind = Art (z. B. „Lack“), rarity = Seltenheit (z. B. „Episch“)",
+    "gleich": true
+  },
+  "unlock.kind.car": {
+    "de": "Fahrzeug",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Auto",
+    "max": 16
+  },
+  "unlock.kind.paint": {
+    "de": "Lack",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Autolack",
+    "max": 16
+  },
+  "unlock.kind.title": {
+    "de": "Titel",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Fahrertitel, der im Profil unter dem Namen steht",
+    "max": 16
+  },
+  "unlock.kind.frame": {
+    "de": "Profilrahmen",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Zierrahmen um das Profilbild",
+    "max": 18
+  },
+  "unlock.kind.banner": {
+    "de": "Banner",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Hintergrundbild der Fahrerkarte",
+    "max": 16,
+    "gleich": true
+  },
+  "unlock.kind.badge": {
+    "de": "Abzeichen",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Abzeichen eines Erfolgs",
+    "max": 16
+  },
+  "unlock.kind.other": {
+    "de": "Belohnung",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), wenn die Art unbekannt ist",
+    "max": 16
+  },
+  "unlock.rarity.common": {
+    "de": "Gewöhnlich",
+    "wo": "Seltenheit einer Belohnung, niedrigste von vier: Gewöhnlich, Selten, Episch, Legendär",
+    "max": 14
+  },
+  "unlock.rarity.rare": {
+    "de": "Selten",
+    "wo": "Seltenheit einer Belohnung, zweite von vier (Eigenschaft, nicht „selten“ im Sinn von „nicht oft“). Gleich benennen wie cosmetics.rarity.rare",
+    "max": 14
+  },
+  "unlock.rarity.epic": {
+    "de": "Episch",
+    "wo": "Seltenheit einer Belohnung, dritte von vier. Gleich benennen wie cosmetics.rarity.epic",
+    "max": 14
+  },
+  "unlock.rarity.legend": {
+    "de": "Legendär",
+    "wo": "Seltenheit einer Belohnung, höchste von vier. Gleich benennen wie cosmetics.rarity.legendary",
+    "max": 14
+  },
+  "unlock.viewInGarage": {
+    "de": "In der Garage ansehen",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Knopf: Auto oder Lack in der Garage zeigen. Zweizeilig möglich",
+    "max": 26
+  },
+  "unlock.viewInProfile": {
+    "de": "Im Profil ansehen",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Knopf: Titel, Rahmen, Banner oder Abzeichen im Profil zeigen. Zweizeilig möglich",
+    "max": 26
+  },
+  "unlock.done": {
+    "de": "Fertig",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Knopf auf der letzten Belohnung: Fenster schliessen",
+    "max": 14
+  },
+  "unlock.skipAll": {
+    "de": "Alle überspringen",
+    "wo": "Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Knopf bei mehreren Belohnungen: den Rest nicht einzeln ansehen",
+    "max": 24
+  }
+}

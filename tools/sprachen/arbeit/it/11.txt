@@ -1,0 +1,78 @@
+2608|Modalità di gioco
+2609|Punteggio massimo
+2610|Sorpassa, schiva e mantieni la serie.
+2611|Traffico contrario
+2612|Trova il varco nel traffico contrario.
+2613|{distance} · {gates, plural, one {# checkpoint} many {# di checkpoint} other {# checkpoint}}
+2614|Raggiungi il traguardo prima che scada il tempo.
+2615|Dal vivo · 3 round
+2616|Correte insieme nello stesso traffico.
+2617|Record {points}
+2618|Miglior tempo {time}
+2619|Nitro, diamanti, pacchetti
+2620|1v1, confronto, corse condivise
+2621|{count, plural, one {# distintivo e titoli} many {# di distintivi e titoli} other {# distintivi e titoli}}
+2622|Banner, cornici, targa
+2623|Novità e regali
+2624|Grafica, audio, comandi, account
+2625|Inserisci un codice regalo
+2626|Posta del pilota
+2627|{count, plural, one {# non letto} many {# di non letti} other {# non letti}}
+2628|Tutto letto
+2629|Messaggi
+2630|Regalo
+2631|Regalo visto
+2632|Già accreditato il {date}
+2633|Accreditato il {date}
+2634|Visto il {date}
+2635|Guarda
+2636|Apertura…
+2637|Richiesta di amicizia
+2638|{name} vuole fare amicizia con te
+2639|Vai alla lista amici
+2640|{name} ti ha inviato una corsa
+2641|{track} · {time}
+2642|Accetta la sfida
+2643|Avviso
+2644|Novità
+2645|Scegli un nome nel profilo pilota: così qui vedrai richieste di amicizia e corse condivise.
+2646|I messaggi degli amici non sono ancora attivi sul server.
+2647|Messaggi degli amici non raggiungibili al momento.
+2648|Grafica
+2649|Audio
+2650|Comandi
+2651|Dettagli grafici
+2652|Basso: meno decorazioni, niente ombre e riflessi, risoluzione ridotta
+2653|Automatico
+2654|Alto
+2655|Basso
+2656|Riflessi
+2657|Vernice, vetri e asfalto bagnato
+2658|disattivati con grafica bassa
+2659|Riduci movimento
+2660|senza movimenti di camera, impulsi di luce e animazioni dei contatori
+2661|segue l’impostazione di sistema
+2662|Telecamera stabilizzata
+2663|meno scossoni e inclinazione
+2664|Comandi durante la corsa
+2665|Lato di nitro e clacson, tachimetro dalla parte opposta
+2666|Mano destra
+2667|Mano sinistra
+2668|Aiuti
+2669|Ripeti il tutorial di guida
+2670|Ripeti il tour dei menu
+2671|{count, plural, one {# bloccato} many {# di bloccati} other {# bloccati}}
+2672|Privacy
+2673|Profilo pubblico
+2674|Showroom visibile
+2675|Mostra targa
+2676|Mostra statistiche auto
+2677|La tua targa viene trasmessa solo se “{option}” è attivo. Altrimenti gli altri vedono una targa neutra.
+2678|Salvataggio non riuscito
+2679|Sul tuo dispositivo non c’è più spazio per il salvataggio. Ciò che guadagni da adesso andrà perso alla chiusura del gioco. Libera spazio.
+2680|Sul tuo dispositivo non c’è più spazio per il salvataggio. Ciò che guadagni da adesso andrà perso alla chiusura del gioco. Libera spazio o metti al sicuro i tuoi progressi con un account.
+2681|Distanza
+2682|{points} · {distance}
+2683|Acquisto annullato
+2684|Il tuo saldo confermato non bastava per questo acquisto. L’articolo è stato restituito, il tuo saldo è di nuovo corretto.
+2685|Il prezzo era cambiato prima della conferma dell’acquisto. Hai riavuto le monete. Ricarica il gioco per vedere i prezzi attuali.

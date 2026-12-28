@@ -1,0 +1,260 @@
+260|DIAMENTY
+261|BANER
+262|RAMKA PROFILU
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> moneta</small>} few {+#<small> monety</small>} many {+#<small> monet</small>} other {+#<small> monety</small>}}
+266|{count, plural, one {+#<small> diament</small>} few {+#<small> diamenty</small>} many {+#<small> diamentów</small>} other {+#<small> diamentu</small>}}
+267|OTRZYMANE MONETY
+268|OTRZYMANE DIAMENTY
+269|{count, plural, one {+ {n} <small> moneta</small>} few {+ {n} <small> monety</small>} many {+ {n} <small> monet</small>} other {+ {n} <small> monety</small>}}
+270|{count, plural, one {+ {n} <small> diament</small>} few {+ {n} <small> diamenty</small>} many {+ {n} <small> diamentów</small>} other {+ {n} <small> diamentu</small>}}
+271|{count, plural, one {STAN KONTA {n} moneta} few {STAN KONTA {n} monety} many {STAN KONTA {n} monet} other {STAN KONTA {n} monety}}
+272|{count, plural, one {STAN KONTA {n} diament} few {STAN KONTA {n} diamenty} many {STAN KONTA {n} diamentów} other {STAN KONTA {n} diamentu}}
+273|Moc
+274|Prędkość maks.
+275|Przesuń, aby obrócić
+276|DOSTAWA ZAKOŃCZONA
+277|{count, plural, one {+ # MONETA} few {+ # MONETY} many {+ # MONET} other {+ # MONETY}}
+278|{count, plural, one {+ # DIAMENT} few {+ # DIAMENTY} many {+ # DIAMENTÓW} other {+ # DIAMENTU}}
+279|Jedź teraz
+280|Do garażu
+281|{kind} · <span>{rarity}</span>
+282|Pojazd
+283|Lakier
+284|Tytuł
+285|Ramka profilu
+286|Baner
+287|Odznaka
+288|Nagroda
+289|Zwykłe
+290|Rzadkie
+291|Epickie
+292|Legendarne
+293|Zobacz w garażu
+294|Zobacz w profilu
+295|Gotowe
+296|Pomiń wszystkie
+297|Najpierw utwórz profil kierowcy z nickiem.
+298|Kilku graczy ma taki nick – użyj ID kierowcy.
+299|Nie znaleziono gracza.
+300|To przecież ty.
+301|Już się znacie albo zaproszenie czeka na odpowiedź.
+302|Za dużo oczekujących zaproszeń.
+303|Można zapraszać tylko znajomych.
+304|Zaproszenie wygasło.
+305|Twój profil online nie jest zalogowany na tym urządzeniu.
+306|Na serwerze jest inny najlepszy czas – przejedź trasę jeszcze raz i dopiero wtedy udostępnij.
+307|Nagranie jest uszkodzone lub za duże.
+308|Ta funkcja jest teraz niedostępna. Spróbuj ponownie później.
+309|Brak połączenia – spróbuj jeszcze raz.
+310|Nie udało się.
+311|Spróbuj jeszcze raz
+312|Wysyłanie…
+313|Na pewno?
+314|Gotowe
+315|Auto
+316|1v1
+317|1v1 ze znajomymi
+318|{rounds, plural, one {# runda} few {# rundy} many {# rund} other {# rundy}} · jedziecie jednocześnie w tym samym ruchu · kto pierwszy się rozbije, przegrywa rundę · bez policji i utraty kontroli
+319|Twoje ID kierowcy
+320|Kopiuj
+321|Skopiowano ✓
+322|Nick lub ID kierowcy
+323|Dodaj
+324|Wpisz nick lub ID kierowcy.
+325|Ten gracz jest przez ciebie zablokowany.
+326|Jesteście teraz znajomymi!
+327|Zaproszenie wysłane.
+328|Znajomi
+329|– dotknij, aby zaprosić
+330|Nie masz jeszcze znajomych – dodaj kogoś po nicku lub ID kierowcy.
+331|{count, plural, one {# wygrana 1v1} few {# wygrane 1v1} many {# wygranych 1v1} other {# wygranej 1v1}}
+332|Zablokuj
+333|Zablokuj gracza {name}
+334|Usuń ze znajomych gracza {name}
+335|Zablokowani
+336|zablokowany
+337|Gracz zablokowany.
+338|Dodano do znajomych.
+339|Usunięto ze znajomych. Udostępnione duchy nie są już widoczne dla żadnej ze stron.
+340|Zaproszenia
+341|Wysłane
+342|Zaproszenie z {date}
+343|Wysłano {date}
+344|Przyjmij
+345|Odrzuć
+346|czeka na odpowiedź
+347|Wycofaj
+348|Wycofaj zaproszenie do gracza {name}
+349|Zaproszenie wycofane.
+350|Zaproszenie odrzucone.
+351|To zaproszenie już nie istnieje.
+352|Porównaj
+353|Porównaj się z graczem {name}
+354|Porównanie
+355|Ty kontra {name}
+356|Ty
+357|Różnica
+358|Ulubione auto
+359|Rekordy według trybu
+360|Próby czasowe według trasy
+361|Czasy liczą się tylko przy tej samej wersji trasy, pojazdu i zasad. Kreska oznacza, że nie zgłoszono jeszcze żadnego czasu.
+362|Porównanie niemożliwe.
+363|Duch
+364|Duch
+365|Zobacz ducha gracza {name} na trasie {world}
+366|Przejazd udostępnia
+367|Auto wypożyczone
+368|Takie samo seryjne auto dla obu stron
+369|Czas
+370|{delta} do twojego najlepszego czasu
+371|Nie masz tu jeszcze najlepszego czasu
+372|Świat
+373|Trasa
+374|{count, plural, one {# bramka pośrednia} few {# bramki pośrednie} many {# bramek pośrednich} other {# bramki pośredniej}}, meta po {km} km
+375|Zasady
+376|{start} s na start, +{bonus} s za każdą bramkę
+377|Taki sam ruch na starcie dla obu stron, reaguje na twój styl jazdy. Bez nitro, ratunku i dodatków. Duch nie może cię staranować.
+378|Zacznij próbę czasową
+379|Udostępnione próby czasowe
+380|– widzą je tylko wybrani znajomi
+381|{time} · dla {count, plural, one {# znajomego} few {# znajomych} many {# znajomych} other {# znajomego}}
+382|Wycofaj
+383|Usunąć?
+384|Duch usunięty. Nikt nie może go już wczytać.
+385|Udostępnij ducha
+386|Nie masz jeszcze znajomych. Najpierw dodaj kogoś po nicku lub ID kierowcy.
+387|Otwórz znajomych
+388|Wybrani znajomi mogą się ścigać z twoim przejazdem. Widzą tylko czas i tor jazdy. Udostępnienie możesz wycofać w każdej chwili; niewybrani znajomi tracą dostęp.
+389|Wyślij
+390|Czas nie został przyjęty.
+391|Nie udało się udostępnić.
+392|{count, plural, one {Udostępniono # znajomemu.} few {Udostępniono # znajomym.} many {Udostępniono # znajomym.} other {Udostępniono # znajomego.}}
+393|Wycofano udostępnienie dla wszystkich znajomych.
+394|Zaproś na 1v1
+395|Zaproś gracza {name}
+396|Nie udało się wysłać zaproszenia.
+397|Czekamy na gracza {name}…
+398|Zaproszenie wysłane. {name} musi je przyjąć – jest ważne 2 minuty.
+399|Prośba o rewanż wysłana. {name} musi ją przyjąć – jest ważna 2 minuty.
+400|Brak odpowiedzi – zaproszenie wygasło.
+401|{name} odrzuca zaproszenie.
+402|Zaproszenie wygasło
+403|Zaproszenie od gracza {name} nie jest już ważne.
+404|{name} rzuca ci wyzwanie
+405|Zaproszenie otworzy się, gdy tylko tu skończysz.
+406|{name} rzuca ci wyzwanie!
+407|{name} chce rewanżu!
+408|1v1 · {rounds, plural, one {# runda} few {# rundy} many {# rund} other {# rundy}}
+409|Przyjmij
+410|Odrzuć
+411|Zaproszenie nie jest już ważne.
+412|Łączenie z graczem {name}…
+413|Zaraz ruszamy.
+414|Runda {round} z {total}
+415|START!
+416|Runda wygrana!
+417|Runda przegrana
+418|Zaraz następna runda…
+419|Koniec meczu
+420|Wygrywasz mecz!
+421|{name} wygrywa
+422|Wygrane 1v1 łącznie: {count}
+423|Rewanż?
+424|Poproś o rewanż
+425|Nie, wystarczy
+426|Rewanż się nie udał – wyślij zaproszenie z listy znajomych.
+427|Mecz przerwany
+428|Mecz przerwany.
+429|Utracono połączenie – mecz przerwany, wynik się nie liczy.
+430|Nie można nawiązać połączenia – mecz przerwany, wynik się nie liczy.
+431|{name} nie dołącza do gry – mecz przerwany.
+432|{name} opuszcza mecz – wynik się nie liczy.
+433|{name} ma inną wersję gry. Odświeżcie grę na obu urządzeniach, a mecz zadziała.
+434|{distance} m · {score} pkt
+435|Wszystkie auta
+436|Wszystkie
+437|Posiadane
+438|Do zdobycia
+439|Pojedynczy widok 3D
+440|Siatka
+441|Lista
+442|Sortowanie
+443|Odwróć kolejność
+444|Odblokowanie
+445|Cena
+446|Moc (KM)
+447|Prędkość maks.
+448|Nazwa
+449|Kategoria
+450|Wszystkie kategorie
+451|Auta za monety
+452|Do kupienia teraz
+454|Zadania specjalne
+455|Marka
+456|Wszystkie marki
+457|Auto lub marka
+458|Szukaj auta lub marki
+459|Filtry
+460|Filtry i sortowanie
+461|{count, plural, one {Filtry i sortowanie, # aktywny} few {Filtry i sortowanie, # aktywne} many {Filtry i sortowanie, # aktywnych} other {Filtry i sortowanie, # aktywnego}}
+462|Ulubione
+463|„{text}”
+464|Resetuj
+465|{count, plural, one {# auto} few {# auta} many {# aut} other {# auta}}
+466|{count, plural, one {# auto} few {# auta} many {# aut} other {# auta}} · {filter}
+467|Resetuj filtry
+468|Masz już wszystkie dostępne pojazdy.
+469|Przejdź do „{tab}”, aby je obejrzeć.
+470|Pokaż wszystkie auta
+471|Ulubione to zawsze twoje własne auta.
+472|Auto, które dopiero chcesz mieć, oznacz gwiazdką jako wymarzone.
+473|Nie masz jeszcze ulubionych.
+474|Dotknij serca przy swoim aucie, a pojawi się tutaj i na samym początku garażu.
+475|Aut do kupienia jeszcze nie posiadasz.
+476|Przejdź do „{tab}”.
+477|Pokaż auta do zdobycia
+478|Teraz nie ma auta, które możesz kupić.
+479|Jedź dalej: kilometry odblokowują nowe auta, a monetami za nie płacisz.
+480|Nie znaleziono auta.
+481|{filter} – w „{tab}”
+482|Wybrane
+483|Od {distance}
+484|Pass: poziom {tier}
+485|Wkrótce
+486|Zadanie specjalne
+487|Ulubione
+488|Wymarzone auto
+489|{n} KM
+490|Dystans
+491|Na styk
+492|O włos
+493|Przez lukę
+494|Slalom
+495|Seria manewrów
+496|Manewr na nitro
+497|Zjazdy
+498|Pod prąd 5 km
+499|Kontrola odzyskana
+500|Ukończ 100 przejazdów po co najmniej 1 km
+501|przejazdów
+502|Miń 9 zjazdów w jednym przejeździe
+503|zjazdów
+504|Przejedź łącznie 100 km jednym i tym samym autem
+505|Miń inne auta 500 razy na styk lub o włos
+506|manewrów
+507|Pokonaj 25 km w jednym przejeździe
+508|Zdobądź łącznie {points} punktów we wszystkich przejazdach
+509|punktów
+510|Pokonaj OVERDOSE w trybie Rywale (nie do kupienia)
+511|wygrana
+512|Wytrzymaj pięć minut w jednym przejeździe w trybie Pod prąd
+513|sekund
+514|Zastosuj
+515|Zastosowano
+516|Kup
+517|Nasycenie
+518|Jasność
+519|Koło barw: odcień i nasycenie
+520|Lakier

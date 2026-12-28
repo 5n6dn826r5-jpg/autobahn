@@ -1,0 +1,78 @@
+2608|Játékmód
+2609|Legmagasabb pontszám
+2610|Előzz, térj ki, és tartsd életben a sorozatod.
+2611|Szembejövők
+2612|Találd meg a rést a szembejövő forgalomban.
+2613|{distance} · {gates, plural, one {# kapu} other {# kapu}}
+2614|Érj célba, mielőtt lejár az idő.
+2615|Élő · 3 kör
+2616|Egyszerre vezettek, ugyanabban a forgalomban.
+2617|Rekord: {points}
+2618|Legjobb idő: {time}
+2619|Nitró, gyémánt, csomagok
+2620|1v1, összevetés, megosztott futamok
+2621|{count, plural, one {# jelvény és címek} other {# jelvény és címek}}
+2622|Banner, keret, rendszám
+2623|Újdonságok és ajándékok
+2624|Grafika, hang, vezérlés, fiók
+2625|Ajándékkód megadása
+2626|Sofőrposta
+2627|{count, plural, one {# olvasatlan} other {# olvasatlan}}
+2628|Minden elolvasva
+2629|Üzenetek
+2630|Ajándék
+2631|Megnézett ajándék
+2632|Már jóváírva: {date}
+2633|Jóváírva: {date}
+2634|Megnézve: {date}
+2635|Megnézem
+2636|Megnyitás…
+2637|Barátkérelem
+2638|{name} a barátod szeretne lenni
+2639|A barátlistához
+2640|{name} futamot küldött neked
+2641|{track} · {time}
+2642|Verseny ellene
+2643|Értesítés
+2644|Újdonság
+2645|Adj meg egy nevet a sofőrprofilodban, és itt látod majd a barátkérelmeket és a megosztott futamokat.
+2646|A barátok üzenetei még nincsenek beállítva a szerveren.
+2647|A barátok üzenetei most nem érhetők el.
+2648|Grafika
+2649|Hang
+2650|Vezérlés
+2651|Grafikai részletesség
+2652|Alacsony: kevesebb díszlet, nincs árnyék és tükröződés, kisebb felbontás
+2653|Automatikus
+2654|Magas
+2655|Alacsony
+2656|Tükröződések
+2657|Fényezés, üveg és nedves út
+2658|alacsony grafikánál kikapcsolva
+2659|Kevesebb mozgás
+2660|kameramozgás, fényimpulzusok és számláló animációk nélkül
+2661|a rendszerbeállítást követi
+2662|Stabilizált kamera
+2663|kevesebb rázkódás és dőlés
+2664|Kezelés vezetés közben
+2665|A nitró és a duda oldala, a sebességmérő szemben
+2666|Jobbkezes
+2667|Balkezes
+2668|Segítség
+2669|Vezetési oktatás újra
+2670|Menübemutató újra
+2671|{count, plural, one {# letiltva} other {# letiltva}}
+2672|Adatvédelem
+2673|Nyilvános profil
+2674|Látható showroom
+2675|Rendszám megjelenítése
+2676|Járműstatisztika megjelenítése
+2677|A rendszámodat csak akkor továbbítjuk, ha ez be van kapcsolva: „{option}”. Egyébként mások semleges táblát látnak.
+2678|A mentés nem sikerült
+2679|Az eszközödön nincs több hely a játékállásnak. Amit mostantól szerzel, bezárás után elvész. Szabadíts fel tárhelyet.
+2680|Az eszközödön nincs több hely a játékállásnak. Amit mostantól szerzel, bezárás után elvész. Szabadíts fel tárhelyet, vagy mentsd az állásodat egy fiókkal.
+2681|Táv
+2682|{points} · {distance}
+2683|Vásárlás visszavonva
+2684|A megerősített egyenleged nem volt elég ehhez a vásárláshoz. A terméket visszavettük, az egyenleged újra helyes.
+2685|Az ár megváltozott, mielőtt a vásárlás megerősítést kapott. Az érméidet visszakaptad. Töltsd újra a játékot, hogy az aktuális árakat lásd.

@@ -1,0 +1,59 @@
+5|Ky email nuk është i vlefshëm.
+7|Fjalëkalimi i ri duhet të jetë i ndryshëm nga i vjetri.
+96|Seri e pandërprerë
+137|Bllokuar
+173|Shikim tuneli
+306|Në server është një kohë tjetër më e mirë – arrije kohën edhe një herë dhe pastaj ndaje.
+372|Rruga
+397|Në pritje: {name}…
+412|Po lidhesh me {name}…
+474|Prek zemrën te një nga makinat e tua: do të dalë këtu dhe e para në garazh.
+510|Mposht OVERDOSE në modalitetin Rivalët (nuk blihet)
+571|Gjuha aktuale
+575|Parapamja
+685|Shpërblimi tjetër i madh
+790|Për këtë ndryshim të targës {count, plural, one {të duhet # monedhë} other {të duhen # monedha}}.
+855|bllokuar
+1045|Parapamja e targës
+1237|I MPOSHTUR
+1249|Ende i bllokuar – plotëso të dyja:
+1271|I mposhte të 10 rivalët. Tani je numri 1.
+1314|Okej… ti di të ngasësh.
+1326|Okej… ti di të ngasësh. Fëmijët mbetën pa fjalë.
+1336|Karburatorit tim i duhet pak kohë…
+1338|Okej… ti di të ngasësh. Gati si në vitet ’80.
+1348|Po të fryj në zverk…
+1350|Okej… ti di të ngasësh. Respekt.
+1362|Okej… ti di të ngasësh. Tani nata është e jotja.
+1374|Hajde, na kalo… nëse mundesh.
+1375|Okej… ti di të ngasësh. Madje edhe kundër të dyve.
+1385|Në shpejtësi të lartë më zihet fryma…
+1387|Okej… ti di të ngasësh. Për dikë që i zbaton ligjet.
+1398|Vija jote është… joefikase.
+1399|Okej… ti di të ngasësh. Këtë s’e kisha llogaritur.
+1411|Okej… ti di të ngasësh. Si djalli vetë.
+1420|Okej… ti di të ngasësh. Tani Overdose je ti.
+1436|Policia hoqi dorë
+1438|Policia u çaktivizua
+1696|Kostoja: {cost, plural, one {# monedhë} other {# monedha}}. <b>{missing, plural, one {Të mungon # monedhë} other {Të mungojnë # monedha}}</b>. Mund të këmbesh diamante për monedha – asgjë nuk ndodh automatikisht.
+1811|Koha nuk përputhet me kohën më të mirë të dërguar.
+1859|Parapamja
+1987|Mirë se vjen në Highway Overdose
+2108|Duro derisa të heqë dorë
+2109|3× kalim tepër i ngushtë ose tepër gjatë në korsinë e emergjencës? Atëherë vjen policia. Duro derisa të heqë dorë (zakonisht 30 sekonda, këtu vetëm 12) ose bëje të përplaset në trafik. Gjatë ndjekjes pikët vlejnë dyfish.
+2114|Sa më shumë kilometra të bësh gjithsej, aq më shumë evente zhbllokohen: tunel, korridor i shpëtimit, stuhi… Këtu ka punime në rrugë – një korsi është e mbyllur.
+2134|Tuningu e bën makinën tënde më të shpejtë (motori, nitroja…). Te Pamja ndryshon vetëm dukjen: bojën, fellnet, stickerat, neonin.
+2148|Këtu mund ta përsërisësh tutorialin kur të duash.
+2178|{name} (bllokuar)
+2303|Fjalëkalimi duhet të ketë së paku 8 karaktere.
+2330|Së paku 8 karaktere.
+2352|Titujt i merr në Battle Pass, për rivalët e mposhtur, nga niveli 5 i mjeshtërisë dhe në nivelin V të arritjeve.
+2404|Bllokuar · edhe {km} km
+2405|Bllokuar · edhe {price}
+2420|Ke arritur Stage-in më të lartë. Çdo Stage që ke blerë mbetet i yti dhe mund ta ndërrosh kur të duash.
+2438|Parapamje
+2487|Like-u yt nuk u ruajt dot. Provo përsëri.
+2531|Xhirot e ndara ende nuk janë aktivizuar në server.
+2571|Kjo listë ende nuk është aktivizuar në server.
+2638|{name} kërkon të bëheni miq
+2646|Mesazhet e miqve ende nuk janë aktivizuar në server.

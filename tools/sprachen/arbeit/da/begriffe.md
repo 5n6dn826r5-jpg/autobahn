@@ -1,0 +1,91 @@
+# Begriffe Dänisch (da)
+Anrede = du (klein, dig, din/dit/dine)
+Knopf-Grundform = Imperativ (Gem, Slet, Køb, Hent)
+Anführungszeichen = ”…”
+Runde / Fahrt (run) = tur (en tur, turen, ture, turene)
+Runde im Duell = runde (en runde, runder)
+Rennen = løb (et løb)
+Haarscharf = Hårfint; Manöver: hårfin passage
+Knapp vorbei / Knapp überholt = Tæt forbi / Tæt overhaling; Manöver: tæt passage (passager)
+Manöver = manøvre (en manøvre, manøvrer)
+Windschatten = slipstream (en, slipstreamen)
+Schub = boost (et boost)
+Ausscheren = trække ud
+Geisterfahrer (Modus) = Mod trafikken
+Geisterfahrer (Hindernis, Person) = spøgelsesbilist (en, -er; übliches dänisches Wort)
+Geist = spøgelse (et spøgelse, spøgelset, spøgelser)
+Geisterrennen = spøgelsesløb (et)
+Standstreifen = nødspor (et, nødsporet)
+Rettungsgasse = redningskorridor (en)
+Drängler = vejbisse (en, vejbissen, vejbisser)
+Lichthupe = overhalingsblink / blinke med det lange lys
+Kolonne = kolonne (en)
+Elefantenrennen = lastbilduel
+Stufe (Pass, Tuning, Erfolg) = trin (et trin, trinnet, trin)
+Stufe (Fahrer-Level, Meisterschaft) = niveau (et niveau, niveauer)
+Serie (Tuning) = standard
+Serie (Tage) = stribe (en stribe, striben); in Folge = i træk
+Siegesserie = sejrsstribe
+Lack = lak (en lak, lakken, lakker)
+Folie = folie (en, foliering)
+Sticker / Aufkleber = klistermærke (et, -r)
+Unterboden = undervognslys (et)
+Felgen = fælge (en fælg, fælgene)
+Tönung = toning (en), tonede ruder
+Hupe = horn (et)
+Optik = udseende
+Aufgabe = opgave (en, opgaver); Tagesaufgabe = daglig opgave
+Rivalen = Rivaler
+Revanche = revanche
+Leihwagen = lånebil (en)
+Probefahrt = prøvetur (en)
+Kiste / Bonus-Kiste = kiste (en) / bonuskiste
+Kennzeichen = nummerplade (en, -r)
+Fahrer = kører (en, kørere)
+Fahrerkarte / Fahrerprofil = kørerkort (et) / kørerprofil (en)
+Fahrer-ID / Fahrername = kører-ID / kørernavn
+Extraleben = ekstraliv (et)
+Rettung = redning (en)
+Sicherung = backup (en, backuppen, backupper)
+Spielstand = gemt spil (det gemte spil, dit gemte spil)
+Münzen = mønter (en mønt, # mønt / # mønter)
+Diamanten = diamanter (en diamant)
+Guthaben = saldo (en)
+Bestenliste = rangliste (en)
+Rekord / Bestzeit = rekord / bedste tid
+Punkte = point (unveränderlich), kurz p.
+Multiplikator = multiplikator (en)
+Modus = tilstand (en); Klassisch = Klassisk
+Zeitrennen = Tidsløb (et tidsløb, tidsløbet)
+Tor / Zwischentor = port (en, porte) / mellemport
+Strecke (Welt) = rute (en, ruter); Welt = verden
+Strecke / Distanz (Entfernung) = distance (en)
+Autobahn = motorvej (en); Spur = vognbane (en)
+Ausfahrt = frakørsel (en, frakørsler)
+Baustelle = vejarbejde (et, vejarbejder)
+Leitplanke = autoværn (et)
+Verkehr = trafik; Polizei = politi; Polizei abgehängt = sluppet fra politiet
+Blitzer / geblitzt = fartkamera (et) / blitzet
+Crash / crashen = crash (et) / crashe
+Erfolg = præstation (en, præstationer)
+Meisterschaft = mestring (en)
+Abzeichen = emblem (et, emblemer)
+Banner / Rahmen / Titel = banner (et, bannere) / ramme (en) / titel (en, titler)
+Belohnung = belønning (en, -er)
+Abholen / Abgeholt = Hent / Hentet
+Gesperrt / Freischalten = Låst / Lås op, låse op
+Im Besitz = Ejet
+Übernehmen (Knopf) = Anvend
+Garage / Shop / Postfach / Einstellungen = Garage / Butik / Indbakke / Indstillinger
+Wunschauto = drømmebil (en)
+Geschenkcode / einlösen = gavekode (en) / indløse
+Konto / Anmelden / Registrieren = konto (en) / Log ind / Opret konto
+PS = hk
+Std. / Min. / Sek. / Tag = t / min. / sek. / dag, dage
+Prozent = {n} % (mit Leerzeichen)
+Seltenheit = Almindelig, Sjælden, Episk, Legendarisk
+Tutorial / Station = tutorial (en, tutorialen) / lektion (en)
+Optik-Reiter = Lak, Fælge, Toning, Undervognslys, Ekstra
+Ruf = respekt (en)
+Nitro-Kanister = nitroflaske (en)
+Tausch (Diamanten-Münzen) = veksle, veksling; Mission tauschen = bytte

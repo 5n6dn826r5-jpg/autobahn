@@ -1,0 +1,260 @@
+1301|{goal}× Lấy lại tay lái
+1302|{n} / {goal} × Bậc thầy combo
+1303|{goal}× Bậc thầy combo
+1304|Tacho-Tim
+1305|Xanh chanh Tim
+1306|Người mới, hay mắc lỗi – hợp để làm quen.
+1307|Người thuần phục Tacho
+1308|Ra bạn là lính mới à? Hẹn gặp lại nhé.
+1309|Hy vọng bạn rảnh cả ngày!
+1310|Hehe, qua mặt rồi nhé!
+1311|Phù, suýt nữa thì toang!
+1312|Này, đợi đã nào!
+1313|Thấy đèn hậu của tôi không?
+1314|Được rồi… bạn khá đấy.
+1315|Thôi để lần sau nhé, lính mới.
+1316|Xe Gia Đình
+1317|Xanh baby Gia Đình
+1318|Đối thủ vui nhộn, nhanh bất ngờ, thích chạy làn dừng khẩn cấp.
+1319|Nỗi sợ của gia đình
+1320|Mẹ bảo hôm nay được chạy nhanh!
+1321|Thắt dây an toàn nào các con!
+1322|Tránh đường, cả nhà tới đây!
+1323|Ối! Bọn trẻ đang ngủ!
+1324|Nhà tôi dừng nghỉ chút thôi, được chưa?
+1325|Ai phanh là thua!
+1326|Được rồi… bạn khá đấy. Bọn trẻ phục lắm.
+1327|Bị xe gia đình bỏ xa. Đau thế.
+1328|Retro-Ralle
+1329|Cam cổ điển của Ralle
+1330|Lạng lách liên tục và chắn luôn các làn đường.
+1331|Người dẹp đường Ralle
+1332|Ngày xưa cái gì cũng tốt hơn – cả xe cộ nữa.
+1333|Old school, baby!
+1334|Cổ điển ăn đứt hiện đại!
+1335|Úi chà, lạng đẹp đấy!
+1336|Bộ chế hòa khí của tôi cần chút thời gian…
+1337|Trái, phải, trái – bạn làm được không?
+1338|Được rồi… bạn khá đấy. Gần như thời thập niên 80.
+1339|Đồ cổ điển thì phải thắng thôi.
+1340|Kẻ Bám Đuôi
+1341|Đen mờ Kẻ Bám Đuôi
+1342|Dính sát cản sau của bạn, thúc ép và đẩy bạn về phía dòng xe.
+1343|Khắc tinh kẻ bám đuôi
+1344|Làn trái là làn của tôi.
+1345|Tránh ra, không thì tôi tự dẹp đường!
+1346|Bên phải trống kìa, đồ ốc sên!
+1347|Tránh ra!
+1348|Tôi đang ở ngay sau gáy bạn đây…
+1349|Muốn tôi nháy pha cho không?
+1350|Được rồi… bạn khá đấy. Nể.
+1351|Đã bảo rồi mà: tránh đường!
+1352|Cú Đêm
+1353|Tím Cú Đêm
+1354|Đua trong đêm. Cú Đêm nhanh hơn một chút – chỉ có núp gió mới bắt kịp.
+1355|Thợ săn cú
+1356|Màn đêm là của tôi.
+1357|Bám theo đèn hậu của tôi đi.
+1358|Quá chậm so với màn đêm.
+1359|Sát đấy. Nhưng thanh lịch.
+1360|Cứ núp gió của tôi khi còn có thể.
+1361|Trong bóng tối chẳng ai thấy bạn cả.
+1362|Được rồi… bạn khá đấy. Giờ màn đêm là của bạn.
+1363|Trong bóng tối, bạn thua chắc.
+1364|Cặp Song Sinh
+1365|Ngọc lam Song Sinh
+1366|Hồng cánh sen Song Sinh
+1367|Hai đối thủ cùng lúc: bạn phải về đích trước cả hai. Một người chắn đường, một người bứt lên.
+1368|Kẻ hạ cặp song sinh
+1369|Bọn tôi có hai người. Bạn thì không.
+1370|Hai vẫn chắc hơn một!
+1371|Luôn có một trong hai bọn tôi dẫn trước.
+1372|Ối – anh em, cẩn thận!
+1373|Anh em tôi lo vụ này.
+1374|Vượt đi… nếu bạn làm được.
+1375|Được rồi… bạn khá đấy. Đấu cả hai mà vẫn thắng.
+1376|Hai đấu một – biết ngay mà.
+1377|Outlaw
+1378|Đỏ máu Outlaw
+1379|Tăng tốc cực khủng, yếu hơn ở tốc độ cao. Cảnh sát đuổi cả hai.
+1380|Người giữ luật
+1381|Luật à? Chưa nghe bao giờ.
+1382|Nghe còi hụ không? Dành cho hai ta đấy.
+1383|V8 chào tạm biệt!
+1384|Ha! Suýt nhé!
+1385|Lên tốc độ cao là tôi hụt hơi…
+1386|Cớm sẽ tóm bạn trước!
+1387|Được rồi… bạn khá đấy. So với một người tuân thủ luật.
+1388|Outlaw luôn thắng.
+1389|Giáo Sư
+1390|Bạc Giáo Sư
+1391|Chạy đường đua hoàn hảo, không mắc lỗi. Chỉ thắng được nếu canh nitro chuẩn (được cấp 3 nitro cho cuộc đua).
+1392|Người hạ Giáo Sư
+1393|Thú vị. Ta hãy tính toán xem.
+1394|Đường đua lý tưởng không bao giờ nói dối.
+1395|Vật lý đứng về phía tôi.
+1396|Chính xác như mọi khi.
+1397|Sai lệch nhỏ. Đang hiệu chỉnh.
+1398|Đường chạy của bạn… kém hiệu quả.
+1399|Được rồi… bạn khá đấy. Điều này nằm ngoài tính toán.
+1400|Đúng như dự đoán.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Giữa cuộc đua sẽ có thêm giông bão và một đường hầm.
+1404|Người trừ quỷ
+1405|Chào mừng đến địa ngục.
+1406|Sắp khó chịu rồi đây.
+1407|Cháy đi!
+1408|Nóng nhỉ?
+1409|Cơn bão đứng về phía tôi.
+1410|Cảm thấy sức nóng chưa?
+1411|Được rồi… bạn khá đấy. Giỏi như quỷ.
+1412|Xuống địa ngục đi.
+1413|OVERDOSE Black
+1414|Cuộc đua 3 chặng: xe cộ đông đúc → cảnh sát → giông bão. Được cấp 3 nitro cho cuộc đua.
+1415|Người hạ OVERDOSE
+1416|Bạn không biết mình đang dấn thân vào đâu đâu.
+1417|Quá chậm.
+1418|Điều đó chẳng thay đổi gì.
+1419|Bạn chỉ là một cái bóng.
+1420|Được rồi… bạn khá đấy. Giờ bạn chính là Overdose.
+1421|Khi nào sẵn sàng thì quay lại.
+1422|km/h
+1423|Núp gió
+1424|sẵn sàng
+1425|tách làn
+1426|Lái thử: {car} – một lượt chạy
+1427|Xe
+1428|Có quà trong hộp thư
+1429|Vượt sát
+1430|Không có nitro
+1431|Hết nitro rồi
+1432|Hết nitro – mua trong cửa hàng
+1433|Cảnh sát!
+1434|Có chi viện!
+1435|Cảnh sát đâm xe!
+1436|Cảnh sát bỏ cuộc
+1437|Cắt đuôi rồi!
+1438|Tắt cảnh sát
+1439|Bắn tốc độ · {speed}
+1440|Cơ hội thứ hai!
+1441|Chạy tiếp nào!
+1442|{sec, plural, other {{n} giây}}
+1443|+{count, plural, other {# điểm}}
+1444|+{count, plural, other {# xu}}
+1445|Đã nhặt mạng phụ
+1446|Siêu boost
+1447|Nhân đôi XP
+1448|+1 kim cương
+1449|Đang chuẩn bị xe mượn…
+1450|Về đích!
+1451|Hết giờ
+1452|Bóng ma: {name}
+1453|Bóng ma: kỷ lục của bạn
+1454|Bạn bè
+1455|Lượt chạy đã lưu bị hỏng.
+1456|Chưa tải được bóng ma: {reason} Chạy không có bóng ma.
+1457|Bóng ma không còn được chia sẻ.
+1458|Bóng ma đã bị xóa.
+1459|Chưa đăng nhập hồ sơ trực tuyến.
+1460|Quá thời gian chờ.
+1461|Không có hồ sơ trực tuyến.
+1462|Máy chủ đã từ chối.
+1463|Không có bản ghi nào.
+1464|Bản ghi bị hỏng.
+1465|Máy chủ chưa thiết lập bóng ma.
+1466|Không thể tạm dừng khi đấu 1v1
+1467|Kết thúc là bỏ cuộc: bạn sẽ thua cuộc đua.
+1468|Kết thúc là bỏ cuộc: không tính thời gian nào.
+1469|Phần hướng dẫn không tính kết quả. Bạn có thể tiếp tục sau.
+1470|Cung đường
+1471|Chế độ
+1472|Quãng đường
+1473|Tốc độ
+1474|Thời gian
+1475|Điểm
+1476|Đối thủ
+1477|1v1
+1478|Bị tóm!
+1479|Bị chặn lại!
+1480|Đã bỏ cuộc
+1481|Đã kết thúc
+1482|Thắng hiệp này
+1483|{points, plural, other {# điểm}} · {distance}
+1484|Tắt
+1485|Trắng bạc
+1486|Tím
+1487|Đỏ
+1489|Lửa
+1490|Tiếng nổ ống xả
+1491|Cuối đoạn kẹt xe
+1492|Công trường
+1493|Hàng rơi trên đường
+1494|Đường hầm
+1495|Làn cứu hộ
+1496|Xe siêu trọng
+1497|Giông bão
+1498|Đoàn xe thể thao
+1499|Ngủ gật
+1500|Mở khóa sự kiện mới: {event}
+1501|KẸT XE PHÍA TRƯỚC
+1502|Đèn cảnh báo phía trước
+1503|Công trường phía trước
+1504|HÀNG RƠI TRÊN ĐƯỜNG
+1505|Ở làn bên trái
+1506|Ở làn giữa
+1507|Ở làn bên phải
+1508|Còi hụ cứu thương! Mở làn cứu hộ
+1509|LÀN CỨU HỘ
+1510|Nhường đường – đổi làn
+1511|Đã mở làn cứu hộ!
+1512|XE SIÊU TRỌNG
+1513|Quá khổ – vượt bên trái
+1514|Đoàn xe thể thao!
+1515|CẢNH BÁO GIÔNG BÃO
+1516|Mưa lớn – tầm nhìn kém
+1517|Tỉnh rồi!
+1518|Mở mắt ra!
+1519|Nhấn để giữ tỉnh táo
+1520|Lượt chạy có boost – không tính vào bảng xếp hạng
+1521|Hiệp 1v1 – không tính vào bảng xếp hạng
+1522|Lượt chạy này không tính vào bảng xếp hạng.
+1523|Bảng xếp hạng chỉ tính lượt chạy đến thời điểm này.
+1524|Boost xu: +{count, plural, other {# xu}}
+1525|Nhiệm vụ đặc biệt {car} – đã mở khóa xe
+1526|Nhiệm vụ đặc biệt {car} – hoàn thành (xe sắp ra mắt)
+1527|Nhiệm vụ đặc biệt · {task}
+1528|Thông thạo {car} · Cấp {level}
+1529|Danh hiệu “{title}”
+1530|{name} {tier}
+1531|Thành tựu · {goal}
+1532|Cửa hàng
+1533|Battle Pass
+1534|Kim cương: mở cửa hàng
+1535|{count, plural, other {#{open} kim cương{close}}}
+1536|Kim cương cần có tài khoản game
+1537|Hãy đăng nhập để mua hoặc tiêu kim cương.
+1538|Đăng nhập
+1539|Hãy đăng nhập để kim cương thuộc về tài khoản game của bạn.
+1540|Không truy cập được cửa hàng
+1541|Đang tải số dư…
+1542|Đang kiểm tra thanh toán ({count}). Kim cương sẽ xuất hiện sau khi được xác nhận.
+1543|Vui lòng đăng nhập bằng tài khoản game của bạn.
+1544|Không có kết nối với cửa hàng. Chưa có giao dịch nào được thực hiện.
+1545|Chưa nhận được phản hồi từ cửa hàng. Chúng tôi đang kiểm tra xem giao dịch đã được thực hiện chưa. Bạn không bao giờ bị trừ hai lần.
+1546|Máy chủ chưa thiết lập cửa hàng.
+1547|Bạn còn thiếu {count, plural, other {# kim cương}}.
+1548|Giá hoặc ưu đãi đã thay đổi. Chưa có gì bị trừ – vui lòng kiểm tra lại.
+1549|Mùa đã chuyển hoặc đã kết thúc. Chưa có gì bị trừ.
+1550|Bạn đã đạt cấp cuối cùng rồi.
+1551|Không còn đủ số cấp đó. Chưa có gì bị trừ.
+1552|Tiến độ Pass của bạn chưa được đồng bộ. Chưa có gì bị trừ. Hãy đợi một chút rồi thử lại.
+1553|Đã hủy mua. Chưa có gì bị trừ.
+1554|Thanh toán vẫn đang được kiểm tra. Bạn sẽ nhận kim cương ngay khi thanh toán được xác nhận.
+1555|Tính năng mua hàng chưa được mở.
+1556|Chỉ có thể mua trong ứng dụng tải từ App Store hoặc Google Play.
+1557|Không thể mua hàng ở đây.
+1558|Cửa hàng ứng dụng chưa hoàn tất giao dịch mua.
+1559|Bạn đã có Premium Pass rồi.
+1560|Hồ sơ tay đua của bạn chưa đăng nhập trực tuyến. Chưa có gì bị trừ. Hãy khởi động lại game khi có internet rồi thử lại.
+1561|Trước tiên hãy tạo hồ sơ tay đua có tên. Premium Pass gắn với hồ sơ của bạn. Chưa có gì bị trừ.

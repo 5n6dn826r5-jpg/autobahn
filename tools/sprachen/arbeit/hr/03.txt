@@ -1,0 +1,260 @@
+521|Felge
+522|Zatamnjenje
+523|Podsvjetljenje
+524|Bez
+525|Blago
+526|Srednje
+527|Limo
+528|Isključeno
+529|Standardna
+530|Retro dvostruka truba
+531|Tvornička sirena
+532|Talijanska fanfara
+533|Brodska truba
+534|Plava
+535|Crvena
+536|Zelena
+537|Žuta
+538|Narančasta
+539|Ljubičasta
+540|Lila
+541|Bijela
+542|Crna
+543|Srebrna
+544|Zlatna
+545|Brončana
+546|Krom
+547|Ružičasta
+548|Cijan
+549|Magenta
+550|Tirkizna
+551|Svijetloplava
+552|Petrol plava
+553|Autocesta plava
+554|Polarno bijela
+555|Nardo siva
+556|Neonsko plava
+557|Ledeno plava
+558|Otrovno zelena
+559|Zlatnožuta
+560|Neonsko crvena
+561|Electric Blue
+562|Lime Green
+563|Neon ružičasta
+564|Čisto bijela
+565|Toplo bijela
+566|Racing Red
+567|Odaberi jezik
+568|Traži jezik
+569|Isprazni pretraživanje
+570|Koristi jezik uređaja
+571|Trenutačno
+572|Prikladno za tvoj uređaj
+573|Svi jezici
+574|Nema odgovarajućeg jezika.
+575|Pregled
+576|Još jedna vožnja?
+577|Primijeni
+578|Ovaj jezik najprije treba učitati, a trenutačno nema veze. Ostaje {name}.
+579|Bez veze nije bilo moguće učitati jezik {wanted}. Do tada igra koristi {name}.
+580|Jezik je promijenjen
+581|Poništi: natrag na {name}
+582|Jezik
+583|Promijeni jezik
+584|Jezik: {name}. Odaberi jezik
+585|engleski
+586|njemački
+587|njemački (Švicarska)
+588|švicarski njemački (Aargau)
+589|francuski
+590|talijanski
+591|španjolski (Španjolska)
+592|španjolski (Latinska Amerika)
+593|portugalski (Brazil)
+594|portugalski (Portugal)
+595|nizozemski
+596|poljski
+597|turski
+598|ruski
+599|ukrajinski
+600|arapski
+601|japanski
+602|korejski
+603|kineski (pojednostavljeni)
+604|kineski (tradicionalni)
+605|indonezijski
+606|tajlandski
+607|vijetnamski
+608|hindski
+609|malajski
+610|švedski
+611|danski
+612|norveški
+613|finski
+614|češki
+615|rumunjski
+616|grčki
+617|mađarski
+618|albanski
+619|hrvatski
+620|srpski (latinica)
+621|Novi način igre: Utrka na vrijeme
+622|5 km protiv sata: krećeš s {start} s, a svaka od četiri kontrolne točke daruje ti {bonus} s. Vozi samostalno, protiv svog najboljeg vremena ili protiv vožnje koju je podijelio prijatelj.
+623|Pet staza
+624|Osim autoceste sada voziš i preko Alpskog prijevoja, kroz Tokyo Bay, oko Prstena dina i kroz Red Canyon.
+625|105 postignuća
+626|21 serija s po pet razina. Na razini V dobivaš titulu za profil. Dosadašnje se vožnje također računaju.
+627|Zavjetrina i radovi na cesti
+628|Drži se {min} do {max} m iza auta dok se plavi pokazatelj ne napuni, a zatim izađi u slobodnu traku: nakratko do {plus} km/h više. Radovi na cesti najavljuju se {distance} unaprijed.
+629|Na utrku na vrijeme
+630|Odaberi stazu
+631|Pogledaj postignuća
+632|Zadaci
+633|Zadaci, nagrada dostupna
+634|Danas
+635|Danas
+636|Ovaj tjedan
+637|{n}. dan
+638|{n}. tjedan
+639|Preuzmi
+640|Preuzeto
+641|Računa se u načinima Klasično, Suprotni smjer i 1v1, ne u Utrci na vrijeme ni protiv rivala.
+642|{count, plural, one {Još # dan} few {Još # dana} other {Još # dana}}
+643|{count, plural, one {Još # h} few {Još # h} other {Još # h}}
+644|Uskoro završava
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Prijeđi ukupno {km} km
+649|Prijeđi {km} km ovaj tjedan
+650|Prijeđi {km} km u jednoj vožnji
+651|Prijeđi {km} km u načinu Suprotni smjer
+652|{count, plural, one {Izvedi # prolaz tijesno ili za dlaku} few {Izvedi # prolaza tijesno ili za dlaku} other {Izvedi # prolaza tijesno ili za dlaku}}
+653|{count, plural, one {Prođi # put za dlaku} few {Prođi # puta za dlaku} other {Prođi # puta za dlaku}}
+654|{count, plural, one {Prođi # izlaz} few {Prođi # izlaza} other {Prođi # izlaza}}
+655|{count, plural, one {Dosegni množitelj ×5 # put} few {Dosegni množitelj ×5 # puta} other {Dosegni množitelj ×5 # puta}}
+656|{count, plural, one {Odvozi # vožnju od najmanje {km} km} few {Odvozi # vožnje od najmanje {km} km} other {Odvozi # vožnji od najmanje {km} km}}
+657|Zadatak
+658|Nagrade za zadatke pripisane
+659|{coins, plural, one {Dovršeno, ali nije preuzeto ({days}): {tasks}. # novčić već je pripisan.} few {Dovršeno, ali nije preuzeto ({days}): {tasks}. # novčića već su pripisana.} other {Dovršeno, ali nije preuzeto ({days}): {tasks}. # novčića već je pripisano.}}
+660|{task} (+{coins})
+661|Na zadatke
+662|{count, plural, one {novčić} few {novčića} other {novčića}}
+663|{count, plural, one {+ # nitro} few {+ # nitra} other {+ # nitra}}
+664|{count, plural, one {+# novčić} few {+# novčića} other {+# novčića}}
+665|{coins, plural, one {+# novčić · +{nitro} nitro} few {+# novčića · +{nitro} nitro} other {+# novčića · +{nitro} nitro}}
+666|Novi dan – prikaz je ažuriran
+667|Dnevna nagrada
+668|7 dana
+669|Od {from}. do {to}. dana
+670|Preuzmi {n}. dan
+671|Danas preuzeto
+672|Sutra
+673|Sutra se nastavlja
+674|{count, plural, one {Sutra za # h} few {Sutra za # h} other {Sutra za # h}}
+675|Uskoro se nastavlja
+676|Natrag na zadatke
+677|Tvoj niz
+678|{count, plural, one {# dan} few {# dana} other {# dana}}
+679|{count, plural, one {# dan zaredom} few {# dana zaredom} other {# dana zaredom}}
+680|Započni svoj niz
+681|Preuzimaj svaki dan i zadrži niz.
+682|+{percent} % na tvoje novčiće
+683|Bonus za niz +{percent} %
+684|Ako propustiš dan, niz kreće ispočetka.
+685|Sljedeći vrhunac
+686|{coins, plural, one {# novčić + {nitro} nitro} few {# novčića + {nitro} nitro} other {# novčića + {nitro} nitro}}
+687|{reward} · {bonus}
+688|{n}. dan, preuzeto
+689|{n}. dan, danas
+690|{n}. DAN
+691|OSIGURANO
+692|{n}. dan od 7
+693|Do ponoći je možeš preuzeti pod „Zadaci”.
+694|Tvoje je stanje ažurirano.
+695|Nagrada primljena
+696|Preuzmi sada
+697|Tijesan prolaz
+698|Za dlaku
+699|Dvostruka promjena trake
+700|Slalom
+701|Kroz procjep
+702|Kolona
+703|Utrka kamiona pretečena
+704|U zadnji tren
+705|Zavjetrina
+706|Pretjecanje zdesna
+707|Radovi svladani
+708|Koridor za hitnu otvoren
+709|Pospanost pobijeđena
+710|Izlaz
+711|Izlaz pod adrenalinom
+712|Majstor komba
+713|Nestrpljivac izbjegnut
+714|Bijeg od policije
+715|Policija se sudarila
+716|Policija nadmudrena
+717|Snimljeno radarom
+718|Kontrola vraćena
+719|{action} {count}×
+720|Nitro
+721|Policija
+722|Boost
+723|Postavljanje
+724|Korak {step} od {total}
+725|Profil
+726|Registracija
+727|Kartica
+728|DOBRO DOŠLI U<br><span>HIGHWAY OVERDOSE</span>
+729|Izradi svoj profil vozača. Traje manje od minute.
+730|Ime vozača
+731|3 do 16 znakova
+732|Tvoj auto
+733|Tvoj prvi auto
+734|Već je u tvojoj garaži
+735|TVOJA REGISTARSKA OZNAKA
+736|Prva je besplatna. Kasnije promjene koštaju novčiće.
+737|Tvoje dosadašnje registarske oznake – koja će biti tvoja osobna?
+738|Profil
+739|Profil, {cars}
+740|Svaka registarska oznaka postoji samo jednom.
+741|TVOJA VOZAČKA KARTICA
+742|Je li sve točno? Kasnije je možeš promijeniti u profilu.
+743|Promijeni
+744|Kreni
+745|DOBRO DOŠLI, {name}
+746|TVOJE PUTOVANJE POČINJE SADA.
+747|Preskoči
+748|Tvoja vozačka kartica
+749|DRIVER CARD
+750|DRIVER ID
+751|Vozač
+752|Tvoja registarska oznaka
+753|<i>ČLANSTVO OD</i>{date}
+754|<i>PRIJEĐENA UDALJENOST</i>{n} KM
+755|Profilna slika
+756|Odaberi profilnu sliku
+757|Odaberi sliku iz galerije
+758|Vlastite slike ostaju privatne na ovom uređaju.
+759|Koristi inicijale
+760|Odaberi izrez
+761|Zum
+762|Primijeni
+763|To nije slikovna datoteka.
+764|Slika je prevelika (najviše 25 MB).
+765|Slika je premala.
+766|Ovaj preglednik ne može otvoriti HEIC. Odaberi JPG.
+767|Sliku nije bilo moguće pročitati.
+768|Crna trkaća kaciga
+769|Bijela trkaća kaciga
+770|Crvena trkaća kaciga
+771|Zlatna trkaća kaciga
+772|Trkaći vozač
+773|Turbopunjač
+774|Brojač okretaja
+775|Sportski auto sprijeda
+776|Sportski auto straga
+777|Ciljna zastava
+778|Autocesta noću
+779|Ime sadrži nevidljive kontrolne znakove.
+780|Unesi ime igrača.

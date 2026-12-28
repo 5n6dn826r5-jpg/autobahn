@@ -1,7 +1,10 @@
-import { walletHTML, paintWallets } from './wallet.js?v=20261226051401';
+import { walletHTML, paintWallets } from './wallet.js?v=20261228050039';
+import { t, th, zahl, km, plus, esc, beiWechsel } from './i18n.js?v=20261228050039';
 /* Highway Overdose – Crash- und Ergebnisansicht (Vorlage HO-Crash-Redesign, vorlage/crash.mjs).
    Rein darstellend: Anzeigen, Details öffnen/schließen und Neuzeichnen buchen nichts.
-   Eine Instanz pro Bühne. Aktionen kommen als Handler von außen (next | resume | finish | double). */
+   Eine Instanz pro Bühne. Aktionen kommen als Handler von außen (next | resume | finish | double).
+   Texte in den Daten (title, mode, heartNote, bestText, excluded, tasks, label) sind fertiger Text oder Funktionen, die ihn liefern.
+   Überschrift „Crash“ mit rotem Punkt: titleId 'crash'. Ohne titleId gilt wie bisher ein fehlender title oder title 'Crash'. */
 const shapes={
  road:'<path d="M7 3 2 21M17 3l5 18M12 3v3m0 4v3m0 4v4"/>',
  route:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8.5a3 3 0 0 0 0-6h-11a3 3 0 0 1 0-6H15"/>',
@@ -16,68 +19,74 @@ const shapes={
 }
 const pic=k=>'<svg aria-hidden="true" class="pic '+k+'" viewBox="0 0 24 24">'+shapes[k]+'</svg>'
 const gem=k=>'<i aria-hidden="true" class="gem '+k+'"></i>'
-const esc=v=>String(v??'').replace(/[<>"'&]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[k]))
-const num=n=>Math.round(Number(n)||0).toLocaleString('de-DE')
-const km=m=>(m/1000).toFixed(1).replace('.',',')+' km'
-const metric=(label,v,icon,highlight=false)=>'<div class="fact '+(highlight?'new':'')+'">'+pic(icon)+'<div><small>'+esc(label)+'</small><b data-fit>'+esc(v)+'</b></div></div>'
-const prize=(k,v,l)=>'<div class="reward '+k+'">'+gem(k)+'<div><b data-fit>'+esc(v)+'</b><small>'+esc(l)+'</small></div></div>'
-const row=(l,v,n)=>'<div class="entry"><span>'+esc(l)+(n>1?'<small>×'+num(n)+'</small>':'')+'</span><b data-fit>'+esc(v)+'</b></div>'
-const sub=(l,v,asset='')=>'<h3 class="sub"><em>'+(asset?gem(asset):'')+esc(l)+'</em><b data-fit>'+esc(v)+'</b></h3>'
+const text=v=>typeof v==='function'?v():v
+const fremd=v=>esc(text(v))                                   // Text aus den Daten für HTML
+const ganz=n=>Math.round(Number(n)||0)
+// label und v der folgenden Bausteine sind HTML (th oder fremd)
+const metric=(label,v,icon,highlight=false)=>'<div class="fact '+(highlight?'new':'')+'">'+pic(icon)+'<div><small>'+label+'</small><b data-fit>'+v+'</b></div></div>'
+const prize=(k,v,l)=>'<div class="reward '+k+'">'+gem(k)+'<div><b data-fit>'+v+'</b><small>'+l+'</small></div></div>'
+const row=(l,v,n)=>'<div class="entry"><span>'+l+(n>1?'<small>×'+zahl(n)+'</small>':'')+'</span><b data-fit>'+v+'</b></div>'
+const sub=(l,v,asset='')=>'<h3 class="sub"><em>'+(asset?gem(asset):'')+l+'</em><b data-fit>'+v+'</b></h3>'
+const xp=n=>th('common.amount.xp',{n:()=>plus(ganz(n))})
+// Überschrift: ab acht Zeichen kleinere Schrift
+const lang=s=>s.length>7
 const body=(d)=>{
- const points=(d.points||[]).map(r=>row(r.label,num(r.value),r.n)).join('')
- const coins=(d.credits||[]).map(r=>row(r.label,num(r.cr),r.n)).join('')
- const tasks=(d.tasks||[]).map(s=>'<div class="htask">'+pic('check')+'<span>'+esc(s)+'</span></div>').join('')
- const ranked=d.ranked?'<section class="block">'+sub('Bestenliste',num(d.ranked.score)+' Pkt.')+'<p class="explain">Gewertet wird die Fahrt bis zur Rettung bei '+km(d.ranked.meters)+'. Die Punkte danach zählen nur zum Rundenergebnis.</p></section>'
-  :d.excluded?'<section class="block">'+sub('Bestenliste','–')+'<p class="explain">'+esc(d.excluded)+'</p></section>':''
- return '<section class="block">'+sub('Punkte',num(d.score))+points+'</section>'+
-  (d.coins!=null?'<section class="block hcoin">'+sub('Münzen','+'+num(d.coins),'hcoin')+coins+'</section>':'')+
-  (d.diamonds>0?'<section class="block">'+sub('Diamanten','+'+num(d.diamonds),'diamond')+'</section>':'')+
-  (d.xp!=null||tasks?'<section class="block xp">'+sub(d.xp!=null?'Battle Pass':'Aufgaben',d.xp!=null?'+'+num(d.xp)+' XP':'',d.xp!=null?'xp':'')+tasks+'</section>':'')+ranked
+ const points=(d.points||[]).map(r=>row(fremd(r.label),zahl(r.value),r.n)).join('')
+ const coins=(d.credits||[]).map(r=>row(fremd(r.label),zahl(r.cr),r.n)).join('')
+ const tasks=(d.tasks||[]).map(s=>'<div class="htask">'+pic('check')+'<span>'+fremd(s)+'</span></div>').join('')
+ const ranked=d.ranked?'<section class="block">'+sub(th('crash.leaderboard.title'),th('common.amount.pointsShort',{n:ganz(d.ranked.score)}))+'<p class="explain">'+th('crash.leaderboard.explain',{distance:()=>km(d.ranked.meters)})+'</p></section>'
+  :d.excluded?'<section class="block">'+sub(th('crash.leaderboard.title'),'–')+'<p class="explain">'+fremd(d.excluded)+'</p></section>':''
+ return '<section class="block">'+sub(th('crash.points.label'),zahl(d.score))+points+'</section>'+
+  (d.coins!=null?'<section class="block hcoin">'+sub(th('common.currency.coins'),plus(ganz(d.coins)),'hcoin')+coins+'</section>':'')+
+  (d.diamonds>0?'<section class="block">'+sub(th('common.currency.diamonds'),plus(d.diamonds),'diamond')+'</section>':'')+
+  (d.xp!=null||tasks?'<section class="block xp">'+(d.xp!=null?sub(th('shop.name.battlePass'),xp(d.xp),'xp'):sub(th('crash.tasks.title'),''))+tasks+'</section>':'')+ranked
 }
 function frame(d,auto=''){
  const life=!!d.offerHeart,vid=!life&&!!d.offerVideo
- const title=d.title||'Crash'
- const resultTitle=esc(title)+(title==='Crash'?'<span aria-hidden="true">.</span>':'')
- const stat=metric('Distanz',km(d.meters),'route')+(d.best!=null?metric(d.record?'Neuer Rekord':'Rekord',d.bestText||num(d.best),'cup',!!d.record):'')
- const rank=d.ranked?'<section class="ranking">'+pic('flag')+'<div class="ranktitle"><b>Bestenliste</b><small>Bis zur Rettung</small></div><div class="rankno"><span data-fit>'+num(d.ranked.score)+' Pkt.</span><small>'+km(d.ranked.meters)+'</small></div></section>'
-  :d.excluded?'<section class="ranking off">'+pic('flag')+'<div class="ranktitle"><b>Bestenliste</b><small>'+esc(d.excluded)+'</small></div></section>':''
- const rewards=(d.coins!=null?prize('hcoin','+'+num(d.coins),'Münzen'):'')+(d.xp!=null?prize('xp','+'+num(d.xp)+' XP','Battle Pass'):'')+(d.diamonds>0?prize('diamond','+'+num(d.diamonds),d.diamonds===1?'Diamant':'Diamanten'):'')
- const out='<div class="cwal">'+walletHTML({locked:true})+'</div>'+rank+(rewards?'<section><h2 class="heading">Belohnungen</h2><div class="awards">'+rewards+'</div>'+(d.double?'<button class="adbl" data-act="double">'+pic('play')+'<span>Münzen verdoppeln</span><small>Video</small></button>':'')+'</section>':'')+
-  '<button class="details" data-act="details" aria-haspopup="dialog">'+pic('bars')+'Rundendetails'+pic('arr')+'</button>'
- const revive='<section class="life"><div class="lifeart">'+gem('heart')+'</div><h2>Zurück ins Rennen?</h2><p>Fahre mit '+num(d.score)+' Punkten weiter. '+esc(d.heartNote||'Für die Bestenliste zählt nur die Fahrt bis hierher.')+'</p></section>'
- const video='<section class="life ad-copy"><div class="ad-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M47 13A25 25 0 1 1 15 14L21 10M9 8l13 1-1 13"/><path fill="currentColor" stroke="none" d="M26 20L46 32 26 44Z"/></svg></div><h2>Weiterfahren?</h2><p>Sieh dir ein Werbevideo vollständig an und fahre mit <strong>'+num(d.score)+' Punkten</strong> weiter.</p></section>'
- const videoActs='<button type="button" class="video-cta" data-act="video" aria-label="Werbung ansehen und weiterfahren"><span class="video-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11l8 5-8 5z" fill="currentColor" stroke-linejoin="round"/></svg></span><span class="video-label"><small>WERBUNG</small>Video ansehen &amp; weiterfahren</span><svg class="video-arrows" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m3 5 6 7-6 7M12 5l6 7-6 7"/></svg></button><button type="button" class="cancel" data-act="finish">Runde beenden</button>'
- const actions=vid?videoActs:life?'<button class="go" data-act="resume">Extraleben einsetzen</button><button class="cancel" data-act="finish">Runde beenden</button><p class="note">Beim Beenden verfällt dein Extraleben.</p>':'<button class="go" data-act="next">Weiter '+pic('double')+'</button>'
- return '<div class="layer"><div class="scroll"><header class="hero'+(auto?' eigen':'')+'">'+auto+'<div class="brand"><div class="mark" role="img" aria-label="Highway Overdose"></div><div class="mode">'+pic('road')+esc(d.mode)+'</div></div><h1 class="'+(title.length>7?'long':'')+'" data-fit>'+resultTitle+'</h1></header>'+
- '<div class="main"><section class="summary"><div class="fig"><b class="big" data-fit>'+num(d.score)+'</b><span class="caption">'+(life||vid?'Punkte':'Punkte gesamt')+'</span></div><div class="facts">'+stat+'</div></section>'+
+ const crash=d.titleId?d.titleId==='crash':!d.title||d.title==='Crash'
+ const title=crash?t('run.crash'):text(d.title)||''
+ const resultTitle=crash?th('run.crash')+'<span aria-hidden="true">.</span>':esc(title)
+ const stat=metric(th('crash.stat.distance'),esc(km(d.meters)),'route')+(d.best!=null?metric(d.record?th('crash.stat.newRecord'):th('crash.stat.record'),fremd(d.bestText)||zahl(d.best),'cup',!!d.record):'')
+ const rank=d.ranked?'<section class="ranking">'+pic('flag')+'<div class="ranktitle"><b>'+th('crash.leaderboard.title')+'</b><small>'+th('crash.leaderboard.untilRescue')+'</small></div><div class="rankno"><span data-fit>'+th('common.amount.pointsShort',{n:ganz(d.ranked.score)})+'</span><small>'+esc(km(d.ranked.meters))+'</small></div></section>'
+  :d.excluded?'<section class="ranking off">'+pic('flag')+'<div class="ranktitle"><b>'+th('crash.leaderboard.title')+'</b><small>'+fremd(d.excluded)+'</small></div></section>':''
+ const rewards=(d.coins!=null?prize('hcoin',plus(ganz(d.coins)),th('common.currency.coins')):'')+(d.xp!=null?prize('xp',xp(d.xp),th('shop.name.battlePass')):'')+(d.diamonds>0?prize('diamond',plus(d.diamonds),'<span data-t="crash.rewards.diamonds" data-t-n="'+Number(d.diamonds)+'">'+th('crash.rewards.diamonds',{count:d.diamonds})+'</span>'):'')
+ const out='<div class="cwal">'+walletHTML({locked:true})+'</div>'+rank+(rewards?'<section><h2 class="heading">'+th('crash.rewards.title')+'</h2><div class="awards">'+rewards+'</div>'+(d.double?'<button class="adbl" data-act="double">'+pic('play')+'<span>'+th('crash.double.action')+'</span><small>'+th('crash.double.badge')+'</small></button>':'')+'</section>':'')+
+  '<button class="details" data-act="details" aria-haspopup="dialog">'+pic('bars')+th('crash.details.title')+pic('arr')+'</button>'
+ const revive='<section class="life"><div class="lifeart">'+gem('heart')+'</div><h2>'+th('crash.heart.title')+'</h2><p>'+th('crash.heart.text',{points:ganz(d.score),note:()=>text(d.heartNote)||t('result.rescue.rankedUntilHere')})+'</p></section>'
+ const video='<section class="life ad-copy"><div class="ad-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M47 13A25 25 0 1 1 15 14L21 10M9 8l13 1-1 13"/><path fill="currentColor" stroke="none" d="M26 20L46 32 26 44Z"/></svg></div><h2>'+th('crash.video.title')+'</h2><p>'+th('crash.video.text',{points:ganz(d.score)})+'</p></section>'
+ const videoActs='<button type="button" class="video-cta" data-act="video" aria-label="'+th('crash.video.aria')+'"><span class="video-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11l8 5-8 5z" fill="currentColor" stroke-linejoin="round"/></svg></span><span class="video-label"><small>'+th('crash.video.badge')+'</small>'+th('crash.video.action')+'</span><svg class="video-arrows" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m3 5 6 7-6 7M12 5l6 7-6 7"/></svg></button><button type="button" class="cancel" data-act="finish">'+th('crash.action.finish')+'</button>'
+ const actions=vid?videoActs:life?'<button class="go" data-act="resume">'+th('crash.heart.use')+'</button><button class="cancel" data-act="finish">'+th('crash.action.finish')+'</button><p class="note">'+th('crash.heart.warning')+'</p>':'<button class="go" data-act="next">'+th('common.next')+' '+pic('double')+'</button>'
+ return '<div class="layer"><div class="scroll"><header class="hero'+(auto?' eigen':'')+'">'+auto+'<div class="brand"><div class="mark" role="img" aria-label="Highway Overdose"></div><div class="mode">'+pic('road')+fremd(d.mode)+'</div></div><h1 class="'+(lang(title)?'long':'')+'" data-fit>'+resultTitle+'</h1></header>'+
+ '<div class="main"><section class="summary"><div class="fig"><b class="big" data-fit>'+zahl(d.score)+'</b><span class="caption">'+(life||vid?th('crash.points.label'):th('crash.points.total'))+'</span></div><div class="facts">'+stat+'</div></section>'+
  (life?revive:vid?video:out)+'</div></div><footer class="bottom">'+actions+'</footer>'+
- '<div class="backdrop" hidden><section role="dialog" aria-modal="true" aria-label="Rundendetails" class="sheet"><header class="sheethead"><h2>Rundendetails</h2><button class="close" aria-label="Rundendetails schließen" data-act="close">'+pic('close')+'</button></header><div class="lines" tabindex="0">'+(life||vid?'':body(d))+'</div></section></div></div>'
+ '<div class="backdrop" hidden><section role="dialog" aria-modal="true" aria-label="'+th('crash.details.title')+'" class="sheet"><header class="sheethead"><h2>'+th('crash.details.title')+'</h2><button class="close" aria-label="'+th('crash.details.close')+'" data-act="close">'+pic('close')+'</button></header><div class="lines" tabindex="0">'+(life||vid?'':body(d))+'</div></section></div></div>'
 }
 export function createCrashView(host,{ruhig=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,auto=()=>''}={}){
  const el=document.createElement('section')
  el.className='hoc'
  el.hidden=true
- el.setAttribute('aria-label','Rundenergebnis')
+ el.setAttribute('aria-label',t('crash.aria.result'))
  el.setAttribute('role','dialog')
  el.setAttribute('aria-modal','true')
  el.tabIndex=-1
  host.append(el)
- let handlers=null,opened=0,token=0,offer=false,busy=false,source,countFrame=0,total=''
+ let handlers=null,opened=0,token=0,offer=false,busy=false,source,countFrame=0,punkte=0
+ const total=()=>zahl(punkte)
  const find=s=>el.querySelector(s)
  function stopCount(){
   cancelAnimationFrame(countFrame)
   countFrame=0
   const label=find('.big')
-  if(label)label.textContent=total
+  if(label)label.textContent=total()
  }
  function count(score){
   if(ruhig()||!score||!find('.backdrop').hidden)return
   const label=find('.big')
   const t0=performance.now()
-  label.setAttribute('aria-label',total)
+  label.setAttribute('aria-label',total())
   function step(now){
    const f=Math.min(1,Math.max(0,(now-t0)/540))
-   label.textContent=num(score*(1-(1-f)**3))
+   label.textContent=zahl(score*(1-(1-f)**3))
    if(f<1)countFrame=requestAnimationFrame(step)
    else stopCount()
   }
@@ -88,7 +97,7 @@ export function createCrashView(host,{ruhig=()=>matchMedia('(prefers-reduced-mot
   const nodes=[...el.querySelectorAll('[data-fit]')]
   const active=find('.big')
   const shown=active?.textContent
-  if(countFrame&&active)active.textContent=total
+  if(countFrame&&active)active.textContent=total()
   for(const a of nodes)a.style.fontSize=''
   for(const a of nodes){
    if(a.scrollWidth>a.clientWidth+1&&a.clientWidth>0){
@@ -100,6 +109,15 @@ export function createCrashView(host,{ruhig=()=>matchMedia('(prefers-reduced-mot
  }
  const observer=new ResizeObserver(fit)
  observer.observe(el)
+ // Sprachwechsel bei offener Ansicht: Texte stellt i18n.js um, hier nur Schriftgrößen
+ const abmelden=beiWechsel(()=>{
+  el.setAttribute('aria-label',t('crash.aria.result'))
+  if(el.hidden)return
+  stopCount()
+  const h=find('h1')
+  if(h)h.classList.toggle('long',lang(h.firstChild?.nodeValue||''))
+  fit()
+ })
  function hide(){
   stopCount()
   token++;handlers=null;offer=false;busy=false;el.hidden=true;el.replaceChildren()
@@ -109,7 +127,7 @@ export function createCrashView(host,{ruhig=()=>matchMedia('(prefers-reduced-mot
  function show(data,callbacks={}){
   if(el.hidden)source=document.activeElement
   stopCount()
-  total=num(data.score)
+  punkte=ganz(data.score)
   const id=++token
   handlers=callbacks;offer=data.offerHeart?'heart':data.offerVideo?'video':false;busy=false
   el.innerHTML=frame(data,auto());requestAnimationFrame(()=>paintWallets(el))
@@ -125,27 +143,27 @@ export function createCrashView(host,{ruhig=()=>matchMedia('(prefers-reduced-mot
   busy=true
   const id=token
   el.querySelectorAll('.bottom button').forEach(b=>{b.disabled=true})
-  const lab=find('.video-label');if(lab)lab.lastChild.textContent='Video läuft …'
+  const lab=find('.video-label');if(lab)lab.lastChild.textContent=t('shop.video.running')
   const h=handlers
   let ok=false
   try{ok=await h.video()}catch{ok=false}
   if(id!==token)return                                       // verspätet: Ansicht wurde inzwischen ersetzt
   // kein Video oder vorher geschlossen: kurz sagen, warum die Fahrt jetzt endet
-  if(ok!==true){if(lab)lab.lastChild.textContent='Keine Belohnung, Fahrt wird gewertet';await new Promise(r=>setTimeout(r,1400));if(id!==token)return}
+  if(ok!==true){if(lab)lab.lastChild.textContent=t('crash.video.noReward');await new Promise(r=>setTimeout(r,1400));if(id!==token)return}
   const cb=ok===true?h.rewarded:h.finish
   hide()
   if(typeof cb==='function')cb()
  }
  async function double(btn){
   if(!handlers?.double||btn.disabled||performance.now()-opened<600)return
-  btn.disabled=true;btn.querySelector('small').textContent='Video läuft …'
+  btn.disabled=true;btn.querySelector('small').textContent=t('shop.video.running')
   const id=token,ok=await handlers.double().catch(()=>false)
   if(id!==token)return
   if(ok&&ok.coins!=null){
-   const b=find('.reward.hcoin b');if(b)b.textContent='+'+num(ok.coins)
-   const s=find('.block.hcoin');if(s){s.querySelector('.sub b').textContent='+'+num(ok.coins);s.insertAdjacentHTML('beforeend',row('Mit Video verdoppelt',num(ok.added)))}
-   btn.classList.add('done');btn.querySelector('span').textContent='Münzen verdoppelt';btn.querySelector('small').textContent='+'+num(ok.added)
-  }else{btn.disabled=false;btn.querySelector('small').textContent='Kein Video – nochmal'}
+   const b=find('.reward.hcoin b');if(b)b.textContent=plus(ganz(ok.coins))
+   const s=find('.block.hcoin');if(s){s.querySelector('.sub b').textContent=plus(ganz(ok.coins));s.insertAdjacentHTML('beforeend',row(th('crash.double.row'),zahl(ok.added)))}
+   btn.classList.add('done');btn.querySelector('span').textContent=t('crash.double.done');btn.querySelector('small').textContent=plus(ganz(ok.added))
+  }else{btn.disabled=false;btn.querySelector('small').textContent=t('crash.double.noVideo')}
  }
  function details(active){
   if(el.hidden||offer)return
@@ -195,5 +213,5 @@ export function createCrashView(host,{ruhig=()=>matchMedia('(prefers-reduced-mot
   if(offer||busy||performance.now()-opened<600)return
   find('[data-act="next"]')?.click()
  }
- return {show,hide,details,zurueck,get open(){return !el.hidden},get offer(){return !el.hidden&&!!offer},get offerKind(){return el.hidden?false:offer},destroy(){hide();observer.disconnect();el.remove()}}
+ return {show,hide,details,zurueck,get open(){return !el.hidden},get offer(){return !el.hidden&&!!offer},get offerKind(){return el.hidden?false:offer},destroy(){hide();abmelden();observer.disconnect();el.remove()}}
 }

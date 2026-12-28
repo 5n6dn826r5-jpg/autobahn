@@ -1,0 +1,13 @@
+{
+  "mail.news.timeTrial.title": { "de": "Neuer Modus: Zeitrennen", "wo": "Postfach, Spielneuigkeit, Titel. Zeitrennen = Fahrt über 5 km gegen die Uhr", "max": 40 },
+  "mail.news.timeTrial.text": { "de": "5 km gegen die Uhr: Du startest mit {start} s, jedes der vier Tore schenkt {bonus} s. Fahre allein, gegen deine Bestzeit oder gegen die geteilte Fahrt eines Freundes.", "wo": "Postfach, Spielneuigkeit, Text. start und bonus = Sekunden; Tore = Zeittore über der Strecke, die man durchfährt; geteilte Fahrt = aufgezeichnete Fahrt, die ein Freund geschickt hat" },
+  "mail.news.worlds.title": { "de": "Fünf Strecken", "wo": "Postfach, Spielneuigkeit, Titel. Strecke = Welt, in der man fährt", "max": 40 },
+  "mail.news.worlds.text": { "de": "Neben der Autobahn fährst du jetzt über den Alpenpass, durch Tokyo Bay, um den Dünenring und durch den Red Canyon.", "wo": "Postfach, Spielneuigkeit, Text. Namen der Strecken wie in world.*.title" },
+  "mail.news.achievements.title": { "de": "105 Erfolge", "wo": "Postfach, Spielneuigkeit, Titel. Erfolge = Auszeichnungen (Achievements)", "max": 40 },
+  "mail.news.achievements.text": { "de": "21 Reihen mit je fünf Stufen. Auf Stufe V gibt es einen Profiltitel. Bisherige Fahrten zählen mit.", "wo": "Postfach, Spielneuigkeit, Text. Reihe = Gruppe zusammengehöriger Erfolge, Stufe I bis V = Schwierigkeitsgrad eines Erfolgs, Profiltitel = Titel unter dem Fahrernamen" },
+  "mail.news.slipstream.title": { "de": "Windschatten und Baustellen", "wo": "Postfach, Hinweis zum Spiel, Titel. Windschatten = Fahren dicht hinter einem Auto", "max": 40 },
+  "mail.news.slipstream.text": { "de": "Bleib {min} bis {max} m hinter einem Auto, bis die blaue Anzeige voll ist, und schere dann in eine freie Spur aus: kurz bis zu {plus} km/h mehr. Baustellen kündigen sich {distance} vorher an.", "wo": "Postfach, Hinweis zum Spiel, Text. min und max = Abstand in Metern, plus = zusätzliches Tempo, distance = z. B. „1.200 m“. Einheiten nie umrechnen" },
+  "mail.action.timeTrial": { "de": "Zum Zeitrennen", "wo": "Postfach, Knopf unter einer Nachricht: öffnet den Modus Zeitrennen", "max": 26 },
+  "mail.action.worlds": { "de": "Strecke wählen", "wo": "Postfach, Knopf unter einer Nachricht: öffnet die Auswahl der Strecken", "max": 26 },
+  "mail.action.achievements": { "de": "Erfolge ansehen", "wo": "Postfach, Knopf unter einer Nachricht: öffnet die Liste der Erfolge", "max": 26 }
+}

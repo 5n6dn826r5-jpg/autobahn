@@ -1,0 +1,260 @@
+0|Fel e-postadress eller lösenord.
+1|Tryck först på länken i bekräftelsemejlet.
+2|Det finns redan ett konto för den här e-postadressen. Logga in.
+3|Lösenordet är för svagt (minst 8 tecken, inte för enkelt).
+4|För många försök. Försök igen om några minuter.
+5|E-postadressen är ogiltig.
+6|Det går inte att registrera sig just nu.
+7|Det nya lösenordet måste skilja sig från det gamla.
+8|Det fungerade inte. Försök igen senare.
+9|Ingen internetanslutning.
+10|Länken har gått ut. Begär ”Glömt lösenordet” igen.
+11|Länken har gått ut eller redan använts.
+12|Inloggningen fungerade inte.
+13|Du är redan inloggad med ett annat konto. Logga först ut där och öppna sedan länken igen.
+14|Kontot kan inte raderas just nu. Försök igen senare.
+15|Om adressen inte är bekräftad än är ett nytt mejl på väg. Kolla även skräpposten.
+16|Det senaste mejlet skickades precis. Vänta en liten stund.
+17|Utan namn
+18|Koden är ogiltig. Kontrollera vad du skrev.
+19|Koden har redan lösts in.
+20|Koden har tyvärr gått ut.
+21|Koden är inte längre tillgänglig.
+22|Du äger redan det här fordonet.
+23|För många ogiltiga försök. Vänta en stund.
+24|Din förarprofil kunde inte bekräftas.
+25|Du behöver en internetanslutning för att lösa in en kod.
+26|Det gick inte att ansluta till servern. Försök igen senare.
+27|Koden innehåller diamanter. De hör till ditt spelkonto: logga in och lös sedan in den. Koden fortsätter att gälla.
+28|Presentkoder är inte aktiverade på servern än.
+29|Daglig säkerhetskopia
+30|före synkronisering
+31|före en uppdatering
+32|utan datum
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# körning} other {# körningar}} · {cars, plural, one {# bil} other {# bilar}} · {coins, plural, one {# mynt} other {# mynt}}
+35|Ladda säkerhetskopia
+36|Välj vilken sparfil du vill fortsätta med. Den nuvarande finns kvar som säkerhetskopia.
+37|Det finns ingen läsbar säkerhetskopia på den här enheten.
+38|Säkerhetskopian kunde inte laddas. Inget har ändrats.
+39|Vill du verkligen börja om?
+40|Du börjar utan bilar, mynt och rekord. Kopian av din gamla sparfil finns kvar på den här enheten.
+41|Börja om
+42|Det fungerade inte: enhetens lagring är full eller låst.
+43|Sparning är blockerad
+44|Din webbläsare låter inte spelet spara data. Du kan köra, men allt försvinner när du stänger. Tillåt webbplatsdata för den här sidan eller lämna privat läge.
+45|Jag förstår
+46|Ett andra fönster är öppet
+47|Spelet körs i ett annat fönster med en annan profil. För att inget ska skrivas över sparar det här fönstret inte längre.
+48|Ladda om
+49|Sparfilen är återställd
+50|Din senaste sparfil var skadad. Du spelar nu med säkerhetskopian från <b>{time}</b>. Det du har kört eller köpt efter det saknas. Vi har behållit den skadade filen.
+51|Välj en annan kopia
+52|Fortsätt spela
+53|Sparfilen kan inte läsas
+54|Din sparfil på den här enheten är skadad. Vi har inte skrivit över något. Inget sparas förrän du har bestämt dig.
+55|Ladda säkerhetskopia ({count})
+56|Logga in med konto
+57|Sparfil
+58|Det här fönstret sparar inte
+59|Kan inte läsas, inget sparas
+60|Säkerhetskopia från {time} laddad
+61|Sträcka
+62|Skicklighet
+63|Samling
+64|Kilometerjägare
+65|{km} km totalt
+66|Uthållighet
+67|{km} km i en körning
+68|På startlinjen
+69|{count, plural, one {# körning} other {# körningar}}
+70|Nästa avfart
+71|{count, plural, one {# passerad avfart} other {# passerade avfarter}}
+72|Mot strömmen
+73|{km} km mot trafiken
+74|Millimeterprecision
+75|{count, plural, one {# hårfin omkörning} other {# hårfina omkörningar}}
+76|Dragsug
+77|{count, plural, one {# slipstreamboost} other {# slipstreamboostar}}
+78|Vägarbetsproffs
+79|{count, plural, one {# vägarbete utan kontakt} other {# vägarbeten utan kontakt}}
+80|Snabbfilen
+81|{count, plural, one {# poäng i en körning} other {# poäng i en körning}}
+82|Träffsäker
+83|{count, plural, one {# port i tidslopp} other {# portar i tidslopp}}
+84|På sekunden
+85|{count, plural, one {# tidslopp i mål} other {# tidslopp i mål}}
+86|Personlig toppform
+87|{count, plural, one {# slaget personbästa} other {# slagna personbästa}}
+88|Min samling
+89|{count, plural, one {# ägd bil} other {# ägda bilar}}
+90|Mångsidig
+91|{count, plural, one {# körd bil} other {# olika körda bilar}}
+92|Favoritbil
+93|{km} km med en och samma bil
+94|Mästerverk
+95|{count, plural, one {# bil på nivå 10} other {# bilar på nivå 10}}
+96|Svitmästare
+97|{count, plural, one {# dag i rad} other {# dagar i rad}}
+98|Håll i
+99|{count, plural, one {# hämtad dagsuppgift} other {# hämtade dagsuppgifter}}
+100|Upptäckare
+101|{count, plural, one {5 km på # bana} other {5 km på vardera # banor}}
+102|På spåret
+103|{count, plural, one {# avslutat spöklopp} other {# avslutade spöklopp}}
+104|Tvekamp
+105|{count, plural, one {# avslutad 1v1-duell} other {# avslutade 1v1-dueller}}
+106|{count, plural, one {Prestation: {list}} other {Prestationer: {list}}}
+107|{name} {tier}
+108|{name} {tier} (titel)
+109|Första metrarna
+110|Proffs
+111|Emblemet ”{name}”
+112|Titeln ”{title}”
+113|Profilramen ”Stål”
+114|Profilramen ”Mästarguld”
+115|Bannern ”Apex”
+116|Lacken ”Grafit satin”
+117|Exklusiv mästarlack
+118|Mästarskap {car}: nivå {level} · {reward}
+119|{car}-förare
+120|{car}-expert
+121|Battle Pass
+122|Mästarskap
+123|Prestation
+124|OK
+125|Nästa
+126|Tillbaka
+127|Stäng
+128|Avbryt
+129|Bekräfta
+130|Spara
+131|Radera
+132|Senare
+133|Försök igen
+134|Ja
+135|Nej
+136|Gratis
+137|Låst
+138|Ägs
+139|Laddar …
+140|Meddelande
+141|Ingen anslutning just nu.
+142|Det fungerade inte. Försök igen senare.
+143|Mynt
+144|Diamanter
+145|Nitro
+146|{count, plural, one {# mynt} other {# mynt}}
+147|{count, plural, one {# diamant} other {# diamanter}}
+148|{count, plural, one {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# poäng} other {# poäng}}
+151|{n} p
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# dag} other {# dagar}}
+157|{count, plural, one {# tim} other {# tim}}
+158|{count, plural, one {# min} other {# min}}
+159|{count, plural, one {# s} other {# s}}
+160|{d, plural, one {# dag} other {# dagar}} {h} tim
+161|{h} tim {m} min
+162|Standard
+163|Sällsynt
+164|Episk
+165|Legendarisk
+166|Asfalt
+167|Vägräcke
+168|Mittremsa
+169|Nattkörning
+170|Blåljus
+171|Räddningsgata
+172|Multiplikator
+173|Tunnelseende
+174|Carbon Red
+175|Duellant
+176|Fantom
+177|Eventjägare
+178|Overdose
+179|Rödmarkerat
+180|Champion
+181|Midnight
+182|Silverpil
+183|Skyline i natten
+184|Fullmåne över staden
+185|Eldsken
+186|Apex
+187|Enkel
+188|Silverkant
+189|Krom
+190|Varningsblinkers
+191|Siren
+192|Racing Red
+193|Dubbla ränder
+194|Vattenstänk
+195|Platina
+196|Krona
+197|Code Black
+198|Lyktsken
+199|Midnight Run
+200|Glöd
+201|Guldrusch
+202|Stål
+203|Mästarguld
+204|Från början
+205|{km} km totalt
+206|Rekord {points}
+207|Skaka av polisen {count}×
+208|Multiplikatorrekord ×{n}
+209|{count, plural, one {# 1v1-seger} other {# 1v1-segrar}}
+210|{count, plural, one {# avklarat event} other {# avklarade event}}
+211|Bilda räddningsgata {count}×
+212|Klara oväder {count}×
+213|Endast via presentkod
+214|Battle Pass säsong {n}
+215|Mästarskap nivå {n} med en bil
+216|Körningens resultat
+217|Poäng
+218|Totalpoäng
+219|Distans
+220|Rekord
+221|Nytt rekord
+222|Topplista
+223|Fram till räddningen
+224|Körningen räknas fram till räddningen vid {distance}. Poängen därefter räknas bara i körningens resultat.
+225|Belöningar
+226|{count, plural, one {Diamant} other {Diamanter}}
+227|Uppgifter
+228|Dubbla mynten
+229|Video
+230|Mynten dubblade
+231|Ingen video – igen
+232|Dubblat med video
+233|Körningsdetaljer
+234|Stäng körningsdetaljer
+235|Tillbaka in i racet?
+236|Kör vidare med {points, plural, one {# poäng} other {# poäng}}. {note}
+237|Använd extraliv
+238|Om du avslutar förlorar du ditt extraliv.
+239|Köra vidare?
+240|Se en hel reklamvideo och kör vidare med <strong>{points, plural, one {# poäng} other {# poäng}}</strong>.
+241|Se reklam och kör vidare
+242|REKLAM
+243|Se video & kör vidare
+244|Ingen belöning, körningen räknas
+245|Avsluta körningen
+246|LEVERANSEN ÄR HÄR
+247|{count, plural, one {# BELÖNING MOTTAGEN} other {# BELÖNINGAR MOTTAGNA}}
+248|TRYCK FÖR ATT VISA
+249|{done}/{total} VISADE
+250|Visa alla
+251|Visa belöning {n}
+252|Hoppa över
+253|Standard
+254|Sport
+255|Elit
+256|Legendarisk
+257|FORDON
+258|NYTT FORDON
+259|MYNT

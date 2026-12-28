@@ -1,0 +1,78 @@
+2608|Spelläge
+2609|Högsta poäng
+2610|Kör om, väj undan och håll igång din svit.
+2611|Mötande trafik
+2612|Hitta luckan i den mötande trafiken.
+2613|{distance} · {gates, plural, one {# port} other {# portar}}
+2614|Nå målet innan tiden är ute.
+2615|Live · 3 ronder
+2616|Ni kör samtidigt i samma trafik.
+2617|Rekord {points}
+2618|Bästa tid {time}
+2619|Nitro, diamanter, paket
+2620|1v1, jämförelse, delade körningar
+2621|{count, plural, one {# emblem och titlar} other {# emblem och titlar}}
+2622|Banner, ram, regskylt
+2623|Nyheter och presenter
+2624|Grafik, ljud, styrning, konto
+2625|Ange presentkod
+2626|Förarpost
+2627|{count, plural, one {# oläst} other {# olästa}}
+2628|Allt läst
+2629|Meddelanden
+2630|Present
+2631|Presenten har visats
+2632|Redan tillagt på kontot {date}
+2633|Tillagt på kontot {date}
+2634|Visad {date}
+2635|Visa
+2636|Öppnas …
+2637|Vänförfrågan
+2638|{name} vill bli vän med dig
+2639|Till vänlistan
+2640|{name} har skickat en körning till dig
+2641|{track} · {time}
+2642|Kör mot den
+2643|Obs
+2644|Nyhet
+2645|Ange ett namn i din förarprofil, så ser du vänförfrågningar och delade körningar här.
+2646|Meddelanden från vänner är inte konfigurerade på servern än.
+2647|Meddelanden från vänner går inte att nå just nu.
+2648|Grafik
+2649|Ljud
+2650|Styrning
+2651|Grafikdetaljer
+2652|Låg: mindre dekor, inga skuggor eller speglingar, lägre upplösning
+2653|Automatisk
+2654|Hög
+2655|Låg
+2656|Speglingar
+2657|Lack, glas och våt vägbana
+2658|av vid låg grafik
+2659|Minska rörelser
+2660|utan kameraåkningar, ljuspulser och räkneanimationer
+2661|följer systeminställningen
+2662|Stabiliserad kamera
+2663|mindre skakningar och lutning
+2664|Reglage under körning
+2665|Sida för nitro och tuta, hastighetsmätaren på motsatt sida
+2666|Högerhänt
+2667|Vänsterhänt
+2668|Hjälp
+2669|Gör om körhandledningen
+2670|Gör om menyturen
+2671|{count, plural, one {# blockerad} other {# blockerade}}
+2672|Integritet
+2673|Offentlig profil
+2674|Synligt showroom
+2675|Visa regskylt
+2676|Visa bilstatistik
+2677|Din regskylt överförs bara om ”{option}” är på. Annars ser andra en neutral skylt.
+2678|Det gick inte att spara
+2679|Din enhet har inget utrymme kvar för sparfilen. Det du tjänar från och med nu försvinner när du stänger spelet. Frigör lagringsutrymme.
+2680|Din enhet har inget utrymme kvar för sparfilen. Det du tjänar från och med nu försvinner när du stänger spelet. Frigör lagringsutrymme eller säkerhetskopiera sparfilen med ett konto.
+2681|Sträcka
+2682|{points} · {distance}
+2683|Köpet har återtagits
+2684|Ditt bekräftade saldo räckte inte till köpet. Artikeln har lämnats tillbaka och ditt saldo stämmer igen.
+2685|Priset ändrades innan köpet hade bekräftats. Du har fått tillbaka mynten. Ladda om spelet för att se de aktuella priserna.

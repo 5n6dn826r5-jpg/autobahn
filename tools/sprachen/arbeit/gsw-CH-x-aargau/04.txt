@@ -1,0 +1,260 @@
+780|Bitte gib en Spielername ii.
+781|Bitte kei doppelti Leerschläg.
+782|Erlaubt sind Buechstabe, Zahle, Leerschläg, _ . und -.
+783|Mindeschtens 3 Zeiche.
+784|Höchschtens 16 Zeiche.
+785|De Name bruucht mindeschtens en Buechstabe oder e Zahl.
+786|De Name isch ned erlaubt. Bitte nimm en andere.
+787|De Name isch fürs Spiel reserviert.
+788|Am Speichere …
+789|De Priis het sich gänderet. Bitte lueg de neu Betrag aa.
+790|Für die Änderig am Nummereschild bruuchsch {count, plural, one {# Münze} other {# Münze}}.
+791|Es git neui Priis. Bitte lad s Spiel neu.
+792|Es isch nüt abzoge worde.
+793|S Speichere het ned funktioniert – es isch nüt abzoge worde.
+794|Hol dir Highway Overdose
+795|Tue s Spiel uf din Home-Bildschirm – denn startets wie e richtigi App, im Vollbild, mit Ton und au ohni Internet.
+796|Version {date} {time}
+797|Link kopiere
+798|Link kopiert ✓
+799|Trotzdem do im Browser spiele
+800|Highway Overdose isch fürs Handy gmacht. Mach de Link uf dim iPhone oder Android-Handy uf und tue s Spiel uf de Home-Bildschirm.
+801|Gschafft!
+802|Highway Overdose isch jetzt uf dim Startbildschirm. Zum Spiele machsch es det uf.
+803|Tipp unde uf <b>•••</b> oder ufs <b>Teilen</b>-Symbol
+804|Wähl <b>Teilen</b> und denn <b>Zum Home-Bildschirm</b> (evtl. abescrolle)
+805|Tipp obe rechts uf <b>Hinzufügen</b>
+806|Mach <b>Highway Overdose</b> vom Home-Bildschirm uf
+807|<b>Link im WhatsApp, Instagram & Co. ufgmacht?</b> Det gohts ned. Kopier de Link und mach en im <b>Safari</b> uf.
+808|App installiere
+809|Tipp im Chrome obe rechts uf <b>⋮</b>
+810|Wähl <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>
+811|Bestätig mit <b>Installieren</b>
+812|Mach <b>Highway Overdose</b> vom Startbildschirm uf
+813|Du bisch i enere App wie Instagram oder WhatsApp. Mach de Link zerscht im <b>Chrome</b> uf.
+814|Battle Pass
+815|Belohnige
+816|Missione
+817|Boosts
+818|Titel
+819|{d} T {h} Std
+820|{h} Std {m} Min
+821|{m} Min
+822|Saison {n}
+823|No {time}
+824|Premium
+825|Gratis
+826|Stufe {n}
+827|STUFE
+828|Stufe {n} aazeige
+829|Stufe uswähle
+830|Stufe
+831|Max. Stufe
+832|Vorherigi Stufe
+833|Nächschti Stufe
+834|No <b>{xp} XP</b> bis {reward}
+835|Zum Freischalte bruuchsch Stufe {n}.
+836|Neui Belohnig zum Abhole
+837|Stufe überspringe
+838|Überspringe
+839|Fortschritt
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|{xp} XP fähled
+843|XP
+844|Hauptpriis {prize} aaluege
+845|Hauptpriis · Stufe {n}
+846|Abhole
+847|Scho abgholt
+848|{count, plural, one {# Belohnig zum Abhole} other {# Belohnige zum Abhole}}
+849|Hispringe
+850|offeni Belohnige
+851|abgholt
+852|abhole
+853|zum Abhole
+854|bruucht Premium
+855|gsperrt
+856|Stufe {n}, {track}, {reward}, {state}
+857|Stufe {n} · {track}
+858|Stufe {n} · {track} · jetzt zum Abhole
+859|Ab Stufe {n}
+860|Premium · ab Stufe {n}
+861|Bonus-Chischte
+862|Bonus-Chischte aaluege
+863|Pro {xp} XP <b>{coins, plural, one {+# Münze} other {+# Münze}}</b>
+864|Pro {xp} XP <b>{coins, plural, one {+# Münze} other {+# Münze}}</b> · <b>{count, plural, one {# Chischte} other {# Chischte}} parat</b>
+865|{count, plural, one {Bonus-Chischte abhole} other {Bonus-Chischte ×# abhole}}
+866|{count, plural, one {Bonus-Chischte abhole} other {Bonus-Chischte ×# abhole}} · +{coins}
+867|Du hesch Stufe {n} gschafft. Für je {xp} wiiteri XP gits e Bonus-Chischte.
+868|Ab Stufe {n} gits für je {xp} wiiteri XP e Bonus-Chischte.
+869|Zu de Missione
+870|{count, plural, one {+# Münze} other {+# Münze}}
+871|{a} + {b}
+872|+ {extra}
+873|Titel
+874|Banner
+875|Rahme
+876|Hupe
+877|Lack
+878|Saison-Lack
+879|Nummereschild
+880|Underbode
+881|Startanimation
+882|Extra
+883|Titel «{name}»
+884|Hupe «{name}»
+885|Lack «{name}»
+886|Saison-Lack «{name}»
+887|Nummereschild «{name}»
+888|Underbode «{name}»
+889|Startanimation «{name}»
+890|Retro-Doppelhorn
+891|Fabriksirene
+892|Italo-Fanfare
+893|Schiffshorn
+894|Polarwiiss Perleffekt
+895|Carbon-Schwarz
+896|Industrie-Roscht
+897|Chamäleon
+898|Chrom Racing Red
+899|Neon-Glow
+900|Chrom Silber
+901|Midnight Run
+902|Schwarzes Retro
+903|Chrom-Rahme
+904|Saison-Rahme
+905|Pulsiere
+906|Farbwächsel
+907|Gluet
+908|Polizei-Blitz
+909|Nachtblau
+910|Pneurauch Wiiss-Silber
+911|Pneurauch Lila
+912|Pneurauch Rot
+913|Uspuff-Flamme
+914|Uspuff-Fählzündige
+915|Burnout
+916|Autobahn-Raser
+917|Tunnelratte
+918|Polizeischreck
+919|Nachtfalk
+920|Pannestreife-Chönig
+921|Highway Legend
+922|Schruuber
+923|Nachtschicht
+924|Asphalt-Chönig
+925|XP-Boost
+926|2× XP für {count, plural, one {# Fahrt} other {# Fahrte}}
+927|Münze-Boost
+928|2× Münze für {count, plural, one {# Fahrt} other {# Fahrte}}
+929|Polizei-Puffer
+930|Polizei chunt erscht, wenn du 5× statt 3× knapp überholt hesch ({count, plural, one {# Fahrt} other {# Fahrte}})
+931|Start-Multiplikator
+932|Alli Aktione ×{factor} ({count, plural, one {# Fahrt} other {# Fahrte}})
+933|Zweiti Chance
+934|1× wiiterfahre noch emene Crash ({count, plural, one {# Fahrt} other {# Fahrte}})
+935|×{n}
+936|{count, plural, one {# Fahrt} other {# Fahrte}}
+937|{name} · {info}
+938|Aktiv · no {count, plural, one {# Fahrt} other {# Fahrte}}
+939|Aktiv
+940|Aktiviere
+941|Trotzdem aktiviere
+942|Wo gits das?
+943|I dere Saison ned im Pass.
+944|{ready} verfüegbar · {active} aktiv
+945|Pass-Boost · ned s Härz vo de Strecki
+946|«Zweiti Chance» isch en Pass-Boost. S Härz, wo du uf de Strecki iisammlisch, het nüt demit z tue.
+947|{count, plural, one {# Fahrt} other {# Fahrte}} ohni Ranglischte
+948|{count, plural, one {Mit dem Boost zählt di nächscht Fahrt ned für d Ranglischte.} other {Mit dem Boost zähled di nächschte # Fahrte alli ned für d Ranglischte.}}
+949|Usgrüschtet
+950|Titel uswähle
+951|{count, plural, one {# freigschaltet} other {# freigschaltet}}
+952|Din Titel stoht uf dinere Fahrercharte. Hol dir de erscht im Pass.
+953|Titel ablege
+954|I dere Saison
+955|Premium hole
+956|Premium aaluege
+957|Premium für {price}
+958|Premium aktiv
+959|Premium-Pass
+960|D Premium-Reihe isch für die Saison freigschaltet.
+961|Demit chunsch a d Premium-Belohnige vo dere Saison. S Freischalte überspringt kei Stufe.
+962|Gschänkcode
+963|Premium isch grad ned verfüegbar.
+964|Nomol lose
+965|Zu de Garage
+966|Stufe {n} · jetzt i dinere Garage
+967|Abgholt · {reward}
+968|Bonus-Chischte · {count, plural, one {+# Münze} other {+# Münze}}
+969|Neui Tagesmission
+970|{boost} aktiviert
+971|{title} usgrüschtet
+972|Titel abgleit
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP-Boost ×2)
+975|Battle Pass: +{xp} XP (devo {bonus} dur Doppelti XP)
+976|Pass-Stufe {n} gschafft!
+977|Mission erledigt: {mission} (+{xp} XP)
+978|Erledigt
+979|Tusche
+980|Täglich
+981|Wöchentlich
+982|Neui Missione gits i
+983|Wuchemissione laufed unabhängig vo de Tagesmissione.
+984|Du hesch hüt scho tuschet.
+985|Pro Tag chasch ei offeni Mission tusche.
+986|Mission tusche
+987|«{mission}» gäge e neui Tagesmission tusche? De Fortschritt vo dere Mission isch denn weg. Pro Tag chasch nur eimol tusche.
+988|Die Mission gits nümm
+989|Fahr {count} km
+990|Überhol {count}× knapp
+991|Überhol {count}× knapp i einere Rundi
+992|Schaff {count}× «Hoorscharf»
+993|Schaff {count}× «Hoorscharf» i einere Rundi
+994|Häng d Polizei {count}× ab
+995|Häng d Polizei {count}× i einere Rundi ab
+996|Fahr e Rundi mit meh als {count} km
+997|{count, plural, one {Fahr # Rundi mit meh als {min} km} other {Fahr # Rundene mit meh als {min} km}}
+998|Chum uf Multiplikator ×{count}
+999|{count, plural, one {# Rundi mit Multiplikator ×{min}} other {# Rundene mit Multiplikator ×{min}}}
+1000|Chum i {count, plural, one {# Rundi} other {# Rundene}} uf Multiplikator ×{min}
+1001|Zünd {count}× Nitro
+1002|Fahr {count} km am Stück ohni Crash
+1003|Fahr a {count, plural, one {# Usfahrt} other {# Usfahrte}} verbii (ei Rundi)
+1004|Fahr i {count, plural, one {# Rundi} other {# Rundene}} a je {min, plural, one {# Usfahrt} other {# Usfahrte}} verbii
+1005|Schaff {count, plural, one {# Event} other {# Events}}
+1006|Mach {count}× e Rettigsgass
+1007|Fahr dur {count, plural, one {# Tunnel} other {# Tunnel}}
+1008|Chum uf {count} km/h
+1009|{count, plural, one {# Rundi} other {# Rundene}} mit meh als {min} km/h
+1010|Chum i {count, plural, one {# Rundi} other {# Rundene}} uf {min} km/h
+1011|{count, plural, one {# Punkt} other {# Pünkt}} i einere Rundi
+1012|Sammle {count, plural, one {# Punkt} other {# Pünkt}}
+1013|{count}× Windschatte
+1014|Wiich {count, plural, one {# Drängler} other {# Drängler}} us
+1015|Fahr {count} km im Geischterfahrer-Modus
+1016|Spiel {count, plural, one {# 1v1-Match} other {# 1v1-Matches}}
+1017|Gwünn {count, plural, one {# 1v1-Match} other {# 1v1-Matches}}
+1018|{count}× «Rechts überholt»
+1019|Chum heil dur {count, plural, one {# Baustell} other {# Baustelle}}
+1020|Loh dich {count}× blitze
+1021|Sammle {count, plural, one {# Münze} other {# Münze}}
+1022|Sammle {count, plural, one {# Münze} other {# Münze}} bim Fahre
+1023|Fahr a {count, plural, one {# Tag} other {# verschiedene Täg}}
+1024|Erledig {count, plural, one {# Tagesmission} other {# Tagesmissione}}
+1025|Chum {count}× dur es Unwätter
+1026|Fahr a {count, plural, one {# Schwärtransport} other {# Schwärtransport}} verbii
+1027|Fahr {count, plural, one {# Rundi} other {# Rundene}}
+1028|{a} {b}
+1029|{info} Chunt mit emene Update.
+1030|{info}. Aktiviere chasch de Boost im Pass under «{tab}».
+1031|{info}. Fahrte mit Boost zähled ned für d Ranglischte. Aktiviere chasch de Boost im Pass under «{tab}».
+1032|{count, plural, one {# Münze sofort ufs Konto.} other {# Münze sofort ufs Konto.}}
+1033|S Auto chunt direkt i dini Garage, samt Tuning und Optik.
+1034|Stoht uf dinere Fahrercharte under dim Name. Uswähle chasch en im Pass under «{tab}».
+1035|Hindergrund vo dinere Fahrercharte und vo dim Iitrag i de Ranglischte.
+1036|Rahme um dis Profilbild – im Profil und i de Ranglischte.
+1037|Rahme für dis Nummereschild, für alli dini Autos. Uswähle chasch en im Profil under «Nummereschild-Rahme».
+1038|Neue Underbode-Modus. Tuning → Optik → Extras → Underbode (bruucht s Underbodeliecht am Auto).
+1039|Farbige Pneurauch bi Doppel- und Slalom-Manöver und wenn du d Kontrolle verlürsch. Tuning → Optik → Extras → Rauch.

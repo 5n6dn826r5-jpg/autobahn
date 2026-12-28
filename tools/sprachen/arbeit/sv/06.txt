@@ -1,0 +1,259 @@
+1301|{goal}× Kontrollen återtagen
+1302|{n} / {goal} × Combomästare
+1303|{goal}× Combomästare
+1304|Tacho-Tim
+1305|Tim Limegrön
+1306|Nybörjare som ofta gör misstag – bra att börja med.
+1307|Tacho-tämjare
+1308|Så det är du som är ny här? Vi ses.
+1309|Hoppas du har gott om tid!
+1310|Hehe, förbi!
+1311|Oj, det var nära!
+1312|Vänta på mig!
+1313|Ser du mina baklyktor?
+1314|Okej … du är bra.
+1315|Kanske nästa gång, nybörjare.
+1316|Familjebussen
+1317|Familjebabyblå
+1318|Skojfrisk rival, förvånansvärt snabb, tar gärna vägrenen.
+1319|Familjens skräck
+1320|Mamma sa att jag får köra fort i dag!
+1321|Spänn fast er, ungar!
+1322|Ur vägen, här kommer familjen!
+1323|Hoppsan! Barnen sover!
+1324|Vi tog en paus, okej?
+1325|Den som bromsar förlorar!
+1326|Okej … du är bra. Barnen är imponerade.
+1327|Frånåkt av en familjebil. Aj.
+1328|Retro-Ralle
+1329|Ralles retroorange
+1330|Kör ständigt slalom och blockerar filer på vägen.
+1331|Ralleröjare
+1332|Allt var bättre förr – även bilarna.
+1333|Old school, baby!
+1334|Retro slår modernt!
+1335|Hoppsan, snyggt slingrat!
+1336|Min förgasare behöver en stund …
+1337|Vänster, höger, vänster – kan du det?
+1338|Okej … du är bra. Nästan som på 80-talet.
+1339|Klassiker vinner, så är det bara.
+1340|Vägbuffeln
+1341|Vägbuffel mattsvart
+1342|Klistrar sig fast vid din stötfångare, stressar och knuffar dig mot trafiken.
+1343|Vägbuffelns skräck
+1344|Vänsterfilen är min fil.
+1345|Flytta på dig, annars gör jag det!
+1346|Det är fritt till höger, snigel!
+1347|Undan!
+1348|Jag flåsar dig i nacken …
+1349|Vill du ha lite helljus?
+1350|Okej … du är bra. Respekt.
+1351|Jag sa ju: ur vägen!
+1352|Nattfalken
+1353|Nattfalken violett
+1354|Race på natten. Rivalen är lite snabbare – bara med slipstream kör du ikapp.
+1355|Falkjägare
+1356|Natten är min.
+1357|Håll dig i mina baklyktor.
+1358|För långsam för natten.
+1359|Nära. Men elegant.
+1360|Utnyttja min slipstream medan du kan.
+1361|I mörkret syns du inte ens.
+1362|Okej … du är bra. Nu är natten din.
+1363|I mörkret är du förlorad.
+1364|Tvillingarna
+1365|Tvilling turkos
+1366|Tvilling magenta
+1367|Två motståndare samtidigt: du måste gå i mål före båda. En blockerar, en drar ifrån.
+1368|Tvillingknäckare
+1369|Vi är två. Det är inte du.
+1370|Dubbelt är bättre!
+1371|En av oss ligger alltid först.
+1372|Oj – se upp, brorsan!
+1373|Brorsan fixar det.
+1374|Kör om då … om du kan.
+1375|Okej … du är bra. Till och med mot oss båda.
+1376|Två mot en – så klart.
+1377|Outlaw
+1378|Outlaw blodröd
+1379|Brutal acceleration, svagare i hög fart. Polisen jagar er båda.
+1380|Lagens väktare
+1381|Regler? Aldrig hört talas om.
+1382|Hör du sirenerna? De är för oss.
+1383|V8:an säger hej då!
+1384|Ha! Nästan!
+1385|Jag tappar orken i toppfart …
+1386|Snuten tar dig först!
+1387|Okej … du är bra. För att vara laglydig.
+1388|Outlaws vinner alltid.
+1389|Professorn
+1390|Professorn silver
+1391|Kör perfekta linjer utan misstag. Slås bara med bra nitrotajming (du får 3 nitro för racet).
+1392|Professorbesegrare
+1393|Intressant. Låt oss räkna på det.
+1394|Ideallinjen ljuger aldrig.
+1395|Fysiken är på min sida.
+1396|Precis som alltid.
+1397|En liten avvikelse. Korrigeras.
+1398|Din linje är … ineffektiv.
+1399|Okej … du är bra. Det hade jag inte räknat med.
+1400|Som förutsagt.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Mitt i racet kommer dessutom oväder och en tunnel.
+1404|Djävulsutdrivare
+1405|Välkommen till helvetet.
+1406|Snart blir det obehagligt.
+1407|Brinn!
+1408|Hett, va?
+1409|Stormen är på min sida.
+1410|Känner du hettan?
+1411|Okej … du är bra. Djävulskt bra.
+1412|Dra åt helvete.
+1413|OVERDOSE Black
+1414|Race i 3 faser: tät trafik → polis → oväder. Du får 3 nitro för racet.
+1415|OVERDOSE-besegrare
+1416|Du har ingen aning om vad du ger dig in på.
+1417|För långsamt.
+1418|Det ändrar ingenting.
+1419|Du är bara en skugga.
+1420|Okej … du är bra. Nu är du Overdose.
+1421|Kom tillbaka när du är redo.
+1422|km/h
+1423|Slipstream
+1424|redo
+1425|sväng ut
+1426|Provkörning: {car} – en körning
+1427|Bil
+1428|Present i inkorgen
+1429|Nära ögat
+1430|Ingen nitro
+1431|Nitron är slut
+1432|Ingen nitro – köp i butiken
+1433|Polis!
+1434|Förstärkning!
+1435|Polisen kraschade!
+1436|Polisen ger upp
+1437|Du kom undan!
+1438|Polis av
+1439|Fartkamera · {speed}
+1440|Andra chansen!
+1441|Kör vidare!
+1442|{sec, plural, one {{n} sekund} other {{n} sekunder}}
+1443|+{count, plural, one {# poäng} other {# poäng}}
+1444|+{count, plural, one {# mynt} other {# mynt}}
+1445|Extraliv upplockat
+1446|Superboost
+1447|Dubbel XP
+1448|+1 diamant
+1449|Lånebilen görs i ordning …
+1450|Mål!
+1451|Tiden är ute
+1452|Spöke: {name}
+1453|Spöke: din bästa tid
+1454|Vän
+1455|Den sparade körningen är skadad.
+1456|Spöket laddades inte: {reason} Kör utan spöke.
+1457|Spöket delas inte längre.
+1458|Spöket har raderats.
+1459|Onlineprofilen är inte inloggad.
+1460|Servern svarade inte i tid.
+1461|Ingen onlineprofil.
+1462|Servern avvisade begäran.
+1463|Det finns ingen inspelning.
+1464|Inspelningen är skadad.
+1465|Spöken är inte aktiverade på servern än.
+1466|Du kan inte pausa i 1v1
+1467|Att avsluta är att ge upp: du förlorar racet.
+1468|Att avsluta är att ge upp: ingen tid räknas.
+1469|Inget räknas i handledningen. Du kan fortsätta senare.
+1470|Bana
+1471|Läge
+1472|Distans
+1473|Fart
+1474|Tid
+1475|Poäng
+1476|Rivaler
+1477|1v1
+1478|Du åkte fast!
+1479|Stoppad!
+1480|Du gav upp
+1481|Körningen är slut
+1482|Du vann ronden
+1483|{points, plural, one {# poäng} other {# poäng}} · {distance}
+1484|Av
+1485|Vitsilver
+1486|Lila
+1487|Röd
+1489|Flammor
+1490|Baktändningar
+1491|Köslut
+1492|Vägarbete
+1493|Tappad last
+1494|Tunnel
+1495|Räddningsgata
+1496|Specialtransport
+1497|Oväder
+1498|Sportbilskonvoj
+1499|Mikrosömn
+1500|Nytt event upplåst: {event}
+1501|KÖ FRAMFÖR
+1502|Varningsblinkers framför
+1503|Vägarbete framför
+1504|TAPPAD LAST
+1505|I vänster fil
+1506|I mittfilen
+1507|I höger fil
+1508|Sirener! Bilda räddningsgata
+1509|RÄDDNINGSGATA
+1510|Lämna plats – byt fil
+1511|Räddningsgata bildad!
+1512|SPECIALTRANSPORT
+1513|Extra bred – kör om till vänster
+1514|Sportbilskonvoj!
+1515|OVÄDERSVARNING
+1516|Skyfall – dålig sikt
+1517|Vaken!
+1518|Öppna ögonen!
+1519|Tryck för att hålla dig vaken
+1520|Boostad körning – räknas inte för topplistan
+1521|1v1-rond – räknas inte för topplistan
+1522|Den här körningen räknas inte för topplistan.
+1523|Bara körningen fram till hit räknas för topplistan.
+1524|Myntboost: +{count, plural, one {# mynt} other {# mynt}}
+1525|Specialuppgift {car} – upplåst
+1526|Specialuppgift {car} – klar (bilen kommer snart)
+1527|Specialuppgift · {task}
+1528|Mästarskap {car} · Nivå {level}
+1529|Titeln ”{title}”
+1530|{name} {tier}
+1531|Prestation · {goal}
+1532|Butik
+1533|Battle Pass
+1534|Diamanter: öppna butiken
+1535|{count, plural, one {#{open} diamant{close}} other {#{open} diamanter{close}}}
+1536|Diamanter kräver ett spelkonto
+1537|Logga in för att köpa eller använda dem.
+1538|Logga in
+1539|Logga in så att diamanterna hör till ditt spelkonto.
+1540|Butiken går inte att nå
+1541|Laddar saldo …
+1542|Betalningen kontrolleras ({count}). Diamanterna visas efter bekräftelsen.
+1543|Logga in med ditt spelkonto.
+1544|Ingen anslutning till butiken. Inget har dragits eller satts in.
+1545|Svaret från butiken saknas. Vi kontrollerar om köpet gick igenom. Du debiteras aldrig två gånger.
+1546|Butiken är inte aktiverad på servern än.
+1547|Du saknar {count, plural, one {# diamant} other {# diamanter}}.
+1548|Priset eller erbjudandet har ändrats. Inget har dragits – kontrollera igen.
+1549|Säsongen har bytts eller är slut. Inget har dragits.
+1550|Du har redan nått den sista nivån.
+1551|Så många nivåer finns inte kvar. Inget har dragits.
+1552|Dina framsteg i passet är inte synkroniserade än. Inget har dragits. Vänta lite och försök igen.
+1553|Köpet avbröts. Inget har dragits.
+1554|Betalningen kontrolleras fortfarande. Du får diamanterna så snart den är bekräftad.
+1555|Köp är inte tillgängliga än.
+1556|Köp fungerar bara i appen från App Store eller Google Play.
+1557|Köp är inte möjliga här.
+1558|Appbutiken slutförde inte köpet.
+1559|Du har redan Premiumpasset.
+1560|Din förarprofil är inte inloggad online än. Inget har dragits. Starta om spelet med internet och försök igen.

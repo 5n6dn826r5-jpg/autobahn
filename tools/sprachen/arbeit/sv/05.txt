@@ -1,0 +1,260 @@
+1041|Eldflammor ur avgasrören när nitron tänds och när den tar slut. Tuning → Utseende → Extra → Avgas.
+1042|Tre smällar med flammor och gnistor när nitron tar slut. Tuning → Utseende → Extra → Avgas.
+1043|Ny tuta till tutknappen under körning. Tuning → Utseende → Extra → Tuta.
+1044|Passlack till alla dina bilar, gratis. Tuning → Utseende → Lack → Passlacker.
+1045|Förhandsvisning av regskylt
+1046|Bak
+1047|Fram
+1048|Slumpa
+1049|Återställ
+1050|Använd
+1051|Typsnitt: GL-Nummernschild (fritt), D-DIN (OFL) · Flaggor: flag-icons (MIT) · Kantonsvapen: ch-canton-symbols (CC BY-SA 4.0) · Tyska ortskoder: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Namn eller kod
+1054|Sök stad eller kod
+1055|Välj land
+1056|Namn, ISO eller kod (t.ex. FL)
+1057|Kod {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · regskyltar från {country}
+1060|{codes} · inga regskyltar för bilar
+1061|{codes} · på gång
+1062|{codes} · som {country}
+1063|Favorit: {country}
+1064|Favoriter
+1065|Senast använda
+1066|{count, plural, one {# träff} other {# träffar}}
+1067|Alla länder A–Ö
+1068|Alla
+1069|Europa
+1070|Asien
+1071|Afrika
+1072|Nordamerika
+1073|Sydamerika
+1074|Oceanien
+1075|Albanien
+1076|Österrike
+1077|Bosnien och Hercegovina
+1078|Belgien
+1079|Schweiz
+1080|Tjeckien
+1081|Tyskland
+1082|Spanien
+1083|Frankrike
+1084|Storbritannien
+1085|Grekland
+1086|Kroatien
+1087|Italien
+1088|Liechtenstein
+1089|Nordmakedonien
+1090|Nederländerna
+1091|Polen
+1092|Serbien
+1093|Turkiet
+1094|Kosovo
+1095|Regskylt
+1096|Distrikt
+1097|Typ
+1098|Siffror och bokstäver
+1099|Kanton
+1100|Nummer
+1101|Kraj
+1102|Första siffran
+1103|Övriga tecken
+1104|Ortskod
+1105|Bokstäver
+1106|Siffror
+1107|Matrícula
+1108|Département
+1109|Områdeskod
+1110|Åldersbeteckning
+1111|Slumpbokstäver
+1112|Stad
+1113|Siffror och bokstäver
+1114|Prefix
+1115|Region
+1116|Kenteken
+1117|Distrikt
+1118|Serie
+1119|Ort
+1120|Provins
+1121|Bokstäver och siffror
+1122|Vanlig skylt
+1123|Personlig skylt
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Genève
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Luzern
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|Sankt Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zürich
+1150|{code} distrikt {name}
+1151|{code} Warszawa ({name})
+1152|Warszawa väst
+1153|Łódź öst
+1154|{name} (stad)
+1155|{name} (distrikt)
+1156|Format bak
+1157|Format fram
+1158|Enradig {size}
+1159|Tvåradig {size}
+1160|Långt format {size}
+1161|Högt format {size}
+1162|Lång {size}
+1163|Rektangulär {size}
+1164|{size} med UK-fält
+1165|{size} tvåradig
+1166|Det här landet eller den här delstaten har ingen regskylt fram.
+1167|Ingen regskylt fram
+1168|Ingen regskylt
+1169|Är din regskylt
+1170|Redan upptagen
+1171|Offline: om regskylten är ledig kontrolleras när du sparar.
+1172|Någon har redan den här regskylten.
+1173|Regskylten är ledig.
+1174|Regskylten kan inte laddas just nu. Kontrollera din anslutning.
+1175|Högst {max, plural, one {# tecken} other {# tecken}}, just nu är det {n}.
+1176|Teckenkombinationen är inte tillåten.
+1177|{field}: finns inte.
+1178|{field}: välj i listan.
+1179|{field}: fyll i fältet.
+1180|{field}: tillåtna format är {list}.
+1181|{field}: kombinationen delas inte ut.
+1182|{field}: delas inte ut.
+1183|{field}: exakt {count, plural, one {# siffra} other {# siffror}}.
+1184|{field}: exakt {count, plural, one {# tecken} other {# tecken}}.
+1185|{field}: {min} till {max, plural, one {# siffra} other {# siffror}}.
+1186|{field}: {min} till {max, plural, one {# tecken} other {# tecken}}.
+1187|{field}: bara siffror.
+1188|{field}: ingen 0 i början.
+1189|{field}: från {value}.
+1190|{field}: högst {value}.
+1191|{field}: ”{char}” är inte tillåtet.
+1192|Delstatshuvudstad: 4 till 6 tecken.
+1193|Distrikt: 3 till 5 tecken.
+1194|Personlig skylt: först bokstäver, sedan siffror (t.ex. ABC 1).
+1195|Vanlig skylt: först siffror (utan 0 i början), sedan bokstäver (t.ex. 123 AB).
+1196|Åldersbeteckning: 02–26 eller 51–76.
+1197|Två bokstäver, tre siffror, två bokstäver, t.ex. AB 123 CD (utan O, Q, V, W, X, Y; inte med Z först).
+1198|Format A12-B-345 med bokstäverna A, E, O, J, K, M, T.
+1199|Format 1-ABC-123: siffra 1–9, tre bokstäver, tre siffror.
+1200|Efter kraj-bokstaven: en siffra, sedan fyra siffror (t.ex. 1A2 3456).
+1201|Fyra siffror och tre konsonanter, t.ex. 1234 BCD (inga vokaler, inget Q, inget Ñ).
+1202|Format AA-123-AA (utan I, O, U; inte SS, inte WW i början).
+1203|Tre bokstäver (A B E Z H I K M N O P T Y X), bindestreck, fyra siffror.
+1204|Tre eller fyra siffror, bindestreck, en eller två bokstäver, t.ex. 123-AB.
+1205|Två bokstäver, tre siffror, två bokstäver, t.ex. GH 123AB (utan I, O, Q, U).
+1206|Fyra siffror och två bokstäver, t.ex. 1234 AB (utan Q, W, X, Y).
+1207|Kenteken: serienummer enligt RDW-mönster, t.ex. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Serien passar inte distriktskoden (2 bokstäver: 12345, 1234A, 123AC; 3 bokstäver: A123, 12AC).
+1209|Tre eller fyra siffror, bindestreck, två bokstäver, t.ex. 123-AB.
+1210|Efter provinsen: 1 bokstav + 4–5 siffror, 2 bokstäver + 3–4 siffror eller 3 bokstäver + 2–3 siffror.
+1211|Tre siffror (101–999) och två bokstäver A–Q, t.ex. 234-AB.
+1212|520 × 112 enligt DPSHTRR. Ingen regionkod. Bokstäver utan O, Q, V, X, Y, W; Z i början bara för statliga fordon.
+1213|520 × 120 eller 300 × 200, teckenhöjd 67 mm, röd-vit-röda kantränder (randhöjden 8 mm är uppskattad). Delstatsvapnet är kraftigt förenklat, med delstatens namn. Typsnitt: D-DIN som närmevärde. Myndighetskoder (BH, BP, FV, JW, delstatsregeringar) kan inte väljas. Koden B = Bregenz (källan anger B även för Burgenlands delstatsregering).
+1214|520 × 110, utan landsfält, utan koppling till ort. Bara bokstäver som ser likadana ut i latinsk och kyrillisk skrift: A E O J K M T.
+1215|520 × 110, text och kant rubinröda (RAL 3003). Format siffra-tre bokstäver-tre siffror.
+1216|Mått fram 300 × 80, bak 500 × 110 eller 300 × 160 (Wikipedia/VTS). Typsnitt: D-DIN som närmevärde till den schweiziska skyltskriften. Högst 6 siffror; maxvärden per kanton är inte belagda var för sig. Kant och teckenhöjder är härledda från referensbilder.
+1217|520 × 110. Andra tecknet = kraj-bokstav, sedan siffra eller bokstav, mellanslag, fyra siffror.
+1218|FE-Mittelschrift (GL-Nummernschild, fritt), vid för lång kombination Engschrift enligt FZV. Märkena är förenklat ritade. Eurofält 44 mm över innerhöjden (källan anger 45 × 88 mm, återgivet efter referensfoton).
+1219|500 × 110, rikstäckande nummer: fyra siffror och tre konsonanter (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, rikstäckande nummer (inte bundet till orten). Höger fält: departementsnumret kan väljas fritt. Bokstäver utan I, O, U; SS och WW delas inte ut.
+1221|Vit fram, gul bak, teckenhöjd 79 mm, gruppavstånd 33 mm. Det föreskrivna typsnittet (Charles Wright 2001) är inte fritt: D-DIN Bold som närmevärde. Områdeskod: första bokstaven efter DVLA-område (utan I, Q, Z), den andra utan I, Q, Z (alla kombinationer delas inte ut i verkligheten). Nordirlands format återstår.
+1222|520 × 110. Bara Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (ser likadana ut som A B E Z H I K M N O P T Y X).
+1223|520 × 110. Kroatiens vapen mellan stadskoden och siffrorna. Q, W, X, Y används inte.
+1224|Bak 520 × 110, fram 360 × 110. Höger fält (år/provins) är frivilligt. Bokstäver utan I, O, Q, U.
+1225|Vit text på svart, hörnradie 1 cm, litet statsvapen (delat i guld/rött, svart kontur) mellan FL och numret. Typsnitt som i Schweiz: D-DIN som närmevärde. Upp till 5 siffror.
+1226|520 × 110, ramlinje med hörnradie 12. Rött fält: regionkod och de två sista bokstäverna i kyrillisk skrift. Bokstäver utan Q, W, X, Y.
+1227|Kenteken-typsnittet är inte fritt: D-DIN Bold som närmevärde. Radindelningen på skylten 340 × 210 är inte belagd (antagande: grupp 1–2 överst, grupp 3 nederst).
+1228|520 × 110. Distriktskoder med två bokstäver: 5 siffror, 4 siffror + bokstav eller 3 siffror + 2 bokstäver; med tre bokstäver: bokstav + 3 siffror eller 2 siffror + 2 bokstäver. Inget Q; B, D, I, O, Z förekommer inte i serien.
+1229|520 × 110 (infobox; i texten 520,5 × 112,9). Mellan ortskoden och siffrorna det serbiska korset i en sköld, under det ortskoden i kyrillisk skrift. Sedan 2017 inga Ć Č Š Ž Đ W Y i serien.
+1230|520 × 110, blå TR-remsa utan EU-stjärnor. Typsnittet är inte angivet: D-DIN Bold som närmevärde. Bokstäver utan Ç Ğ İ Ö Ş Ü Q W X; efter provinskoden högst 6 tecken.
+1231|520 × 110, vit reflekterande, svart ram 4 mm, svart text. Regionkod, vapen, tre siffror (från 101), bindestreck, två bokstäver A–Q.
+1232|Rivaler
+1233|Samla rykte i vanliga körningar och klara nästa rivals uppgift – då blir du utmanad. I racet kör du en lånebil i originalskick.
+1234|Plats {place}
+1235|”{text}”
+1236|Din lånebil
+1237|BESEGRAD
+1238|Ditt rykte
+1239|nästa nivå {n}
+1240|{count, plural, one {{n} mynt} other {{n} mynt}}
+1241|{n} pass-XP
+1242|{n} rykte
+1243|Titeln ”{title}”
+1244|Lack + dekal
+1245|Revansch
+1246|Revansch · belöning väntar
+1247|Utmana
+1248|Sträcka
+1249|Fortfarande låst – klara båda:
+1250|Rykte {n} / {goal}
+1251|Börja köra – din rival dyker upp i nästa körning.
+1252|Utmaning · Plats {place}
+1253|Revansch · Plats {place}
+1254|Du vann racet · Plats {place}
+1255|Du förlorade racet · Plats {place}
+1256|Krasch – racet förlorat · Plats {place}
+1257|Stoppad – racet förlorat · Plats {place}
+1258|VS
+1259|Din lånebil: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} hk · 0–100 på {time} s · {speed} km/h · original, utan tuning
+1261|Sträcka: <b>{distance}</b>
+1262|Sträcka: <b>{distance}</b> · lite tuffare än första gången
+1263|Nu kör vi
+1264|Laddar lånebil …
+1265|Du vann revanschen – veckans belöning har du redan.
+1266|Lacken ”{paint}” till din {car}
+1267|Nytt: titeln ”{title}” · {paints} · dekalen ”{sticker}”
+1268|Nytt: titeln ”{title}” · {paints} · dekalen ”{sticker}” · <b>{special}</b> i ditt garage
+1269|Nästa rival · Plats {place}
+1270|{ruf} rykte + {task}
+1271|Du har besegrat alla 10 rivaler. Nu är du nummer 1.
+1272|Bara {n} s!
+1273|Kör igen
+1274|Rykte: +{n} (totalt {total})
+1275|Rival {name}: {task}
+1276|En rival väntar på dig – börja köra!
+1277|{name} kraschade!
+1278|Polisen jagar er båda!
+1279|Fas 1: Tät trafik
+1280|Fas 2: Polis
+1281|Fas 3: Oväder
+1282|RIVAL UPPTÄCKT
+1283|SEGER
+1284|{n} / {goal, plural, one {# avslutad körning i Klassiskt} other {# avslutade körningar i Klassiskt}}
+1285|{goal, plural, one {Avsluta # körning i Klassiskt} other {Avsluta # körningar i Klassiskt}}
+1286|{n} / {goal} km på vägrenen
+1287|Kör {goal} km på vägrenen
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Undvek vägbuffel
+1291|{goal}× Undvek vägbuffel
+1292|{n} / {goal} × Slipstream
+1293|{goal}× Slipstream
+1294|{n} / {goal} × Dubbelt filbyte
+1295|{goal}× Dubbelt filbyte
+1296|{n} / {goal} × Skakade av polisen
+1297|{goal}× Skakade av polisen
+1298|{n} / {goal} × Hårfint
+1299|{goal}× Hårfint
+1300|{n} / {goal} × Kontrollen återtagen

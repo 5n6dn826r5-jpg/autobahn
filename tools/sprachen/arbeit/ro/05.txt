@@ -1,0 +1,260 @@
+1041|Jet de foc din țevi la pornirea și la terminarea nitroului. Tuning → Aspect → Extra → Evacuare.
+1042|Trei pocnituri cu flăcări și scântei când se termină nitroul. Tuning → Aspect → Extra → Evacuare.
+1043|Claxon nou pentru butonul de claxon din timpul cursei. Tuning → Aspect → Extra → Claxon.
+1044|Vopsea din pass pentru toate mașinile tale, gratuit. Tuning → Aspect → Vopsea → Vopsele din pass.
+1045|Previzualizare număr de înmatriculare
+1046|Spate
+1047|Față
+1048|Aleatoriu
+1049|Resetează
+1050|Aplică
+1051|Fonturi: GL-Nummernschild (liber), D-DIN (OFL) · Steaguri: flag-icons (MIT) · Steme cantonale: ch-canton-symbols (CC BY-SA 4.0) · Coduri DE: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Nume sau cod
+1054|Caută oraș sau cod
+1055|Alege țara
+1056|Nume, ISO sau cod (de ex. FL)
+1057|Cod {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · numere din {country}
+1060|{codes} · fără numere auto
+1061|{codes} · în lucru
+1062|{codes} · ca {country}
+1063|Favorit: {country}
+1064|Favorite
+1065|Folosite recent
+1066|{count, plural, one {# rezultat} few {# rezultate} other {# de rezultate}}
+1067|Toate țările A–Z
+1068|Toate
+1069|Europa
+1070|Asia
+1071|Africa
+1072|America de Nord
+1073|America de Sud
+1074|Oceania
+1075|Albania
+1076|Austria
+1077|Bosnia și Herțegovina
+1078|Belgia
+1079|Elveția
+1080|Republica Cehă
+1081|Germania
+1082|Spania
+1083|Franța
+1084|Regatul Unit
+1085|Grecia
+1086|Croația
+1087|Italia
+1088|Liechtenstein
+1089|Macedonia de Nord
+1090|Țările de Jos
+1091|Polonia
+1092|Serbia
+1093|Turcia
+1094|Kosovo
+1095|Număr de înmatriculare
+1096|District
+1097|Tip
+1098|Cifre și litere
+1099|Canton
+1100|Număr
+1101|Kraj
+1102|Prima cifră
+1103|Restul caracterelor
+1104|Cod de localitate
+1105|Litere
+1106|Cifre
+1107|Matrícula
+1108|Département
+1109|Cod de zonă
+1110|Cod de vechime
+1111|Litere aleatorii
+1112|Oraș
+1113|Cifre și litere
+1114|Prefix
+1115|Regiune
+1116|Kenteken
+1117|Powiat
+1118|Serie
+1119|Localitate
+1120|Provincie
+1121|Litere și cifre
+1122|Număr standard
+1123|Număr personalizat
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Berna
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Fribourg
+1131|Geneva
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Lucerna
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zürich
+1150|{code} powiat {name}
+1151|{code} Varșovia ({name})
+1152|Varșovia Vest
+1153|Łódź Est
+1154|{name} (oraș)
+1155|{name} (district)
+1156|Format spate
+1157|Format față
+1158|Pe un rând {size}
+1159|Pe două rânduri {size}
+1160|Format lung {size}
+1161|Format înalt {size}
+1162|Lung {size}
+1163|Dreptunghiular {size}
+1164|{size} cu bandă UK
+1165|{size} pe două rânduri
+1166|În această țară sau în acest stat nu există număr de înmatriculare în față.
+1167|Fără număr în față
+1168|Fără număr de înmatriculare
+1169|Este numărul tău
+1170|Deja ocupat
+1171|Offline: dacă numărul este liber se verifică la salvare.
+1172|Cineva are deja acest număr de înmatriculare.
+1173|Acest număr de înmatriculare este disponibil.
+1174|Numărul de înmatriculare nu poate fi încărcat momentan. Verifică-ți conexiunea.
+1175|Maximum {max, plural, one {# caracter} few {# caractere} other {# de caractere}}, acum sunt {n}.
+1176|Această combinație de caractere nu este permisă.
+1177|{field}: nu există.
+1178|{field}: alege o opțiune.
+1179|{field}: completează câmpul.
+1180|{field}: sunt permise {list}.
+1181|{field}: această combinație nu se atribuie.
+1182|{field}: nu se atribuie.
+1183|{field}: exact {count, plural, one {# cifră} few {# cifre} other {# de cifre}}.
+1184|{field}: exact {count, plural, one {# caracter} few {# caractere} other {# de caractere}}.
+1185|{field}: de la {min} la {max, plural, one {# cifră} few {# cifre} other {# de cifre}}.
+1186|{field}: de la {min} la {max, plural, one {# caracter} few {# caractere} other {# de caractere}}.
+1187|{field}: doar cifre.
+1188|{field}: fără 0 la început.
+1189|{field}: de la {value} în sus.
+1190|{field}: cel mult {value}.
+1191|{field}: „{char}” nu este permis.
+1192|Capitală de land: între 4 și 6 caractere.
+1193|District: între 3 și 5 caractere.
+1194|Număr personalizat: întâi litere, apoi cifre (de ex. ABC 1).
+1195|Număr standard: întâi cifre (fără 0 la început), apoi litere (de ex. 123 AB).
+1196|Cod de vechime: 02–26 sau 51–76.
+1197|Două litere, trei cifre, două litere, de ex. AB 123 CD (fără O, Q, V, W, X, Y; nu începe cu Z).
+1198|Format A12-B-345 cu literele A, E, O, J, K, M, T.
+1199|Format 1-ABC-123: cifră 1–9, trei litere, trei cifre.
+1200|După litera kraj: o cifră, apoi patru cifre (de ex. 1A2 3456).
+1201|Patru cifre și trei consoane, de ex. 1234 BCD (fără vocale, fără Q, fără Ñ).
+1202|Format AA-123-AA (fără I, O, U; fără SS, fără WW la început).
+1203|Trei litere (A B E Z H I K M N O P T Y X), cratimă, patru cifre.
+1204|Trei sau patru cifre, cratimă, una sau două litere, de ex. 123-AB.
+1205|Două litere, trei cifre, două litere, de ex. GH 123AB (fără I, O, Q, U).
+1206|Patru cifre și două litere, de ex. 1234 AB (fără Q, W, X, Y).
+1207|Kenteken: număr de serie după modelul RDW, de ex. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Seria nu se potrivește cu codul powiatului (2 litere: 12345, 1234A, 123AC; 3 litere: A123, 12AC).
+1209|Trei sau patru cifre, cratimă, două litere, de ex. 123-AB.
+1210|După provincie: 1 literă + 4–5 cifre, 2 litere + 3–4 cifre sau 3 litere + 2–3 cifre.
+1211|Trei cifre (101–999) și două litere A–Q, de ex. 234-AB.
+1212|520 × 112 conform DPSHTRR. Fără cod regional. Litere fără O, Q, V, X, Y, W; Z la început doar pentru vehicule de stat.
+1213|520 × 120, respectiv 300 × 200, înălțimea caracterelor 67 mm, dungi laterale roșu-alb-roșu (înălțimea dungilor de 8 mm este estimată). Stema landului, mult simplificată, cu numele landului. Font: D-DIN ca aproximare. Codurile autorităților (BH, BP, FV, JW, guvernele landurilor) nu pot fi alese. Codul B = Bregenz (sursa indică B și pentru guvernul landului Burgenland).
+1214|520 × 110, fără bandă de țară, fără legătură cu localitatea. Doar litere care arată la fel în alfabetul latin și în cel chirilic: A E O J K M T.
+1215|520 × 110, caractere și margine roșu-rubiniu (RAL 3003). Format: cifră-trei litere-trei cifre.
+1216|Dimensiuni: față 300 × 80, spate 500 × 110 sau 300 × 160 (Wikipedia/VTS). Font: D-DIN ca aproximare a fontului elvețian pentru plăcuțe. Maximum 6 cifre; valorile maxime pe cantoane nu sunt documentate individual. Marginea și înălțimea caracterelor sunt deduse din imagini de referință.
+1217|520 × 110. Al doilea caracter = litera kraj, apoi o cifră sau o literă, spațiu, patru cifre.
+1218|FE-Mittelschrift (GL-Nummernschild, liber), iar la combinații prea lungi Engschrift, ca în FZV. Autocolante oficiale desenate simplificat. Banda Euro de 44 mm pe înălțimea interioară (sursa indică 45 × 88 mm, reprezentare după fotografii de referință).
+1219|500 × 110, număr la nivel național: patru cifre și trei consoane (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, număr la nivel național (nelegat de localitate). Banda din dreapta: numărul departamentului poate fi ales liber. Litere fără I, O, U; SS și WW nu se atribuie.
+1221|Alb în față, galben în spate, înălțimea caracterelor 79 mm, distanța dintre grupuri 33 mm. Fontul obligatoriu (Charles Wright 2001) nu este liber: D-DIN Bold ca aproximare. Cod de zonă: prima literă după zonele DVLA (fără I, Q, Z), a doua fără I, Q, Z (nu orice combinație se atribuie în realitate). Formatul pentru Irlanda de Nord lipsește încă.
+1222|520 × 110. Doar Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (arată la fel ca A B E Z H I K M N O P T Y X).
+1223|520 × 110. Stema Croației între codul orașului și cifre. Q, W, X, Y nu se folosesc.
+1224|Spate 520 × 110, față 360 × 110. Banda din dreapta (an/provincie) este opțională. Litere fără I, O, Q, U.
+1225|Caractere albe pe negru, raza colțurilor 1 cm, stema mică a statului (împărțită auriu/roșu, cu contur negru) între FL și număr. Font ca în Elveția: D-DIN ca aproximare. Până la 5 cifre.
+1226|520 × 110, chenar cu raza colțurilor 12. Banda roșie: codul regional și ultimele două litere cu caractere chirilice. Litere fără Q, W, X, Y.
+1227|Fontul kenteken nu este liber: D-DIN Bold ca aproximare. Împărțirea pe rânduri la plăcuța de 340 × 210 nu este documentată (presupunere: grupurile 1–2 sus, grupul 3 jos).
+1228|520 × 110. Coduri de powiat cu două litere: 5 cifre, 4 cifre + literă sau 3 cifre + 2 litere; cu trei litere: literă + 3 cifre sau 2 cifre + 2 litere. Fără Q; B, D, I, O, Z nu apar în serie.
+1229|520 × 110 (infobox; în text 520,5 × 112,9). Între codul localității și cifre, crucea sârbească pe scut, iar dedesubt codul localității cu caractere chirilice. Din 2017, fără Ć Č Š Ž Đ W Y în serie.
+1230|520 × 110, bandă albastră TR fără stelele UE. Font nespecificat: D-DIN Bold ca aproximare. Litere fără Ç Ğ İ Ö Ş Ü Q W X; după codul provinciei maximum 6 caractere.
+1231|520 × 110, alb reflectorizant, chenar negru de 4 mm, caractere negre. Cod regional, stemă, trei cifre (de la 101), cratimă, două litere A–Q.
+1232|Rivali
+1233|Strânge reputație în curse normale și îndeplinește obiectivul următorului rival, apoi te va provoca. În cursa cu el conduci o mașină împrumutată, de serie.
+1234|Locul {place}
+1235|„{text}”
+1236|Mașina împrumutată
+1237|ÎNVINS
+1238|Reputația ta
+1239|următorul prag: {n}
+1240|{count, plural, one {{n} monedă} few {{n} monede} other {{n} de monede}}
+1241|{n} XP pass
+1242|{n} reputație
+1243|Titlul „{title}”
+1244|Vopsea + sticker
+1245|Revanșă
+1246|Revanșă · recompensă gata
+1247|Provoacă
+1248|Distanță
+1249|Încă blocat. Îndeplinește ambele:
+1250|Reputație {n} / {goal}
+1251|Pornește la drum: apare în următoarea ta cursă.
+1252|Provocare · Locul {place}
+1253|Revanșă · Locul {place}
+1254|Cursă câștigată · Rival locul {place}
+1255|Cursă pierdută · Rival locul {place}
+1256|Accident – cursă pierdută · Rival locul {place}
+1257|Oprit de poliție – cursă pierdută · Rival locul {place}
+1258|VS
+1259|Mașina împrumutată: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} CP · 0–100 în {time} s · {speed} km/h · de serie, fără tuning
+1261|Distanță: <b>{distance}</b>
+1262|Distanță: <b>{distance}</b> · puțin mai tare decât prima dată
+1263|Să mergem
+1264|Se încarcă mașina…
+1265|Revanșă câștigată. Ai deja recompensa săptămânii.
+1266|Vopseaua „{paint}” pentru {car}
+1267|Nou: titlul „{title}” · {paints} · stickerul „{sticker}”
+1268|Nou: titlul „{title}” · {paints} · stickerul „{sticker}” · <b>{special}</b> în garajul tău
+1269|Următorul rival · Locul {place}
+1270|{ruf} reputație + {task}
+1271|I-ai învins pe toți cei 10 rivali. Acum ești numărul 1.
+1272|Doar {n} s!
+1273|Încă o dată
+1274|Reputație: +{n} (total {total})
+1275|Rival {name}: {task}
+1276|Te așteaptă un rival. Pornește la drum!
+1277|{name}: accident!
+1278|Poliția vă urmărește pe amândoi!
+1279|Faza 1: Trafic intens
+1280|Faza 2: Poliție
+1281|Faza 3: Furtună
+1282|RIVAL DESCOPERIT
+1283|VICTORIE
+1284|{n} / {goal, plural, one {# cursă terminată în modul Clasic} few {# curse terminate în modul Clasic} other {# de curse terminate în modul Clasic}}
+1285|{goal, plural, one {# cursă terminată în modul Clasic} few {# curse terminate în modul Clasic} other {# de curse terminate în modul Clasic}}
+1286|{n} / {goal} km pe banda de urgență
+1287|{goal} km pe banda de urgență
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Șofer agresiv evitat
+1291|{goal}× Șofer agresiv evitat
+1292|{n} / {goal} × Siaj
+1293|{goal}× Siaj
+1294|{n} / {goal} × Schimb dublu de bandă
+1295|{goal}× Schimb dublu de bandă
+1296|{n} / {goal} × Ai scăpat de poliție
+1297|{goal}× Ai scăpat de poliție
+1298|{n} / {goal} × La milimetru
+1299|{goal}× La milimetru
+1300|{n} / {goal} × Control recăpătat

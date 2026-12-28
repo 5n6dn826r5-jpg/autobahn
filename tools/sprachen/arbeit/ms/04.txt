@@ -1,0 +1,260 @@
+781|Sila guna satu ruang sahaja antara perkataan.
+782|Huruf, nombor, ruang, _ . dan - dibenarkan.
+783|Sekurang-kurangnya 3 aksara.
+784|Paling banyak 16 aksara.
+785|Nama memerlukan sekurang-kurangnya satu huruf atau nombor.
+786|Nama ini tidak dibenarkan. Sila pilih nama lain.
+787|Nama ini dikhaskan untuk permainan.
+788|Sedang menyimpan…
+789|Harga telah berubah. Sila semak jumlah baharu.
+790|Anda memerlukan {count, plural, other {# syiling}} untuk pertukaran nombor plat ini.
+791|Ada harga baharu. Sila muat semula permainan.
+792|Tiada apa-apa ditolak.
+793|Gagal menyimpan. Tiada apa-apa ditolak.
+794|Dapatkan Highway Overdose
+795|Tambah permainan pada skrin utama anda, dan ia bermula seperti apl sebenar: skrin penuh, dengan bunyi dan juga tanpa internet.
+796|Versi {date} {time}
+797|Salin pautan
+798|Pautan disalin ✓
+799|Tetap main di sini dalam pelayar
+800|Highway Overdose dibuat untuk telefon. Buka pautan ini pada iPhone atau telefon Android anda dan tambah permainan pada skrin utama.
+801|Berjaya!
+802|Highway Overdose kini ada pada skrin utama anda. Buka dari situ untuk bermain.
+803|Ketik <b>•••</b> atau ikon <b>Kongsi</b> di bahagian bawah
+804|Pilih <b>Kongsi</b>, kemudian <b>Tambah ke Skrin Utama</b> (mungkin perlu tatal ke bawah)
+805|Ketik <b>Tambah</b> di bahagian atas sebelah kanan
+806|Mulakan <b>Highway Overdose</b> dari skrin utama
+807|<b>Pautan dibuka dalam WhatsApp, Instagram atau apl seumpamanya?</b> Pemasangan tidak boleh dibuat di situ. Salin pautan dan buka dalam <b>Safari</b>.
+808|Pasang apl
+809|Dalam Chrome, ketik <b>⋮</b> di bahagian atas sebelah kanan
+810|Pilih <b>Pasang apl</b> atau <b>Tambahkan pada skrin utama</b>
+811|Sahkan dengan <b>Pasang</b>
+812|Mulakan <b>Highway Overdose</b> dari skrin utama
+813|Anda berada dalam apl seperti Instagram atau WhatsApp. Buka pautan dalam <b>Chrome</b> dahulu.
+814|Battle Pass
+815|Ganjaran
+816|Misi
+817|Boost
+818|Gelaran
+819|{d} hari {h} jam
+820|{h} jam {m} min
+821|{m} min
+822|Musim {n}
+823|Tinggal {time}
+824|Premium
+825|Percuma
+826|Tahap {n}
+827|TAHAP
+828|Tunjuk tahap {n}
+829|Pilih tahap
+830|Tahap
+831|Tahap maks.
+832|Tahap sebelumnya
+833|Tahap seterusnya
+834|Lagi <b>{xp} XP</b> untuk {reward}
+835|Capai tahap {n} untuk membuka kunci.
+836|Ganjaran baharu untuk dituntut
+837|Langkau tahap
+838|Langkau
+839|Kemajuan
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|{xp} XP lagi
+843|XP
+844|Lihat hadiah utama {prize}
+845|Hadiah utama · Tahap {n}
+846|Tuntut
+847|Sudah dituntut
+848|{count, plural, other {# ganjaran boleh dituntut}}
+849|Lompat ke situ
+850|ganjaran belum dituntut
+851|dituntut
+852|tuntut
+853|boleh tuntut
+854|perlu Premium
+855|berkunci
+856|Tahap {n}, {track}, {reward}, {state}
+857|Tahap {n} · {track}
+858|Tahap {n} · {track} · boleh dituntut kini
+859|Dari tahap {n}
+860|Premium · dari tahap {n}
+861|Peti bonus
+862|Lihat peti bonus
+863|Setiap {xp} XP <b>{coins, plural, other {+# syiling}}</b>
+864|Setiap {xp} XP <b>{coins, plural, other {+# syiling}}</b> · <b>{count, plural, other {# peti}} sedia</b>
+865|{count, plural, =1 {Tuntut peti bonus} other {Tuntut peti bonus ×#}}
+866|{count, plural, =1 {Tuntut peti bonus} other {Tuntut peti bonus ×#}} · +{coins}
+867|Anda sudah mencapai tahap {n}. Anda mendapat satu peti bonus bagi setiap {xp} XP tambahan.
+868|Selepas tahap {n}, anda mendapat satu peti bonus bagi setiap {xp} XP tambahan.
+869|Ke misi
+870|{count, plural, other {+# syiling}}
+871|{a} + {b}
+872|+ {extra}
+873|Gelaran
+874|Sepanduk
+875|Bingkai
+876|Hon
+877|Cat
+878|Cat musim
+879|Nombor plat
+880|Neon bawah
+881|Animasi mula
+882|Ekstra
+883|Gelaran “{name}”
+884|Hon “{name}”
+885|Cat “{name}”
+886|Cat musim “{name}”
+887|Nombor plat “{name}”
+888|Neon bawah “{name}”
+889|Animasi mula “{name}”
+890|Hon berkembar retro
+891|Siren kilang
+892|Fanfara Itali
+893|Hon kapal
+894|Putih kutub mutiara
+895|Hitam karbon
+896|Karat industri
+897|Sesumpah
+898|Racing Red krom
+899|Cahaya neon
+900|Perak krom
+901|Midnight Run
+902|Hitam retro
+903|Bingkai krom
+904|Bingkai musim
+905|Denyutan
+906|Tukar warna
+907|Bara
+908|Kelipan polis
+909|Biru malam
+910|Asap tayar putih perak
+911|Asap tayar ungu
+912|Asap tayar merah
+913|Api ekzos
+914|Letupan ekzos
+915|Burnout
+916|Raja pecut lebuh raya
+917|Tikus terowong
+918|Igauan polis
+919|Helang malam
+920|Raja lorong kecemasan
+921|Highway Legend
+922|Kaki modifikasi
+923|Syif malam
+924|Raja asfalt
+925|Boost XP
+926|2× XP untuk {count, plural, other {# perjalanan}}
+927|Boost syiling
+928|2× syiling untuk {count, plural, other {# perjalanan}}
+929|Penampan polis
+930|Polis muncul hanya selepas 5 aksi nyaris, bukan 3 ({count, plural, other {# perjalanan}})
+931|Pengganda mula
+932|Semua aksi ×{factor} ({count, plural, other {# perjalanan}})
+933|Peluang kedua
+934|Terus memandu 1× selepas kemalangan ({count, plural, other {# perjalanan}})
+935|×{n}
+936|{count, plural, other {# perjalanan}}
+937|{name} · {info}
+938|Aktif · tinggal {count, plural, other {# perjalanan}}
+939|Aktif
+940|Aktifkan
+941|Tetap aktifkan
+942|Lokasi
+943|Tiada dalam pas musim ini.
+944|{ready} tersedia · {active} aktif
+945|Boost pas · bukan hati yang dikutip di jalan
+946|Peluang kedua ialah boost pas. Ia berasingan daripada hati yang anda kutip di jalan.
+947|{count, plural, other {# perjalanan}} tanpa papan skor
+948|{count, plural, =1 {Dengan boost ini, perjalanan seterusnya tidak dikira untuk papan skor.} other {Dengan boost ini, setiap satu daripada # perjalanan seterusnya tidak dikira untuk papan skor.}}
+949|Dipasang
+950|Pilih gelaran
+951|{count, plural, other {# dibuka kunci}}
+952|Gelaran anda dipaparkan pada kad pemandu. Dapatkan yang pertama dalam pas.
+953|Tanggalkan gelaran
+954|Musim ini
+955|Dapatkan Premium
+956|Lihat Premium
+957|Premium untuk {price}
+958|Premium aktif
+959|Pas Premium
+960|Barisan ganjaran Premium sudah dibuka kunci untuk musim ini.
+961|Dapatkan akses kepada ganjaran Premium musim ini. Membuka Premium tidak melangkau mana-mana tahap.
+962|Kod hadiah
+963|Premium tidak tersedia sekarang.
+964|Dengar lagi
+965|Ke garaj
+966|Tahap {n} · kini dalam garaj anda
+967|Dituntut · {reward}
+968|Peti bonus · {count, plural, other {+# syiling}}
+969|Misi harian baharu
+970|{boost} diaktifkan
+971|{title} dipasang
+972|Gelaran ditanggalkan
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (Boost XP ×2)
+975|Battle Pass: +{xp} XP ({bonus} daripadanya melalui XP berganda)
+976|Tahap pas {n} dicapai!
+977|Misi selesai: {mission} (+{xp} XP)
+978|Selesai
+979|Tukar
+980|Harian
+981|Mingguan
+982|Misi baharu dalam
+983|Misi mingguan berjalan berasingan daripada misi harian.
+984|Anda sudah menggunakan pertukaran hari ini.
+985|Anda boleh menukar satu misi yang belum selesai setiap hari.
+986|Tukar misi
+987|Tukar “{mission}” dengan misi harian baharu? Kemajuan misi ini akan hilang. Satu pertukaran sehari.
+988|Misi tidak lagi tersedia
+989|Pandu {count} km
+990|Buat {count, plural, other {# aksi nyaris}}
+991|Buat {count, plural, other {# aksi nyaris}} dalam satu perjalanan
+992|Dapatkan “Sipi-sipi” {count}×
+993|Dapatkan “Sipi-sipi” {count}× dalam satu perjalanan
+994|Lepas daripada polis {count}×
+995|Lepas daripada polis {count}× dalam satu perjalanan
+996|Pandu lebih {count} km dalam satu perjalanan
+997|{count, plural, other {Buat # perjalanan melebihi {min} km}}
+998|Capai pengganda ×{count}
+999|{count, plural, other {# perjalanan dengan pengganda ×{min}}}
+1000|Capai pengganda ×{min} dalam {count, plural, other {# perjalanan}}
+1001|Guna nitro {count}×
+1002|Pandu {count} km tanpa henti dan tanpa kemalangan
+1003|Lalui {count, plural, other {# susur keluar}} dalam satu perjalanan
+1004|Lalui {min, plural, other {# susur keluar}} setiap satu dalam {count, plural, other {# perjalanan}}
+1005|Selesaikan {count, plural, other {# acara}}
+1006|Beri laluan penyelamat {count}×
+1007|Lalui {count, plural, other {# terowong}}
+1008|Capai {count} km/j
+1009|{count, plural, other {# perjalanan}} melebihi {min} km/j
+1010|Capai {min} km/j dalam {count, plural, other {# perjalanan}}
+1011|{count, plural, other {# mata}} dalam satu perjalanan
+1012|Kumpul {count, plural, other {# mata}}
+1013|Cucuk angin {count}×
+1014|Elak {count, plural, other {# pengekor rapat}}
+1015|Pandu {count} km dalam mod Lawan arus
+1016|Main {count, plural, other {# perlawanan 1v1}}
+1017|Menang {count, plural, other {# perlawanan 1v1}}
+1018|“Potong di kanan” {count}×
+1019|Lepasi {count, plural, other {# kerja jalan}}
+1020|Kena kamera laju {count}×
+1021|Kumpul {count, plural, other {# syiling}}
+1022|Kumpul {count, plural, other {# syiling}} semasa memandu
+1023|Pandu pada {count, plural, other {# hari berbeza}}
+1024|Selesaikan {count, plural, other {# misi harian}}
+1025|Harungi ribut {count}×
+1026|Lepasi {count, plural, other {# muatan besar}}
+1027|Buat {count, plural, other {# perjalanan}}
+1028|{a} {b}
+1029|{info} Akan datang bersama kemas kini.
+1030|{info}. Aktifkan dalam pas di tab “{tab}”.
+1031|{info}. Perjalanan dengan boost tidak dikira untuk papan skor. Aktifkan dalam pas di tab “{tab}”.
+1032|{count, plural, other {# syiling terus masuk ke baki anda.}}
+1033|Kereta terus masuk ke garaj anda, termasuk tuning dan penampilan.
+1034|Muncul pada kad pemandu di bawah nama anda. Pilih dalam pas di tab “{tab}”.
+1035|Latar belakang kad pemandu dan entri anda pada papan skor.
+1036|Bingkai di sekeliling gambar profil anda, dalam profil dan pada papan skor.
+1037|Bingkai untuk nombor plat anda, bagi semua kereta anda. Pilih dalam profil di “Bingkai nombor plat”.
+1038|Mod neon bawah baharu. Tuning → Penampilan → Ekstra → Neon bawah (kereta perlu mempunyai neon bawah).
+1039|Asap tayar berwarna semasa menukar dua lorong, slalom dan hilang kawalan. Tuning → Penampilan → Ekstra → Asap.
+1040|Roda berputar seketika semasa mula bergerak, dengan asap dalam warna asap anda.

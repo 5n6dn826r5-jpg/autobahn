@@ -1,0 +1,260 @@
+1562|Pass Premium nu este în magazin momentan.
+1563|Cumpărarea nu a putut fi confirmată încă. Se verifică din nou la următoarea pornire a jocului.
+1564|Nu a mers. Nu ți s-a luat nimic din sold.
+1565|Schimbă diamante
+1566|Magazin web
+1567|Store
+1568|Boost
+1569|O rezervă pentru toate mașinile
+1570|Sezonul {no}
+1571|Gratuit
+1572|Gratuit: {coins, plural, one {# monedă} few {# monede} other {# de monede}} + {nitro} nitro
+1573|Vezi un video · încă {left}× azi
+1574|Epuizat pe azi – revine mâine
+1575|XP dublu în Battle Pass
+1576|Activ pentru următoarea ta cursă
+1577|Pentru următoarea cursă · încă {left}× azi
+1578|Roata norocului zilnică
+1579|Câștigă monede, nitro sau un boost de XP
+1580|Ai învârtit deja azi – revino mâine
+1581|Ai primit +{coins, plural, one {# monedă} few {# monede} other {# de monede}} și {nitro} nitro.
+1582|XP dublu în Battle Pass, activ pentru următoarea ta cursă.
+1583|Rulează video…
+1584|Niciun video disponibil sau a fost întrerupt, așa că nu ai primit nimic. Încearcă din nou imediat.
+1585|Niciun video disponibil sau a fost întrerupt. Încearcă din nou imediat.
+1586|Roata norocului
+1587|Învârți o dată pe zi, după un video scurt.
+1588|Ai învârtit deja azi. Revino mâine.
+1589|Învârte · Video
+1590|Roata se învârte…
+1591|Ai câștigat: <b>{prize}</b>
+1592|Ai câștigat: <b>{prize}</b> – activează în Battle Pass, la Boosturi.
+1593|Boost de XP (3 curse)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Schimbă în monede
+1597|Momentan nu există oferte de schimb.
+1598|Alege schimbul
+1599|{coins, plural, one {# monedă} few {# monede} other {# de monede}} pentru {diamonds, plural, one {# diamant} few {# diamante} other {# de diamante}}
+1600|{coins, plural, one {# monedă} few {# monede} other {# de monede}} pentru {diamonds, plural, one {# diamant} few {# diamante} other {# de diamante}} – prea puține diamante
+1601|+{percent}% monede per diamant
+1602|Plătești cu diamante din soldul tău. Fără bani reali, fără schimb înapoi.
+1603|Se plătește din soldul tău. Fără schimb înapoi.
+1604|Schimbă {count, plural, one {# diamant} few {# diamante} other {# de diamante}}
+1605|{count, plural, one {S-a adăugat # monedă.} few {S-au adăugat # monede.} other {S-au adăugat # de monede.}}
+1606|Primești
+1607|Cost
+1608|Soldul tău
+1609|Diamante după
+1610|Monede după
+1611|Sezon
+1612|<b>Îți mai {count, plural, one {lipsește #{open} diamant{close}} few {lipsesc #{open} diamante{close}} other {lipsesc #{open} de diamante{close}}}.</b>
+1613|La pachetele de diamante
+1614|Se procesează…
+1615|Reîncarcă oferta
+1616|Cheltuie {count, plural, one {# diamant} few {# diamante} other {# de diamante}}
+1617|Momentan nu există pachete de diamante.
+1618|Pachete
+1619|Pachet de diamante {name}, {count, plural, one {# diamant} few {# diamante} other {# de diamante}}, {price} – {status}
+1620|Preț indisponibil
+1621|Încă nu este activat
+1622|Indisponibil
+1623|Cumpără din magazinul web
+1624|Cumpără
+1625|Se încarcă prețul…
+1626|Pachetul {name}
+1627|Pachetul {name} · {unit} la 100
+1628|Pachetul {name} · cel mai bun preț pe unitate
+1629|Pachetul {name} · {unit} la 100 · cel mai bun preț pe unitate
+1630|Cumperi cu bani reali din magazinul web de pe highwayoverdose.com. Diamantele apar apoi automat în joc.
+1631|Cumperi cu bani reali prin magazinul tău de aplicații. Este valabil prețul afișat acolo.
+1632|Diamantele nu expiră, nici la schimbarea sezonului. Nu se plătesc în bani, nu se schimbă înapoi și nu se comercializează între jucători.
+1633|Pachet de diamante
+1634|Pilot
+1635|Oaspete
+1636|Preț total
+1637|Cumpărare cu bani reali
+1638|Cumpărare cu bani reali · {price}
+1639|Cumpărarea are loc în magazinul web. Conectează-te acolo cu același cont de joc.
+1640|Magazinul de aplicații îți arată prețul final și îți cere confirmarea.
+1641|Deschide magazinul web
+1642|Continuă la Store
+1643|Magazinul web s-a deschis. După cumpărare, diamantele apar aici.
+1644|{count, plural, one {S-a adăugat # diamant.} few {S-au adăugat # diamante.} other {S-au adăugat # de diamante.}}
+1645|Mod de test
+1646|Nu se iau bani reali.
+1647|Sari peste niveluri
+1648|Cu diamante · de la {n}
+1649|Momentan nu este niciun sezon activ. Nivelurile nu pot fi cumpărate.
+1650|Ai atins ultimul nivel.
+1651|Până la final
+1652|{count, plural, one {# nivel} few {# niveluri} other {# de niveluri}}
+1653|De la nivelul {from} la {to}
+1654|Nivelurile {from}–{to} · cu {percent}% mai ieftin pe nivel
+1655|Ești la nivelul {level} din {tiers}. Nivelurile deblochează recompensele, pe care apoi le revendici ca de obicei. Recompensele Premium sunt disponibile doar cu Pass Premium, iar cumpărarea de niveluri nu îl deblochează.
+1656|Vei putea revendica aceste recompense:
+1657|Vei putea revendica aceste recompense (Premium doar cu Pass Premium):
+1658|Nivel
+1659|Gratuit
+1660|Premium
+1661|Nivel actual
+1662|Nivel țintă
+1663|Progresul tău din cadrul nivelului se păstrează. Nivelul de pilot și clasamentul nu se schimbă.
+1664|Ai atins nivelul {level}. Revendică-ți recompensele în Battle Pass.
+1665|Pass Premium
+1666|Deja deblocat
+1667|Acest sezon
+1668|Deblochează Premium
+1669|Deblochează seria Premium a acestui sezon, inclusiv pentru nivelurile deja atinse. Este valabil doar pentru sezonul în curs.
+1670|Pass Premium deblocat. Revendică-ți recompensele Premium în Battle Pass.
+1671|Bannerul „{name}”
+1672|Banner
+1673|Rama „{name}”
+1674|Ramă
+1675|Recompensă
+1676|{coins, plural, one {S-a preluat # monedă din magazin.} few {S-au preluat # monede din magazin.} other {S-au preluat # de monede din magazin.}}
+1677|{tiers, plural, one {S-a preluat # nivel de Battle Pass din magazin.} few {S-au preluat # niveluri de Battle Pass din magazin.} other {S-au preluat # de niveluri de Battle Pass din magazin.}}
+1678|Preluat din magazin: {coins, plural, one {# monedă} few {# monede} other {# de monede}} și {tiers, plural, one {# nivel de Battle Pass} few {# niveluri de Battle Pass} other {# de niveluri de Battle Pass}}.
+1679|Alege buteliile
+1680|{count, plural, one {# butelie} few {# butelii} other {# de butelii}}
+1681|+{count, plural, one {# butelie} few {# butelii} other {# de butelii}}
+1682|{count, plural, one {# monedă} few {# monede} other {# de monede}} bucata
+1683|{count, plural, one {# butelie} few {# butelii} other {# de butelii}} de nitro pentru {price, plural, one {# monedă} few {# monede} other {# de monede}}, {each, plural, one {# monedă} few {# monede} other {# de monede}} bucata
+1684|{percent}% reducere
+1685|Puncte duble
+1686|Puncte ×{n}
+1687|Cât timp nitro este activ, punctele tale contează dublu. Buteliile sunt valabile pentru toate mașinile tale.
+1688|Cât timp nitro este activ, punctele tale contează ×{n}. Buteliile sunt valabile pentru toate mașinile tale.
+1689|Cumpără nitro
+1690|Cumpără cu {price}
+1691|+{count, plural, one {# butelie de nitro} few {# butelii de nitro} other {# de butelii de nitro}}
+1692|Nu este destul loc
+1693|Rezerva ta are loc pentru maximum {max} butelii. Ai deja {have}. Pachetul întreg nu încape, de aceea cumpărarea este blocată.
+1694|Rezerva ta are loc pentru maximum {max} butelii. Ai deja {have}, așa că {free, plural, one {mai încape doar #} few {mai încap doar #} other {mai încap doar #}}. Pachetul întreg nu încape, de aceea cumpărarea este blocată.
+1695|Prea puține monede
+1696|Cost: {cost, plural, one {# monedă} few {# monede} other {# de monede}}. Îți mai trebuie <b>{missing, plural, one {# monedă} few {# monede} other {# de monede}}</b>. Poți schimba diamante în monede; nimic nu se întâmplă automat.
+1697|Preț
+1698|Sold
+1699|După cumpărare
+1700|Îți lipsesc
+1701|Cumpără
+1702|{action} · {price}
+1703|Cumpărare eșuată
+1704|Nu mai ai destule monede. Nu ți s-a luat nimic din sold.
+1705|Ai deja acest articol. Nu ți s-a luat nimic din sold.
+1706|Progresul tău nu poate fi salvat momentan. Nu ți s-a luat nimic din sold.
+1707|Cumpărarea nu este posibilă momentan. Nu ți s-a luat nimic din sold.
+1708|Prețul s-a schimbat. Nu ți s-a luat nimic din sold. Verifică noua sumă.
+1709|Prețuri noi
+1710|Există o versiune nouă a jocului, cu prețuri modificate. Nu ți s-a luat nimic din sold. Reîncarcă jocul.
+1711|Există prețuri noi. Reîncarcă jocul.
+1712|Reîncarcă
+1713|Monede: {n}
+1714|Monede: {n}. Schimbă în monede
+1715|Diamante: {n}
+1716|Diamante: {n}. Cumpără diamante
+1717|Butelii de nitro: {n}
+1718|Butelii de nitro: {n}. Cumpără nitro
+1719|indisponibil
+1720|{n} mil.
+1721|{n} mld.
+1722|Se încarcă jocul
+1723|Sfat · Trage spre stânga sau spre dreapta ca să schimbi banda.
+1724|Sfat · Rămâi în spatele unei mașini până se umple indicatorul albastru, apoi ieși pe altă bandă: ăsta e siajul.
+1725|Sfat · Zonele de lucrări sunt anunțate cu {distance} înainte. Treci din timp pe o bandă deschisă.
+1726|Sfat · În Contratimp, fiecare dintre cele patru porți îți dă 14 secunde.
+1727|Sfat · Depășirile la limită aduc puncte în plus, dar un contact îți pierde seria.
+1728|Trage ca să pornești
+1729|Pauză
+1730|Continuă
+1731|Încheie cursa
+1732|Dacă închei, cursa contează: punctele, kilometrii și monedele rămân.
+1733|Sunet
+1734|Motor
+1735|Muzică
+1736|Vibrații
+1737|Poliție
+1738|Control pierdut
+1739|Atinge repede!
+1740|Control recăpătat
+1741|Claxonează
+1742|Pornește nitro
+1743|Bandă de urgență
+1744|Accident
+1745|Versiunea {version}
+1746|Motor și evacuare
+1747|Turbo și mecanică
+1748|Vânt și drum
+1749|Nitro și Superboost
+1750|Rateuri
+1751|Trafic și împrejurimi
+1752|Meniu și notificări
+1753|Rival
+1754|Introducere
+1755|Tur al meniului
+1757|Instalare
+1758|Recompensă
+1759|Livrare
+1760|Configurează profilul de pilot
+1763|Deblocare
+1766|Centru de control
+1767|Meniu
+1768|{time}
+1769|SOSIRE
+1770|POARTA {gate}  +{bonus} S
+1771|Timp rămas
+1772|Urmează poarta
+1773|Sosire
+1774|{n} M
+1775|{km} / {total} KM
+1776|Poarta {gate} / {total}
+1777|Poarta {gate}  +{bonus} s
+1778|Sector {time}
+1779|{delta} față de record
+1780|{world} / Contratimp
+1781|Sosire
+1782|Timpul a expirat
+1783|Accident
+1784|Ai abandonat
+1785|Prea mult pe banda de urgență
+1786|Neterminat
+1787|{from} – {to} km
+1788|{from} – {to} km · Sosire
+1789|Sectoare
+1790|Cel mai bun timp nou · {delta}
+1791|Primul tău timp pe acest traseu
+1792|{delta} față de cel mai bun timp {time}
+1793|Cel mai bun timp {time}
+1794|Nicio poartă atinsă
+1795|Mașină împrumutată de serie · fără nitro, salvare și extra
+1796|Condu din nou
+1797|Trimite prietenilor ca fantomă
+1798|{name} a ajuns la sosire
+1799|Fantoma ta a ajuns la sosire
+1800|la egalitate cu {name}
+1801|la egalitate cu recordul tău
+1802|{delta} în urma lui {name}
+1803|{delta} în urma recordului tău
+1804|{delta} înaintea lui {name}
+1805|{delta} înaintea recordului tău
+1806|Alt format de înregistrare.
+1807|Ține de alt traseu sau de altă versiune a regulilor.
+1808|Înregistrare incompletă.
+1809|Timp imposibil.
+1810|Timpul nu se potrivește cu înregistrarea.
+1811|Timpul nu se potrivește cu cel mai bun timp raportat.
+1812|Lipsesc timpii intermediari.
+1813|Înregistrarea nu este plauzibilă.
+1814|Cursa se termină înainte de sosire.
+1815|Timpii intermediari nu se potrivesc cu ceasul.
+1816|Timpii intermediari nu se potrivesc cu cursa.
+1817|De serie
+1818|Motor
+1819|Accelerație și viteză maximă mai mari
+1820|Suspensie
+1821|Gardă mai joasă, ruliu redus, schimb de bandă mai stabil
+1822|Manevrare
+1823|Direcție precisă, aderență mai bună, schimb rapid de bandă
+1824|Nitro
+1825|Impuls mai lung și mai puternic
+1826|0–100 km/h

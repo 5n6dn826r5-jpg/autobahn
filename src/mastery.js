@@ -3,19 +3,24 @@
 // Fahrtanzahlen (save.carRuns) werden nie in Kilometer umgerechnet. Leihwagen (Zeitrennen, Rivalen) zählen nicht.
 // Belohnungen hängen an der Stufe: Abzeichen, Profilrahmen, Lacke, Titel und Banner. Leistung und Trefferfläche bleiben gleich.
 // save.mastery[key] = zuletzt gemeldete Stufe (nur für die einmalige Meldung; die Stufe selbst ergibt sich aus den Metern).
+import { t } from './i18n.js?v=20261228050039';
 
 export const MASTERY_KM = [0, 10, 30, 60, 120, 200, 300, 450, 650, 1000];
+/** Titel eines Autos ab Stufe 5 bzw. 9 („Supra-Fahrer“, „Supra-Experte“) */
+export const autoTitel = (car, lvl) => (lvl >= 9 ? t('titles.car.expert', { car }) : t('titles.car.driver', { car }));
+const BADGE = { 'badge.first': () => t('mastery.badge.first'), 'badge.pro': () => t('mastery.badge.pro') };
+// name: Belohnung in der gewählten Sprache; Rahmen, Banner und Lacke heißen wie in cosmetics.js und optik.js
 export const MASTERY_REWARDS = [
   null,
-  { key: 'badge.first', kind: 'badge', name: () => 'Abzeichen „Erste Meter“' },
-  { key: 'frame.steel', kind: 'frame', ref: 'stahl', name: () => 'Profilrahmen „Stahl“' },
-  { key: 'finish.graphite', kind: 'paint', ref: 'paint_ms_graphit', name: () => 'Lack „Graphit Satin“' },
-  { key: 'title.driver', kind: 'title', name: (c) => `Titel „${c}-Fahrer“` },
-  { key: 'banner.apex', kind: 'banner', ref: 'apex', name: () => 'Banner „Apex“' },
-  { key: 'badge.pro', kind: 'badge', name: () => 'Abzeichen „Profi“' },
-  { key: 'frame.gold', kind: 'frame', ref: 'meistergold', name: () => 'Profilrahmen „Meistergold“' },
-  { key: 'title.expert', kind: 'title', name: (c) => `Titel „${c}-Experte“` },
-  { key: 'finish.master', kind: 'paint', ref: 'paint_ms_meister', name: () => 'Exklusiver Meisterlack' },
+  { key: 'badge.first', kind: 'badge', name: () => t('mastery.reward.badge', { name: BADGE['badge.first'] }) },
+  { key: 'frame.steel', kind: 'frame', ref: 'stahl', name: () => t('mastery.reward.frameSteel') },
+  { key: 'finish.graphite', kind: 'paint', ref: 'paint_ms_graphit', name: () => t('mastery.reward.paintGraphite') },
+  { key: 'title.driver', kind: 'title', name: (c) => t('mastery.reward.title', { title: () => autoTitel(c, 5) }) },
+  { key: 'banner.apex', kind: 'banner', ref: 'apex', name: () => t('mastery.reward.bannerApex') },
+  { key: 'badge.pro', kind: 'badge', name: () => t('mastery.reward.badge', { name: BADGE['badge.pro'] }) },
+  { key: 'frame.gold', kind: 'frame', ref: 'meistergold', name: () => t('mastery.reward.frameGold') },
+  { key: 'title.expert', kind: 'title', name: (c) => t('mastery.reward.title', { title: () => autoTitel(c, 9) }) },
+  { key: 'finish.master', kind: 'paint', ref: 'paint_ms_meister', name: () => t('mastery.reward.paintMaster') },
 ];
 
 const metersOf = (save, key) => Math.max(0, Number(save.career?.carMeters?.[key]) || 0);
@@ -46,7 +51,7 @@ export function masteryAfterRun(save, key, carName, gained = null) {
   save.mastery[key] = now;
   const out = [];
   for (let l = had + 1; l <= now; l++) {
-    out.push(`Meisterschaft ${carName}: Stufe ${l} · ${MASTERY_REWARDS[l - 1].name(carName)}`);
+    out.push(t('mastery.result.levelUp', { car: carName, level: l, reward: () => MASTERY_REWARDS[l - 1].name(carName) }));
     if (gained) gained.push({ lvl: l, reward: MASTERY_REWARDS[l - 1] });
   }
   return out;
@@ -55,15 +60,15 @@ export function masteryAfterRun(save, key, carName, gained = null) {
 export function masteryBadges(save, nameOf = (k) => k) {
   const beste = (save.cars?.owned || []).map((k) => ({ k, lvl: masteryOf(save, k).lvl, km: metersOf(save, k) })).sort((x, y) => y.km - x.km)[0];
   if (!beste) return [];
-  return [[2, 'badge.first', 'Erste Meter'], [7, 'badge.pro', 'Profi']].filter(([l]) => beste.lvl >= l).map(([lvl, key, text]) => ({ key, text, car: beste.k, name: nameOf(beste.k), lvl }));
+  return [[2, 'badge.first'], [7, 'badge.pro']].filter(([l]) => beste.lvl >= l).map(([lvl, key]) => ({ key, text: BADGE[key](), car: beste.k, name: nameOf(beste.k), lvl }));
 }
 /** freigeschaltete Titel (aus Meisterschaft): [{ text, car, lvl }] */
 export function masteryTitles(save, nameOf) {
   const out = [];
   for (const k of save.cars?.owned || []) {
     const l = masteryOf(save, k).lvl;
-    if (l >= 5) out.push({ text: `${nameOf(k)}-Fahrer`, car: k, lvl: 5 });
-    if (l >= 9) out.push({ text: `${nameOf(k)}-Experte`, car: k, lvl: 9 });
+    if (l >= 5) out.push({ text: autoTitel(nameOf(k), 5), car: k, lvl: 5 });
+    if (l >= 9) out.push({ text: autoTitel(nameOf(k), 9), car: k, lvl: 9 });
   }
   return out;
 }

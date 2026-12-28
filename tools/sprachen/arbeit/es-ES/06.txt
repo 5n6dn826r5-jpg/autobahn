@@ -1,0 +1,260 @@
+1301|{goal}× Derrape controlado
+1302|{n} / {goal} × Combo magistral
+1303|{goal}× Combo magistral
+1304|Tacho-Tim
+1305|Lima de Tim
+1306|Principiante, comete muchos errores: ideal para empezar.
+1307|Domatachos
+1308|¿Así que sangre nueva? Ya nos veremos.
+1309|¡Espero que no tengas prisa!
+1310|¡Jeje, adiós!
+1311|¡Uf, por poco!
+1312|¡Eh, espérame!
+1313|¿Ves mis luces traseras?
+1314|Vale… se te da bien.
+1315|Quizá la próxima vez, principiante.
+1316|La Tartana Familiar
+1317|Azul bebé familiar
+1318|Rival divertido, sorprendentemente rápido y muy amigo del arcén.
+1319|Terror de la familia
+1320|¡Mamá ha dicho que hoy puedo correr!
+1321|¡Abrochaos el cinturón, niños!
+1322|¡Paso, que viene la familia!
+1323|¡Huy! ¡Que los niños duermen!
+1324|Hemos parado a descansar, ¿vale?
+1325|¡Quien frena, pierde!
+1326|Vale… se te da bien. Los niños están impresionados.
+1327|Te ha dejado atrás un coche familiar. Eso duele.
+1328|Retro-Ralle
+1329|Naranja retro de Ralle
+1330|Hace eslalon sin parar y bloquea carriles.
+1331|Retira-Ralles
+1332|Antes todo era mejor, hasta los coches.
+1333|¡Old school, baby!
+1334|¡Lo retro gana a lo moderno!
+1335|¡Epa, bonito zigzag!
+1336|Mi carburador necesita un momento…
+1337|Izquierda, derecha, izquierda: ¿sabes hacerlo?
+1338|Vale… se te da bien. Casi como en los 80.
+1339|Es que los clásicos siempre ganan.
+1340|El Macarra
+1341|Negro mate Macarra
+1342|Se pega a tu parachoques, te presiona y te empuja hacia el tráfico.
+1343|Azote de macarras
+1344|El carril izquierdo es mío.
+1345|¡Aparta o te aparto yo!
+1346|¡La derecha está libre, tortuga!
+1347|¡Quita de ahí!
+1348|Te estoy pisando los talones…
+1349|¿Te apetecen unas ráfagas?
+1350|Vale… se te da bien. Respeto.
+1351|Ya te lo dije: ¡aparta!
+1352|Halcón Nocturno
+1353|Violeta Halcón Nocturno
+1354|Carrera nocturna. Es algo más rápido: solo con el rebufo podrás alcanzarlo.
+1355|Cazahalcones
+1356|La noche es mía.
+1357|Agárrate a mis luces traseras.
+1358|Te falta velocidad para la noche.
+1359|Por poco. Pero con elegancia.
+1360|Aprovecha mi rebufo mientras puedas.
+1361|En la oscuridad ni se te ve.
+1362|Vale… se te da bien. Ahora la noche es tuya.
+1363|En la oscuridad no tienes nada que hacer.
+1364|Los Gemelos
+1365|Turquesa Gemelo
+1366|Magenta Gemelo
+1367|Dos rivales a la vez: tienes que llegar a la meta antes que ambos. Uno bloquea, el otro se escapa.
+1368|Rompegemelos
+1369|Nosotros somos dos. Tú no.
+1370|¡Mejor dos que uno!
+1371|Uno de nosotros siempre va delante.
+1372|¡Huy! ¡Cuidado, hermano!
+1373|Mi hermano se encarga.
+1374|Venga, pasa… si puedes.
+1375|Vale… se te da bien. Incluso contra los dos.
+1376|Dos contra uno: estaba cantado.
+1377|Outlaw
+1378|Rojo sangre Outlaw
+1379|Brutal al acelerar, más flojo a alta velocidad. La policía os persigue a los dos.
+1380|Brazo de la ley
+1381|¿Reglas? No me suenan.
+1382|¿Oyes las sirenas? Son por nosotros.
+1383|¡El V8 te dice adiós!
+1384|¡Ja! ¡Casi!
+1385|Arriba del todo me falta fuelle…
+1386|¡La pasma te pillará a ti primero!
+1387|Vale… se te da bien. Para ser alguien que cumple la ley.
+1388|Los outlaws siempre ganan.
+1389|El Profesor
+1390|Plata Profesor
+1391|Hace trazadas perfectas, sin errores. Solo se le gana usando bien el nitro (tienes 3 nitros para la carrera).
+1392|Pesadilla del Profesor
+1393|Interesante. Vamos a calcularlo.
+1394|La trazada ideal nunca miente.
+1395|La física está de mi parte.
+1396|Precisión, como siempre.
+1397|Una pequeña desviación. Corrigiendo.
+1398|Tu trazada es… ineficiente.
+1399|Vale… se te da bien. Eso no estaba calculado.
+1400|Tal y como estaba previsto.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|En plena carrera se suman un temporal y un túnel.
+1404|Exorcista
+1405|Te doy la bienvenida al infierno.
+1406|Esto se va a poner feo.
+1407|¡Arde!
+1408|Quema, ¿verdad?
+1409|La tormenta está de mi parte.
+1410|¿Notas el calor?
+1411|Vale… se te da bien. Endiabladamente bien.
+1412|Vete al infierno.
+1413|OVERDOSE Black
+1414|Carrera en 3 fases: tráfico denso → policía → temporal. Tienes 3 nitros para la carrera.
+1415|Antídoto de OVERDOSE
+1416|No tienes ni idea de dónde te metes.
+1417|Qué lentitud.
+1418|Eso no cambia nada.
+1419|Solo eres una sombra.
+1420|Vale… se te da bien. Ahora la Overdose eres tú.
+1421|Vuelve cuando estés a la altura.
+1422|km/h
+1423|Rebufo
+1424|listo
+1425|sal y adelanta
+1426|Prueba: {car} – una carrera
+1427|Coche
+1428|Regalo en el buzón
+1429|Paso ajustado
+1430|Sin nitro
+1431|Nitro agotado
+1432|Sin nitro: cómpralo en la Tienda
+1433|¡Policía!
+1434|¡Refuerzos!
+1435|¡Policía estrellada!
+1436|La policía se rinde
+1437|¡Has escapado!
+1438|Policía desactivada
+1439|Radar · {speed}
+1440|¡Segunda oportunidad!
+1441|¡Seguimos!
+1442|{sec, plural, one {{n} segundo} many {{n} de segundos} other {{n} segundos}}
+1443|+{count, plural, one {# punto} many {# de puntos} other {# puntos}}
+1444|+{count, plural, one {# moneda} many {# de monedas} other {# monedas}}
+1445|Vida extra recogida
+1446|Superimpulso
+1447|XP doble
+1448|+1 diamante
+1449|Preparando el coche prestado…
+1450|¡Meta!
+1451|Tiempo agotado
+1452|Fantasma: {name}
+1453|Fantasma de tu mejor tiempo
+1454|Amigo
+1455|La carrera guardada está dañada.
+1456|Fantasma no cargado: {reason} Corres sin fantasma.
+1457|El fantasma ya no se comparte.
+1458|El fantasma se ha eliminado.
+1459|Perfil online sin sesión iniciada.
+1460|Tiempo de espera agotado.
+1461|Sin perfil online.
+1462|El servidor ha rechazado la solicitud.
+1463|No hay ninguna grabación.
+1464|La grabación está dañada.
+1465|Los fantasmas aún no están configurados en el servidor.
+1466|En el 1v1 no hay pausa
+1467|Terminar significa rendirse: perderás la carrera.
+1468|Terminar significa rendirse: no contará ningún tiempo.
+1469|En el tutorial no cuenta nada. Puedes seguir más tarde.
+1470|Ruta
+1471|Modo
+1472|Distancia
+1473|Velocidad
+1474|Tiempo
+1475|Puntos
+1476|Rivales
+1477|1v1
+1478|¡Te han pillado!
+1479|¡Te han parado!
+1480|Te has rendido
+1481|Carrera terminada
+1482|Ronda ganada
+1483|{points, plural, one {# punto} many {# de puntos} other {# puntos}} · {distance}
+1484|Desactivado
+1485|Blanco plata
+1486|Morado
+1487|Rojo
+1489|Llamas
+1490|Petardeos
+1491|Atasco
+1492|Obras
+1493|Carga en la vía
+1494|Túnel
+1495|Pasillo de emergencia
+1496|Transporte especial
+1497|Temporal
+1498|Convoy de deportivos
+1499|Microsueño
+1500|Nuevo evento desbloqueado: {event}
+1501|ATASCO
+1502|Luces de emergencia delante
+1503|Obras más adelante
+1504|CARGA EN LA VÍA
+1505|En el carril izquierdo
+1506|En el carril central
+1507|En el carril derecho
+1508|¡Sirena! Forma un pasillo de emergencia
+1509|PASILLO DE EMERGENCIA
+1510|Haz sitio: cambia de carril
+1511|¡Pasillo de emergencia formado!
+1512|TRANSPORTE ESPECIAL
+1513|Muy ancho: pasa por la izquierda
+1514|¡Convoy de deportivos!
+1515|AVISO DE TEMPORAL
+1516|Lluvia intensa: mala visibilidad
+1517|¡Ojos abiertos!
+1518|¡Abre los ojos!
+1519|Toca para no dormirte
+1520|Carrera con potenciador: no cuenta para la clasificación
+1521|Ronda 1v1: no cuenta para la clasificación
+1522|Esta carrera no cuenta para la clasificación.
+1523|Para la clasificación solo cuenta la carrera hasta aquí.
+1524|Potenciador de monedas: +{count, plural, one {# moneda} many {# de monedas} other {# monedas}}
+1525|Reto especial de {car}: coche desbloqueado
+1526|Reto especial de {car}: cumplido (coche disponible próximamente)
+1527|Reto especial · {task}
+1528|Maestría de {car} · Nivel {level}
+1529|Título «{title}»
+1530|{name} {tier}
+1531|Logro · {goal}
+1532|Tienda
+1533|Battle Pass
+1534|Diamantes: abrir la Tienda
+1535|{count, plural, one {#{open} diamante{close}} many {#{open} de diamantes{close}} other {#{open} diamantes{close}}}
+1536|Los diamantes necesitan una cuenta de juego
+1537|Inicia sesión para comprarlos o gastarlos.
+1538|Iniciar sesión
+1539|Inicia sesión para que los diamantes queden en tu cuenta de juego.
+1540|No se puede acceder a la tienda
+1541|Cargando saldo…
+1542|Pago en revisión ({count}). Los diamantes aparecerán tras la confirmación.
+1543|Inicia sesión con tu cuenta de juego.
+1544|Sin conexión con la tienda. No se ha cobrado ni abonado nada.
+1545|Falta la respuesta de la tienda. Estamos comprobando si la operación se ha realizado. Nunca se cobra dos veces.
+1546|La tienda aún no está configurada en el servidor.
+1547|{count, plural, one {Te falta # diamante.} many {Te faltan # de diamantes.} other {Te faltan # diamantes.}}
+1548|El precio o la oferta ha cambiado. No se ha cobrado nada: vuelve a comprobarlo.
+1549|La temporada ha cambiado o ha terminado. No se ha cobrado nada.
+1550|Ya has alcanzado el último nivel.
+1551|Ya no quedan tantos niveles. No se ha cobrado nada.
+1552|Tu progreso del pase aún no está sincronizado. No se ha cobrado nada. Espera un momento y vuelve a intentarlo.
+1553|Compra cancelada. No se ha cobrado nada.
+1554|El pago aún se está comprobando. Recibirás los diamantes en cuanto se confirme.
+1555|Las compras aún no están disponibles.
+1556|Las compras solo funcionan en la app de App Store o de Google Play.
+1557|Aquí no se pueden hacer compras.
+1558|La tienda de apps no ha completado la compra.
+1559|Ya tienes el Pase Premium.
+1560|Tu perfil de piloto aún no tiene la sesión iniciada online. No se ha cobrado nada. Reinicia el juego con conexión a internet y vuelve a intentarlo.
+1561|Crea primero un perfil de piloto con nombre. El Pase Premium va ligado a tu perfil. No se ha cobrado nada.

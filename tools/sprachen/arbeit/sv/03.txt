@@ -1,0 +1,260 @@
+521|Fälgar
+522|Toning
+523|Underglow
+524|Ingen
+525|Lätt
+526|Medel
+527|Limo
+528|Av
+529|Standard
+530|Retrodubbelhorn
+531|Fabrikssiren
+532|Italiensk fanfar
+533|Fartygshorn
+534|Blå
+535|Röd
+536|Grön
+537|Gul
+538|Orange
+539|Violett
+540|Lila
+541|Vit
+542|Svart
+543|Silver
+544|Guld
+545|Brons
+546|Krom
+547|Rosa
+548|Cyan
+549|Magenta
+550|Turkos
+551|Babyblå
+552|Petrol
+553|Autobahnblå
+554|Polarvit
+555|Nardogrå
+556|Neonblå
+557|Isblå
+558|Giftgrön
+559|Guldgul
+560|Neonröd
+561|Electric Blue
+562|Lime Green
+563|Neonrosa
+564|Renvit
+565|Varmvit
+566|Racing Red
+567|Välj språk
+568|Sök språk
+569|Rensa sökningen
+570|Använd enhetens språk
+571|Nuvarande
+572|Passar din enhet
+573|Alla språk
+574|Inget språk matchade sökningen.
+575|Förhandsvisning
+576|En körning till?
+577|Använd
+578|Språket måste laddas ner först, men det finns ingen anslutning just nu. Spelet fortsätter på {name}.
+579|{wanted} kunde inte laddas utan anslutning. Tills vidare körs spelet på {name}.
+580|Språket har ändrats
+581|Ångra: tillbaka till {name}
+582|Språk
+583|Byt språk
+584|Språk: {name}. Välj språk
+585|Engelska
+586|Tyska
+587|Tyska (Schweiz)
+588|Schweizertyska (Aargau)
+589|Franska
+590|Italienska
+591|Spanska (Spanien)
+592|Spanska (Latinamerika)
+593|Portugisiska (Brasilien)
+594|Portugisiska (Portugal)
+595|Nederländska
+596|Polska
+597|Turkiska
+598|Ryska
+599|Ukrainska
+600|Arabiska
+601|Japanska
+602|Koreanska
+603|Kinesiska (förenklad)
+604|Kinesiska (traditionell)
+605|Indonesiska
+606|Thailändska
+607|Vietnamesiska
+608|Hindi
+609|Malajiska
+610|Svenska
+611|Danska
+612|Norska
+613|Finska
+614|Tjeckiska
+615|Rumänska
+616|Grekiska
+617|Ungerska
+618|Albanska
+619|Kroatiska
+620|Serbiska (latinsk skrift)
+621|Nytt läge: Tidslopp
+622|5 km mot klockan: du startar med {start} s, och var och en av de fyra portarna ger {bonus} s. Kör ensam, mot din bästa tid eller mot en körning som en vän har delat.
+623|Fem banor
+624|Utöver Autobahn kör du nu över Alppasset, genom Tokyo Bay, runt Dynringen och genom Red Canyon.
+625|105 prestationer
+626|21 serier med fem nivåer vardera. Nivå V ger en profiltitel. Dina tidigare körningar räknas med.
+627|Slipstream och vägarbeten
+628|Håll dig {min} till {max} m bakom en bil tills den blå mätaren är full och sväng sedan ut i en ledig fil: en kort stund går det upp till {plus} km/h snabbare. Vägarbeten skyltas {distance} i förväg.
+629|Till tidsloppet
+630|Välj bana
+631|Visa prestationer
+632|Uppgifter
+633|Uppgifter, belöning att hämta
+634|I dag
+635|I dag
+636|Den här veckan
+637|Dag {n}
+638|Vecka {n}
+639|Hämta
+640|Hämtad
+641|Räknas i Klassiskt, Mot trafiken och 1v1, men inte i Tidslopp eller mot rivaler.
+642|{count, plural, one {# dag kvar} other {# dagar kvar}}
+643|{count, plural, one {# tim kvar} other {# tim kvar}}
+644|Slutar snart
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Kör totalt {km} km
+649|Kör {km} km den här veckan
+650|Kör {km} km i en enda körning
+651|Kör {km} km i läget Mot trafiken
+652|{count, plural, one {Gör # tajt eller hårfin omkörning} other {Gör # tajta eller hårfina omkörningar}}
+653|{count, plural, one {Gör # hårfin omkörning} other {Gör # hårfina omkörningar}}
+654|{count, plural, one {Passera # avfart} other {Passera # avfarter}}
+655|{count, plural, one {Nå multiplikatorn ×5 # gång} other {Nå multiplikatorn ×5 # gånger}}
+656|{count, plural, one {Gör # körning på minst {km} km} other {Gör # körningar på minst {km} km}}
+657|Uppgift
+658|Ej hämtade belöningar
+659|{coins, plural, one {Klart men inte hämtat ({days}): {tasks}. # mynt har redan satts in på ditt saldo.} other {Klart men inte hämtat ({days}): {tasks}. # mynt har redan satts in på ditt saldo.}}
+660|{task} (+{coins})
+661|Till uppgifterna
+662|{count, plural, one {mynt} other {mynt}}
+663|{count, plural, one {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# mynt} other {+# mynt}}
+665|{coins, plural, one {+# mynt · +{nitro} nitro} other {+# mynt · +{nitro} nitro}}
+666|Ny dag – listan är uppdaterad
+667|Dagsbelöning
+668|7 dagar
+669|Dag {from} till {to}
+670|Hämta dag {n}
+671|Hämtad i dag
+672|I morgon
+673|Mer i morgon
+674|{count, plural, one {Nästa om # tim} other {Nästa om # tim}}
+675|Nästa kommer snart
+676|Tillbaka till uppgifter
+677|Din svit
+678|{count, plural, one {# dag} other {# dagar}}
+679|{count, plural, one {# dag i rad} other {# dagar i rad}}
+680|Starta din svit
+681|Hämta varje dag och håll sviten vid liv.
+682|+{percent} % på dina mynt
+683|Svitbonus +{percent} %
+684|Om du missar en dag börjar sviten om från början.
+685|Nästa höjdpunkt
+686|{coins, plural, one {# mynt + {nitro} nitro} other {# mynt + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Dag {n}, hämtad
+689|Dag {n}, i dag
+690|DAG {n}
+691|SÄKRAD
+692|Dag {n} av 7
+693|Kan hämtas under ”Uppgifter” till midnatt.
+694|Ditt saldo har uppdaterats.
+695|Belöning mottagen
+696|Hämta nu
+697|Tajt omkörning
+698|Hårfint
+699|Dubbelt filbyte
+700|Slalom
+701|Genom luckan
+702|Kolonn
+703|Förbi lastbilsduellen
+704|Sista sekunden
+705|Slipstream
+706|Omkörd till höger
+707|Vägarbete avklarat
+708|Räddningsgata bildad
+709|Höll dig vaken
+710|Avfart
+711|Avfart i fartrus
+712|Combomästare
+713|Undvek vägbuffel
+714|Skakade av polisen
+715|Polisen kraschade
+716|Lurade polisen
+717|Fartkamera
+718|Kontrollen återtagen
+719|{action} {count}×
+720|Nitro
+721|Polis
+722|Boost
+723|Kom igång
+724|Steg {step} av {total}
+725|Profil
+726|Regskylt
+727|Förarkort
+728|VÄLKOMMEN TILL<br><span>HIGHWAY OVERDOSE</span>
+729|Skapa din förarprofil. Det tar mindre än en minut.
+730|Förarnamn
+731|3 till 16 tecken
+732|Din bil
+733|Din första bil
+734|Står redan i ditt garage
+735|DIN REGSKYLT
+736|Den första är gratis. Senare ändringar kostar mynt.
+737|Dina regskyltar hittills – vilken blir din personliga?
+738|Profil
+739|Profil, {cars}
+740|Varje regskylt finns bara en gång.
+741|DITT FÖRARKORT
+742|Stämmer allt? Du kan ändra det senare i profilen.
+743|Ändra
+744|Börja köra
+745|VÄLKOMMEN, {name}
+746|DIN RESA BÖRJAR NU.
+747|Hoppa över
+748|Ditt förarkort
+749|DRIVER CARD
+750|DRIVER ID
+751|Förare
+752|Din regskylt
+753|<i>MEDLEM SEDAN</i>{date}
+754|<i>KÖRD STRÄCKA</i>{n} KM
+755|Profilbild
+756|Välj profilbild
+757|Välj bild från galleriet
+758|Egna bilder förblir privata på den här enheten.
+759|Använd initialer
+760|Beskär bilden
+761|Zoom
+762|Använd
+763|Det är ingen bildfil.
+764|Bilden är för stor (högst 25 MB).
+765|Bilden är för liten.
+766|Den här webbläsaren kan inte öppna HEIC. Välj en JPG.
+767|Bilden kunde inte läsas.
+768|Svart racinghjälm
+769|Vit racinghjälm
+770|Röd racinghjälm
+771|Guldfärgad racinghjälm
+772|Racerförare
+773|Turboaggregat
+774|Varvräknare
+775|Sportbil framifrån
+776|Sportbil bakifrån
+777|Målflagga
+778|Motorväg på natten
+779|Namnet innehåller osynliga styrtecken.
+780|Ange ett spelarnamn.

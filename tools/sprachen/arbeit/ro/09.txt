@@ -1,0 +1,260 @@
+2088|Atinge Nitro în dreapta jos
+2089|Atinge Nitro în dreapta jos: {sec, plural, one {# secundă} few {# secunde} other {# de secunde}} de viteză în plus și puncte duble. Aici primești 2 butelii gratuit. Altele găsești în magazin și la recompensa zilnică.
+2090|Butonul rotund cu butelia, chiar în dreapta jos. Lângă el e claxonul, acela e doar de distracție.
+2091|Nitro pornit!
+2092|Derapaj
+2093|Atinge repede!
+2094|Imediat îți fuge spatele mașinii! Timpul curge mai încet: atinge cât de repede poți, până se umple cercul.
+2095|Cel mai repede merge cu două degete, pe rând.
+2096|Prea încet – mașina se răsucește. În jocul adevărat, cursa s-ar fi terminat. Încă o dată!
+2097|Control recăpătat!
+2098|Radare și mașini în pană
+2099|Evită mașina în pană, treci pe la radar
+2100|Pe banda de urgență sunt uneori mașini în pană: nu intra în ele! Radarul, în schimb, aduce puncte: cu cât ești mai rapid, cu atât mai multe (de la {speed}).
+2101|Rămâi pe cele trei benzi și merge de la sine.
+2102|Prins de radar!
+2103|Ieșiri
+2104|Treci pe lângă ieșire
+2105|Fiecare ieșire pe lângă care treci aduce puncte bonus. De la multiplicatorul ×3 este „{bonus}”, adică de două ori mai mult!
+2106|Ieșire!
+2107|Poliție
+2108|Rezistă până renunță
+2109|Ai depășit de 3× prea la limită sau ai stat prea mult pe banda de urgență? Atunci vine poliția. Rezistă până renunță (de obicei 30 de secunde, aici doar 12) sau fă-o să intre în trafic. În timpul urmăririi, punctele contează dublu.
+2110|Treci aproape de mașini: poliția trebuie să le evite („{bonus}”) și poate face accident.
+2111|Ai scăpat de poliție!
+2112|Evenimente
+2113|Schimbă banda înainte de lucrări
+2114|Cu cât ai mai mulți kilometri în total, cu atât se deblochează mai multe evenimente: tuneluri, culoare de urgență, furtuni… Aici e o zonă de lucrări: o bandă este închisă.
+2115|Fii atent la semnele de avertizare și schimbă banda la timp.
+2116|Lucrări trecute cu bine!
+2117|Accident
+2118|În parapetul din stânga
+2119|Un accident încheie cursa. Încearcă: intră în parapetul din stânga!
+2120|După accident îți vezi punctele, monedele și XP-ul pentru Battle Pass. În tutorial, desigur, nu se punctează nimic.
+2121|Cursă terminată!
+2122|Puncte
+2123|XP
+2124|Tutorial terminat!
+2125|Ești gata de autostradă.
+2126|Pe lângă Clasic mai există Contrasens (tot traficul vine spre tine), Contratimp ({distance} contra cronometru) și 1v1 cu prietenii. Le alegi sub logo.
+2127|Recompensa ta
+2128|Ai primit deja recompensa.
+2129|La turul meniului
+2130|Gata
+2131|Garaj
+2132|Aici îți alegi mașina și cumperi altele noi.
+2133|Tuning și aspect
+2134|Tuningul îți face mașina mai rapidă (motor, nitro…). La Aspect schimbi doar cum arată: vopsea, jante, stickere, neoane.
+2135|Showroom
+2136|Showroomul este profilul tău public de pilot: alege aici una dintre mașinile tale. Ceilalți o văd cu vopsea, tuning și număr de înmatriculare, plus datele tale de pilot, și îi pot da like. Ce este public stabilești în setări, la „Cont”.
+2137|Număr de înmatriculare
+2138|În profil (stânga sus) îți faci propriul număr de înmatriculare.
+2139|Obiective
+2140|Obiectivele zilnice și săptămânale aduc monede în plus.
+2141|Battle Pass
+2142|Cu fiecare cursă strângi XP și urci niveluri. Seria gratuită e pentru toți, Premium are recompense în plus.
+2143|Clasament și prieteni
+2144|Compară-te cu alții, găsește prieteni și provoacă-i la 1v1.
+2145|Mod
+2146|Aici alegi modul: Clasic, Contrasens, Contratimp sau 1v1.
+2147|Setări
+2148|Aici poți relua tutorialul oricând.
+2149|Încheie turul
+2150|Atinge ca să continui
+2151|Mod
+2152|Record
+2153|Timp record
+2154|Record {mode}: {points}
+2155|Cel mai bun timp Contratimp {track}: {time}
+2156|Cel mai bun timp Contratimp {track}: încă niciunul
+2157|Deschide magazinul
+2158|{count, plural, one {Mesaje, # necitit} few {Mesaje, # necitite} other {Mesaje, # necitite}}
+2159|Traseu: {track}, {region}. Alege traseul
+2160|Deschide profilul de pilot
+2161|Garaj
+2162|Obiective
+2163|Pass
+2164|Clasament
+2165|Rivali
+2166|Mesaje
+2167|Meniu
+2168|Setări
+2169|Clasic
+2170|Trafic normal, poliție și evenimente
+2171|Contrasens
+2172|Toți vin spre tine. Cât reziști?
+2173|Contratimp
+2174|5 km, 5 porți: ajungi la sosire până nu expiră timpul
+2175|1v1 cu prietenii
+2176|Live contra unui prieten, 3 runde
+2177|{count, plural, one {monedă} few {monede} other {de monede}}
+2178|{name} (blocat)
+2179|Editează profilul
+2180|Alege poza de profil
+2181|Elimină poza de profil
+2182|Numele tău de jucător
+2183|{count, plural, one {#× reușit} few {#× reușit} other {#× reușit}}
+2184|de la {km} km
+2185|Ratate
+2186|Ratat · {done} / {goal}
+2187|Ratat · {done} / {goal} km
+2188|{count, plural, one {# monedă neprimită} few {# monede neprimite} other {# de monede neprimite}}
+2189|Record
+2190|Curse
+2191|Kilometri
+2192|Cea mai lungă cursă
+2193|Viteză maximă
+2194|La milimetru
+2195|Scăpat de poliție
+2196|Poliție accidentată
+2197|Șoferi agresivi evitați
+2198|Nitro folosit
+2199|Cel mai bun multiplicator
+2200|Timp de condus
+2201|Cea mai lungă serie
+2202|Obiective îndeplinite
+2203|Mașini
+2204|Mașina preferată
+2205|Schimbi numărul?
+2206|Prea puține monede
+2207|Numărul actual
+2208|Numărul nou
+2209|Sold actual
+2210|Costul schimbării
+2211|Sold rămas
+2212|Următoarea schimbare
+2213|Pentru această schimbare a numărului de înmatriculare ai nevoie de {cost}.<br>Soldul tău este {balance}.<br>Îți mai lipsesc {missing}.
+2214|{count, plural, one {Schimbă pentru # monedă} few {Schimbă pentru # monede} other {Schimbă pentru # de monede}}
+2215|Cineva are deja acest număr de înmatriculare.
+2216|Cineva are deja acest număr de înmatriculare. Alege altul.
+2217|Prețul s-a schimbat. Nu ți s-a luat nimic din sold. Verifică noua sumă.
+2218|Bannerul „{name}”
+2219|Rama „{name}”
+2220|Recompense din sezonul trecut
+2221|Obținute, dar nerevendicate. Deja adăugate: {items}.
+2222|La Battle Pass
+2223|Battle Pass · Nivelul {level}, adăugat ulterior
+2224|{count}× {item}
+2225|încă {d} z {h} h
+2226|încă {h} h {m} min
+2227|încă {m} min
+2228|Showroom
+2229|Creează mai întâi un profil de pilot, ca alții să-ți poată vedea mașina.
+2230|Expune o mașină
+2231|Atinge o mașină din garajul tău. Ceilalți o văd cu vopseaua și tuningul tău.
+2232|Expusă
+2233|Salvat, dar încă neîncărcat. Se încarcă automat imediat ce serverul poate fi accesat din nou.
+2234|Raportează: {name}
+2235|De ce raportezi acest jucător? Verificăm fiecare raport.
+2236|Nume jignitor
+2237|Număr de înmatriculare sau vehicul jignitor
+2238|Fraudă sau trișat
+2239|Altceva
+2240|Opțional: ce anume? (max. 300 de caractere)
+2241|Blochează și jucătorul
+2242|Trimite raportul
+2243|Încă nu ai un profil online.
+2244|Raportarea nu este posibilă momentan. Încearcă din nou mai târziu.
+2245|Mulțumim pentru raport
+2246|Îl vom verifica.
+2247|Îl vom verifica. Jucătorul este blocat pentru tine.
+2248|Jucători blocați
+2249|Jucător
+2250|Deblochează
+2251|Nu ai blocat pe nimeni.
+2252|Nu vezi jucătorii blocați în clasamente și în Showroom, iar invitațiile lor la 1v1 nu sunt afișate.
+2253|Gata
+2254|Folosește un cod
+2255|Introdu codul cadou ca să primești recompense exclusive.
+2256|Cod cadou
+2257|Lipește
+2258|Lipește din clipboard
+2259|Lipirea nu este permisă. Ține apăsat și alege „Lipește”.
+2260|Folosește codul
+2261|Se verifică…
+2262|Cont
+2263|Oaspete – fără copie de siguranță
+2264|Offline – se salvează mai târziu
+2265|Conectat · salvare în așteptare
+2266|Conectat · salvat
+2267|{date} {time}
+2268|niciodată
+2269|Ultima salvare: <b>{at}</b>
+2270|Ultima salvare: <b>{at}</b> · progres nou în așteptare
+2271|Cont Highway Overdose
+2272|fără e-mail
+2273|Contul tău
+2274|Conectat cu {provider}
+2275|Deconectare
+2276|Salvează acum
+2277|Se salvează…
+2278|Salvat.
+2279|Fără conexiune. Se salvează automat imediat ce ești online.
+2280|Salvarea nu a reușit.
+2281|Te-ai deconectat. Progresul tău rămâne pe acest dispozitiv.
+2282|Șterge contul
+2283|Am uitat parola
+2284|Creează cont
+2285|Conectare
+2286|Introdu adresa ta de e-mail. Primești un link cu care îți setezi o parolă nouă.
+2287|Cu un cont, progresul tău este salvat. Îl poți lua cu tine pe un telefon nou și nu pierzi nimic dacă ștergi aplicația.
+2288|Ca oaspete, progresul se salvează doar pe acest dispozitiv. Dacă aplicația este ștearsă, progresul se pierde.
+2289|Conectare cu {provider}
+2290|sau cu un cont Highway Overdose
+2291|E-mail
+2292|Parolă
+2293|Parolă (min. 8 caractere)
+2294|Repetă parola
+2295|Trimite linkul
+2296|Retrimite e-mailul
+2297|Retrimite în {seconds} s
+2298|Înapoi la conectare
+2299|Ai deja cont? Conectează-te
+2300|Creează un cont nou
+2301|Ai uitat parola?
+2302|Introdu o adresă de e-mail validă.
+2303|Parola trebuie să aibă cel puțin 8 caractere.
+2304|Introdu parola.
+2305|Parolele nu coincid.
+2306|Dacă există un cont cu <b>{email}</b>, un link este pe drum. Verifică și folderul Spam.
+2307|Aproape gata: ți-am trimis un e-mail la <b>{email}</b>. Apasă pe linkul din el, apoi conectează-te aici.
+2308|Te-ai conectat. De acum, progresul tău se salvează automat.
+2309|E-mail confirmat, te-ai conectat.
+2310|Ștergi contul?
+2311|Se șterg datele tale de conectare, progresul din cloud și profilul tău online (clasament, prieteni, Showroom). Acest lucru <b>nu poate fi anulat</b>.<br><br>Progresul de pe acest dispozitiv se păstrează ca oaspete.
+2312|ELIMINA
+2313|Scrie {word} ca să confirmi
+2314|Confirmare
+2315|Șterge definitiv
+2316|Se șterge…
+2317|Ștergerea nu a reușit.
+2318|Contul tău a fost șters.
+2319|Ce progres păstrezi?
+2320|Pe acest dispozitiv și în contul tău sunt salvate progrese diferite. Celălalt este înlocuit, dar înainte punem o copie de siguranță pe dispozitiv.
+2321|Acest dispozitiv
+2322|Cont (cloud)
+2323|{km} km · {runs, plural, one {# cursă} few {# curse} other {# de curse}}
+2324|{cars, plural, one {# mașină} few {# mașini} other {# de mașini}} · {coins}
+2325|Combină-le pe ambele
+2326|Mașini, piese și recorduri din ambele. Numele și monedele vin din cont.
+2327|Parolă nouă
+2328|Parolă nouă (min. 8 caractere)
+2329|Repetă
+2330|Minimum 8 caractere.
+2331|Parolă schimbată. Te-ai conectat.
+2332|Autobahn
+2333|Germania
+2334|Poduri în pădure și turbine eoliene
+2335|Pasul Alpin
+2336|Elveția
+2337|Lac de munte și viaducte
+2338|Tokyo Bay
+2339|Japonia
+2340|Autostrăzi suspendate în lumini de neon
+2341|Inelul Dunelor
+2342|Emirate
+2343|Creste de nisip în lumina serii
+2344|Red Canyon
+2345|SUA
+2346|Gresie și poduri de oțel
+2347|{item}: {detail}

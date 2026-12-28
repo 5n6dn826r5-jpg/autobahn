@@ -1,0 +1,2339 @@
+0|E-Mail oder Passwort falsch.
+1|Bitte zuerst den Link in der Bestätigungs-Mail antippen.
+2|Für diese E-Mail gibt es schon ein Konto. Melde dich an.
+3|Das Passwort ist zu schwach (mindestens 8 Zeichen, nicht zu einfach).
+4|Zu viele Versuche. Bitte in ein paar Minuten nochmal.
+5|Diese E-Mail-Adresse ist ungültig.
+6|Registrieren ist gerade nicht möglich.
+7|Das neue Passwort muss anders sein als das alte.
+8|Das hat nicht geklappt. Bitte später nochmal versuchen.
+9|Keine Internetverbindung.
+10|Der Link ist abgelaufen. Bitte «Passwort vergessen» nochmal anfordern.
+11|Der Link ist abgelaufen oder wurde schon benutzt.
+12|Die Anmeldung hat nicht geklappt.
+13|Du bist schon mit einem anderen Konto angemeldet. Melde dich dort zuerst ab und öffne den Link dann noch einmal.
+14|Das Konto lässt sich gerade nicht löschen. Bitte versuche es später noch einmal.
+15|Wenn diese Adresse noch nicht bestätigt ist, ist eine neue Mail unterwegs. Schau auch im Spam-Ordner nach.
+16|Die letzte Mail ist gerade erst raus. Bitte warte noch kurz.
+17|Ohne Namen
+18|Dieser Code ist ungültig. Überprüfe deine Eingabe.
+19|Dieser Code wurde bereits eingelöst.
+20|Dieser Code ist leider abgelaufen.
+21|Dieser Code ist nicht mehr verfügbar.
+22|Du besitzt dieses Fahrzeug bereits.
+23|Zu viele ungültige Versuche. Bitte warte einen Moment.
+24|Dein Fahrerprofil konnte nicht bestätigt werden.
+25|Zum Einlösen eines Codes benötigst du eine Internetverbindung.
+26|Die Verbindung zum Server konnte nicht hergestellt werden. Versuche es später erneut.
+27|Dieser Code enthält Diamanten. Die gehören zu deinem Spielkonto: Melde dich an und löse ihn dann ein. Der Code bleibt gültig.
+28|Geschenkcodes sind auf dem Server noch nicht eingerichtet.
+29|Tagessicherung
+30|vor dem Abgleich
+31|vor einem Update
+32|ohne Datum
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# Fahrt} other {# Fahrten}} · {cars, plural, one {# Auto} other {# Autos}} · {coins, plural, other {# Münzen}}
+35|Sicherung laden
+36|Wähle den Stand, mit dem du weiterspielen willst. Der jetzige bleibt als Sicherung liegen.
+37|Auf diesem Gerät liegt keine lesbare Sicherung.
+38|Diese Sicherung liess sich nicht laden. Es wurde nichts verändert.
+39|Wirklich neu beginnen?
+40|Du startest ohne Autos, Münzen und Rekorde. Die Kopie deines alten Spielstands bleibt auf diesem Gerät liegen.
+41|Neu beginnen
+42|Das hat nicht geklappt: Der Gerätespeicher ist voll oder gesperrt.
+43|Speichern ist blockiert
+44|Dein Browser erlaubt dem Spiel keinen Speicher. Du kannst fahren, aber nach dem Schliessen ist alles weg. Erlaube Websitedaten für diese Seite oder verlasse den privaten Modus.
+45|Verstanden
+46|Zweites Fenster offen
+47|Das Spiel läuft in einem anderen Fenster mit einem anderen Profil. Damit nichts überschrieben wird, speichert dieses Fenster nicht mehr.
+48|Neu laden
+49|Spielstand wiederhergestellt
+50|Dein letzter Spielstand war beschädigt. Du spielst jetzt mit der Sicherung vom <b>{time}</b>. Was du danach gefahren oder gekauft hast, fehlt. Die beschädigte Datei haben wir aufgehoben.
+51|Andere Sicherung wählen
+52|Weiterspielen
+53|Spielstand nicht lesbar
+54|Dein Spielstand auf diesem Gerät ist beschädigt. Wir haben nichts überschrieben. Bis du dich entscheidest, wird nicht gespeichert.
+55|Sicherung laden ({count})
+56|Mit Konto anmelden
+57|Spielstand
+58|Dieses Fenster speichert nicht
+59|Nicht lesbar, es wird nicht gespeichert
+60|Sicherung vom {time} geladen
+61|Strecke
+62|Können
+63|Sammlung
+64|Kilometerjäger
+65|{km} km insgesamt
+66|Ausdauer
+67|{km} km in einer Fahrt
+68|Am Start
+69|{count, plural, one {# Runde} other {# Runden}}
+70|Abzweigung
+71|{count, plural, one {# Ausfahrt passiert} other {# Ausfahrten passiert}}
+72|Gegen den Strom
+73|{km} km als Geisterfahrer
+74|Millimeterarbeit
+75|{count, plural, one {# sehr knappes Manöver} other {# sehr knappe Manöver}}
+76|Sogwirkung
+77|{count, plural, one {# Windschatten-Schub} other {# Windschatten-Schübe}}
+78|Baustellenprofi
+79|{count, plural, one {# Baustelle ohne Kontakt} other {# Baustellen ohne Kontakt}}
+80|Schnelle Spur
+81|{count, plural, one {# Punkt in einer Fahrt} other {# Punkte in einer Fahrt}}
+82|Zielsicher
+83|{count, plural, one {# Tor im Zeitrennen} other {# Tore im Zeitrennen}}
+84|Auf die Sekunde
+85|{count, plural, one {# Zeitrennen im Ziel} other {# Zeitrennen im Ziel}}
+86|Persönliche Bestform
+87|{count, plural, one {# eigene Bestzeit verbessert} other {# eigene Bestzeiten verbessert}}
+88|Meine Sammlung
+89|{count, plural, one {# Auto im Besitz} other {# Autos im Besitz}}
+90|Vielseitig
+91|{count, plural, one {# verschiedenes Auto gefahren} other {# verschiedene Autos gefahren}}
+92|Lieblingsauto
+93|{km} km mit einem Auto
+94|Meisterstück
+95|{count, plural, one {# Auto auf Stufe 10} other {# Autos auf Stufe 10}}
+96|Seriensieger
+97|{count, plural, one {# Tag in Folge} other {# Tage in Folge}}
+98|Dranbleiben
+99|{count, plural, one {# abgeholte Tagesaufgabe} other {# abgeholte Tagesaufgaben}}
+100|Entdecker
+101|{count, plural, one {# Strecke mit 5 km} other {# Strecken mit 5 km}}
+102|Spurensuche
+103|{count, plural, one {# beendetes Geisterrennen} other {# beendete Geisterrennen}}
+104|Zweikampf
+105|{count, plural, one {# beendetes 1v1-Duell} other {# beendete 1v1-Duelle}}
+106|{count, plural, one {Erfolg: {list}} other {Erfolge: {list}}}
+107|{name} {tier}
+108|{name} {tier} (Titel)
+109|Erste Meter
+110|Profi
+111|Abzeichen «{name}»
+112|Titel «{title}»
+113|Profilrahmen «Stahl»
+114|Profilrahmen «Meistergold»
+115|Banner «Apex»
+116|Lack «Graphit Satin»
+117|Exklusiver Meisterlack
+118|Meisterschaft {car}: Stufe {level} · {reward}
+119|{car}-Fahrer
+120|{car}-Experte
+121|Battle Pass
+122|Meisterschaft
+123|Erfolg
+124|OK
+125|Weiter
+126|Zurück
+127|Schliessen
+128|Abbrechen
+129|Bestätigen
+130|Speichern
+131|Löschen
+132|Später
+133|Erneut versuchen
+134|Ja
+135|Nein
+136|Gratis
+137|Gesperrt
+138|Im Besitz
+139|Lädt …
+140|Hinweis
+141|Gerade keine Verbindung.
+142|Das hat nicht geklappt. Versuch es später noch einmal.
+143|Münzen
+144|Diamanten
+145|Nitro
+146|{count, plural, one {# Münze} other {# Münzen}}
+147|{count, plural, one {# Diamant} other {# Diamanten}}
+148|{count, plural, one {# Nitro} other {# Nitro}}
+149|{n} XP
+150|{count, plural, one {# Punkt} other {# Punkte}}
+151|{n} Pkt.
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# Tag} other {# Tage}}
+157|{count, plural, other {# Std.}}
+158|{count, plural, other {# Min.}}
+159|{count, plural, other {# Sek.}}
+160|{d, plural, one {# Tag} other {# Tage}} {h} Std.
+161|{h} Std. {m} Min.
+162|Standard
+163|Selten
+164|Episch
+165|Legendär
+166|Asphalt
+167|Leitplanke
+168|Mittelstreifen
+169|Nachtfahrt
+170|Blaulicht
+171|Rettungsgasse
+172|Multiplikator
+173|Tunnelblick
+174|Carbon Red
+175|Duellant
+176|Phantom
+177|Eventjäger
+178|Overdose
+179|Rote Linie
+180|Champion
+181|Midnight
+182|Silberpfeil
+183|Skyline bei Nacht
+184|Vollmond über der Stadt
+185|Feuerschein
+186|Apex
+187|Schlicht
+188|Silberrand
+189|Chrom
+190|Warnblinker
+191|Sirene
+192|Racing Red
+193|Doppelstreifen
+194|Gischt
+195|Platin
+196|Krone
+197|Code Black
+198|Laternenlicht
+199|Midnight Run
+200|Glut
+201|Goldrausch
+202|Stahl
+203|Meistergold
+204|Von Anfang an
+205|{km} km gesamt
+206|Rekord {points}
+207|{count}× Polizei abgehängt
+208|Multiplikator-Rekord ×{n}
+209|{count, plural, one {# 1v1-Sieg} other {# 1v1-Siege}}
+210|{count, plural, one {# Event abgeschlossen} other {# Events abgeschlossen}}
+211|{count}× Rettungsgasse gebildet
+212|{count}× Unwetter überstanden
+213|Nur über Geschenkcode
+214|Battle Pass Saison {n}
+215|Meisterschaft Stufe {n} mit einem Auto
+216|Rundenergebnis
+217|Punkte
+218|Punkte gesamt
+219|Distanz
+220|Rekord
+221|Neuer Rekord
+222|Bestenliste
+223|Bis zur Rettung
+224|Gewertet wird die Fahrt bis zur Rettung bei {distance}. Die Punkte danach zählen nur zum Rundenergebnis.
+225|Belohnungen
+226|{count, plural, one {Diamant} other {Diamanten}}
+227|Aufgaben
+228|Münzen verdoppeln
+229|Video
+230|Münzen verdoppelt
+231|Kein Video – nochmal
+232|Mit Video verdoppelt
+233|Rundendetails
+234|Rundendetails schliessen
+235|Zurück ins Rennen?
+236|Fahre mit {points, plural, other {# Punkten}} weiter. {note}
+237|Extraleben einsetzen
+238|Beim Beenden verfällt dein Extraleben.
+239|Weiterfahren?
+240|Sieh dir ein Werbevideo vollständig an und fahre mit <strong>{points, plural, other {# Punkten}}</strong> weiter.
+241|Werbung ansehen und weiterfahren
+242|WERBUNG
+243|Video ansehen & weiterfahren
+244|Keine Belohnung, Fahrt wird gewertet
+245|Runde beenden
+246|LIEFERUNG EINGETROFFEN
+247|{count, plural, one {# BELOHNUNG ERHALTEN} other {# BELOHNUNGEN ERHALTEN}}
+248|ZUM AUFDECKEN TIPPEN
+249|{done}/{total} AUFGEDECKT
+250|Alle aufdecken
+251|Belohnung {n} aufdecken
+252|Überspringen
+253|Standard
+254|Sport
+255|Elite
+256|Legendär
+257|FAHRZEUG
+258|NEUES FAHRZEUG
+259|MÜNZEN
+260|DIAMANTEN
+261|BANNER
+262|PROFILRAHMEN
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, other {+#<small> Münzen</small>}}
+266|{count, plural, other {+#<small> Diamanten</small>}}
+267|MÜNZEN ERHALTEN
+268|DIAMANTEN ERHALTEN
+269|{count, plural, other {+ {n} <small> Münzen</small>}}
+270|{count, plural, other {+ {n} <small> Diamanten</small>}}
+271|{count, plural, other {GUTHABEN {n} Münzen}}
+272|{count, plural, other {GUTHABEN {n} Diamanten}}
+273|Leistung
+274|Spitze
+275|Wischen zum Drehen
+276|LIEFERUNG ABGESCHLOSSEN
+277|{count, plural, other {+ # MÜNZEN}}
+278|{count, plural, other {+ # DIAMANTEN}}
+279|Jetzt fahren
+280|Zur Garage
+281|{kind} · <span>{rarity}</span>
+282|Fahrzeug
+283|Lack
+284|Titel
+285|Profilrahmen
+286|Banner
+287|Abzeichen
+288|Belohnung
+289|Gewöhnlich
+290|Selten
+291|Episch
+292|Legendär
+293|In der Garage ansehen
+294|Im Profil ansehen
+295|Fertig
+296|Alle überspringen
+297|Leg zuerst ein Fahrerprofil mit Namen an.
+298|Mehrere Spieler heissen so – nimm die Fahrer-ID.
+299|Kein Spieler gefunden.
+300|Das bist du selbst.
+301|Schon befreundet oder angefragt.
+302|Zu viele offene Anfragen.
+303|Nur Freunde können eingeladen werden.
+304|Die Einladung ist abgelaufen.
+305|Dein Online-Profil ist auf diesem Gerät nicht angemeldet.
+306|Auf dem Server liegt eine andere Bestzeit – fahr die Zeit noch einmal und teile dann.
+307|Die Aufzeichnung ist beschädigt oder zu gross.
+308|Das ist gerade nicht verfügbar. Versuch es später noch einmal.
+309|Gerade keine Verbindung – bitte noch einmal versuchen.
+310|Hat nicht geklappt.
+311|Noch einmal versuchen
+312|Wird gesendet …
+313|Sicher?
+314|Fertig
+315|Auto
+316|1v1
+317|1v1 gegen Freunde
+318|{rounds, plural, one {# Runde} other {# Runden}} · beide fahren gleichzeitig mit demselben Verkehr · wer zuerst crasht, verliert die Runde · ohne Polizei und Kontrollverlust
+319|Deine Fahrer-ID
+320|Kopieren
+321|Kopiert ✓
+322|Spielername oder Fahrer-ID
+323|Hinzufügen
+324|Gib einen Spielernamen oder eine Fahrer-ID ein.
+325|Diesen Spieler hast du blockiert.
+326|Ihr seid jetzt Freunde!
+327|Anfrage gesendet.
+328|Freunde
+329|– zum Einladen antippen
+330|Noch keine Freunde – füge jemanden über Namen oder Fahrer-ID hinzu.
+331|{count, plural, one {# 1v1-Sieg} other {# 1v1-Siege}}
+332|Blockieren
+333|{name} blockieren
+334|{name} entfernen
+335|Blockiert
+336|blockiert
+337|Spieler blockiert.
+338|Freund hinzugefügt.
+339|Freund entfernt. Geteilte Geister sind für euch beide nicht mehr sichtbar.
+340|Anfragen
+341|Gesendet
+342|Anfrage vom {date}
+343|Angefragt am {date}
+344|Annehmen
+345|Nein
+346|wartet auf Antwort
+347|Zurückziehen
+348|Anfrage an {name} zurückziehen
+349|Anfrage zurückgezogen.
+350|Anfrage abgelehnt.
+351|Diese Anfrage gibt es nicht mehr.
+352|Vergleich
+353|Mit {name} vergleichen
+354|Vergleich
+355|Du gegen {name}
+356|Du
+357|Abstand
+358|Lieblingsauto
+359|Rekorde je Modus
+360|Zeitrennen je Strecke
+361|Zeiten zählen nur mit gleicher Strecken-, Fahrzeug- und Regelversion. Ein Strich heisst: noch keine gemeldete Zeit.
+362|Vergleich nicht möglich.
+363|Geist
+364|Geist
+365|Geist von {name} auf {world} ansehen
+366|Freigegebene Fahrt von
+367|Leihwagen
+368|Einheitswagen, Serie, für beide gleich
+369|Zeit
+370|{delta} zu deiner Bestzeit
+371|Du hast hier noch keine Bestzeit
+372|Welt
+373|Strecke
+374|{count, plural, one {# Zwischentor} other {# Zwischentore}}, Ziel bei {km} km
+375|Regeln
+376|{start} s Startzeit, je Tor {bonus} s dazu
+377|Gleicher Startverkehr für beide, er reagiert auf deine Fahrweise. Ohne Nitro, Rettung und Extras. Der Geist kann dich nicht rammen.
+378|Zeitrennen starten
+379|Geteilte Zeitrennen
+380|– nur ausgewählte Freunde sehen sie
+381|{time} · an {count, plural, one {# Freund} other {# Freunde}}
+382|Zurückziehen
+383|Löschen?
+384|Geist gelöscht. Niemand kann ihn mehr laden.
+385|Geist teilen
+386|Du hast noch keine Freunde. Füge zuerst jemanden über Namen oder Fahrer-ID hinzu.
+387|Freunde öffnen
+388|Ausgewählte Freunde können gegen deine Fahrt antreten. Sie sehen nur Zeit und Fahrlinie. Du kannst die Freigabe jederzeit zurückziehen; nicht ausgewählte Freunde verlieren den Zugriff.
+389|Senden
+390|Zeit wurde nicht angenommen.
+391|Teilen hat nicht geklappt.
+392|{count, plural, one {Geteilt mit # Freund.} other {Geteilt mit # Freunden.}}
+393|Freigabe für alle Freunde zurückgezogen.
+394|1v1 einladen
+395|{name} einladen
+396|Einladung ging nicht.
+397|Warte auf {name} …
+398|Einladung gesendet. {name} muss annehmen – die Anfrage gilt 2 Minuten.
+399|Revanche angefragt. {name} muss annehmen – die Anfrage gilt 2 Minuten.
+400|Keine Antwort – Einladung abgelaufen.
+401|{name} hat abgelehnt.
+402|Einladung abgelaufen
+403|Die Einladung von {name} gilt nicht mehr.
+404|{name} fordert dich heraus
+405|Die Einladung öffnet sich, sobald du hier fertig bist.
+406|{name} fordert dich heraus!
+407|{name} will eine Revanche!
+408|1v1 · {rounds, plural, one {# Runde} other {# Runden}}
+409|Annehmen
+410|Ablehnen
+411|Die Einladung gilt nicht mehr.
+412|Verbinde mit {name} …
+413|Gleich geht’s los.
+414|Runde {round} von {total}
+415|LOS!
+416|Runde gewonnen!
+417|Runde verloren
+418|Nächste Runde gleich …
+419|Match beendet
+420|Du gewinnst das Match!
+421|{name} gewinnt
+422|1v1-Siege gesamt: {count}
+423|Revanche?
+424|Revanche fordern
+425|Nein, fertig
+426|Revanche ging nicht – lade über die Freundesliste ein.
+427|Match abgebrochen
+428|Match abgebrochen.
+429|Verbindung verloren – Match abgebrochen, keine Wertung.
+430|Verbindung nicht möglich – Match abgebrochen, keine Wertung.
+431|{name} ist nicht beigetreten – Match abgebrochen.
+432|{name} hat das Match verlassen – keine Wertung.
+433|{name} fährt mit einer anderen Spielversion. Ladet beide das Spiel neu, dann klappt das Match.
+434|{distance} m · {score} Pkt.
+435|Alle Autos
+436|Alle
+437|Im Besitz
+438|Nicht im Besitz
+439|Einzelansicht in 3D
+440|Raster
+441|Liste
+442|Sortieren
+443|Reihenfolge umkehren
+444|Freischaltung
+445|Preis
+446|Leistung (PS)
+447|Höchsttempo
+448|Name
+449|Kategorie
+450|Alle Kategorien
+451|Kaufautos
+452|Jetzt kaufbar
+454|Sonderaufgaben
+455|Marke
+456|Alle Marken
+457|Auto oder Marke
+458|Auto oder Marke suchen
+459|Filter
+460|Filter und Sortierung
+461|{count, plural, other {Filter und Sortierung, # aktiv}}
+462|Favoriten
+463|«{text}»
+464|Zurücksetzen
+465|{count, plural, one {# Auto} other {# Autos}}
+466|{count, plural, one {# Auto} other {# Autos}} · {filter}
+467|Filter zurücksetzen
+468|Du besitzt bereits alle verfügbaren Fahrzeuge.
+469|Wechsle zu «{tab}», um sie dir anzusehen.
+470|Alle Autos zeigen
+471|Favoriten sind immer deine eigenen Autos.
+472|Ein Auto, das du noch haben willst, markierst du mit dem Stern als Wunschauto.
+473|Du hast noch keine Favoriten.
+474|Tippe bei einem eigenen Auto auf das Herz, dann steht es hier und in der Garage ganz vorn.
+475|Kaufbare Autos besitzt du noch nicht.
+476|Wechsle zu «{tab}».
+477|Nicht im Besitz zeigen
+478|Gerade ist kein Auto kaufbar.
+479|Fahr weiter: Kilometer schalten neue Autos frei, Münzen bezahlen sie.
+480|Kein Auto gefunden.
+481|{filter} – unter «{tab}»
+482|Ausgewählt
+483|Ab {distance}
+484|Pass-Stufe {tier}
+485|Demnächst
+486|Sonderaufgabe
+487|Favorit
+488|Wunschauto
+489|{n} PS
+490|Strecke
+491|Knapp vorbei
+492|Haarscharf vorbei
+493|Durch die Lücke
+494|Slalom
+495|Serie
+496|Nitro-Manöver
+497|Ausfahrten
+498|Geisterfahrer 5 km
+499|Kontrolle zurückgewonnen
+500|100 Runden mit je mindestens 1 km beenden
+501|Runden
+502|9 Ausfahrten in einer Runde passieren
+503|Ausfahrten
+504|Mit ein und demselben Auto insgesamt 100 km fahren
+505|500-mal knapp oder sehr knapp vorbeifahren
+506|Manöver
+507|In einer einzigen Runde 25 km schaffen
+508|Insgesamt {points} Punkte über alle Runden sammeln
+509|Punkte
+510|OVERDOSE im Rivalen-Modus besiegen (nicht kaufbar)
+511|Sieg
+512|Im Geisterfahrer-Modus fünf Minuten in einer Runde durchhalten
+513|Sekunden
+514|Übernehmen
+515|Übernommen
+516|Kaufen
+517|Sättigung
+518|Helligkeit
+519|Farbkreis: Farbton und Sättigung
+520|Lack
+521|Felgen
+522|Tönung
+523|Unterboden
+524|Keine
+525|Leicht
+526|Mittel
+527|Limo
+528|Aus
+529|Standard
+530|Retro-Doppelhorn
+531|Werkssirene
+532|Italo-Fanfare
+533|Schiffshorn
+534|Blau
+535|Rot
+536|Grün
+537|Gelb
+538|Orange
+539|Violett
+540|Lila
+541|Weiss
+542|Schwarz
+543|Silber
+544|Gold
+545|Bronze
+546|Chrom
+547|Pink
+548|Cyan
+549|Magenta
+550|Türkis
+551|Babyblau
+552|Petrol
+553|Autobahnblau
+554|Polarweiss
+555|Nardograu
+556|Neonblau
+557|Eisblau
+558|Giftgrün
+559|Goldgelb
+560|Neonrot
+561|Electric Blue
+562|Lime Green
+563|Neonpink
+564|Reinweiss
+565|Warmweiss
+566|Racing Red
+567|Sprache wählen
+568|Sprache suchen
+569|Suche leeren
+570|Gerätesprache verwenden
+571|Aktuell
+572|Passend zu deinem Gerät
+573|Alle Sprachen
+574|Keine passende Sprache gefunden.
+575|Vorschau
+576|Noch eine Runde?
+577|Übernehmen
+578|Diese Sprache muss erst geladen werden, dafür fehlt gerade die Verbindung. Es bleibt bei {name}.
+579|{wanted} konnte ohne Verbindung nicht geladen werden. Bis dahin läuft das Spiel auf {name}.
+580|Sprache geändert
+581|Rückgängig: zurück zu {name}
+582|Sprache
+583|Sprache ändern
+584|Sprache: {name}. Sprache wählen
+585|Englisch
+586|Deutsch
+587|Deutsch (Schweiz)
+588|Schweizerdeutsch (Aargau)
+589|Französisch
+590|Italienisch
+591|Spanisch (Spanien)
+592|Spanisch (Lateinamerika)
+593|Portugiesisch (Brasilien)
+594|Portugiesisch (Portugal)
+595|Niederländisch
+596|Polnisch
+597|Türkisch
+598|Russisch
+599|Ukrainisch
+600|Arabisch
+601|Japanisch
+602|Koreanisch
+603|Chinesisch (vereinfacht)
+604|Chinesisch (traditionell)
+605|Indonesisch
+606|Thailändisch
+607|Vietnamesisch
+608|Hindi
+609|Malaiisch
+610|Schwedisch
+611|Dänisch
+612|Norwegisch
+613|Finnisch
+614|Tschechisch
+615|Rumänisch
+616|Griechisch
+617|Ungarisch
+618|Albanisch
+619|Kroatisch
+620|Serbisch (Lateinschrift)
+621|Neuer Modus: Zeitrennen
+622|5 km gegen die Uhr: Du startest mit {start} s, jedes der vier Tore schenkt {bonus} s. Fahre allein, gegen deine Bestzeit oder gegen die geteilte Fahrt eines Freundes.
+623|Fünf Strecken
+624|Neben der Autobahn fährst du jetzt über den Alpenpass, durch Tokyo Bay, um den Dünenring und durch den Red Canyon.
+625|105 Erfolge
+626|21 Reihen mit je fünf Stufen. Auf Stufe V gibt es einen Profiltitel. Bisherige Fahrten zählen mit.
+627|Windschatten und Baustellen
+628|Bleib {min} bis {max} m hinter einem Auto, bis die blaue Anzeige voll ist, und schere dann in eine freie Spur aus: kurz bis zu {plus} km/h mehr. Baustellen kündigen sich {distance} vorher an.
+629|Zum Zeitrennen
+630|Strecke wählen
+631|Erfolge ansehen
+632|Aufgaben
+633|Aufgaben, Belohnung verfügbar
+634|Heute
+635|Heute
+636|Diese Woche
+637|Tag {n}
+638|Woche {n}
+639|Abholen
+640|Abgeholt
+641|Zählt in Klassisch, Geisterfahrer und 1v1, nicht im Zeitrennen und gegen Rivalen.
+642|{count, plural, one {Noch # Tag} other {Noch # Tage}}
+643|{count, plural, other {Noch # Std.}}
+644|Endet bald
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Fahre insgesamt {km} km
+649|Fahre in dieser Woche {km} km
+650|Fahre {km} km in einer einzigen Fahrt
+651|Fahre {km} km im Geisterfahrer-Modus
+652|{count, plural, one {Schaffe # knappes oder sehr knappes Manöver} other {Schaffe # knappe oder sehr knappe Manöver}}
+653|{count, plural, other {Fahre #-mal haarscharf vorbei}}
+654|{count, plural, one {Passiere # Ausfahrt} other {Passiere # Ausfahrten}}
+655|{count, plural, other {Erreiche #-mal den Multiplikator ×5}}
+656|{count, plural, one {Schaffe # Fahrt mit mindestens {km} km} other {Schaffe # Fahrten mit mindestens {km} km}}
+657|Aufgabe
+658|Aufgabenlohn nachgereicht
+659|{coins, plural, one {Fertig, aber nicht abgeholt ({days}): {tasks}. Die # Münze ist schon gutgeschrieben.} other {Fertig, aber nicht abgeholt ({days}): {tasks}. Die # Münzen sind schon gutgeschrieben.}}
+660|{task} (+{coins})
+661|Zu den Aufgaben
+662|{count, plural, one {Münze} other {Münzen}}
+663|{count, plural, other {+ # Nitro}}
+664|{count, plural, one {+# Münze} other {+# Münzen}}
+665|{coins, plural, one {+# Münze · +{nitro} Nitro} other {+# Münzen · +{nitro} Nitro}}
+666|Neuer Tag – Anzeige aktualisiert
+667|Tagesbelohnung
+668|7 Tage
+669|Tag {from} bis {to}
+670|Tag {n} abholen
+671|Heute abgeholt
+672|Morgen
+673|Morgen geht’s weiter
+674|{count, plural, other {Morgen in # Std.}}
+675|Gleich geht’s weiter
+676|Zurück zu Aufgaben
+677|Deine Serie
+678|{count, plural, one {# Tag} other {# Tage}}
+679|{count, plural, one {# Tag in Serie} other {# Tage in Serie}}
+680|Starte deine Serie
+681|Täglich abholen und die Serie halten.
+682|+{percent} % auf deine Münzen
+683|Serienbonus +{percent} %
+684|Verpasst du einen Tag, beginnt die Serie von vorn.
+685|Nächster Höhepunkt
+686|{coins, plural, one {# Münze + {nitro} Nitro} other {# Münzen + {nitro} Nitro}}
+687|{reward} · {bonus}
+688|Tag {n}, Abgeholt
+689|Tag {n}, Heute
+690|TAG {n}
+691|GESICHERT
+692|Tag {n} von 7
+693|Bis Mitternacht unter «Aufgaben» abholbar.
+694|Dein Guthaben wurde aktualisiert.
+695|Belohnung erhalten
+696|Jetzt abholen
+697|Knapp überholt
+698|Haarscharf
+699|Doppelter Spurwechsel
+700|Slalom
+701|Durch die Lücke
+702|Kolonne
+703|Elefantenrennen überholt
+704|Last Second
+705|Windschatten
+706|Rechts überholt
+707|Baustelle gemeistert
+708|Rettungsgasse gebildet
+709|Wach geblieben
+710|Ausfahrt
+711|Ausfahrt im Rausch
+712|Combo-Meister
+713|Drängler ausgewichen
+714|Polizei abgehängt
+715|Polizei gecrasht
+716|Polizei ausgetrickst
+717|Geblitzt
+718|Kontrolle zurückgewonnen
+719|{action} {count}×
+720|Nitro
+721|Polizei
+722|Boost
+723|Einrichtung
+724|Schritt {step} von {total}
+725|Profil
+726|Kennzeichen
+727|Fahrerkarte
+728|WILLKOMMEN BEI<br><span>HIGHWAY OVERDOSE</span>
+729|Leg dein Fahrerprofil an. Das dauert keine Minute.
+730|Fahrername
+731|3 bis 16 Zeichen
+732|Dein Auto
+733|Dein erstes Auto
+734|Steht schon in deiner Garage
+735|DEIN KENNZEICHEN
+736|Das erste ist kostenlos. Spätere Änderungen kosten Münzen.
+737|Deine bisherigen Kennzeichen – welches wird dein persönliches?
+738|Profil
+739|Profil, {cars}
+740|Jedes Kennzeichen gibt es nur einmal.
+741|DEINE FAHRERKARTE
+742|Alles richtig? Du kannst sie später im Profil ändern.
+743|Ändern
+744|Losfahren
+745|WILLKOMMEN, {name}
+746|DEINE REISE BEGINNT JETZT.
+747|Überspringen
+748|Deine Fahrerkarte
+749|DRIVER CARD
+750|DRIVER ID
+751|Fahrer
+752|Dein Kennzeichen
+753|<i>MITGLIED SEIT</i>{date}
+754|<i>GEFAHRENE DISTANZ</i>{n} KM
+755|Profilbild
+756|Profilbild wählen
+757|Bild aus Galerie wählen
+758|Eigene Bilder bleiben privat auf diesem Gerät.
+759|Initialen verwenden
+760|Ausschnitt wählen
+761|Zoom
+762|Übernehmen
+763|Das ist keine Bilddatei.
+764|Das Bild ist zu gross (höchstens 25 MB).
+765|Das Bild ist zu klein.
+766|HEIC kann dieser Browser nicht öffnen. Bitte als JPG wählen.
+767|Das Bild konnte nicht gelesen werden.
+768|Schwarzer Rennhelm
+769|Weisser Rennhelm
+770|Roter Rennhelm
+771|Goldener Rennhelm
+772|Rennfahrer
+773|Turbolader
+774|Drehzahlmesser
+775|Sportwagen vorn
+776|Sportwagen hinten
+777|Zielflagge
+778|Autobahn bei Nacht
+779|Der Name enthält unsichtbare Steuerzeichen.
+780|Bitte gib einen Spielernamen ein.
+781|Bitte nur einzelne Leerzeichen.
+782|Erlaubt sind Buchstaben, Zahlen, Leerzeichen, _ . und -.
+783|Mindestens 3 Zeichen.
+784|Höchstens 16 Zeichen.
+785|Der Name braucht mindestens einen Buchstaben oder eine Zahl.
+786|Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.
+787|Dieser Name ist für das Spiel reserviert.
+788|Wird gerade gespeichert …
+789|Der Preis hat sich geändert. Bitte prüfe den neuen Betrag.
+790|Für diese Kennzeichenänderung benötigst du {count, plural, one {# Münze} other {# Münzen}}.
+791|Es gibt neue Preise. Bitte lade das Spiel neu.
+792|Es wurde nichts abgebucht.
+793|Speichern fehlgeschlagen – nichts wurde abgebucht.
+794|Hol dir Highway Overdose
+795|Füge das Spiel zu deinem Home-Bildschirm hinzu – dann startet es wie eine echte App, im Vollbild, mit Ton und auch ohne Internet.
+796|Version {date} {time}
+797|Link kopieren
+798|Link kopiert ✓
+799|Trotzdem hier im Browser spielen
+800|Highway Overdose ist fürs Handy gemacht. Öffne diesen Link auf deinem iPhone oder Android-Handy und füge das Spiel zum Home-Bildschirm hinzu.
+801|Geschafft!
+802|Highway Overdose ist jetzt auf deinem Startbildschirm. Öffne es dort, um zu spielen.
+803|Tippe unten auf <b>•••</b> oder auf das <b>Teilen</b>-Symbol
+804|Wähle <b>Teilen</b> und dann <b>Zum Home-Bildschirm</b> (evtl. nach unten scrollen)
+805|Tippe oben rechts auf <b>Hinzufügen</b>
+806|Starte <b>Highway Overdose</b> vom Home-Bildschirm
+807|<b>Link in WhatsApp, Instagram & Co. geöffnet?</b> Dann geht es dort nicht. Kopiere den Link und öffne ihn in <b>Safari</b>.
+808|App installieren
+809|Tippe in Chrome oben rechts auf <b>⋮</b>
+810|Wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>
+811|Bestätige mit <b>Installieren</b>
+812|Starte <b>Highway Overdose</b> vom Startbildschirm
+813|Du bist in einer App wie Instagram oder WhatsApp. Öffne den Link zuerst in <b>Chrome</b>.
+814|Battle Pass
+815|Belohnungen
+816|Missionen
+817|Boosts
+818|Titel
+819|{d} T {h} Std
+820|{h} Std {m} Min
+821|{m} Min
+822|Saison {n}
+823|Noch {time}
+824|Premium
+825|Gratis
+826|Stufe {n}
+827|STUFE
+828|Stufe {n} anzeigen
+829|Stufe auswählen
+830|Stufen
+831|Max. Stufe
+832|Vorherige Stufen
+833|Nächste Stufen
+834|Noch <b>{xp} XP</b> bis {reward}
+835|Erreiche Stufe {n} zum Freischalten.
+836|Neue Belohnung abholbar
+837|Stufen überspringen
+838|Überspringen
+839|Fortschritt
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|{xp} XP fehlen
+843|XP
+844|Hauptpreis {prize} ansehen
+845|Hauptpreis · Stufe {n}
+846|Abholen
+847|Bereits abgeholt
+848|{count, plural, one {# Belohnung abholbar} other {# Belohnungen abholbar}}
+849|Hinspringen
+850|offene Belohnungen
+851|abgeholt
+852|abholen
+853|abholbar
+854|Premium nötig
+855|gesperrt
+856|Stufe {n}, {track}, {reward}, {state}
+857|Stufe {n} · {track}
+858|Stufe {n} · {track} · jetzt abholbar
+859|Ab Stufe {n}
+860|Premium · ab Stufe {n}
+861|Bonus-Kiste
+862|Bonus-Kiste ansehen
+863|Je {xp} XP <b>{coins, plural, one {+# Münze} other {+# Münzen}}</b>
+864|Je {xp} XP <b>{coins, plural, one {+# Münze} other {+# Münzen}}</b> · <b>{count, plural, one {# Kiste} other {# Kisten}} bereit</b>
+865|{count, plural, one {Bonus-Kiste abholen} other {Bonus-Kisten ×# abholen}}
+866|{count, plural, one {Bonus-Kiste abholen} other {Bonus-Kisten ×# abholen}} · +{coins}
+867|Du hast Stufe {n} erreicht. Für je {xp} weitere XP bekommst du eine Bonus-Kiste.
+868|Ab Stufe {n} gibt es für je {xp} weitere XP eine Bonus-Kiste.
+869|Zu den Missionen
+870|{count, plural, one {+# Münze} other {+# Münzen}}
+871|{a} + {b}
+872|+ {extra}
+873|Titel
+874|Banner
+875|Rahmen
+876|Hupe
+877|Lack
+878|Saison-Lack
+879|Kennzeichen
+880|Unterboden
+881|Startanimation
+882|Extra
+883|Titel «{name}»
+884|Hupe «{name}»
+885|Lack «{name}»
+886|Saison-Lack «{name}»
+887|Kennzeichen «{name}»
+888|Unterboden «{name}»
+889|Startanimation «{name}»
+890|Retro-Doppelhorn
+891|Werkssirene
+892|Italo-Fanfare
+893|Schiffshorn
+894|Polarweiss Perleffekt
+895|Carbon-Schwarz
+896|Industrie-Rost
+897|Chamäleon
+898|Chrom Racing Red
+899|Neon-Glow
+900|Chrom Silber
+901|Midnight Run
+902|Schwarzes Retro
+903|Chrom-Rahmen
+904|Saison-Rahmen
+905|Pulsieren
+906|Farbwechsel
+907|Glut
+908|Polizei-Blitz
+909|Nachtblau
+910|Reifenqualm Weiss-Silber
+911|Reifenqualm Lila
+912|Reifenqualm Rot
+913|Auspuff-Flammen
+914|Auspuff-Fehlzündungen
+915|Burnout
+916|Autobahn-Raser
+917|Tunnelratte
+918|Polizeischreck
+919|Nachtfalke
+920|Standstreifen-König
+921|Highway Legend
+922|Schrauber
+923|Nachtschicht
+924|Asphalt-König
+925|XP-Boost
+926|2× XP für {count, plural, one {# Fahrt} other {# Fahrten}}
+927|Münzen-Boost
+928|2× Münzen für {count, plural, one {# Fahrt} other {# Fahrten}}
+929|Polizei-Puffer
+930|Polizei erst nach 5 statt 3 knappen Überholungen ({count, plural, one {# Fahrt} other {# Fahrten}})
+931|Start-Multiplikator
+932|Alle Aktionen ×{factor} ({count, plural, one {# Fahrt} other {# Fahrten}})
+933|Zweite Chance
+934|1× weiterfahren nach einem Crash ({count, plural, one {# Fahrt} other {# Fahrten}})
+935|×{n}
+936|{count, plural, one {# Fahrt} other {# Fahrten}}
+937|{name} · {info}
+938|Aktiv · noch {count, plural, one {# Fahrt} other {# Fahrten}}
+939|Aktiv
+940|Aktivieren
+941|Trotzdem aktivieren
+942|Fundorte
+943|In dieser Saison nicht im Pass.
+944|{ready} verfügbar · {active} aktiv
+945|Pass-Boost · nicht das Herz von der Strecke
+946|Die Zweite Chance ist ein Pass-Boost. Das Herz, das du auf der Strecke einsammelst, ist davon unabhängig.
+947|{count, plural, one {# Fahrt} other {# Fahrten}} ohne Bestenliste
+948|{count, plural, one {Mit diesem Boost zählt die nächste Fahrt nicht für die Bestenliste.} other {Mit diesem Boost zählt jede der nächsten # Fahrten nicht für die Bestenliste.}}
+949|Ausgerüstet
+950|Titel auswählen
+951|{count, plural, one {# freigeschaltet} other {# freigeschaltet}}
+952|Dein Titel steht auf deiner Fahrerkarte. Hol dir den ersten im Pass.
+953|Titel ablegen
+954|In dieser Saison
+955|Premium holen
+956|Premium ansehen
+957|Premium für {price}
+958|Premium aktiv
+959|Premium-Pass
+960|Die Premium-Reihe ist für diese Saison freigeschaltet.
+961|Erhalte Zugriff auf die Premium-Belohnungen dieser Saison. Das Freischalten überspringt keine Stufen.
+962|Geschenkcode
+963|Premium ist gerade nicht verfügbar.
+964|Nochmal anhören
+965|Zur Garage
+966|Stufe {n} · jetzt in deiner Garage
+967|Abgeholt · {reward}
+968|Bonus-Kiste · {count, plural, one {+# Münze} other {+# Münzen}}
+969|Neue Tagesmission
+970|{boost} aktiviert
+971|{title} ausgerüstet
+972|Titel abgelegt
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP-Boost ×2)
+975|Battle Pass: +{xp} XP (davon {bonus} durch Doppelte XP)
+976|Pass-Stufe {n} erreicht!
+977|Mission erledigt: {mission} (+{xp} XP)
+978|Erledigt
+979|Tauschen
+980|Täglich
+981|Wöchentlich
+982|Neue Missionen in
+983|Wochenmissionen laufen unabhängig von den Tagesmissionen.
+984|Du hast deinen heutigen Tausch genutzt.
+985|Du kannst pro Tag eine offene Mission tauschen.
+986|Mission tauschen
+987|«{mission}» gegen eine neue Tagesmission tauschen? Der bisherige Fortschritt dieser Mission verfällt. Ein Tausch pro Tag.
+988|Mission nicht mehr verfügbar
+989|Fahre {count} km
+990|Überhole {count}× knapp
+991|Überhole {count}× knapp in einer Runde
+992|Schaffe {count}× «Haarscharf»
+993|Schaffe {count}× «Haarscharf» in einer Runde
+994|Hänge {count}× die Polizei ab
+995|Hänge die Polizei {count}× in einer Runde ab
+996|Fahre eine Runde über {count} km
+997|{count, plural, one {Fahre # Runde über {min} km} other {Fahre # Runden über {min} km}}
+998|Erreiche Multiplikator ×{count}
+999|{count, plural, one {# Runde mit Multiplikator ×{min}} other {# Runden mit Multiplikator ×{min}}}
+1000|Erreiche in {count, plural, one {# Runde} other {# Runden}} Multiplikator ×{min}
+1001|Nutze {count}× Nitro
+1002|Fahre {count} km am Stück ohne Crash
+1003|Fahre an {count, plural, one {# Ausfahrt} other {# Ausfahrten}} vorbei (eine Runde)
+1004|Fahre in {count, plural, one {# Runde} other {# Runden}} an je {min, plural, one {# Ausfahrt} other {# Ausfahrten}} vorbei
+1005|Schliesse {count, plural, one {# Event} other {# Events}} ab
+1006|Bilde {count}× eine Rettungsgasse
+1007|Fahre durch {count, plural, one {# Tunnel} other {# Tunnel}}
+1008|Erreiche {count} km/h
+1009|{count, plural, one {# Runde} other {# Runden}} über {min} km/h
+1010|Erreiche in {count, plural, one {# Runde} other {# Runden}} {min} km/h
+1011|{count, plural, one {# Punkt} other {# Punkte}} in einer Runde
+1012|Sammle {count, plural, one {# Punkt} other {# Punkte}}
+1013|{count}× Windschatten
+1014|Weiche {count, plural, one {# Drängler} other {# Dränglern}} aus
+1015|Fahre {count} km im Geisterfahrer-Modus
+1016|Spiele {count, plural, one {# 1v1-Match} other {# 1v1-Matches}}
+1017|Gewinne {count, plural, one {# 1v1-Match} other {# 1v1-Matches}}
+1018|{count}× «Rechts überholt»
+1019|Meistere {count, plural, one {# Baustelle} other {# Baustellen}}
+1020|Lass dich {count}× blitzen
+1021|Sammle {count, plural, one {# Münze} other {# Münzen}}
+1022|Sammle {count, plural, one {# Münze} other {# Münzen}} in Fahrten
+1023|Fahre an {count, plural, one {# Tag} other {# verschiedenen Tagen}}
+1024|Erledige {count, plural, one {# Tagesmission} other {# Tagesmissionen}}
+1025|Überstehe {count}× Unwetter
+1026|Passiere {count, plural, one {# Schwertransport} other {# Schwertransporte}}
+1027|Fahre {count, plural, one {# Runde} other {# Runden}}
+1028|{a} {b}
+1029|{info} Kommt mit einem Update.
+1030|{info}. Aktivieren im Pass-Reiter «{tab}».
+1031|{info}. Geboostete Fahrten zählen nicht für die Bestenliste. Aktivieren im Pass-Reiter «{tab}».
+1032|{count, plural, one {# Münze sofort aufs Konto.} other {# Münzen sofort aufs Konto.}}
+1033|Das Auto kommt direkt in deine Garage, inklusive Tuning und Optik.
+1034|Erscheint auf deiner Fahrerkarte unter deinem Namen. Auswahl im Pass-Reiter «{tab}».
+1035|Hintergrund deiner Fahrerkarte und deines Eintrags in der Bestenliste.
+1036|Rahmen um dein Profilbild – im Profil und in der Bestenliste.
+1037|Rahmen für dein Kennzeichen, für alle deine Autos. Auswahl im Profil unter «Kennzeichen-Rahmen».
+1038|Neuer Unterboden-Modus. Tuning → Optik → Extras → Unterboden (braucht die Unterbodenbeleuchtung am Auto).
+1039|Farbiger Reifenqualm bei Doppel-, Slalom-Manövern und Kontrollverlust. Tuning → Optik → Extras → Qualm.
+1040|Beim Losfahren drehen die Räder kurz durch – mit Qualm in deiner Qualmfarbe.
+1041|Feuerstoss aus den Endrohren beim Zünden und am Ende von Nitro. Tuning → Optik → Extras → Auspuff.
+1042|Drei Knalle mit Flammen und Funken, wenn Nitro endet. Tuning → Optik → Extras → Auspuff.
+1043|Neue Hupe für den Hupen-Knopf beim Fahren. Tuning → Optik → Extras → Hupe.
+1044|Pass-Lack für alle deine Autos, gratis. Tuning → Optik → Lack → Pass-Lacke.
+1045|Vorschau Kennzeichen
+1046|Heck
+1047|Vorne
+1048|Zufall
+1049|Zurücksetzen
+1050|Übernehmen
+1051|Schriften: GL-Nummernschild (frei), D-DIN (OFL) · Flaggen: flag-icons (MIT) · Kantonswappen: ch-canton-symbols (CC BY-SA 4.0) · DE-Kürzel: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Name oder Kürzel
+1054|Stadt oder Kürzel suchen
+1055|Land wählen
+1056|Name, ISO oder Kennung (z. B. FL)
+1057|Kennung {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · Kennzeichen von {country}
+1060|{codes} · keine Pkw-Kennzeichen
+1061|{codes} · in Arbeit
+1062|{codes} · wie {country}
+1063|Favorit: {country}
+1064|Favoriten
+1065|Zuletzt verwendet
+1066|{count, plural, one {# Treffer} other {# Treffer}}
+1067|Alle Länder A–Z
+1068|Alle
+1069|Europa
+1070|Asien
+1071|Afrika
+1072|Nordamerika
+1073|Südamerika
+1074|Ozeanien
+1075|Albanien
+1076|Österreich
+1077|Bosnien und Herzegowina
+1078|Belgien
+1079|Schweiz
+1080|Tschechische Republik
+1081|Deutschland
+1082|Spanien
+1083|Frankreich
+1084|Vereinigtes Königreich
+1085|Griechenland
+1086|Kroatien
+1087|Italien
+1088|Liechtenstein
+1089|Nordmazedonien
+1090|Niederlande
+1091|Polen
+1092|Serbien
+1093|Türkei
+1094|Kosovo
+1095|Kennzeichen
+1096|Bezirk
+1097|Art
+1098|Zahlen und Buchstaben
+1099|Kanton
+1100|Nummer
+1101|Kraj
+1102|Erste Ziffer
+1103|Rest
+1104|Ortskürzel
+1105|Buchstaben
+1106|Zahlen
+1107|Matrícula
+1108|Département
+1109|Ortskennung
+1110|Altersangabe
+1111|Zufallsbuchstaben
+1112|Stadt
+1113|Ziffern und Buchstaben
+1114|Kennung
+1115|Region
+1116|Kenteken
+1117|Kreis
+1118|Serie
+1119|Ort
+1120|Provinz
+1121|Buchstaben und Zahlen
+1122|Normalkennzeichen
+1123|Wunschkennzeichen
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Basel-Landschaft
+1129|Basel-Stadt
+1130|Freiburg
+1131|Genf
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Luzern
+1136|Neuenburg
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Tessin
+1145|Uri
+1146|Waadt
+1147|Wallis
+1148|Zug
+1149|Zürich
+1150|{code} Kreis {name}
+1151|{code} Warschau ({name})
+1152|Warschau-West
+1153|Łódź-Ost
+1154|{name} (Stadt)
+1155|{name} (Bezirk)
+1156|Heckformat
+1157|Frontformat
+1158|Einzeilig {size}
+1159|Zweizeilig {size}
+1160|Langformat {size}
+1161|Hochformat {size}
+1162|Lang {size}
+1163|Rechteckig {size}
+1164|{size} mit UK-Feld
+1165|{size} zweizeilig
+1166|In diesem Land / Bundesstaat gibt es kein Frontkennzeichen.
+1167|Kein Frontkennzeichen
+1168|Kein Kennzeichen
+1169|Ist dein Kennzeichen
+1170|Schon vergeben
+1171|Offline: Ob das Kennzeichen frei ist, wird beim Speichern geprüft.
+1172|Dieses Kennzeichen hat schon jemand.
+1173|Dieses Kennzeichen ist frei.
+1174|Das Kennzeichen lässt sich gerade nicht laden. Prüfe deine Verbindung.
+1175|Höchstens {max, plural, one {# Zeichen} other {# Zeichen}}, gerade sind es {n}.
+1176|Diese Zeichenfolge ist nicht erlaubt.
+1177|{field}: gibt es nicht.
+1178|{field} auswählen.
+1179|{field} eingeben.
+1180|{field}: erlaubt sind {list}.
+1181|{field}: Diese Kombination wird nicht vergeben.
+1182|{field}: wird nicht vergeben.
+1183|{field}: genau {count, plural, other {# Ziffern}}.
+1184|{field}: genau {count, plural, other {# Zeichen}}.
+1185|{field}: {min} bis {max, plural, one {# Ziffer} other {# Ziffern}}.
+1186|{field}: {min} bis {max, plural, one {# Zeichen} other {# Zeichen}}.
+1187|{field}: nur Ziffern.
+1188|{field}: keine 0 am Anfang.
+1189|{field}: ab {value}.
+1190|{field}: höchstens {value}.
+1191|{field}: «{char}» ist nicht erlaubt.
+1192|Landeshauptstadt: 4 bis 6 Zeichen.
+1193|Bezirk: 3 bis 5 Zeichen.
+1194|Wunschkennzeichen: zuerst Buchstaben, dann Ziffern (z. B. ABC 1).
+1195|Normalkennzeichen: zuerst Ziffern (ohne 0 am Anfang), dann Buchstaben (z. B. 123 AB).
+1196|Altersangabe: 02–26 oder 51–76.
+1197|Zwei Buchstaben, drei Ziffern, zwei Buchstaben, z. B. AB 123 CD (ohne O, Q, V, W, X, Y; nicht mit Z).
+1198|Format A12-B-345 mit den Buchstaben A, E, O, J, K, M, T.
+1199|Format 1-ABC-123: Ziffer 1–9, drei Buchstaben, drei Ziffern.
+1200|Nach dem Kraj-Buchstaben: eine Ziffer, dann vier Ziffern (z. B. 1A2 3456).
+1201|Vier Ziffern und drei Konsonanten, z. B. 1234 BCD (keine Vokale, kein Q, kein Ñ).
+1202|Format AA-123-AA (ohne I, O, U; nicht SS, nicht WW am Anfang).
+1203|Drei Buchstaben (A B E Z H I K M N O P T Y X), Strich, vier Ziffern.
+1204|Drei oder vier Ziffern, Strich, ein oder zwei Buchstaben, z. B. 123-AB.
+1205|Zwei Buchstaben, drei Ziffern, zwei Buchstaben, z. B. GH 123AB (ohne I, O, Q, U).
+1206|Vier Ziffern und zwei Buchstaben, z. B. 1234 AB (ohne Q, W, X, Y).
+1207|Kenteken: Seriennummer nach RDW-Muster, z. B. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|Serie passt nicht zum Kreiscode (2 Buchstaben: 12345, 1234A, 123AC; 3 Buchstaben: A123, 12AC).
+1209|Drei oder vier Ziffern, Strich, zwei Buchstaben, z. B. 123-AB.
+1210|Nach der Provinz: 1 Buchstabe + 4–5 Ziffern, 2 Buchstaben + 3–4 Ziffern oder 3 Buchstaben + 2–3 Ziffern.
+1211|Drei Ziffern (101–999) und zwei Buchstaben A–Q, z. B. 234-AB.
+1212|520 × 112 nach DPSHTRR. Kein Regionalcode. Buchstaben ohne O, Q, V, X, Y, W; Z am Anfang nur für Staatsfahrzeuge.
+1213|520 × 120 bzw. 300 × 200, Schrifthöhe 67 mm, rot-weiss-rote Randstreifen (Streifenhöhe 8 mm geschätzt). Landeswappen stark vereinfacht mit Landesname. Schrift: D-DIN als Annäherung. Behördenkürzel (BH, BP, FV, JW, Landesregierungen) nicht wählbar. Kürzel B = Bregenz (die Quelle nennt B auch für die Burgenländische Landesregierung).
+1214|520 × 110, ohne Länderfeld, ohne Ortsbezug. Nur Buchstaben, die im Lateinischen und Kyrillischen gleich aussehen: A E O J K M T.
+1215|520 × 110, Schrift und Rand rubinrot (RAL 3003). Format Ziffer-drei Buchstaben-drei Ziffern.
+1216|Masse vorn 300 × 80, hinten 500 × 110 oder 300 × 160 (Wikipedia/VTS). Schrift: D-DIN als Annäherung an die Schweizer Schilderschrift. Höchstens 6 Ziffern; kantonale Höchstwerte nicht einzeln belegt. Rand und Schrifthöhen aus Referenzbildern abgeleitet.
+1217|520 × 110. Zweites Zeichen = Kraj-Buchstabe, dann Ziffer oder Buchstabe, Leerzeichen, vier Ziffern.
+1218|FE-Mittelschrift (GL-Nummernschild, frei), bei zu langer Kombination Engschrift wie in der FZV. Plaketten vereinfacht gezeichnet. Euro-Feld 44 mm über die Innenhöhe (Quelle nennt 45 × 88 mm, Darstellung nach Referenzfotos).
+1219|500 × 110, landesweite Nummer: vier Ziffern und drei Konsonanten (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, Nummer landesweit (nicht an den Ort gebunden). Rechtes Feld: Departementsnummer frei wählbar. Buchstaben ohne I, O, U; SS und WW nicht vergeben.
+1221|Vorn weiss, hinten gelb, Zeichenhöhe 79 mm, Gruppenabstand 33 mm. Die vorgeschriebene Schrift (Charles Wright 2001) ist nicht frei: D-DIN Bold als Annäherung. Ortskennung: erster Buchstabe nach DVLA-Gebieten (ohne I, Q, Z), zweiter ohne I, Q, Z (nicht jede Kombination ist tatsächlich vergeben). Nordirland-Format noch offen.
+1222|520 × 110. Nur Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (gleich aussehend wie A B E Z H I K M N O P T Y X).
+1223|520 × 110. Kroatisches Wappen zwischen Stadtcode und Ziffern. Q, W, X, Y werden nicht verwendet.
+1224|Hinten 520 × 110, vorne 360 × 110. Rechtes Feld (Jahr/Provinz) ist freiwillig. Buchstaben ohne I, O, Q, U.
+1225|Weisse Schrift auf Schwarz, Eckenradius 1 cm, kleines Staatswappen (gold/rot geteilt, schwarz umrandet) zwischen FL und Nummer. Schrift wie in der Schweiz: D-DIN als Annäherung. Bis 5 Ziffern.
+1226|520 × 110, Rahmenlinie mit Eckradius 12. Rotes Feld: Regionalcode und die zwei Endbuchstaben in Kyrillisch. Buchstaben ohne Q, W, X, Y.
+1227|Kenteken-Schrift ist nicht frei: D-DIN Bold als Annäherung. Zeilenaufteilung auf dem 340 × 210-Schild nicht belegt (angenommen: Gruppen 1–2 oben, Gruppe 3 unten).
+1228|520 × 110. Zweibuchstabige Kreiscodes: 5 Ziffern, 4 Ziffern + Buchstabe oder 3 Ziffern + 2 Buchstaben; dreibuchstabige: Buchstabe + 3 Ziffern oder 2 Ziffern + 2 Buchstaben. Kein Q; B, D, I, O, Z nicht in der Serie.
+1229|520 × 110 (Infobox; im Text 520,5 × 112,9). Zwischen Ortscode und Ziffern das Serbische Kreuz im Schild, darunter der Ortscode in Kyrillisch. Seit 2017 keine Ć Č Š Ž Đ W Y in der Serie.
+1230|520 × 110, blauer TR-Streifen ohne EU-Sterne. Schrift nicht benannt: D-DIN Bold als Annäherung. Buchstaben ohne Ç Ğ İ Ö Ş Ü Q W X; nach dem Provinzcode höchstens 6 Zeichen.
+1231|520 × 110, weiss reflektierend, schwarzer Rahmen 4 mm, schwarze Schrift. Regionalcode, Wappen, drei Ziffern (ab 101), Strich, zwei Buchstaben A–Q.
+1232|Rivalen
+1233|Sammle Ruf in normalen Fahrten, erfülle die Aufgabe des nächsten Rivalen – dann fordert er dich heraus. Im Rennen fährst du einen Leihwagen in Serie.
+1234|Platz {place}
+1235|«{text}»
+1236|Dein Leihwagen
+1237|BESIEGT
+1238|Dein Ruf
+1239|nächste Stufe {n}
+1240|{count, plural, other {{n} Münzen}}
+1241|{n} Pass-XP
+1242|{n} Ruf
+1243|Titel «{title}»
+1244|Lack + Sticker
+1245|Revanche
+1246|Revanche · Belohnung bereit
+1247|Herausfordern
+1248|Strecke
+1249|Noch gesperrt – erfülle beides:
+1250|Ruf {n} / {goal}
+1251|Fahr los – er taucht in deiner nächsten Fahrt auf.
+1252|Herausforderung · Platz {place}
+1253|Revanche · Platz {place}
+1254|Rennen gewonnen · Platz {place}
+1255|Rennen verloren · Platz {place}
+1256|Crash – Rennen verloren · Platz {place}
+1257|Angehalten – Rennen verloren · Platz {place}
+1258|VS
+1259|Dein Leihwagen: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} PS · 0–100 in {time} s · {speed} km/h · Serie, ohne Tuning
+1261|Strecke: <b>{distance}</b>
+1262|Strecke: <b>{distance}</b> · etwas stärker als beim ersten Mal
+1263|Los geht’s
+1264|Leihwagen lädt …
+1265|Revanche gewonnen – die Wochen-Belohnung hast du schon.
+1266|Lack «{paint}» für deinen {car}
+1267|Neu: Titel «{title}» · {paints} · Sticker «{sticker}»
+1268|Neu: Titel «{title}» · {paints} · Sticker «{sticker}» · <b>{special}</b> in deiner Garage
+1269|Nächster Rivale · Platz {place}
+1270|{ruf} Ruf + {task}
+1271|Du hast alle 10 Rivalen besiegt. Du bist jetzt die Nummer 1.
+1272|Nur {n} s!
+1273|Nochmal
+1274|Ruf: +{n} (gesamt {total})
+1275|Rivale {name}: {task}
+1276|Ein Rivale wartet auf dich – fahr los!
+1277|{name} ist gecrasht!
+1278|Die Polizei jagt euch beide!
+1279|Phase 1: Dichter Verkehr
+1280|Phase 2: Polizei
+1281|Phase 3: Unwetter
+1282|RIVALE ENTDECKT
+1283|SIEG
+1284|{n} / {goal, plural, one {# Fahrt im Klassik-Modus beenden} other {# Fahrten im Klassik-Modus beenden}}
+1285|{goal, plural, one {# Fahrt im Klassik-Modus beenden} other {# Fahrten im Klassik-Modus beenden}}
+1286|{n} / {goal} km auf dem Standstreifen fahren
+1287|{goal} km auf dem Standstreifen fahren
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Drängler ausgewichen
+1291|{goal}× Drängler ausgewichen
+1292|{n} / {goal} × Windschatten
+1293|{goal}× Windschatten
+1294|{n} / {goal} × Doppelter Spurwechsel
+1295|{goal}× Doppelter Spurwechsel
+1296|{n} / {goal} × Polizei abgehängt
+1297|{goal}× Polizei abgehängt
+1298|{n} / {goal} × Haarscharf
+1299|{goal}× Haarscharf
+1300|{n} / {goal} × Ausbrechen abgefangen
+1301|{goal}× Ausbrechen abgefangen
+1302|{n} / {goal} × Combo-Meister
+1303|{goal}× Combo-Meister
+1304|Tacho-Tim
+1305|Tim Limette
+1306|Einsteiger, macht oft Fehler – gut zum Reinkommen.
+1307|Tacho-Tamer
+1308|Du bist also der Neue? Wir sehen uns.
+1309|Hoffentlich hast du Zeit mitgebracht!
+1310|Hehe, vorbei!
+1311|Uff, das war knapp!
+1312|Warte doch mal!
+1313|Siehst du meine Rücklichter?
+1314|Okay … du bist gut.
+1315|Vielleicht beim nächsten Mal, Anfänger.
+1316|Die Familienkutsche
+1317|Familien-Babyblau
+1318|Spass-Rivale, überraschend schnell, nimmt gern den Standstreifen.
+1319|Familienschreck
+1320|Mama hat gesagt, ich darf heute schnell fahren!
+1321|Anschnallen, Kinder!
+1322|Platz da, Familie kommt!
+1323|Huch! Die Kinder schlafen!
+1324|Wir haben Pause gemacht, okay?
+1325|Wer bremst, verliert!
+1326|Okay … du bist gut. Die Kinder sind beeindruckt.
+1327|Von einem Familienwagen abgehängt. Autsch.
+1328|Retro-Ralle
+1329|Ralles Retro-Orange
+1330|Fährt ständig Slalom und blockiert dabei Spuren.
+1331|Ralle-Räumer
+1332|Früher war alles besser – auch die Autos.
+1333|Old School, Baby!
+1334|Retro schlägt Modern!
+1335|Hoppla, schön geschlängelt!
+1336|Mein Vergaser braucht kurz …
+1337|Links, rechts, links – kannst du das?
+1338|Okay … du bist gut. Fast wie in den 80ern.
+1339|Klassiker gewinnen eben.
+1340|Der Drängler
+1341|Drängler-Mattschwarz
+1342|Klebt an deiner Stossstange, drängelt und schiebt dich Richtung Verkehr.
+1343|Drängler-Schreck
+1344|Linke Spur ist meine Spur.
+1345|Mach Platz oder ich mach ihn mir!
+1346|Rechts ist frei, Schnecke!
+1347|Weg da!
+1348|Ich sitz dir im Nacken …
+1349|Lichthupe gefällig?
+1350|Okay … du bist gut. Respekt.
+1351|Hab doch gesagt: Platz da!
+1352|Nachtfalke
+1353|Nachtfalke Violett
+1354|Rennen bei Nacht. Er ist etwas schneller – nur mit Windschatten holst du ihn ein.
+1355|Falkenjäger
+1356|Die Nacht gehört mir.
+1357|Halt dich an meinen Rücklichtern fest.
+1358|Zu langsam für die Nacht.
+1359|Knapp. Aber elegant.
+1360|Nutz meinen Windschatten, solange du kannst.
+1361|Im Dunkeln sieht man dich gar nicht.
+1362|Okay … du bist gut. Die Nacht gehört jetzt dir.
+1363|Im Dunkeln bist du verloren.
+1364|Die Zwillinge
+1365|Zwilling Türkis
+1366|Zwilling Magenta
+1367|Zwei Gegner gleichzeitig: Du musst vor beiden ins Ziel. Einer blockt, einer zieht davon.
+1368|Zwillingsbrecher
+1369|Wir sind zu zweit. Du nicht.
+1370|Doppelt hält besser!
+1371|Einer von uns ist immer vorn.
+1372|Huch – Bruder, pass auf!
+1373|Mein Bruder regelt das.
+1374|Komm doch vorbei … wenn du kannst.
+1375|Okay … du bist gut. Sogar gegen uns beide.
+1376|Zwei gegen einen – war klar.
+1377|Outlaw
+1378|Outlaw Blutrot
+1379|Brutal beim Beschleunigen, schwächer bei hohem Tempo. Die Polizei jagt euch beide.
+1380|Gesetzeshüter
+1381|Regeln? Nie gehört.
+1382|Hörst du die Sirenen? Die sind für uns.
+1383|V8 sagt Tschüss!
+1384|Ha! Fast!
+1385|Oben raus fehlt mir die Luft …
+1386|Die Cops kriegen dich zuerst!
+1387|Okay … du bist gut. Für einen Gesetzestreuen.
+1388|Outlaws gewinnen immer.
+1389|Der Professor
+1390|Professor Silber
+1391|Fährt perfekte Linien ohne Fehler. Nur mit gutem Nitro-Timing zu schlagen (3 Nitro für das Rennen gestellt).
+1392|Professor-Bezwinger
+1393|Interessant. Lass uns das berechnen.
+1394|Die Ideallinie lügt nie.
+1395|Physik ist auf meiner Seite.
+1396|Präzise wie immer.
+1397|Eine kleine Abweichung. Wird korrigiert.
+1398|Deine Linie ist … ineffizient.
+1399|Okay … du bist gut. Das war nicht berechnet.
+1400|Wie vorhergesagt.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|Mitten im Rennen kommen Unwetter und ein Tunnel dazu.
+1404|Teufelsaustreiber
+1405|Willkommen in der Hölle.
+1406|Es wird gleich ungemütlich.
+1407|Brenn!
+1408|Heiss, oder?
+1409|Der Sturm ist auf meiner Seite.
+1410|Spürst du die Hitze?
+1411|Okay … du bist gut. Teuflisch gut.
+1412|Zur Hölle mit dir.
+1413|OVERDOSE Black
+1414|Rennen in 3 Phasen: dichter Verkehr → Polizei → Unwetter. 3 Nitro für das Rennen gestellt.
+1415|OVERDOSE-Bezwinger
+1416|Du hast keine Ahnung, worauf du dich einlässt.
+1417|Zu langsam.
+1418|Das ändert nichts.
+1419|Du bist nur ein Schatten.
+1420|Okay … du bist gut. Du bist jetzt die Overdose.
+1421|Komm wieder, wenn du bereit bist.
+1422|km/h
+1423|Windschatten
+1424|bereit
+1425|ausscheren
+1426|Probefahrt: {car} – eine Fahrt
+1427|Auto
+1428|Geschenk im Postfach
+1429|Knapp vorbei
+1430|Kein Nitro
+1431|Kein Nitro mehr
+1432|Kein Nitro – im Shop kaufen
+1433|Polizei!
+1434|Verstärkung!
+1435|Polizei gecrasht!
+1436|Polizei gibt auf
+1437|Abgehängt!
+1438|Polizei aus
+1439|Geblitzt · {speed}
+1440|Zweite Chance!
+1441|Weiter geht’s!
+1442|{n} Sekunden
+1443|+{count, plural, other {# Punkte}}
+1444|+{count, plural, other {# Münzen}}
+1445|Extraleben gesammelt
+1446|Superboost
+1447|Doppelte XP
+1448|+1 Diamant
+1449|Leihwagen wird bereitgestellt …
+1450|Ziel!
+1451|Zeit abgelaufen
+1452|Geist: {name}
+1453|Geist: deiner Bestzeit
+1454|Freund
+1455|Die gespeicherte Fahrt ist beschädigt.
+1456|Geist nicht geladen: {reason} Fahrt ohne Geist.
+1457|Die Freigabe wurde zurückgezogen.
+1458|Der Geist wurde gelöscht.
+1459|Online-Profil nicht angemeldet.
+1460|Zeitüberschreitung.
+1461|Kein Online-Profil.
+1462|Der Server hat abgelehnt.
+1463|Keine Aufzeichnung vorhanden.
+1464|Die Aufzeichnung ist beschädigt.
+1465|Geister sind auf dem Server noch nicht eingerichtet.
+1466|Im 1v1 gibt es keine Pause
+1467|Beenden heisst aufgeben: Das Rennen ist dann verloren.
+1468|Beenden heisst aufgeben: Es zählt keine Zeit.
+1469|Im Tutorial wird nichts gewertet. Du kannst später weitermachen.
+1470|Strecke
+1471|Modus
+1472|Distanz
+1473|Tempo
+1474|Zeit
+1475|Punkte
+1476|Rivalen
+1477|1v1
+1478|Erwischt!
+1479|Angehalten!
+1480|Aufgegeben
+1481|Runde beendet
+1482|Runde gewonnen
+1483|{points, plural, other {# Punkte}} · {distance}
+1484|Aus
+1485|Weiss-Silber
+1486|Lila
+1487|Rot
+1489|Flammen
+1490|Fehlzündungen
+1491|Stauende
+1492|Baustelle
+1493|Verlorene Ladung
+1494|Tunnel
+1495|Rettungsgasse
+1496|Schwertransport
+1497|Unwetter
+1498|Sportwagen-Konvoi
+1499|Sekundenschlaf
+1500|Neues Event freigeschaltet: {event}
+1501|STAUENDE
+1502|Warnblinker voraus
+1503|Baustelle voraus
+1504|VERLORENE LADUNG
+1505|Links auf der Fahrbahn
+1506|Mitte auf der Fahrbahn
+1507|Rechts auf der Fahrbahn
+1508|Martinshorn! Rettungsgasse bilden
+1509|RETTUNGSGASSE
+1510|Platz machen – Spur wechseln
+1511|Rettungsgasse gebildet!
+1512|SCHWERTRANSPORT
+1513|Überbreite – links vorbei
+1514|Sportwagen-Konvoi!
+1515|UNWETTERWARNUNG
+1516|Starkregen – schlechte Sicht
+1517|Wach!
+1518|Augen auf!
+1519|Tippe, um wach zu bleiben
+1520|Geboostete Runde – zählt nicht für die Bestenliste
+1521|1v1-Runde – zählt nicht für die Bestenliste
+1522|Diese Runde zählt nicht für die Bestenliste.
+1523|Für die Bestenliste zählt nur die Fahrt bis hierher.
+1524|Münzen-Boost: +{count, plural, other {# Münzen}}
+1525|Sonderaufgabe {car} – freigeschaltet
+1526|Sonderaufgabe {car} – erfüllt (Auto demnächst verfügbar)
+1527|Sonderaufgabe · {task}
+1528|Meisterschaft {car} · Stufe {level}
+1529|Titel «{title}»
+1530|{name} {tier}
+1531|Erfolg · {goal}
+1532|Shop
+1533|Battle Pass
+1534|Diamanten: Shop öffnen
+1535|{count, plural, other {#{open} Diamanten{close}}}
+1536|Diamanten brauchen ein Spielkonto
+1537|Melde dich an, um sie zu kaufen oder auszugeben.
+1538|Anmelden
+1539|Melde dich an, damit die Diamanten deinem Spielkonto gehören.
+1540|Shop nicht erreichbar
+1541|Guthaben wird geladen …
+1542|Zahlung wird geprüft ({count}). Die Diamanten erscheinen nach der Bestätigung.
+1543|Bitte melde dich mit deinem Spielkonto an.
+1544|Keine Verbindung zum Shop. Es wurde nichts gebucht.
+1545|Die Antwort vom Shop fehlt. Wir prüfen, ob gebucht wurde. Es wird nie doppelt gebucht.
+1546|Der Shop ist auf dem Server noch nicht eingerichtet.
+1547|Dir fehlen {count, plural, other {# Diamanten}}.
+1548|Preis oder Angebot hat sich geändert. Es wurde nichts gebucht – bitte neu prüfen.
+1549|Die Saison hat gewechselt oder ist beendet. Es wurde nichts gebucht.
+1550|Du hast die letzte Stufe schon erreicht.
+1551|So viele Stufen sind nicht mehr übrig. Es wurde nichts gebucht.
+1552|Dein Pass-Stand ist noch nicht abgeglichen. Es wurde nichts gebucht. Warte kurz und versuch es noch einmal.
+1553|Kauf abgebrochen. Es wurde nichts abgebucht.
+1554|Die Zahlung wird noch geprüft. Die Diamanten kommen, sobald sie bestätigt ist.
+1555|Käufe sind noch nicht freigeschaltet.
+1556|Käufe gehen nur in der App aus dem App Store oder von Google Play.
+1557|Käufe sind hier nicht möglich.
+1558|Der Store hat den Kauf nicht abgeschlossen.
+1559|Du hast den Premium-Pass schon.
+1560|Dein Fahrerprofil ist online noch nicht angemeldet. Es wurde nichts gebucht. Starte das Spiel mit Internet neu und versuche es noch einmal.
+1561|Leg zuerst ein Fahrerprofil mit Namen an. Der Premium-Pass gehört zu deinem Profil. Es wurde nichts gebucht.
+1562|Der Premium-Pass ist gerade nicht im Shop.
+1563|Der Kauf konnte noch nicht bestätigt werden. Er wird beim nächsten Start erneut geprüft.
+1564|Das hat nicht geklappt. Es wurde nichts gebucht.
+1565|Diamanten tauschen
+1566|Webshop
+1567|Store
+1568|Boost
+1569|Ein Vorrat für alle Autos
+1570|Saison {no}
+1571|Gratis
+1572|Gratis: {coins, plural, one {# Münze} other {# Münzen}} + {nitro} Nitro
+1573|Video ansehen · noch {left}× heute
+1574|Für heute aufgebraucht – morgen wieder
+1575|Doppelte Battle-Pass-XP
+1576|Aktiv für deine nächste Fahrt
+1577|Für die nächste Fahrt · noch {left}× heute
+1578|Tägliches Glücksrad
+1579|Münzen, Nitro oder XP-Boost gewinnen
+1580|Heute schon gedreht – morgen wieder
+1581|+{coins, plural, one {# Münze} other {# Münzen}} und {nitro} Nitro erhalten.
+1582|Doppelte Battle-Pass-XP für deine nächste Fahrt aktiv.
+1583|Video läuft …
+1584|Kein Video verfügbar oder abgebrochen – es gab nichts. Versuch es gleich noch einmal.
+1585|Kein Video verfügbar oder abgebrochen. Versuch es gleich noch einmal.
+1586|Glücksrad
+1587|1× am Tag drehen – nach einem kurzen Video.
+1588|Heute schon gedreht – morgen wieder.
+1589|Drehen · Video
+1590|Das Rad dreht …
+1591|Gewonnen: <b>{prize}</b>
+1592|Gewonnen: <b>{prize}</b> – im Battle Pass unter Boosts aktivieren.
+1593|XP-Boost (3 Fahrten)
+1594|{n}× N₂O
+1595|XP ×2
+1596|Münzen tauschen
+1597|Gerade gibt es keine Tauschangebote.
+1598|Tausch wählen
+1599|{coins, plural, one {# Münze} other {# Münzen}} für {diamonds, plural, one {# Diamant} other {# Diamanten}}
+1600|{coins, plural, one {# Münze} other {# Münzen}} für {diamonds, plural, one {# Diamant} other {# Diamanten}} – zu wenig Diamanten
+1601|{percent} % mehr Münzen je Diamant
+1602|Du bezahlst mit Diamanten aus deinem Guthaben – kein Echtgeld, kein Rücktausch.
+1603|Ausgabe aus deinem Guthaben. Kein Rücktausch.
+1604|{count, plural, one {# Diamant} other {# Diamanten}} tauschen
+1605|{count, plural, one {# Münze} other {# Münzen}} gutgeschrieben.
+1606|Du bekommst
+1607|Kosten
+1608|Dein Guthaben
+1609|Diamanten danach
+1610|Münzen danach
+1611|Saison
+1612|Dir fehlen {count, plural, other {#{open} Diamanten{close}}}.
+1613|Zu den Diamantpaketen
+1614|Wird gebucht …
+1615|Neue Vorschau nötig
+1616|{count, plural, one {# Diamant} other {# Diamanten}} ausgeben
+1617|Gerade gibt es keine Diamantpakete.
+1618|Pakete
+1619|Diamantpaket {name}, {count, plural, one {# Diamant} other {# Diamanten}}, {price} – {status}
+1620|Preis nicht verfügbar
+1621|Noch nicht freigeschaltet
+1622|Nicht verfügbar
+1623|Im Webshop kaufen
+1624|Kaufen
+1625|Preis lädt …
+1626|Paket {name}
+1627|Paket {name} · {unit} je 100
+1628|Paket {name} · bester Stückpreis
+1629|Paket {name} · {unit} je 100 · bester Stückpreis
+1630|Kauf mit echtem Geld im Webshop auf highwayoverdose.com. Die Diamanten erscheinen danach automatisch im Spiel.
+1631|Kauf mit echtem Geld über deinen Store. Es gilt der dort angezeigte Preis.
+1632|Diamanten verfallen nicht, auch nicht beim Saisonwechsel. Keine Auszahlung, kein Rücktausch, kein Handel zwischen Spielern.
+1633|Diamantpaket
+1634|Fahrer
+1635|Gast
+1636|Gesamtpreis
+1637|Kauf mit echtem Geld
+1638|Kauf mit echtem Geld · {price}
+1639|Der Kauf läuft im Webshop. Melde dich dort mit demselben Spielkonto an.
+1640|Der Store zeigt dir den endgültigen Preis und fragt nach deiner Bestätigung.
+1641|Webshop öffnen
+1642|Weiter zum Store
+1643|Webshop geöffnet. Nach dem Kauf erscheinen die Diamanten hier.
+1644|{count, plural, one {# Diamant} other {# Diamanten}} gutgeschrieben.
+1645|Testmodus
+1646|Es wird kein echtes Geld abgebucht.
+1647|Stufen überspringen
+1648|Mit Diamanten · ab {n}
+1649|Gerade läuft keine Saison. Stufen können nicht gekauft werden.
+1650|Du hast die letzte Stufe erreicht.
+1651|Bis zum Ende
+1652|{count, plural, one {# Stufe} other {# Stufen}}
+1653|Stufe {from} auf {to}
+1654|Stufe {from} auf {to} · je Stufe {percent} % günstiger
+1655|Du bist auf Stufe {level} von {tiers}. Stufen schalten die Belohnungen frei, die du dann wie gewohnt abholst. Premium-Belohnungen gibt es nur mit dem Premium-Pass – ein Stufenkauf schaltet ihn nicht frei.
+1656|Diese Belohnungen werden abholbar:
+1657|Diese Belohnungen werden abholbar (Premium nur mit Premium-Pass):
+1658|Stufe
+1659|Gratis
+1660|Premium
+1661|Aktuelle Stufe
+1662|Zielstufe
+1663|Dein Fortschritt innerhalb der Stufe bleibt erhalten. Fahrerlevel und Bestenliste ändern sich nicht.
+1664|Stufe {level} erreicht. Hol dir deine Belohnungen im Battle Pass.
+1665|Premium-Pass
+1666|Schon freigeschaltet
+1667|Diese Saison
+1668|Premium freischalten
+1669|Schaltet die Premium-Reihe dieser Saison frei, auch für schon erreichte Stufen. Gilt nur für die laufende Saison.
+1670|Premium-Pass freigeschaltet. Hol dir deine Premium-Belohnungen im Battle Pass.
+1671|Banner «{name}»
+1672|Banner
+1673|Rahmen «{name}»
+1674|Rahmen
+1675|Belohnung
+1676|{coins, plural, one {# Münze} other {# Münzen}} aus dem Shop übernommen.
+1677|{tiers, plural, one {# Battle-Pass-Stufe} other {# Battle-Pass-Stufen}} aus dem Shop übernommen.
+1678|{coins, plural, one {# Münze} other {# Münzen}} und {tiers, plural, one {# Battle-Pass-Stufe} other {# Battle-Pass-Stufen}} aus dem Shop übernommen.
+1679|Kanister wählen
+1680|{count, plural, one {# Kanister} other {# Kanister}}
+1681|+{count, plural, one {# Kanister} other {# Kanister}}
+1682|{count, plural, one {# Münze} other {# Münzen}} pro Stück
+1683|{count, plural, one {# Kanister} other {# Kanister}} Nitro für {price, plural, one {# Münze} other {# Münzen}}, {each, plural, one {# Münze} other {# Münzen}} pro Stück
+1684|{percent} % günstiger
+1685|Doppelte Punkte
+1686|{n}-fache Punkte
+1687|Solange Nitro aktiv ist, zählen deine Punkte doppelt. Die Kanister gelten für alle deine Autos.
+1688|Solange Nitro aktiv ist, zählen deine Punkte ×{n}. Die Kanister gelten für alle deine Autos.
+1689|Nitro kaufen
+1690|Kaufen für {price}
+1691|+{count, plural, one {# Nitro-Kanister} other {# Nitro-Kanister}}
+1692|Nicht genug Platz
+1693|Dein Vorrat fasst höchstens {max} Kanister. Du hast schon {have}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.
+1694|Dein Vorrat fasst höchstens {max} Kanister. Du hast schon {have}, es {free, plural, one {passt nur noch # dazu} other {passen nur noch # dazu}}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.
+1695|Zu wenig Münzen
+1696|Kosten: {cost, plural, one {# Münze} other {# Münzen}}. Dir fehlen <b>{missing, plural, other {# Münzen}}</b>. Du kannst Diamanten gegen Münzen tauschen – nichts passiert automatisch.
+1697|Preis
+1698|Guthaben
+1699|Danach
+1700|Dir fehlen
+1701|Kaufen
+1702|{action} · {price}
+1703|Nicht gekauft
+1704|Deine Münzen reichen nicht mehr. Es wurde nichts abgebucht.
+1705|Das gehört dir schon. Es wurde nichts abgebucht.
+1706|Dein Spielstand lässt sich gerade nicht speichern. Es wurde nichts abgebucht.
+1707|Der Kauf ist gerade nicht möglich. Es wurde nichts abgebucht.
+1708|Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.
+1709|Neue Preise
+1710|Es gibt eine neue Version des Spiels mit geänderten Preisen. Es wurde nichts abgebucht. Bitte lade das Spiel neu.
+1711|Es gibt neue Preise. Bitte lade das Spiel neu.
+1712|Neu laden
+1713|Münzen: {n}
+1714|Münzen: {n}. Münzen tauschen
+1715|Diamanten: {n}
+1716|Diamanten: {n}. Diamanten kaufen
+1717|Nitro-Kanister: {n}
+1718|Nitro-Kanister: {n}. Nitro kaufen
+1719|nicht verfügbar
+1720|{n} Mio.
+1721|{n} Mrd.
+1722|Spiel wird geladen
+1723|Fahrtipp · Ziehe nach links oder rechts, um die Spur zu wechseln.
+1724|Fahrtipp · Bleib hinter einem Auto, bis die blaue Anzeige voll ist, dann ausscheren: Windschatten.
+1725|Fahrtipp · Baustellen kündigen sich {distance} vorher an. Wechsle früh auf eine offene Spur.
+1726|Fahrtipp · Im Zeitrennen schenkt jedes der vier Tore 14 Sekunden.
+1727|Fahrtipp · Knappe Überholmanöver bringen Extrapunkte, Kontakt kostet die Serie.
+1728|Ziehen zum Losfahren
+1729|Pause
+1730|Weiterfahren
+1731|Runde beenden
+1732|Beenden zählt die Runde: Punkte, Kilometer und Münzen bleiben.
+1733|Sound
+1734|Motor
+1735|Musik
+1736|Vibration
+1737|Polizei
+1738|Kontrollverlust
+1739|Schnell tippen!
+1740|Kontrolle zurückgewonnen
+1741|Hupen
+1742|Nitro zünden
+1743|Standstreifen
+1744|Crash
+1745|Version {version}
+1746|Motor und Auspuff
+1747|Turbo und Mechanik
+1748|Wind und Strasse
+1749|Nitro und Super Boost
+1750|Fehlzündungen
+1751|Verkehr und Umgebung
+1752|Menü und Meldungen
+1753|Rivale
+1754|Einführung
+1755|Menü-Tour
+1757|Installation
+1758|Belohnung
+1759|Lieferung
+1760|Fahrerprofil einrichten
+1763|Freischaltung
+1766|Leitstelle
+1767|Menü
+1768|{time}
+1769|ZIEL
+1770|TOR {gate}  +{bonus} S
+1771|Restzeit
+1772|Nächstes Tor
+1773|Ziel
+1774|{n} M
+1775|{km} / {total} KM
+1776|Tor {gate} / {total}
+1777|Tor {gate}  +{bonus} s
+1778|Abschnitt {time}
+1779|{delta} zur Bestzeit
+1780|{world} / Zeitrennen
+1781|Ziel
+1782|Zeit abgelaufen
+1783|Crash
+1784|Aufgegeben
+1785|Zu lange auf dem Standstreifen
+1786|Nicht beendet
+1787|{from} – {to} km
+1788|{from} – {to} km · Ziel
+1789|Abschnitte
+1790|Neue Bestzeit · {delta}
+1791|Erste Bestzeit auf dieser Strecke
+1792|{delta} zur Bestzeit {time}
+1793|Bestzeit {time}
+1794|Kein Tor erreicht
+1795|Leihwagen Serie · ohne Nitro, Rettung und Extras
+1796|Nochmal fahren
+1797|Als Geist an Freunde senden
+1798|{name} im Ziel
+1799|deiner Bestzeit im Ziel
+1800|gleichauf mit {name}
+1801|gleichauf mit deiner Bestzeit
+1802|{delta} hinter {name}
+1803|{delta} hinter deiner Bestzeit
+1804|{delta} vor {name}
+1805|{delta} vor deiner Bestzeit
+1806|Anderes Aufzeichnungsformat.
+1807|Gehört zu einer anderen Strecke oder Regelversion.
+1808|Aufzeichnung unvollständig.
+1809|Unmögliche Zeit.
+1810|Zeit passt nicht zur Aufzeichnung.
+1811|Zeit passt nicht zur gemeldeten Bestzeit.
+1812|Zwischenzeiten fehlen.
+1813|Aufzeichnung nicht plausibel.
+1814|Die Fahrt endet vor dem Ziel.
+1815|Zwischenzeiten passen nicht zur Uhr.
+1816|Zwischenzeiten passen nicht zur Fahrt.
+1817|Serie
+1818|Motor
+1819|Mehr Beschleunigung und Höchstgeschwindigkeit
+1820|Federung
+1821|Tieferlegung, weniger Wanken, ruhiger beim Spurwechsel
+1822|Handling
+1823|Direktere Lenkung, mehr Grip, schnellerer Spurwechsel
+1824|Nitro
+1825|Längerer und stärkerer Schub
+1826|0–100 km/h
+1827|Höchstgeschwindigkeit
+1828|Tieferlegung
+1829|Wanken
+1830|Stabilität beim Spurwechsel
+1831|Lenkreaktion
+1832|Grip
+1833|Spurwechsel-Tempo
+1834|Schub-Dauer
+1835|Extra-Tempo
+1836|Schubkraft
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Heckspoiler
+1841|Heckdiffusor
+1842|Frontlippe
+1843|Seitenschweller
+1844|Motorhaube
+1845|Widebody
+1846|Dezent
+1847|Sport
+1848|Race
+1849|Performance
+1850|Breit
+1851|Wagenfarbe
+1852|Glanzschwarz
+1853|Mattschwarz
+1854|Carbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Unterbodenbeleuchtung ein
+1859|Vorschau
+1860|Tag
+1861|Nacht
+1862|Modus
+1863|Static
+1864|Breathing
+1865|Rainbow
+1866|Wave
+1867|Dual Color
+1868|Speed
+1869|Pulsieren
+1870|Farbwechsel
+1871|Glut
+1872|Polizei-Blitz
+1873|Nachtblau
+1875|Farbe bearbeiten
+1876|Farbe 1
+1877|Farbe 2
+1878|Vorne
+1879|Hinten
+1880|Neonfarben
+1881|Intensität
+1882|aus
+1883|Einmalig {price} für dieses Auto, dann alle Farben und Modi gratis.
+1884|Unterboden · noch {price}
+1885|Unterboden kaufen · {price}
+1886|Unterbodenbeleuchtung
+1887|Oberfläche
+1888|Glanz
+1889|Klare, scharfe Spiegelungen
+1890|Matt
+1891|Breite, weiche Lichtreflexe
+1892|Satin
+1893|Leichter Seidenglanz
+1894|Metallic
+1895|Metallischer Schimmer
+1896|Perleffekt
+1897|Zweite Farbe, wechselt mit dem Blickwinkel
+1898|Perlfarbe
+1899|Perl-Sättigung
+1900|Stärke
+1901|Werkslack
+1902|Werk · {hex}
+1903|Freie Lackwahl für dieses Auto freigeschaltet – alle Farben und Oberflächen gratis.
+1904|Freie Lackwahl: einmalig {price} für dieses Auto, danach alle Farben und Oberflächen gratis. Werkslack ist immer kostenlos. Guthaben: {balance}
+1905|Freie Lackwahl · noch {price}
+1906|Lack kaufen · {price}
+1907|Freie Lackwahl
+1908|Pass-Lacke
+1909|Sonder-Lacke
+1910|Pass-Lack aus dem Battle Pass – für alle deine Autos gratis.
+1911|Polarweiss Perleffekt
+1912|Carbon-Schwarz
+1913|Industrie-Rost
+1914|Chamäleon
+1915|Chrom Racing Red
+1916|Neon-Glow
+1917|Midnight Run
+1918|Chrom Silber
+1919|Graphit Satin
+1920|Meisterlack
+1921|Farbkreis: Felgenfarbe
+1922|Serienfelge
+1923|Felgenfarbe für dieses Auto freigeschaltet – alle Farben gratis.
+1924|Felgenfarbe: einmalig {price} für dieses Auto, danach alle Farben gratis. Serienfelge ist immer kostenlos. Guthaben: {balance}
+1925|Felgenfarbe · noch {price}
+1926|Felgen kaufen · {price}
+1927|Felgenfarbe
+1928|Boost-Farben
+1929|Original
+1930|Farbkreis: Boost-Farbe
+1931|Boost-Farbe für dieses Auto freigeschaltet – alle Farben gratis. Nur Optik, der Boost bleibt gleich stark.
+1932|Boost-Farbe: einmalig {price} für dieses Auto, danach alle Farben gratis. Original ist immer kostenlos. Nur Optik, kein Leistungsplus. Guthaben: {balance}
+1933|Boost-Farbe · noch {price}
+1934|Boost kaufen · {price}
+1935|Boost-Farbe
+1936|Nummern
+1937|Streifen
+1938|Formen
+1939|Flammen
+1940|Sponsoren
+1941|Tags
+1942|Rivalen
+1943|Modus
+1944|Drehen
+1945|Platzieren
+1946|Rückgängig
+1947|Wiederholen
+1948|{index} von {total}
+1949|+ Neuer Sticker
+1950|Drehung
+1951|Grösse
+1952|Duplizieren
+1953|Nach vorn
+1954|Nach hinten
+1955|Ziehen dreht das Auto, nach oben/unten ändert den Blickwinkel, zwei Finger zoomen. Zum Aufkleben «{place}» wählen.
+1956|Tippe auf eine lackierte Stelle, um «{name}» aufzukleben.
+1957|Sticker ziehen zum Verschieben oder auf eine andere Stelle tippen. Antippen eines Stickers wählt ihn aus.
+1958|Wähle oben einen Sticker oder tippe einen aufgeklebten an.
+1959|{count, plural, other {Maximal # Sticker pro Auto.}}
+1960|Hier geht kein Sticker: Scheiben, Leuchten, Reifen und Kennzeichen sind geschützt.
+1961|Nr. {n}
+1962|Doppelstreifen
+1963|Doppelstreifen schwarz
+1964|Seitenstreifen
+1965|Drei Streifen
+1966|Speedlines
+1967|Chevrons
+1968|Zielflagge
+1969|Waben
+1970|Zielscheibe
+1971|Schrägen
+1972|Hot-Rod-Flammen
+1973|Blaue Flammen
+1974|Tribal-Flammen
+1975|Stahl & Feuer
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|PLATZ {place}
+1979|Classic
+1980|Bogen
+1981|Neon
+1982|MOTORENÖL FÜR DIE BAHN
+1983|GRIP FÜR JEDE BAHN
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Willkommen bei Highway Overdose
+1988|Kurze Fahrstunde gefällig? In ein paar Minuten kennst du alle Manöver, Nitro, Polizei und Events – und am Ende gibt’s eine Belohnung.
+1989|Belohnung: {coins, plural, one {# Münze} other {# Münzen}} + {nitro} Nitro
+1990|Tutorial starten
+1991|Wiederkehrender Spieler
+1992|Tutorial fortsetzen?
+1993|Du warst zuletzt bei Station {n}. Willst du dort weitermachen?
+1994|Weitermachen
+1995|Station {i} / {n}
+1996|Überspringen
+1997|Station überspringen
+1998|Station ▸▸
+1999|Tipp: {text}
+2000|Tutorial überspringen?
+2001|Du kannst es später in den Einstellungen wiederholen. Die Belohnung gibt’s nur für das komplette Tutorial.
+2002|Ja, überspringen
+2003|Weiter üben
+2004|Crash – kein Problem, im Tutorial geht’s einfach nochmal los.
+2005|Knapp daneben – gleich nochmal!
+2006|Losfahren
+2007|Punkte
+2008|Manöver
+2009|Nitro
+2010|Ausbrechen
+2011|Auf der Strecke
+2012|Polizei
+2013|Events
+2014|Rundenende
+2015|Losfahren
+2016|Dein Auto rollt schon. Wisch einmal übers Display – dann geht’s los und die Menüleiste verschwindet.
+2017|Los geht’s!
+2018|Lenken
+2019|Ganz links, dann ganz rechts
+2020|Dein Auto folgt deinem Finger. Zieh es nach ganz links und dann nach ganz rechts.
+2021|Finger einfach liegen lassen und seitlich schieben – du musst nicht wischen.
+2022|Sauber gelenkt!
+2023|Standstreifen
+2024|Kurz auf den Standstreifen und zurück
+2025|Rechts ist der Standstreifen – fahr kurz drauf und wieder runter. Länger als 3 Sekunden holt dir die Polizei. Leitplanke berühren = Crash.
+2026|Ganz nach rechts ziehen, kurz bleiben, zurück in die Spur.
+2027|Kurz drauf, wieder runter!
+2028|Punkte & Multiplikator
+2029|Jedes Manöver bringt Punkte. Schaffst du mehrere innerhalb von 4 Sekunden, steigt der Multiplikator bis ×5 (dann gibt’s den «{combo}»). Jeder gefahrene Meter zählt auch.
+2030|Verstanden!
+2031|Knapp überholt
+2032|Knapp vorbei – unter 90 cm
+2033|Überhol das Auto vor dir mit weniger als 90 cm Abstand.
+2034|Bleib in der Spur daneben, aber zieh nah an die Linie zu ihm ran.
+2035|Knapp überholt!
+2036|Haarscharf
+2037|Haarscharf vorbei – unter 25 cm
+2038|Jetzt noch enger: unter 25 cm – fast Lack an Lack.
+2039|Zieh direkt neben ihn, während du vorbeifährst. Ein bisschen Mut!
+2040|Haarscharf!
+2041|Durch die Lücke
+2042|Mitten durch die Lücke
+2043|Zwei Autos nebeneinander – fahr in der Mitte zwischen beiden durch.
+2044|Halte dich in der mittleren Spur.
+2045|Durch die Lücke!
+2046|Doppelter Spurwechsel
+2047|Zwei Spuren in einem Zug
+2048|Wechsle in einem Zug über zwei Spuren – von ganz links nach ganz rechts oder andersrum.
+2049|Ein schneller, langer Zug mit dem Finger, ohne anzuhalten.
+2050|Doppelter Spurwechsel!
+2051|Slalom
+2052|Links – rechts – links, schnell
+2053|Links, rechts, links: drei Spurwechsel schnell hintereinander.
+2054|Kurze, schnelle Züge hin und her – alles innerhalb von {sec} Sekunden.
+2055|Slalom!
+2056|Rechts überholt
+2057|Rechts knapp vorbei
+2058|Überhol das Auto knapp auf der rechten Seite.
+2059|Rechts daneben bleiben und nah an die Linie ziehen.
+2060|Rechts überholt!
+2061|Windschatten
+2062|Dicht hinter den LKW, dann raus
+2063|Fahr dicht hinter den LKW (unter {gap}) und schwenk dann aus.
+2064|Ganz nah ran, dann zur Seite raus – bevor du auffährst.
+2065|Windschatten!
+2066|Kolonne
+2067|5 Autos in 3 Sekunden
+2068|Überhol fünf Autos in 3 Sekunden. Die Kolonne vor dir ist perfekt dafür – bleib einfach daneben.
+2069|Nicht in die Kolonne ziehen, einfach in der Spur daneben vorbeirauschen.
+2070|Kolonne!
+2071|Elefantenrennen
+2072|An beiden LKW vorbei (links frei)
+2073|Zwei LKW überholen sich und blockieren zwei Spuren. Zieh an beiden vorbei.
+2074|Die freie Spur ist ganz links.
+2075|Elefantenrennen überholt!
+2076|Drängler
+2077|Drängler ausweichen und vorbei
+2078|Gleich zieht dir jemand ohne Rücksicht in deine Spur. Weich aus und fahr an ihm vorbei.
+2079|Achte auf den Blinker – dann sofort in seine alte Spur ausweichen.
+2080|Drängler ausgewichen!
+2081|Last Second
+2082|Erst bei «{now}» ausweichen
+2083|Fahr auf das langsame Auto zu und wechsle erst im allerletzten Moment die Spur.
+2084|Warte auf «{now}» – das Spiel wird dafür kurz langsamer.
+2085|Jetzt!
+2086|Last Second!
+2087|Nitro
+2088|Nitro unten rechts antippen
+2089|Tipp unten rechts auf Nitro: {sec} Sekunden mehr Tempo und doppelte Punkte. Hier bekommst du 2 Kanister gratis – Nachschub gibt’s im Shop und bei der Tagesbelohnung.
+2090|Der runde Knopf mit der Flasche, ganz unten rechts. Daneben ist die Hupe – die ist nur zum Spass.
+2091|Nitro gezündet!
+2092|Ausbrechen
+2093|Schnell tippen!
+2094|Gleich bricht dein Heck aus! Die Zeit läuft langsamer – tipp so schnell du kannst, bis der Kreis voll ist.
+2095|Mit zwei Fingern abwechselnd tippen geht am schnellsten.
+2096|Zu langsam – das Auto dreht sich weg, im echten Spiel wäre die Runde vorbei. Nochmal!
+2097|Kontrolle zurückgewonnen!
+2098|Blitzer & Pannenautos
+2099|Pannenauto meiden, Blitzer mitnehmen
+2100|Auf dem Standstreifen stehen manchmal Pannenautos – nicht reinfahren! Der Blitzer bringt dagegen Punkte: je schneller, desto mehr (ab {speed}).
+2101|Bleib auf den drei Fahrspuren, dann klappt’s von allein.
+2102|Geblitzt!
+2103|Ausfahrten
+2104|An der Ausfahrt vorbeifahren
+2105|Jede Ausfahrt, an der du vorbeifährst, gibt Bonuspunkte. Ab Multiplikator ×3 ist es eine «{bonus}» – doppelt so viel!
+2106|Ausfahrt!
+2107|Polizei
+2108|Durchhalten, bis sie aufgibt
+2109|3× zu knapp überholt oder zu lange auf dem Standstreifen? Dann kommt die Polizei. Halte durch, bis sie aufgibt (sonst 30 Sekunden, hier nur 12), oder lass sie in den Verkehr krachen. Während der Jagd zählen Punkte doppelt.
+2110|Fahr dicht an Autos vorbei – dann muss die Polizei ausweichen («{bonus}») und crasht vielleicht.
+2111|Polizei abgehängt!
+2112|Events
+2113|Vor der Baustelle die Spur wechseln
+2114|Je mehr Kilometer du insgesamt fährst, desto mehr Events schalten sich frei: Tunnel, Rettungsgasse, Unwetter … Hier eine Baustelle – eine Spur ist gesperrt.
+2115|Achte auf die Warnschilder und wechsle rechtzeitig die Spur.
+2116|Baustelle gemeistert!
+2117|Crash
+2118|Links in die Leitplanke
+2119|Ein Crash beendet die Runde. Probier’s aus: Fahr links in die Leitplanke!
+2120|Nach dem Crash siehst du deine Punkte, Münzen und XP für den Battle Pass. Im Tutorial wird natürlich nichts gewertet.
+2121|Runde vorbei!
+2122|Punkte
+2123|XP
+2124|Tutorial geschafft!
+2125|Du bist bereit für die Autobahn.
+2126|Neben Klassisch gibt’s noch Geisterfahrer (der ganze Verkehr kommt dir entgegen), Zeitrennen ({distance} gegen die Uhr) und 1v1 gegen deine Freunde – auswählbar unter dem Logo.
+2127|Deine Belohnung
+2128|Die Belohnung hast du schon bekommen.
+2129|Zur Menü-Tour
+2130|Fertig
+2131|Garage
+2132|Hier wählst du dein Auto aus und kaufst neue.
+2133|Tuning & Optik
+2134|Tuning macht dein Auto schneller (Motor, Nitro …). In der Optik änderst du nur das Aussehen: Lack, Felgen, Sticker, Unterboden.
+2135|Showroom
+2136|Dein Showroom ist dein öffentliches Fahrerprofil: Such dir hier aus deinen Autos eins aus. Andere sehen es mit Lack, Tuning und Kennzeichen, dazu deine Fahrerdaten, und können es liken. Was öffentlich ist, legst du in den Einstellungen unter «Konto» fest.
+2137|Kennzeichen
+2138|In deinem Profil (oben links) richtest du dein eigenes Kennzeichen ein.
+2139|Aufgaben
+2140|Tägliche und wöchentliche Aufgaben bringen extra Münzen.
+2141|Battle Pass
+2142|Mit jeder Fahrt sammelst du XP und steigst Stufen auf. Die Gratis-Reihe bekommt jeder, Premium hat zusätzliche Belohnungen.
+2143|Bestenliste & Freunde
+2144|Vergleich dich mit anderen, finde Freunde und fordere sie zum 1v1 heraus.
+2145|Modus
+2146|Hier wählst du den Modus: Klassisch, Geisterfahrer, Zeitrennen oder 1v1.
+2147|Einstellungen
+2148|Hier kannst du das Tutorial jederzeit wiederholen.
+2149|Tour beenden
+2150|Tippen = weiter
+2151|Modus
+2152|Rekord
+2153|Bestzeit
+2154|Rekord {mode}: {points}
+2155|Bestzeit Zeitrennen {track}: {time}
+2156|Bestzeit Zeitrennen {track}: noch keine
+2157|Shop öffnen
+2158|{count, plural, one {Postfach, # ungelesen} other {Postfach, # ungelesen}}
+2159|Strecke: {track}, {region}. Strecke wählen
+2160|Fahrerprofil öffnen
+2161|Garage
+2162|Aufgaben
+2163|Pass
+2164|Bestenliste
+2165|Rivalen
+2166|Postfach
+2167|Menü
+2168|Einstellungen
+2169|Klassisch
+2170|Normaler Verkehr, Polizei und Events
+2171|Geisterfahrer
+2172|Alle kommen dir entgegen. Wie lange hältst du durch?
+2173|Zeitrennen
+2174|5 km, 5 Tore: erreiche das Ziel vor Ablauf der Zeit
+2175|1v1 gegen Freunde
+2176|Live gegen einen Freund, 3 Runden
+2177|{count, plural, one {Münzen} other {Münzen}}
+2178|{name} (gesperrt)
+2179|Profil bearbeiten
+2180|Profilbild wählen
+2181|Profilbild entfernen
+2182|Dein Spielername
+2183|{count, plural, one {#× geschafft} other {#× geschafft}}
+2184|ab {km} km
+2185|Verpasst
+2186|Verpasst · {done} / {goal}
+2187|Verpasst · {done} / {goal} km
+2188|{count, plural, one {# Münze nicht erhalten} other {# Münzen nicht erhalten}}
+2189|Rekord
+2190|Fahrten
+2191|Kilometer
+2192|Längste Fahrt
+2193|Höchsttempo
+2194|Haarscharf
+2195|Polizei abgehängt
+2196|Polizei gecrasht
+2197|Drängler ausgewichen
+2198|Nitro gezündet
+2199|Bester Multiplikator
+2200|Fahrzeit
+2201|Längste Serie
+2202|Aufgaben geschafft
+2203|Autos
+2204|Lieblingsauto
+2205|Kennzeichen ändern?
+2206|Zu wenig Münzen
+2207|Bisheriges Kennzeichen
+2208|Neues Kennzeichen
+2209|Aktuelles Guthaben
+2210|Änderungskosten
+2211|Verbleibendes Guthaben
+2212|Nächste Änderung
+2213|Für diese Kennzeichenänderung benötigst du {cost}.<br>Dein Guthaben beträgt {balance}.<br>Dir fehlen noch {missing}.
+2214|{count, plural, one {Für # Münzen ändern} other {Für # Münzen ändern}}
+2215|Dieses Kennzeichen hat schon jemand.
+2216|Dieses Kennzeichen hat schon jemand. Bitte ein anderes wählen.
+2217|Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.
+2218|Banner «{name}»
+2219|Rahmen «{name}»
+2220|Belohnungen der letzten Saison
+2221|Erreicht, aber nicht abgeholt. Schon gutgeschrieben: {items}.
+2222|Zum Battle Pass
+2223|Battle Pass · Stufe {level}, nachgereicht
+2224|{count}× {item}
+2225|noch {d} T {h} Std
+2226|noch {h} Std {m} Min
+2227|noch {m} Min
+2228|Showroom
+2229|Leg zuerst ein Fahrerprofil an, damit andere dein Auto sehen können.
+2230|Auto ausstellen
+2231|Tippe auf ein Auto aus deiner Garage. Andere sehen es mit deinem Lack und Tuning.
+2232|Ausgestellt
+2233|Gemerkt, aber noch nicht hochgeladen. Das passiert automatisch, sobald der Server wieder erreichbar ist.
+2234|{name} melden
+2235|Warum meldest du diesen Spieler? Wir prüfen jede Meldung.
+2236|Anstössiger Name
+2237|Anstössiges Kennzeichen oder Fahrzeug
+2238|Betrug oder Cheaten
+2239|Etwas anderes
+2240|Optional: was genau? (max. 300 Zeichen)
+2241|Spieler auch blockieren
+2242|Meldung senden
+2243|Dein Online-Profil fehlt noch.
+2244|Meldung gerade nicht möglich. Bitte später erneut versuchen.
+2245|Danke für deine Meldung
+2246|Wir sehen sie uns an.
+2247|Wir sehen sie uns an. Der Spieler ist für dich blockiert.
+2248|Blockierte Spieler
+2249|Spieler
+2250|Aufheben
+2251|Du hast niemanden blockiert.
+2252|Blockierte Spieler siehst du nicht in Bestenlisten und Showroom, und ihre 1v1-Einladungen werden nicht angezeigt.
+2253|Fertig
+2254|Code einlösen
+2255|Gib deinen Geschenkcode ein, um exklusive Belohnungen zu erhalten.
+2256|Geschenkcode
+2257|Einfügen
+2258|Aus der Zwischenablage einfügen
+2259|Einfügen nicht erlaubt – bitte lange tippen und «Einfügen» wählen.
+2260|Einlösen
+2261|Prüfe …
+2262|Konto
+2263|Gast – nicht gesichert
+2264|Offline – wird später gesichert
+2265|Angemeldet · Sicherung ausstehend
+2266|Angemeldet · gesichert
+2267|{date} {time}
+2268|noch nie
+2269|Letzte Sicherung: <b>{at}</b>
+2270|Letzte Sicherung: <b>{at}</b> · neue Fortschritte warten
+2271|Highway-Overdose-Konto
+2272|ohne E-Mail
+2273|Dein Konto
+2274|Angemeldet mit {provider}
+2275|Abmelden
+2276|Jetzt sichern
+2277|Sichere …
+2278|Gesichert.
+2279|Keine Verbindung. Es wird automatisch gesichert, sobald du online bist.
+2280|Sichern hat nicht geklappt.
+2281|Abgemeldet. Dein Spielstand bleibt auf diesem Gerät.
+2282|Konto löschen
+2283|Passwort vergessen
+2284|Konto erstellen
+2285|Anmelden
+2286|Gib deine E-Mail ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.
+2287|Mit Konto wird dein Spielstand gesichert. Du kannst ihn auf ein neues Handy mitnehmen und verlierst nichts, wenn du die App löschst.
+2288|Als Gast wird nur auf diesem Gerät gespeichert. Wird die App gelöscht, ist der Fortschritt weg.
+2289|Mit {provider} anmelden
+2290|oder mit Highway-Overdose-Konto
+2291|E-Mail
+2292|Passwort
+2293|Passwort (mind. 8 Zeichen)
+2294|Passwort wiederholen
+2295|Link schicken
+2296|Mail erneut senden
+2297|Erneut senden in {seconds} s
+2298|Zurück zur Anmeldung
+2299|Schon ein Konto? Anmelden
+2300|Neues Konto erstellen
+2301|Passwort vergessen?
+2302|Bitte eine gültige E-Mail eingeben.
+2303|Das Passwort braucht mindestens 8 Zeichen.
+2304|Bitte das Passwort eingeben.
+2305|Die Passwörter sind nicht gleich.
+2306|Wenn es ein Konto mit <b>{email}</b> gibt, ist ein Link unterwegs. Schau auch im Spam-Ordner nach.
+2307|Fast geschafft: Wir haben dir eine Mail an <b>{email}</b> geschickt. Tippe auf den Link darin und melde dich dann hier an.
+2308|Angemeldet. Dein Spielstand wird ab jetzt automatisch gesichert.
+2309|E-Mail bestätigt – du bist angemeldet.
+2310|Konto löschen?
+2311|Gelöscht werden deine Anmeldung, der Spielstand in der Cloud und dein Online-Profil (Bestenliste, Freunde, Showroom). Das lässt sich <b>nicht rückgängig</b> machen.<br><br>Der Spielstand auf diesem Gerät bleibt als Gast erhalten.
+2312|LÖSCHEN
+2313|Zum Bestätigen {word} eingeben
+2314|Bestätigung
+2315|Endgültig löschen
+2316|Lösche …
+2317|Löschen hat nicht geklappt.
+2318|Dein Konto wurde gelöscht.
+2319|Welchen Spielstand behalten?
+2320|Auf diesem Gerät und in deinem Konto liegen unterschiedliche Spielstände. Der andere wird ersetzt – vorher legen wir eine Sicherung auf dem Gerät ab.
+2321|Dieses Gerät
+2322|Konto (Cloud)
+2323|{km} km · {runs, plural, one {# Fahrt} other {# Fahrten}}
+2324|{cars, plural, one {# Auto} other {# Autos}} · {coins}
+2325|Beide zusammenführen
+2326|Autos, Teile und Rekorde aus beiden. Name und Münzen kommen aus dem Konto.
+2327|Neues Passwort
+2328|Neues Passwort (mind. 8 Zeichen)
+2329|Wiederholen
+2330|Mindestens 8 Zeichen.
+2331|Passwort geändert. Du bist angemeldet.
+2332|Autobahn
+2333|Deutschland
+2334|Waldbrücken und Windräder
+2335|Alpenpass
+2336|Schweiz
+2337|Bergsee und Viadukte
+2338|Tokyo Bay
+2339|Japan
+2340|Hochstrassen im Neonlicht
+2341|Dünenring
+2342|Emirate
+2343|Sandrücken im Abendlicht
+2344|Red Canyon
+2345|USA
+2346|Sandstein und Stahlbrücken

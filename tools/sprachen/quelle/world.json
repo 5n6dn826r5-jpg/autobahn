@@ -1,0 +1,77 @@
+{
+  "world.autobahn.title": {
+    "de": "Autobahn",
+    "wo": "Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis)",
+    "max": 16
+  },
+  "world.autobahn.region": {
+    "de": "Deutschland",
+    "wo": "Land der Strecke, klein über oder neben dem Namen",
+    "max": 18
+  },
+  "world.autobahn.landmarks": {
+    "de": "Waldbrücken und Windräder",
+    "wo": "Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Autobahn“ sieht",
+    "max": 44
+  },
+  "world.alpenpass.title": {
+    "de": "Alpenpass",
+    "wo": "Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis). „Alpenpass“ = Passstrasse im Gebirge, nicht Battle Pass",
+    "max": 16
+  },
+  "world.alpenpass.region": {
+    "de": "Schweiz",
+    "wo": "Land der Strecke, klein über oder neben dem Namen",
+    "max": 18
+  },
+  "world.alpenpass.landmarks": {
+    "de": "Bergsee und Viadukte",
+    "wo": "Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Alpenpass“ sieht",
+    "max": 44
+  },
+  "world.tokyo_bay.title": {
+    "de": "Tokyo Bay",
+    "wo": "Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis)",
+    "max": 16
+  },
+  "world.tokyo_bay.region": {
+    "de": "Japan",
+    "wo": "Land der Strecke, klein über oder neben dem Namen",
+    "max": 18
+  },
+  "world.tokyo_bay.landmarks": {
+    "de": "Hochstraßen im Neonlicht",
+    "wo": "Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Tokyo Bay“ sieht",
+    "max": 44
+  },
+  "world.duenenring.title": {
+    "de": "Dünenring",
+    "wo": "Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis)",
+    "max": 16
+  },
+  "world.duenenring.region": {
+    "de": "Emirate",
+    "wo": "Land der Strecke, klein über oder neben dem Namen",
+    "max": 18
+  },
+  "world.duenenring.landmarks": {
+    "de": "Sandrücken im Abendlicht",
+    "wo": "Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Dünenring“ sieht",
+    "max": 44
+  },
+  "world.red_canyon.title": {
+    "de": "Red Canyon",
+    "wo": "Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis)",
+    "max": 16
+  },
+  "world.red_canyon.region": {
+    "de": "USA",
+    "wo": "Land der Strecke, klein über oder neben dem Namen",
+    "max": 18
+  },
+  "world.red_canyon.landmarks": {
+    "de": "Sandstein und Stahlbrücken",
+    "wo": "Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Red Canyon“ sieht",
+    "max": 44
+  }
+}

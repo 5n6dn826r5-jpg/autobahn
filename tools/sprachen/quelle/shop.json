@@ -1,0 +1,862 @@
+{
+  "shop.title": {
+    "de": "Shop",
+    "wo": "Überschrift des Shop-Bildschirms",
+    "max": 12
+  },
+  "shop.name.battlePass": {
+    "de": "Battle Pass",
+    "wo": "Eigenname der Saison-Belohnungsreihe (Reiter im Shop, Etikett unter den erhaltenen XP nach einer Fahrt). Nicht übersetzen, wo der Begriff bekannt ist",
+    "max": 13,
+    "gleich": true
+  },
+  "shop.chip.aria": {
+    "de": "Diamanten: Shop öffnen",
+    "wo": "Vorlesetext des Knopfs mit dem Diamanten-Guthaben: öffnet den Shop"
+  },
+  "shop.amount.diamonds": {
+    "de": "{count, plural, other {#{open} Diamanten{close}}}",
+    "wo": "Betrag in Diamanten in einer Kostenaufstellung (Kosten, Guthaben, Guthaben danach). {open} und {close} umschließen das Wort „Diamanten“ samt Leerzeichen davor (eigene Farbe): beide genau einmal behalten, die Zahl (#) bleibt außerhalb. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen.",
+    "max": 18
+  },
+  "shop.account.title": {
+    "de": "Diamanten brauchen ein Spielkonto",
+    "wo": "Shop, Kasten für nicht angemeldete Spieler: Überschrift"
+  },
+  "shop.account.text": {
+    "de": "Melde dich an, um sie zu kaufen oder auszugeben.",
+    "wo": "Shop, Kasten für nicht angemeldete Spieler. „sie“ = die Diamanten"
+  },
+  "shop.account.login": {
+    "de": "Anmelden",
+    "wo": "Shop, Knopf im selben Kasten: am Spielkonto anmelden",
+    "max": 14
+  },
+  "shop.account.beforeBuy": {
+    "de": "Melde dich an, damit die Diamanten deinem Spielkonto gehören.",
+    "wo": "Hinweis im Anmeldefenster, das vor einem Kauf mit echtem Geld erscheint"
+  },
+  "shop.offline.title": {
+    "de": "Shop nicht erreichbar",
+    "wo": "Shop, Warnkasten: Überschrift; darunter steht der Grund"
+  },
+  "shop.balance.loading": {
+    "de": "Guthaben wird geladen …",
+    "wo": "Shop, Statuszeile: der Diamantenstand wird vom Server geholt"
+  },
+  "shop.pending.payments": {
+    "de": "Zahlung wird geprüft ({count}). Die Diamanten erscheinen nach der Bestätigung.",
+    "wo": "Shop, Hinweis zu Käufen mit echtem Geld. count = Anzahl offener Zahlungen, steht in Klammern"
+  },
+  "shop.error.auth": {
+    "de": "Bitte melde dich mit deinem Spielkonto an.",
+    "wo": "Meldung: Aktion im Shop braucht eine Anmeldung"
+  },
+  "shop.error.offline": {
+    "de": "Keine Verbindung zum Shop. Es wurde nichts gebucht.",
+    "wo": "Meldung: kein Netz. „gebucht“ = keine Diamanten abgezogen, nichts gutgeschrieben"
+  },
+  "shop.error.offlineUnclear": {
+    "de": "Die Antwort vom Shop fehlt. Wir prüfen, ob gebucht wurde. Es wird nie doppelt gebucht.",
+    "wo": "Meldung: Anfrage abgeschickt, Antwort ging verloren. Der Ausgang ist offen, wird aber nie zweimal abgezogen"
+  },
+  "shop.error.server": {
+    "de": "Der Shop ist auf dem Server noch nicht eingerichtet.",
+    "wo": "Meldung: Shop-Dienst gibt es noch nicht"
+  },
+  "shop.error.funds": {
+    "de": "Dir fehlen {count, plural, other {# Diamanten}}.",
+    "wo": "Meldung: Guthaben reicht nicht. count = fehlende Diamanten. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen."
+  },
+  "shop.error.changed": {
+    "de": "Preis oder Angebot hat sich geändert. Es wurde nichts gebucht – bitte neu prüfen.",
+    "wo": "Meldung: Angebot stimmt nicht mehr mit der Anzeige überein, nichts abgezogen"
+  },
+  "shop.error.season": {
+    "de": "Die Saison hat gewechselt oder ist beendet. Es wurde nichts gebucht.",
+    "wo": "Meldung: Battle-Pass-Saison ist nicht mehr dieselbe"
+  },
+  "shop.error.max": {
+    "de": "Du hast die letzte Stufe schon erreicht.",
+    "wo": "Meldung beim Kauf von Battle-Pass-Stufen. Stufe = Stufe im Battle Pass"
+  },
+  "shop.error.range": {
+    "de": "So viele Stufen sind nicht mehr übrig. Es wurde nichts gebucht.",
+    "wo": "Meldung beim Kauf von Battle-Pass-Stufen: weniger Stufen übrig als gewählt"
+  },
+  "shop.error.level": {
+    "de": "Dein Pass-Stand ist noch nicht abgeglichen. Es wurde nichts gebucht. Warte kurz und versuch es noch einmal.",
+    "wo": "Meldung: Server kennt den aktuellen Fortschritt im Battle Pass noch nicht. „Pass“ = Battle Pass"
+  },
+  "shop.error.cancel": {
+    "de": "Kauf abgebrochen. Es wurde nichts abgebucht.",
+    "wo": "Meldung: Spieler hat den Kauf mit echtem Geld im App-Store abgebrochen"
+  },
+  "shop.error.pending": {
+    "de": "Die Zahlung wird noch geprüft. Die Diamanten kommen, sobald sie bestätigt ist.",
+    "wo": "Meldung: Zahlung mit echtem Geld noch offen. „sie“ = die Zahlung"
+  },
+  "shop.error.closed": {
+    "de": "Käufe sind noch nicht freigeschaltet.",
+    "wo": "Meldung: Käufe mit echtem Geld sind im Spiel noch ausgeschaltet"
+  },
+  "shop.error.native": {
+    "de": "Käufe gehen nur in der App aus dem App Store oder von Google Play.",
+    "wo": "Meldung: diese App-Fassung kann keine Käufe. „App Store“ und „Google Play“ sind Eigennamen"
+  },
+  "shop.error.platform": {
+    "de": "Käufe sind hier nicht möglich.",
+    "wo": "Meldung: auf diesem Gerät gibt es keine Käufe"
+  },
+  "shop.error.store": {
+    "de": "Der Store hat den Kauf nicht abgeschlossen.",
+    "wo": "Meldung: App-Store (Apple/Google) hat den Kauf nicht beendet"
+  },
+  "shop.error.owned": {
+    "de": "Du hast den Premium-Pass schon.",
+    "wo": "Meldung: bezahlte Reihe des Battle Pass gehört dem Spieler bereits"
+  },
+  "shop.error.player": {
+    "de": "Dein Fahrerprofil ist online noch nicht angemeldet. Es wurde nichts gebucht. Starte das Spiel mit Internet neu und versuche es noch einmal.",
+    "wo": "Meldung: Fahrerprofil (Spielerprofil) fehlt auf dem Server"
+  },
+  "shop.error.profile": {
+    "de": "Leg zuerst ein Fahrerprofil mit Namen an. Der Premium-Pass gehört zu deinem Profil. Es wurde nichts gebucht.",
+    "wo": "Meldung: Spieler hat noch keinen Fahrernamen"
+  },
+  "shop.error.off": {
+    "de": "Der Premium-Pass ist gerade nicht im Shop.",
+    "wo": "Meldung: Premium-Pass wird zurzeit nicht angeboten"
+  },
+  "shop.error.verify": {
+    "de": "Der Kauf konnte noch nicht bestätigt werden. Er wird beim nächsten Start erneut geprüft.",
+    "wo": "Meldung: bezahlt, aber der Server konnte es noch nicht prüfen. „Start“ = Spielstart"
+  },
+  "shop.error.unknown": {
+    "de": "Das hat nicht geklappt. Es wurde nichts gebucht.",
+    "wo": "Meldung bei unbekanntem Fehler im Shop"
+  },
+  "shop.hero.exchange": {
+    "de": "Diamanten tauschen",
+    "wo": "Shop, Reiter Münzen: kleine Zeile über der großen Überschrift „Münzen“. Man gibt Diamanten aus und erhält Münzen",
+    "max": 24
+  },
+  "shop.hero.webshop": {
+    "de": "Webshop",
+    "wo": "Shop, Reiter Diamanten im Browser: kleine Zeile über der Überschrift. Verkauf auf der Website",
+    "max": 20
+  },
+  "shop.hero.store": {
+    "de": "Store",
+    "wo": "Shop, Reiter Diamanten in der App: kleine Zeile über der Überschrift. Gemeint ist der App-Store des Handys",
+    "max": 20
+  },
+  "shop.hero.nitro": {
+    "de": "Boost",
+    "wo": "Shop, Reiter Nitro: kleine Zeile über der Überschrift „Nitro“. Boost = Tempo-Schub",
+    "max": 20
+  },
+  "shop.hero.nitroText": {
+    "de": "Ein Vorrat für alle Autos",
+    "wo": "Shop, Reiter Nitro: Zeile unter der Überschrift. Gekauftes Nitro gilt für jedes eigene Auto",
+    "max": 34
+  },
+  "shop.hero.season": {
+    "de": "Saison {no}",
+    "wo": "Shop, Reiter Battle Pass: kleine Zeile über dem Namen der Saison. no = Nummer, z. B. 01",
+    "max": 20
+  },
+  "shop.free.heading": {
+    "de": "Gratis",
+    "wo": "Shop, Überschrift über den kostenlosen Belohnungen (für das Ansehen eines Werbevideos)",
+    "max": 20
+  },
+  "shop.free.gift": {
+    "de": "Gratis: {coins, plural, one {# Münze} other {# Münzen}} + {nitro} Nitro",
+    "wo": "Shop, Zeile mit kostenloser Belohnung. coins = Münzen, nitro = Anzahl Nitro-Kanister",
+    "max": 34
+  },
+  "shop.free.giftLeft": {
+    "de": "Video ansehen · noch {left}× heute",
+    "wo": "Shop, kleine Zeile darunter: Werbevideo ansehen, left = wie oft es heute noch geht",
+    "max": 40
+  },
+  "shop.free.usedUp": {
+    "de": "Für heute aufgebraucht – morgen wieder",
+    "wo": "Shop, kleine Zeile: Tagesgrenze der kostenlosen Belohnung erreicht",
+    "max": 44
+  },
+  "shop.free.xp": {
+    "de": "Doppelte Battle-Pass-XP",
+    "wo": "Shop, Zeile mit kostenloser Belohnung: eine Fahrt bringt doppelte Erfahrungspunkte",
+    "max": 32
+  },
+  "shop.free.xpActive": {
+    "de": "Aktiv für deine nächste Fahrt",
+    "wo": "Shop, kleine Zeile: doppelte XP sind schon eingeschaltet. Fahrt = eine Spielrunde",
+    "max": 44
+  },
+  "shop.free.xpLeft": {
+    "de": "Für die nächste Fahrt · noch {left}× heute",
+    "wo": "Shop, kleine Zeile: gilt für eine Fahrt, left = wie oft es heute noch geht",
+    "max": 44
+  },
+  "shop.free.wheel": {
+    "de": "Tägliches Glücksrad",
+    "wo": "Shop, Zeile: Glücksrad, einmal am Tag drehen",
+    "max": 32
+  },
+  "shop.free.wheelText": {
+    "de": "Münzen, Nitro oder XP-Boost gewinnen",
+    "wo": "Shop, kleine Zeile: mögliche Gewinne am Glücksrad",
+    "max": 44
+  },
+  "shop.free.wheelUsed": {
+    "de": "Heute schon gedreht – morgen wieder",
+    "wo": "Shop, kleine Zeile: Glücksrad wurde heute schon gedreht",
+    "max": 44
+  },
+  "shop.free.giftReceived": {
+    "de": "+{coins, plural, one {# Münze} other {# Münzen}} und {nitro} Nitro erhalten.",
+    "wo": "Shop, Bestätigung nach dem Werbevideo"
+  },
+  "shop.free.xpReceived": {
+    "de": "Doppelte Battle-Pass-XP für deine nächste Fahrt aktiv.",
+    "wo": "Shop, Bestätigung nach dem Werbevideo"
+  },
+  "shop.video.running": {
+    "de": "Video läuft …",
+    "wo": "Status, während ein Werbevideo gezeigt wird (Shop, Glücksrad, Knöpfe nach einem Crash)",
+    "max": 20
+  },
+  "shop.video.noReward": {
+    "de": "Kein Video verfügbar oder abgebrochen – es gab nichts. Versuch es gleich noch einmal.",
+    "wo": "Shop, Hinweis: kein Werbevideo vorhanden oder vorzeitig geschlossen, deshalb keine Belohnung"
+  },
+  "shop.video.unavailable": {
+    "de": "Kein Video verfügbar oder abgebrochen. Versuch es gleich noch einmal.",
+    "wo": "Glücksrad, Hinweis: ohne ganz angesehenes Werbevideo dreht das Rad nicht"
+  },
+  "shop.wheel.title": {
+    "de": "Glücksrad",
+    "wo": "Fenster mit dem Glücksrad: Überschrift",
+    "max": 22
+  },
+  "shop.wheel.rule": {
+    "de": "1× am Tag drehen – nach einem kurzen Video.",
+    "wo": "Glücksrad, Regel über dem Knopf"
+  },
+  "shop.wheel.used": {
+    "de": "Heute schon gedreht – morgen wieder.",
+    "wo": "Glücksrad, wenn heute schon gedreht wurde (ganzer Satz mit Punkt)"
+  },
+  "shop.wheel.spin": {
+    "de": "Drehen · Video",
+    "wo": "Glücksrad, Knopf: startet ein Werbevideo und dreht danach das Rad",
+    "max": 24
+  },
+  "shop.wheel.spinning": {
+    "de": "Das Rad dreht …",
+    "wo": "Glücksrad, Status während der Drehung"
+  },
+  "shop.wheel.won": {
+    "de": "Gewonnen: <b>{prize}</b>",
+    "wo": "Glücksrad, Ergebnis. prize = Gewinn, z. B. „500 Münzen“ oder „2 Nitro“"
+  },
+  "shop.wheel.wonBoost": {
+    "de": "Gewonnen: <b>{prize}</b> – im Battle Pass unter Boosts aktivieren.",
+    "wo": "Glücksrad, Ergebnis XP-Boost. „Boosts“ ist der Name des Abschnitts im Battle Pass"
+  },
+  "shop.wheel.prizeBoost": {
+    "de": "XP-Boost (3 Fahrten)",
+    "wo": "Glücksrad, Gewinn: drei Fahrten lang mehr Erfahrungspunkte",
+    "max": 30
+  },
+  "shop.wheel.fieldNitro": {
+    "de": "{n}× N₂O",
+    "wo": "Beschriftung eines Felds auf dem Glücksrad: Anzahl Nitro-Kanister (N₂O = Nitro)",
+    "max": 8,
+    "gleich": true
+  },
+  "shop.wheel.fieldXp": {
+    "de": "XP ×2",
+    "wo": "Beschriftung eines Felds auf dem Glücksrad: doppelte Erfahrungspunkte",
+    "max": 8,
+    "gleich": true
+  },
+  "shop.exchange.title": {
+    "de": "Münzen tauschen",
+    "wo": "Titel des Bestätigungsfensters und Knopf: Diamanten ausgeben, um Münzen zu erhalten (nicht umgekehrt). Kein Echtgeld",
+    "max": 26
+  },
+  "shop.exchange.none": {
+    "de": "Gerade gibt es keine Tauschangebote.",
+    "wo": "Shop, Reiter Münzen: Liste ist leer. Tausch = Diamanten gegen Münzen"
+  },
+  "shop.exchange.choose": {
+    "de": "Tausch wählen",
+    "wo": "Shop, Reiter Münzen: Überschrift über der Liste der Angebote (Diamanten gegen Münzen)",
+    "max": 30
+  },
+  "shop.exchange.aria": {
+    "de": "{coins, plural, one {# Münze} other {# Münzen}} für {diamonds, plural, one {# Diamant} other {# Diamanten}}",
+    "wo": "Vorlesetext eines Angebots: coins = was man erhält, diamonds = was man bezahlt"
+  },
+  "shop.exchange.ariaShort": {
+    "de": "{coins, plural, one {# Münze} other {# Münzen}} für {diamonds, plural, one {# Diamant} other {# Diamanten}} – zu wenig Diamanten",
+    "wo": "Vorlesetext eines Angebots, wenn das Guthaben nicht reicht. coins = was man erhält, diamonds = was man bezahlt"
+  },
+  "shop.exchange.bonus": {
+    "de": "{percent} % mehr Münzen je Diamant",
+    "wo": "Shop, kleine Zeile am Angebot: Mengenvorteil gegenüber dem kleinsten Tausch. percent = Zahl ohne Prozentzeichen; Abstand vor % nach den Regeln der Sprache",
+    "max": 38
+  },
+  "shop.exchange.info": {
+    "de": "Du bezahlst mit Diamanten aus deinem Guthaben – kein Echtgeld, kein Rücktausch.",
+    "wo": "Shop, Reiter Münzen, Hinweis unter der Liste. Rücktausch = Münzen wieder in Diamanten"
+  },
+  "shop.exchange.terms": {
+    "de": "Ausgabe aus deinem Guthaben. Kein Rücktausch.",
+    "wo": "Bestätigungsfenster beim Tausch: bezahlt wird mit vorhandenen Diamanten; Münzen lassen sich nicht zurücktauschen"
+  },
+  "shop.exchange.confirm": {
+    "de": "{count, plural, one {# Diamant} other {# Diamanten}} tauschen",
+    "wo": "Knopf, der den Tausch auslöst. count = Diamanten, die ausgegeben werden",
+    "max": 28
+  },
+  "shop.exchange.done": {
+    "de": "{count, plural, one {# Münze} other {# Münzen}} gutgeschrieben.",
+    "wo": "Shop, Bestätigung nach dem Tausch. count = erhaltene Münzen"
+  },
+  "shop.label.receive": {
+    "de": "Du bekommst",
+    "wo": "Bestätigungsfenster, linke Spalte: was man erhält (rechts steht die Menge Münzen)",
+    "max": 22
+  },
+  "shop.label.cost": {
+    "de": "Kosten",
+    "wo": "Bestätigungsfenster, linke Spalte: was man bezahlt (rechts steht die Menge Diamanten)",
+    "max": 22
+  },
+  "shop.label.balance": {
+    "de": "Dein Guthaben",
+    "wo": "Bestätigungsfenster, linke Spalte: vorhandene Diamanten",
+    "max": 22
+  },
+  "shop.label.diamondsAfter": {
+    "de": "Diamanten danach",
+    "wo": "Bestätigungsfenster, linke Spalte: Diamanten, die nach dem Kauf übrig bleiben",
+    "max": 24
+  },
+  "shop.label.coinsAfter": {
+    "de": "Münzen danach",
+    "wo": "Bestätigungsfenster, linke Spalte: Münzstand nach dem Tausch",
+    "max": 24
+  },
+  "shop.label.season": {
+    "de": "Saison",
+    "wo": "Bestätigungsfenster, linke Spalte: Battle-Pass-Saison (rechts steht die Kennung)",
+    "max": 22
+  },
+  "shop.short.missing": {
+    "de": "<b>Dir fehlen {count, plural, other {#{open} Diamanten{close}}}.</b>",
+    "wo": "Bestätigungsfenster, wenn das Guthaben nicht reicht. Der ganze Satz steht fett (<b>…</b>). count = fehlende Diamanten. {open} und {close} umschließen das Wort „Diamanten“ samt Leerzeichen davor (eigene Farbe): beide genau einmal behalten, die Zahl (#) bleibt außerhalb. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen."
+  },
+  "shop.short.toPacks": {
+    "de": "Zu den Diamantpaketen",
+    "wo": "Knopf: öffnet den Reiter, in dem man Diamanten kaufen kann (kauft nichts)",
+    "max": 28
+  },
+  "shop.action.booking": {
+    "de": "Wird gebucht …",
+    "wo": "Knopf, während der Server den Kauf mit Diamanten bucht",
+    "max": 24
+  },
+  "shop.action.newPreview": {
+    "de": "Neue Vorschau nötig",
+    "wo": "Knopf (gesperrt): Angebot hat sich geändert, das Fenster muss neu geöffnet werden",
+    "max": 28
+  },
+  "shop.action.spend": {
+    "de": "{count, plural, one {# Diamant} other {# Diamanten}} ausgeben",
+    "wo": "Knopf, der den Kauf auslöst. count = Preis in Diamanten",
+    "max": 28
+  },
+  "shop.pack.none": {
+    "de": "Gerade gibt es keine Diamantpakete.",
+    "wo": "Shop, Reiter Diamanten: Liste ist leer"
+  },
+  "shop.pack.heading": {
+    "de": "Pakete",
+    "wo": "Shop, Reiter Diamanten: Überschrift über den Diamantpaketen",
+    "max": 24
+  },
+  "shop.pack.aria": {
+    "de": "Diamantpaket {name}, {count, plural, one {# Diamant} other {# Diamanten}}, {price} – {status}",
+    "wo": "Vorlesetext eines Diamantpakets. name = Paketname (Eigenname wie „Turbo“), price = Preis mit Währung oder „Preis nicht verfügbar“, status = was der Knopf tut"
+  },
+  "shop.pack.noPrice": {
+    "de": "Preis nicht verfügbar",
+    "wo": "Teil des Vorlesetexts eines Diamantpakets, steht anstelle des Preises"
+  },
+  "shop.pack.statusClosed": {
+    "de": "Noch nicht freigeschaltet",
+    "wo": "Vorlesetext, Zustand eines Diamantpakets: Käufe sind noch ausgeschaltet"
+  },
+  "shop.pack.statusUnavailable": {
+    "de": "Nicht verfügbar",
+    "wo": "Vorlesetext, Zustand eines Diamantpakets"
+  },
+  "shop.pack.statusWeb": {
+    "de": "Im Webshop kaufen",
+    "wo": "Vorlesetext, Aktion eines Diamantpakets: Kauf auf der Website"
+  },
+  "shop.pack.statusBuy": {
+    "de": "Kaufen",
+    "wo": "Vorlesetext, Aktion eines Diamantpakets: Kauf über den App-Store"
+  },
+  "shop.pack.statusLoading": {
+    "de": "Preis lädt …",
+    "wo": "Vorlesetext, Zustand eines Diamantpakets"
+  },
+  "shop.pack.sub": {
+    "de": "Paket {name}",
+    "wo": "Shop, kleine Zeile unter der Menge. name = Paketname (Eigenname: Starter, Turbo, Nitro, Overdrive, Overdose)",
+    "max": 40
+  },
+  "shop.pack.subUnit": {
+    "de": "Paket {name} · {unit} je 100",
+    "wo": "Shop, kleine Zeile unter der Menge. unit = Preis mit Währung für 100 Diamanten. Um „je 100“ stehen geschützte Leerzeichen",
+    "max": 44
+  },
+  "shop.pack.subBest": {
+    "de": "Paket {name} · bester Stückpreis",
+    "wo": "Shop, kleine Zeile unter der Menge: dieses Paket hat den niedrigsten Preis pro Diamant",
+    "max": 50
+  },
+  "shop.pack.subUnitBest": {
+    "de": "Paket {name} · {unit} je 100 · bester Stückpreis",
+    "wo": "Shop, kleine Zeile unter der Menge. unit = Preis mit Währung für 100 Diamanten; niedrigster Preis pro Diamant",
+    "max": 62
+  },
+  "shop.pack.infoWeb": {
+    "de": "Kauf mit echtem Geld im Webshop auf highwayoverdose.com. Die Diamanten erscheinen danach automatisch im Spiel.",
+    "wo": "Shop, Hinweis unter den Paketen (Browser). Die Adresse bleibt unverändert"
+  },
+  "shop.pack.infoStore": {
+    "de": "Kauf mit echtem Geld über deinen Store. Es gilt der dort angezeigte Preis.",
+    "wo": "Shop, Hinweis unter den Paketen (App). Store = App Store oder Google Play"
+  },
+  "shop.pack.terms": {
+    "de": "Diamanten verfallen nicht, auch nicht beim Saisonwechsel. Keine Auszahlung, kein Rücktausch, kein Handel zwischen Spielern.",
+    "wo": "Shop, Kleingedrucktes unter den Diamantpaketen. Keine Auszahlung = nicht in Geld umwandelbar"
+  },
+  "shop.pack.kicker": {
+    "de": "Diamantpaket",
+    "wo": "Kauffenster für ein Paket: kleine Zeile ganz oben",
+    "max": 22
+  },
+  "shop.pack.driver": {
+    "de": "Fahrer",
+    "wo": "Kauffenster: für wen gekauft wird (Spieler); darunter steht der Fahrername",
+    "max": 14
+  },
+  "shop.pack.guest": {
+    "de": "Gast",
+    "wo": "Kauffenster: steht anstelle des Fahrernamens, wenn es keinen gibt",
+    "max": 14
+  },
+  "shop.pack.total": {
+    "de": "Gesamtpreis",
+    "wo": "Kauffenster: über dem Preis in echtem Geld",
+    "max": 18
+  },
+  "shop.pack.realMoney": {
+    "de": "Kauf mit echtem Geld",
+    "wo": "Kauffenster, Kleingedrucktes"
+  },
+  "shop.pack.realMoneyPrice": {
+    "de": "Kauf mit echtem Geld · {price}",
+    "wo": "Kauffenster, Kleingedrucktes. price = Preis mit Währung"
+  },
+  "shop.pack.viaWeb": {
+    "de": "Der Kauf läuft im Webshop. Melde dich dort mit demselben Spielkonto an.",
+    "wo": "Kauffenster, Kleingedrucktes (Browser)"
+  },
+  "shop.pack.viaStore": {
+    "de": "Der Store zeigt dir den endgültigen Preis und fragt nach deiner Bestätigung.",
+    "wo": "Kauffenster, Kleingedrucktes (App). Store = App Store oder Google Play"
+  },
+  "shop.pack.openWeb": {
+    "de": "Webshop öffnen",
+    "wo": "Kauffenster, Hauptknopf im Browser: öffnet die Website, kauft noch nichts",
+    "max": 22
+  },
+  "shop.pack.openStore": {
+    "de": "Weiter zum Store",
+    "wo": "Kauffenster, Hauptknopf in der App: weiter zum App Store oder zu Google Play",
+    "max": 22
+  },
+  "shop.pack.webOpened": {
+    "de": "Webshop geöffnet. Nach dem Kauf erscheinen die Diamanten hier.",
+    "wo": "Shop, Hinweis nach dem Öffnen der Website"
+  },
+  "shop.pack.done": {
+    "de": "{count, plural, one {# Diamant} other {# Diamanten}} gutgeschrieben.",
+    "wo": "Shop, Bestätigung nach einem Kauf mit echtem Geld"
+  },
+  "shop.test.badge": {
+    "de": "Testmodus",
+    "wo": "Shop, Etikett: Käufe werden nur ausprobiert",
+    "max": 16
+  },
+  "shop.test.text": {
+    "de": "Es wird kein echtes Geld abgebucht.",
+    "wo": "Shop, Satz hinter dem Etikett „Testmodus“"
+  },
+  "shop.skip.title": {
+    "de": "Stufen überspringen",
+    "wo": "Battle Pass: Stufen mit Diamanten sofort freischalten (Knopf, Überschrift, Fenstertitel)",
+    "max": 30
+  },
+  "shop.skip.from": {
+    "de": "Mit Diamanten · ab {n}",
+    "wo": "Knopf im Battle Pass, zweite Zeile. n = kleinster Preis in Diamanten",
+    "max": 30
+  },
+  "shop.skip.noSeason": {
+    "de": "Gerade läuft keine Saison. Stufen können nicht gekauft werden.",
+    "wo": "Shop, Reiter Battle Pass: zwischen zwei Saisons"
+  },
+  "shop.skip.done": {
+    "de": "Du hast die letzte Stufe erreicht.",
+    "wo": "Shop, Reiter Battle Pass: es gibt keine Stufe mehr zu kaufen"
+  },
+  "shop.skip.toEnd": {
+    "de": "Bis zum Ende",
+    "wo": "Shop, Angebot: alle restlichen Stufen des Battle Pass",
+    "max": 20
+  },
+  "shop.skip.tiers": {
+    "de": "{count, plural, one {# Stufe} other {# Stufen}}",
+    "wo": "Shop, Angebot: Anzahl Battle-Pass-Stufen",
+    "max": 20
+  },
+  "shop.skip.fromTo": {
+    "de": "Stufe {from} auf {to}",
+    "wo": "Shop, kleine Zeile am Angebot: von der aktuellen Stufe bis zur neuen Stufe im Battle Pass",
+    "max": 28
+  },
+  "shop.skip.fromToSaving": {
+    "de": "Stufe {from} auf {to} · je Stufe {percent} % günstiger",
+    "wo": "Shop, kleine Zeile am Angebot mit Mengenvorteil. percent = Zahl ohne Prozentzeichen; Abstand vor % nach den Regeln der Sprache",
+    "max": 52
+  },
+  "shop.skip.info": {
+    "de": "Du bist auf Stufe {level} von {tiers}. Stufen schalten die Belohnungen frei, die du dann wie gewohnt abholst. Premium-Belohnungen gibt es nur mit dem Premium-Pass – ein Stufenkauf schaltet ihn nicht frei.",
+    "wo": "Shop, Reiter Battle Pass, Kleingedrucktes. „ihn“ = den Premium-Pass"
+  },
+  "shop.skip.rewards": {
+    "de": "Diese Belohnungen werden abholbar:",
+    "wo": "Fenster „Stufen überspringen“, Zeile über der Liste der Belohnungen"
+  },
+  "shop.skip.rewardsNoPremium": {
+    "de": "Diese Belohnungen werden abholbar (Premium nur mit Premium-Pass):",
+    "wo": "Fenster „Stufen überspringen“, Zeile über der Liste, wenn der Spieler den Premium-Pass nicht hat"
+  },
+  "shop.skip.colTier": {
+    "de": "Stufe",
+    "wo": "Belohnungsliste, Spaltenkopf: Nummer der Battle-Pass-Stufe (sehr schmale Spalte)",
+    "max": 6
+  },
+  "shop.skip.colFree": {
+    "de": "Gratis",
+    "wo": "Belohnungsliste, Spaltenkopf: kostenlose Reihe des Battle Pass",
+    "max": 14
+  },
+  "shop.skip.colPremium": {
+    "de": "Premium",
+    "wo": "Belohnungsliste, Spaltenkopf: Reihe des Premium-Passes",
+    "max": 14,
+    "gleich": true
+  },
+  "shop.skip.current": {
+    "de": "Aktuelle Stufe",
+    "wo": "Fenster „Stufen überspringen“, linke Spalte: Battle-Pass-Stufe jetzt",
+    "max": 22
+  },
+  "shop.skip.target": {
+    "de": "Zielstufe",
+    "wo": "Fenster „Stufen überspringen“, linke Spalte: Battle-Pass-Stufe nach dem Kauf",
+    "max": 22
+  },
+  "shop.skip.terms": {
+    "de": "Dein Fortschritt innerhalb der Stufe bleibt erhalten. Fahrerlevel und Bestenliste ändern sich nicht.",
+    "wo": "Fenster „Stufen überspringen“, Kleingedrucktes. Fahrerlevel = Stufe des Spielerprofils, nicht Battle Pass"
+  },
+  "shop.skip.reached": {
+    "de": "Stufe {level} erreicht. Hol dir deine Belohnungen im Battle Pass.",
+    "wo": "Shop, Bestätigung nach dem Stufenkauf"
+  },
+  "shop.premium.name": {
+    "de": "Premium-Pass",
+    "wo": "Produktname: bezahlte Reihe des Battle Pass",
+    "max": 20
+  },
+  "shop.premium.unlocked": {
+    "de": "Schon freigeschaltet",
+    "wo": "Shop, kleine Zeile unter „Premium-Pass“: gehört dem Spieler schon",
+    "max": 28
+  },
+  "shop.premium.thisSeason": {
+    "de": "Diese Saison",
+    "wo": "Shop, neben oder unter „Premium-Pass“: gilt nur für die laufende Saison",
+    "max": 28
+  },
+  "shop.premium.unlock": {
+    "de": "Premium freischalten",
+    "wo": "Fenstertitel: Premium-Pass mit Diamanten kaufen",
+    "max": 28
+  },
+  "shop.premium.terms": {
+    "de": "Schaltet die Premium-Reihe dieser Saison frei, auch für schon erreichte Stufen. Gilt nur für die laufende Saison.",
+    "wo": "Fenster „Premium freischalten“, Kleingedrucktes"
+  },
+  "shop.premium.done": {
+    "de": "Premium-Pass freigeschaltet. Hol dir deine Premium-Belohnungen im Battle Pass.",
+    "wo": "Shop, Bestätigung nach dem Kauf"
+  },
+  "shop.reward.bannerNamed": {
+    "de": "Banner „{name}“",
+    "wo": "Belohnungsliste: Hintergrundbild der Fahrerkarte. name = Name des Banners. Anführungszeichen der Sprache benutzen",
+    "max": 30
+  },
+  "shop.reward.banner": {
+    "de": "Banner",
+    "wo": "Belohnungsliste: Hintergrundbild der Fahrerkarte, Name unbekannt",
+    "max": 20
+  },
+  "shop.reward.frameNamed": {
+    "de": "Rahmen „{name}“",
+    "wo": "Belohnungsliste: Rahmen um das Profilbild. name = Name des Rahmens. Anführungszeichen der Sprache benutzen",
+    "max": 30
+  },
+  "shop.reward.frame": {
+    "de": "Rahmen",
+    "wo": "Belohnungsliste: Rahmen um das Profilbild, Name unbekannt",
+    "max": 20
+  },
+  "shop.reward.other": {
+    "de": "Belohnung",
+    "wo": "Belohnungsliste: Belohnung ohne bekannten Namen",
+    "max": 20
+  },
+  "shop.grant.coins": {
+    "de": "{coins, plural, one {# Münze} other {# Münzen}} aus dem Shop übernommen.",
+    "wo": "Shop, Hinweis: Gutschrift vom Server ist im Spielstand angekommen"
+  },
+  "shop.grant.tiers": {
+    "de": "{tiers, plural, one {# Battle-Pass-Stufe} other {# Battle-Pass-Stufen}} aus dem Shop übernommen.",
+    "wo": "Shop, Hinweis: gekaufte Stufen sind im Spielstand angekommen"
+  },
+  "shop.grant.both": {
+    "de": "{coins, plural, one {# Münze} other {# Münzen}} und {tiers, plural, one {# Battle-Pass-Stufe} other {# Battle-Pass-Stufen}} aus dem Shop übernommen.",
+    "wo": "Shop, Hinweis: Münzen und gekaufte Stufen sind im Spielstand angekommen"
+  },
+  "shop.nitro.choose": {
+    "de": "Kanister wählen",
+    "wo": "Shop, Reiter Nitro: Überschrift über den zwei Angeboten. Kanister = Nitro-Flasche",
+    "max": 30
+  },
+  "shop.nitro.cans": {
+    "de": "{count, plural, one {# Kanister} other {# Kanister}}",
+    "wo": "Shop, Nitro-Angebot: Anzahl Nitro-Flaschen",
+    "max": 16
+  },
+  "shop.nitro.plusCans": {
+    "de": "+{count, plural, one {# Kanister} other {# Kanister}}",
+    "wo": "Kauffenster Nitro, große Zeile: so viele Nitro-Flaschen kommen dazu",
+    "max": 18
+  },
+  "shop.nitro.each": {
+    "de": "{count, plural, one {# Münze} other {# Münzen}} pro Stück",
+    "wo": "Shop, Nitro-Angebot: Preis je Nitro-Flasche in Münzen",
+    "max": 26
+  },
+  "shop.nitro.aria": {
+    "de": "{count, plural, one {# Kanister} other {# Kanister}} Nitro für {price, plural, one {# Münze} other {# Münzen}}, {each, plural, one {# Münze} other {# Münzen}} pro Stück",
+    "wo": "Vorlesetext eines Nitro-Angebots. count = Anzahl Flaschen, price = Gesamtpreis, each = Preis je Flasche"
+  },
+  "shop.nitro.saving": {
+    "de": "{percent} % günstiger",
+    "wo": "Shop, Schleife am 5er-Paket Nitro. percent = Zahl ohne Prozentzeichen; Abstand vor % nach den Regeln der Sprache",
+    "max": 16
+  },
+  "shop.nitro.double": {
+    "de": "Doppelte Punkte",
+    "wo": "Shop, Reiter Nitro, Infokasten: Überschrift. Mit Nitro zählen alle Punkte doppelt",
+    "max": 26
+  },
+  "shop.nitro.multi": {
+    "de": "{n}-fache Punkte",
+    "wo": "Shop, Reiter Nitro, Infokasten: Überschrift, falls der Faktor nicht 2 ist. n = Faktor, z. B. 1,5",
+    "max": 26
+  },
+  "shop.nitro.infoDouble": {
+    "de": "Solange Nitro aktiv ist, zählen deine Punkte doppelt. Die Kanister gelten für alle deine Autos.",
+    "wo": "Shop, Reiter Nitro, Infokasten"
+  },
+  "shop.nitro.infoMulti": {
+    "de": "Solange Nitro aktiv ist, zählen deine Punkte ×{n}. Die Kanister gelten für alle deine Autos.",
+    "wo": "Shop, Reiter Nitro, Infokasten, falls der Faktor nicht 2 ist. n = Faktor, z. B. 1,5"
+  },
+  "shop.nitro.buyTitle": {
+    "de": "Nitro kaufen",
+    "wo": "Kauffenster Nitro: Titel",
+    "max": 24
+  },
+  "shop.nitro.buyFor": {
+    "de": "Kaufen für {price}",
+    "wo": "Kauffenster Nitro, Hauptknopf. price = Münzsymbol und Betrag in Münzen",
+    "max": 22
+  },
+  "shop.nitro.added": {
+    "de": "+{count, plural, one {# Nitro-Kanister} other {# Nitro-Kanister}}",
+    "wo": "Kurze Einblendung nach dem Kauf",
+    "max": 26
+  },
+  "shop.nitro.fullTitle": {
+    "de": "Nicht genug Platz",
+    "wo": "Kauffenster Nitro: Titel, wenn der Nitro-Vorrat voll ist",
+    "max": 24
+  },
+  "shop.nitro.fullText": {
+    "de": "Dein Vorrat fasst höchstens {max} Kanister. Du hast schon {have}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.",
+    "wo": "Kauffenster Nitro, Vorrat ganz voll. max = Obergrenze, have = vorhandene Kanister"
+  },
+  "shop.nitro.partText": {
+    "de": "Dein Vorrat fasst höchstens {max} Kanister. Du hast schon {have}, es {free, plural, one {passt nur noch # dazu} other {passen nur noch # dazu}}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.",
+    "wo": "Kauffenster Nitro, Vorrat fast voll. max = Obergrenze, have = vorhandene Kanister, free = freie Plätze"
+  },
+  "shop.nitro.shortTitle": {
+    "de": "Zu wenig Münzen",
+    "wo": "Kauffenster Nitro: Titel, wenn die Münzen nicht reichen",
+    "max": 24
+  },
+  "shop.nitro.shortText": {
+    "de": "Kosten: {cost, plural, one {# Münze} other {# Münzen}}. Dir fehlen <b>{missing, plural, other {# Münzen}}</b>. Du kannst Diamanten gegen Münzen tauschen – nichts passiert automatisch.",
+    "wo": "Kauffenster Nitro. cost = Preis, missing = fehlende Münzen. Der Tausch (Diamanten ausgeben, Münzen erhalten) ist freiwillig und startet nie von selbst. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen."
+  },
+  "buy.label.price": {
+    "de": "Preis",
+    "wo": "Kauffenster, linke Spalte: Preis des Artikels",
+    "max": 20
+  },
+  "buy.label.balance": {
+    "de": "Guthaben",
+    "wo": "Kauffenster, linke Spalte: vorhandene Münzen",
+    "max": 20
+  },
+  "buy.label.after": {
+    "de": "Danach",
+    "wo": "Kauffenster, linke Spalte: Münzen, die nach dem Kauf übrig bleiben",
+    "max": 20
+  },
+  "buy.label.missing": {
+    "de": "Dir fehlen",
+    "wo": "Kauffenster, linke Spalte: so viele Münzen fehlen noch (rechts steht der Betrag)",
+    "max": 20
+  },
+  "buy.action.buy": {
+    "de": "Kaufen",
+    "wo": "Kauffenster, Hauptknopf",
+    "max": 14
+  },
+  "buy.action.withPrice": {
+    "de": "{action} · {price}",
+    "wo": "Kauffenster, Hauptknopf: action = z. B. „Kaufen“, price = Betrag mit „Münzen“",
+    "max": 30,
+    "gleich": true
+  },
+  "buy.error.title": {
+    "de": "Nicht gekauft",
+    "wo": "Fenster nach einem fehlgeschlagenen Kauf: Titel",
+    "max": 24
+  },
+  "buy.error.coins": {
+    "de": "Deine Münzen reichen nicht mehr. Es wurde nichts abgebucht.",
+    "wo": "Kauf fehlgeschlagen: Münzstand hat sich inzwischen geändert"
+  },
+  "buy.error.owned": {
+    "de": "Das gehört dir schon. Es wurde nichts abgebucht.",
+    "wo": "Kauf fehlgeschlagen: Artikel ist schon im Besitz"
+  },
+  "buy.error.save": {
+    "de": "Dein Spielstand lässt sich gerade nicht speichern. Es wurde nichts abgebucht.",
+    "wo": "Kauf fehlgeschlagen: Speichern auf dem Gerät geht nicht"
+  },
+  "buy.error.unavailable": {
+    "de": "Der Kauf ist gerade nicht möglich. Es wurde nichts abgebucht.",
+    "wo": "Kauf fehlgeschlagen: sonstiger Grund"
+  },
+  "buy.error.priceChanged": {
+    "de": "Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.",
+    "wo": "Hinweis im Kauffenster: Preis wurde seit der Anzeige geändert, der neue steht darunter"
+  },
+  "buy.version.title": {
+    "de": "Neue Preise",
+    "wo": "Fenster: das Spiel wurde aktualisiert und hat andere Preise. Titel",
+    "max": 24
+  },
+  "buy.version.text": {
+    "de": "Es gibt eine neue Version des Spiels mit geänderten Preisen. Es wurde nichts abgebucht. Bitte lade das Spiel neu.",
+    "wo": "Text im selben Fenster"
+  },
+  "buy.version.short": {
+    "de": "Es gibt neue Preise. Bitte lade das Spiel neu.",
+    "wo": "Kurze Fassung im Kauffenster für Nitro"
+  },
+  "buy.version.reload": {
+    "de": "Neu laden",
+    "wo": "Knopf: Seite/Spiel neu laden",
+    "max": 20
+  },
+  "wallet.aria.coins": {
+    "de": "Münzen: {n}",
+    "wo": "Vorlesetext der Guthabenleiste (nur Anzeige). n = Anzahl oder „nicht verfügbar“"
+  },
+  "wallet.aria.coinsAction": {
+    "de": "Münzen: {n}. Münzen tauschen",
+    "wo": "Vorlesetext der Guthabenleiste als Knopf: Stand und Aktion. „Münzen tauschen“ = Diamanten ausgeben, Münzen erhalten"
+  },
+  "wallet.aria.diamonds": {
+    "de": "Diamanten: {n}",
+    "wo": "Vorlesetext der Guthabenleiste (nur Anzeige). n = Anzahl oder „nicht verfügbar“"
+  },
+  "wallet.aria.diamondsAction": {
+    "de": "Diamanten: {n}. Diamanten kaufen",
+    "wo": "Vorlesetext der Guthabenleiste als Knopf: Stand und Aktion"
+  },
+  "wallet.aria.nitro": {
+    "de": "Nitro-Kanister: {n}",
+    "wo": "Vorlesetext der Guthabenleiste (nur Anzeige). n = Anzahl Nitro-Flaschen"
+  },
+  "wallet.aria.nitroAction": {
+    "de": "Nitro-Kanister: {n}. Nitro kaufen",
+    "wo": "Vorlesetext der Guthabenleiste als Knopf: Stand und Aktion"
+  },
+  "wallet.unavailable": {
+    "de": "nicht verfügbar",
+    "wo": "Vorlesetext anstelle der Zahl, z. B. „Diamanten: nicht verfügbar“ (klein geschrieben, steht im Satz)"
+  },
+  "wallet.compact.million": {
+    "de": "{n} Mio.",
+    "wo": "Guthabenleiste, wenn der Platz nicht reicht: n Millionen mit höchstens einer Nachkommastelle. Kürzeste übliche Form, im Zweifel „{n}M“. Immer Millionen, auch wo sonst in anderen Stufen gezählt wird",
+    "max": 8
+  },
+  "wallet.compact.billion": {
+    "de": "{n} Mrd.",
+    "wo": "Guthabenleiste, wenn der Platz nicht reicht: n Milliarden (10^9) mit höchstens einer Nachkommastelle. Kürzeste übliche Form, im Zweifel „{n}B“",
+    "max": 8
+  }
+}

@@ -1,0 +1,78 @@
+2608|Pelitila
+2609|Huippupisteet
+2610|Ohita, väistä ja pidä putkesi käynnissä.
+2611|Vastaantuleva liikenne
+2612|Löydä rako vastaantulevasta liikenteestä.
+2613|{distance} · {gates, plural, one {# portti} other {# porttia}}
+2614|Ehdi maaliin ennen kuin aika loppuu.
+2615|Live · 3 erää
+2616|Ajatte samaan aikaan samassa liikenteessä.
+2617|Ennätys {points}
+2618|Paras aika {time}
+2619|Nitroa, timantteja, paketteja
+2620|1v1, vertailu, jaetut ajot
+2621|{count, plural, one {# ansiomerkki ja tittelit} other {# ansiomerkkiä ja tittelit}}
+2622|Banneri, kehys, rekisterikilpi
+2623|Uutisia ja lahjoja
+2624|Grafiikka, äänet, ohjaus, tili
+2625|Syötä lahjakoodi
+2626|Kuskin posti
+2627|{count, plural, one {# lukematon} other {# lukematonta}}
+2628|Kaikki luettu
+2629|Viestit
+2630|Lahja
+2631|Lahja katsottu
+2632|Hyvitetty jo {date}
+2633|Hyvitetty {date}
+2634|Katsottu {date}
+2635|Katso
+2636|Avataan…
+2637|Kaveripyyntö
+2638|{name} haluaa kaveriksesi
+2639|Kaverilistaan
+2640|{name} lähetti sinulle ajon
+2641|{track} · {time}
+2642|Aja sitä vastaan
+2643|Huomautus
+2644|Uutinen
+2645|Anna itsellesi nimi kuskiprofiilissa, niin näet täällä kaveripyynnöt ja jaetut ajot.
+2646|Kavereiden viestejä ei ole vielä otettu käyttöön palvelimella.
+2647|Kavereiden viesteihin ei juuri nyt saada yhteyttä.
+2648|Grafiikka
+2649|Äänet
+2650|Ohjaus
+2651|Grafiikan taso
+2652|Matala: vähemmän maisemakoristeita, ei varjoja eikä heijastuksia, pienempi tarkkuus
+2653|Automaattinen
+2654|Korkea
+2655|Matala
+2656|Heijastukset
+2657|Maalaus, lasi ja märkä tienpinta
+2658|pois päältä matalalla grafiikalla
+2659|Vähennä liikettä
+2660|ei kamera-ajoja, valosykkeitä eikä laskurianimaatioita
+2661|noudattaa järjestelmän asetusta
+2662|Vakautettu kamera
+2663|vähemmän tärinää ja kallistelua
+2664|Ohjaimet ajon aikana
+2665|Nitron ja torven puoli, nopeusmittari vastakkaisella puolella
+2666|Oikeakätinen
+2667|Vasenkätinen
+2668|Apu
+2669|Käy ajo-opastus uudelleen
+2670|Käy valikkokierros uudelleen
+2671|{count, plural, one {# estetty} other {# estettyä}}
+2672|Yksityisyys
+2673|Julkinen profiili
+2674|Showroom näkyvissä
+2675|Näytä rekisterikilpi
+2676|Näytä ajoneuvotilastot
+2677|Rekisterikilpesi lähetetään vain, jos ”{option}” on päällä. Muuten muut näkevät neutraalin kilven.
+2678|Tallennus epäonnistui
+2679|Laitteessasi ei ole enää tilaa tallennukselle. Kaikki, mitä ansaitset tästä lähtien, katoaa, kun suljet pelin. Vapauta tallennustilaa.
+2680|Laitteessasi ei ole enää tilaa tallennukselle. Kaikki, mitä ansaitset tästä lähtien, katoaa, kun suljet pelin. Vapauta tallennustilaa tai varmuuskopioi edistymisesi tilin avulla.
+2681|Matka
+2682|{points} · {distance}
+2683|Osto peruttu
+2684|Vahvistettu saldosi ei riittänyt tähän ostoon. Tuote on palautettu, ja saldosi on taas oikein.
+2685|Hinta oli muuttunut ennen kuin osto vahvistettiin. Sait kolikot takaisin. Lataa peli uudelleen, niin näet ajantasaiset hinnat.

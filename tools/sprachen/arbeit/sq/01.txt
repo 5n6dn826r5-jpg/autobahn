@@ -1,0 +1,260 @@
+0|Email-i ose fjalëkalimi është i gabuar.
+1|Së pari prek linkun në email-in e konfirmimit.
+2|Për këtë email ekziston tashmë një llogari. Hyr me të.
+3|Fjalëkalimi është shumë i dobët (së paku 8 karaktere, jo tepër i thjeshtë).
+4|Shumë përpjekje. Provo përsëri pas disa minutash.
+5|Kjo adresë emaili nuk është e vlefshme.
+6|Regjistrimi nuk është i mundur për momentin.
+7|Fjalëkalimi i ri duhet të jetë ndryshe nga i vjetri.
+8|Nuk funksionoi. Provo përsëri më vonë.
+9|Nuk ka lidhje interneti.
+10|Linku ka skaduar. Kërko përsëri një të ri me “Harrove fjalëkalimin?”.
+11|Linku ka skaduar ose është përdorur tashmë.
+12|Hyrja nuk funksionoi.
+13|Je brenda me një llogari tjetër. Së pari dil prej saj dhe pastaj hape linkun edhe një herë.
+14|Llogaria nuk mund të fshihet për momentin. Provo përsëri më vonë.
+15|Nëse kjo adresë ende nuk është konfirmuar, një email i ri është rrugës. Shiko edhe te dosja Spam.
+16|Email-i i fundit sapo u dërgua. Prit edhe pak.
+17|Pa emër
+18|Ky kod nuk është i vlefshëm. Kontrollo çfarë ke shkruar.
+19|Ky kod është përdorur tashmë.
+20|Fatkeqësisht, ky kod ka skaduar.
+21|Ky kod nuk është më i disponueshëm.
+22|Këtë automjet e ke tashmë.
+23|Shumë përpjekje të pavlefshme. Prit një moment.
+24|Profili yt i shoferit nuk u konfirmua dot.
+25|Për të përdorur një kod të duhet lidhje interneti.
+26|Lidhja me serverin dështoi. Provo përsëri më vonë.
+27|Ky kod përmban diamante. Ato lidhen me llogarinë tënde të lojës: hyr në llogari dhe pastaj përdore kodin. Kodi mbetet i vlefshëm.
+28|Kodet dhuratë ende nuk janë aktivizuar në server.
+29|Kopja ditore
+30|para sinkronizimit
+31|para një përditësimi
+32|pa datë
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# xhiro} other {# xhiro}} · {cars, plural, one {# makinë} other {# makina}} · {coins, plural, one {# monedhë} other {# monedha}}
+35|Ngarko kopjen rezervë
+36|Zgjidh progresin me të cilin do të vazhdosh. Ai i tanishmi mbetet i ruajtur si kopje rezervë.
+37|Në këtë pajisje nuk ka asnjë kopje rezervë të lexueshme.
+38|Kjo kopje rezervë nuk u ngarkua dot. Asgjë nuk u ndryshua.
+39|Ta nisësh vërtet nga e para?
+40|Fillon pa makina, monedha dhe rekorde. Kopja e progresit tënd të vjetër mbetet në këtë pajisje.
+41|Fillo nga e para
+42|Nuk funksionoi: memoria e pajisjes është plot ose e bllokuar.
+43|Ruajtja është e bllokuar
+44|Shfletuesi yt nuk e lejon lojën të ruajë të dhëna. Mund të luash, por pasi ta mbyllësh humbet gjithçka. Lejo të dhënat e sajtit për këtë faqe ose dil nga modaliteti privat.
+45|E kuptova
+46|Dritare e dytë e hapur
+47|Loja po punon në një dritare tjetër me një profil tjetër. Që të mos mbishkruhet asgjë, kjo dritare nuk ruan më.
+48|Ringarko
+49|Progresi u rikthye
+50|Progresi yt i fundit ishte i dëmtuar. Tani po luan me kopjen rezervë nga <b>{time}</b>. Çfarë ke bërë ose blerë pas saj mungon. Skedarin e dëmtuar e kemi ruajtur.
+51|Zgjidh një kopje tjetër
+52|Vazhdo lojën
+53|Progresi nuk lexohet
+54|Progresi yt në këtë pajisje është i dëmtuar. Nuk kemi mbishkruar asgjë. Derisa të vendosësh, nuk ruhet asgjë.
+55|Ngarko kopjen rezervë ({count})
+56|Hyr me llogari
+57|Progresi
+58|Kjo dritare nuk ruan
+59|Nuk lexohet, asgjë nuk po ruhet
+60|U ngarkua kopja rezervë nga {time}
+61|Distanca
+62|Aftësia
+63|Koleksioni
+64|Gjuetar kilometrash
+65|{km} km gjithsej
+66|Qëndrueshmëri
+67|{km} km në një xhiro
+68|Në start
+69|{count, plural, one {# xhiro} other {# xhiro}}
+70|Dalja tjetër
+71|{count, plural, one {# dalje e kaluar} other {# dalje të kaluara}}
+72|Kundër rrymës
+73|{km} km kundër trafikut
+74|Saktësi milimetrike
+75|{count, plural, one {# kalim për një fije} other {# kalime për një fije}}
+76|Në slipstream
+77|{count, plural, one {# boost nga slipstream-i} other {# booste nga slipstream-i}}
+78|Ekspert punimesh
+79|{count, plural, one {# zonë punimesh pa prekje} other {# zona punimesh pa prekje}}
+80|Korsia e shpejtë
+81|{count, plural, one {# pikë në një xhiro} other {# pikë në një xhiro}}
+82|Drejt në shenjë
+83|{count, plural, one {# portë në garë me kohën} other {# porta në garë me kohën}}
+84|Fiks në sekondë
+85|{count, plural, one {# garë me kohën e përfunduar} other {# gara me kohën të përfunduara}}
+86|Në formën më të mirë
+87|{count, plural, one {# rekord personal i thyer} other {# rekorde personale të thyera}}
+88|Koleksioni im
+89|{count, plural, one {# makinë në garazhin tënd} other {# makina në garazhin tënd}}
+90|Me çdo makinë
+91|{count, plural, one {# makinë e provuar} other {# makina të ndryshme të provuara}}
+92|Makina e preferuar
+93|{km} km me të njëjtën makinë
+94|Kryevepër
+95|{count, plural, one {# makinë në nivelin 10} other {# makina në nivelin 10}}
+96|Seri e pandalur
+97|{count, plural, one {# ditë rresht} other {# ditë rresht}}
+98|Mos u ndal
+99|{count, plural, one {# detyrë ditore e shpërblyer} other {# detyra ditore të shpërblyera}}
+100|Eksplorues
+101|{count, plural, one {# rrugë me 5 km} other {# rrugë me nga 5 km}}
+102|Në gjurmë
+103|{count, plural, one {# garë me fantazmë e përfunduar} other {# gara me fantazmë të përfunduara}}
+104|Ballë për ballë
+105|{count, plural, one {# duel 1v1 i përfunduar} other {# duele 1v1 të përfunduara}}
+106|{count, plural, one {Arritje: {list}} other {Arritje: {list}}}
+107|{name} {tier}
+108|{name} {tier} (titull)
+109|Metrat e parë
+110|Profesionist
+111|Distinktivi “{name}”
+112|Titulli “{title}”
+113|Korniza e profilit “Çelik”
+114|Korniza e profilit “Ari i mjeshtrit”
+115|Baneri “Apex”
+116|Boja “Grafit saten”
+117|Boja ekskluzive e mjeshtrit
+118|Mjeshtëria {car}: niveli {level} · {reward}
+119|Shofer {car}
+120|Ekspert {car}
+121|Battle Pass
+122|Mjeshtëri
+123|Arritje
+124|OK
+125|Vazhdo
+126|Kthehu
+127|Mbyll
+128|Anulo
+129|Konfirmo
+130|Ruaj
+131|Fshi
+132|Më vonë
+133|Provo përsëri
+134|Po
+135|Jo
+136|Falas
+137|Kyçur
+138|E ke
+139|Po ngarkohet…
+140|Njoftim
+141|Nuk ka lidhje për momentin.
+142|Nuk funksionoi. Provo përsëri më vonë.
+143|Monedha
+144|Diamante
+145|Nitro
+146|{count, plural, one {# monedhë} other {# monedha}}
+147|{count, plural, one {# diamant} other {# diamante}}
+148|{count, plural, one {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# pikë} other {# pikë}}
+151|{n} pikë
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} s
+156|{count, plural, one {# ditë} other {# ditë}}
+157|{count, plural, one {# orë} other {# orë}}
+158|{count, plural, one {# min} other {# min}}
+159|{count, plural, one {# sek} other {# sek}}
+160|{d, plural, one {# ditë} other {# ditë}} {h} orë
+161|{h} orë {m} min
+162|Standarde
+163|E rrallë
+164|Epike
+165|Legjendare
+166|Asfalt
+167|Barriera mbrojtëse
+168|Vija e mesit
+169|Xhiro nate
+170|Dritat e policisë
+171|Korridori i shpëtimit
+172|Shumëzues
+173|Shikim tunel
+174|Carbon Red
+175|Duelist
+176|Phantom
+177|Gjuetar eventesh
+178|Overdose
+179|Vija e kuqe
+180|Kampion
+181|Midnight
+182|Shigjeta e argjendtë
+183|Qyteti natën
+184|Hënë e plotë mbi qytet
+185|Dritë zjarri
+186|Apex
+187|E thjeshtë
+188|Skaj argjendi
+189|Krom
+190|Katër sinjalet
+191|Sirenë
+192|Racing Red
+193|Vija të dyfishta
+194|Stërkala shiu
+195|Platin
+196|Kurorë
+197|Code Black
+198|Dritë feneri
+199|Midnight Run
+200|Prush
+201|Ethet e arit
+202|Çelik
+203|Ari i mjeshtrit
+204|Që nga fillimi
+205|{km} km gjithsej
+206|Rekord {points}
+207|{count}× i ike policisë
+208|Rekord shumëzuesi ×{n}
+209|{count, plural, one {# fitore 1v1} other {# fitore 1v1}}
+210|{count, plural, one {# event i përfunduar} other {# evente të përfunduara}}
+211|{count}× korridor shpëtimi
+212|{count}× i mbijetove stuhisë
+213|Vetëm me kod dhuratë
+214|Battle Pass, sezoni {n}
+215|Mjeshtëri niveli {n} me një makinë
+216|Rezultati i xhiros
+217|Pikë
+218|Pikë gjithsej
+219|Distanca
+220|Rekordi
+221|Rekord i ri
+222|Renditja
+223|Deri te shpëtimi
+224|Për renditjen vlen xhiroja deri te shpëtimi në {distance}. Pikët pas tij hyjnë vetëm në rezultatin e xhiros.
+225|Shpërblimet
+226|{count, plural, one {Diamant} other {Diamante}}
+227|Detyrat
+228|Dyfisho monedhat
+229|Video
+230|Monedhat u dyfishuan
+231|Pa video – provo prapë
+232|Dyfishuar me video
+233|Detajet e xhiros
+234|Mbyll detajet e xhiros
+235|Kthehesh në garë?
+236|Vazhdo me {points, plural, one {# pikë} other {# pikë}}. {note}
+237|Përdor jetën shtesë
+238|Nëse e përfundon xhiron, e humb jetën shtesë.
+239|Do të vazhdosh?
+240|Shiko një video reklamë deri në fund dhe vazhdo me <strong>{points, plural, one {# pikë} other {# pikë}}</strong>.
+241|Shiko reklamën dhe vazhdo
+242|REKLAMË
+243|Shiko videon & vazhdo
+244|Pa shpërblim, xhiroja llogaritet
+245|Përfundo xhiron
+246|DËRGESA MBËRRITI
+247|{count, plural, one {# SHPËRBLIM I MARRË} other {# SHPËRBLIME TË MARRA}}
+248|PREK PËR TA ZBULUAR
+249|{done}/{total} TË ZBULUARA
+250|Zbuloji të gjitha
+251|Zbulo shpërblimin {n}
+252|Kapërce
+253|Standard
+254|Sport
+255|Elite
+256|Legjendare
+257|AUTOMJET
+258|AUTOMJET I RI
+259|MONEDHA

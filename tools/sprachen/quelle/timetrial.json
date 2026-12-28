@@ -1,0 +1,228 @@
+{
+  "timeTrial.clock": {
+    "de": "{time}",
+    "wo": "Reine Anzeige einer Fahrzeit (01:23,42), nichts zu übersetzen",
+    "gleich": true
+  },
+  "timeTrial.gate.finish": {
+    "de": "ZIEL",
+    "wo": "Schild über der Ziellinie und Anzeige oben rechts beim Erreichen des Ziels. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 8
+  },
+  "timeTrial.gate.bonus": {
+    "de": "TOR {gate}  +{bonus} S",
+    "wo": "Schild über der Strasse im Zeitrennen: Nummer des Tors und Zeitgutschrift in Sekunden. S = Sekunden. GROSSBUCHSTABEN, wo die Schrift das kennt; zwei Leerzeichen vor dem Plus behalten",
+    "max": 16
+  },
+  "timeTrial.hud.timeLeft": {
+    "de": "Restzeit",
+    "wo": "Anzeige während des Zeitrennens, klein über der ablaufenden Uhr",
+    "max": 12
+  },
+  "timeTrial.hud.nextGate": {
+    "de": "Nächstes Tor",
+    "wo": "Anzeige oben rechts, klein über der Entfernung zum nächsten Tor",
+    "max": 14
+  },
+  "timeTrial.hud.finishNext": {
+    "de": "Ziel",
+    "wo": "Dieselbe Stelle, wenn als Nächstes die Ziellinie kommt",
+    "max": 14
+  },
+  "timeTrial.hud.distance": {
+    "de": "{n} M",
+    "wo": "Entfernung bis zum nächsten Tor. M = Meter, gross geschrieben, wo die Schrift das kennt",
+    "max": 9
+  },
+  "timeTrial.hud.progress": {
+    "de": "{km} / {total} KM",
+    "wo": "Gefahrene Strecke von Gesamtstrecke, z. B. 1,234 / 5 KM. KM gross geschrieben, wo die Schrift das kennt",
+    "max": 14
+  },
+  "timeTrial.hud.gateOf": {
+    "de": "Tor {gate} / {total}",
+    "wo": "Kleines Etikett: nächstes Tor von allen Toren samt Ziel, z. B. Tor 2 / 5",
+    "max": 12
+  },
+  "timeTrial.hud.gatePassed": {
+    "de": "Tor {gate}  +{bonus} s",
+    "wo": "Kurzer Text in der Bildmitte beim Durchfahren eines Tors: Nummer und Zeitgutschrift in Sekunden. Zwei Leerzeichen vor dem Plus behalten",
+    "max": 16
+  },
+  "timeTrial.hud.sector": {
+    "de": "Abschnitt {time}",
+    "wo": "Zeile darunter: Zeit für die Strecke seit dem letzten Tor. time = z. B. „14,32 s“",
+    "max": 22
+  },
+  "timeTrial.hud.deltaToBest": {
+    "de": "{delta} zur Bestzeit",
+    "wo": "Neben der Strecke: Unterschied zur eigenen Bestzeit am letzten Tor. delta = z. B. „−0,53 s“ (schneller) oder „+1,20 s“ (langsamer)",
+    "max": 24
+  },
+  "timeTrial.result.heading": {
+    "de": "{world} / Zeitrennen",
+    "wo": "Kleine Zeile oben auf der Ergebniskarte. world = Name der Strecke, Zeitrennen = Spielmodus"
+  },
+  "timeTrial.result.finished": {
+    "de": "Ziel",
+    "wo": "Grosse Überschrift der Ergebniskarte: Ziel erreicht (danach folgt ein roter Punkt)",
+    "max": 18
+  },
+  "timeTrial.result.timeout": {
+    "de": "Zeit abgelaufen",
+    "wo": "Grosse Überschrift: Zeitrennen nicht geschafft, die Uhr war auf null",
+    "max": 24
+  },
+  "timeTrial.result.crash": {
+    "de": "Crash",
+    "wo": "Grosse Überschrift: Zeitrennen durch einen Unfall beendet",
+    "max": 24
+  },
+  "timeTrial.result.quit": {
+    "de": "Aufgegeben",
+    "wo": "Grosse Überschrift: Der Spieler hat das Zeitrennen selbst beendet",
+    "max": 24
+  },
+  "timeTrial.result.shoulder": {
+    "de": "Zu lange auf dem Standstreifen",
+    "wo": "Grosse Überschrift: Zeitrennen beendet, weil zu lange auf dem Standstreifen gefahren wurde",
+    "max": 34
+  },
+  "timeTrial.result.notFinished": {
+    "de": "Nicht beendet",
+    "wo": "Steht anstelle der Zeit, wenn das Ziel nicht erreicht wurde",
+    "max": 18
+  },
+  "timeTrial.result.sector": {
+    "de": "{from} – {to} km",
+    "wo": "Abschnitt der Strecke, z. B. „0 – 1 km“",
+    "max": 18
+  },
+  "timeTrial.result.sectorFinish": {
+    "de": "{from} – {to} km · Ziel",
+    "wo": "Letzter Abschnitt der Strecke bis zur Ziellinie, z. B. „4 – 5 km · Ziel“",
+    "max": 22
+  },
+  "timeTrial.result.sectorsLabel": {
+    "de": "Abschnitte",
+    "wo": "Vorlesetext der Liste mit den Zeiten je Streckenabschnitt"
+  },
+  "timeTrial.result.newBest": {
+    "de": "Neue Bestzeit · {delta}",
+    "wo": "Ergebniskarte: eigene Bestzeit verbessert. delta = Verbesserung, z. B. „−0,53 s“"
+  },
+  "timeTrial.result.firstBest": {
+    "de": "Erste Bestzeit auf dieser Strecke",
+    "wo": "Ergebniskarte: Strecke zum ersten Mal zu Ende gefahren"
+  },
+  "timeTrial.result.toBest": {
+    "de": "{delta} zur Bestzeit {time}",
+    "wo": "Ergebniskarte: langsamer als die eigene Bestzeit. delta = z. B. „+1,20 s“, time = Bestzeit 01:23,42"
+  },
+  "timeTrial.result.best": {
+    "de": "Bestzeit {time}",
+    "wo": "Ergebniskarte nach nicht beendeter Fahrt: eigene Bestzeit zum Vergleich. time = 01:23,42"
+  },
+  "timeTrial.result.noGate": {
+    "de": "Kein Tor erreicht",
+    "wo": "Ergebniskarte: Fahrt endete vor dem ersten Tor"
+  },
+  "timeTrial.result.note": {
+    "de": "Leihwagen Serie · ohne Nitro, Rettung und Extras",
+    "wo": "Fusszeile der Ergebniskarte: Bedingungen. Leihwagen Serie = geliehenes Auto ohne Tuning, Rettung = Weiterfahren nach einem Crash"
+  },
+  "timeTrial.result.again": {
+    "de": "Nochmal fahren",
+    "wo": "Grosser Knopf auf der Ergebniskarte: Zeitrennen sofort noch einmal starten",
+    "max": 22
+  },
+  "timeTrial.result.share": {
+    "de": "Als Geist an Freunde senden",
+    "wo": "Knopf auf der Ergebniskarte: Freunde dürfen gegen diese Fahrt antreten. Geist = aufgezeichnete Fahrt als durchsichtiges Auto",
+    "max": 34
+  },
+  "ghost.label.finished": {
+    "de": "{name} im Ziel",
+    "wo": "Zeile während des Zeitrennens gegen einen Freund: Sein Geist (durchsichtiges Auto) ist schon im Ziel. name = Fahrername",
+    "max": 34
+  },
+  "ghost.label.finishedOwn": {
+    "de": "Deine Bestzeit ist im Ziel",
+    "wo": "Dasselbe, wenn man gegen die eigene Bestzeit fährt. Sinn: „Deine Bestzeit ist schon im Ziel“ (deutscher Text ist holprig, bitte natürlich übersetzen)",
+    "max": 34
+  },
+  "ghost.label.level": {
+    "de": "gleichauf mit {name}",
+    "wo": "Zeile während des Zeitrennens: genau auf gleicher Höhe wie der Geist des Freundes. name = Fahrername",
+    "max": 34
+  },
+  "ghost.label.levelOwn": {
+    "de": "gleichauf mit deiner Bestzeit",
+    "wo": "Dasselbe gegen die eigene Bestzeit",
+    "max": 34
+  },
+  "ghost.label.behind": {
+    "de": "{delta} hinter {name}",
+    "wo": "Zeile während des Zeitrennens: Rückstand auf den Geist des Freundes. delta = z. B. „+0,53 s“, name = Fahrername",
+    "max": 34
+  },
+  "ghost.label.behindOwn": {
+    "de": "{delta} hinter deiner Bestzeit",
+    "wo": "Dasselbe gegen die eigene Bestzeit",
+    "max": 34
+  },
+  "ghost.label.ahead": {
+    "de": "{delta} vor {name}",
+    "wo": "Zeile während des Zeitrennens: Vorsprung auf den Geist des Freundes. delta = z. B. „−0,53 s“, name = Fahrername",
+    "max": 34
+  },
+  "ghost.label.aheadOwn": {
+    "de": "{delta} vor deiner Bestzeit",
+    "wo": "Dasselbe gegen die eigene Bestzeit",
+    "max": 34
+  },
+  "ghost.error.format": {
+    "de": "Anderes Aufzeichnungsformat.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die Aufzeichnung stammt aus einer unpassenden Spielversion"
+  },
+  "ghost.error.otherTrack": {
+    "de": "Gehört zu einer anderen Strecke oder Regelversion.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die Fahrt gilt nicht für die heutige Strecke"
+  },
+  "ghost.error.incomplete": {
+    "de": "Aufzeichnung unvollständig.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Daten fehlen"
+  },
+  "ghost.error.impossibleTime": {
+    "de": "Unmögliche Zeit.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die gespeicherte Zeit kann nicht stimmen"
+  },
+  "ghost.error.timeMismatch": {
+    "de": "Zeit passt nicht zur Aufzeichnung.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Zeit und Länge der Aufzeichnung widersprechen sich"
+  },
+  "ghost.error.serverMismatch": {
+    "de": "Zeit passt nicht zur gemeldeten Bestzeit.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Der Server kennt eine andere Zeit"
+  },
+  "ghost.error.splitsMissing": {
+    "de": "Zwischenzeiten fehlen.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Zwischenzeit = Zeit an einem Tor"
+  },
+  "ghost.error.implausible": {
+    "de": "Aufzeichnung nicht plausibel.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die Bewegung kann so nicht gefahren worden sein"
+  },
+  "ghost.error.endsEarly": {
+    "de": "Die Fahrt endet vor dem Ziel.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die Aufzeichnung reicht nicht bis zur Ziellinie"
+  },
+  "ghost.error.splitsClock": {
+    "de": "Zwischenzeiten passen nicht zur Uhr.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Zwischenzeit = Zeit an einem Tor, Uhr = Countdown des Zeitrennens"
+  },
+  "ghost.error.splitsRun": {
+    "de": "Zwischenzeiten passen nicht zur Fahrt.",
+    "wo": "Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Zwischenzeit = Zeit an einem Tor"
+  }
+}

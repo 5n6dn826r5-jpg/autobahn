@@ -1,0 +1,260 @@
+2348|Premium får du just nu med presentkod.
+2349|Plats {place}: {name}, {value}
+2350|Emblem i profilen
+2351|Inga emblem än. Prestationer låser du upp genom att köra.
+2352|Titlar får du i Battle Pass, för besegrade rivaler, från mästarskapsnivå 5 och på prestationsnivå V.
+2353|Utan titel
+2354|Vald bil
+2355|Mästarskap nivå {level}
+2356|Distans
+2357|Svit
+2358|Enligt tidigare regler
+2359|Poängräkningen har gjorts om. Du behåller de här rekorden, nya körningar räknas separat.
+2360|till {date}
+2361|från {date}
+2362|Tidslopp {track}
+2363|Regskylt
+2364|Nästa byte av regskylt: <b>{price}</b>. Att prova, slumpa och välja ett annat skyltformat är gratis.
+2365|Varje regskylt finns bara en gång: upptagna är spärrade.
+2366|Garage
+2367|Kommer snart
+2368|Filtrera bilar
+2369|{tab}, {count, plural, one {# bil} other {# bilar}}
+2370|Föregående bil
+2371|Nästa bil
+2372|Tuna den här bilen
+2373|Markera som drömbil
+2374|Drömbil
+2375|{km} km kvar
+2376|{price} saknas
+2377|Markera som favorit
+2378|Ta bort favorit
+2379|Vy
+2380|Tillbaka till översikten
+2381|Köpt och vald.
+2382|Visa ägda
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mästarskap · Nivå {level}
+2386|Högsta nivån
+2387|Nästa belöning: <em>{reward}</em>
+2388|{n} s till 100
+2389|Specialuppgift: {task}
+2390|{progress} · Uppgiften klarad
+2391|{progress} · Uppgiften klarad – sparat
+2392|{progress} · sedan gratis
+2393|Bara i Battle Pass · Nivå {level} (Premium)
+2394|Bara i Battle Pass · Nivå {level} (Gratis)
+2395|Går inte att köpa i butiken – lås upp i passet.
+2396|Från {km} km · {price}
+2397|Direkt · {price}
+2398|Kört: {done} / {goal} km · {left} km kvar
+2399|Kört: {done} / {goal} km · sträckan avklarad
+2400|{price} saknas till priset
+2401|Kör
+2402|Köp · {price}
+2403|Battle Pass · Nivå {level}
+2404|Låst · {km} km kvar
+2405|Låst · {price} saknas
+2406|Provkörning · Video
+2407|{count, plural, one {en körning · #× kvar i dag} other {en körning · #× kvar i dag}}
+2408|Slut för i dag
+2409|Videon spelas …
+2410|Bekräfta köpet
+2411|Tuning
+2412|Utseende
+2413|inte vald
+2414|Monterad
+2415|Köpt
+2416|Originalskick: mer acceleration och högre toppfart får du från steg I.
+2417|Originalskick: sänkning, mindre krängning och stabilare filbyten får du från steg I.
+2418|Originalskick: direktare styrning, mer grepp och snabbare filbyten får du från steg I.
+2419|Originalskick: längre och starkare boost får du från steg I.
+2420|Högsta steget är nått. Du behåller alla köpta steg och kan byta mellan dem när som helst.
+2421|Steg {level} monterat
+2422|Original monterat
+2423|Montera steg {level}
+2424|Montera original
+2425|Köp steg {level} först
+2426|Köp steg {level} · {price}
+2427|{area} steg {level}
+2428|Tillbaka till Motor, Fjädring, Väghållning, Nitro
+2429|Boost
+2430|Dekaler
+2431|Bodykit
+2432|Extra
+2433|Tuta
+2434|Rök
+2435|Avgas
+2436|Passnivå {level}
+2437|Battle Pass
+2438|Förhandsvisning
+2439|Används
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Använd
+2443|Avgasljud
+2444|Originalljud
+2445|Sport
+2446|Dovare vid gaspådrag
+2447|Race
+2448|Direkt och rått
+2449|från motor steg {level}
+2450|Lyssna
+2451|Effekt
+2452|Flammor när nitron tänds och tar slut · Baktändningar smäller i slutet och med Race när du släpper gasen
+2453|Burnout vid start
+2454|Färgad rök vid dubbla filbyten, slalom och sladd
+2455|Tryck för att lyssna · när du kör använder du tutknappen
+2456|Din personliga regskylt
+2457|Din personliga regskylt – gäller för alla dina bilar
+2458|Ändra regskylt
+2459|Snabbval
+2460|Yta {part}
+2461|Delar laddas …
+2462|Delarna går inte att nå just nu. De visas så snart du är online igen.
+2463|Det finns inga bodykitdelar till den här bilen.
+2464|Inte tillgängligt för den här modellen: {parts}.
+2465|Ett köp låser upp alla varianter och ytor för delen. Bara utseende: köregenskaper och träffyta är oförändrade.
+2466|För få mynt · {price}
+2467|Använd · {price}
+2468|Laddar showroom …
+2469|Tillbaka till topplistan
+2470|Välj bil
+2471|Blockera
+2472|Avblockera
+2473|Anmäl
+2474|Du behöver en internetanslutning för att se andra förarprofiler.
+2475|Ingen offentlig förarprofil hittades.
+2476|Den här förarprofilen är privat.
+2477|Det här showroomet är inte offentligt.
+2478|Du har inte ställt ut någon bil än. Välj en av dina bilar.
+2479|Den här spelaren har inte ställt ut någon bil än.
+2480|Den här bilen är inte tillgänglig i din nuvarande spelversion än.
+2481|Bilen kunde inte laddas.
+2482|Plats {rank}
+2483|Gillamarkeringar för alla bilar
+2484|Gilla
+2485|Du kan inte gilla dina egna bilar
+2486|Skapa först en förarprofil för att kunna gilla.
+2487|Din gillamarkering kunde inte sparas. Försök igen.
+2488|Bildata
+2489|Effekt
+2490|→ {value}
+2491|Kört med den här bilen
+2492|Steg {level}
+2493|Förarstatistik
+2494|Toppfart
+2495|Körda kilometer
+2496|Bilar
+2497|Mest körd
+2498|Slutförda uppdrag
+2499|Mottagna gillamarkeringar
+2500|Ljus: dag/natt med strålkastare
+2501|Starta motorn
+2502|Tuta
+2503|Boost
+2504|Återställ kameran
+2505|Välj bana
+2506|Bana
+2507|Prestationer
+2508|av {total} prestationer
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Nivå {stage}: {goal}
+2512|Alla nivåer klara · Titel upplåst
+2513|Belöning per nivå: emblem {stages} · Nivå V ger även titeln ”{title}”
+2514|{region} / {distance}
+2515|Starttid
+2516|Fyra mellanportar ger {bonus} s var
+2517|Banans sträckning: portar vid 1 till 4 km, mål vid 5 km
+2518|Startuppställning
+2519|Samma bil för alla · Original
+2520|Din bästa tid
+2521|Utan nitro, räddning och extrasaker
+2522|Byt bana
+2523|Motståndare
+2524|Motståndare i Tidslopp
+2525|Utan spöke
+2526|Ensam mot klockan
+2527|Kör med som spöke
+2528|Vänners delade körningar laddas …
+2529|Ange ett namn i din förarprofil, så kan vänner skicka körningar till dig som spöken.
+2530|Ingen vän har delat en körning på den här banan än.
+2531|Delade körningar är inte konfigurerade på servern än.
+2532|Delade körningar går inte att nå just nu. Du kan köra ändå.
+2533|Delad körning
+2534|Skicka bästa tid till vänner
+2535|Du väljer vem som får se den
+2536|Laddar lånebil …
+2537|Laddar lånebil och spöke …
+2538|Topplista
+2539|Vecka
+2540|Totalt
+2541|Vänner
+2542|Tidslopp
+2543|Showroom
+2544|Mina
+2545|Den här veckan
+2546|Ingen har fått några gillamarkeringar den här veckan än.
+2547|Inga utställda bilar än.
+2548|Showroomlistan går inte att nå just nu (offline?)
+2549|Klassiskt · Poäng
+2550|Mot trafiken · Poäng
+2551|Inga vänner med rekord än. Lägg till vänner via menyn.
+2552|Totalt · Tid
+2553|Vänner · Tid
+2554|Ingen har registrerat någon tid på den här banan än.
+2555|Visa min placering
+2556|Sök förare: #12345678 eller namn
+2557|Sök förare
+2558|Sök
+2559|Söker …
+2560|Du behöver en internetanslutning för att söka efter andra förarprofiler.
+2561|Din plats {rank}
+2562|efter {count}
+2563|Ingen räknad körning den här veckan än
+2564|Ingen räknad körning än
+2565|Ange ett namn i din förarprofil, så ser du dina vänner och Tidslopp här.
+2566|Välj ett namn för att vara med
+2567|Inga körningar än
+2568|Enligt tidigare regler · till {date}
+2569|Ingen har kört den här veckan än – bli först!
+2570|Inga resultat än – bli först!
+2571|Den här listan är inte konfigurerad på servern än.
+2572|Listan går inte att nå just nu (offline?)
+2573|Topplistan går inte att nå just nu (offline?)
+2574|kör {car}
+2575|Profilen går inte att nå just nu.
+2576|Mitt showroom
+2577|Välj och visa bil
+2578|Förarprofil
+2579|sedan {date}
+2580|från och med nu
+2581|Skyltram
+2582|Utan ram
+2583|{count} av {total}
+2584|1v1 och jämförelse
+2585|Kopiera förar-ID #{id}
+2586|Förar-ID kopierat
+2587|Förar-ID: {id}
+2588|Personliga rekord
+2589|Titel
+2590|– upp till tre
+2591|Banner och ram
+2592|Tryck på en banner eller en ram.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} används – syns även i topplistan, vänlistan och 1v1.
+2596|Event
+2597|Körstatistik
+2598|– andra förare ser körningar, kilometer och rekord
+2599|– din profil är inte offentlig
+2600|Tajta omkörningar
+2601|Speltid
+2602|Egna bilar
+2603|Vald
+2604|– bara för dig
+2605|Totalt intjänat
+2606|Totalt spenderat
+2607|Välj läge

@@ -1,0 +1,260 @@
+0|E-posta veya şifre yanlış.
+1|Önce onay e-postasındaki bağlantıya dokun.
+2|Bu e-posta için zaten bir hesap var. Giriş yap.
+3|Şifre çok zayıf (en az 8 karakter, çok basit olmasın).
+4|Çok fazla deneme yaptın. Birkaç dakika sonra tekrar dene.
+5|Bu e-posta adresi geçersiz.
+6|Şu anda kayıt olunamıyor.
+7|Yeni şifre eskisinden farklı olmalı.
+8|Olmadı. Daha sonra tekrar dene.
+9|İnternet bağlantısı yok.
+10|Bağlantının süresi doldu. “Şifremi unuttum” ile yenisini iste.
+11|Bağlantının süresi doldu veya bağlantı zaten kullanıldı.
+12|Giriş yapılamadı.
+13|Zaten başka bir hesapla giriş yaptın. Önce o hesaptan çıkış yap, sonra bağlantıyı yeniden aç.
+14|Hesap şu anda silinemiyor. Daha sonra tekrar dene.
+15|Bu adres henüz onaylanmadıysa yeni bir e-posta yolda. Spam klasörüne de bak.
+16|Son e-posta daha yeni gönderildi. Biraz bekle.
+17|İsimsiz
+18|Bu kod geçersiz. Yazdığını kontrol et.
+19|Bu kod zaten kullanıldı.
+20|Maalesef bu kodun süresi doldu.
+21|Bu kod artık kullanılamıyor.
+22|Bu araç zaten sende var.
+23|Çok fazla geçersiz deneme. Biraz bekle.
+24|Sürücü profilin doğrulanamadı.
+25|Kod kullanmak için internet bağlantısı gerekiyor.
+26|Sunucuya bağlanılamadı. Daha sonra tekrar dene.
+27|Bu kodda elmas var. Elmaslar oyun hesabına bağlıdır: Önce giriş yap, sonra kodu kullan. Kod geçerli kalır.
+28|Hediye kodları sunucuda henüz kurulmadı.
+29|Günlük yedek
+30|eşitlemeden önce
+31|güncellemeden önce
+32|tarihsiz
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# sürüş} other {# sürüş}} · {cars, plural, one {# araç} other {# araç}} · {coins, plural, one {# jeton} other {# jeton}}
+35|Yedeği yükle
+36|Hangi kayıtla devam etmek istediğini seç. Şimdiki kayıt yedek olarak kalır.
+37|Bu cihazda okunabilir yedek yok.
+38|Bu yedek yüklenemedi. Hiçbir şey değiştirilmedi.
+39|Gerçekten sıfırdan başla?
+40|Araçların, jetonların ve rekorların olmadan başlarsın. Eski oyun kaydının kopyası bu cihazda kalır.
+41|Sıfırdan başla
+42|Olmadı: Cihazın depolama alanı dolu veya kilitli.
+43|Kaydetme engelleniyor
+44|Tarayıcın oyunun veri kaydetmesine izin vermiyor. Sürebilirsin ama oyunu kapatınca her şey silinir. Bu sayfa için site verilerine izin ver veya gizli moddan çık.
+45|Anladım
+46|İkinci pencere açık
+47|Oyun başka bir pencerede farklı bir profille çalışıyor. Hiçbir şeyin üzerine yazılmasın diye bu pencere artık kaydetmiyor.
+48|Yeniden yükle
+49|Oyun kaydı geri yüklendi
+50|Son oyun kaydın bozulmuştu. Şimdi şu yedekle oynuyorsun: <b>{time}</b>. Ondan sonraki sürüşlerin ve satın aldıkların eksik. Bozuk dosyayı sakladık.
+51|Başka yedek seç
+52|Oynamaya devam et
+53|Oyun kaydı okunamıyor
+54|Bu cihazdaki oyun kaydın bozuk. Hiçbir şeyin üzerine yazmadık. Sen karar verene kadar kayıt yapılmaz.
+55|Yedeği yükle ({count})
+56|Hesapla giriş yap
+57|Oyun kaydı
+58|Bu pencere kaydetmiyor
+59|Okunamıyor, kayıt yapılmıyor
+60|Yüklenen yedek: {time}
+61|Mesafe
+62|Beceri
+63|Koleksiyon
+64|Kilometre avcısı
+65|Toplam {km} km
+66|Dayanıklılık
+67|Tek sürüşte {km} km
+68|Hep startta
+69|{count, plural, one {# sürüş} other {# sürüş}}
+70|Sıradaki çıkış
+71|{count, plural, one {# çıkış geç} other {# çıkış geç}}
+72|Akıntıya karşı
+73|Ters yönde {km} km
+74|Milimetrik
+75|{count, plural, one {# milimetrik geçiş} other {# milimetrik geçiş}}
+76|Vakum etkisi
+77|{count, plural, one {# hava koridoru hızlanması} other {# hava koridoru hızlanması}}
+78|Yol çalışması uzmanı
+79|{count, plural, one {# yol çalışmasını temassız geç} other {# yol çalışmasını temassız geç}}
+80|Sol şerit
+81|{count, plural, one {Tek sürüşte # puan} other {Tek sürüşte # puan}}
+82|Tam isabet
+83|{count, plural, one {Zamana karşı modunda # kapı} other {Zamana karşı modunda # kapı}}
+84|Saniyesi saniyesine
+85|{count, plural, one {Zamana karşı modunda # bitiriş} other {Zamana karşı modunda # bitiriş}}
+86|Formunun zirvesinde
+87|{count, plural, one {Kendi en iyi süreni # kez geç} other {Kendi en iyi süreni # kez geç}}
+88|Koleksiyonum
+89|{count, plural, one {Garajında # araç} other {Garajında # araç}}
+90|Çok yönlü
+91|{count, plural, one {# farklı araç sür} other {# farklı araç sür}}
+92|Favori araç
+93|Tek araçla {km} km
+94|Başyapıt
+95|{count, plural, one {10. seviyede # araç} other {10. seviyede # araç}}
+96|Seri koruyucusu
+97|{count, plural, one {Üst üste # gün} other {Üst üste # gün}}
+98|Pes etmek yok
+99|{count, plural, one {# günlük görev ödülü al} other {# günlük görev ödülü al}}
+100|Kâşif
+101|{count, plural, one {# parkurda 5 km} other {# parkurun her birinde 5 km}}
+102|İz peşinde
+103|{count, plural, one {# hayalet yarışı bitir} other {# hayalet yarışı bitir}}
+104|Teke tek
+105|{count, plural, one {1v1 modunda # düello bitir} other {1v1 modunda # düello bitir}}
+106|{count, plural, one {Başarım: {list}} other {Başarımlar: {list}}}
+107|{name} {tier}
+108|{name} {tier} (unvan)
+109|İlk metreler
+110|Profesyonel
+111|“{name}” rozeti
+112|“{title}” unvanı
+113|“Çelik” profil çerçevesi
+114|“Ustalık altını” profil çerçevesi
+115|“Apex” banner'ı
+116|“Saten grafit” boya
+117|Özel ustalık boyası
+118|{car} ustalığı: seviye {level} · {reward}
+119|{car} sürücüsü
+120|{car} uzmanı
+121|Battle Pass
+122|Ustalık
+123|Başarım
+124|Tamam
+125|Devam
+126|Geri
+127|Kapat
+128|İptal
+129|Onayla
+130|Kaydet
+131|Sil
+132|Sonra
+133|Tekrar dene
+134|Evet
+135|Hayır
+136|Ücretsiz
+137|Kilitli
+138|Sende var
+139|Yükleniyor…
+140|Bilgi
+141|Şu anda bağlantı yok.
+142|Olmadı. Daha sonra tekrar dene.
+143|Jeton
+144|Elmas
+145|Nitro
+146|{count, plural, one {# jeton} other {# jeton}}
+147|{count, plural, one {# elmas} other {# elmas}}
+148|{count, plural, one {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# puan} other {# puan}}
+151|{n} puan
+152|{n} km
+153|{n} m
+154|{n} km/sa
+155|{n} sn
+156|{count, plural, one {# gün} other {# gün}}
+157|{count, plural, one {# sa} other {# sa}}
+158|{count, plural, one {# dk} other {# dk}}
+159|{count, plural, one {# sn} other {# sn}}
+160|{d, plural, one {# gün} other {# gün}} {h} sa
+161|{h} sa {m} dk
+162|Standart
+163|Nadir
+164|Destansı
+165|Efsanevi
+166|Asfalt
+167|Bariyer
+168|Orta refüj
+169|Gece sürüşü
+170|Polis çakarı
+171|Yaşam koridoru
+172|Çarpan
+173|Tünel görüşü
+174|Carbon Red
+175|Düellocu
+176|Phantom
+177|Olay avcısı
+178|Overdose
+179|Kırmızı bölge
+180|Şampiyon
+181|Midnight
+182|Gümüş ok
+183|Gece şehir silüeti
+184|Şehirde dolunay
+185|Ateş parıltısı
+186|Apex
+187|Sade
+188|Gümüş kenar
+189|Krom
+190|Dörtlü flaşör
+191|Siren
+192|Racing Red
+193|Çift şerit
+194|Su serpintisi
+195|Platin
+196|Taç
+197|Code Black
+198|Fener ışığı
+199|Midnight Run
+200|Kor
+201|Altına hücum
+202|Çelik
+203|Ustalık altını
+204|En baştan açık
+205|Toplam {km} km
+206|Rekor {points}
+207|Polisi {count} kez atlat
+208|Çarpan rekoru ×{n}
+209|{count, plural, one {1v1'de # galibiyet} other {1v1'de # galibiyet}}
+210|{count, plural, one {# yol olayı tamamla} other {# yol olayı tamamla}}
+211|{count} kez yaşam koridoru aç
+212|{count} kez fırtına atlat
+213|Sadece hediye koduyla
+214|Battle Pass {n}. sezon
+215|Bir araçla ustalık seviyesi {n}
+216|Sürüş sonucu
+217|Puan
+218|Toplam puan
+219|Mesafe
+220|Rekor
+221|Yeni rekor
+222|Sıralama
+223|Kurtarmaya kadar
+224|Sıralamada sürüşün kurtarmaya kadar olan kısmı sayılır (kurtarma: {distance}). Sonraki puanlar yalnızca sürüş sonucuna eklenir.
+225|Ödüller
+226|{count, plural, one {Elmas} other {Elmas}}
+227|Görevler
+228|Jetonları ikiye katla
+229|Video
+230|Jetonlar ikiye katlandı
+231|Video yok – tekrar dene
+232|Videoyla ikiye katlandı
+233|Sürüş ayrıntıları
+234|Sürüş ayrıntılarını kapat
+235|Yarışa dönüyor musun?
+236|{points, plural, one {# puanla} other {# puanla}} devam et. {note}
+237|Ekstra can kullan
+238|Sürüşü bitirirsen ekstra canın yanar.
+239|Sürüşe devam mı?
+240|Bir reklam videosunu sonuna kadar izle ve <strong>{points, plural, one {# puanla} other {# puanla}}</strong> devam et.
+241|Reklamı izle ve sürüşe devam et
+242|REKLAM
+243|Video izle ve devam et
+244|Ödül yok, sürüş sayılıyor
+245|Sürüşü bitir
+246|TESLİMAT GELDİ
+247|{count, plural, one {# ÖDÜL ALINDI} other {# ÖDÜL ALINDI}}
+248|AÇMAK İÇİN DOKUN
+249|{done}/{total} AÇILDI
+250|Tümünü aç
+251|{n}. ödülü aç
+252|Atla
+253|Standart
+254|Spor
+255|Elit
+256|Efsanevi
+257|ARAÇ
+258|YENİ ARAÇ
+259|JETON

@@ -1,0 +1,5 @@
+2416|Serienzustand: mehr Beschleunigung und Höchstgeschwindigkeit gibt es ab Stufe I.
+2417|Serienzustand: Tieferlegung, weniger Wanken und mehr Ruhe beim Spurwechsel gibt es ab Stufe I.
+2418|Serienzustand: direktere Lenkung, mehr Grip und schnelleren Spurwechsel gibt es ab Stufe I.
+2419|Serienzustand: längeren und stärkeren Schub gibt es ab Stufe I.
+2454|Farbiger Qualm bei Doppel- und Slalom-Manövern und bei Kontrollverlust

@@ -1,0 +1,260 @@
+1040|Bim Losfahre drehed d Räder churz dure – mit Rauch i dinere Rauchfarb.
+1041|Füürstoss us em Uspuff bim Zünde und wenn s Nitro fertig isch. Tuning → Optik → Extras → Uspuff.
+1042|Drü Chläpf mit Flamme und Funke, wenn s Nitro fertig isch. Tuning → Optik → Extras → Uspuff.
+1043|Neui Hupe für de Hupe-Chnopf bim Fahre. Tuning → Optik → Extras → Hupe.
+1044|Pass-Lack für alli dini Autos, gratis. Tuning → Optik → Lack → Pass-Lack.
+1045|Vorschau Nummereschild
+1046|Hinde
+1047|Vorne
+1048|Zuefall
+1049|Zruggsetze
+1050|Übernäh
+1051|Schrifte: GL-Nummernschild (frei), D-DIN (OFL) · Flagge: flag-icons (MIT) · Kantonswappe: ch-canton-symbols (CC BY-SA 4.0) · DE-Chürzel: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Name oder Chürzel
+1054|Stadt oder Chürzel sueche
+1055|Land uswähle
+1056|Name, ISO oder Landeszeiche (z. B. FL)
+1057|Landeszeiche {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · Nummereschilder: {country}
+1060|{codes} · kei Nummereschilder für Autos
+1061|{codes} · no ned fertig
+1062|{codes} · wie {country}
+1063|Favorit: {country}
+1064|Favorite
+1065|Zletscht bruucht
+1066|{count, plural, one {# Träffer} other {# Träffer}}
+1067|Alli Länder A–Z
+1068|Alli
+1069|Europa
+1070|Asie
+1071|Afrika
+1072|Nordamerika
+1073|Südamerika
+1074|Ozeanie
+1075|Albanie
+1076|Öschtriich
+1077|Bosnie und Herzegowina
+1078|Belgie
+1079|Schwiiz
+1080|Tschechie
+1081|Dütschland
+1082|Spanie
+1083|Frankriich
+1084|Grossbritannie
+1085|Griecheland
+1086|Kroatie
+1087|Italie
+1088|Liechtestei
+1089|Nordmazedonie
+1090|Niederlande
+1091|Pole
+1092|Serbie
+1093|Türkei
+1094|Kosovo
+1095|Nummereschild
+1096|Bezirk
+1097|Art
+1098|Zahle und Buechstabe
+1099|Kanton
+1100|Nummere
+1101|Kraj
+1102|Erschti Ziffer
+1103|Rescht
+1104|Ortschürzel
+1105|Buechstabe
+1106|Zahle
+1107|Matrícula
+1108|Département
+1109|Ortscode
+1110|Altersaagab
+1111|Zuefallsbuechstabe
+1112|Stadt
+1113|Ziffere und Buechstabe
+1114|Landeszeiche
+1115|Region
+1116|Kenteken
+1117|Kreis
+1118|Serie
+1119|Ort
+1120|Provinz
+1121|Buechstabe und Zahle
+1122|Normals Nummereschild
+1123|Wunschnummere
+1124|Aargau
+1125|Appezäll Innerrhode
+1126|Appezäll Usserrhode
+1127|Bärn
+1128|Baselland
+1129|Basel-Stadt
+1130|Friburg
+1131|Gänf
+1132|Glarus
+1133|Graubünde
+1134|Jura
+1135|Luzärn
+1136|Neueburg
+1137|Nidwalde
+1138|Obwalde
+1139|St. Galle
+1140|Schaffhuuse
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Tessin
+1145|Uri
+1146|Waadt
+1147|Wallis
+1148|Zug
+1149|Züri
+1150|{code} Kreis {name}
+1151|{code} Warschau ({name})
+1152|Warschau-Wescht
+1153|Łódź-Oscht
+1154|{name} (Stadt)
+1155|{name} (Bezirk)
+1156|Format hinde
+1157|Format vorne
+1158|Eiziilig {size}
+1159|Zweiziilig {size}
+1160|Langformat {size}
+1161|Hochformat {size}
+1162|Lang {size}
+1163|Rechteckig {size}
+1164|{size} mit UK-Feld
+1165|{size} zweiziilig
+1166|I dem Land / Bundesstaat gits vorne kei Nummereschild.
+1167|Vorne kei Nummereschild
+1168|Kei Nummereschild
+1169|Isch dis Nummereschild
+1170|Scho vergäh
+1171|Offline: Öb s Nummereschild frei isch, wird erscht bim Speichere prüeft.
+1172|Das Nummereschild het scho öpper.
+1173|Das Nummereschild isch frei.
+1174|S Nummereschild ladt grad ned. Lueg, öb du Verbindig hesch.
+1175|Höchschtens {max, plural, one {# Zeiche} other {# Zeiche}}, grad sinds {n}.
+1176|Die Zeichefolg isch ned erlaubt.
+1177|{field}: gits ned.
+1178|{field} uswähle.
+1179|{field} iigäh.
+1180|{field}: erlaubt sind {list}.
+1181|{field}: Die Kombination wird ned vergäh.
+1182|{field}: wird ned vergäh.
+1183|{field}: gnau {count, plural, one {# Ziffer} other {# Ziffere}}.
+1184|{field}: gnau {count, plural, one {# Zeiche} other {# Zeiche}}.
+1185|{field}: {min} bis {max, plural, one {# Ziffer} other {# Ziffere}}.
+1186|{field}: {min} bis {max, plural, one {# Zeiche} other {# Zeiche}}.
+1187|{field}: nur Ziffere.
+1188|{field}: kei 0 am Aafang.
+1189|{field}: ab {value}.
+1190|{field}: höchschtens {value}.
+1191|{field}: «{char}» isch ned erlaubt.
+1192|Landeshauptstadt: 4 bis 6 Zeiche.
+1193|Bezirk: 3 bis 5 Zeiche.
+1194|Wunschnummere: zerscht Buechstabe, denn Ziffere (z. B. ABC 1).
+1195|Normals Nummereschild: zerscht Ziffere (ohni 0 am Aafang), denn Buechstabe (z. B. 123 AB).
+1196|Altersaagab: 02–26 oder 51–76.
+1197|Zwei Buechstabe, drü Ziffere, zwei Buechstabe, z. B. AB 123 CD (ohni O, Q, V, W, X, Y; ned mit Z).
+1198|Format A12-B-345 mit de Buechstabe A, E, O, J, K, M, T.
+1199|Format 1-ABC-123: Ziffer 1–9, drü Buechstabe, drü Ziffere.
+1200|Noch em Kraj-Buechstabe: ei Ziffer, denn vier Ziffere (z. B. 1A2 3456).
+1201|Vier Ziffere und drü Konsonante, z. B. 1234 BCD (kei Vokal, keis Q, keis Ñ).
+1202|Format AA-123-AA (ohni I, O, U; ned SS, ned WW am Aafang).
+1203|Drü Buechstabe (A B E Z H I K M N O P T Y X), Strich, vier Ziffere.
+1204|Drü oder vier Ziffere, Strich, eine oder zwei Buechstabe, z. B. 123-AB.
+1205|Zwei Buechstabe, drü Ziffere, zwei Buechstabe, z. B. GH 123AB (ohni I, O, Q, U).
+1206|Vier Ziffere und zwei Buechstabe, z. B. 1234 AB (ohni Q, W, X, Y).
+1207|Kenteken: Seriennummere noch em RDW-Muschter, z. B. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|D Serie passt ned zum Kreiscode (2 Buechstabe: 12345, 1234A, 123AC; 3 Buechstabe: A123, 12AC).
+1209|Drü oder vier Ziffere, Strich, zwei Buechstabe, z. B. 123-AB.
+1210|Noch de Provinz: 1 Buechstabe + 4–5 Ziffere, 2 Buechstabe + 3–4 Ziffere oder 3 Buechstabe + 2–3 Ziffere.
+1211|Drü Ziffere (101–999) und zwei Buechstabe A–Q, z. B. 234-AB.
+1212|520 × 112 noch DPSHTRR. Kei Regionalcode. Buechstabe ohni O, Q, V, X, Y, W; Z am Aafang nur für Staatsfahrzüg.
+1213|520 × 120 bzw. 300 × 200, Schrifthöchi 67 mm, Randstreife rot-wiiss-rot (Streifehöchi 8 mm gschätzt). Landeswappe starch vereifacht, mit Landesname. Schrift: D-DIN, em Original ähnlich. Behördechürzel (BH, BP, FV, JW, Landesregierige) chasch ned uswähle. Chürzel B = Bregenz (d Quelle nennt B au für di burgeländisch Landesregierig).
+1214|520 × 110, ohni Länderfeld, ohni Ortsbezug. Nur Buechstabe, wo latiinisch und kyrillisch gliich usgsehnd: A E O J K M T.
+1215|520 × 110, Schrift und Rand rubinrot (RAL 3003). Format Ziffer-drü Buechstabe-drü Ziffere.
+1216|Mass vorne 300 × 80, hinde 500 × 110 oder 300 × 160 (Wikipedia/VTS). Schrift: D-DIN, de Schwiizer Schilderschrift ähnlich. Höchschtens 6 Ziffere; d Höchschtwärt vo de Kantön sind ned einzeln belegt. Rand und Schrifthöchi sind us Referenzbilder abgleitet.
+1217|520 × 110. Zweits Zeiche = Kraj-Buechstabe, denn Ziffer oder Buechstabe, Leerschlag, vier Ziffere.
+1218|FE-Mittelschrift (GL-Nummernschild, frei), bi z lange Kombinatione Engschrift wie i de FZV. Plakette vereifacht zeichnet. Euro-Feld 44 mm über d Innehöchi (d Quelle nennt 45 × 88 mm, zeichnet isch es noch Referenzfotos).
+1219|500 × 110, Nummere gilt fürs ganze Land: vier Ziffere und drü Konsonante (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, Nummere gilt fürs ganze Land (ned a en Ort bunde). Feld rechts: Departementsnummere frei wählbar. Buechstabe ohni I, O, U; SS und WW werded ned vergäh.
+1221|Vorne wiiss, hinde gälb, Zeichehöchi 79 mm, Gruppeabstand 33 mm. Di vorgschribe Schrift (Charles Wright 2001) isch ned frei: D-DIN Bold isch ähnlich. Ortscode: erschte Buechstabe noch DVLA-Gebiet (ohni I, Q, Z), zweite ohni I, Q, Z (ned jedi Kombination isch würklich vergäh). Nordirland-Format no offe.
+1222|520 × 110. Nur Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (gsehnd gliich us wie A B E Z H I K M N O P T Y X).
+1223|520 × 110. Kroatisches Wappe zwüsche Stadtcode und Ziffere. Q, W, X, Y werded ned bruucht.
+1224|Hinde 520 × 110, vorne 360 × 110. S Feld rechts (Johr/Provinz) isch freiwillig. Buechstabe ohni I, O, Q, U.
+1225|Wiissi Schrift uf Schwarz, Eckeradius 1 cm, chliises Staatswappe (gold/rot teilt, schwarz umrandet) zwüsche FL und Nummere. Schrift wie i de Schwiiz: D-DIN, em Original ähnlich. Bis 5 Ziffere.
+1226|520 × 110, Rahmelinie mit Eckeradius 12. Rots Feld: Regionalcode und di letschte zwei Buechstabe kyrillisch. Buechstabe ohni Q, W, X, Y.
+1227|D Kenteken-Schrift isch ned frei: D-DIN Bold isch ähnlich. Wie d Ziile uf em 340 × 210-Schild ufteilt sind, isch ned belegt (aagnoh: Gruppe 1–2 obe, Gruppe 3 unde).
+1228|520 × 110. Kreiscodes mit zwei Buechstabe: 5 Ziffere, 4 Ziffere + Buechstabe oder 3 Ziffere + 2 Buechstabe; mit drü Buechstabe: Buechstabe + 3 Ziffere oder 2 Ziffere + 2 Buechstabe. Keis Q; B, D, I, O, Z ned i de Serie.
+1229|520 × 110 (Infobox; im Text 520.5 × 112.9). Zwüsche Ortscode und Ziffere s Serbische Chrüz im Wappeschild, drunder de Ortscode kyrillisch. Siit 2017 keis Ć Č Š Ž Đ W Y i de Serie.
+1230|520 × 110, blaue TR-Streife ohni EU-Stern. Name vo de Schrift ned aagäh: D-DIN Bold isch ähnlich. Buechstabe ohni Ç Ğ İ Ö Ş Ü Q W X; noch em Provinzcode höchschtens 6 Zeiche.
+1231|520 × 110, wiiss reflektierend, schwarze Rahme 4 mm, schwarzi Schrift. Regionalcode, Wappe, drü Ziffere (ab 101), Strich, zwei Buechstabe A–Q.
+1232|Rivale
+1233|Sammle Ruef bi normale Fahrte und erfüll d Ufgab vom nächschte Rival – denn forderet er dich use. Im Renne fahrsch en Leihwage ab Werk.
+1234|Platz {place}
+1235|«{text}»
+1236|Din Leihwage
+1237|BESIEGT
+1238|Din Ruef
+1239|nächscht Stufe {n}
+1240|{count, plural, one {{n} Münze} other {{n} Münze}}
+1241|{n} Pass-XP
+1242|{n} Ruef
+1243|Titel «{title}»
+1244|Lack + Sticker
+1245|Revanche
+1246|Revanche · Belohnig parat
+1247|Usefordere
+1248|Distanz
+1249|No gsperrt – erfüll beides:
+1250|Ruef {n} / {goal}
+1251|Fahr los – er taucht i dinere nächschte Fahrt uf.
+1252|Useforderig · Platz {place}
+1253|Revanche · Platz {place}
+1254|Renne gwunne · Platz {place}
+1255|Renne verlore · Platz {place}
+1256|Crash – Renne verlore · Platz {place}
+1257|Aaghalte – Renne verlore · Platz {place}
+1258|VS
+1259|Din Leihwage: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} PS · 0–100 i {time} s · {speed} km/h · Serie, ohni Tuning
+1261|Distanz: <b>{distance}</b>
+1262|Distanz: <b>{distance}</b> · e chli stärcher als bim erschte Mol
+1263|Los gohts
+1264|Leihwage am Lade …
+1265|Revanche gwunne – d Wuche-Belohnig hesch scho.
+1266|Lack «{paint}» für din {car}
+1267|Neu: Titel «{title}» · {paints} · Sticker «{sticker}»
+1268|Neu: Titel «{title}» · {paints} · Sticker «{sticker}» · <b>{special}</b> i dinere Garage
+1269|Nächschte Rival · Platz {place}
+1270|{ruf} Ruef + {task}
+1271|Du hesch alli 10 Rivale besiegt. Du bisch jetzt d Nummere 1.
+1272|Nur {n} s!
+1273|Nomol
+1274|Ruef: +{n} (total {total})
+1275|Rival {name}: {task}
+1276|En Rival wartet uf dich – fahr los!
+1277|{name}: Crash!
+1278|D Polizei jagt euch beidi!
+1279|Phase 1: Dichte Verkehr
+1280|Phase 2: Polizei
+1281|Phase 3: Unwätter
+1282|RIVAL ENTDECKT
+1283|GWUNNE
+1284|{n} / {goal, plural, one {# Fahrt im Modus Klassisch beände} other {# Fahrte im Modus Klassisch beände}}
+1285|{goal, plural, one {# Fahrt im Modus Klassisch beände} other {# Fahrte im Modus Klassisch beände}}
+1286|{n} / {goal} km uf em Pannestreife fahre
+1287|{goal} km uf em Pannestreife fahre
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Em Drängler usgwiche
+1291|{goal}× Em Drängler usgwiche
+1292|{n} / {goal} × Windschatte
+1293|{goal}× Windschatte
+1294|{n} / {goal} × Doppelte Spurwächsel
+1295|{goal}× Doppelte Spurwächsel
+1296|{n} / {goal} × Polizei abghänkt
+1297|{goal}× Polizei abghänkt
+1298|{n} / {goal} × Hoorscharf
+1299|{goal}× Hoorscharf

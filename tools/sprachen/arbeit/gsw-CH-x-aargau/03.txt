@@ -1,0 +1,260 @@
+520|Lack
+521|Felge
+522|Tönig
+523|Underbode
+524|Keini
+525|Schwach
+526|Mittel
+527|Limo
+528|Us
+529|Standard
+530|Retro-Doppelhorn
+531|Fabriksirene
+532|Italo-Fanfare
+533|Schiffshorn
+534|Blau
+535|Rot
+536|Grüen
+537|Gälb
+538|Orange
+539|Violett
+540|Lila
+541|Wiiss
+542|Schwarz
+543|Silber
+544|Gold
+545|Bronze
+546|Chrom
+547|Pink
+548|Cyan
+549|Magenta
+550|Türkis
+551|Babyblau
+552|Petrol
+553|Autobahnblau
+554|Polarwiiss
+555|Nardograu
+556|Neonblau
+557|Iisblau
+558|Giftgrüen
+559|Goldgälb
+560|Neonrot
+561|Electric Blue
+562|Lime Green
+563|Neonpink
+564|Reinwiiss
+565|Warmwiiss
+566|Racing Red
+567|Sproch uswähle
+568|Sproch sueche
+569|Suechfäld leere
+570|Sproch vom Grät bruuche
+571|Aktuell
+572|Passt zu dim Grät
+573|Alli Sproche
+574|Kei passendi Sproch gfunde.
+575|Vorschau
+576|No e Rundi?
+577|Übernäh
+578|Die Sproch mues zerscht glade werde, aber grad fählt d Verbindig. Es bliibt bi {name}.
+579|{wanted} het ohni Verbindig ned chönne glade werde. Bis das goht, lauft s Spiel uf {name}.
+580|Sproch gänderet
+581|Rückgängig: zrugg zu {name}
+582|Sproch
+583|Sproch ändere
+584|Sproch: {name}. Sproch uswähle
+585|Änglisch
+586|Dütsch
+587|Dütsch (Schwiiz)
+588|Schwiizerdütsch (Aargau)
+589|Französisch
+590|Italiänisch
+591|Spanisch (Spanie)
+592|Spanisch (Latiinamerika)
+593|Portugiesisch (Brasilie)
+594|Portugiesisch (Portugal)
+595|Holländisch
+596|Polnisch
+597|Türkisch
+598|Russisch
+599|Ukrainisch
+600|Arabisch
+601|Japanisch
+602|Koreanisch
+603|Chinesisch (vereifacht)
+604|Chinesisch (traditionell)
+605|Indonesisch
+606|Thailändisch
+607|Vietnamesisch
+608|Hindi
+609|Malaiisch
+610|Schwedisch
+611|Dänisch
+612|Norwegisch
+613|Finnisch
+614|Tschechisch
+615|Rumänisch
+616|Griechisch
+617|Ungarisch
+618|Albanisch
+619|Kroatisch
+620|Serbisch (Latiinschrift)
+621|Neue Modus: Ziitrenne
+622|5 km gäge d Uhr: Du fangsch mit {start} s aa, jedes vo de vier Tor git dir {bonus} s derzue. Fahr elei, gäge dini Beschtziit oder gäge di teilt Fahrt vo emene Fründ.
+623|Föif Streckene
+624|Näbe de Autobahn fahrsch jetzt au über de Alpepass, dur Tokyo Bay, um de Dünering und dur de Red Canyon.
+625|105 Erfölg
+626|21 Reihe mit je föif Stufe. Uf Stufe V gits en Profiltitel. Dini bisherige Fahrte zähled mit.
+627|Windschatte und Baustelle
+628|Bliib {min} bis {max} m hinder emene Auto, bis di blau Aazeig voll isch, und zieh denn uf e freii Spur use: churz bis zu {plus} km/h meh. {distance} vor enere Baustell wirsch gwarnt.
+629|Zum Ziitrenne
+630|Strecki uswähle
+631|Erfölg aaluege
+632|Ufgabe
+633|Ufgabe, Belohnig parat
+634|Hüt
+635|Hüt
+636|Die Wuche
+637|Tag {n}
+638|Wuche {n}
+639|Abhole
+640|Abgholt
+641|Zählt bi Klassisch, Geischterfahrer und 1v1, aber ned im Ziitrenne und ned gäge Rivale.
+642|{count, plural, one {No # Tag} other {No # Täg}}
+643|{count, plural, one {No # Std.} other {No # Std.}}
+644|Lauft bald ab
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Fahr total {km} km
+649|Fahr die Wuche {km} km
+650|Fahr {km} km i einere einzige Fahrt
+651|Fahr {km} km im Geischterfahrer-Modus
+652|{count, plural, one {Mach # knapps oder sehr knapps Manöver} other {Mach # knappi oder sehr knappi Manöver}}
+653|{count, plural, one {Fahr #-mol hoorscharf verbii} other {Fahr #-mol hoorscharf verbii}}
+654|{count, plural, one {Fahr a # Usfahrt verbii} other {Fahr a # Usfahrte verbii}}
+655|{count, plural, one {Hol #-mol de Multiplikator ×5} other {Hol #-mol de Multiplikator ×5}}
+656|{count, plural, one {Mach # Fahrt mit mindeschtens {km} km} other {Mach # Fahrte mit mindeschtens {km} km}}
+657|Ufgab
+658|Ufgabe-Belohnig guetgschribe
+659|{coins, plural, one {Fertig, aber ned abgholt ({days}): {tasks}. Di # Münze isch dir scho guetgschribe.} other {Fertig, aber ned abgholt ({days}): {tasks}. Di # Münze sind dir scho guetgschribe.}}
+660|{task} (+{coins})
+661|Zu de Ufgabe
+662|{count, plural, one {Münze} other {Münze}}
+663|{count, plural, one {+ # Nitro} other {+ # Nitro}}
+664|{count, plural, one {+# Münze} other {+# Münze}}
+665|{coins, plural, one {+# Münze · +{nitro} Nitro} other {+# Münze · +{nitro} Nitro}}
+666|Neue Tag – Aazeig aktualisiert
+667|Tagesbelohnig
+668|7 Täg
+669|Tag {from} bis {to}
+670|Tag {n} abhole
+671|Hüt abgholt
+672|Morn
+673|Morn gohts wiiter
+674|{count, plural, one {Morn i # Std.} other {Morn i # Std.}}
+675|Bald gohts wiiter
+676|Zrugg zu de Ufgabe
+677|Dini Serie
+678|{count, plural, one {# Tag} other {# Täg}}
+679|{count, plural, one {# Tag hinderenand} other {# Täg hinderenand}}
+680|Fang dini Serie aa
+681|Jede Tag abhole und d Serie bhalte.
+682|+{percent}% uf dini Münze
+683|Seriebonus +{percent}%
+684|Wenn du en Tag uslohsch, fangt d Serie wider vo vorne aa.
+685|Nächschte Höhepunkt
+686|{coins, plural, one {# Münze + {nitro} Nitro} other {# Münze + {nitro} Nitro}}
+687|{reward} · {bonus}
+688|Tag {n}, abgholt
+689|Tag {n}, hüt
+690|TAG {n}
+691|GSICHERET
+692|Tag {n} vo 7
+693|Chasch si bis Mitternacht under «Ufgabe» abhole.
+694|Dis Guethabe isch aktualisiert.
+695|Belohnig abgholt
+696|Jetzt abhole
+697|Knapp überholt
+698|Hoorscharf
+699|Doppelte Spurwächsel
+700|Slalom
+701|Dur d Lücke
+702|Kolonne
+703|Elefanterenne überholt
+704|Last Second
+705|Windschatte
+706|Rechts überholt
+707|Baustell gmeischteret
+708|Rettigsgass gmacht
+709|Wach blibe
+710|Usfahrt
+711|Usfahrt im Ruusch
+712|Combo-Meischter
+713|Em Drängler usgwiche
+714|Polizei abghänkt
+715|Polizei gcrasht
+716|Polizei usgtrickst
+717|Blitzt worde
+718|Wider under Kontrolle
+719|{action} {count}×
+720|Nitro
+721|Polizei
+722|Boost
+723|Iirichtig
+724|Schritt {step} vo {total}
+725|Profil
+726|Nummereschild
+727|Fahrercharte
+728|WILLKOMME BI<br><span>HIGHWAY OVERDOSE</span>
+729|Mach dis Fahrerprofil. Das goht kei Minute.
+730|Fahrername
+731|3 bis 16 Zeiche
+732|Dis Auto
+733|Dis erscht Auto
+734|Stoht scho i dinere Garage
+735|DIS NUMMERESCHILD
+736|S erschte isch gratis. Wenn dus spöter änderisch, choschtets Münze.
+737|Dini bisherige Nummereschilder – weles söll dis persönliche sii?
+738|Profil
+739|Profil, {cars}
+740|Jedes Nummereschild gits nur eimol.
+741|DINI FAHRERCHARTE
+742|Stimmt alles? Du chasch si spöter im Profil ändere.
+743|Ändere
+744|Losfahre
+745|WILLKOMME, {name}
+746|DINI REIS FANGT JETZT AA.
+747|Überspringe
+748|Dini Fahrercharte
+749|DRIVER CARD
+750|DRIVER ID
+751|Fahrer
+752|Dis Nummereschild
+753|<i>DEBII SIT</i>{date}
+754|<i>GFAHRENI DISTANZ</i>{n} KM
+755|Profilbild
+756|Profilbild uswähle
+757|Bild us de Galerie uswähle
+758|Eigeni Bilder bliibed privat uf dem Grät.
+759|Initiale bruuche
+760|Usschnitt uswähle
+761|Zoom
+762|Übernäh
+763|Das isch kei Bilddatei.
+764|Das Bild isch z gross (höchschtens 25 MB).
+765|Das Bild isch z chlii.
+766|HEIC cha de Browser ned ufmache. Bitte nimm es JPG.
+767|Das Bild het ned chönne gläse werde.
+768|Schwarze Rennhelm
+769|Wiisse Rennhelm
+770|Rote Rennhelm
+771|Goldige Rennhelm
+772|Rennfahrer
+773|Turbolader
+774|Drehzahlmässer
+775|Sportwage vo vorne
+776|Sportwage vo hinde
+777|Zielflagge
+778|Autobahn bi Nacht
+779|Im Name hets unsichtbari Stüürzeiche.

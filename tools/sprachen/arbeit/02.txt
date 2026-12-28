@@ -1,0 +1,260 @@
+260|16|DIAMANTEN|DIAMONDS|delivery.category.diamonds: Kopfzeile der umgedrehten Karte: Spielwährung Diamanten. GROSSBUCHSTABEN, wo die Schrift das kennt
+261|16|BANNER|BANNER|delivery.category.banner: Kopfzeile der umgedrehten Karte: Hintergrundbild für die Fahrerkarte. GROSSBUCHSTABEN, wo die Schrift das kennt [darf gleich bleiben]
+262|18|PROFILRAHMEN|PROFILE FRAME|delivery.category.frame: Kopfzeile der umgedrehten Karte: Zierrahmen um das Profilbild. GROSSBUCHSTABEN, wo die Schrift das kennt
+263|16|BATTLE PASS|BATTLE PASS|delivery.category.battlePass: Kopfzeile der umgedrehten Karte: Saison-Pass mit Belohnungen. GROSSBUCHSTABEN, wo die Schrift das kennt [darf gleich bleiben]
+264|24|Premium {season}|Premium {season}|delivery.item.passPremium: Name der Belohnung: Premium-Zugang zum Battle Pass. season = Kennung der Saison [darf gleich bleiben]
+265|18|{count, plural, other {+#<small> Münzen</small>}}|{count, plural, one {+#<small> coin</small>} other {+#<small> coins</small>}}|delivery.card.coins: Umgedrehte Karte, Betrag in der Spielwährung Münzen, Einheit klein dahinter. count = Anzahl, in der Sprache formatiert (#)
+266|18|{count, plural, other {+#<small> Diamanten</small>}}|{count, plural, one {+#<small> diamond</small>} other {+#<small> diamonds</small>}}|delivery.card.diamonds: Umgedrehte Karte, Betrag in der Spielwährung Diamanten, Einheit klein dahinter. count = Anzahl, in der Sprache formatiert (#)
+267|24|MÜNZEN ERHALTEN|COINS RECEIVED|delivery.reveal.coinsHead: Kopfzeile über dem hochzählenden Betrag. GROSSBUCHSTABEN, wo die Schrift das kennt
+268|24|DIAMANTEN ERHALTEN|DIAMONDS RECEIVED|delivery.reveal.diamondsHead: Kopfzeile über dem hochzählenden Betrag. GROSSBUCHSTABEN, wo die Schrift das kennt
+269|18|{count, plural, other {+ {n} <small> Münzen</small>}}|{count, plural, one {+ {n} <small> coin</small>} other {+ {n} <small> coins</small>}}|delivery.reveal.coins: Grosser Betrag, zählt sichtbar hoch. n = laufende Zahl, count = Endbetrag nur für die Mehrzahlform. Leerzeichen vor und in <small> beibehalten
+270|18|{count, plural, other {+ {n} <small> Diamanten</small>}}|{count, plural, one {+ {n} <small> diamond</small>} other {+ {n} <small> diamonds</small>}}|delivery.reveal.diamonds: Grosser Betrag, zählt sichtbar hoch. n = laufende Zahl, count = Endbetrag nur für die Mehrzahlform. Leerzeichen vor und in <small> beibehalten
+271|34|{count, plural, other {GUTHABEN {n} Münzen}}|{count, plural, one {BALANCE {n} coin} other {BALANCE {n} coins}}|delivery.balance.coins: Unter dem Betrag: neuer Kontostand in Münzen. n = Zahl, fett, zählt hoch; count = Endstand nur für die Mehrzahlform. GUTHABEN in GROSSBUCHSTABEN, wo die Schrift das kennt
+272|34|{count, plural, other {GUTHABEN {n} Diamanten}}|{count, plural, one {BALANCE {n} diamond} other {BALANCE {n} diamonds}}|delivery.balance.diamonds: Unter dem Betrag: neuer Kontostand in Diamanten. n = Zahl, fett, zählt hoch; count = Endstand nur für die Mehrzahlform. GUTHABEN in GROSSBUCHSTABEN, wo die Schrift das kennt
+273|14|Leistung|Power|delivery.hero.power: Fahrzeugdaten unter dem gelieferten Auto, Etikett: Motorleistung
+274|14|Spitze|Top speed|delivery.hero.topSpeed: Fahrzeugdaten unter dem gelieferten Auto, Etikett: Höchstgeschwindigkeit; daneben „250 km/h“
+275|34|Wischen zum Drehen|Swipe to rotate|delivery.hero.swipe: Hinweis unter dem Auto: mit dem Finger wischen dreht die Ansicht
+276|28|LIEFERUNG ABGESCHLOSSEN|DELIVERY COMPLETE|delivery.summary.title: Überschrift der Übersicht am Ende. GROSSBUCHSTABEN, wo die Schrift das kennt
+277|24|{count, plural, other {+ # MÜNZEN}}|{count, plural, one {+ # COIN} other {+ # COINS}}|delivery.summary.coins: Übersicht am Ende: alle erhaltenen Münzen. count = Anzahl, in der Sprache formatiert (#). GROSSBUCHSTABEN, wo die Schrift das kennt
+278|24|{count, plural, other {+ # DIAMANTEN}}|{count, plural, one {+ # DIAMOND} other {+ # DIAMONDS}}|delivery.summary.diamonds: Übersicht am Ende: alle erhaltenen Diamanten. count = Anzahl, in der Sprache formatiert (#). GROSSBUCHSTABEN, wo die Schrift das kennt
+279|16|Jetzt fahren|Drive now|delivery.summary.driveNow: Knopf neben dem gelieferten Auto: sofort eine Fahrt damit starten
+280|16|Zur Garage|Go to garage|delivery.summary.toGarage: Knopf: Garage mit den eigenen Autos öffnen
+281||{kind} · <span>{rarity}</span>|{kind} · <span>{rarity}</span>|unlock.kindRarity: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), kleine Zeile oben. kind = Art (z. B. „Lack“), rarity = Seltenheit (z. B. „Episch“) [darf gleich bleiben]
+282|16|Fahrzeug|Vehicle|unlock.kind.car: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Auto
+283|16|Lack|Paint|unlock.kind.paint: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Autolack
+284|16|Titel|Title|unlock.kind.title: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Fahrertitel, der im Profil unter dem Namen steht
+285|18|Profilrahmen|Profile frame|unlock.kind.frame: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Zierrahmen um das Profilbild
+286|16|Banner|Banner|unlock.kind.banner: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Hintergrundbild der Fahrerkarte [darf gleich bleiben]
+287|16|Abzeichen|Badge|unlock.kind.badge: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Art der Belohnung: Abzeichen eines Erfolgs
+288|16|Belohnung|Reward|unlock.kind.other: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), wenn die Art unbekannt ist
+289|14|Gewöhnlich|Common|unlock.rarity.common: Seltenheit einer Belohnung, niedrigste von vier: Gewöhnlich, Selten, Episch, Legendär
+290|14|Selten|Rare|unlock.rarity.rare: Seltenheit einer Belohnung, zweite von vier (Eigenschaft, nicht „selten“ im Sinn von „nicht oft“). Gleich benennen wie cosmetics.rarity.rare
+291|14|Episch|Epic|unlock.rarity.epic: Seltenheit einer Belohnung, dritte von vier. Gleich benennen wie cosmetics.rarity.epic
+292|14|Legendär|Legendary|unlock.rarity.legend: Seltenheit einer Belohnung, höchste von vier. Gleich benennen wie cosmetics.rarity.legendary
+293|26|In der Garage ansehen|View in garage|unlock.viewInGarage: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Knopf: Auto oder Lack in der Garage zeigen. Zweizeilig möglich
+294|26|Im Profil ansehen|View in profile|unlock.viewInProfile: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Knopf: Titel, Rahmen, Banner oder Abzeichen im Profil zeigen. Zweizeilig möglich
+295|14|Fertig|Done|unlock.done: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Knopf auf der letzten Belohnung: Fenster schliessen
+296|24|Alle überspringen|Skip all|unlock.skipAll: Fenster „Freischaltung“ (neue Belohnung wird gross gezeigt), Knopf bei mehreren Belohnungen: den Rest nicht einzeln ansehen
+297||Leg zuerst ein Fahrerprofil mit Namen an.|Create a driver profile with a name first.|duel.error.profile: Fenster „1v1“, Hinweis: ohne Fahrerprofil mit Namen geht weder Freundesliste noch 1v1
+298||Mehrere Spieler heißen so – nimm die Fahrer-ID.|Several players have this name. Use the driver ID.|duel.error.ambiguous: Freund hinzufügen: Der eingegebene Name passt auf mehrere Spieler. Fahrer-ID = 8-stellige Nummer jedes Spielers
+299||Kein Spieler gefunden.|No player found.|duel.error.notFound: Freund hinzufügen: Suche ohne Treffer
+300||Das bist du selbst.|That’s you.|duel.error.self: Freund hinzufügen: Der Spieler hat den eigenen Namen oder die eigene Fahrer-ID eingegeben
+301||Schon befreundet oder angefragt.|Already friends or request pending.|duel.error.already: Freund hinzufügen: Freundschaft oder offene Anfrage besteht schon
+302||Zu viele offene Anfragen.|Too many pending requests.|duel.error.tooMany: Freund hinzufügen: Der Spieler hat schon zu viele unbeantwortete Freundschaftsanfragen
+303||Nur Freunde können eingeladen werden.|Only friends can be invited.|duel.error.notFriend: 1v1-Einladung an jemanden, der (nicht mehr) befreundet ist
+304||Die Einladung ist abgelaufen.|The invitation has expired.|duel.error.expired: 1v1-Einladung wurde zu spät angenommen
+305||Dein Online-Profil ist auf diesem Gerät nicht angemeldet.|Your online profile isn’t signed in on this device.|duel.error.auth: Fehlermeldung bei Freundesliste, 1v1 oder Teilen einer Fahrt
+306||Auf dem Server liegt eine andere Bestzeit – fahr die Zeit noch einmal und teile dann.|The server has a different best time. Set the time again, then share it.|duel.error.otherBest: Teilen einer Zeitrennen-Fahrt: gespeicherte Bestzeit und Fahrt passen nicht zusammen
+307||Die Aufzeichnung ist beschädigt oder zu groß.|The recording is damaged or too large.|duel.error.data: Teilen einer Zeitrennen-Fahrt: aufgezeichnete Fahrt lässt sich nicht verwenden
+308||Das ist gerade nicht verfügbar. Versuch es später noch einmal.|This isn’t available right now. Try again later.|duel.error.unavailable: Freundesliste, 1v1, Teilen: Der Server bietet die Funktion im Moment nicht an
+309||Gerade keine Verbindung – bitte noch einmal versuchen.|No connection right now. Please try again.|duel.error.offlineRetry: Kurze Meldung unter einem Eingabefeld oder Knopf: Der Aufruf ist nicht durchgekommen, der Spieler soll es noch einmal antippen
+310||Hat nicht geklappt.|Didn’t work.|duel.error.failed: Freundesliste: Eine Aktion (Anfrage senden, Freigabe löschen) ist ohne bekannten Grund fehlgeschlagen
+311|26|Noch einmal versuchen|Try again|duel.retry: Knopf unter einer Verbindungsmeldung: Freundesliste neu laden
+312||Wird gesendet …|Sending…|duel.sending: Meldung, während eine Freundschaftsanfrage oder eine geteilte Fahrt an den Server geht
+313|12|Sicher?|Sure?|duel.sure: Knopf „Freund entfernen“ oder „Blockieren“ nach dem ersten Tippen: Zum Bestätigen noch einmal tippen
+314|18|Fertig|Done|duel.done: Knopf, der ein Fenster nach Abschluss schließt (Fahrt geteilt, Match gewonnen)
+315|16|Auto|Car|duel.car: Beschriftung vor einem Autonamen (Vergleich mit einem Freund, Vorschau einer geteilten Fahrt)
+316|14|1v1|1v1|duel.heading: Kurze Überschrift des Fensters „1 gegen 1“ [darf gleich bleiben]
+317|26|1v1 gegen Freunde|1v1 against friends|duel.title: Überschrift des Fensters mit Freundesliste und Einladungen
+318||{rounds, plural, one {# Runde} other {# Runden}} · beide fahren gleichzeitig mit demselben Verkehr · wer zuerst crasht, verliert die Runde · ohne Polizei und Kontrollverlust|{rounds, plural, one {# round} other {# rounds}} · you both drive at the same time in the same traffic · whoever crashes first loses the round · no police, no loss of control|duel.rules: Regeln des 1v1 unten in der Freundesliste. Runde = Duellrunde (rounds ist immer 3). crashen = einen Unfall bauen. Kontrollverlust = Zufallsereignis, bei dem das Auto ausbricht
+319|24|Deine Fahrer-ID|Your driver ID|duel.driverId.label: Beschriftung, direkt dahinter steht die Nummer (#12345678) und ein Knopf zum Kopieren
+320|12|Kopieren|Copy|duel.driverId.copy: Kleiner Knopf: eigene Fahrer-ID in die Zwischenablage kopieren
+321|12|Kopiert ✓|Copied ✓|duel.driverId.copied: Derselbe Knopf, nachdem kopiert wurde. Haken behalten
+322|28|Spielername oder Fahrer-ID|Player name or driver ID|duel.add.placeholder: Grauer Text im leeren Eingabefeld, mit dem man Freunde hinzufügt
+323|14|Hinzufügen|Add|duel.add.button: Knopf neben dem Eingabefeld: Freundschaftsanfrage an den eingegebenen Spieler senden
+324||Gib einen Spielernamen oder eine Fahrer-ID ein.|Enter a player name or driver ID.|duel.add.tooShort: Meldung, wenn beim Hinzufügen nichts oder zu wenig eingegeben wurde
+325||Diesen Spieler hast du blockiert.|You’ve blocked this player.|duel.add.isBlocked: Meldung: Der eingegebene Spieler steht auf der eigenen Blockierliste
+326||Ihr seid jetzt Freunde!|You’re friends now!|duel.add.nowFriends: Meldung: Der andere hatte schon angefragt, dadurch sind beide sofort befreundet
+327||Anfrage gesendet.|Request sent.|duel.add.sent: Meldung: Freundschaftsanfrage ist unterwegs
+328|16|Freunde|Friends|duel.friends.heading: Überschrift über der Freundesliste, dahinter klein „– zum Einladen antippen“
+329|32|– zum Einladen antippen|– tap to invite|duel.friends.tapToInvite: Kleiner Zusatz hinter der Überschrift „Freunde“: Freund antippen lädt zum 1v1 ein. Gedankenstrich am Anfang behalten
+330||Noch keine Freunde – füge jemanden über Namen oder Fahrer-ID hinzu.|No friends yet. Add someone by name or driver ID.|duel.friends.empty: Steht anstelle der Freundesliste, wenn sie leer ist
+331|20|{count, plural, one {# 1v1-Sieg} other {# 1v1-Siege}}|{count, plural, one {# 1v1 win} other {# 1v1 wins}}|duel.friends.wins: Freundesliste, klein unter dem Namen: gewonnene 1v1-Matches dieses Spielers
+332|14|Blockieren|Block|duel.friends.block: Knopf bei einer Freundschaftsanfrage: Spieler blockieren
+333||{name} blockieren|Block {name}|duel.friends.blockLabel: Vorlesetext des Knopfs „Blockieren“. name = Fahrername
+334||{name} entfernen|Remove {name}|duel.friends.removeLabel: Vorlesetext des Knopfs ✕ an einem Freund: aus der Freundesliste entfernen. name = Fahrername
+335|18|Blockiert|Blocked|duel.friends.blockedHeading: Überschrift über blockierten Spielern in der Freundesliste
+336|18|blockiert|blocked|duel.friends.blockedState: Zustand auf der Kachel eines blockierten Spielers
+337||Spieler blockiert.|Player blocked.|duel.friends.blocked: Meldung nach dem Blockieren
+338||Freund hinzugefügt.|Friend added.|duel.friends.added: Meldung nach dem Annehmen einer Freundschaftsanfrage
+339||Freund entfernt. Geteilte Geister sind für euch beide nicht mehr sichtbar.|Friend removed. Shared ghosts are no longer visible to either of you.|duel.friends.removed: Meldung nach dem Entfernen. Geist = aufgezeichnete Fahrt, gegen die man im Zeitrennen antritt (durchsichtiges Auto)
+340|18|Anfragen|Requests|duel.request.heading: Überschrift über eingegangenen Freundschaftsanfragen
+341|18|Gesendet|Sent|duel.request.sentHeading: Überschrift über selbst gesendeten, noch offenen Freundschaftsanfragen
+342|26|Anfrage vom {date}|Received on {date}|duel.request.receivedOn: Klein unter dem Namen: Tag, an dem die Freundschaftsanfrage kam. date = Datum in Ziffern
+343|26|Angefragt am {date}|Sent on {date}|duel.request.sentOn: Klein unter dem Namen: Tag, an dem man selbst angefragt hat. date = Datum in Ziffern
+344|12|Annehmen|Accept|duel.request.accept: Kleiner Knopf: Freundschaftsanfrage annehmen
+345|10|Nein|Decline|duel.request.decline: Kleiner Knopf neben „Annehmen“: Freundschaftsanfrage ablehnen (kurz halten)
+346|22|wartet auf Antwort|waiting for reply|duel.request.waiting: Zustand auf der Kachel einer gesendeten Freundschaftsanfrage
+347|14|Zurückziehen|Withdraw|duel.request.withdraw: Kleiner Knopf: eigene Freundschaftsanfrage zurücknehmen
+348||Anfrage an {name} zurückziehen|Withdraw request to {name}|duel.request.withdrawLabel: Vorlesetext des Knopfs „Zurückziehen“. name = Fahrername
+349||Anfrage zurückgezogen.|Request withdrawn.|duel.request.withdrawn: Meldung nach dem Zurücknehmen der eigenen Freundschaftsanfrage
+350||Anfrage abgelehnt.|Request declined.|duel.request.declined: Meldung nach dem Ablehnen einer Freundschaftsanfrage
+351||Diese Anfrage gibt es nicht mehr.|This request no longer exists.|duel.request.gone: Meldung: Der andere hat seine Freundschaftsanfrage inzwischen zurückgenommen
+352|12|Vergleich|Compare|duel.compare.button: Kleiner Knopf auf der Kachel eines Freundes: öffnet den Vergleich der Rekorde
+353||Mit {name} vergleichen|Compare with {name}|duel.compare.buttonLabel: Vorlesetext des Knopfs „Vergleich“. name = Fahrername
+354|20|Vergleich|Comparison|duel.compare.heading: Überschrift des Fensters, solange der Vergleich lädt oder fehlschlägt
+355||Du gegen {name}|You vs. {name}|duel.compare.title: Überschrift des Vergleichsfensters. name = Name des Freundes
+356|10|Du|You|duel.compare.you: Tabellenkopf über den eigenen Werten
+357|12|Abstand|Gap|duel.compare.gap: Tabellenkopf: Unterschied zwischen beiden Werten (Punkte oder Sekunden)
+358|18|Lieblingsauto|Favorite car|duel.compare.favoriteCar: Tabellenzeile: das am häufigsten gefahrene Auto
+359|32|Rekorde je Modus|Records by mode|duel.compare.records: Zwischenüberschrift in der Vergleichstabelle: beste Punktzahl je Spielmodus
+360|32|Zeitrennen je Strecke|Time trials by route|duel.compare.timeTrials: Zwischenüberschrift in der Vergleichstabelle: Bestzeiten im Modus Zeitrennen, eine Zeile je Strecke
+361||Zeiten zählen nur mit gleicher Strecken-, Fahrzeug- und Regelversion. Ein Strich heißt: noch keine gemeldete Zeit.|Times only count if the route, vehicle, and rules versions match. A dash means no time submitted yet.|duel.compare.note: Hinweis unter der Vergleichstabelle. Strich = das Zeichen „–“ in der Tabelle
+362||Vergleich nicht möglich.|Comparison not possible.|duel.compare.failed: Meldung: Der Server liefert keinen Vergleich mit diesem Spieler
+363|18|Geist|Ghost|duel.ghost.heading: Überschrift der Vorschau einer geteilten Fahrt. Geist = aufgezeichnete Fahrt als durchsichtiges Auto (englisch „ghost“), nicht der Modus Geisterfahrer
+364|12|Geist|Ghost|duel.ghost.button: Kleiner Knopf in der Vergleichstabelle: geteilte Fahrt (Geist) des Freundes auf dieser Strecke ansehen
+365||Geist von {name} auf {world} ansehen|View {name}’s ghost on {world}|duel.ghost.viewLabel: Vorlesetext des Knopfs „Geist“. name = Fahrername, world = Name der Strecke
+366|30|Freigegebene Fahrt von|Run shared by|duel.ghost.sharedBy: Kleine Zeile, direkt darunter steht groß der Name des Freundes
+367|20|Leihwagen|Loaner car|duel.ghost.loaner: Ersatz für den Autonamen: Im Zeitrennen fahren alle dasselbe geliehene Auto
+368||Einheitswagen, Serie, für beide gleich|Same car for both, stock|duel.ghost.carNote: Zusatz zum Auto der geteilten Fahrt. Serie = ohne Tuning, ab Werk
+369|14|Zeit|Time|duel.ghost.time: Beschriftung: Fahrzeit der geteilten Fahrt
+370||{delta} zu deiner Bestzeit|{delta} vs. your best time|duel.ghost.toYourBest: Unterschied der geteilten Fahrt zur eigenen Bestzeit. delta = z. B. „+1,20 s“ (langsamer) oder „−0,53 s“ (schneller)
+371||Du hast hier noch keine Bestzeit|You don’t have a best time here yet|duel.ghost.noBest: Zusatz zur Zeit der geteilten Fahrt: Der Spieler ist diese Strecke im Zeitrennen noch nie zu Ende gefahren
+372|14|Welt|World|duel.ghost.world: Beschriftung vor dem Namen der Streckenwelt (z. B. Alpenpass, Schweiz)
+373|14|Strecke|Route|duel.ghost.track: Beschriftung vor der Länge der Zeitrennen-Strecke (5 km)
+374||{count, plural, one {# Zwischentor} other {# Zwischentore}}, Ziel bei {km} km|{count, plural, one {# gate} other {# gates}}, finish at {km} km|duel.ghost.trackInfo: Zusatz zur Strecke. Zwischentor = Tor über der Strasse, das Zeit gutschreibt. count = Anzahl, km = Streckenlänge
+375|14|Regeln|Rules|duel.ghost.rules: Beschriftung vor den Regeln des Zeitrennens
+376||{start} s Startzeit, je Tor {bonus} s dazu|{start} s to start, +{bonus} s per gate|duel.ghost.rulesTime: Regeln des Zeitrennens: Man beginnt mit {start} Sekunden, jedes Tor schenkt {bonus} Sekunden. s = Sekunden
+377||Gleicher Startverkehr für beide, er reagiert auf deine Fahrweise. Ohne Nitro, Rettung und Extras. Der Geist kann dich nicht rammen.|Same starting traffic for both; it reacts to how you drive. No nitro, rescue, or extras. The ghost can’t ram you.|duel.ghost.rulesInfo: Regeln beim Fahren gegen eine geteilte Fahrt. Rettung = Weiterfahren nach einem Crash. Extras = Pickups und Boni
+378|24|Zeitrennen starten|Start time trial|duel.ghost.start: Grosser Knopf: Zeitrennen gegen die geteilte Fahrt beginnen
+379|26|Geteilte Zeitrennen|Shared time trials|duel.shared.heading: Überschrift in der Freundesliste: eigene Zeitrennen-Fahrten, die für Freunde freigegeben sind
+380|44|– nur ausgewählte Freunde sehen sie|– only selected friends can see them|duel.shared.note: Kleiner Zusatz hinter „Geteilte Zeitrennen“. Gedankenstrich am Anfang behalten
+381|30|{time} · an {count, plural, one {# Freund} other {# Freunde}}|{time} · with {count, plural, one {# friend} other {# friends}}|duel.shared.item: Geteilte Fahrt: time = Fahrzeit 01:23,42, count = Zahl der Freunde, die sie sehen dürfen
+382|14|Zurückziehen|Revoke|duel.shared.revoke: Kleiner Knopf: Freigabe einer geteilten Fahrt aufheben
+383|12|Löschen?|Delete?|duel.shared.revokeSure: Derselbe Knopf nach dem ersten Tippen: Zum Bestätigen noch einmal tippen
+384||Geist gelöscht. Niemand kann ihn mehr laden.|Ghost deleted. No one can load it anymore.|duel.shared.revoked: Meldung nach dem Aufheben der Freigabe. Geist = geteilte Zeitrennen-Fahrt
+385|20|Geist teilen|Share ghost|duel.share.heading: Überschrift des Fensters, in dem man Freunde auswählt, die gegen die eigene Zeitrennen-Fahrt antreten dürfen
+386||Du hast noch keine Freunde. Füge zuerst jemanden über Namen oder Fahrer-ID hinzu.|You don’t have any friends yet. Add someone by name or driver ID first.|duel.share.noFriends: Fenster „Geist teilen“ ohne Freunde
+387|22|Freunde öffnen|Open friends list|duel.share.openFriends: Knopf darunter: öffnet die Freundesliste
+388||Ausgewählte Freunde können gegen deine Fahrt antreten. Sie sehen nur Zeit und Fahrlinie. Du kannst die Freigabe jederzeit zurückziehen; nicht ausgewählte Freunde verlieren den Zugriff.|Selected friends can race against your run. They only see your time and driving line. You can revoke access at any time; friends who aren’t selected lose access.|duel.share.note: Erklärung im Fenster „Geist teilen“ über der Auswahl der Freunde
+389|14|Senden|Send|duel.share.send: Knopf: Fahrt für die ausgewählten Freunde freigeben
+390||Zeit wurde nicht angenommen.|Time wasn’t accepted.|duel.share.timeRejected: Meldung: Der Server hat die Zeitrennen-Zeit abgelehnt
+391||Teilen hat nicht geklappt.|Sharing didn’t work.|duel.share.failed: Meldung im Fenster „Geist teilen“
+392||{count, plural, one {Geteilt mit # Freund.} other {Geteilt mit # Freunden.}}|{count, plural, one {Shared with # friend.} other {Shared with # friends.}}|duel.share.done: Meldung nach dem Senden. count = Zahl der ausgewählten Freunde
+393||Freigabe für alle Freunde zurückgezogen.|Access revoked for all friends.|duel.share.revokedAll: Meldung nach dem Senden, wenn kein Freund ausgewählt war
+394|20|1v1 einladen|Invite to 1v1|duel.invite.button: Knopf im Vergleich: Freund zu einem 1v1 einladen
+395||{name} einladen|Invite {name}|duel.invite.tileLabel: Vorlesetext der Kachel eines Freundes: antippen lädt zum 1v1 ein. name = Fahrername
+396||Einladung ging nicht.|Couldn’t send the invitation.|duel.invite.failed: Meldung: 1v1-Einladung konnte nicht gesendet werden
+397||Warte auf {name} …|Waiting for {name}…|duel.invite.waiting: Überschrift, solange der Freund die 1v1-Einladung noch nicht beantwortet hat
+398||Einladung gesendet. {name} muss annehmen – die Anfrage gilt 2 Minuten.|Invitation sent. {name} has to accept. The request is valid for 2 minutes.|duel.invite.sent: Text darunter. name = Fahrername
+399||Revanche angefragt. {name} muss annehmen – die Anfrage gilt 2 Minuten.|Rematch requested. {name} has to accept. The request is valid for 2 minutes.|duel.invite.rematchSent: Text darunter, wenn man nach einem verlorenen Match eine Revanche fordert. name = Fahrername
+400||Keine Antwort – Einladung abgelaufen.|No answer. The invitation has expired.|duel.invite.noAnswer: Meldung: Der Freund hat nicht rechtzeitig reagiert
+401||{name} hat abgelehnt.|{name} declined.|duel.invite.declined: Meldung: Der Freund will jetzt kein 1v1. name = Fahrername
+402|30|Einladung abgelaufen|Invitation expired|duel.invite.expiredTitle: Hinweis oben am Rand, fett: eine erhaltene Einladung gilt nicht mehr
+403||Die Einladung von {name} gilt nicht mehr.|The invitation from {name} is no longer valid.|duel.invite.expiredText: Text unter „Einladung abgelaufen“. name = Fahrername
+404||{name} fordert dich heraus|{name} challenges you|duel.invite.pendingTitle: Hinweis oben am Rand, fett, während noch ein anderes Fenster offen ist. name = Fahrername
+405||Die Einladung öffnet sich, sobald du hier fertig bist.|The invitation opens as soon as you’re done here.|duel.invite.pendingText: Text darunter: Einladung erscheint, wenn das offene Fenster geschlossen ist
+406||{name} fordert dich heraus!|{name} challenges you!|duel.invite.challenge: Grosse Überschrift des Einladungsfensters. name = Fahrername
+407||{name} will eine Revanche!|{name} wants a rematch!|duel.invite.wantsRematch: Grosse Überschrift, wenn derselbe Gegner gleich nach dem Match wieder einlädt. name = Fahrername
+408|28|1v1 · {rounds, plural, one {# Runde} other {# Runden}}|1v1 · {rounds, plural, one {# round} other {# rounds}}|duel.invite.format: Zeile im Einladungsfenster. Runde = Duellrunde (rounds ist immer 3)
+409|20|Annehmen|Accept|duel.invite.accept: Grosser Knopf: 1v1-Einladung annehmen
+410|20|Ablehnen|Decline|duel.invite.decline: Grosser Knopf: 1v1-Einladung ablehnen
+411||Die Einladung gilt nicht mehr.|The invitation is no longer valid.|duel.invite.gone: Meldung nach „Annehmen“: Einladung wurde zurückgenommen oder ist abgelaufen
+412||Verbinde mit {name} …|Connecting to {name}…|duel.connect.title: Überschrift, während die Verbindung zum Gegner aufgebaut wird. name = Fahrername
+413||Gleich geht’s los.|Starting any moment.|duel.connect.text: Text darunter
+414|22|Runde {round} von {total}|Round {round} of {total}|duel.round.of: Countdown und Zwischenstand im 1v1. Runde = Duellrunde
+415|6|LOS!|GO!|duel.round.go: Countdown 3, 2, 1, LOS! Sehr gross in der Bildmitte. GROSSBUCHSTABEN, wo die Schrift das kennt
+416|22|Runde gewonnen!|Round won!|duel.round.won: Überschrift nach einer Duellrunde
+417|22|Runde verloren|Round lost|duel.round.lost: Überschrift nach einer Duellrunde
+418||Nächste Runde gleich …|Next round starting soon…|duel.round.next: Text unter dem Zwischenstand, die nächste Duellrunde startet von selbst
+419|24|Match beendet|Match over|duel.match.over: Kleine Zeile über dem Endergebnis des 1v1 (alle Runden gefahren)
+420||Du gewinnst das Match!|You win the match!|duel.match.youWin: Überschrift: 1v1 gewonnen
+421||{name} gewinnt|{name} wins|duel.match.oppWins: Überschrift: 1v1 verloren. name = Name des Gegners
+422||1v1-Siege gesamt: {count}|Total 1v1 wins: {count}|duel.match.totalWins: Unter dem Endergebnis: alle je gewonnenen 1v1-Matches
+423||Revanche?|Rematch?|duel.rematch.question: Frage nach einem verlorenen Match, darunter zwei Knöpfe
+424|22|Revanche fordern|Request rematch|duel.rematch.ask: Grosser Knopf: denselben Gegner sofort noch einmal einladen
+425|22|Nein, fertig|No, I’m done|duel.rematch.no: Knopf darunter: keine Revanche, Fenster schließen
+426||Revanche ging nicht – lade über die Freundesliste ein.|Couldn’t start a rematch. Send an invitation from the friends list.|duel.rematch.failed: Meldung: Der Gegner lässt sich nicht direkt noch einmal einladen
+427|26|Match abgebrochen|Match canceled|duel.abort.title: Überschrift: Das 1v1 endete vorzeitig, niemand gewinnt oder verliert
+428||Match abgebrochen.|Match canceled.|duel.abort.byYou: Text darunter: Der Spieler hat selbst „Abbrechen“ getippt
+429||Verbindung verloren – Match abgebrochen, keine Wertung.|Connection lost. Match canceled, it doesn’t count.|duel.abort.lost: Text darunter. keine Wertung = zählt weder als Sieg noch als Niederlage
+430||Verbindung nicht möglich – Match abgebrochen, keine Wertung.|Couldn’t connect. Match canceled, it doesn’t count.|duel.abort.noConnection: Text darunter: Verbindung kam gar nicht erst zustande
+431||{name} ist nicht beigetreten – Match abgebrochen.|{name} didn’t join. Match canceled.|duel.abort.notJoined: Text darunter. name = Name des Gegners
+432||{name} hat das Match verlassen – keine Wertung.|{name} left the match. It doesn’t count.|duel.abort.oppLeft: Text darunter. name = Name des Gegners
+433||{name} fährt mit einer anderen Spielversion. Ladet beide das Spiel neu, dann klappt das Match.|{name} is using a different version of the game. You both need to reload the game, then the match will work.|duel.abort.version: Text darunter. name = Name des Gegners
+434|20|{distance} m · {score} Pkt.|{distance} m · {score} pts|duel.hud.gap: Anzeige während der Duellrunde, sehr klein unter dem Namen des Gegners: distance = eigener Vorsprung (+) oder Rückstand (-) auf den Gegner in Metern, score = Punkte des Gegners. Pkt. = Punkte (abgekürzt)
+435||Alle Autos|All cars|garageList.region: Garage, vorgelesener Name der Übersicht mit allen Autos
+436|14|Alle|All|garageList.tab.all: Garage, Besitzfilter über den Autos (Reiter mit Anzahl dahinter): alle Autos. Wird auch in Hinweisen in Anführungszeichen genannt
+437|14|Im Besitz|Owned|garageList.tab.owned: Garage, Besitzfilter über den Autos (Reiter mit Anzahl dahinter): nur Autos, die dem Spieler gehören. Wird auch in Hinweisen in Anführungszeichen genannt
+438|18|Nicht im Besitz|Not owned|garageList.tab.notOwned: Garage, Besitzfilter über den Autos (Reiter mit Anzahl dahinter): nur Autos, die dem Spieler noch nicht gehören. Wird auch in Hinweisen in Anführungszeichen genannt
+439|30|Einzelansicht in 3D|Single view in 3D|garageList.view.single3d: Garage, Umschalter der Ansicht (nur Symbol, Text wird vorgelesen und als Kurzhinweis gezeigt): ein Auto groß in 3D
+440|30|Raster|Grid|garageList.view.grid: Garage, Umschalter der Ansicht (nur Symbol, Text wird vorgelesen): Autos als Kacheln
+441|30|Liste|List|garageList.view.list: Garage, Umschalter der Ansicht (nur Symbol, Text wird vorgelesen): Autos untereinander
+442|14|Sortieren|Sort by|garageList.sort.label: Garage, kleine Beschriftung über der Auswahlliste mit der Sortierung
+443||Reihenfolge umkehren|Reverse order|garageList.sort.reverse: Garage, Symbolknopf neben der Sortierung (vorgelesen): auf- oder absteigend
+444|18|Freischaltung|Unlock order|garageList.sort.unlock: Garage, Auswahlliste „Sortieren“: nach der Reihenfolge, in der die Autos freigeschaltet werden
+445|18|Preis|Price|garageList.sort.price: Garage, Auswahlliste „Sortieren“
+446|18|Leistung (PS)|Power (hp)|garageList.sort.power: Garage, Auswahlliste „Sortieren“: Motorleistung, in Klammern die Einheit der Sprache (gleiches Kürzel wie car.unit.ps)
+447|18|Höchsttempo|Top speed|garageList.sort.topSpeed: Garage, Auswahlliste „Sortieren“: Höchstgeschwindigkeit
+448|18|Name|Name|garageList.sort.name: Garage, Auswahlliste „Sortieren“: Modellname des Autos, alphabetisch
+449|14|Kategorie|Category|garageList.category.label: Garage, kleine Beschriftung über der Auswahlliste mit den Arten von Autos
+450|20|Alle Kategorien|All categories|garageList.category.all: Garage, Auswahlliste „Kategorie“: keine Einschränkung
+451|20|Kaufautos|Cars for sale|garageList.category.purchase: Garage, Auswahlliste „Kategorie“: Autos, die man mit Münzen kauft
+452|20|Jetzt kaufbar|Ready to buy|garageList.category.buyableNow: Garage, Auswahlliste „Kategorie“: freigeschaltet und bezahlbar
+454|20|Sonderaufgaben|Special tasks|garageList.category.special: Garage, Auswahlliste „Kategorie“: Autos, die man durch eine besondere Aufgabe bekommt
+455|14|Marke|Brand|garageList.brand.label: Garage, kleine Beschriftung über der Auswahlliste mit den Automarken
+456|20|Alle Marken|All brands|garageList.brand.all: Garage, Auswahlliste „Marke“: keine Einschränkung (Automarken)
+457|20|Auto oder Marke|Car or brand|garageList.search.placeholder: Garage, blasser Text im leeren Suchfeld
+458||Auto oder Marke suchen|Search for car or brand|garageList.search.label: Garage, vorgelesener Name des Suchfelds
+459|12|Filter|Filters|garageList.filter.button: Garage, Knopf neben der Suche: öffnet Sortierung, Marke, Kategorie, Favoriten
+460||Filter und Sortierung|Filters and sorting|garageList.filter.toggle: Garage, vorgelesener Name des Filterknopfs
+461||{count, plural, other {Filter und Sortierung, # aktiv}}|{count, plural, one {Filters and sorting, # active} other {Filters and sorting, # active}}|garageList.filter.toggleActive: Garage, vorgelesener Name des Filterknopfs. count = Anzahl gerade eingestellter Filter
+462|14|Favoriten|Favorites|garageList.filter.favorites: Garage, Umschaltknopf mit Herz: nur mit Herz markierte eigene Autos. Auch in der Aufzählung der aktiven Filter
+463||„{text}“|“{text}”|garageList.filter.query: Garage, Aufzählung der aktiven Filter: vom Spieler eingegebener Suchtext in den Anführungszeichen der Sprache [darf gleich bleiben]
+464|16|Zurücksetzen|Reset|garageList.filter.reset: Garage, kleiner Knopf neben der Anzahl: alle Filter entfernen
+465|24|{count, plural, one {# Auto} other {# Autos}}|{count, plural, one {# car} other {# cars}}|garageList.count.all: Garage, Anzahl der gezeigten Autos
+466||{count, plural, one {# Auto} other {# Autos}} · {filter}|{count, plural, one {# car} other {# cars}} · {filter}|garageList.count.filtered: Garage, Anzahl der gezeigten Autos und die aktiven Filter. filter = Aufzählung wie „bmw“ · Kronwerk · Favoriten
+467|24|Filter zurücksetzen|Reset filters|garageList.empty.reset: Garage, Übersicht aller Autos ist leer: Knopf, entfernt alle Filter
+468|60|Du besitzt bereits alle verfügbaren Fahrzeuge.|You already own all available vehicles.|garageList.empty.ownAll.title: Garage, Übersicht aller Autos ist leer: Reiter „Nicht im Besitz“, dem Spieler gehört schon alles. Überschrift
+469||Wechsle zu „{tab}“, um sie dir anzusehen.|Switch to “{tab}” to see them.|garageList.empty.ownAll.text: Garage, Übersicht aller Autos ist leer: Satz unter „Du besitzt bereits alle verfügbaren Fahrzeuge.“ tab = Name des Reiters mit allen Autos (garageList.tab.all)
+470|24|Alle Autos zeigen|Show all cars|garageList.empty.ownAll.button: Garage, Übersicht aller Autos ist leer: Knopf unter „Du besitzt bereits alle verfügbaren Fahrzeuge.“, wechselt zum Reiter mit allen Autos
+471|60|Favoriten sind immer deine eigenen Autos.|Favorites are always cars you own.|garageList.empty.favoritesOwned.title: Garage, Übersicht aller Autos ist leer: Filter „Favoriten“ im Reiter mit den nicht gekauften Autos. Überschrift
+472||Ein Auto, das du noch haben willst, markierst du mit dem Stern als Wunschauto.|Still want a car? Tap its star to mark it as your dream car.|garageList.empty.favoritesOwned.text: Garage, Übersicht aller Autos ist leer: Satz unter „Favoriten sind immer deine eigenen Autos.“ Stern = Symbolknopf am Auto; Wunschauto = das eine Auto, auf das der Spieler spart
+473|60|Du hast noch keine Favoriten.|You don’t have any favorites yet.|garageList.empty.noFavorites.title: Garage, Übersicht aller Autos ist leer: Filter „Favoriten“, noch kein Auto mit Herz markiert. Überschrift
+474||Tippe bei einem eigenen Auto auf das Herz, dann steht es hier und in der Garage ganz vorn.|Tap the heart on a car you own. It’ll show up here and at the very front of the garage.|garageList.empty.noFavorites.text: Garage, Übersicht aller Autos ist leer: Satz unter „Du hast noch keine Favoriten.“ Herz = Symbolknopf am Auto; „es“ = das Auto
+475|60|Kaufbare Autos besitzt du noch nicht.|Cars you can buy aren’t yours yet.|garageList.empty.buyableOwned.title: Garage, Übersicht aller Autos ist leer: Kategorie „Jetzt kaufbar“ im Reiter „Im Besitz“ (kann nie etwas enthalten). Überschrift
+476||Wechsle zu „{tab}“.|Switch to “{tab}”.|garageList.empty.buyableOwned.text: Garage, Übersicht aller Autos ist leer: Satz unter „Kaufbare Autos besitzt du noch nicht.“ tab = Name des Reiters mit nicht gekauften Autos (garageList.tab.notOwned)
+477|26|Nicht im Besitz zeigen|Show cars not owned|garageList.empty.buyableOwned.button: Garage, Übersicht aller Autos ist leer: Knopf unter „Kaufbare Autos besitzt du noch nicht.“, wechselt zum Reiter mit den nicht gekauften Autos
+478|60|Gerade ist kein Auto kaufbar.|There’s no car you can buy right now.|garageList.empty.nothingBuyable.title: Garage, Übersicht aller Autos ist leer: Kategorie „Jetzt kaufbar“, aber kein Auto ist freigeschaltet und bezahlbar. Überschrift
+479||Fahr weiter: Kilometer schalten neue Autos frei, Münzen bezahlen sie.|Keep driving: kilometers unlock new cars, coins pay for them.|garageList.empty.nothingBuyable.text: Garage, Übersicht aller Autos ist leer: Satz unter „Gerade ist kein Auto kaufbar.“ Gefahrene Gesamtstrecke schaltet Autos frei, gekauft wird mit Münzen
+480|60|Kein Auto gefunden.|No car found.|garageList.empty.noMatch.title: Garage, Übersicht aller Autos ist leer: nichts passt zu Suche oder Filter. Überschrift
+481||{filter} – unter „{tab}“|{filter} – in “{tab}”|garageList.empty.noMatch.inTab: Garage, Übersicht aller Autos ist leer: Zeile unter „Kein Auto gefunden.“, wonach in welchem Reiter gesucht wurde. filter = Aufzählung der aktiven Filter wie „bmw“ · Kronwerk · Favoriten (kann leer sein), tab = Name des Reiters
+482|16|Ausgewählt|Selected|garageList.status.selected: Garage, Autokarte in Raster/Liste, Zeile mit dem Zustand des Autos: mit diesem Auto wird gefahren
+483|16|Ab {distance}|From {distance}|garageList.status.fromDistance: Garage, Autokarte in Raster/Liste, Zeile mit dem Zustand des Autos: erst ab dieser gefahrenen Gesamtstrecke kaufbar. distance = z. B. „100 km“
+484|18|Pass-Stufe {tier}|Pass tier {tier}|garageList.status.passTier: Garage, Autokarte in Raster/Liste, Zeile mit dem Zustand des Autos: gibt es im Battle Pass auf dieser Stufe. tier = Nummer
+485|16|Demnächst|Coming soon|garageList.status.soon: Garage, Autokarte in Raster/Liste, Zeile mit dem Zustand des Autos: Auto ist noch nicht im Spiel
+486|18|Sonderaufgabe|Special task|garageList.status.specialTask: Garage, Autokarte in Raster/Liste, Zeile mit dem Zustand des Autos: bekommt man durch eine besondere Aufgabe
+487||Favorit|Favorite|garageList.card.favorite: Garage, nur vorgelesen: Auto ist mit Herz markiert
+488||Wunschauto|Dream car|garageList.card.wish: Garage, nur vorgelesen: Auto ist mit Stern markiert, der Spieler spart darauf
+489|8|{n} PS|{n} hp|car.unit.ps: Motorleistung eines Autos in metrischen PS. Übliches Kürzel der Sprache ohne Umrechnung (ch, CV, KM, hk, л.с., PS/hp). n = Zahl
+490|26|Strecke|Distance|car.credit.distance: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): Münzen für die gefahrene Entfernung
+491|26|Knapp vorbei|Near miss|car.credit.nearMiss: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): dicht an einem Auto vorbeigefahren
+492|26|Haarscharf vorbei|Razor-close|car.credit.hairline: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): extrem dicht an einem Auto vorbeigefahren (mehr als „Knapp vorbei“)
+493|26|Durch die Lücke|Through the gap|car.credit.gap: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): zwischen zwei Autos hindurchgefahren. Gleich wie score.action.throughGap
+494|26|Slalom|Slalom|car.credit.slalom: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): drei knappe Manöver abwechselnd links und rechts. Gleich wie score.action.slalom
+495|26|Serie|Maneuver streak|car.credit.streak: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): fünf Manöver kurz hintereinander (Kombo, Abfolge). Nicht „Serienzustand“
+496|26|Nitro-Manöver|Nitro maneuver|car.credit.nitro: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): drei Manöver während eines Nitro-Schubs
+497|26|Ausfahrten|Exits|car.credit.exits: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): passierte Autobahnausfahrten
+498|26|Geisterfahrer 5 km|Wrong way 5 km|car.credit.wrongWay: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): je volle 5 km im Modus Geisterfahrer (gegen den Verkehr fahren)
+499|30|Kontrolle zurückgewonnen|Control regained|car.credit.controlRegained: Auswertung nach der Fahrt, Zeile der Münzliste (dahinter Anzahl und Münzen): nach einem Rempler wieder gefangen. Gleich wie score.action.controlRegained
+500|70|100 Runden mit je mindestens 1 km beenden|Finish 100 runs of at least 1 km each|car.task.multipla.text: Garage und Meldung: Sonderaufgabe für ein Auto. Runde = eine Fahrt vom Start bis zum Unfall
+501|14|Runden|runs|car.task.multipla.unit: Garage, Fortschritt der Sonderaufgabe: steht hinter „12 / ZIEL“, also passend zur Zahl (Ziel 100). Runde = eine Fahrt
+502|70|9 Ausfahrten in einer Runde passieren|Pass 9 exits in one run|car.task.manta.text: Garage und Meldung: Sonderaufgabe für ein Auto. An 9 Autobahnausfahrten in einer einzigen Fahrt vorbeikommen
+503|14|Ausfahrten|exits|car.task.manta.unit: Garage, Fortschritt der Sonderaufgabe: steht hinter „12 / ZIEL“, also passend zur Zahl (Ziel 9). Autobahnausfahrten
+504|70|Mit ein und demselben Auto insgesamt 100 km fahren|Drive a total of 100 km with the same car|car.task.m3e30.text: Garage und Meldung: Sonderaufgabe für ein Auto
+505|70|500-mal knapp oder sehr knapp vorbeifahren|Get 500 near misses or razor-close passes|car.task.evo2.text: Garage und Meldung: Sonderaufgabe für ein Auto. Dicht an anderen Autos vorbeifahren
+506|14|Manöver|maneuvers|car.task.evo2.unit: Garage, Fortschritt der Sonderaufgabe: steht hinter „12 / ZIEL“, also passend zur Zahl (Ziel 500). Manöver = knappe Vorbeifahrt
+507|70|In einer einzigen Runde 25 km schaffen|Cover 25 km in a single run|car.task.quattro.text: Garage und Meldung: Sonderaufgabe für ein Auto. Runde = eine Fahrt
+508|70|Insgesamt {points} Punkte über alle Runden sammeln|Score a total of {points} points across all runs|car.task.m3gtr.text: Garage und Meldung: Sonderaufgabe für ein Auto. points = 1.000.000. Runde = eine Fahrt
+509|14|Punkte|points|car.task.m3gtr.unit: Garage, Fortschritt der Sonderaufgabe: steht hinter „12 / ZIEL“, also passend zur Zahl (Ziel 1.000.000)
+510|70|OVERDOSE im Rivalen-Modus besiegen (nicht kaufbar)|Beat OVERDOSE in Rivals mode (can’t be bought)|car.task.jesko_od.text: Garage und Meldung: Sonderaufgabe für ein Auto. OVERDOSE = Name des letzten Gegners, bleibt so
+511|14|Sieg|win|car.task.jesko_od.unit: Garage, Fortschritt der Sonderaufgabe: steht hinter „12 / ZIEL“, also passend zur Zahl (Ziel 1)
+512|80|Im Geisterfahrer-Modus fünf Minuten in einer Runde durchhalten|Survive five minutes in one run in Wrong way mode|car.task.carreragt.text: Garage und Meldung: Sonderaufgabe für ein Auto. Geisterfahrer-Modus = gegen den Verkehr fahren
+513|14|Sekunden|seconds|car.task.carreragt.unit: Garage, Fortschritt der Sonderaufgabe: steht hinter „12 / ZIEL“, also passend zur Zahl (Ziel 300)
+514|18|Übernehmen|Apply|custom.button.apply: Tuning, Hauptknopf unten: gewähltes Aussehen speichern
+515|18|Übernommen|Applied|custom.button.applied: Tuning, Hauptknopf unten (gesperrt, mit Haken): Aussehen ist gespeichert, nichts geändert
+516|12|Kaufen|Buy|custom.button.buy: Kaufbestätigung, Knopf; dahinter steht der Preis („Kaufen · 5.000 Münzen“). Gleich übersetzen wie buy.action.buy
+517|14|Sättigung|Saturation|custom.slider.saturation: Farbwahl, Beschriftung des Schiebereglers (Farbsättigung)
+518|14|Helligkeit|Brightness|custom.slider.brightness: Farbwahl, Beschriftung des Schiebereglers
+519||Farbkreis: Farbton und Sättigung|Color wheel: hue and saturation|custom.colorWheel: Farbwahl für Lack und Unterboden, vorgelesener Name des Farbkreises
+520|14|Lack|Paint|custom.category.paint: Optik: Bereich Lackierung des Autos

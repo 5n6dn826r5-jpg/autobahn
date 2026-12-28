@@ -1,0 +1,260 @@
+260|DIJAMANTI
+261|BANER
+262|OKVIR PROFILA
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> novčić</small>} few {+#<small> novčića</small>} other {+#<small> novčića</small>}}
+266|{count, plural, one {+#<small> dijamant</small>} few {+#<small> dijamanta</small>} other {+#<small> dijamanata</small>}}
+267|PRIMLJENI NOVČIĆI
+268|PRIMLJENI DIJAMANTI
+269|{count, plural, one {+ {n} <small> novčić</small>} few {+ {n} <small> novčića</small>} other {+ {n} <small> novčića</small>}}
+270|{count, plural, one {+ {n} <small> dijamant</small>} few {+ {n} <small> dijamanta</small>} other {+ {n} <small> dijamanata</small>}}
+271|{count, plural, one {STANJE {n} novčić} few {STANJE {n} novčića} other {STANJE {n} novčića}}
+272|{count, plural, one {STANJE {n} dijamant} few {STANJE {n} dijamanta} other {STANJE {n} dijamanata}}
+273|Snaga
+274|Maks. brzina
+275|Prevuci da okreneš
+276|DOSTAVA ZAVRŠENA
+277|{count, plural, one {+ # NOVČIĆ} few {+ # NOVČIĆA} other {+ # NOVČIĆA}}
+278|{count, plural, one {+ # DIJAMANT} few {+ # DIJAMANTA} other {+ # DIJAMANATA}}
+279|Vozi odmah
+280|U garažu
+281|{kind} · <span>{rarity}</span>
+282|Vozilo
+283|Lak
+284|Titula
+285|Okvir profila
+286|Baner
+287|Značka
+288|Nagrada
+289|Obično
+290|Retko
+291|Epski
+292|Legendarno
+293|Pogledaj u garaži
+294|Pogledaj na profilu
+295|Gotovo
+296|Preskoči sve
+297|Prvo napravi profil vozača sa imenom.
+298|Više igrača ima to ime – koristi ID vozača.
+299|Igrač nije pronađen.
+300|To si ti.
+301|Već ste prijatelji ili je zahtev poslat.
+302|Previše otvorenih zahteva.
+303|Možeš da pozoveš samo prijatelje.
+304|Poziv je istekao.
+305|Tvoj onlajn profil nije prijavljen na ovom uređaju.
+306|Na serveru je drugo najbolje vreme – odvezi to vreme još jednom, pa ga onda podeli.
+307|Snimak je oštećen ili prevelik.
+308|Ovo trenutno nije dostupno. Pokušaj ponovo kasnije.
+309|Trenutno nema veze – pokušaj ponovo.
+310|Nije uspelo.
+311|Pokušaj ponovo
+312|Slanje…
+313|Sigurno?
+314|Gotovo
+315|Auto
+316|1v1
+317|1v1 protiv prijatelja
+318|{rounds, plural, one {# runda} few {# runde} other {# rundi}} · oboje vozite istovremeno u istom saobraćaju · ko se prvi sudari, gubi rundu · bez policije i gubitka kontrole
+319|Tvoj ID vozača
+320|Kopiraj
+321|Kopirano ✓
+322|Ime igrača ili ID vozača
+323|Dodaj
+324|Unesi ime igrača ili ID vozača.
+325|Ovaj igrač je na tvojoj listi blokiranih.
+326|Sada ste prijatelji!
+327|Zahtev je poslat.
+328|Prijatelji
+329|– dodirni za poziv
+330|Još nemaš prijatelje – dodaj nekoga po imenu ili ID-ju vozača.
+331|{count, plural, one {# 1v1 pobeda} few {# 1v1 pobede} other {# 1v1 pobeda}}
+332|Blokiraj
+333|Blokiraj: {name}
+334|Ukloni: {name}
+335|Blokirani
+336|blokirano
+337|Igrač je blokiran.
+338|Prijatelj je dodat.
+339|Prijatelj je uklonjen. Podeljeni duhovi više nisu vidljivi nijednom od vas.
+340|Zahtevi
+341|Poslato
+342|Zahtev od {date}
+343|Poslato {date}
+344|Prihvati
+345|Ne
+346|čeka se odgovor
+347|Povuci
+348|Povuci zahtev: {name}
+349|Zahtev je povučen.
+350|Zahtev je odbijen.
+351|Ovaj zahtev više ne postoji.
+352|Uporedi
+353|Uporedi se: {name}
+354|Poređenje
+355|Ti protiv: {name}
+356|Ti
+357|Razlika
+358|Omiljeni auto
+359|Rekordi po režimu
+360|Trke na vreme po stazi
+361|Vremena se porede samo uz istu verziju staze, vozila i pravila. Crtica znači: još nema prijavljenog vremena.
+362|Poređenje nije moguće.
+363|Duh
+364|Duh
+365|Pogledaj duha: {name}, {world}
+366|Vožnju deli
+367|Pozajmljen auto
+368|Isti auto za oboje, fabrički
+369|Vreme
+370|{delta} u odnosu na tvoje najbolje vreme
+371|Ovde još nemaš najbolje vreme
+372|Svet
+373|Staza
+374|{count, plural, one {# usputna kapija} few {# usputne kapije} other {# usputnih kapija}}, cilj na {km} km
+375|Pravila
+376|{start} s na početku, još {bonus} s po kapiji
+377|Isti početni saobraćaj za oboje, reaguje na tvoju vožnju. Bez nitra, spasavanja i dodataka. Duh ne može da te udari.
+378|Pokreni trku na vreme
+379|Podeljene trke na vreme
+380|– vide ih samo izabrani prijatelji
+381|{time} · {count, plural, one {# prijatelj} few {# prijatelja} other {# prijatelja}}
+382|Povuci
+383|Obrisati?
+384|Duh je obrisan. Više niko ne može da ga učita.
+385|Podeli duha
+386|Još nemaš prijatelje. Prvo dodaj nekoga po imenu ili ID-ju vozača.
+387|Otvori prijatelje
+388|Izabrani prijatelji mogu da se trkaju protiv tvoje vožnje. Vide samo vreme i putanju. Deljenje možeš da povučeš u svakom trenutku; prijatelji koji nisu izabrani gube pristup.
+389|Pošalji
+390|Vreme nije prihvaćeno.
+391|Deljenje nije uspelo.
+392|{count, plural, one {Podeljeno sa # prijateljem.} few {Podeljeno sa # prijatelja.} other {Podeljeno sa # prijatelja.}}
+393|Deljenje je povučeno za sve prijatelje.
+394|Pozovi na 1v1
+395|Pozovi: {name}
+396|Poziv nije uspeo.
+397|Čeka se {name}…
+398|Poziv je poslat. {name} treba da prihvati – poziv važi 2 minuta.
+399|Zatražen je revanš. {name} treba da prihvati – zahtev važi 2 minuta.
+400|Nema odgovora – poziv je istekao.
+401|{name} ne prihvata poziv.
+402|Poziv je istekao
+403|Poziv više ne važi. Šalje: {name}.
+404|{name} te izaziva
+405|Poziv će se otvoriti čim završiš ovde.
+406|{name} te izaziva!
+407|{name} želi revanš!
+408|1v1 · {rounds, plural, one {# runda} few {# runde} other {# rundi}}
+409|Prihvati
+410|Odbij
+411|Poziv više ne važi.
+412|Povezivanje: {name}…
+413|Počinje svakog trena.
+414|Runda {round} od {total}
+415|KRENI!
+416|Runda dobijena!
+417|Runda izgubljena
+418|Sledeća runda uskoro…
+419|Meč je završen
+420|Pobeda u meču je tvoja!
+421|Pobeđuje {name}
+422|Ukupno 1v1 pobeda: {count}
+423|Revanš?
+424|Traži revanš
+425|Ne, dosta je
+426|Revanš nije uspeo – pošalji poziv preko liste prijatelja.
+427|Meč je prekinut
+428|Meč je prekinut.
+429|Veza je izgubljena – meč je prekinut i ne računa se.
+430|Povezivanje nije moguće – meč je prekinut i ne računa se.
+431|{name} se ne pridružuje – meč je prekinut.
+432|{name} napušta meč – ne računa se.
+433|{name} koristi drugu verziju igre. Oboje ponovo učitajte igru i meč će raditi.
+434|{distance} m · {score} p.
+435|Svi automobili
+436|Svi
+437|Imaš
+438|Nemaš
+439|Pojedinačni prikaz u 3D
+440|Mreža
+441|Lista
+442|Sortiraj
+443|Obrni redosled
+444|Otključavanje
+445|Cena
+446|Snaga (KS)
+447|Maks. brzina
+448|Ime
+449|Kategorija
+450|Sve kategorije
+451|Auta na prodaju
+452|Možeš da kupiš
+454|Specijalni zadaci
+455|Marka
+456|Sve marke
+457|Auto ili marka
+458|Traži auto ili marku
+459|Filteri
+460|Filteri i sortiranje
+461|{count, plural, one {Filteri i sortiranje, # aktivan} few {Filteri i sortiranje, # aktivna} other {Filteri i sortiranje, # aktivnih}}
+462|Omiljeni
+463|„{text}“
+464|Poništi
+465|{count, plural, one {# auto} few {# auta} other {# auta}}
+466|{count, plural, one {# auto} few {# auta} other {# auta}} · {filter}
+467|Poništi filtere
+468|Već imaš sva dostupna vozila.
+469|Pređi na „{tab}“ da ih pogledaš.
+470|Prikaži sva auta
+471|Omiljeni su uvek tvoji sopstveni automobili.
+472|Auto koji tek želiš da imaš označi zvezdicom kao željeni auto.
+473|Još nemaš omiljene automobile.
+474|Dodirni srce na svom autu i on će stajati ovde i na samom početku garaže.
+475|Automobile za kupovinu još nemaš.
+476|Pređi na „{tab}“.
+477|Prikaži auta koja nemaš
+478|Trenutno ne možeš da kupiš nijedan auto.
+479|Vozi dalje: kilometri otključavaju nove automobile, a novčići ih plaćaju.
+480|Nijedan auto nije pronađen.
+481|{filter} – pod „{tab}“
+482|Izabrano
+483|Od {distance}
+484|Nivo passa {tier}
+485|Uskoro
+486|Specijalni zadatak
+487|Omiljeni auto
+488|Željeni auto
+489|{n} KS
+490|Razdaljina
+491|Tesan prolaz
+492|Prolaz za dlaku
+493|Kroz procep
+494|Slalom
+495|Niz manevara
+496|Nitro manevar
+497|Izlazi
+498|Kontra smer 5 km
+499|Kontrola povraćena
+500|Završi 100 vožnji od najmanje 1 km
+501|vožnji
+502|Prođi pored 9 izlaza u jednoj vožnji
+503|izlaza
+504|Pređi ukupno 100 km istim autom
+505|Prođi 500 puta tesno ili za dlaku
+506|manevara
+507|Pređi 25 km u jednoj vožnji
+508|Skupi ukupno {points} poena kroz sve vožnje
+509|poena
+510|Pobedi OVERDOSE u režimu Rivali (ne može da se kupi)
+511|pobeda
+512|Izdrži pet minuta u jednoj vožnji u režimu Kontra smer
+513|sekundi
+514|Primeni
+515|Primenjeno
+516|Kupi
+517|Zasićenost
+518|Osvetljenost
+519|Krug boja: nijansa i zasićenost
+520|Lak

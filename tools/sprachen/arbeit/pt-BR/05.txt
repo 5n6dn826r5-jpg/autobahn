@@ -1,0 +1,260 @@
+1041|Jato de fogo nas ponteiras ao acionar o nitro e quando ele acaba. Tuning → Visual → Extras → Escapamento.
+1042|Três estouros com chamas e faíscas quando o nitro acaba. Tuning → Visual → Extras → Escapamento.
+1043|Nova buzina para o botão de buzina durante a corrida. Tuning → Visual → Extras → Buzina.
+1044|Pintura do passe para todos os seus carros, grátis. Tuning → Visual → Pintura → Pinturas do passe.
+1045|Prévia da placa
+1046|Traseira
+1047|Dianteira
+1048|Aleatória
+1049|Redefinir
+1050|Aplicar
+1051|Fontes: GL-Nummernschild (livre), D-DIN (OFL) · Bandeiras: flag-icons (MIT) · Brasões dos cantões suíços: ch-canton-symbols (CC BY-SA 4.0) · Códigos de cidades alemãs: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Nome ou código
+1054|Buscar cidade ou código
+1055|Escolher país
+1056|Nome, ISO ou sigla (ex.: FL)
+1057|Sigla {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · usa as placas de: {country}
+1060|{codes} · sem placas para carros
+1061|{codes} · em preparação
+1062|{codes} · igual a: {country}
+1063|Favorito: {country}
+1064|Favoritos
+1065|Usados recentemente
+1066|{count, plural, one {# resultado} many {# de resultados} other {# resultados}}
+1067|Todos os países A–Z
+1068|Todos
+1069|Europa
+1070|Ásia
+1071|África
+1072|América do Norte
+1073|América do Sul
+1074|Oceania
+1075|Albânia
+1076|Áustria
+1077|Bósnia e Herzegovina
+1078|Bélgica
+1079|Suíça
+1080|República Tcheca
+1081|Alemanha
+1082|Espanha
+1083|França
+1084|Reino Unido
+1085|Grécia
+1086|Croácia
+1087|Itália
+1088|Liechtenstein
+1089|Macedônia do Norte
+1090|Países Baixos
+1091|Polônia
+1092|Sérvia
+1093|Turquia
+1094|Kosovo
+1095|Placa
+1096|Distrito
+1097|Tipo
+1098|Números e letras
+1099|Cantão
+1100|Número
+1101|Kraj
+1102|Primeiro dígito
+1103|Restante
+1104|Código da cidade
+1105|Letras
+1106|Números
+1107|Matrícula
+1108|Département
+1109|Código de área
+1110|Código de idade
+1111|Letras aleatórias
+1112|Cidade
+1113|Dígitos e letras
+1114|Prefixo
+1115|Região
+1116|Kenteken
+1117|Condado
+1118|Série
+1119|Localidade
+1120|Província
+1121|Letras e números
+1122|Placa comum
+1123|Placa personalizada
+1124|Argóvia
+1125|Appenzell Interior
+1126|Appenzell Exterior
+1127|Berna
+1128|Basileia-Campo
+1129|Basileia-Cidade
+1130|Friburgo
+1131|Genebra
+1132|Glarus
+1133|Grisões
+1134|Jura
+1135|Lucerna
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|São Galo
+1140|Schaffhausen
+1141|Soleura
+1142|Schwyz
+1143|Turgóvia
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Valais
+1148|Zug
+1149|Zurique
+1150|{code} Condado de {name}
+1151|{code} Varsóvia ({name})
+1152|Varsóvia Oeste
+1153|Łódź Leste
+1154|{name} (cidade)
+1155|{name} (distrito)
+1156|Formato traseiro
+1157|Formato dianteiro
+1158|Uma linha {size}
+1159|Duas linhas {size}
+1160|Formato longo {size}
+1161|Formato alto {size}
+1162|Longa {size}
+1163|Retangular {size}
+1164|{size} com faixa UK
+1165|{size} em duas linhas
+1166|Neste país ou estado não se usa placa dianteira.
+1167|Sem placa dianteira
+1168|Sem placa
+1169|Já é a sua placa
+1170|Já tem dono
+1171|Sem conexão: ao salvar, verificamos se a placa está livre.
+1172|Alguém já tem esta placa.
+1173|Esta placa está livre.
+1174|Não é possível carregar a placa agora. Verifique sua conexão.
+1175|Máximo de {max, plural, one {# caractere} many {# de caracteres} other {# caracteres}}. Agora são {n}.
+1176|Esta sequência de caracteres não é permitida.
+1177|{field}: não existe.
+1178|{field}: escolha uma opção.
+1179|{field}: preencha o campo.
+1180|{field}: formatos permitidos: {list}.
+1181|{field}: esta combinação não é emitida.
+1182|{field}: não é emitido.
+1183|{field}: exatamente {count, plural, one {# dígito} many {# de dígitos} other {# dígitos}}.
+1184|{field}: exatamente {count, plural, one {# caractere} many {# de caracteres} other {# caracteres}}.
+1185|{field}: de {min} a {max, plural, one {# dígito} many {# de dígitos} other {# dígitos}}.
+1186|{field}: de {min} a {max, plural, one {# caractere} many {# de caracteres} other {# caracteres}}.
+1187|{field}: só dígitos.
+1188|{field}: sem 0 no início.
+1189|{field}: a partir de {value}.
+1190|{field}: no máximo {value}.
+1191|{field}: “{char}” não é permitido.
+1192|Capital de estado: de 4 a 6 caracteres.
+1193|Distrito: de 3 a 5 caracteres.
+1194|Placa personalizada: primeiro letras, depois dígitos (ex.: ABC 1).
+1195|Placa comum: primeiro dígitos (sem 0 no início), depois letras (ex.: 123 AB).
+1196|Código de idade: 02–26 ou 51–76.
+1197|Duas letras, três dígitos, duas letras, ex.: AB 123 CD (sem O, Q, V, W, X, Y; não começa com Z).
+1198|Formato A12-B-345 com as letras A, E, O, J, K, M, T.
+1199|Formato 1-ABC-123: dígito de 1–9, três letras, três dígitos.
+1200|Depois da letra do kraj: um dígito, depois quatro dígitos (ex.: 1A2 3456).
+1201|Quatro dígitos e três consoantes, ex.: 1234 BCD (sem vogais, sem Q, sem Ñ).
+1202|Formato AA-123-AA (sem I, O, U; sem SS, sem WW no início).
+1203|Três letras (A B E Z H I K M N O P T Y X), hífen, quatro dígitos.
+1204|Três ou quatro dígitos, hífen, uma ou duas letras, ex.: 123-AB.
+1205|Duas letras, três dígitos, duas letras, ex.: GH 123AB (sem I, O, Q, U).
+1206|Quatro dígitos e duas letras, ex.: 1234 AB (sem Q, W, X, Y).
+1207|Kenteken: número de série no padrão RDW, ex.: GBB-01-B, X-999-XX, 99-XXX-9.
+1208|A série não combina com o código do condado (2 letras: 12345, 1234A, 123AC; 3 letras: A123, 12AC).
+1209|Três ou quatro dígitos, hífen, duas letras, ex.: 123-AB.
+1210|Depois da província: 1 letra + 4–5 dígitos, 2 letras + 3–4 dígitos ou 3 letras + 2–3 dígitos.
+1211|Três dígitos (101–999) e duas letras de A–Q, ex.: 234-AB.
+1212|520 × 112 conforme DPSHTRR. Sem código regional. Letras sem O, Q, V, X, Y, W; Z no início só para veículos do governo.
+1213|520 × 120 ou 300 × 200, altura dos caracteres 67 mm, listras vermelho-branco-vermelho nas bordas (altura de 8 mm estimada). Brasão do estado muito simplificado, com o nome do estado. Fonte: D-DIN como aproximação. Siglas de órgãos públicos (BH, BP, FV, JW, governos estaduais) não podem ser escolhidas. Sigla B = Bregenz (a fonte consultada também cita B para o governo estadual de Burgenland).
+1214|520 × 110, sem faixa de país, sem ligação com um lugar. Só letras iguais nos alfabetos latino e cirílico: A E O J K M T.
+1215|520 × 110, caracteres e borda em vermelho rubi (RAL 3003). Formato: dígito-três letras-três dígitos.
+1216|Dianteira 300 × 80, traseira 500 × 110 ou 300 × 160 (Wikipedia/VTS). Fonte: D-DIN como aproximação da fonte das placas suíças. No máximo 6 dígitos; os limites de cada cantão não têm comprovação individual. Borda e altura dos caracteres deduzidas de imagens de referência.
+1217|520 × 110. Segundo caractere = letra do kraj, depois um dígito ou uma letra, espaço, quatro dígitos.
+1218|FE-Mittelschrift (GL-Nummernschild, livre); se a combinação for longa demais, a fonte estreita Engschrift, como na FZV. Selos desenhados de forma simplificada. Faixa Euro de 44 mm em toda a altura interna (a fonte consultada cita 45 × 88 mm; exibição conforme fotos de referência).
+1219|500 × 110, número nacional: quatro dígitos e três consoantes (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, número nacional (não ligado a um lugar). Faixa direita: número do département à escolha. Letras sem I, O, U; SS e WW não são emitidos.
+1221|Dianteira branca, traseira amarela, altura dos caracteres 79 mm, espaço entre grupos 33 mm. A fonte obrigatória (Charles Wright 2001) não é livre: D-DIN Bold como aproximação. Código de área: primeira letra conforme as áreas da DVLA (sem I, Q, Z), segunda sem I, Q, Z (nem toda combinação é emitida de fato). Formato da Irlanda do Norte ainda pendente.
+1222|520 × 110. Só Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (com a mesma aparência de A B E Z H I K M N O P T Y X).
+1223|520 × 110. Brasão da Croácia entre o código da cidade e os dígitos. Q, W, X, Y não são usados.
+1224|Traseira 520 × 110, dianteira 360 × 110. A faixa direita (ano/província) é opcional. Letras sem I, O, Q, U.
+1225|Caracteres brancos sobre preto, raio dos cantos 1 cm, pequeno brasão nacional (dividido em dourado/vermelho, contorno preto) entre FL e o número. Fonte como na Suíça: D-DIN como aproximação. Até 5 dígitos.
+1226|520 × 110, linha de borda com raio de canto 12. Faixa vermelha: código regional e as duas letras finais em cirílico. Letras sem Q, W, X, Y.
+1227|A fonte do kenteken não é livre: D-DIN Bold como aproximação. Divisão das linhas na placa de 340 × 210 sem comprovação (suposição: grupos 1–2 em cima, grupo 3 embaixo).
+1228|520 × 110. Códigos de condado com duas letras: 5 dígitos, 4 dígitos + letra ou 3 dígitos + 2 letras; com três letras: letra + 3 dígitos ou 2 dígitos + 2 letras. Sem Q; B, D, I, O, Z não aparecem na série.
+1229|520 × 110 (infobox; no texto 520,5 × 112,9). Entre o código da localidade e os dígitos, a cruz sérvia em um escudo e, abaixo dela, o código da localidade em cirílico. Desde 2017, sem Ć Č Š Ž Đ W Y na série.
+1230|520 × 110, faixa azul TR sem as estrelas da UE. Fonte não especificada: D-DIN Bold como aproximação. Letras sem Ç Ğ İ Ö Ş Ü Q W X; no máximo 6 caracteres depois do código da província.
+1231|520 × 110, branco refletivo, borda preta de 4 mm, caracteres pretos. Código regional, brasão, três dígitos (a partir de 101), hífen, duas letras de A–Q.
+1232|Rivais
+1233|Ganhe reputação em corridas normais e cumpra a tarefa do próximo rival: aí ele desafia você. Na disputa, você corre com um carro emprestado, original de fábrica.
+1234|Nº {place}
+1235|“{text}”
+1236|Carro emprestado
+1237|VENCIDO
+1238|Sua reputação
+1239|próximo rival: {n}
+1240|{count, plural, one {{n} moeda} many {{n} de moedas} other {{n} moedas}}
+1241|{n} XP do passe
+1242|{n} de reputação
+1243|Título “{title}”
+1244|Pintura + adesivo
+1245|Revanche
+1246|Revanche · recompensa pronta
+1247|Desafiar
+1248|Distância
+1249|Ainda bloqueado. Cumpra os dois:
+1250|Reputação {n} / {goal}
+1251|Comece a correr: o rival aparece na sua próxima corrida.
+1252|Desafio · Rival nº {place}
+1253|Revanche · Rival nº {place}
+1254|Corrida vencida · Rival nº {place}
+1255|Corrida perdida · Rival nº {place}
+1256|Batida – corrida perdida · Rival nº {place}
+1257|Parada policial – corrida perdida · Rival nº {place}
+1258|VS
+1259|Seu carro emprestado: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} cv · 0–100 em {time} s · {speed} km/h · original, sem tuning
+1261|Distância: <b>{distance}</b>
+1262|Distância: <b>{distance}</b> · um pouco mais difícil que na 1ª vez
+1263|Vamos lá
+1264|Carregando carro…
+1265|Revanche vencida. A recompensa desta semana você já tem.
+1266|Pintura “{paint}” para o seu {car}
+1267|Novidades: Título “{title}” · {paints} · Adesivo “{sticker}”
+1268|Novidades: Título “{title}” · {paints} · Adesivo “{sticker}” · <b>{special}</b> na sua garagem
+1269|Próximo rival · Nº {place}
+1270|{ruf} de reputação + {task}
+1271|Você venceu os 10 rivais. Agora você é o número 1.
+1272|Por só {n} s!
+1273|De novo
+1274|Reputação: +{n} (total {total})
+1275|Rival {name}: {task}
+1276|Um rival espera por você. Comece a correr!
+1277|{name}: batida!
+1278|A polícia está atrás de vocês dois!
+1279|Fase 1: trânsito pesado
+1280|Fase 2: polícia
+1281|Fase 3: temporal
+1282|RIVAL À VISTA
+1283|VITÓRIA
+1284|{n} / {goal, plural, one {# corrida concluída no modo Clássico} many {# de corridas concluídas no modo Clássico} other {# corridas concluídas no modo Clássico}}
+1285|{goal, plural, one {# corrida concluída no modo Clássico} many {# de corridas concluídas no modo Clássico} other {# corridas concluídas no modo Clássico}}
+1286|{n} / {goal} km no acostamento
+1287|{goal} km no acostamento
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Desviou do apressadinho
+1291|{goal}× Desviou do apressadinho
+1292|{n} / {goal} × Vácuo
+1293|{goal}× Vácuo
+1294|{n} / {goal} × Troca dupla de faixa
+1295|{goal}× Troca dupla de faixa
+1296|{n} / {goal} × Despistou a polícia
+1297|{goal}× Despistou a polícia
+1298|{n} / {goal} × Por um triz
+1299|{goal}× Por um triz
+1300|{n} / {goal} × Retomou o controle

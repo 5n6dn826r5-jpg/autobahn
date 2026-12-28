@@ -1,0 +1,260 @@
+2348|Premium får du i øjeblikket med en gavekode.
+2349|Plads {place}: {name}, {value}
+2350|Emblemer i profilen
+2351|Ingen emblemer endnu. Du låser op for præstationer, når du kører.
+2352|Du får titler i Battle Pass, ved at besejre rivaler, fra mestringsniveau 5 og på præstationstrin V.
+2353|Uden titel
+2354|Valgt bil
+2355|Mestring niveau {level}
+2356|Distance
+2357|Stribe
+2358|Efter tidligere regler
+2359|Pointsystemet er lavet om. Du beholder disse rekorder, og nye ture tæller for sig.
+2360|til {date}
+2361|fra {date}
+2362|Tidsløb {track}
+2363|Nummerplade
+2364|Næste ændring af nummerpladen: <b>{price}</b>. Det er gratis at prøve sig frem, få en tilfældig plade og skifte pladeformat.
+2365|Hver nummerplade findes kun én gang: Optagne plader er spærret.
+2366|Garage
+2367|Kommer snart
+2368|Filtrer biler
+2369|{tab}, {count, plural, one {# bil} other {# biler}}
+2370|Forrige bil
+2371|Næste bil
+2372|Tun denne bil
+2373|Markér som drømmebil
+2374|Drømmebil
+2375|{km} km igen
+2376|mangler {price}
+2377|Markér som favorit
+2378|Fjern favorit
+2379|Visning
+2380|Tilbage til oversigten
+2381|Købt og valgt.
+2382|Se dine biler
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mestring · niveau {level}
+2386|Højeste niveau
+2387|Næste belønning: <em>{reward}</em>
+2388|{n} s til 100
+2389|Særlig opgave: {task}
+2390|{progress} · opgave klaret
+2391|{progress} · opgave klaret – gemt
+2392|{progress} · derefter gratis
+2393|Kun i Battle Pass · trin {level} (Premium)
+2394|Kun i Battle Pass · trin {level} (gratis)
+2395|Kan ikke købes i butikken – lås op i passet.
+2396|Fra {km} km · {price}
+2397|Med det samme · {price}
+2398|Kørt: {done} / {goal} km · {left} km igen
+2399|Kørt: {done} / {goal} km · distance nået
+2400|Du mangler {price}
+2401|Kør
+2402|Køb · {price}
+2403|Battle Pass · trin {level}
+2404|Låst · {km} km igen
+2405|Låst · mangler {price}
+2406|Prøvetur · video
+2407|{count, plural, one {én tur · #× tilbage i dag} other {én tur · #× tilbage i dag}}
+2408|Brugt op for i dag
+2409|Video afspilles …
+2410|Bekræft køb
+2411|Tuning
+2412|Udseende
+2413|ikke valgt
+2414|Monteret
+2415|Købt
+2416|Standard: Bedre acceleration og højere topfart får du fra trin I.
+2417|Standard: Sænkning, mindre krængning og mere ro ved vognbaneskift får du fra trin I.
+2418|Standard: Mere direkte styring, bedre greb og hurtigere vognbaneskift får du fra trin I.
+2419|Standard: Længere og kraftigere boost får du fra trin I.
+2420|Højeste trin nået. Du beholder alle købte trin og kan altid skifte mellem dem.
+2421|Trin {level} monteret
+2422|Standard monteret
+2423|Montér trin {level}
+2424|Montér standard
+2425|Køb trin {level} først
+2426|Køb trin {level} · {price}
+2427|{area} trin {level}
+2428|Tilbage til motor, affjedring, håndtering, nitro
+2429|Boost
+2430|Stickers
+2431|Bodykit
+2432|Ekstra
+2433|Horn
+2434|Røg
+2435|Udstødning
+2436|Pass-trin {level}
+2437|Battle Pass
+2438|Prøvevisning
+2439|I brug
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Vælg
+2443|Udstødningslyd
+2444|Original lyd
+2445|Sport
+2446|Dybere under gas
+2447|Race
+2448|Direkte og rå
+2449|fra motor trin {level}
+2450|Lyt
+2451|Effekt
+2452|Flammer, når nitro tænder og slutter · Knald, når nitro slutter, og i Race, når du slipper gassen
+2453|Burnout ved start
+2454|Farvet røg ved dobbelte vognbaneskift, slalom og kontroltab
+2455|Tryk for at lytte · brug hornknappen, mens du kører
+2456|Din personlige nummerplade
+2457|Din personlige nummerplade – gælder for alle dine biler
+2458|Skift nummerplade
+2459|Hurtigvalg
+2460|Overflade: {part}
+2461|Indlæser dele …
+2462|Der er ikke forbindelse til delene lige nu. De dukker op, så snart du er online igen.
+2463|Der er ingen bodykit-dele til denne bil.
+2464|Fås ikke til denne model: {parts}.
+2465|Ét køb låser op for alle varianter og overflader af delen. Kun udseende: Køreegenskaber og kollisionsområde er de samme.
+2466|For få mønter · {price}
+2467|Anvend · {price}
+2468|Indlæser showroom …
+2469|Tilbage til ranglisten
+2470|Vælg bil
+2471|Bloker
+2472|Ophæv blokering
+2473|Anmeld
+2474|Du skal have internetforbindelse for at se andre kørerprofiler.
+2475|Ingen offentlig kørerprofil fundet.
+2476|Denne kørerprofil er privat.
+2477|Dette showroom er ikke offentligt.
+2478|Du har ikke udstillet nogen bil endnu. Vælg en af dine biler.
+2479|Denne spiller har ikke udstillet nogen bil endnu.
+2480|Denne bil findes ikke i din nuværende version af spillet endnu.
+2481|Bilen kunne ikke indlæses.
+2482|Plads {rank}
+2483|Likes til alle biler
+2484|Synes godt om
+2485|Du kan ikke like dine egne biler
+2486|Opret først en kørerprofil for at give likes.
+2487|Dit like kunne ikke gemmes. Prøv igen.
+2488|Bilens data
+2489|Motoreffekt
+2490|→ {value}
+2491|Kørt med denne bil
+2492|Trin {level}
+2493|Kørerstatistik
+2494|Topfart
+2495|Kørte kilometer
+2496|Biler
+2497|Mest kørt
+2498|Klarede missioner
+2499|Modtagne likes
+2500|Lys: dag/nat med forlygter
+2501|Start motoren
+2502|Horn
+2503|Boost
+2504|Nulstil kamera
+2505|Vælg rute
+2506|Rute
+2507|Præstationer
+2508|af {total} præstationer
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Trin {stage}: {goal}
+2512|Alle trin nået · titel låst op
+2513|Belønning pr. trin: emblem {stages} · på trin V også titlen ”{title}”
+2514|{region} / {distance}
+2515|Starttid
+2516|Fire mellemporte giver {bonus} s hver
+2517|Ruteforløb: porte ved 1 til 4 km, mål ved 5 km
+2518|Startopstilling
+2519|Samme bil til alle · standard
+2520|Din bedste tid
+2521|Uden nitro, redning og ekstra
+2522|Skift rute
+2523|Modstander
+2524|Modstander i tidsløb
+2525|Uden spøgelse
+2526|Alene mod uret
+2527|Kører med som spøgelse
+2528|Indlæser ture, som venner har delt …
+2529|Vælg et navn i din kørerprofil, så dine venner kan sende dig ture som spøgelser.
+2530|Ingen venner har delt en tur på denne rute endnu.
+2531|Delte ture er ikke sat op på serveren endnu.
+2532|Ingen forbindelse til delte ture lige nu. Du kan køre alligevel.
+2533|Delt tur
+2534|Send bedste tid til venner
+2535|Du vælger, hvem der må se den
+2536|Indlæser lånebil …
+2537|Indlæser lånebil og spøgelse …
+2538|Rangliste
+2539|Uge
+2540|I alt
+2541|Venner
+2542|Tidsløb
+2543|Showroom
+2544|Mine
+2545|Denne uge
+2546|Ingen har fået likes i denne uge endnu.
+2547|Ingen udstillede biler endnu.
+2548|Ingen forbindelse til showroomlisten lige nu (offline?)
+2549|Klassisk · point
+2550|Mod trafikken · point
+2551|Ingen venner med rekord endnu. Tilføj venner via menuen.
+2552|I alt · tid
+2553|Venner · tid
+2554|Ingen har sat en tid på denne rute endnu.
+2555|Vis min placering
+2556|Søg kører: #12345678 eller navn
+2557|Søg efter kører
+2558|Søg
+2559|Søger …
+2560|Du skal have internetforbindelse for at søge efter andre kørerprofiler.
+2561|Din plads {rank}
+2562|efter {count}
+2563|Ingen tællende tur i denne uge endnu
+2564|Ingen tællende tur endnu
+2565|Vælg et navn i din kørerprofil, så ser du dine venner og tidsløb her.
+2566|Vælg et navn for at være med
+2567|Ingen ture endnu
+2568|Efter tidligere regler · til {date}
+2569|Ingen har kørt i denne uge endnu – bliv den første!
+2570|Ingen resultater endnu – bliv den første!
+2571|Denne liste er ikke sat op på serveren endnu.
+2572|Ingen forbindelse til listen lige nu (offline?)
+2573|Ingen forbindelse til ranglisten lige nu (offline?)
+2574|kører {car}
+2575|Ingen forbindelse til profilen lige nu.
+2576|Mit showroom
+2577|Vælg og se en bil
+2578|Kørerprofil
+2579|siden {date}
+2580|fra nu af
+2581|Nummerpladeramme
+2582|Uden ramme
+2583|{count} af {total}
+2584|1v1 og sammenligning
+2585|Kopiér kører-ID #{id}
+2586|Kører-ID kopieret
+2587|Kører-ID: {id}
+2588|Personlige rekorder
+2589|Titel
+2590|– op til tre
+2591|Banner og ramme
+2592|Tryk på et banner eller en ramme.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} valgt – ses også på ranglisten, i vennelisten og i 1v1.
+2596|Events
+2597|Kørestatistik
+2598|– andre kørere kan se ture, kilometer og rekorder
+2599|– din profil er ikke offentlig
+2600|Tætte overhalinger
+2601|Spilletid
+2602|Egne biler
+2603|Valgt
+2604|– kun for dig
+2605|Tjent i alt
+2606|Brugt i alt
+2607|Vælg tilstand

@@ -1,0 +1,260 @@
+2088|Koppints jobbra lent a nitróra
+2089|Koppints jobbra lent a nitróra: {sec, plural, one {# másodpercig} other {# másodpercig}} nagyobb sebesség és dupla pontok. Itt 2 palackot kapsz ingyen – utánpótlás a boltban és a napi jutalomban van.
+2090|A kerek gomb a palackkal, egészen jobbra lent. Mellette van a duda – az csak a móka kedvéért.
+2091|Nitró beindítva!
+2092|Megcsúszás
+2093|Koppints gyorsan!
+2094|Mindjárt kitör az autód fara! Az idő lelassul – koppints, amilyen gyorsan csak tudsz, amíg a kör megtelik.
+2095|Két ujjal felváltva koppintva megy a leggyorsabban.
+2096|Túl lassú – az autó megpördül, az igazi játékban vége lenne a futamnak. Újra!
+2097|Irányítás visszaszerezve!
+2098|Traffipax és lerobbant autók
+2099|Lerobbant autót kerüld, traffipax jöhet
+2100|A leállósávon néha lerobbant autók állnak – ne hajts beléjük! A traffipax viszont pontot ér: minél gyorsabb vagy, annál többet (minimum {speed}).
+2101|Maradj a három forgalmi sávban, és magától sikerül.
+2102|Bemért a traffipax!
+2103|Lehajtók
+2104|Haladj el a lehajtó mellett
+2105|Minden lehajtó, amely mellett elhaladsz, bónuszpontot ad. ×3-as szorzótól ez már „{bonus}” – kétszer annyi pont!
+2106|Lehajtó!
+2107|Rendőrség
+2108|Tarts ki, amíg feladják
+2109|3× túl szorosan előztél, vagy túl sokáig voltál a leállósávon? Akkor jön a rendőrség. Tarts ki, amíg feladják (máskor 30 másodperc, itt csak 12), vagy hagyd, hogy a forgalomba csapódjanak. Üldözés közben a pontok duplán számítanak.
+2110|Hajts el szorosan az autók mellett – akkor a rendőröknek ki kell térniük („{bonus}”), és talán ütköznek.
+2111|Rendőrök lerázva!
+2112|Események
+2113|Válts sávot az útépítés előtt
+2114|Minél több kilométert vezetsz összesen, annál több esemény oldódik fel: alagút, mentőfolyosó, vihar… Itt egy útépítés – egy sáv le van zárva.
+2115|Figyeld a figyelmeztető táblákat, és válts időben sávot.
+2116|Útépítés teljesítve!
+2117|Ütközés
+2118|Balra, a szalagkorlátnak
+2119|Az ütközés véget vet a futamnak. Próbáld ki: hajts balra, a szalagkorlátnak!
+2120|Ütközés után látod a pontjaidat, az érméidet és a Battle Pass XP-t. Az oktatásban persze semmi sem számít.
+2121|Vége a futamnak!
+2122|Pont
+2123|XP
+2124|Oktatás teljesítve!
+2125|Készen állsz az autópályára.
+2126|A Klasszikus mellett ott van még a Szembeforgalom (a teljes forgalom szembejön veled), az Időfutam ({distance} az óra ellen) és az 1v1 barátok ellen – a logó alatt választhatsz.
+2127|Jutalmad
+2128|A jutalmat már megkaptad.
+2129|Menübemutató
+2130|Kész
+2131|Garázs
+2132|Itt választod ki az autódat, és itt vehetsz újakat.
+2133|Tuning és külső
+2134|A tuningtól gyorsabb lesz az autód (motor, nitró…). A külsőnél csak a kinézetet változtatod: fényezés, felnik, matricák, neon.
+2135|Showroom
+2136|A showroomod a nyilvános sofőrprofilod: válassz ide egyet az autóid közül. Mások látják a fényezésével, tuningjával és rendszámával együtt, a sofőradataiddal, és lájkolhatják. Hogy mi nyilvános, azt a beállításokban, a „Fiók” résznél adod meg.
+2137|Rendszám
+2138|A profilodban (balra fent) állítod be a saját rendszámodat.
+2139|Feladatok
+2140|A napi és heti feladatok extra érméket hoznak.
+2141|Battle Pass
+2142|Minden futammal XP-t gyűjtesz, és szinteket lépsz. Az ingyenes sort mindenki megkapja, a Premium további jutalmakat ad.
+2143|Ranglista és barátok
+2144|Mérd össze magad másokkal, találj barátokat, és hívd ki őket 1v1-re.
+2145|Mód
+2146|Itt választasz módot: Klasszikus, Szembeforgalom, Időfutam vagy 1v1.
+2147|Beállítások
+2148|Itt bármikor megismételheted az oktatást.
+2149|Bemutató vége
+2150|Koppints a folytatáshoz
+2151|Mód
+2152|Rekord
+2153|Legjobb idő
+2154|Rekord, {mode}: {points}
+2155|Legjobb idő időfutamban, {track}: {time}
+2156|Legjobb idő időfutamban, {track}: még nincs
+2157|Bolt megnyitása
+2158|{count, plural, one {Postaláda, # olvasatlan} other {Postaláda, # olvasatlan}}
+2159|Pálya: {track}, {region}. Pálya választása
+2160|Sofőrprofil megnyitása
+2161|Garázs
+2162|Feladatok
+2163|Pass
+2164|Ranglista
+2165|Riválisok
+2166|Postaláda
+2167|Menü
+2168|Beállítások
+2169|Klasszikus
+2170|Normál forgalom, rendőrség és események
+2171|Szembeforgalom
+2172|Mindenki szembejön veled. Meddig bírod?
+2173|Időfutam
+2174|5 km, 5 kapu: érj célba, mielőtt lejár az idő
+2175|1v1 barátok ellen
+2176|Élőben egy barát ellen, 3 kör
+2177|{count, plural, one {érme} other {érme}}
+2178|{name} (zárolva)
+2179|Profil szerkesztése
+2180|Profilkép választása
+2181|Profilkép eltávolítása
+2182|Játékosneved
+2183|{count, plural, one {#× teljesítve} other {#× teljesítve}}
+2184|{km} km-től
+2185|Elmulasztva
+2186|Elmulasztva · {done} / {goal}
+2187|Elmulasztva · {done} / {goal} km
+2188|{count, plural, one {# érmét nem kaptál meg} other {# érmét nem kaptál meg}}
+2189|Rekord
+2190|Futamok
+2191|Kilométer
+2192|Leghosszabb futam
+2193|Végsebesség
+2194|Hajszálnyi előzés
+2195|Rendőrök lerázva
+2196|Összetört rendőrautó
+2197|Tolakodó kikerülve
+2198|Nitró beindítva
+2199|Legjobb szorzó
+2200|Vezetési idő
+2201|Leghosszabb sorozat
+2202|Teljesített feladat
+2203|Autók
+2204|Kedvenc autó
+2205|Rendszámot módosítasz?
+2206|Nincs elég érméd
+2207|Eddigi rendszám
+2208|Új rendszám
+2209|Jelenlegi egyenleg
+2210|Módosítás költsége
+2211|Fennmaradó egyenleg
+2212|Következő módosítás
+2213|A rendszámcsere ára: {cost}.<br>Egyenleged: {balance}.<br>Még hiányzik: {missing}.
+2214|{count, plural, one {Módosítás # érméért} other {Módosítás # érméért}}
+2215|Ez a rendszám már valakié.
+2216|Ez a rendszám már valakié. Válassz másikat.
+2217|Az ár megváltozott. Semmit sem vontunk le. Ellenőrizd az új összeget.
+2218|„{name}” banner
+2219|„{name}” keret
+2220|Az előző szezon jutalmai
+2221|Elérted, de nem vetted át. Már jóváírtuk: {items}.
+2222|A Battle Passhoz
+2223|Battle Pass · {level}. szint, utólag jóváírva
+2224|{count}× {item}
+2225|még {d} n {h} ó
+2226|még {h} ó {m} p
+2227|még {m} perc
+2228|Showroom
+2229|Előbb hozz létre egy sofőrprofilt, hogy mások is láthassák az autódat.
+2230|Autó kiállítása
+2231|Koppints egy autóra a garázsodból. Mások a te fényezéseddel és tuningoddal látják.
+2232|Kiállítva
+2233|Megjegyeztük, de még nincs feltöltve. Ez automatikusan megtörténik, amint a szerver újra elérhető.
+2234|Jelentés: {name}
+2235|Miért jelented ezt a játékost? Minden jelentést megvizsgálunk.
+2236|Sértő név
+2237|Sértő rendszám vagy jármű
+2238|Csalás
+2239|Valami más
+2240|Nem kötelező: mi történt? (max. 300 karakter)
+2241|Játékos letiltása is
+2242|Jelentés küldése
+2243|Még nincs online profilod.
+2244|Most nem lehet jelentést küldeni. Próbáld újra később.
+2245|Köszönjük a jelentést
+2246|Megnézzük.
+2247|Megnézzük. A játékost letiltottuk nálad.
+2248|Letiltott játékosok
+2249|Játékos
+2250|Feloldás
+2251|Senkit sem tiltottál le.
+2252|A letiltott játékosokat nem látod a ranglistákon és a showroomban, és az 1v1 meghívóik sem jelennek meg.
+2253|Kész
+2254|Kód beváltása
+2255|Írd be az ajándékkódodat, hogy exkluzív jutalmakat kapj.
+2256|Ajándékkód
+2257|Beillesztés
+2258|Beillesztés a vágólapról
+2259|A beillesztés nem engedélyezett – nyomd meg hosszan, és válaszd a „Beillesztés” lehetőséget.
+2260|Beváltás
+2261|Ellenőrzés…
+2262|Fiók
+2263|Vendég – nincs biztonsági mentés
+2264|Offline – később mentjük
+2265|Bejelentkezve · mentésre vár
+2266|Bejelentkezve · mentve
+2267|{date} {time}
+2268|még soha
+2269|Utolsó mentés: <b>{at}</b>
+2270|Utolsó mentés: <b>{at}</b> · új haladás vár mentésre
+2271|Highway Overdose-fiók
+2272|nincs e-mail
+2273|A fiókod
+2274|Bejelentkezve: {provider}
+2275|Kijelentkezés
+2276|Mentés most
+2277|Mentés…
+2278|Mentve.
+2279|Nincs kapcsolat. Automatikusan mentünk, amint online vagy.
+2280|A mentés nem sikerült.
+2281|Kijelentkeztél. A játékállásod ezen az eszközön marad.
+2282|Fiók törlése
+2283|Elfelejtett jelszó
+2284|Fiók létrehozása
+2285|Bejelentkezés
+2286|Írd be az e-mail-címedet. Kapsz egy linket, amellyel új jelszót állíthatsz be.
+2287|Fiókkal biztonsági mentés készül a játékállásodról. Új telefonra is átviheted, és semmit sem veszítesz, ha törlöd az appot.
+2288|Vendégként a játék csak ezen az eszközön ment. Ha törlöd az appot, a haladásod elvész.
+2289|Belépés: {provider}
+2290|vagy Highway Overdose-fiókkal
+2291|E-mail
+2292|Jelszó
+2293|Jelszó (min. 8 karakter)
+2294|Jelszó újra
+2295|Link küldése
+2296|E-mail újraküldése
+2297|Újraküldés {seconds} mp múlva
+2298|Vissza a bejelentkezéshez
+2299|Van már fiókod? Bejelentkezés
+2300|Új fiók létrehozása
+2301|Elfelejtett jelszó?
+2302|Adj meg egy érvényes e-mail-címet.
+2303|A jelszó legalább 8 karakter legyen.
+2304|Írd be a jelszót.
+2305|A két jelszó nem egyezik.
+2306|Ha van fiók ezzel a címmel: <b>{email}</b>, már úton van egy link. Nézd meg a spam mappát is.
+2307|Majdnem kész: e-mailt küldtünk erre a címre: <b>{email}</b>. Koppints a benne lévő linkre, aztán jelentkezz be itt.
+2308|Bejelentkeztél. A játékállásodat mostantól automatikusan mentjük.
+2309|E-mail megerősítve – be vagy jelentkezve.
+2310|Törlöd a fiókot?
+2311|Töröljük a bejelentkezésedet, a felhőben tárolt játékállást és az online profilodat (ranglista, barátok, showroom). Ez <b>nem vonható vissza</b>.<br><br>Az ezen az eszközön lévő játékállás vendégként megmarad.
+2312|TÖRLÉS
+2313|A megerősítéshez írd be: {word}
+2314|Megerősítés
+2315|Végleges törlés
+2316|Törlés…
+2317|A törlés nem sikerült.
+2318|A fiókodat töröltük.
+2319|Melyik játékállást tartod meg?
+2320|Ezen az eszközön és a fiókodban eltérő játékállás van. A másikat felülírjuk – előtte biztonsági mentést készítünk az eszközön.
+2321|Ez az eszköz
+2322|Fiók (felhő)
+2323|{km} km · {runs, plural, one {# futam} other {# futam}}
+2324|{cars, plural, one {# autó} other {# autó}} · {coins}
+2325|A kettő egyesítése
+2326|Autók, alkatrészek és rekordok mindkettőből. A név és az érmék a fiókból jönnek.
+2327|Új jelszó
+2328|Új jelszó (min. 8 karakter)
+2329|Ismétlés
+2330|Legalább 8 karakter.
+2331|Jelszó megváltoztatva. Be vagy jelentkezve.
+2332|Autobahn
+2333|Németország
+2334|Erdei hidak és szélkerekek
+2335|Alpesi hágó
+2336|Svájc
+2337|Hegyi tó és viaduktok
+2338|Tokyo Bay
+2339|Japán
+2340|Magasutak neonfényben
+2341|Dűnegyűrű
+2342|Emírségek
+2343|Homokhátak esti fényben
+2344|Red Canyon
+2345|USA
+2346|Homokkő és acélhidak
+2347|{item}: {detail}

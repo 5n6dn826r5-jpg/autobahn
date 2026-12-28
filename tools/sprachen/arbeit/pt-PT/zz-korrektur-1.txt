@@ -1,0 +1,21 @@
+306|No servidor há um melhor tempo diferente – faz o tempo outra vez e partilha depois.
+472|Para marcares um carro que ainda queres ter como carro de sonho, toca na estrela.
+975|Battle Pass: +{xp} XP (dos quais {bonus} por XP a dobrar)
+1239|próximo patamar: {n}
+1525|Tarefa especial · {car} desbloqueado
+1526|Tarefa especial · {car}: cumprida (carro disponível em breve)
+1556|As compras só funcionam na app instalada através da App Store ou do Google Play.
+1567|Loja de aplicações
+1581|Recebeste {coins, plural, one {# moeda} many {# de moedas} other {# moedas}} e {nitro} nitro.
+1587|Podes rodar 1× por dia – depois de um vídeo curto.
+1642|Ir à loja de aplicações
+1955|Arrasta para rodar o carro, para cima ou para baixo para mudar o ângulo de visão, e usa dois dedos para o zoom. Para colar, escolhe “{place}”.
+2016|O teu carro já está a rolar. Desliza o dedo no ecrã uma vez – a corrida começa e a barra de menus desaparece.
+2184|aos {km} km
+2233|Guardado, mas ainda não enviado. O envio é automático assim que o servidor voltar a estar acessível.
+2287|Com uma conta, o teu jogo fica guardado em segurança. Podes levá-lo para um telemóvel novo e não perdes nada se eliminares a app.
+2288|Como convidado, o jogo só é guardado neste dispositivo. Se a app for eliminada, o progresso perde-se.
+2311|Serão eliminados os teus dados de acesso, o jogo guardado na nuvem e o teu perfil online (classificação, amigos, showroom). Isto <b>não pode ser anulado</b>.<br><br>O jogo guardado neste dispositivo mantém-se, como convidado.
+2315|Eliminar definitivamente
+2396|Aos {km} km · {price}
+2452|Chamas ao ativar o nitro e quando ele acaba · Os estouros ouvem-se no fim e, com Race, também ao tirar o pé do acelerador

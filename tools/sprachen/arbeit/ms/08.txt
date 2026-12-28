@@ -1,0 +1,260 @@
+1827|Kelajuan maksimum
+1828|Rendahkan
+1829|Olengan
+1830|Kestabilan tukar lorong
+1831|Tindak balas stereng
+1832|Cengkaman
+1833|Kepantasan tukar lorong
+1834|Tempoh pecutan
+1835|Kelajuan tambahan
+1836|Kuasa pecutan
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Spoiler belakang
+1841|Difuser belakang
+1842|Bibir depan
+1843|Skirt sisi
+1844|Bonet
+1845|Widebody
+1846|Ringkas
+1847|Sport
+1848|Race
+1849|Performance
+1850|Lebar
+1851|Warna kereta
+1852|Hitam berkilat
+1853|Hitam matte
+1854|Karbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Hidupkan neon bawah
+1859|Pratonton
+1860|Siang
+1861|Malam
+1862|Mod
+1863|Statik
+1864|Bernafas
+1865|Pelangi
+1866|Gelombang
+1867|Dua warna
+1868|Kelajuan
+1869|Denyutan
+1870|Tukar warna
+1871|Bara
+1872|Kelipan polis
+1873|Biru malam
+1875|Ubah warna
+1876|Warna 1
+1877|Warna 2
+1878|Depan
+1879|Belakang
+1880|Warna neon
+1881|Keamatan
+1882|tutup
+1883|Sekali bayar {price} untuk kereta ini, kemudian semua warna dan mod percuma.
+1884|Neon bawah · kurang {price}
+1885|Beli neon bawah · {price}
+1886|Neon bawah
+1887|Kemasan
+1888|Berkilat
+1889|Pantulan jernih dan tajam
+1890|Matte
+1891|Pantulan cahaya yang luas dan lembut
+1892|Satin
+1893|Kilauan sutera yang halus
+1894|Metalik
+1895|Kilauan logam
+1896|Mutiara
+1897|Warna kedua, berubah ikut sudut pandangan
+1898|Warna mutiara
+1899|Tepu mutiara
+1900|Kekuatan
+1901|Cat kilang
+1902|Kilang · {hex}
+1903|Pilihan cat bebas dibuka untuk kereta ini – semua warna dan kemasan percuma.
+1904|Pilihan cat bebas: sekali bayar {price} untuk kereta ini, kemudian semua warna dan kemasan percuma. Cat kilang sentiasa percuma. Baki: {balance}
+1905|Cat bebas · kurang {price}
+1906|Beli cat · {price}
+1907|Pilihan cat bebas
+1908|Cat pas
+1909|Cat khas
+1910|Cat pas daripada Battle Pass – percuma untuk semua kereta anda.
+1911|Putih kutub mutiara
+1912|Hitam karbon
+1913|Karat industri
+1914|Sesumpah
+1915|Racing Red krom
+1916|Cahaya neon
+1917|Midnight Run
+1918|Perak krom
+1919|Grafit satin
+1920|Cat penguasaan
+1921|Roda warna: warna rim
+1922|Rim standard
+1923|Warna rim dibuka untuk kereta ini – semua warna percuma.
+1924|Warna rim: sekali bayar {price} untuk kereta ini, kemudian semua warna percuma. Rim standard sentiasa percuma. Baki: {balance}
+1925|Warna rim · kurang {price}
+1926|Beli warna rim · {price}
+1927|Warna rim
+1928|Warna boost
+1929|Asal
+1930|Roda warna: warna boost
+1931|Warna boost dibuka untuk kereta ini – semua warna percuma. Penampilan sahaja, kekuatan boost tetap sama.
+1932|Warna boost: sekali bayar {price} untuk kereta ini, kemudian semua warna percuma. Warna asal sentiasa percuma. Penampilan sahaja, tiada kuasa tambahan. Baki: {balance}
+1933|Warna boost · kurang {price}
+1934|Beli warna boost · {price}
+1935|Warna boost
+1936|Nombor
+1937|Jalur
+1938|Bentuk
+1939|Api
+1940|Penaja
+1941|Tag
+1942|Pesaing
+1943|Mod
+1944|Pusing
+1945|Letak
+1946|Buat asal
+1947|Buat semula
+1948|{index} / {total}
+1949|+ Pelekat baharu
+1950|Putaran
+1951|Saiz
+1952|Gandakan pelekat
+1953|Bawa ke depan
+1954|Hantar ke belakang
+1955|Seret untuk memusing kereta, seret ke atas/bawah untuk mengubah sudut pandangan, guna dua jari untuk zum. Untuk menampal, pilih “{place}”.
+1956|Ketik kawasan bercat untuk menampal “{name}”.
+1957|Seret pelekat untuk mengalihkannya atau ketik tempat lain. Ketik pelekat untuk memilihnya.
+1958|Pilih pelekat di atas atau ketik pelekat yang sudah ditampal.
+1959|{count, plural, other {Maksimum # pelekat setiap kereta.}}
+1960|Pelekat tidak boleh ditampal di sini: cermin, lampu, tayar dan nombor plat dilindungi.
+1961|No. {n}
+1962|Jalur berkembar
+1963|Jalur berkembar hitam
+1964|Jalur sisi
+1965|Tiga jalur
+1966|Garisan laju
+1967|Chevron
+1968|Bendera berkotak
+1969|Sarang lebah
+1970|Sasaran
+1971|Garis serong
+1972|Api hot rod
+1973|Api biru
+1974|Api tribal
+1975|Keluli & Api
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|TEMPAT {place}
+1979|Klasik
+1980|Lengkung
+1981|Neon
+1982|MINYAK ENJIN UNTUK LITAR
+1983|CENGKAMAN DI SETIAP LITAR
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Selamat datang ke Highway Overdose
+1988|Nak kelas memandu ringkas? Dalam beberapa minit anda akan tahu semua aksi, nitro, polis dan acara – dan ada ganjaran di penghujungnya.
+1989|Ganjaran: {coins, plural, other {# syiling}} + {nitro} nitro
+1990|Mula tutorial
+1991|Saya pernah bermain
+1992|Sambung tutorial?
+1993|Kali terakhir anda sampai di pelajaran {n}. Mahu sambung dari situ?
+1994|Sambung
+1995|Pelajaran {i} / {n}
+1996|Langkau
+1997|Langkau pelajaran
+1998|Langkau ▸▸
+1999|Petua: {text}
+2000|Langkau tutorial?
+2001|Anda boleh mengulanginya kemudian dalam tetapan. Ganjaran hanya diberi untuk tutorial yang lengkap.
+2002|Ya, langkau
+2003|Terus berlatih
+2004|Kemalangan – tiada masalah, dalam tutorial anda mula semula sahaja.
+2005|Sikit lagi – cuba lagi!
+2006|Mula memandu
+2007|Mata
+2008|Aksi
+2009|Nitro
+2010|Tergelincir
+2011|Di jalan
+2012|Polis
+2013|Acara
+2014|Tamat perjalanan
+2015|Mula memandu
+2016|Kereta anda sudah bergerak. Leret sekali pada skrin – pemanduan bermula dan bar menu hilang.
+2017|Jom mula!
+2018|Stereng
+2019|Kiri habis, kemudian kanan habis
+2020|Kereta anda mengikut jari anda. Seret hingga ke kiri sekali, kemudian ke kanan sekali.
+2021|Biarkan sahaja jari pada skrin dan gerakkan ke sisi – tidak perlu meleret.
+2022|Kawalan kemas!
+2023|Lorong kecemasan
+2024|Masuk lorong kecemasan dan kembali
+2025|Lorong kecemasan ada di kanan – masuk sekejap, kemudian keluar semula. Jika lebih daripada 3 saat, polis akan datang. Sentuh penghadang jalan = kemalangan.
+2026|Seret ke kanan sekali, tunggu sekejap, kemudian kembali ke lorong.
+2027|Masuk sekejap, keluar balik!
+2028|Mata & pengganda
+2029|Setiap aksi memberi mata. Buat beberapa aksi dalam masa 4 saat dan pengganda naik hingga ×5 (ketika itu anda dapat “{combo}”). Setiap meter yang dipandu turut dikira.
+2030|Faham!
+2031|Nyaris
+2032|Nyaris – bawah 90 cm
+2033|Potong kereta di depan anda dengan jarak kurang daripada 90 cm.
+2034|Kekal di lorong sebelah, tetapi seret rapat ke garisan di sisi kereta itu.
+2035|Nyaris!
+2036|Sipi-sipi
+2037|Sipi-sipi – bawah 25 cm
+2038|Sekarang lebih rapat: bawah 25 cm – cat hampir bertemu cat.
+2039|Seret betul-betul ke sebelah kereta itu semasa memotongnya. Beranikan diri!
+2040|Sipi-sipi!
+2041|Celah dua kereta
+2042|Tepat di celah dua kereta
+2043|Dua kereta bersebelahan – pandu di tengah-tengah antara kedua-duanya.
+2044|Kekal di lorong tengah.
+2045|Celah dua kereta!
+2046|Tukar dua lorong
+2047|Dua lorong dalam satu gerakan
+2048|Lintasi dua lorong dalam satu gerakan – dari kiri sekali ke kanan sekali atau sebaliknya.
+2049|Satu seretan jari yang pantas dan panjang, tanpa berhenti.
+2050|Tukar dua lorong!
+2051|Slalom
+2052|Kiri – kanan – kiri, pantas
+2053|Kiri, kanan, kiri: tukar lorong tiga kali berturut-turut dengan pantas.
+2054|Seretan pendek dan pantas ke kiri dan kanan – semuanya dalam {sec, plural, other {# saat}}.
+2055|Slalom!
+2056|Potong di kanan
+2057|Nyaris di sebelah kanan
+2058|Potong kereta itu rapat-rapat di sebelah kanannya.
+2059|Kekal di sebelah kanan kereta dan seret rapat ke garisan.
+2060|Potong di kanan!
+2061|Cucuk angin
+2062|Rapat di belakang lori, lalu keluar
+2063|Pandu rapat di belakang lori (bawah {gap}), kemudian keluar ke tepi.
+2064|Rapat betul-betul, kemudian keluar ke tepi – sebelum anda melanggar lori.
+2065|Cucuk angin!
+2066|Konvoi
+2067|5 kereta dalam 3 saat
+2068|Potong lima kereta dalam 3 saat. Konvoi di depan anda memang sesuai – kekal sahaja di lorong sebelah.
+2069|Jangan masuk ke dalam konvoi, meluncur sahaja di lorong sebelah.
+2070|Konvoi!
+2071|Lumba lori
+2072|Potong dua lori (kiri kosong)
+2073|Sebuah lori memotong lori lain dan menghalang dua lorong. Pecut melepasi kedua-duanya.
+2074|Lorong yang kosong ialah lorong paling kiri.
+2075|Lumba lori dipotong!
+2076|Pengekor rapat
+2077|Elak pengekor dan potong
+2078|Sebentar lagi seseorang akan masuk ke lorong anda tanpa peduli. Elak dan potong dia.
+2079|Perhatikan lampu isyarat – kemudian terus elak ke lorong asalnya.
+2080|Pengekor dielak!
+2081|Saat terakhir
+2082|Elak hanya pada “{now}”
+2083|Pandu ke arah kereta yang perlahan dan tukar lorong hanya pada saat paling akhir.
+2084|Tunggu “{now}” – permainan jadi perlahan seketika untuk itu.
+2085|Sekarang!
+2086|Saat terakhir!
+2087|Nitro

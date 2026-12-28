@@ -1,0 +1,260 @@
+2088|Ketuk Nitro di kanan bawah
+2089|Ketuk Nitro di kanan bawah: kecepatan ekstra selama {sec, plural, other {# detik}} dan poin ganda. Di sini kamu dapat 2 tabung gratis – stok berikutnya ada di toko dan hadiah harian.
+2090|Tombol bulat bergambar tabung, paling kanan bawah. Di sebelahnya ada klakson – itu cuma buat seru-seruan.
+2091|Nitro menyala!
+2092|Selip
+2093|Ketuk cepat!
+2094|Sebentar lagi bagian belakang mobilmu selip! Waktu melambat – ketuk secepat mungkin sampai lingkarannya penuh.
+2095|Paling cepat kalau kamu mengetuk bergantian dengan dua jari.
+2096|Terlalu lambat – mobilnya berputar, di game sungguhan perjalananmu berakhir. Coba lagi!
+2097|Kendali pulih!
+2098|Kamera tilang & mobil mogok
+2099|Hindari mobil mogok, pancing kamera
+2100|Di bahu jalan kadang ada mobil mogok – jangan ditabrak! Kamera tilang justru memberi poin: makin cepat, makin banyak (mulai {speed}).
+2101|Tetap di ketiga jalur utama, nanti berhasil sendiri.
+2102|Kena kamera tilang!
+2103|Pintu keluar
+2104|Lewati pintu keluar
+2105|Setiap pintu keluar yang kamu lewati memberi poin bonus. Mulai multiplier ×3 jadi “{bonus}” – dua kali lipat!
+2106|Pintu keluar!
+2107|Polisi
+2108|Bertahan sampai mereka menyerah
+2109|3× menyalip terlalu rapat atau terlalu lama di bahu jalan? Polisi datang. Bertahanlah sampai mereka menyerah (biasanya 30 detik, di sini hanya 12), atau bikin mereka menabrak lalu lintas. Selama pengejaran, poin dihitung ganda.
+2110|Lewat rapat di dekat mobil lain – polisi jadi harus menghindar (“{bonus}”) dan mungkin crash.
+2111|Lolos dari polisi!
+2112|Event
+2113|Pindah jalur sebelum perbaikan jalan
+2114|Makin banyak total kilometer yang kamu tempuh, makin banyak event terbuka: terowongan, jalur ambulans, badai … Di sini ada perbaikan jalan – satu jalur ditutup.
+2115|Perhatikan rambu peringatan dan pindah jalur tepat waktu.
+2116|Perbaikan jalan lolos!
+2117|Crash
+2118|Ke pagar pembatas kiri
+2119|Crash mengakhiri perjalanan. Coba saja: tabrak pagar pembatas di kiri!
+2120|Setelah crash kamu melihat poin, koin, dan XP untuk Battle Pass. Di tutorial tentu tidak ada yang dihitung.
+2121|Perjalanan selesai!
+2122|Poin
+2123|XP
+2124|Tutorial selesai!
+2125|Kamu siap turun ke jalan tol.
+2126|Selain Klasik, ada juga Lawan arah (semua kendaraan datang dari depan), Adu waktu ({distance} melawan waktu), dan 1v1 lawan teman – bisa dipilih di bawah logo.
+2127|Hadiahmu
+2128|Hadiahnya sudah kamu terima.
+2129|Mulai tur menu
+2130|Selesai
+2131|Garasi
+2132|Di sini kamu memilih mobil dan membeli yang baru.
+2133|Tuning & tampilan
+2134|Tuning bikin mobilmu lebih cepat (mesin, nitro …). Di Tampilan kamu hanya mengubah penampilannya: cat, velg, stiker, lampu kolong.
+2135|Showroom
+2136|Showroom adalah profil driver publikmu: pilih salah satu mobilmu di sini. Orang lain melihatnya lengkap dengan cat, tuning, dan pelat nomor, juga data driver kamu, dan bisa memberi like. Apa yang publik kamu atur di pengaturan pada “Akun”.
+2137|Pelat nomor
+2138|Atur pelat nomormu sendiri di profil (kiri atas).
+2139|Tugas
+2140|Tugas harian dan mingguan memberi koin tambahan.
+2141|Battle Pass
+2142|Setiap perjalanan memberi XP dan menaikkan tier kamu. Jalur Gratis untuk semua orang, Premium punya hadiah tambahan.
+2143|Peringkat & teman
+2144|Bandingkan dirimu dengan yang lain, cari teman, dan tantang mereka 1v1.
+2145|Mode
+2146|Pilih mode di sini: Klasik, Lawan arah, Adu waktu, atau 1v1.
+2147|Pengaturan
+2148|Di sini kamu bisa mengulang tutorial kapan saja.
+2149|Akhiri tur
+2150|Ketuk untuk lanjut
+2151|Mode
+2152|Rekor
+2153|Waktu top
+2154|Rekor {mode}: {points}
+2155|Waktu terbaik Adu waktu {track}: {time}
+2156|Waktu terbaik Adu waktu {track}: belum ada
+2157|Buka toko
+2158|{count, plural, other {Kotak masuk, # belum dibaca}}
+2159|Rute: {track}, {region}. Pilih rute
+2160|Buka profil driver
+2161|Garasi
+2162|Tugas
+2163|Pass
+2164|Peringkat
+2165|Rival
+2166|Kotak masuk
+2167|Menu
+2168|Pengaturan
+2169|Klasik
+2170|Lalu lintas normal, polisi, dan event
+2171|Lawan arah
+2172|Semua melaju ke arahmu. Berapa lama kamu bertahan?
+2173|Adu waktu
+2174|5 km, 5 gate: capai finis sebelum waktu habis
+2175|1v1 lawan teman
+2176|Live lawan teman, 3 ronde
+2177|{count, plural, other {koin}}
+2178|{name} (terkunci)
+2179|Edit profil
+2180|Pilih foto profil
+2181|Hapus foto profil
+2182|Nama pemainmu
+2183|{count, plural, other {#× berhasil}}
+2184|mulai {km} km
+2185|Terlewat
+2186|Terlewat · {done} / {goal}
+2187|Terlewat · {done} / {goal} km
+2188|{count, plural, other {# koin tidak diterima}}
+2189|Rekor
+2190|Perjalanan
+2191|Kilometer
+2192|Terjauh
+2193|Top speed
+2194|Setipis rambut
+2195|Lolos dari polisi
+2196|Polisi crash
+2197|Tukang mepet dihindari
+2198|Nitro dinyalakan
+2199|Multiplier terbaik
+2200|Waktu jalan
+2201|Streak terpanjang
+2202|Tugas selesai
+2203|Mobil
+2204|Mobil favorit
+2205|Ganti pelat nomor?
+2206|Koin kurang
+2207|Pelat nomor saat ini
+2208|Pelat nomor baru
+2209|Saldo saat ini
+2210|Biaya perubahan
+2211|Sisa saldo
+2212|Perubahan berikutnya
+2213|Untuk mengganti pelat nomor ini kamu butuh {cost}.<br>Saldomu {balance}.<br>Masih kurang {missing}.
+2214|{count, plural, other {Ganti seharga # koin}}
+2215|Pelat nomor ini sudah dipakai orang lain.
+2216|Pelat nomor ini sudah dipakai orang lain. Pilih yang lain.
+2217|Harganya berubah. Tidak ada yang dipotong. Periksa jumlah yang baru.
+2218|Banner “{name}”
+2219|Bingkai “{name}”
+2220|Hadiah dari season lalu
+2221|Tercapai, tapi belum diklaim. Sudah ditambahkan: {items}.
+2222|Ke Battle Pass
+2223|Battle Pass · Tier {level}, diberikan menyusul
+2224|{count}× {item}
+2225|sisa {d} hr {h} jam
+2226|sisa {h} jam {m} mnt
+2227|sisa {m} mnt
+2228|Showroom
+2229|Buat dulu profil driver supaya orang lain bisa melihat mobilmu.
+2230|Pajang mobil
+2231|Ketuk mobil dari garasimu. Orang lain melihatnya dengan cat dan tuning kamu.
+2232|Dipajang
+2233|Tersimpan, tapi belum diunggah. Ini terjadi otomatis begitu server bisa dijangkau lagi.
+2234|Laporkan {name}
+2235|Kenapa kamu melaporkan pemain ini? Kami memeriksa setiap laporan.
+2236|Nama tidak pantas
+2237|Pelat nomor atau kendaraan tidak pantas
+2238|Penipuan atau cheat
+2239|Lainnya
+2240|Opsional: apa tepatnya? (maks. 300 karakter)
+2241|Blokir pemain ini juga
+2242|Kirim laporan
+2243|Kamu belum punya profil online.
+2244|Sedang tidak bisa melapor. Coba lagi nanti.
+2245|Terima kasih atas laporanmu
+2246|Kami akan memeriksanya.
+2247|Kami akan memeriksanya. Pemain ini sudah diblokir untukmu.
+2248|Pemain diblokir
+2249|Pemain
+2250|Buka blokir
+2251|Kamu tidak memblokir siapa pun.
+2252|Pemain yang diblokir tidak terlihat di papan peringkat dan Showroom, dan undangan 1v1 mereka tidak ditampilkan.
+2253|Selesai
+2254|Tukarkan kode
+2255|Masukkan kode hadiahmu untuk mendapat hadiah eksklusif.
+2256|Kode hadiah
+2257|Tempel
+2258|Tempel dari papan klip
+2259|Tempel tidak diizinkan – tekan lama lalu pilih “Tempel”.
+2260|Tukarkan
+2261|Memeriksa …
+2262|Akun
+2263|Tamu – tidak dicadangkan
+2264|Offline – akan dicadangkan nanti
+2265|Sudah masuk · cadangan tertunda
+2266|Sudah masuk · dicadangkan
+2267|{date} {time}
+2268|belum pernah
+2269|Cadangan terakhir: <b>{at}</b>
+2270|Cadangan terakhir: <b>{at}</b> · progres baru menunggu
+2271|Akun Highway Overdose
+2272|tanpa email
+2273|Akun kamu
+2274|Masuk dengan {provider}
+2275|Keluar
+2276|Cadangkan kini
+2277|Mencadangkan …
+2278|Sudah dicadangkan.
+2279|Tidak ada koneksi. Pencadangan berjalan otomatis begitu kamu online.
+2280|Gagal mencadangkan.
+2281|Kamu sudah keluar. Data game kamu tetap ada di perangkat ini.
+2282|Hapus akun
+2283|Lupa kata sandi
+2284|Buat akun
+2285|Masuk
+2286|Masukkan emailmu. Kamu akan mendapat tautan untuk membuat kata sandi baru.
+2287|Dengan akun, data game kamu dicadangkan. Kamu bisa membawanya ke HP baru dan tidak kehilangan apa pun kalau aplikasinya dihapus.
+2288|Sebagai tamu, data hanya disimpan di perangkat ini. Kalau aplikasinya dihapus, progresmu hilang.
+2289|Masuk dengan {provider}
+2290|atau dengan akun Highway Overdose
+2291|Email
+2292|Kata sandi
+2293|Kata sandi (min. 8 karakter)
+2294|Ulangi kata sandi
+2295|Kirim tautan
+2296|Kirim ulang email
+2297|Kirim ulang dalam {seconds} dtk
+2298|Kembali ke halaman masuk
+2299|Sudah punya akun? Masuk
+2300|Buat akun baru
+2301|Lupa kata sandi?
+2302|Masukkan email yang valid.
+2303|Kata sandi butuh minimal 8 karakter.
+2304|Masukkan kata sandi.
+2305|Kata sandinya tidak sama.
+2306|Kalau ada akun dengan <b>{email}</b>, tautannya sedang dikirim. Cek juga folder spam.
+2307|Hampir selesai: kami sudah mengirim email ke <b>{email}</b>. Ketuk tautan di dalamnya, lalu masuk di sini.
+2308|Kamu sudah masuk. Mulai sekarang data game kamu dicadangkan otomatis.
+2309|Email dikonfirmasi – kamu sudah masuk.
+2310|Hapus akun?
+2311|Yang dihapus: login kamu, data game di cloud, dan profil online kamu (papan peringkat, teman, Showroom). Ini <b>tidak bisa dibatalkan</b>.<br><br>Data game di perangkat ini tetap ada sebagai tamu.
+2312|HAPUS
+2313|Ketik {word} untuk konfirmasi
+2314|Konfirmasi
+2315|Hapus permanen
+2316|Menghapus …
+2317|Gagal menghapus.
+2318|Akun kamu sudah dihapus.
+2319|Data game mana yang disimpan?
+2320|Data game di perangkat ini berbeda dengan yang ada di akunmu. Yang tidak dipilih akan diganti – sebelumnya kami menyimpan cadangannya di perangkat ini.
+2321|Perangkat ini
+2322|Akun (cloud)
+2323|{km} km · {runs, plural, other {# perjalanan}}
+2324|{cars, plural, other {# mobil}} · {coins}
+2325|Gabungkan keduanya
+2326|Mobil, part, dan rekor dari keduanya. Nama dan koin diambil dari akun.
+2327|Kata sandi baru
+2328|Kata sandi baru (min. 8 karakter)
+2329|Ulangi
+2330|Minimal 8 karakter.
+2331|Kata sandi diganti. Kamu sudah masuk.
+2332|Autobahn
+2333|Jerman
+2334|Jembatan hutan dan kincir angin
+2335|Jalur Alpen
+2336|Swiss
+2337|Danau pegunungan dan viaduk
+2338|Tokyo Bay
+2339|Jepang
+2340|Jalan layang di bawah cahaya neon
+2341|Lingkar Gurun
+2342|Emirat
+2343|Punggung pasir di cahaya senja
+2344|Red Canyon
+2345|AS
+2346|Batu pasir dan jembatan baja
+2347|{item}: {detail}

@@ -2,8 +2,9 @@
 // Gäste spielen wie bisher nur mit dem Speicher auf dem Gerät. Mit Konto wird der Spielstand automatisch gesichert
 // und lässt sich auf einem neuen Handy oder nach dem Löschen der App wiederholen.
 // Sitzung liegt unter einem eigenen Schlüssel (autobahn.auth); der Spielstand-Schlüssel autobahn.save bleibt wie er ist.
-import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord, resendSignup, resendSperre, resendWait } from './authcore.js?v=20261226051401';
-import { setWriteHook, importData, istStand, gesperrt, sichereStand, vereinige, pruefeStand } from './save.js?v=20261226051401';
+import { SB_URL, KEY, AUTH_KEY, WEB_URL, SIGNUP_URL, sessionRecord, resendSignup, resendSperre, resendWait } from './authcore.js?v=20261228050039';
+import { setWriteHook, importData, istStand, gesperrt, sichereStand, vereinige, pruefeStand, behalteSprache } from './save.js?v=20261228050039';
+import { t } from './i18n.js?v=20261228050039';
 
 export { WEB_URL };
 // Anbieter, die im Supabase-Dashboard schon eingerichtet sind (die anderen Knöpfe zeigen „bald“)
@@ -26,21 +27,22 @@ export const user = () => (st ? st.user : null);
 export const syncInfo = () => (st ? { at: st.at || null, dirty: !!st.dirty, err: st.err || '' } : null);
 
 // ---------------------------------------------------------------- Auth-Anfragen
+// Antworten der Anmeldung → Schlüssel im Sprachkatalog
 const MSG = [
-  [/invalid login credentials/i, 'E-Mail oder Passwort falsch.'],
-  [/email not confirmed/i, 'Bitte zuerst den Link in der Bestätigungs-Mail antippen.'],
-  [/already registered|already exists/i, 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.'],
-  [/password should be|weak password|at least/i, 'Das Passwort ist zu schwach (mindestens 8 Zeichen, nicht zu einfach).'],
-  [/rate limit|too many/i, 'Zu viele Versuche. Bitte in ein paar Minuten nochmal.'],
-  [/invalid email|unable to validate email|email address .* invalid/i, 'Diese E-Mail-Adresse ist ungültig.'],
-  [/signups not allowed|signup is disabled/i, 'Registrieren ist gerade nicht möglich.'],
-  [/same password|different from the old/i, 'Das neue Passwort muss anders sein als das alte.'],
+  [/invalid login credentials/i, 'account.error.credentials'],
+  [/email not confirmed/i, 'account.error.unconfirmed'],
+  [/already registered|already exists/i, 'account.error.exists'],
+  [/password should be|weak password|at least/i, 'account.error.weakPassword'],
+  [/rate limit|too many/i, 'account.error.tooMany'],
+  [/invalid email|unable to validate email|email address .* invalid/i, 'account.error.invalidEmail'],
+  [/signups not allowed|signup is disabled/i, 'account.error.signupClosed'],
+  [/same password|different from the old/i, 'account.error.samePassword'],
 ];
-function nice(t, status) {
-  const m = MSG.find(([re]) => re.test(t || ''));
-  if (m) return m[1];
-  if (status === 429) return MSG[4][1];
-  return 'Das hat nicht geklappt. Bitte später nochmal versuchen.';
+function nice(roh, status) {
+  const m = MSG.find(([re]) => re.test(roh || ''));
+  if (m) return t(m[1]);
+  if (status === 429) return t(MSG[4][1]);
+  return t('account.error.failed');
 }
 async function auth(path, body, { method = 'POST', token } = {}) {
   let r;
@@ -49,7 +51,7 @@ async function auth(path, body, { method = 'POST', token } = {}) {
       method, headers: { apikey: KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
-  } catch { return { ok: false, msg: 'Keine Internetverbindung.' }; }
+  } catch { return { ok: false, msg: t('account.error.noInternet') }; }
   let j = null; try { j = await r.json(); } catch { /* leer */ }
   if (!r.ok) {
     const roh = (j && (j.msg || j.error_description || j.message || j.error_code)) || '';
@@ -90,17 +92,16 @@ export async function signUp(email, password) {
   if (r.data && r.data.access_token) { setSession(r.data); return { ok: true, session: true }; }
   // Supabase meldet bei schon vorhandener E-Mail (aus Datenschutzgründen) ebenfalls Erfolg, aber ohne Identitäten
   const ids = r.data && (r.data.identities || (r.data.user && r.data.user.identities));
-  if (Array.isArray(ids) && !ids.length) return { ok: false, msg: MSG[2][1] };
+  if (Array.isArray(ids) && !ids.length) return { ok: false, msg: t(MSG[2][1]) };
   resendSperre();
   return { ok: true, confirm: true };
 }
 export { resendWait };
 const ERNEUT = {
-  ok: 'Wenn diese Adresse noch nicht bestätigt ist, ist eine neue Mail unterwegs. Schau auch im Spam-Ordner nach.',
-  warten: 'Die letzte Mail ist gerade erst raus. Bitte warte noch kurz.', viele: MSG[4][1], netz: 'Keine Internetverbindung.', fehler: 'Das hat nicht geklappt. Bitte später nochmal versuchen.',
+  ok: 'account.resend.sent', warten: 'account.resend.wait', viele: MSG[4][1], netz: 'account.error.noInternet', fehler: 'account.error.failed',
 };
 /** Bestätigungsmail erneut senden (nach der Registrierung oder bei „email not confirmed“). Die Meldung verrät nie, ob es das Konto gibt */
-export async function resend(email) { const k = await resendSignup(email); return { ok: k === 'ok', msg: ERNEUT[k] || ERNEUT.fehler }; }
+export async function resend(email) { const k = await resendSignup(email); return { ok: k === 'ok', msg: t(ERNEUT[k] || ERNEUT.fehler) }; }
 export async function signIn(email, password) {
   const r = await auth('token?grant_type=password', { email, password });
   if (!r.ok) return r;
@@ -109,9 +110,9 @@ export async function signIn(email, password) {
 }
 export const recover = (email) => auth(`recover?${redirect()}`, { email });
 export async function newPassword(password) {
-  const t = await token();
-  if (!t) return { ok: false, msg: 'Der Link ist abgelaufen. Bitte „Passwort vergessen“ nochmal anfordern.' };
-  return auth('user', { password }, { method: 'PUT', token: t });
+  const tk = await token();
+  if (!tk) return { ok: false, msg: t('account.error.recoverExpired') };
+  return auth('user', { password }, { method: 'PUT', token: tk });
 }
 export async function signOut() {
   clearTimeout(timer);
@@ -142,12 +143,12 @@ export function oauth(provider) {
 function parseAuth(h) {
   if (!/access_token=|error_description=/.test(h || '')) return null;
   const p = new URLSearchParams(h.replace(/^[#?]/, ''));
-  if (p.get('error_description')) return { type: 'error', msg: /expired|invalid/i.test(p.get('error_description')) ? 'Der Link ist abgelaufen oder wurde schon benutzt.' : 'Die Anmeldung hat nicht geklappt.' };
+  if (p.get('error_description')) return { type: 'error', msg: /expired|invalid/i.test(p.get('error_description')) ? t('account.error.linkUsed') : t('account.error.signInFailed') };
   const access = p.get('access_token');
   let u = {};
   try { const b = access.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); const j = JSON.parse(atob(b)); u = { id: j.sub, email: j.email, app_metadata: j.app_metadata }; } catch { /* egal */ }
   // ein fremder Link darf ein angemeldetes Konto nicht still austauschen (der Spielstand ginge sonst an das andere Konto)
-  if (st && st.user && st.user.id && u.id !== st.user.id) return { type: 'error', msg: 'Du bist schon mit einem anderen Konto angemeldet. Melde dich dort zuerst ab und öffne den Link dann noch einmal.' };
+  if (st && st.user && st.user.id && u.id !== st.user.id) return { type: 'error', msg: t('account.error.otherAccount') };
   setSession({ access_token: access, refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in'), user: u });
   return { type: p.get('type') || 'login' };
 }
@@ -177,7 +178,7 @@ export function onAppLogin(cb) {
 export function summary(s) {
   const st2 = (s && s.stats) || {};
   return {
-    name: (s && s.profile && s.profile.name) || 'Ohne Namen',
+    name: (s && s.profile && s.profile.name) || t('account.save.unnamed'),
     km: Math.round((st2.meters || 0) / 1000),
     coins: Math.round((s && s.coins) || 0),
     cars: ((s && s.cars && s.cars.owned) || []).length,
@@ -267,18 +268,18 @@ export async function sync(ask) {
   if (st.at && st.at === at && !st.conflict && !zurueck) { if (st.dirty) await push(false); return; }   // nichts Neues in der Cloud
   if (faehrt()) { warten = setTimeout(() => sync(ask), 15000); return; }
   const samePid = cloud.profile && save.profile && cloud.profile.pid && cloud.profile.pid === save.profile.pid;
-  if (trivial(save)) return adopt(cloud, at);                                 // frisches Gerät: Cloud nehmen
+  if (trivial(save)) return adopt(behalteSprache(cloud, save), at);           // frisches Gerät: Cloud nehmen, die hier gewählte Sprache bleibt
   if (samePid && st.at && !st.dirty && !st.conflict && !zurueck) return adopt(cloud, at);   // anderes Gerät war aktueller, hier nichts geändert
   if (samePid) {
     const wolke = pruefeStand(cloud), hierNeuer = !zurueck && (save.gespeichert || 0) >= (wolke.gespeichert || 0);
     sichereStand(cloud);
-    return adopt(hierNeuer ? vereinige(save, wolke) : vereinige(wolke, save), at, { offen: true });
+    return adopt(hierNeuer ? vereinige(save, wolke) : vereinige(wolke, save, { geraet: save }), at, { offen: true });
   }
   const pick = await ask(summary(save), summary(cloud), { beide: true });
   if (!st) return;
   if (pick === 'cloud') return adopt(cloud, at);
   sichereStand(cloud);
-  if (pick === 'beide') return adopt(vereinige(pruefeStand(cloud), save, { fremd: true }), at, { offen: true });   // Fahrer des Kontos, Besitz und Rekorde aus beiden
+  if (pick === 'beide') return adopt(vereinige(pruefeStand(cloud), save, { fremd: true, geraet: save }), at, { offen: true });   // Fahrer des Kontos, Besitz und Rekorde aus beiden
   st.conflict = false; delete save.wiederhergestellt; store();
   await push(true);
 }
@@ -288,7 +289,7 @@ export async function deleteAccount() {
   if (!st) return { ok: false };
   try {
     await rpcU('autobahn_account_delete', { p_player: (save.profile && save.profile.pid) || null, p_secret: (save.profile && save.profile.token) || null });
-  } catch (e) { return { ok: false, msg: e.status === 404 ? 'Das Konto lässt sich gerade nicht löschen. Bitte versuche es später noch einmal.' : 'Gerade keine Verbindung.' }; }
+  } catch (e) { return { ok: false, msg: e.status === 404 ? t('account.error.deleteUnavailable') : t('common.error.offline') }; }
   clearTimeout(timer);
   st = null; store();
   return { ok: true };

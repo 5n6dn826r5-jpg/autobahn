@@ -1,0 +1,78 @@
+2608||Spielmodus|Game mode|mode.label: Seite „Modus wählen“, nur vorgelesen: Name der Auswahlgruppe
+2609|24|Höchstpunktzahl|High score|mode.classic.eyebrow: Seite „Modus wählen“, Karte „Klassisch“, kleine Zeile über dem Namen: worum es geht
+2610|60|Überhole, weiche aus und halte deine Serie.|Overtake, dodge, and keep your combo going.|mode.classic.card: Seite „Modus wählen“, Karte „Klassisch“, Beschreibung. Serie = Kette gelungener Manöver ohne Unterbrechung
+2611|24|Gegenverkehr|Oncoming traffic|mode.wrongway.eyebrow: Seite „Modus wählen“, Karte „Geisterfahrer“, kleine Zeile über dem Namen: alle Autos kommen entgegen
+2612|60|Finde die Lücke im Gegenverkehr.|Find the gap in oncoming traffic.|mode.wrongway.card: Seite „Modus wählen“, Karte „Geisterfahrer“, Beschreibung
+2613|24|{distance} · {gates, plural, one {# Tor} other {# Tore}}|{distance} · {gates, plural, one {# gate} other {# gates}}|mode.timetrial.eyebrow: Seite „Modus wählen“, Karte „Zeitrennen“, kleine Zeile über dem Namen. distance = „5 km“, gates = Anzahl der Tore über der Straße (mit Ziel)
+2614|60|Erreiche das Ziel vor Ablauf der Zeit.|Reach the finish before time runs out.|mode.timetrial.card: Seite „Modus wählen“, Karte „Zeitrennen“, Beschreibung
+2615|24|Live · 3 Runden|Live · 3 rounds|mode.duel.eyebrow: Seite „Modus wählen“, Karte „1v1 gegen Freunde“, kleine Zeile über dem Namen. Live = beide spielen gleichzeitig, Runde = eine Fahrt im Duell
+2616|60|Ihr fahrt gleichzeitig mit demselben Verkehr.|You both drive at the same time in the same traffic.|mode.duel.card: Seite „Modus wählen“, Karte „1v1 gegen Freunde“, Beschreibung
+2617|22|Rekord {points}|Record {points}|mode.record.points: Seite „Modus wählen“, unten auf der Karte: eigene höchste Punktzahl in diesem Modus. points = Punktzahl
+2618|22|Bestzeit {time}|Best time {time}|mode.record.time: Seite „Modus wählen“, unten auf der Karte „Zeitrennen“: eigene schnellste Zeit. time = Zeit wie 01:23,42
+2619|34|Nitro, Diamanten, Pakete|Nitro, diamonds, packs|page.menu.shopText: Menüseite, Kachel „Shop“, kleine Zeile: was es dort gibt
+2620|38|1v1, Vergleich, geteilte Fahrten|1v1, comparison, shared runs|page.menu.friendsText: Menüseite, Kachel „Freunde“, kleine Zeile
+2621|34|{count, plural, one {# Abzeichen und Titel} other {# Abzeichen und Titel}}|{count, plural, one {# badge plus titles} other {# badges plus titles}}|page.menu.achievementsText: Menüseite, Kachel „Erfolge“, kleine Zeile. count = Anzahl der Abzeichen (105); dazu kommen Profiltitel
+2622|38|Banner, Rahmen, Kennzeichen|Banner, frame, license plate|page.menu.profileText: Menüseite, Kachel „Fahrerprofil“, kleine Zeile. Banner = Hintergrundbild, Rahmen = um das Profilbild
+2623|38|Neuigkeiten und Geschenke|News and gifts|page.menu.mailText: Menüseite, Kachel „Postfach“, kleine Zeile
+2624|38|Grafik, Sound, Steuerung, Konto|Graphics, sound, controls, account|page.menu.settingsText: Menüseite, Kachel „Einstellungen“, kleine Zeile: die vier Bereiche
+2625|38|Geschenkcode eingeben|Enter gift code|page.menu.giftText: Menüseite, Kachel „Code einlösen“, kleine Zeile
+2626|24|Fahrerpost|Driver mail|page.mail.hero: Postfach, kleine Zeile über der großen Überschrift: Post für den Fahrer
+2627|20|{count, plural, one {# ungelesen} other {# ungelesen}}|{count, plural, one {# unread} other {# unread}}|page.mail.unread: Postfach, große Überschrift, danach folgt ein roter Punkt: Anzahl ungelesener Nachrichten. count = diese Anzahl
+2628|20|Alles gelesen|All read|page.mail.allRead: Postfach, große Überschrift, danach folgt ein roter Punkt
+2629|28|Nachrichten|Messages|page.mail.messages: Postfach, Zwischenüberschrift über der Liste
+2630|34|Geschenk|Gift|page.mail.gift: Postfach, Betreff: neues Geschenk
+2631|34|Geschenk angesehen|Gift viewed|page.mail.giftSeen: Postfach, Betreff: dieses Geschenk wurde schon angesehen
+2632|46|Schon gutgeschrieben am {date}|Already credited on {date}|page.mail.creditedAlready: Postfach, aufgeklapptes neues Geschenk: Inhalt gehört dem Spieler schon seit diesem Tag. date = Tag und Monat
+2633|46|Gutgeschrieben am {date}|Credited on {date}|page.mail.credited: Postfach, aufgeklapptes angesehenes Geschenk. date = Tag und Monat
+2634|46|Angesehen am {date}|Viewed on {date}|page.mail.seen: Postfach, aufgeklapptes altes Geschenk: an diesem Tag angesehen. date = Tag und Monat
+2635|22|Ansehen|View|page.mail.open: Postfach, Knopf am Geschenk: Inhalt in einer kleinen Szene zeigen
+2636|22|Wird geöffnet …|Opening…|page.mail.opening: Postfach, derselbe Knopf nach dem Antippen
+2637|34|Freundschaftsanfrage|Friend request|page.mail.friendRequest: Postfach, Betreff
+2638|52|{name} möchte mit dir befreundet sein|{name} wants to be friends with you|page.mail.friendRequestText: Postfach, kleine Zeile unter „Freundschaftsanfrage“. name = Spielername
+2639|26|Zur Freundesliste|Go to friends list|page.mail.toFriends: Postfach, Knopf an einer Freundschaftsanfrage
+2640|46|{name} hat dir eine Fahrt geschickt|{name} sent you a run|page.mail.ghost: Postfach, Betreff: ein Freund hat seine Fahrt geteilt, man kann dagegen antreten. name = Spielername
+2641|34|{track} · {time}|{track} · {time}|page.mail.ghostText: Postfach, kleine Zeile: Strecke und Zeit der geteilten Fahrt. track = Streckenname, time = Zeit wie 01:23,42 [darf gleich bleiben]
+2642|24|Dagegen fahren|Race against it|page.mail.race: Postfach, Knopf: im Zeitrennen gegen diese Fahrt antreten
+2643|24|Hinweis|Notice|page.mail.kindNotice: Postfach, kleine Zeile unter dem Betreff, Art der Nachricht: Hinweis zum eigenen Spielstand
+2644|24|Neuigkeit|News|page.mail.kindNews: Postfach, kleine Zeile unter dem Betreff, Art der Nachricht: Neues im Spiel
+2645||Gib dir im Fahrerprofil einen Namen, dann siehst du hier Freundschaftsanfragen und geteilte Fahrten.|Set a name in your driver profile to see friend requests and shared runs here.|page.mail.needName: Postfach, Hinweis unter der Liste für Spieler ohne Namen
+2646||Freundesnachrichten sind auf dem Server noch nicht eingerichtet.|Messages from friends aren’t set up on the server yet.|page.mail.setup: Postfach, Hinweis unter der Liste
+2647||Freundesnachrichten gerade nicht erreichbar.|Can’t reach messages from friends right now.|page.mail.offline: Postfach, Hinweis unter der Liste bei fehlender Verbindung
+2648|12|Grafik|Graphics|settings.tab.graphics: Einstellungen, Reiter (vier nebeneinander) und Überschrift
+2649|12|Sound|Sound|settings.tab.sound: Einstellungen, Reiter (vier nebeneinander) und Überschrift: Töne und Musik
+2650|12|Steuerung|Controls|settings.tab.controls: Einstellungen, Reiter (vier nebeneinander) und Überschrift: Bedienung und Kamera
+2651|26|Grafikdetails|Graphics quality|settings.graphics.detail: Einstellungen → Grafik, Auswahl Automatisch / Hoch / Niedrig
+2652||Niedrig: weniger Deko, keine Schatten und Spiegelungen, geringere Auflösung|Low: less scenery, no shadows or reflections, lower resolution|settings.graphics.detailText: Einstellungen → Grafik, Erklärung unter „Grafikdetails“. Deko = Bäume, Sträucher und Gebäude am Rand
+2653|14|Automatisch|Automatic|settings.graphics.auto: Einstellungen → Grafik, Auswahl (drei nebeneinander)
+2654|14|Hoch|High|settings.graphics.high: Einstellungen → Grafik, Auswahl (drei nebeneinander): hohe Grafikdetails
+2655|14|Niedrig|Low|settings.graphics.low: Einstellungen → Grafik, Auswahl (drei nebeneinander): niedrige Grafikdetails
+2656|28|Spiegelungen|Reflections|settings.graphics.reflections: Einstellungen → Grafik, Schalter
+2657|48|Lack, Glas und nasse Fahrbahn|Paint, glass, and wet road|settings.graphics.reflectionsText: Einstellungen → Grafik, unter „Spiegelungen“: worauf sich etwas spiegelt
+2658|48|bei niedriger Grafik aus|off when graphics are set to low|settings.graphics.reflectionsOff: Einstellungen → Grafik, unter „Spiegelungen“, wenn „Niedrig“ gewählt ist: dann immer ausgeschaltet
+2659|28|Bewegung reduzieren|Reduce motion|settings.graphics.reduceMotion: Einstellungen → Grafik, Schalter für Menschen, denen Bewegung auf dem Bildschirm unangenehm ist
+2660||ohne Kamerafahrten, Lichtimpulse und Zählanimationen|no camera moves, light pulses, or counting animations|settings.graphics.reduceMotionText: Einstellungen → Grafik, unter „Bewegung reduzieren“
+2661|48|folgt der Systemeinstellung|follows the system setting|settings.graphics.reduceMotionSystem: Einstellungen → Grafik, unter „Bewegung reduzieren“, solange der Spieler nichts gewählt hat: gilt wie im Handy eingestellt
+2662|28|Stabilisierte Kamera|Stabilized camera|settings.controls.stableCamera: Einstellungen → Steuerung, Schalter
+2663|48|weniger Wackeln und Neigung|less shake and tilt|settings.controls.stableCameraText: Einstellungen → Steuerung, unter „Stabilisierte Kamera“
+2664|34|Bedienung während der Fahrt|Controls while driving|settings.controls.hand: Einstellungen → Steuerung, Auswahl Rechtshändig / Linkshändig
+2665||Seite von Nitro und Hupe, Tacho gegenüber|Side for nitro and horn, speedometer on the opposite side|settings.controls.handText: Einstellungen → Steuerung, unter „Bedienung während der Fahrt“: auf dieser Bildschirmseite liegen die Knöpfe, der Tacho auf der anderen
+2666|18|Rechtshändig|Right-handed|settings.controls.right: Einstellungen → Steuerung, Auswahl (zwei nebeneinander): Knöpfe rechts
+2667|18|Linkshändig|Left-handed|settings.controls.left: Einstellungen → Steuerung, Auswahl (zwei nebeneinander): Knöpfe links
+2668|24|Hilfen|Help|settings.help.title: Einstellungen → Steuerung, Überschrift über den Tutorials
+2669|34|Fahrt-Tutorial wiederholen|Replay driving tutorial|settings.help.tutorial: Einstellungen → Steuerung, Knopf: Einführung ins Fahren noch einmal starten
+2670|34|Menü-Tour wiederholen|Replay menu tour|settings.help.menuTour: Einstellungen → Steuerung, Knopf: Rundgang durch die Menüs noch einmal starten
+2671|28|{count, plural, one {# blockiert} other {# blockiert}}|{count, plural, one {# blocked} other {# blocked}}|settings.blocked.count: Einstellungen → Konto, klein unter „Blockierte Spieler“: Anzahl blockierter Spieler. count = diese Anzahl
+2672|24|Privatsphäre|Privacy|settings.privacy.title: Einstellungen → Konto, Überschrift
+2673|32|Öffentliches Profil|Public profile|settings.privacy.profile: Einstellungen → Konto → Privatsphäre, Schalter: andere dürfen das Profil ansehen
+2674|32|Showroom sichtbar|Showroom visible|settings.privacy.showroom: Einstellungen → Konto → Privatsphäre, Schalter: andere dürfen den Ausstellungsraum ansehen
+2675|32|Kennzeichen anzeigen|Show license plate|settings.privacy.plate: Einstellungen → Konto → Privatsphäre, Schalter: andere sehen das eigene Autokennzeichen; wird im Text darunter zitiert
+2676|32|Fahrzeugstatistiken anzeigen|Show vehicle stats|settings.privacy.stats: Einstellungen → Konto → Privatsphäre, Schalter: andere sehen die eigenen Fahrwerte
+2677||Dein Kennzeichen wird nur übertragen, wenn „{option}“ an ist. Sonst sehen andere ein neutrales Schild.|Your license plate is only transmitted if “{option}” is on. Otherwise, others see a neutral plate.|settings.privacy.plateNote: Einstellungen → Konto → Privatsphäre, Hinweis. option = Name des Schalters „Kennzeichen anzeigen“
+2678|32|Speichern fehlgeschlagen|Saving failed|page.saveFailed.title: Fenster im Hauptmenü, Titel: Spielstand konnte nicht gespeichert werden
+2679||Dein Gerät hat keinen Platz mehr für den Spielstand. Was du ab jetzt verdienst, ist nach dem Schließen weg. Gib Speicher frei.|Your device has no space left for your saved progress. Anything you earn from now on will be gone once you close the game. Free up some storage.|page.saveFailed.text: Fenster „Speichern fehlgeschlagen“, wenn es keine Konten gibt
+2680||Dein Gerät hat keinen Platz mehr für den Spielstand. Was du ab jetzt verdienst, ist nach dem Schließen weg. Gib Speicher frei oder sichere deinen Stand mit einem Konto.|Your device has no space left for your saved progress. Anything you earn from now on will be gone once you close the game. Free up some storage or back up your progress with an account.|page.saveFailed.textAccount: Fenster „Speichern fehlgeschlagen“, wenn man ein Spielkonto anlegen kann
+2681|26|Strecke|Distance|page.result.distance: Auswertung nach der Fahrt, Rundendetails, Zeile der Punkteliste: Punkte für die gefahrene Entfernung
+2682|24|{points} · {distance}|{points} · {distance}|page.result.best: Auswertung nach der Fahrt im Modus Geisterfahrer, unter „Rekord“: beste Punktzahl und weiteste Strecke, z. B. „12.400 · 3,2 km“. points = Punktzahl, distance = Strecke mit Einheit [darf gleich bleiben]
+2683|32|Kauf zurückgenommen|Purchase reversed|page.refund.title: Fenstertitel: Der Server hat einen Kauf im Spiel nicht angenommen, alles wurde zurückgetauscht
+2684||Dein bestätigtes Guthaben hat für diesen Kauf nicht gereicht. Der Artikel ist zurückgegeben, dein Guthaben stimmt wieder.|Your confirmed balance wasn’t enough for this purchase. The item has been returned, and your balance is correct again.|page.refund.funds: Fenster „Kauf zurückgenommen“. bestätigtes Guthaben = vom Server gezählte Münzen
+2685||Der Preis hatte sich geändert, bevor der Kauf bestätigt war. Du hast die Münzen zurück. Bitte lade das Spiel neu, damit du die aktuellen Preise siehst.|The price changed before the purchase was confirmed. You’ve got your coins back. Please reload the game to see the current prices.|page.refund.price: Fenster „Kauf zurückgenommen“, andere Ursache

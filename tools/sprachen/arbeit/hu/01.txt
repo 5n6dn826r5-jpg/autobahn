@@ -1,0 +1,260 @@
+0|Hibás e-mail-cím vagy jelszó.
+1|Előbb koppints a megerősítő e-mailben kapott linkre.
+2|Ehhez az e-mail-címhez már tartozik fiók. Jelentkezz be.
+3|Túl gyenge a jelszó (legalább 8 karakter, ne legyen túl egyszerű).
+4|Túl sok próbálkozás. Próbáld újra pár perc múlva.
+5|Ez az e-mail-cím érvénytelen.
+6|A regisztráció most nem elérhető.
+7|Az új jelszó nem egyezhet a régivel.
+8|Ez nem sikerült. Próbáld újra később.
+9|Nincs internetkapcsolat.
+10|A link lejárt. Kérj újat az „Elfelejtett jelszó” gombbal.
+11|A link lejárt, vagy már felhasználták.
+12|A bejelentkezés nem sikerült.
+13|Már egy másik fiókkal vagy bejelentkezve. Előbb ott jelentkezz ki, aztán nyisd meg újra a linket.
+14|A fiók most nem törölhető. Próbáld újra később.
+15|Ha ez a cím még nincs megerősítve, már úton van egy új e-mail. Nézd meg a spam mappát is.
+16|Az előző e-mailt épp most küldtük el. Várj egy kicsit.
+17|Név nélkül
+18|Ez a kód érvénytelen. Ellenőrizd, mit írtál be.
+19|Ezt a kódot már beváltották.
+20|Ez a kód sajnos lejárt.
+21|Ez a kód már nem elérhető.
+22|Ez a jármű már a tiéd.
+23|Túl sok érvénytelen próbálkozás. Várj egy kicsit.
+24|A sofőrprofilodat nem sikerült azonosítani.
+25|A kód beváltásához internetkapcsolat kell.
+26|Nem sikerült kapcsolódni a szerverhez. Próbáld újra később.
+27|Ez a kód gyémántot tartalmaz, ami a játékfiókodhoz tartozik: jelentkezz be, és utána váltsd be. A kód érvényes marad.
+28|Az ajándékkódok még nincsenek beállítva a szerveren.
+29|Napi mentés
+30|szinkronizálás előtt
+31|frissítés előtt
+32|dátum nélkül
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# futam} other {# futam}} · {cars, plural, one {# autó} other {# autó}} · {coins, plural, one {# érme} other {# érme}}
+35|Mentés betöltése
+36|Válaszd ki, melyik játékállással folytatnád. A mostani biztonsági mentésként megmarad.
+37|Ezen az eszközön nincs olvasható biztonsági mentés.
+38|Ezt a mentést nem sikerült betölteni. Semmi sem változott.
+39|Tényleg újrakezded?
+40|Autók, érmék és rekordok nélkül indulsz. A régi játékállásod másolata ezen az eszközön marad.
+41|Újrakezdés
+42|Ez nem sikerült: az eszköz tárhelye megtelt vagy zárolva van.
+43|A mentés le van tiltva
+44|A böngésződ nem engedi, hogy a játék adatokat tároljon. Vezethetsz, de bezárás után minden elvész. Engedélyezd a webhelyadatokat ezen az oldalon, vagy lépj ki a privát módból.
+45|Értem
+46|Másik ablak is nyitva van
+47|A játék egy másik ablakban fut, másik profillal. Hogy semmi ne íródjon felül, ez az ablak már nem ment.
+48|Újratöltés
+49|Játékállás helyreállítva
+50|A legutóbbi játékállásod megsérült. Most ezzel a biztonsági mentéssel játszol: <b>{time}</b>. Amit azóta vezettél vagy vettél, hiányzik. A sérült fájlt megőriztük.
+51|Másik mentés választása
+52|Játék folytatása
+53|A játékállás nem olvasható
+54|A játékállásod ezen az eszközön megsérült. Semmit sem írtunk felül. Amíg nem döntesz, a játék nem ment.
+55|Mentés betöltése ({count})
+56|Bejelentkezés fiókkal
+57|Játékállás
+58|Ez az ablak nem ment
+59|Nem olvasható, a játék nem ment
+60|Betöltött mentés: {time}
+61|Táv
+62|Vezetési tudás
+63|Gyűjtemény
+64|Kilométervadász
+65|összesen {km} km
+66|Kitartás
+67|{km} km egy futamban
+68|Rajtra kész
+69|{count, plural, one {# futam} other {# futam}}
+70|Lehajtó
+71|{count, plural, one {# lehajtó elhagyva} other {# lehajtó elhagyva}}
+72|Az árral szemben
+73|{km} km szembeforgalomban
+74|Milliméterre pontos
+75|{count, plural, one {# hajszálnyi előzés} other {# hajszálnyi előzés}}
+76|Szívóhatás
+77|{count, plural, one {# szélárnyék-boost} other {# szélárnyék-boost}}
+78|Útépítésprofi
+79|{count, plural, one {# útépítés érintés nélkül} other {# útépítés érintés nélkül}}
+80|Belső sáv
+81|{count, plural, one {# pont egy futamban} other {# pont egy futamban}}
+82|Célbiztos
+83|{count, plural, one {# kapu időfutamban} other {# kapu időfutamban}}
+84|Másodpercre pontos
+85|{count, plural, one {# teljesített időfutam} other {# teljesített időfutam}}
+86|Csúcsforma
+87|{count, plural, one {# megjavított saját idő} other {# megjavított saját idő}}
+88|Saját gyűjtemény
+89|{count, plural, one {# saját autó} other {# saját autó}}
+90|Sokoldalú
+91|{count, plural, one {# különböző autó vezetve} other {# különböző autó vezetve}}
+92|Kedvenc autó
+93|{km} km egy autóval
+94|Mestermű
+95|{count, plural, one {# autó 10-es szinten} other {# autó 10-es szinten}}
+96|Sorozatgyőztes
+97|{count, plural, one {# nap egymás után} other {# nap egymás után}}
+98|Nincs lazsálás
+99|{count, plural, one {# átvett napi feladat} other {# átvett napi feladat}}
+100|Felfedező
+101|{count, plural, one {# pálya 5 km-rel} other {# pálya 5-5 km-rel}}
+102|A nyomában
+103|{count, plural, one {# befejezett szellemfutam} other {# befejezett szellemfutam}}
+104|Kettős küzdelem
+105|{count, plural, one {# befejezett 1v1 párbaj} other {# befejezett 1v1 párbaj}}
+106|{count, plural, one {Trófea: {list}} other {Trófeák: {list}}}
+107|{name} {tier}
+108|{name} {tier} (cím)
+109|Első méterek
+110|Profi
+111|„{name}” jelvény
+112|„{title}” cím
+113|„Acél” profilkeret
+114|„Mesterarany” profilkeret
+115|„Apex” banner
+116|„Szatén grafit” fényezés
+117|Exkluzív mesterfényezés
+118|{car} mesterszint: {level} · {reward}
+119|{car}-sofőr
+120|{car}-szakértő
+121|Battle Pass
+122|Mesterszint
+123|Trófea
+124|OK
+125|Tovább
+126|Vissza
+127|Bezárás
+128|Mégse
+129|Megerősítés
+130|Mentés
+131|Törlés
+132|Később
+133|Próbáld újra
+134|Igen
+135|Nem
+136|Ingyen
+137|Zárolva
+138|Megvan
+139|Betöltés…
+140|Értesítés
+141|Most nincs kapcsolat.
+142|Ez nem sikerült. Próbáld újra később.
+143|Érme
+144|Gyémánt
+145|Nitró
+146|{count, plural, one {# érme} other {# érme}}
+147|{count, plural, one {# gyémánt} other {# gyémánt}}
+148|{count, plural, one {# nitró} other {# nitró}}
+149|{n} XP
+150|{count, plural, one {# pont} other {# pont}}
+151|{n} pont
+152|{n} km
+153|{n} m
+154|{n} km/h
+155|{n} mp
+156|{count, plural, one {# nap} other {# nap}}
+157|{count, plural, one {# óra} other {# óra}}
+158|{count, plural, one {# perc} other {# perc}}
+159|{count, plural, one {# mp} other {# mp}}
+160|{d, plural, one {# nap} other {# nap}} {h} óra
+161|{h} óra {m} perc
+162|Alap
+163|Ritka
+164|Epikus
+165|Legendás
+166|Aszfalt
+167|Szalagkorlát
+168|Elválasztósáv
+169|Éjszakai vezetés
+170|Kék villogó
+171|Mentőfolyosó
+172|Szorzó
+173|Csőlátás
+174|Carbon Red
+175|Párbajhős
+176|Fantom
+177|Eseményvadász
+178|Overdose
+179|Piros tartomány
+180|Bajnok
+181|Midnight
+182|Ezüstnyíl
+183|Éjszakai városkép
+184|Telihold a város felett
+185|Tűzfény
+186|Apex
+187|Egyszerű
+188|Ezüstszegély
+189|Króm
+190|Vészvillogó
+191|Sziréna
+192|Racing Red
+193|Dupla csík
+194|Vízpermet
+195|Platina
+196|Korona
+197|Code Black
+198|Lámpafény
+199|Midnight Run
+200|Parázs
+201|Aranyláz
+202|Acél
+203|Mesterarany
+204|Kezdettől elérhető
+205|összesen {km} km
+206|Rekord: {points}
+207|{count}× Rendőrök lerázva
+208|Szorzórekord: ×{n}
+209|{count, plural, one {# 1v1 győzelem} other {# 1v1 győzelem}}
+210|{count, plural, one {# teljesített esemény} other {# teljesített esemény}}
+211|{count}× mentőfolyosó nyitva
+212|{count}× túlélt vihar
+213|Csak ajándékkóddal
+214|Battle Pass, {n}. szezon
+215|{n}. mesterszint egy autóval
+216|Futam eredménye
+217|Pont
+218|Összpontszám
+219|Táv
+220|Rekord
+221|Új rekord
+222|Ranglista
+223|A folytatás előtt
+224|A ranglistán a folytatásig megtett futam számít, eddig: {distance}. Az utána szerzett pontok csak a futam eredményébe számítanak bele.
+225|Jutalmak
+226|{count, plural, one {Gyémánt} other {Gyémánt}}
+227|Feladatok
+228|Érmék duplázása
+229|Videó
+230|Érmék duplázva
+231|Nincs videó – újra
+232|Videóval duplázva
+233|Futam részletei
+234|Futam részleteinek bezárása
+235|Vissza a versenybe?
+236|Folytasd innen: {points, plural, one {# pont} other {# pont}}. {note}
+237|Extra élet használata
+238|Ha befejezed, elvész az extra életed.
+239|Folytatod?
+240|Nézz végig egy reklámvideót, és folytasd innen: <strong>{points, plural, one {# pont} other {# pont}}</strong>.
+241|Reklám megnézése és folytatás
+242|REKLÁM
+243|Videó és folytatás
+244|Nincs jutalom, a futam számít
+245|Futam befejezése
+246|MEGJÖTT A SZÁLLÍTMÁNY
+247|{count, plural, one {# JUTALOM ÉRKEZETT} other {# JUTALOM ÉRKEZETT}}
+248|KOPPINTS A FELFEDÉSHEZ
+249|{done}/{total} FELFEDVE
+250|Összes felfedése
+251|{n}. jutalom felfedése
+252|Kihagyás
+253|Alap
+254|Sport
+255|Elit
+256|Legendás
+257|JÁRMŰ
+258|ÚJ JÁRMŰ
+259|ÉRME

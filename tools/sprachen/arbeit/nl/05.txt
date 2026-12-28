@@ -1,0 +1,260 @@
+1041|Steekvlam uit de uitlaat bij het inzetten en aan het einde van nitro. Tuning → Looks → Extra’s → Uitlaat.
+1042|Drie knallen met vlammen en vonken als nitro stopt. Tuning → Looks → Extra’s → Uitlaat.
+1043|Nieuwe claxon voor de claxonknop tijdens het rijden. Tuning → Looks → Extra’s → Claxon.
+1044|Pass-lak voor al je auto’s, gratis. Tuning → Looks → Lak → Pass-lakken.
+1045|Voorbeeld van je kenteken
+1046|Achter
+1047|Voor
+1048|Willekeurig
+1049|Terugzetten
+1050|Toepassen
+1051|Lettertypen: GL-Nummernschild (vrij), D-DIN (OFL) · Vlaggen: flag-icons (MIT) · Kantonswapens: ch-canton-symbols (CC BY-SA 4.0) · Duitse plaatscodes: german-license-plate-prefixes (CC BY 3.0)
+1052|{code} · {name}
+1053|Naam of code
+1054|Stad of code zoeken
+1055|Land kiezen
+1056|Naam, ISO of code (bijv. FL)
+1057|Code {code} · ISO {iso}
+1058|ISO {iso}
+1059|{codes} · kentekens van {country}
+1060|{codes} · geen kentekens voor auto’s
+1061|{codes} · in de maak
+1062|{codes} · zoals {country}
+1063|Favoriet: {country}
+1064|Favorieten
+1065|Laatst gebruikt
+1066|{count, plural, one {# resultaat} other {# resultaten}}
+1067|Alle landen A–Z
+1068|Alle
+1069|Europa
+1070|Azië
+1071|Afrika
+1072|Noord-Amerika
+1073|Zuid-Amerika
+1074|Oceanië
+1075|Albanië
+1076|Oostenrijk
+1077|Bosnië en Herzegovina
+1078|België
+1079|Zwitserland
+1080|Tsjechië
+1081|Duitsland
+1082|Spanje
+1083|Frankrijk
+1084|Verenigd Koninkrijk
+1085|Griekenland
+1086|Kroatië
+1087|Italië
+1088|Liechtenstein
+1089|Noord-Macedonië
+1090|Nederland
+1091|Polen
+1092|Servië
+1093|Turkije
+1094|Kosovo
+1095|Kenteken
+1096|District
+1097|Soort
+1098|Cijfers en letters
+1099|Kanton
+1100|Nummer
+1101|Kraj
+1102|Eerste cijfer
+1103|Rest
+1104|Plaatscode
+1105|Letters
+1106|Cijfers
+1107|Matrícula
+1108|Département
+1109|Regiocode
+1110|Leeftijdscode
+1111|Willekeurige letters
+1112|Stad
+1113|Cijfers en letters
+1114|Voorvoegsel
+1115|Regio
+1116|Kenteken
+1117|District
+1118|Serie
+1119|Plaats
+1120|Provincie
+1121|Letters en cijfers
+1122|Standaardkenteken
+1123|Kenteken naar keuze
+1124|Aargau
+1125|Appenzell Innerrhoden
+1126|Appenzell Ausserrhoden
+1127|Bern
+1128|Bazel-Landschap
+1129|Bazel-Stad
+1130|Fribourg
+1131|Genève
+1132|Glarus
+1133|Graubünden
+1134|Jura
+1135|Luzern
+1136|Neuchâtel
+1137|Nidwalden
+1138|Obwalden
+1139|St. Gallen
+1140|Schaffhausen
+1141|Solothurn
+1142|Schwyz
+1143|Thurgau
+1144|Ticino
+1145|Uri
+1146|Vaud
+1147|Wallis
+1148|Zug
+1149|Zürich
+1150|{code} district {name}
+1151|{code} Warschau ({name})
+1152|Warschau-West
+1153|Łódź-Oost
+1154|{name} (stad)
+1155|{name} (district)
+1156|Formaat achter
+1157|Formaat voor
+1158|Eén regel {size}
+1159|Twee regels {size}
+1160|Lang formaat {size}
+1161|Hoog formaat {size}
+1162|Lang {size}
+1163|Rechthoekig {size}
+1164|{size} met UK-vlak
+1165|{size} twee regels
+1166|In dit land of deze staat is er geen kenteken aan de voorkant.
+1167|Geen kenteken aan de voorkant
+1168|Geen kenteken
+1169|Dit is al jouw kenteken
+1170|Al bezet
+1171|Offline: bij het opslaan wordt gecontroleerd of het kenteken vrij is.
+1172|Iemand anders heeft dit kenteken al.
+1173|Dit kenteken is nog vrij.
+1174|Het kenteken kan nu niet worden geladen. Controleer je verbinding.
+1175|Maximaal {max, plural, one {# teken} other {# tekens}}, nu zijn het er {n}.
+1176|Deze tekenreeks is niet toegestaan.
+1177|{field}: bestaat niet.
+1178|{field}: maak een keuze.
+1179|{field}: vul dit in.
+1180|{field}: toegestaan zijn {list}.
+1181|{field}: deze combinatie wordt niet uitgegeven.
+1182|{field}: wordt niet uitgegeven.
+1183|{field}: precies {count, plural, one {# cijfer} other {# cijfers}}.
+1184|{field}: precies {count, plural, one {# teken} other {# tekens}}.
+1185|{field}: {min} tot {max, plural, one {# cijfer} other {# cijfers}}.
+1186|{field}: {min} tot {max, plural, one {# teken} other {# tekens}}.
+1187|{field}: alleen cijfers.
+1188|{field}: geen 0 aan het begin.
+1189|{field}: vanaf {value}.
+1190|{field}: maximaal {value}.
+1191|{field}: “{char}” is niet toegestaan.
+1192|Hoofdstad van een deelstaat: 4 tot 6 tekens.
+1193|District: 3 tot 5 tekens.
+1194|Kenteken naar keuze: eerst letters, dan cijfers (bijv. ABC 1).
+1195|Standaardkenteken: eerst cijfers (zonder 0 aan het begin), dan letters (bijv. 123 AB).
+1196|Leeftijdscode: 02–26 of 51–76.
+1197|Twee letters, drie cijfers, twee letters, bijv. AB 123 CD (zonder O, Q, V, W, X, Y; niet beginnen met Z).
+1198|Formaat A12-B-345 met de letters A, E, O, J, K, M, T.
+1199|Formaat 1-ABC-123: cijfer 1–9, drie letters, drie cijfers.
+1200|Na de kraj-letter: één cijfer, dan vier cijfers (bijv. 1A2 3456).
+1201|Vier cijfers en drie medeklinkers, bijv. 1234 BCD (geen klinkers, geen Q, geen Ñ).
+1202|Formaat AA-123-AA (zonder I, O, U; geen SS, geen WW aan het begin).
+1203|Drie letters (A B E Z H I K M N O P T Y X), streepje, vier cijfers.
+1204|Drie of vier cijfers, streepje, één of twee letters, bijv. 123-AB.
+1205|Twee letters, drie cijfers, twee letters, bijv. GH 123AB (zonder I, O, Q, U).
+1206|Vier cijfers en twee letters, bijv. 1234 AB (zonder Q, W, X, Y).
+1207|Kenteken: serienummer volgens RDW-patroon, bijv. GBB-01-B, X-999-XX, 99-XXX-9.
+1208|De serie past niet bij de districtscode (2 letters: 12345, 1234A, 123AC; 3 letters: A123, 12AC).
+1209|Drie of vier cijfers, streepje, twee letters, bijv. 123-AB.
+1210|Na de provincie: 1 letter + 4–5 cijfers, 2 letters + 3–4 cijfers of 3 letters + 2–3 cijfers.
+1211|Drie cijfers (101–999) en twee letters A–Q, bijv. 234-AB.
+1212|520 × 112 volgens DPSHTRR. Geen regiocode. Letters zonder O, Q, V, X, Y, W; Z aan het begin alleen voor staatsvoertuigen.
+1213|520 × 120 of 300 × 200, letterhoogte 67 mm, rood-wit-rode randstrepen (streephoogte 8 mm geschat). Deelstaatwapen sterk vereenvoudigd, met naam van de deelstaat. Lettertype: D-DIN als benadering. Codes van overheidsinstanties (BH, BP, FV, JW, deelstaatregeringen) niet te kiezen. Code B = Bregenz (de bron noemt B ook voor de deelstaatregering van Burgenland).
+1214|520 × 110, zonder landenvlak, zonder verwijzing naar een plaats. Alleen letters die er in het Latijnse en cyrillische schrift hetzelfde uitzien: A E O J K M T.
+1215|520 × 110, letters en rand robijnrood (RAL 3003). Formaat cijfer-drie letters-drie cijfers.
+1216|Afmetingen voor 300 × 80, achter 500 × 110 of 300 × 160 (Wikipedia/VTS). Lettertype: D-DIN als benadering van het Zwitserse kentekenschrift. Maximaal 6 cijfers; maximumwaarden per kanton niet afzonderlijk onderbouwd. Rand en letterhoogten afgeleid van referentiebeelden.
+1217|520 × 110. Tweede teken = kraj-letter, dan cijfer of letter, spatie, vier cijfers.
+1218|FE-Mittelschrift (GL-Nummernschild, vrij), bij een te lange combinatie Engschrift zoals in de FZV. Stickers vereenvoudigd getekend. Eurovlak 44 mm over de binnenhoogte (de bron noemt 45 × 88 mm, weergave volgens referentiefoto’s).
+1219|500 × 110, landelijk nummer: vier cijfers en drie medeklinkers (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, landelijk nummer (niet aan een plaats gebonden). Rechtervlak: departementsnummer vrij te kiezen. Letters zonder I, O, U; SS en WW worden niet uitgegeven.
+1221|Voor wit, achter geel, tekenhoogte 79 mm, afstand tussen groepen 33 mm. Het voorgeschreven lettertype (Charles Wright 2001) is niet vrij: D-DIN Bold als benadering. Regiocode: eerste letter volgens DVLA-gebieden (zonder I, Q, Z), tweede zonder I, Q, Z (niet elke combinatie is echt uitgegeven). Formaat voor Noord-Ierland volgt nog.
+1222|520 × 110. Alleen Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ (zien er hetzelfde uit als A B E Z H I K M N O P T Y X).
+1223|520 × 110. Kroatisch wapen tussen stadscode en cijfers. Q, W, X, Y worden niet gebruikt.
+1224|Achter 520 × 110, voor 360 × 110. Rechtervlak (jaar/provincie) is optioneel. Letters zonder I, O, Q, U.
+1225|Witte letters op zwart, hoekradius 1 cm, klein staatswapen (goud/rood gedeeld, zwart omrand) tussen FL en nummer. Lettertype zoals in Zwitserland: D-DIN als benadering. Tot 5 cijfers.
+1226|520 × 110, kaderlijn met hoekradius 12. Rood vlak: regiocode en de twee eindletters in cyrillisch schrift. Letters zonder Q, W, X, Y.
+1227|Het kentekenlettertype is niet vrij: D-DIN Bold als benadering. Regelverdeling op de plaat van 340 × 210 niet onderbouwd (aangenomen: groepen 1–2 boven, groep 3 onder).
+1228|520 × 110. Districtscodes van twee letters: 5 cijfers, 4 cijfers + letter of 3 cijfers + 2 letters; van drie letters: letter + 3 cijfers of 2 cijfers + 2 letters. Geen Q; B, D, I, O, Z niet in de serie.
+1229|520 × 110 (infobox; in de tekst 520,5 × 112,9). Tussen plaatscode en cijfers het Servische kruis in een schild, daaronder de plaatscode in cyrillisch schrift. Sinds 2017 geen Ć Č Š Ž Đ W Y in de serie.
+1230|520 × 110, blauwe TR-strook zonder EU-sterren. Lettertype niet genoemd: D-DIN Bold als benadering. Letters zonder Ç Ğ İ Ö Ş Ü Q W X; na de provinciecode maximaal 6 tekens.
+1231|520 × 110, wit reflecterend, zwart kader 4 mm, zwarte letters. Regiocode, wapen, drie cijfers (vanaf 101), streepje, twee letters A–Q.
+1232|Rivalen
+1233|Verzamel reputatie in normale ritten en voltooi de opdracht van de volgende rivaal – dan word je uitgedaagd. In de race rijd je een standaard leenauto.
+1234|Plaats {place}
+1235|“{text}”
+1236|Je leenauto
+1237|VERSLAGEN
+1238|Je reputatie
+1239|volgende rivaal bij {n}
+1240|{count, plural, one {{n} munt} other {{n} munten}}
+1241|{n} Pass-XP
+1242|{n} reputatie
+1243|Titel “{title}”
+1244|Lak + sticker
+1245|Revanche
+1246|Revanche · beloning klaar
+1247|Uitdagen
+1248|Afstand
+1249|Nog vergrendeld – voltooi allebei:
+1250|Reputatie {n} / {goal}
+1251|Rijd weg – je komt deze rivaal tegen in je volgende rit.
+1252|Uitdaging · Plaats {place}
+1253|Revanche · Plaats {place}
+1254|Race gewonnen tegen plaats {place}
+1255|Race verloren tegen plaats {place}
+1256|Crash – race verloren tegen plaats {place}
+1257|Aangehouden – race verloren tegen plaats {place}
+1258|VS
+1259|Je leenauto: <b>{car}</b><br><span>{specs}</span>
+1260|{ps} pk · 0–100 in {time} s · {speed} km/h · standaard, zonder tuning
+1261|Afstand: <b>{distance}</b>
+1262|Afstand: <b>{distance}</b> · iets sterker dan de eerste keer
+1263|Rijden maar
+1264|Leenauto laden…
+1265|Revanche gewonnen – de weekbeloning heb je al.
+1266|Lak “{paint}” voor je {car}
+1267|Nieuw: titel “{title}” · {paints} · sticker “{sticker}”
+1268|Nieuw: titel “{title}” · {paints} · sticker “{sticker}” · <b>{special}</b> in je garage
+1269|Volgende rivaal · Plaats {place}
+1270|{ruf} reputatie + {task}
+1271|Je hebt alle 10 rivalen verslagen. Je bent nu de nummer 1.
+1272|{n} s tekort!
+1273|Nog een keer
+1274|Reputatie: +{n} (totaal {total})
+1275|Rivaal {name}: {task}
+1276|Er wacht een rivaal op je – rijd weg!
+1277|{name} is gecrasht!
+1278|De politie zit achter jullie allebei aan!
+1279|Fase 1: druk verkeer
+1280|Fase 2: politie
+1281|Fase 3: noodweer
+1282|RIVAAL GESPOT
+1283|ZEGE
+1284|{n} / {goal, plural, one {# rit in de modus Klassiek voltooien} other {# ritten in de modus Klassiek voltooien}}
+1285|{goal, plural, one {# rit in de modus Klassiek voltooien} other {# ritten in de modus Klassiek voltooien}}
+1286|{n} / {goal} km over de vluchtstrook rijden
+1287|{goal} km over de vluchtstrook rijden
+1288|{n} / {goal} × Slalom
+1289|{goal}× Slalom
+1290|{n} / {goal} × Bumperklever ontweken
+1291|{goal}× Bumperklever ontweken
+1292|{n} / {goal} × Slipstream
+1293|{goal}× Slipstream
+1294|{n} / {goal} × Dubbele baanwissel
+1295|{goal}× Dubbele baanwissel
+1296|{n} / {goal} × Politie afgeschud
+1297|{goal}× Politie afgeschud
+1298|{n} / {goal} × Rakelings
+1299|{goal}× Rakelings
+1300|{n} / {goal} × Controle hersteld

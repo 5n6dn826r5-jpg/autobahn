@@ -4,26 +4,32 @@
 // Alle montierten Teile werden je Oberfläche zu einem Netz zusammengefasst: höchstens vier Zeichenaufrufe je Auto.
 // Fahrphysik und Trefferfläche bleiben unverändert, „Serie“ stellt den Originalzustand exakt wieder her.
 import * as THREE from 'three';
-import { modelReady } from './glbcar.js?v=20261226051401';
-import { TUNING, TUNING_V } from './tuningteile.js?v=20261226051401';
-import { altSupport, altGeo } from './bodykit-alt.js?v=20261226051401';      // Rückfall für Teile, die es noch nicht als Datei gibt
+import { modelReady } from './glbcar.js?v=20261228050039';
+import { TUNING, TUNING_V } from './tuningteile.js?v=20261228050039';
+import { altSupport, altGeo } from './bodykit-alt.js?v=20261228050039';      // Rückfall für Teile, die es noch nicht als Datei gibt
+import { t } from './i18n.js?v=20261228050039';
 
 // Preise je Teil: preise.js (KIT_PREIS)
 export const KIT_PARTS = [
-  { key: 'wing', name: 'Heckspoiler', v: ['dezent', 'sport', 'race'] },
-  { key: 'diff', name: 'Heckdiffusor', v: ['sport', 'race'] },
-  { key: 'lip', name: 'Frontlippe', v: ['sport', 'perf'] },
-  { key: 'skirts', name: 'Seitenschweller', v: ['sport', 'perf'] },
-  { key: 'hood', name: 'Motorhaube', v: ['perf'] },
-  { key: 'wide', name: 'Widebody', v: ['breit'] },
+  { key: 'wing', get name() { return t('bodykit.part.wing'); }, v: ['dezent', 'sport', 'race'] },
+  { key: 'diff', get name() { return t('bodykit.part.diffuser'); }, v: ['sport', 'race'] },
+  { key: 'lip', get name() { return t('bodykit.part.frontLip'); }, v: ['sport', 'perf'] },
+  { key: 'skirts', get name() { return t('bodykit.part.sideSkirts'); }, v: ['sport', 'perf'] },
+  { key: 'hood', get name() { return t('bodykit.part.hood'); }, v: ['perf'] },
+  { key: 'wide', get name() { return t('bodykit.part.widebody'); }, v: ['breit'] },
 ];
-export const KIT_VARIANTEN = { dezent: 'Dezent', sport: 'Sport', race: 'Race', perf: 'Performance', breit: 'Breit' };
-export const KIT_FINISHS = [['lack', 'Wagenfarbe'], ['glanz', 'Glanzschwarz'], ['matt', 'Mattschwarz'], ['carbon', 'Carbon']];
+export const KIT_VARIANTEN = {
+  get dezent() { return t('bodykit.variant.subtle'); }, get sport() { return t('bodykit.variant.sport'); }, get race() { return t('bodykit.variant.race'); },
+  get perf() { return t('bodykit.variant.performance'); }, get breit() { return t('bodykit.variant.wide'); },
+};
+/** [Kennung, Name]: Der Name wird erst beim Lesen übersetzt und stimmt so auch nach einem Sprachwechsel */
+const finish = (k, key) => Object.defineProperty([k, ''], 1, { get: () => t(key), enumerable: true });
+export const KIT_FINISHS = [finish('lack', 'bodykit.finish.carColor'), finish('glanz', 'bodykit.finish.glossBlack'), finish('matt', 'bodykit.finish.matteBlack'), finish('carbon', 'bodykit.finish.carbon')];
 export const KIT_SETS = [
-  { key: 'serie', name: 'Serie', v: {} },
-  { key: 'sport', name: 'Sport', v: { wing: 'sport', diff: 'sport', lip: 'sport', skirts: 'sport' } },
-  { key: 'perf', name: 'Performance', v: { wing: 'race', diff: 'race', lip: 'perf', skirts: 'perf', hood: 'perf' } },
-  { key: 'wide', name: 'Widebody', v: { wing: 'race', diff: 'race', lip: 'perf', skirts: 'perf', wide: 'breit' } },
+  { key: 'serie', get name() { return t('tuning.stock'); }, v: {} },
+  { key: 'sport', get name() { return t('bodykit.set.sport'); }, v: { wing: 'sport', diff: 'sport', lip: 'sport', skirts: 'sport' } },
+  { key: 'perf', get name() { return t('bodykit.set.performance'); }, v: { wing: 'race', diff: 'race', lip: 'perf', skirts: 'perf', hood: 'perf' } },
+  { key: 'wide', get name() { return t('bodykit.set.widebody'); }, v: { wing: 'race', diff: 'race', lip: 'perf', skirts: 'perf', wide: 'breit' } },
 ];
 /** Variante für Käufe aus der Zeit vor den Varianten (und wenn keine gewählt ist) */
 const ALT_V = { lip: 'sport', skirts: 'sport', wing: 'race', wide: 'breit', diff: 'sport', hood: 'perf' };
@@ -89,7 +95,7 @@ export function kitSets(key) {
   for (const S of KIT_SETS) {
     const plan = kitPlan(key, { on: Object.keys(S.v), v: S.v }), id = plan.map((t) => `${t.p}:${t.v}`).join();
     if (S.key !== 'serie' && (da.has(id) || (S.key === 'wide' ? !plan.some((t) => t.p === 'wide') : plan.length < 2))) continue;
-    da.add(id); l.push({ key: S.key, name: S.name, on: plan.map((t) => t.p), v: Object.fromEntries(plan.map((t) => [t.p, t.v])), m: {} });
+    da.add(id); l.push({ key: S.key, get name() { return S.name; }, on: plan.map((t) => t.p), v: Object.fromEntries(plan.map((t) => [t.p, t.v])), m: {} });
   }
   return l;
 }

@@ -1,0 +1,260 @@
+781|Përdor vetëm nga një hapësirë.
+782|Lejohen shkronja, numra, hapësira, _ . dhe -.
+783|Së paku 3 karaktere.
+784|Më së shumti 16 karaktere.
+785|Emri duhet të ketë së paku një shkronjë ose një numër.
+786|Ky emër nuk lejohet. Zgjidh një tjetër.
+787|Ky emër është i rezervuar për lojën.
+788|Po ruhet…
+789|Çmimi ka ndryshuar. Kontrollo shumën e re.
+790|Për këtë ndryshim të targës të duhen {count, plural, one {# monedhë} other {# monedha}}.
+791|Ka çmime të reja. Ringarko lojën.
+792|Nuk u zbrit asgjë.
+793|Ruajtja dështoi – nuk u zbrit asgjë.
+794|Merre Highway Overdose
+795|Shtoje lojën në ekranin bazë – atëherë hapet si aplikacion i vërtetë, në ekran të plotë, me zë dhe edhe pa internet.
+796|Versioni {date} {time}
+797|Kopjo linkun
+798|Linku u kopjua ✓
+799|Luaj gjithsesi këtu në shfletues
+800|Highway Overdose është bërë për telefon. Hape këtë link në iPhone ose në telefonin Android dhe shtoje lojën në ekranin bazë.
+801|U krye!
+802|Highway Overdose tani është në ekranin tënd bazë. Hape atje për të luajtur.
+803|Prek poshtë <b>•••</b> ose simbolin e ndarjes <b>Share</b>
+804|Zgjidh <b>Share</b> dhe pastaj <b>Add to Home Screen</b> (ndoshta duhet të zbresësh më poshtë)
+805|Prek <b>Add</b> lart djathtas
+806|Nise <b>Highway Overdose</b> nga ekrani bazë
+807|<b>E hape linkun në WhatsApp, Instagram e të ngjashme?</b> Atje nuk funksionon. Kopjo linkun dhe hape në <b>Safari</b>.
+808|Instalo aplikacionin
+809|Në Chrome, prek <b>⋮</b> lart djathtas
+810|Zgjidh <b>Instalo aplikacionin</b> ose <b>Shto në ekranin bazë</b>
+811|Konfirmo me <b>Instalo</b>
+812|Nise <b>Highway Overdose</b> nga ekrani bazë
+813|Je në një aplikacion si Instagram ose WhatsApp. Së pari hape linkun në <b>Chrome</b>.
+814|Battle Pass
+815|Shpërblimet
+816|Misionet
+817|Boostet
+818|Titujt
+819|{d} ditë {h} orë
+820|{h} orë {m} min
+821|{m} min
+822|Sezoni {n}
+823|Edhe {time}
+824|Premium
+825|Falas
+826|Niveli {n}
+827|NIVELI
+828|Shfaq nivelin {n}
+829|Zgjidh nivelin
+830|Nivelet
+831|Niveli max
+832|Nivelet e mëparshme
+833|Nivelet e ardhshme
+834|Edhe <b>{xp} XP</b> deri te {reward}
+835|Arri nivelin {n} për ta zhbllokuar.
+836|Shpërblim i ri për t’u marrë
+837|Kapërce nivele
+838|Kapërce
+839|Progresi
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Mungojnë {xp} XP
+843|XP
+844|Shiko çmimin kryesor {prize}
+845|Çmimi kryesor · niveli {n}
+846|Merr
+847|Është marrë tashmë
+848|{count, plural, one {# shpërblim për t’u marrë} other {# shpërblime për t’u marrë}}
+849|Shko atje
+850|shpërblime të pamarra
+851|u mor
+852|merr
+853|gati
+854|duhet Premium
+855|kyçur
+856|Niveli {n}, {track}, {reward}, {state}
+857|Niveli {n} · {track}
+858|Niveli {n} · {track} · merret tani
+859|Nga niveli {n}
+860|Premium · nga niveli {n}
+861|Arka bonus
+862|Shiko arkën bonus
+863|Për çdo {xp} XP <b>{coins, plural, one {+# monedhë} other {+# monedha}}</b>
+864|Për çdo {xp} XP <b>{coins, plural, one {+# monedhë} other {+# monedha}}</b> · <b>{count, plural, one {# arkë} other {# arka}} gati</b>
+865|{count, plural, one {Merr arkën bonus} other {Merr # arka bonus}}
+866|{count, plural, one {Merr arkën bonus} other {Merr # arka bonus}} · +{coins}
+867|E ke arritur nivelin {n}. Për çdo {xp} XP të tjera merr një arkë bonus.
+868|Nga niveli {n} merr një arkë bonus për çdo {xp} XP të tjera.
+869|Te misionet
+870|{count, plural, one {+# monedhë} other {+# monedha}}
+871|{a} + {b}
+872|+ {extra}
+873|Titull
+874|Baner
+875|Kornizë
+876|Bori
+877|Bojë
+878|Bojë sezoni
+879|Targë
+880|Neon
+881|Animacion nisjeje
+882|Ekstra
+883|Titulli “{name}”
+884|Boria “{name}”
+885|Boja “{name}”
+886|Boja e sezonit “{name}”
+887|Targa “{name}”
+888|Neoni “{name}”
+889|Animacioni i nisjes “{name}”
+890|Bori retro dyshe
+891|Sirenë fabrike
+892|Fanfarë italiane
+893|Bori anijeje
+894|Perlë e bardhë polare
+895|E zezë karboni
+896|Ndryshk industrial
+897|Kameleon
+898|Krom Racing Red
+899|Shkëlqim neoni
+900|Krom argjendi
+901|Midnight Run
+902|Retro e zezë
+903|Kornizë kromi
+904|Kornizë sezoni
+905|Pulsim
+906|Ndërrim ngjyrash
+907|Prush
+908|Blic policie
+909|Blu nate
+910|Tym gomash bardhë-argjend
+911|Tym gomash lejla
+912|Tym gomash i kuq
+913|Flakë nga marmita
+914|Krisma nga marmita
+915|Burnout
+916|Rrufeja e autostradës
+917|Miu i tuneleve
+918|Tmerri i policisë
+919|Skifteri i natës
+920|Mbreti i korsisë anësore
+921|Highway Legend
+922|Duar të vajosura
+923|Turni i natës
+924|Mbreti i asfaltit
+925|Boost XP
+926|2× XP për {count, plural, one {# xhiro} other {# xhiro}}
+927|Boost monedhash
+928|2× monedha për {count, plural, one {# xhiro} other {# xhiro}}
+929|Vonesa e policisë
+930|Policia vjen vetëm pas 5 kalimeve të ngushta në vend të 3 ({count, plural, one {# xhiro} other {# xhiro}})
+931|Shumëzues në start
+932|Të gjitha veprimet ×{factor} ({count, plural, one {# xhiro} other {# xhiro}})
+933|Shansi i dytë
+934|Vazhdo 1× pas një përplasjeje ({count, plural, one {# xhiro} other {# xhiro}})
+935|×{n}
+936|{count, plural, one {# xhiro} other {# xhiro}}
+937|{name} · {info}
+938|Aktiv · edhe {count, plural, one {# xhiro} other {# xhiro}}
+939|Aktiv
+940|Aktivizo
+941|Aktivizo gjithsesi
+942|Ku gjendet
+943|Këtë sezon nuk është në Pass.
+944|{ready} gati · {active} aktive
+945|Boost i Pass-it · jo zemra që merr në rrugë
+946|Shansi i dytë është një boost i Pass-it. Zemra që mbledh në rrugë nuk ka lidhje me të.
+947|{count, plural, one {# xhiro} other {# xhiro}} jashtë renditjes
+948|{count, plural, one {Me këtë boost, xhiroja e ardhshme nuk vlen për renditjen.} other {Me këtë boost, asnjë nga # xhirot e ardhshme nuk vlen për renditjen.}}
+949|Në përdorim
+950|Zgjidh titullin
+951|{count, plural, one {# i zhbllokuar} other {# të zhbllokuar}}
+952|Titulli yt del në kartën tënde të shoferit. Merre të parin në Pass.
+953|Hiqe titullin
+954|Këtë sezon
+955|Merr Premium
+956|Shiko Premium
+957|Premium për {price}
+958|Premium aktiv
+959|Premium Pass
+960|Rreshti Premium është i zhbllokuar për këtë sezon.
+961|Merr qasje te shpërblimet Premium të këtij sezoni. Zhbllokimi nuk kapërcen asnjë nivel.
+962|Kod dhuratë
+963|Premium nuk është i disponueshëm për momentin.
+964|Dëgjoje përsëri
+965|Te garazhi
+966|Niveli {n} · tani në garazhin tënd
+967|U mor · {reward}
+968|Arka bonus · {count, plural, one {+# monedhë} other {+# monedha}}
+969|Mision i ri ditor
+970|{boost} u aktivizua
+971|{title} në përdorim
+972|Titulli u hoq
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (Boost XP ×2)
+975|Battle Pass: +{xp} XP (prej tyre {bonus} nga XP e dyfishtë)
+976|U arrit niveli {n} i Pass-it!
+977|Misioni u krye: {mission} (+{xp} XP)
+978|U krye
+979|Ndërro
+980|Ditore
+981|Javore
+982|Misione të reja pas
+983|Misionet javore ecin pavarësisht nga ato ditore.
+984|Ndërrimin e sotëm e ke përdorur.
+985|Mund të ndërrosh një mision të papërfunduar në ditë.
+986|Ndërro misionin
+987|Ta ndërrosh “{mission}” me një mision të ri ditor? Progresi i deritanishëm i këtij misioni humbet. Një ndërrim në ditë.
+988|Misioni nuk ekziston më
+989|Bëj {count} km
+990|{count, plural, one {Bëj # kalim të ngushtë} other {Bëj # kalime të ngushta}}
+991|{count, plural, one {Bëj # kalim të ngushtë në një xhiro} other {Bëj # kalime të ngushta në një xhiro}}
+992|Bëj {count}× “Për një fije”
+993|Bëj {count}× “Për një fije” në një xhiro
+994|Ik nga policia {count}×
+995|Ik nga policia {count}× në një xhiro
+996|Bëj një xhiro mbi {count} km
+997|{count, plural, one {Bëj # xhiro mbi {min} km} other {Bëj # xhiro mbi {min} km}}
+998|Arri shumëzuesin ×{count}
+999|{count, plural, one {# xhiro me shumëzuesin ×{min}} other {# xhiro me shumëzuesin ×{min}}}
+1000|Arri shumëzuesin ×{min} në {count, plural, one {# xhiro} other {# xhiro}}
+1001|Përdor nitron {count}×
+1002|Bëj {count} km rresht pa përplasje
+1003|Kalo {count, plural, one {# dalje} other {# dalje}} në një xhiro
+1004|Në {count, plural, one {# xhiro} other {# xhiro}} kalo nga {min, plural, one {# dalje} other {# dalje}}
+1005|Përfundo {count, plural, one {# event} other {# evente}}
+1006|Hap korridorin e shpëtimit {count}×
+1007|Kalo nëpër {count, plural, one {# tunel} other {# tunele}}
+1008|Arri {count} km/h
+1009|{count, plural, one {# xhiro} other {# xhiro}} mbi {min} km/h
+1010|Arri {min} km/h në {count, plural, one {# xhiro} other {# xhiro}}
+1011|{count, plural, one {# pikë} other {# pikë}} në një xhiro
+1012|Mblidh {count, plural, one {# pikë} other {# pikë}}
+1013|{count}× slipstream
+1014|Shmang {count, plural, one {# shofer të paduruar} other {# shoferë të paduruar}}
+1015|Bëj {count} km në modalitetin Kundër trafikut
+1016|Luaj {count, plural, one {# ndeshje 1v1} other {# ndeshje 1v1}}
+1017|Fito {count, plural, one {# ndeshje 1v1} other {# ndeshje 1v1}}
+1018|{count}× “Parakalim djathtas”
+1019|Kalo {count, plural, one {# zonë punimesh} other {# zona punimesh}}
+1020|Le të të kapë radari {count}×
+1021|Mblidh {count, plural, one {# monedhë} other {# monedha}}
+1022|Mblidh {count, plural, one {# monedhë} other {# monedha}} gjatë xhirove
+1023|Ngit në {count, plural, one {# ditë} other {# ditë të ndryshme}}
+1024|Kryej {count, plural, one {# mision ditor} other {# misione ditore}}
+1025|Përballo stuhinë {count}×
+1026|Kalo {count, plural, one {# transport të rëndë} other {# transporte të rënda}}
+1027|Bëj {count, plural, one {# xhiro} other {# xhiro}}
+1028|{a} {b}
+1029|{info} Vjen me një përditësim.
+1030|{info}. Aktivizoje në Pass te “{tab}”.
+1031|{info}. Xhirot me boost nuk vlejnë për renditjen. Aktivizoje në Pass te “{tab}”.
+1032|{count, plural, one {# monedhë shtohet menjëherë në gjendjen tënde.} other {# monedha shtohen menjëherë në gjendjen tënde.}}
+1033|Makina vjen drejt e në garazhin tënd, bashkë me tuningun dhe pamjen.
+1034|Del në kartën tënde të shoferit nën emrin tënd. Zgjidhe në Pass te “{tab}”.
+1035|Sfondi i kartës sate të shoferit dhe i vendit tënd në renditje.
+1036|Kornizë rreth fotos sate të profilit – te profili dhe në renditje.
+1037|Kornizë për targën tënde, në të gjitha makinat e tua. Zgjidhe te profili nën “Korniza e targës”.
+1038|Modalitet i ri i neonit. Tuning → Pamja → Ekstra → Neoni (makina duhet të ketë neon poshtë).
+1039|Tym gomash me ngjyrë te “Dy korsi njëherësh”, te “Slallom” dhe te humbja e kontrollit. Tuning → Pamja → Ekstra → Tymi.
+1040|Kur nisesh, rrotat rrëshqasin pak në vend – me tym në ngjyrën tënde.

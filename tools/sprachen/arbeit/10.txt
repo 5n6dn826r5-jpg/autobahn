@@ -1,0 +1,260 @@
+2348||Premium gibt es aktuell per Geschenkcode.|Premium is currently available by gift code.|page.pass.premiumByCode: Fenster „Code einlösen“, geöffnet aus dem Battle Pass, solange es Premium (bezahlte Belohnungsreihe) nicht zu kaufen gibt: Erklärung über dem Eingabefeld
+2349||Platz {place}: {name}, {value}|Place {place}: {name}, {value}|board.podium.label: Bestenliste, Siegerpodest, nur vorgelesen. place = 1 bis 3, name = Spielername, value = fertige Punktzahl oder Zeit
+2350|28|Abzeichen im Profil|Profile badges|page.profile.badges.label: Fahrerprofil, Überschrift über der Auswahl der Abzeichen (klein dahinter: „– bis zu drei“); außerdem vorgelesener Name der Reihe mit den gewählten Abzeichen
+2351||Noch kein Abzeichen. Erfolge schaltest du beim Fahren frei.|No badges yet. You unlock achievements by driving.|page.profile.badges.none: Fahrerprofil, Auswahl der Abzeichen, solange der Spieler keins hat. Erfolge = Achievements
+2352||Titel gibt es im Battle Pass, für besiegte Rivalen, ab Meisterschaftsstufe 5 und auf Erfolgsstufe V.|You get titles in the Battle Pass, for beating rivals, from mastery level 5, and at achievement level V.|page.profile.titles.none: Fahrerprofil, Auswahl des Titels (Beiname des Fahrers), solange der Spieler keinen hat. Rivalen = Gegner im Spiel, Meisterschaft = Stufe eines Autos nach gefahrenen Kilometern, Erfolgsstufe V = römisch fünf, höchste Stufe eines Erfolgs
+2353|18|Ohne Titel|No title|page.profile.titles.without: Fahrerprofil, Auswahl des Titels: Knopf, um keinen Beinamen zu tragen
+2354|28|Ausgewähltes Fahrzeug|Selected vehicle|page.profile.showcase.selected: Fahrerprofil, kleine Zeile über dem Namen des Autos, mit dem gerade gefahren wird
+2355|28|Meisterschaft Stufe {level}|Mastery level {level}|page.profile.showcase.mastery: Fahrerprofil, unter dem Autonamen. Meisterschaft = Erfahrungsstufe dieses Autos (1 bis 10) nach gefahrenen Kilometern. level = Zahl
+2356|16|Distanz|Distance|page.best.distance: Fahrerprofil, Bestwerte, Etikett: insgesamt gefahrene Strecke
+2357|16|Serie|Streak|page.best.streak: Fahrerprofil, Bestwerte, Etikett: längste Folge von Tagen, an denen gespielt wurde (Wert z. B. „12 Tage“). Nicht „Serienzustand“
+2358|30|Nach früheren Regeln|Under previous rules|page.best.oldTitle: Fahrerprofil, Überschrift: Rekorde aus der Zeit, bevor die Punktewertung geändert wurde. Auch Zwischenzeile in der Bestenliste, Reiter „Meine“
+2359||Die Wertung wurde überarbeitet. Diese Rekorde bleiben dir erhalten, neue Fahrten zählen getrennt.|Scoring has been reworked. You keep these records, and new runs are counted separately.|page.best.oldText: Fahrerprofil, Erklärung unter „Nach früheren Regeln“
+2360|18|bis {date}|until {date}|page.best.oldUntil: Fahrerprofil, alte Rekorde, klein hinter dem Modus: galt bis zu diesem Tag. date = Datum
+2361|18|vom {date}|on {date}|page.best.oldFrom: Fahrerprofil, alte Rekorde, klein hinter der Strecke: an diesem Tag gefahren. date = Datum
+2362|32|Zeitrennen {track}|{track} time trial|page.best.oldTimeTrial: Fahrerprofil, alte Rekorde: Modus Zeitrennen auf dieser Strecke. track = Streckenname
+2363|18|Kennzeichen|License plate|page.plate.title: Seitentitel: Editor für das eigene Nummernschild
+2364||Nächste Kennzeichenänderung: <b>{price}</b>. Ausprobieren, Zufall und ein anderes Schildformat sind kostenlos.|Next license plate change: <b>{price}</b>. Trying things out, random plates, and switching the plate format are free.|page.plate.nextChange: Kennzeichen-Editor, Hinweis unter den Feldern. price = Betrag mit „Münzen“. Zufall = Knopf, der ein zufälliges Kennzeichen vorschlägt; Schildformat = Form des Schilds (einzeilig, zweizeilig)
+2365||Jedes Kennzeichen gibt es nur einmal: vergebene sind gesperrt.|Each license plate exists only once: taken ones are locked.|page.plate.uniqueNote: Kennzeichen-Editor, kleiner Hinweis: ein Kennzeichen, das ein anderer Spieler hat, ist nicht wählbar
+2366|18|Garage|Garage|garage.title: Seitentitel: eigene Autos ansehen, neue kaufen. Gleiches Wort wie der Knopf in der Leiste unten (home.nav.garage)
+2367|24|Demnächst verfügbar|Coming soon|garage.soon: Garage und Startseite (Zeile Wunschauto): dieses Auto ist angekündigt, aber noch nicht im Spiel
+2368||Fahrzeuge filtern|Filter vehicles|garage.filter.label: Garage, nur vorgelesen: Name der Reiterleiste „Alle / Im Besitz / Nicht im Besitz“
+2369||{tab}, {count, plural, one {# Fahrzeug} other {# Fahrzeuge}}|{tab}, {count, plural, one {# vehicle} other {# vehicles}}|garage.filter.tabLabel: Garage, Reiter der Leiste, nur vorgelesen. tab = Beschriftung des Reiters, count = Anzahl der Autos darin
+2370||Voriges Auto|Previous car|garage.car.previous: Garage und Tuning, Pfeilknopf, nur vorgelesen
+2371||Nächstes Auto|Next car|garage.car.next: Garage und Tuning, Pfeilknopf, nur vorgelesen
+2372||Dieses Auto tunen|Tune this car|garage.car.tune: Garage, Knopf mit Werkzeugsymbol, nur vorgelesen: öffnet das Tuning für das gezeigte Auto
+2373||Als Wunschauto markieren|Mark as dream car|garage.wish.add: Garage, Knopf mit Stern, nur vorgelesen: auf dieses Auto sparen
+2374|18|Wunschauto|Dream car|garage.wish.title: Garage, Zeile mit Stern unter dem Auto, auf das der Spieler spart; dahinter folgen mit „·“ getrennt die nächsten beiden Angaben
+2375|18|noch {km} km|{km} km to go|garage.wish.kmLeft: Garage und Startseite, Zeile „Wunschauto“: so viele Kilometer fehlen bis zur Freischaltung. km = fertige Zahl
+2376|24|noch {price}|{price} to go|garage.wish.coinsLeft: Garage und Startseite, Zeile „Wunschauto“: so viele Münzen fehlen noch. price = Betrag mit „Münzen“
+2377||Als Favorit markieren|Mark as favorite|garage.favorite.add: Garage, Knopf mit Herz, nur vorgelesen: eigenes Auto nach vorn stellen
+2378||Favorit entfernen|Remove from favorites|garage.favorite.remove: Garage, Knopf mit Herz, nur vorgelesen: Markierung wieder aufheben (das Auto bleibt)
+2379||Ansicht|View|garage.view.label: Garage, nur vorgelesen: Name des Umschalters Einzelansicht / Raster / Liste
+2380||Zurück zur Übersicht|Back to overview|garage.view.back: Garage, Zurück-Pfeil im Kopf, nur vorgelesen: von einem Auto zurück zu Raster oder Liste
+2381|32|Gekauft und ausgewählt.|Bought and selected.|garage.bought.message: Garage, Meldung mit Haken direkt nach dem Kauf eines Autos: es gehört dem Spieler, und mit ihm wird jetzt gefahren
+2382|24|Im Besitz ansehen|View owned cars|garage.bought.show: Garage, Knopf hinter „Gekauft und ausgewählt.“: wechselt zum Reiter „Im Besitz“
+2383|22|{done} / {goal} km|{done} / {goal} km|garage.progress.km: Garage, Fortschritt in Kilometern. done = gefahren, goal = nötig, beides fertige Zahlen [darf gleich bleiben]
+2384|30|{done} / {goal} {unit}|{done} / {goal} {unit}|garage.progress.unit: Garage, Fortschritt einer Sonderaufgabe. unit = gezählte Sache aus car.task.….unit („Runden“, „Punkte“). done = erreichter Stand, goal = Ziel, fertige Zahlen [darf gleich bleiben]
+2385|30|Meisterschaft · Stufe {level}|Mastery · Level {level}|garage.mastery.level: Garage, unter einem eigenen Auto: Erfahrungsstufe dieses Autos (1 bis 10) nach gefahrenen Kilometern. level = Zahl
+2386|18|Höchste Stufe|Max level|garage.mastery.max: Garage, rechts neben „Meisterschaft · Stufe 10“: mehr geht nicht
+2387|56|Nächste Belohnung: <em>{reward}</em>|Next reward: <em>{reward}</em>|garage.mastery.next: Garage, unter dem Balken der Meisterschaft. reward = z. B. „Profilrahmen Stahl“, „Titel „Supra-Fahrer““
+2388|16|{n} s auf 100|{n} s to 100|garage.spec.sprint: Garage, technische Daten: Sekunden von 0 auf 100 km/h, z. B. „3,9 s auf 100“. n = fertige Zahl, steht groß
+2389||Sonderaufgabe: {task}|Special task: {task}|garage.special.task: Garage, dieses Auto bekommt man für eine besondere Aufgabe statt für Münzen. task = ganzer Aufgabentext, z. B. „100 Runden mit je mindestens 1 km beenden“
+2390|48|{progress} · Aufgabe erfüllt|{progress} · Task completed|garage.special.done: Garage, Zeile unter der Sonderaufgabe. progress = Fortschritt wie „100 / 100 Runden“
+2391|60|{progress} · Aufgabe erfüllt – gespeichert|{progress} · Task completed – saved|garage.special.doneSaved: Garage, Sonderaufgabe geschafft, aber das Auto ist noch nicht im Spiel: der Erfolg ist gespeichert. progress = Fortschritt
+2392|48|{progress} · danach kostenlos|{progress} · then it’s free|garage.special.freeAfter: Garage, Sonderaufgabe läuft noch: ist sie geschafft, gibt es das Auto umsonst. progress = Fortschritt wie „12 / 100 Runden“
+2393|48|Nur im Battle Pass · Stufe {level} (Premium)|Battle Pass only · Tier {level} (Premium)|garage.unlock.passPremium: Garage, Auto gibt es nur als Belohnung im Battle Pass. level = Passstufe, Premium = bezahlte Belohnungsreihe
+2394|48|Nur im Battle Pass · Stufe {level} (Gratis)|Battle Pass only · Tier {level} (Free)|garage.unlock.passFree: Garage, wie passPremium, aber in der kostenlosen Belohnungsreihe. level = Passstufe (Zahl), Gratis = kostenlose Reihe
+2395|60|Nicht im Shop kaufbar – im Pass freispielen.|Not for sale in the shop – unlock it in the pass.|garage.unlock.passOnly: Garage, zweite Zeile unter „Nur im Battle Pass“. Pass = Battle Pass
+2396|36|Ab {km} km · {price}|From {km} km · {price}|garage.unlock.fromKm: Garage, Bedingung und Preis eines Autos: ab dieser Gesamtstrecke kaufbar. km = Zahl, price = Betrag mit „Münzen“
+2397|32|Sofort · {price}|Available now · {price}|garage.unlock.now: Garage, Auto ohne Kilometer-Bedingung: gleich kaufbar. price = Betrag mit „Münzen“
+2398|52|Gefahren: {done} / {goal} km · noch {left} km|Driven: {done} / {goal} km · {left} km to go|garage.unlock.driven: Garage, Fortschritt bis zur Freischaltung. done = gefahren, goal = nötig, left = fehlend, fertige Zahlen
+2399|52|Gefahren: {done} / {goal} km · Strecke erreicht|Driven: {done} / {goal} km · distance reached|garage.unlock.drivenDone: Garage, nötige Kilometer sind gefahren (Strecke = Entfernung), es fehlt höchstens noch Geld. done = gefahren, goal = nötig, fertige Zahlen
+2400|36|Noch {price} bis zum Preis|{price} still needed|garage.unlock.missingCoins: Garage: so viele Münzen fehlen zum Kauf. price = Betrag mit „Münzen“
+2401|16|Fahren|Drive|garage.button.drive: Garage, Hauptknopf unter einem eigenen Auto: dieses Auto auswählen und damit fahren
+2402|26|Kaufen · {price}|Buy · {price}|garage.button.buy: Garage und Tuning, Hauptknopf: Auto oder Teil kaufen. price = Betrag mit „Münzen“
+2403|26|Battle Pass · Stufe {level}|Battle Pass · Tier {level}|garage.button.pass: Garage, gesperrter Hauptknopf: Auto gibt es auf dieser Stufe des Battle Pass. level = Passstufe (Zahl)
+2404|28|Gesperrt · noch {km} km|Locked · {km} km to go|garage.button.lockedKm: Garage, gesperrter Hauptknopf mit Schloss: so viele Kilometer fehlen. km = fertige Zahl
+2405|30|Gesperrt · noch {price}|Locked · {price} short|garage.button.lockedCoins: Garage und Tuning, gesperrter Hauptknopf mit Schloss: so viele Münzen fehlen. price = Betrag mit „Münzen“
+2406|24|Probefahrt · Video|Test drive · Video|garage.trial.title: Garage, Knopf: ein gesperrtes Auto für eine Fahrt ausprobieren, dafür ein Werbevideo ansehen
+2407|34|{count, plural, one {eine Fahrt · noch #× heute} other {eine Fahrt · noch #× heute}}|{count, plural, one {one run · #× left today} other {one run · #× left today}}|garage.trial.left: Garage, kleine Zeile im Knopf „Probefahrt · Video“: ein Video gilt für eine Fahrt, count = wie oft das heute noch geht
+2408|34|Für heute aufgebraucht|Used up for today|garage.trial.none: Garage, kleine Zeile im gesperrten Knopf „Probefahrt · Video“: heute keine Probefahrt mehr
+2409|34|Video läuft …|Video playing…|garage.trial.playing: Garage, kleine Zeile im Knopf „Probefahrt · Video“, während das Werbevideo läuft
+2410|24|Kauf bestätigen|Confirm purchase|garage.buy.title: Garage, Titel des Fensters vor dem Kauf eines Autos
+2411|14|Tuning|Tuning|garage.tuning.title: Seitentitel, Knopf in der Garage und Bereich im Showroom: Autos umbauen und gestalten
+2412|12|Optik|Looks|garage.tuning.looks: Garage → Tuning, Reiter neben Motor, Federung, Handling, Nitro: Aussehen des Autos
+2413|18|nicht gewählt|not selected|garage.tuning.notSelected: Garage → Tuning, klein hinter dem Autonamen: gezeigt wird ein anderes eigenes Auto als das, mit dem gefahren wird
+2414|12|Eingebaut|Installed|garage.tuning.stage.installed: Garage → Tuning, Kachel einer Stufe: Teil sitzt gerade im Auto
+2415|12|Gekauft|Bought|garage.tuning.stage.bought: Garage → Tuning, Kachel einer Stufe: gehört dem Spieler, ist aber gerade nicht eingebaut
+2416||Serienzustand: mehr Beschleunigung und Höchstgeschwindigkeit gibt es ab Stufe I.|Stock: you get more acceleration and top speed from stage I.|garage.tuning.stockInfo.engine: Garage → Tuning, Bereich Motor, wenn der Werkszustand gewählt ist: Vorteile gibt es erst ab Tuningstufe I (römisch eins). Der deutsche Satz ist aus einer kleingeschriebenen Aufzählung entstanden: normale Groß-/Kleinschreibung und Grammatik der eigenen Sprache verwenden
+2417||Serienzustand: Tieferlegung, weniger Wanken und mehr Ruhe beim Spurwechsel gibt es ab Stufe I.|Stock: you get a lowered ride, less body roll, and steadier lane changes from stage I.|garage.tuning.stockInfo.suspension: Garage → Tuning, Bereich Federung, wenn der Werkszustand gewählt ist: Vorteile gibt es erst ab Tuningstufe I (römisch eins). Der deutsche Satz ist aus einer kleingeschriebenen Aufzählung entstanden: normale Groß-/Kleinschreibung und Grammatik der eigenen Sprache verwenden
+2418||Serienzustand: direktere Lenkung, mehr Grip und schnelleren Spurwechsel gibt es ab Stufe I.|Stock: you get more direct steering, more grip, and faster lane changes from stage I.|garage.tuning.stockInfo.handling: Garage → Tuning, Bereich Handling, wenn der Werkszustand gewählt ist: Vorteile gibt es erst ab Tuningstufe I (römisch eins). Der deutsche Satz ist aus einer kleingeschriebenen Aufzählung entstanden: normale Groß-/Kleinschreibung und Grammatik der eigenen Sprache verwenden
+2419||Serienzustand: längeren und stärkeren Schub gibt es ab Stufe I.|Stock: you get a longer and stronger boost from stage I.|garage.tuning.stockInfo.nitro: Garage → Tuning, Bereich Nitro, wenn der Werkszustand gewählt ist: Vorteile gibt es erst ab Tuningstufe I (römisch eins). Der deutsche Satz ist aus einer kleingeschriebenen Aufzählung entstanden: normale Groß-/Kleinschreibung und Grammatik der eigenen Sprache verwenden
+2420||Höchste Stufe erreicht. Alle Stufen bleiben gekauft und lassen sich jederzeit wechseln.|Highest stage reached. You keep every stage you’ve bought and can switch between them at any time.|garage.tuning.maxReached: Garage → Tuning, unter der Wirkungstabelle, wenn Stufe III gekauft ist
+2421|24|Stufe {level} eingebaut|Stage {level} installed|garage.tuning.button.installed: Garage → Tuning, Hauptknopf (gesperrt, mit Haken): diese Tuningstufe ist aktiv. level = I, II oder III
+2422|24|Serie eingebaut|Stock installed|garage.tuning.button.stockInstalled: Garage → Tuning, Hauptknopf (gesperrt, mit Haken): Werkszustand ist aktiv
+2423|24|Stufe {level} einbauen|Install stage {level}|garage.tuning.button.install: Garage → Tuning, Hauptknopf: schon gekaufte Tuningstufe einbauen. level = I, II oder III
+2424|24|Serie einbauen|Install stock|garage.tuning.button.installStock: Garage → Tuning, Hauptknopf: zurück auf den Werkszustand
+2425|26|Erst Stufe {level} kaufen|Buy stage {level} first|garage.tuning.button.buyFirst: Garage → Tuning, gesperrter Hauptknopf: die Stufe davor fehlt noch. level = I oder II
+2426|32|Stufe {level} kaufen · {price}|Buy stage {level} · {price}|garage.tuning.button.buy: Garage → Tuning, Hauptknopf. level = I, II oder III, price = Betrag mit „Münzen“
+2427|24|{area} Stufe {level}|{area} stage {level}|garage.tuning.buyTitle: Garage → Tuning, Titel des Kauffensters. area = Motor, Federung, Handling oder Nitro, level = I, II oder III
+2428||Zurück zu Motor, Federung, Handling, Nitro|Back to engine, suspension, handling, nitro|garage.tuning.backToAreas: Garage → Tuning → Optik, Zurück-Pfeil, nur vorgelesen: verlässt die Optik, zurück zu den vier Leistungsbereichen
+2429|12|Boost|Boost|garage.optic.boost: Garage → Tuning → Optik, Reiter: Farbe der Flammen beim Nitro-Schub
+2430|12|Sticker|Stickers|garage.optic.stickers: Garage → Tuning → Optik, Reiter: Aufkleber auf dem Auto
+2431|12|Bodykit|Body kit|garage.optic.bodykit: Garage → Tuning → Optik, Reiter und Titel des Kauffensters: Anbauteile wie Spoiler und Schweller
+2432|12|Extras|Extras|garage.optic.extras: Garage → Tuning → Optik, Reiter: Tönung, Unterboden, Hupe, Qualm, Auspuff
+2433|12|Hupe|Horn|garage.optic.horn: Garage → Tuning → Optik → Extras, Knopf: Hupton wählen
+2434|12|Qualm|Smoke|garage.optic.smoke: Garage → Tuning → Optik → Extras, Knopf: Farbe des Reifenqualms
+2435|12|Auspuff|Exhaust|garage.optic.exhaust: Garage → Tuning → Optik → Extras, Knopf: Klang und Effekt des Auspuffs
+2436|18|Pass-Stufe {level}|Pass tier {level}|garage.optic.passLevel: Garage → Tuning → Optik → Extras, klein an einem gesperrten Qualm oder Auspuffeffekt: Belohnung auf dieser Stufe des Battle Pass. level = Passstufe (Zahl)
+2437|18|Battle Pass|Battle Pass|garage.optic.fromPass: Garage → Tuning → Optik → Extras, klein an einer gesperrten Hupe: gibt es nur im Battle Pass. Auch im Fahrerprofil an einem gesperrten Kennzeichen-Rahmen
+2438|14|Vorschau|Preview|garage.optic.state.preview: Garage → Tuning → Optik → Extras: Tönung ist nur zur Ansicht am Auto, noch nicht gekauft
+2439|14|Ausgerüstet|Equipped|garage.optic.state.equipped: Garage → Tuning → Optik → Extras: diese Tönung ist gerade am Auto
+2440|44|{category}: {option} · {state}|{category}: {option} · {state}|garage.optic.itemState: Garage → Tuning → Optik → Extras, Zeile unter der Auswahl, z. B. „Tönung: Mittel · Vorschau“. state = Vorschau, Ausgerüstet oder Im Besitz. category = Art des Teils (Tönung), option = gewählte Ausführung (Mittel) [darf gleich bleiben]
+2441|32|{category}: {option}|{category}: {option}|garage.optic.itemTitle: Garage → Tuning → Optik → Extras, Titel des Kauffensters, z. B. „Tönung: Mittel“. category = Art des Teils (Tönung), option = gewählte Ausführung (Mittel) [darf gleich bleiben]
+2442|18|Auswählen|Equip|garage.optic.select: Garage → Tuning → Optik → Extras, Hauptknopf: gekaufte Tönung ans Auto nehmen
+2443|24|Auspuffsound|Exhaust sound|garage.exhaust.title: Garage → Tuning → Optik → Extras → Auspuff, Überschrift: Klang des Auspuffs
+2444|20|Originalklang|Original sound|garage.exhaust.stockText: Garage → Tuning → Optik → Auspuff, kleine Zeile im Knopf „Serie“ (Werkszustand)
+2445|10|Sport|Sport|garage.exhaust.sport: Garage → Tuning → Optik → Auspuff, Name eines Auspuffklangs
+2446|20|Tiefer unter Last|Deeper under load|garage.exhaust.sportText: Garage → Tuning → Optik → Auspuff, kleine Zeile im Knopf „Sport“: tieferer Klang beim Gasgeben
+2447|10|Race|Race|garage.exhaust.race: Garage → Tuning → Optik → Auspuff, Name eines Auspuffklangs (Rennsport)
+2448|20|Direkt und rau|Direct and raw|garage.exhaust.raceText: Garage → Tuning → Optik → Auspuff, kleine Zeile im Knopf „Race“: rauer, direkter Klang
+2449|22|ab Motor Stufe {level}|needs engine stage {level}|garage.exhaust.needEngine: Garage → Tuning → Optik → Auspuff, kleine Zeile im gesperrten Klang: braucht Motor-Tuning dieser Stufe. level = I oder III
+2450|16|Anhören|Listen|garage.exhaust.listen: Garage → Tuning → Optik → Auspuff, Knopf: Klang probehören
+2451|24|Effekt|Effect|garage.exhaust.effect: Garage → Tuning → Optik → Auspuff, Überschrift über der Auswahl Flammen / Fehlzündungen
+2452||Flammen beim Zünden und Ende von Nitro · Fehlzündungen knallen am Ende und in Race beim Gaswegnehmen|Flames when nitro kicks in and when it ends · Backfires bang when nitro ends and, with Race, when you let off the gas|garage.exhaust.hint: Garage → Tuning → Optik → Auspuff, Erklärung unter den Effekten. Race = Auspuffklang „Race“; Fehlzündungen = Knallen aus dem Auspuff
+2453|26|Burnout beim Start|Burnout at launch|garage.smoke.burnout: Garage → Tuning → Optik → Qualm, Schalter: Reifen drehen am Start mit Rauch durch
+2454||Farbiger Qualm bei Doppel- und Slalom-Manövern und bei Kontrollverlust|Colored smoke during double lane changes, slaloms, and loss of control|garage.smoke.hint: Garage → Tuning → Optik → Qualm, Erklärung: wann der farbige Reifenqualm zu sehen ist. Doppel = Doppelspurwechsel (zwei Spuren in einem Zug), Slalom = mehrere Spurwechsel hin und her
+2455||Antippen zum Probehören · beim Fahren mit dem Hupen-Knopf|Tap to listen · use the horn button while driving|garage.horn.hint: Garage → Tuning → Optik → Hupe, Erklärung unter den Huptönen
+2456||Dein persönliches Kennzeichen|Your personal license plate|garage.plate.label: Garage → Tuning → Optik, nur vorgelesen: Bild des eigenen Nummernschilds
+2457||Dein persönliches Kennzeichen – gilt für alle deine Autos|Your personal license plate – applies to all your cars|garage.plate.text: Garage → Tuning → Optik, Zeile unter dem Bild des Nummernschilds
+2458|24|Kennzeichen ändern|Change license plate|garage.plate.change: Garage → Tuning → Optik, Hauptknopf: öffnet den Kennzeichen-Editor. Auch Knopf im Fahrerprofil neben „Profil bearbeiten“
+2459||Schnellauswahl|Quick select|garage.bodykit.quickSelect: Garage → Tuning → Optik → Bodykit, nur vorgelesen: fertige Zusammenstellungen (Serie, Sport, Performance, Widebody)
+2460||Oberfläche {part}|{part} finish|garage.bodykit.finishLabel: Garage → Tuning → Optik → Bodykit, nur vorgelesen: Wahl zwischen Wagenfarbe, Glanzschwarz, Carbon … für ein Teil. part = z. B. „Heckspoiler“
+2461||Teile werden geladen …|Loading parts…|garage.bodykit.loading: Garage → Tuning → Optik → Bodykit, Hinweis: 3D-Modelle werden geholt
+2462||Die Teile sind gerade nicht erreichbar. Sie erscheinen, sobald du wieder online bist.|The parts can’t be reached right now. They’ll appear as soon as you’re back online.|garage.bodykit.offline: Garage → Tuning → Optik → Bodykit, Hinweis ohne Internetverbindung
+2463||Für dieses Fahrzeug gibt es keine Bodykit-Teile.|There are no body kit parts for this vehicle.|garage.bodykit.none: Garage → Tuning → Optik → Bodykit, Hinweis statt der Auswahl
+2464||Für dieses Modell nicht verfügbar: {parts}.|Not available for this model: {parts}.|garage.bodykit.unavailable: Garage → Tuning → Optik → Bodykit, Hinweis. parts = Teile mit Komma getrennt, z. B. „Motorhaube, Widebody“
+2465||Ein Kauf schaltet alle Varianten und Oberflächen des Teils frei. Nur Optik: Fahrverhalten und Trefferfläche bleiben unverändert.|One purchase unlocks all variants and finishes of the part. Looks only: handling and hitbox stay the same.|garage.bodykit.note: Garage → Tuning → Optik → Bodykit, Hinweis unter der Auswahl. Trefferfläche = Bereich des Autos, der bei Kollisionen zählt (Hitbox)
+2466|30|Zu wenig Münzen · {price}|Not enough coins · {price}|garage.bodykit.tooExpensive: Garage → Tuning → Optik → Bodykit, gesperrter Hauptknopf. price = Preis als Zahl ohne Währung
+2467|32|Übernehmen · {price}|Apply · {price}|garage.bodykit.applyPrice: Garage → Tuning → Optik → Bodykit, Hauptknopf: gewählte Teile kaufen und anbauen. price = Betrag mit „Münzen“
+2468|28|Showroom lädt …|Loading showroom…|showroom.loading: Showroom (Auto und Profil eines Fahrers ansehen): Hinweis, bis das Auto erscheint
+2469||Zurück zur Bestenliste|Back to leaderboard|showroom.backToBoard: Showroom (Auto und Profil eines Fahrers ansehen), Zurück-Pfeil im Kopf, nur vorgelesen
+2470|24|Auto auswählen|Choose car|showroom.pickCar: Showroom (Auto und Profil eines Fahrers ansehen), Knopf nur im eigenen Showroom: bestimmen, welches eigene Auto hier steht
+2471|14|Blockieren|Block|showroom.block.add: Showroom (Auto und Profil eines Fahrers ansehen), kleiner Knopf: diesen Spieler ausblenden
+2472|22|Blockierung aufheben|Unblock|showroom.block.remove: Showroom (Auto und Profil eines Fahrers ansehen), derselbe Knopf, wenn der Spieler schon blockiert ist
+2473|14|Melden|Report|showroom.report.open: Showroom (Auto und Profil eines Fahrers ansehen), kleiner Knopf: Spieler wegen Regelverstoß melden
+2474||Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.|You need an internet connection to view other driver profiles.|showroom.error.offline: Showroom (Auto und Profil eines Fahrers ansehen), Meldung statt des Autos
+2475||Kein öffentliches Fahrerprofil gefunden.|No public driver profile found.|showroom.error.notFound: Showroom (Auto und Profil eines Fahrers ansehen), Meldung statt des Autos; auch Ergebnis der Suche in der Bestenliste ohne Treffer
+2476||Dieses Fahrerprofil ist privat.|This driver profile is private.|showroom.error.private: Showroom (Auto und Profil eines Fahrers ansehen), Meldung statt des Autos: der Spieler hat sein Profil verborgen
+2477||Dieser Showroom ist nicht öffentlich.|This showroom isn’t public.|showroom.error.hidden: Showroom (Auto und Profil eines Fahrers ansehen), Meldung statt des Autos: der Spieler zeigt sein Auto niemandem
+2478||Du hast noch kein Fahrzeug ausgestellt. Such dir eins deiner Autos aus.|You don’t have a vehicle on display yet. Pick one of your cars.|showroom.error.noCarOwn: Showroom (Auto und Profil eines Fahrers ansehen), eigener Showroom ohne Auto; darunter der Knopf „Auto auswählen“
+2479||Dieser Spieler hat noch kein Fahrzeug ausgestellt.|This player doesn’t have a vehicle on display yet.|showroom.error.noCar: Showroom (Auto und Profil eines Fahrers ansehen), Meldung statt des Autos
+2480||Dieses Fahrzeug ist in deiner aktuellen Spielversion noch nicht verfügbar.|This vehicle isn’t available in your current game version yet.|showroom.error.carUnavailable: Showroom (Auto und Profil eines Fahrers ansehen), Meldung: der andere hat ein neueres Auto, das diese Spielversion nicht kennt
+2481||Das Fahrzeug konnte nicht geladen werden.|The vehicle couldn’t be loaded.|showroom.error.loadFailed: Showroom (Auto und Profil eines Fahrers ansehen), Fehlermeldung statt des Autos
+2482|16|Platz {rank}|Place {rank}|showroom.rank: Showroom (Auto und Profil eines Fahrers ansehen), klein unter dem Fahrernamen: Rang in der Bestenliste. rank = Zahl
+2483||Likes für alle Fahrzeuge|Likes for all vehicles|showroom.likes.total: Showroom (Auto und Profil eines Fahrers ansehen), Tooltip an der Zahl mit Herz: alle „Gefällt mir“ dieses Fahrers
+2484||Gefällt mir|Like|showroom.likes.label: Showroom (Auto und Profil eines Fahrers ansehen), Knopf mit Herz, nur vorgelesen: dem Auto ein Like geben
+2485||Eigene Fahrzeuge kannst du nicht liken|You can’t like your own vehicles|showroom.likes.own: Showroom (Auto und Profil eines Fahrers ansehen), Tooltip am gesperrten Herz-Knopf beim eigenen Auto
+2486||Leg zuerst ein Fahrerprofil an, um Likes zu vergeben.|Create a driver profile first to give likes.|showroom.likes.needProfile: Showroom (Auto und Profil eines Fahrers ansehen), Fehlermeldung unter dem Herz-Knopf
+2487||Dein Like konnte nicht gespeichert werden. Versuche es erneut.|Your like couldn’t be saved. Try again.|showroom.likes.failed: Showroom (Auto und Profil eines Fahrers ansehen), Fehlermeldung unter dem Herz-Knopf
+2488|26|Fahrzeugdaten|Vehicle specs|showroom.data.title: Showroom (Auto und Profil eines Fahrers ansehen), aufklappbarer Bereich: technische Daten des Autos
+2489|28|Leistung|Power|showroom.data.power: Showroom (Auto und Profil eines Fahrers ansehen), Fahrzeugdaten, Zeilenname: Motorleistung in PS
+2490|16|→ {value}|→ {value}|showroom.data.tuned: Showroom (Auto und Profil eines Fahrers ansehen), Fahrzeugdaten, hinter dem Werkswert: Wert mit Tuning, z. B. „250 km/h → 262 km/h“. In Schriften von rechts nach links ←. value = Wert mit Tuning samt Einheit [darf gleich bleiben]
+2491|28|Mit diesem Auto gefahren|Driven with this car|showroom.data.driven: Showroom (Auto und Profil eines Fahrers ansehen), Fahrzeugdaten, Zeilenname; der Wert ist eine Strecke in km
+2492|14|Stufe {level}|Stage {level}|showroom.data.stage: Showroom (Auto und Profil eines Fahrers ansehen), Bereich Tuning, Wert neben Motor, Federung …: Tuningstufe. level = I, II oder III
+2493|26|Fahrerstatistik|Driver stats|showroom.stats.title: Showroom (Auto und Profil eines Fahrers ansehen), aufklappbarer Bereich: Zahlen des Fahrers
+2494|28|Höchstgeschwindigkeit|Top speed|showroom.stats.topSpeed: Showroom (Auto und Profil eines Fahrers ansehen), Fahrerstatistik, Zeilenname: höchstes je gefahrenes Tempo. Auch im Fahrerprofil
+2495|28|Gefahrene Kilometer|Kilometers driven|showroom.stats.kilometers: Showroom (Auto und Profil eines Fahrers ansehen), Fahrerstatistik, Zeilenname. Auch im Fahrerprofil
+2496|28|Fahrzeuge|Vehicles|showroom.stats.cars: Showroom (Auto und Profil eines Fahrers ansehen), Fahrerstatistik, Zeilenname: Autos im Besitz, Wert z. B. „12 / 40“. Auch Überschrift im Fahrerprofil über den Angaben zu den eigenen Autos
+2497|28|Meistgefahren|Most driven|showroom.stats.mostDriven: Showroom (Auto und Profil eines Fahrers ansehen), Fahrerstatistik, Zeilenname: Auto mit den meisten Fahrten; der Wert ist ein Autoname. Auch im Fahrerprofil
+2498|28|Abgeschlossene Missionen|Missions completed|showroom.stats.missions: Showroom (Auto und Profil eines Fahrers ansehen), Fahrerstatistik, Zeilenname: Anzahl erledigter Aufgaben
+2499|28|Erhaltene Likes|Likes received|showroom.stats.likes: Showroom (Auto und Profil eines Fahrers ansehen), Fahrerstatistik, Zeilenname
+2500||Licht: Tag/Nacht mit Scheinwerfern|Light: day/night with headlights|showroom.tool.light: Showroom (Auto und Profil eines Fahrers ansehen), Symbolknopf neben dem Auto (vorgelesen und Tooltip): schaltet auf Nacht mit eingeschalteten Scheinwerfern und zurück
+2501||Motor starten|Start engine|showroom.tool.engine: Showroom (Auto und Profil eines Fahrers ansehen), Symbolknopf neben dem Auto (vorgelesen und Tooltip): Motorklang abspielen
+2502||Hupe|Horn|showroom.tool.horn: Showroom (Auto und Profil eines Fahrers ansehen), Symbolknopf neben dem Auto (vorgelesen und Tooltip): Hupe des Autos anhören
+2503||Boost|Boost|showroom.tool.boost: Showroom (Auto und Profil eines Fahrers ansehen), Symbolknopf neben dem Auto (vorgelesen und Tooltip): Nitro-Flammen ansehen
+2504||Kamera zurücksetzen|Reset camera|showroom.tool.camera: Showroom (Auto und Profil eines Fahrers ansehen), Symbolknopf neben dem Auto (vorgelesen und Tooltip): Blickwinkel wie am Anfang
+2505|24|Strecke wählen|Choose route|page.track.title: Seitentitel und Eintrag im Menü: Auswahl der Strecke (Welt: Autobahn, Alpenpass …), nicht der Entfernung
+2506||Strecke|Route|page.track.label: Seite „Strecke wählen“, nur vorgelesen: Name der Auswahlgruppe mit den fünf Strecken (Welten), nicht die Entfernung
+2507|22|Erfolge|Achievements|page.achievements.title: Seitentitel, Kachel im Menü und Knopf im Fahrerprofil: dauerhafte Erfolge (Achievements)
+2508|28|von {total} Erfolgen|of {total} achievements|page.achievements.total: Seite „Erfolge“ (dauerhafte Erfolge, 21 Reihen mit je fünf Stufen), Kopf: steht direkt hinter einer großen Zahl, zusammen gelesen „12 von 105 Erfolgen“. total = alle Erfolge (105)
+2509|24|{value} / {goal}|{value} / {goal}|page.achievements.progress: Seite „Erfolge“ (dauerhafte Erfolge, 21 Reihen mit je fünf Stufen), Fortschritt der aktuellen Stufe, z. B. „12,5 km / 50 km“ oder „120 / 500“. value = eigener Stand, goal = Ziel, beide fertig mit Einheit [darf gleich bleiben]
+2510|12|/ {goal}|/ {goal}|page.achievements.goal: Seite „Erfolge“ (dauerhafte Erfolge, 21 Reihen mit je fünf Stufen), rechts in der Zeile unter dem eigenen Wert: Ziel der nächsten Stufe, z. B. „/ 50 km“. goal = Ziel, fertig mit Einheit [darf gleich bleiben]
+2511|46|Stufe {stage}: {goal}|Level {stage}: {goal}|page.achievements.nextStage: Seite „Erfolge“ (dauerhafte Erfolge, 21 Reihen mit je fünf Stufen), kleine Zeile unter dem Namen: nächste Stufe und was dafür nötig ist. stage = I bis V, goal = z. B. „50 km insgesamt“
+2512|48|Alle Stufen erreicht · Titel freigeschaltet|All levels reached · Title unlocked|page.achievements.allDone: Seite „Erfolge“ (dauerhafte Erfolge, 21 Reihen mit je fünf Stufen), kleine Zeile unter dem Namen einer fertigen Reihe. Titel = Zusatz unter dem Spielernamen
+2513||Belohnung je Stufe: Abzeichen {stages} · Stufe V zusätzlich Titel „{title}“|Reward per level: badge {stages} · Level V also gives the title “{title}”|page.achievements.reward: Seite „Erfolge“ (dauerhafte Erfolge, 21 Reihen mit je fünf Stufen), Text in der aufgeklappten Reihe. stages = „I · II · III · IV · V“, title = Name des Profiltitels (gleich wie der Name der Reihe)
+2514|28|{region} / {distance}|{region} / {distance}|page.timeTrial.track: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), kleine Zeile über dem Streckennamen: Land und Länge, z. B. „Schweiz / 5 km“. region = Land, distance = Länge mit Einheit [darf gleich bleiben]
+2515|22|Startzeit|Starting time|page.timeTrial.startTime: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Zeile, rechts steht „32 s“: so viele Sekunden zeigt die Uhr am Anfang (Zeitguthaben, keine Uhrzeit)
+2516|44|Vier Zwischentore geben je {bonus} s|Four gates add {bonus} s each|page.timeTrial.startTimeText: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), kleine Zeile unter „Startzeit“: jedes der vier Tore auf der Strecke schenkt so viele Sekunden dazu. bonus = Sekunden (Zahl)
+2517||Streckenverlauf: Tore bei 1 bis 4 km, Ziel bei 5 km|Route overview: gates at 1 to 4 km, finish at 5 km|page.timeTrial.routeLabel: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), nur vorgelesen: Name der Leiste mit den fünf Kilometermarken
+2518|28|Startaufstellung|Starting grid|page.timeTrial.grid: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Zwischenüberschrift über Auto, Bestzeit und Strecke
+2519|34|Einheitswagen · Serie|Same car for all · Stock|page.timeTrial.loanerText: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), kleine Zeile unter dem Autonamen: alle fahren dasselbe Auto, Serie = ohne Tuning, wie ab Werk
+2520|26|Deine Bestzeit|Your best time|page.timeTrial.yourBest: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Zeile mit der eigenen schnellsten Zeit; auch Name der Auswahl „gegen die eigene Bestzeit fahren“
+2521|40|Ohne Nitro, Rettung und Extras|No nitro, rescue, or extras|page.timeTrial.noExtras: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), kleine Zeile unter „Deine Bestzeit“: Regeln. Rettung = Weiterfahren nach einem Crash
+2522|26|Strecke wechseln|Change route|page.timeTrial.changeTrack: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Zeile zum Antippen: andere Strecke (Welt) wählen
+2523|28|Gegner|Opponent|page.timeTrial.opponent: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Zwischenüberschrift über der Auswahl: ohne Geist, eigene Bestzeit oder Fahrt eines Freundes
+2524||Gegner im Zeitrennen|Opponent in the time trial|page.timeTrial.opponentLabel: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), nur vorgelesen: Name der Auswahlgruppe
+2525|26|Ohne Geist|No ghost|page.timeTrial.noGhost: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Auswahl: kein durchsichtiges Auto (Geist = aufgezeichnete Fahrt, die mitfährt)
+2526|40|Allein gegen die Uhr|Alone against the clock|page.timeTrial.noGhostText: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), kleine Zeile unter „Ohne Geist“
+2527|40|Fährt als Geist mit|Races along as a ghost|page.timeTrial.ownGhostText: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), kleine Zeile unter der Auswahl „Deine Bestzeit“: die eigene schnellste Fahrt fährt als durchsichtiges Auto mit
+2528||Geteilte Fahrten von Freunden werden geladen …|Loading runs shared by friends…|page.timeTrial.friendsLoading: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Zeile in der Gegnerauswahl während des Ladens
+2529||Gib dir im Fahrerprofil einen Namen, dann können Freunde dir Fahrten als Geist schicken.|Set a name in your driver profile so friends can send you runs as ghosts.|page.timeTrial.friendsNeedName: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Hinweis in der Gegnerauswahl, wenn der Spieler noch keinen Namen hat
+2530||Noch keine geteilte Fahrt eines Freundes auf dieser Strecke.|No runs shared by friends on this route yet.|page.timeTrial.friendsEmpty: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Hinweis in der Gegnerauswahl
+2531||Geteilte Fahrten sind auf dem Server noch nicht eingerichtet.|Shared runs aren’t set up on the server yet.|page.timeTrial.friendsSetup: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Hinweis in der Gegnerauswahl
+2532||Geteilte Fahrten gerade nicht erreichbar. Du kannst trotzdem fahren.|Can’t reach shared runs right now. You can still drive.|page.timeTrial.friendsOffline: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Hinweis in der Gegnerauswahl bei fehlender Verbindung
+2533|34|Geteilte Fahrt|Shared run|page.timeTrial.sharedRun: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), kleine Zeile unter dem Namen eines Freundes, wenn man selbst noch keine Bestzeit hat
+2534|34|Bestzeit an Freunde senden|Send best time to friends|page.timeTrial.shareBest: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Zeile zum Antippen: eigene schnellste Fahrt für Freunde freigeben
+2535|44|Du wählst, wer sie sehen darf|You choose who can see it|page.timeTrial.shareBestText: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), kleine Zeile darunter; „sie“ = die Bestzeit
+2536|28|Leihwagen lädt …|Loading loaner car…|page.timeTrial.loading: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Aufschrift des Startknopfs, während das geliehene Auto geladen wird
+2537|34|Leihwagen und Geist laden …|Loading loaner car and ghost…|page.timeTrial.loadingGhost: Seite „Zeitrennen“ vor dem Start (5 km gegen die Uhr), Aufschrift des Startknopfs, während Auto und Geist geladen werden
+2538|22|Bestenliste|Leaderboard|board.title: Seitentitel der Bestenliste (Rangliste aller Spieler)
+2539|9|Woche|Week|board.tab.week: Bestenliste, Reiter (sechs nebeneinander, sehr eng): Punkte dieser Woche
+2540|9|Gesamt|All-time|board.tab.all: Bestenliste, Reiter und Filter (sehr eng): seit Beginn, nicht nur diese Woche
+2541|9|Freunde|Friends|board.tab.friends: Bestenliste, Reiter (sechs nebeneinander, sehr eng): nur Freunde
+2542|11|Zeitrennen|Time trial|board.tab.timeTrial: Bestenliste, Reiter (sechs nebeneinander, sehr eng): schnellste Zeiten im Modus Zeitrennen
+2543|10|Showroom|Showroom|board.tab.showroom: Bestenliste, Reiter (sechs nebeneinander, sehr eng): ausgestellte Autos nach Likes
+2544|9|Meine|Mine|board.tab.mine: Bestenliste, Reiter (sechs nebeneinander, sehr eng): meine eigenen besten Fahrten
+2545|18|Diese Woche|This week|board.showroom.week: Bestenliste, Reiter Showroom, Filter: Likes dieser Woche (daneben „Gesamt“)
+2546||Diese Woche hat noch niemand Likes bekommen.|No one has received any likes this week yet.|board.showroom.emptyWeek: Bestenliste, Reiter Showroom, leere Liste
+2547||Noch keine ausgestellten Fahrzeuge.|No vehicles on display yet.|board.showroom.empty: Bestenliste, Reiter Showroom, leere Liste
+2548||Showroom-Liste gerade nicht erreichbar (offline?)|Can’t reach the showroom list right now (offline?)|board.showroom.offline: Bestenliste, Reiter Showroom, Meldung statt der Liste
+2549|22|Klassisch · Punkte|Classic · Points|board.friends.classic: Bestenliste, Reiter Freunde, Filter: Punkte im Modus Klassisch
+2550|24|Geisterfahrer · Punkte|Wrong way · Points|board.friends.wrongway: Bestenliste, Reiter Freunde, Filter: Punkte im Modus Geisterfahrer (gegen den Verkehr fahren)
+2551||Noch keine Freunde mit Rekord. Füge Freunde über das Menü hinzu.|No friends with a record yet. Add friends from the menu.|board.friends.empty: Bestenliste, Reiter Freunde, leere Liste
+2552|20|Gesamt · Zeit|All players · Time|board.timeTrial.all: Bestenliste, Reiter Zeitrennen, Filter: schnellste Zeiten aller Spieler
+2553|20|Freunde · Zeit|Friends · Time|board.timeTrial.friends: Bestenliste, Reiter Zeitrennen, Filter: schnellste Zeiten der Freunde
+2554||Auf dieser Strecke hat noch niemand eine Zeit gemeldet.|No one has submitted a time on this route yet.|board.timeTrial.empty: Bestenliste, Reiter Zeitrennen, leere Liste
+2555|28|Meine Position zeigen|Show my position|board.showMe: Bestenliste, Knopf: rollt zur eigenen Zeile
+2556|38|Fahrer suchen: #12345678 oder Name|Find driver: #12345678 or name|board.search.placeholder: Bestenliste, Suchfeld, grauer Beispieltext. #12345678 = Beispiel einer Fahrer-ID, unverändert lassen
+2557||Fahrer suchen|Find driver|board.search.label: Bestenliste, Suchfeld, nur vorgelesen
+2558||Suchen|Search|board.search.submit: Bestenliste, Lupenknopf neben dem Suchfeld, nur vorgelesen
+2559||Sucht …|Searching…|board.search.running: Bestenliste, Meldung, während andere Spieler gesucht werden
+2560||Zum Suchen anderer Fahrerprofile benötigst du eine Internetverbindung.|You need an internet connection to search for other driver profiles.|board.search.offline: Bestenliste, Meldung nach der Suche ohne Verbindung
+2561|26|Dein Platz {rank}|Your place: {rank}|board.own.rank: Bestenliste, feste Zeile unten. rank = fett, eigener Rang als Zahl, „hinter 100“ (board.own.behind) oder „–“
+2562|14|hinter {count}|below {count}|board.own.behind: Bestenliste, feste Zeile unten, steht für die Rangzahl: „Dein Platz hinter 100“ = weiter hinten als die geladenen Plätze. count = Anzahl geladener Plätze
+2563|44|Diese Woche noch keine gewertete Runde|No ranked runs this week yet|board.own.noneWeek: Bestenliste, feste Zeile unten neben „Dein Platz –“. Runde = eine Fahrt
+2564|44|Noch keine gewertete Runde|No ranked runs yet|board.own.none: Bestenliste, feste Zeile unten neben „Dein Platz –“. Runde = eine Fahrt
+2565||Gib dir im Fahrerprofil einen Namen, dann siehst du hier deine Freunde und Zeitrennen.|Set a name in your driver profile to see your friends and time trials here.|board.needName: Bestenliste, Reiter Freunde und Zeitrennen, Hinweis ohne Spielernamen
+2566|34|Namen wählen, um mitzumachen|Choose a name to join in|board.join: Bestenliste, Knopf für Spieler ohne Namen: öffnet das Fahrerprofil
+2567||Noch keine Runde gefahren|No runs yet|board.mine.empty: Bestenliste, Reiter „Meine“, leere Liste. Runde = eine Fahrt
+2568|46|Nach früheren Regeln · bis {date}|Under previous rules · until {date}|board.mine.oldRulesUntil: Bestenliste, Reiter „Meine“, Zwischenzeile über alten Fahrten: gewertet nach den Punkteregeln, die bis zu diesem Tag galten. date = Datum
+2569||Diese Woche ist noch niemand gefahren – sei der Erste!|No one has driven this week yet – be the first!|board.emptyWeek: Bestenliste, Reiter Woche, leere Liste
+2570||Noch keine Einträge – sei der Erste!|No entries yet – be the first!|board.empty: Bestenliste, Reiter Gesamt, leere Liste
+2571||Diese Liste ist auf dem Server noch nicht eingerichtet.|This list isn’t set up on the server yet.|board.error.setup: Bestenliste, Meldung statt der Liste
+2572||Liste gerade nicht erreichbar (offline?)|Can’t reach the list right now (offline?)|board.error.list: Bestenliste, Reiter Freunde und Zeitrennen, Meldung statt der Liste
+2573||Bestenliste gerade nicht erreichbar (offline?)|Can’t reach the leaderboard right now (offline?)|board.error.board: Bestenliste, Reiter Woche und Gesamt, Meldung statt der Liste
+2574|40|fährt {car}|drives the {car}|board.profile.drives: Bestenliste, kleines Fenster zu einem Spieler, unter seinem Namen: welches Auto er fährt. car = Autoname
+2575||Profil gerade nicht erreichbar.|Can’t reach the profile right now.|board.profile.offline: Bestenliste, kleines Fenster zu einem Spieler, Fehlermeldung
+2576|24|Mein Showroom|My showroom|showroom.mine.title: Knopf in Bestenliste und Fahrerprofil: eigener Ausstellungsraum mit einem Auto, den andere ansehen können
+2577|40|Auto auswählen und ansehen|Choose and view a car|showroom.mine.text: Fahrerprofil, kleine Zeile unter „Mein Showroom“
+2578|22|Fahrerprofil|Driver profile|page.profile.title: Seitentitel und Kachel im Menü: eigenes Spielerprofil
+2579|26|seit {date}|since {date}|page.profile.since: Fahrerprofil, klein neben „Insgesamt ausgegeben“: wird seit diesem Monat gezählt. date = Monat und Jahr, z. B. „Oktober 2026“
+2580|26|ab jetzt|from now on|page.profile.sinceNow: Fahrerprofil, klein neben „Insgesamt ausgegeben“: wird erst ab heute gezählt
+2581|32|Kennzeichen-Rahmen|License plate frame|page.profile.plateFrames: Fahrerprofil, Überschrift: Rahmen um das Autokennzeichen auswählen
+2582|20|Ohne Rahmen|No frame|page.profile.plateFrameNone: Fahrerprofil, Auswahl bei „Kennzeichen-Rahmen“: Kennzeichen ohne Rahmen
+2583|16|{count} von {total}|{count} of {total}|page.profile.countOf: Fahrerprofil: Anzahl von Gesamtzahl, z. B. „12 von 105“ Erfolgen oder „8 von 64“ eigenen Autos. count = erreichte Anzahl, total = Gesamtzahl
+2584|24|1v1 und Vergleich|1v1 and comparison|page.profile.friendsText: Fahrerprofil, kleine Zeile im Knopf „Freunde“: gegeneinander fahren und Rekorde vergleichen
+2585|34|Fahrer-ID #{id} kopieren|Copy driver ID #{id}|page.profile.copyId: Fahrerprofil, Knopf: kopiert die eigene Nummer in die Zwischenablage. id = achtstellige Zahl
+2586|34|Fahrer-ID kopiert|Driver ID copied|page.profile.idCopied: Fahrerprofil, Aufschrift desselben Knopfs nach dem Kopieren
+2587|34|Fahrer-ID: {id}|Driver ID: {id}|page.profile.idShow: Fahrerprofil, Aufschrift desselben Knopfs, wenn Kopieren nicht erlaubt ist: Nummer zum Abschreiben. id = achtstellige Zahl
+2588|32|Persönliche Bestwerte|Personal bests|page.best.title: Fahrerprofil, Überschrift über den eigenen Rekorden
+2589|24|Titel|Title|page.profile.titles.title: Fahrerprofil, Überschrift: Zusatz unter dem Spielernamen auswählen („Autobahnkönig“), nicht Buch- oder Songtitel
+2590|18|– bis zu drei|– up to three|page.profile.badges.limit: Fahrerprofil, klein hinter der Überschrift „Abzeichen im Profil“: so viele darf man zeigen
+2591|32|Banner & Rahmen|Banner & frame|page.profile.cosmetics.title: Fahrerprofil, Überschrift: Hintergrundbild der Fahrerkarte und Rahmen um das Profilbild
+2592||Tippe auf ein Banner oder einen Rahmen.|Tap a banner or a frame.|page.profile.cosmetics.hint: Fahrerprofil, Hinweis unter der Auswahl von Banner und Rahmen
+2593||{name} ({rarity}): {condition}|{name} ({rarity}): {condition}|page.profile.cosmetics.locked: Fahrerprofil, nach dem Antippen eines gesperrten Banners oder Rahmens. name = Name (fett), rarity = Seltenheit (Selten, Episch …), condition = wie man ihn bekommt [darf gleich bleiben]
+2594||{name} ({rarity}): {condition} – {percent}|{name} ({rarity}): {condition} – {percent}|page.profile.cosmetics.lockedProgress: Fahrerprofil, wie der Eintrag davor, dazu der bisherige Fortschritt. percent = z. B. „40 %“; name = Name (fett), rarity = Seltenheit, condition = wie man ihn bekommt [darf gleich bleiben]
+2595||{name} ausgewählt – auch in Bestenliste, Freundesliste und im 1v1 sichtbar.|{name} selected – also visible on the leaderboard, in the friends list, and in 1v1.|page.profile.cosmetics.selected: Fahrerprofil, nach dem Antippen eines Banners oder Rahmens. name = Name (fett)
+2596|24|Events|Events|page.events.title: Fahrerprofil, Überschrift: Ereignisse auf der Strecke (Stau, Baustelle, Unwetter …), die man gemeistert hat
+2597|24|Fahrstatistiken|Driving stats|page.profile.stats.title: Fahrerprofil, Überschrift
+2598||– Fahrten, Kilometer und Rekorde sehen andere Fahrer|– other drivers can see runs, kilometers, and records|page.profile.stats.public: Fahrerprofil, klein hinter „Fahrstatistiken“: diese Werte sind für andere Spieler sichtbar
+2599||– dein Profil ist nicht öffentlich|– your profile isn’t public|page.profile.stats.private: Fahrerprofil, klein hinter „Fahrstatistiken“
+2600|32|Knappe Überholmanöver|Near misses|page.profile.stats.closePasses: Fahrerprofil, Statistikzeile: Anzahl knapp überholter Autos
+2601|32|Spielzeit|Play time|page.profile.stats.playTime: Fahrerprofil, Statistikzeile: insgesamt gespielte Zeit
+2602|32|Eigene Fahrzeuge|Vehicles owned|page.profile.cars.owned: Fahrerprofil, Statistikzeile, Wert z. B. „8 von 64“
+2603|32|Ausgewählt|Selected|page.profile.cars.selected: Fahrerprofil, Statistikzeile: gerade gewähltes Auto, der Wert ist ein Autoname
+2604|24|– nur für dich|– only visible to you|page.profile.coins.onlyYou: Fahrerprofil, klein hinter der Überschrift „Münzen“: andere sehen diese Zahlen nicht
+2605|32|Insgesamt verdient|Total earned|page.profile.coins.earned: Fahrerprofil, Zeile im Bereich Münzen
+2606|32|Insgesamt ausgegeben|Total spent|page.profile.coins.spent: Fahrerprofil, Zeile im Bereich Münzen
+2607|24|Modus wählen|Choose mode|mode.title: Seitentitel der Moduswahl

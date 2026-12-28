@@ -1,0 +1,260 @@
+0|Email atau kata sandi salah.
+1|Ketuk dulu tautan di email konfirmasi.
+2|Email ini sudah punya akun. Silakan masuk.
+3|Kata sandi terlalu lemah (minimal 8 karakter, jangan terlalu mudah).
+4|Terlalu banyak percobaan. Coba lagi beberapa menit lagi.
+5|Alamat email ini tidak valid.
+6|Pendaftaran sedang tidak tersedia.
+7|Kata sandi baru harus berbeda dari yang lama.
+8|Gagal. Coba lagi nanti.
+9|Tidak ada koneksi internet.
+10|Tautan sudah kedaluwarsa. Minta “Lupa kata sandi” sekali lagi.
+11|Tautan sudah kedaluwarsa atau sudah pernah dipakai.
+12|Gagal masuk.
+13|Kamu sudah masuk dengan akun lain. Keluar dulu dari akun itu, lalu buka tautannya lagi.
+14|Akun sedang tidak bisa dihapus. Coba lagi nanti.
+15|Kalau alamat ini belum dikonfirmasi, email baru sedang dikirim. Cek juga folder spam.
+16|Email terakhir baru saja dikirim. Tunggu sebentar.
+17|Tanpa nama
+18|Kode ini tidak valid. Periksa lagi yang kamu ketik.
+19|Kode ini sudah ditukarkan.
+20|Sayangnya, kode ini sudah kedaluwarsa.
+21|Kode ini sudah tidak tersedia.
+22|Kamu sudah punya kendaraan ini.
+23|Terlalu banyak percobaan yang salah. Tunggu sebentar.
+24|Profil driver kamu tidak bisa diverifikasi.
+25|Kamu butuh koneksi internet untuk menukarkan kode.
+26|Tidak bisa terhubung ke server. Coba lagi nanti.
+27|Kode ini berisi diamond. Diamond terikat ke akun game kamu: masuk dulu, lalu tukarkan. Kodenya tetap berlaku.
+28|Kode hadiah belum disiapkan di server.
+29|Cadangan harian
+30|sebelum sinkronisasi
+31|sebelum update
+32|tanpa tanggal
+33|{backup} · {driver}
+34|{km} km · {runs, plural, other {# perjalanan}} · {cars, plural, other {# mobil}} · {coins, plural, other {# koin}}
+35|Muat cadangan
+36|Pilih data game yang ingin kamu lanjutkan. Data yang sekarang tetap disimpan sebagai cadangan.
+37|Tidak ada cadangan yang bisa dibaca di perangkat ini.
+38|Cadangan ini tidak bisa dimuat. Tidak ada yang berubah.
+39|Yakin mulai dari awal?
+40|Kamu mulai tanpa mobil, koin, dan rekor. Salinan data game lamamu tetap ada di perangkat ini.
+41|Mulai dari awal
+42|Gagal: penyimpanan perangkat penuh atau terkunci.
+43|Penyimpanan diblokir
+44|Browser kamu tidak mengizinkan game menyimpan data. Kamu tetap bisa main, tapi semuanya hilang setelah game ditutup. Izinkan data situs untuk halaman ini atau keluar dari mode pribadi.
+45|Mengerti
+46|Jendela kedua terbuka
+47|Game sedang berjalan di jendela lain dengan profil lain. Supaya tidak ada yang tertimpa, jendela ini tidak menyimpan lagi.
+48|Muat ulang
+49|Data game dipulihkan
+50|Data game terakhirmu rusak. Sekarang kamu bermain dengan cadangan dari <b>{time}</b>. Semua yang kamu tempuh atau beli setelah itu hilang. File yang rusak tetap kami simpan.
+51|Pilih cadangan lain
+52|Lanjut main
+53|Data game tidak terbaca
+54|Data game kamu di perangkat ini rusak. Kami tidak menimpa apa pun. Sampai kamu memutuskan, tidak ada yang disimpan.
+55|Muat cadangan ({count})
+56|Masuk dengan akun
+57|Data game
+58|Jendela ini tidak menyimpan
+59|Tidak terbaca, tidak ada yang disimpan
+60|Cadangan dari {time} dimuat
+61|Jarak
+62|Skill
+63|Koleksi
+64|Pemburu kilometer
+65|Total {km} km
+66|Tahan lama
+67|{km} km dalam satu perjalanan
+68|Siap di garis start
+69|{count, plural, other {# perjalanan}}
+70|Pintu berikutnya
+71|{count, plural, other {# pintu keluar dilewati}}
+72|Melawan arus
+73|{km} km lawan arah
+74|Presisi milimeter
+75|{count, plural, other {# manuver super tipis}}
+76|Daya isap
+77|{count, plural, other {# boost slipstream}}
+78|Jago perbaikan jalan
+79|{count, plural, other {# perbaikan jalan tanpa kontak}}
+80|Jalur cepat
+81|{count, plural, other {# poin dalam satu perjalanan}}
+82|Tepat sasaran
+83|{count, plural, other {# gate di Adu waktu}}
+84|Tepat waktu
+85|{count, plural, other {# Adu waktu sampai finis}}
+86|Performa puncak
+87|{count, plural, other {# rekor waktu dipecahkan}}
+88|Koleksiku
+89|{count, plural, other {# mobil dimiliki}}
+90|Serbabisa
+91|{count, plural, other {# mobil berbeda dikendarai}}
+92|Mobil favorit
+93|{km} km dengan satu mobil
+94|Mahakarya
+95|{count, plural, other {# mobil di level 10}}
+96|Raja streak
+97|{count, plural, other {# hari berturut-turut}}
+98|Pantang kendur
+99|{count, plural, other {# tugas harian diklaim}}
+100|Penjelajah
+101|{count, plural, other {5 km di # rute}}
+102|Pemburu jejak
+103|{count, plural, other {# balapan ghost selesai}}
+104|Adu satu lawan satu
+105|{count, plural, other {# duel 1v1 selesai}}
+106|{count, plural, other {Pencapaian: {list}}}
+107|{name} {tier}
+108|{name} {tier} (gelar)
+109|Meter pertama
+110|Pro
+111|Lencana “{name}”
+112|Gelar “{title}”
+113|Bingkai profil “Baja”
+114|Bingkai profil “Emas Master”
+115|Banner “Apex”
+116|Cat “Grafit Satin”
+117|Cat mastery eksklusif
+118|Mastery {car}: level {level} · {reward}
+119|Driver {car}
+120|Ahli {car}
+121|Battle Pass
+122|Mastery
+123|Pencapaian
+124|OK
+125|Lanjut
+126|Kembali
+127|Tutup
+128|Batal
+129|Konfirmasi
+130|Simpan
+131|Hapus
+132|Nanti
+133|Coba lagi
+134|Ya
+135|Tidak
+136|Gratis
+137|Terkunci
+138|Dimiliki
+139|Memuat …
+140|Info
+141|Sedang tidak ada koneksi.
+142|Gagal. Coba lagi nanti.
+143|Koin
+144|Diamond
+145|Nitro
+146|{count, plural, other {# koin}}
+147|{count, plural, other {# diamond}}
+148|{count, plural, other {# nitro}}
+149|{n} XP
+150|{count, plural, other {# poin}}
+151|{n} poin
+152|{n} km
+153|{n} m
+154|{n} km/jam
+155|{n} dtk
+156|{count, plural, other {# hari}}
+157|{count, plural, other {# jam}}
+158|{count, plural, other {# mnt}}
+159|{count, plural, other {# dtk}}
+160|{d, plural, other {# hari}} {h} jam
+161|{h} jam {m} mnt
+162|Standar
+163|Langka
+164|Epik
+165|Legendaris
+166|Aspal
+167|Pagar pembatas
+168|Median jalan
+169|Perjalanan malam
+170|Lampu polisi
+171|Jalur ambulans
+172|Multiplier
+173|Efek terowongan
+174|Carbon Red
+175|Duelis
+176|Phantom
+177|Pemburu event
+178|Overdose
+179|Garis merah
+180|Champion
+181|Midnight
+182|Panah perak
+183|Skyline malam hari
+184|Purnama di atas kota
+185|Cahaya api
+186|Apex
+187|Polos
+188|Tepi perak
+189|Krom
+190|Lampu hazard
+191|Sirene
+192|Racing Red
+193|Garis ganda
+194|Cipratan hujan
+195|Platinum
+196|Mahkota
+197|Code Black
+198|Cahaya lentera
+199|Midnight Run
+200|Bara
+201|Demam emas
+202|Baja
+203|Emas Master
+204|Sejak awal
+205|Total {km} km
+206|Rekor {points}
+207|{count}× lolos dari polisi
+208|Rekor multiplier ×{n}
+209|{count, plural, other {# kemenangan 1v1}}
+210|{count, plural, other {# event selesai}}
+211|{count}× beri jalur ambulans
+212|{count}× lolos dari badai
+213|Hanya lewat kode hadiah
+214|Battle Pass season {n}
+215|Mastery level {n} dengan satu mobil
+216|Hasil perjalanan
+217|Poin
+218|Total poin
+219|Jarak
+220|Rekor
+221|Rekor baru
+222|Peringkat
+223|Sebelum revive
+224|Yang dihitung adalah perjalanan sampai revive di {distance}. Poin setelah itu hanya masuk ke hasil perjalanan.
+225|Hadiah
+226|{count, plural, other {Diamond}}
+227|Tugas
+228|Gandakan koin
+229|Video
+230|Koin digandakan
+231|Tak ada video – ulangi
+232|Digandakan lewat video
+233|Detail perjalanan
+234|Tutup detail perjalanan
+235|Kembali ke jalan?
+236|Lanjut dengan {points, plural, other {# poin}}. {note}
+237|Pakai nyawa ekstra
+238|Kalau kamu berhenti, nyawa ekstramu hangus.
+239|Lanjut jalan?
+240|Tonton video iklan sampai habis dan lanjut dengan <strong>{points, plural, other {# poin}}</strong>.
+241|Tonton iklan dan lanjut jalan
+242|IKLAN
+243|Tonton video & lanjut jalan
+244|Tanpa hadiah, perjalanan tetap dihitung
+245|Akhiri perjalanan
+246|KIRIMAN SUDAH TIBA
+247|{count, plural, other {# HADIAH DITERIMA}}
+248|KETUK UNTUK MEMBUKA
+249|{done}/{total} DIBUKA
+250|Buka semua
+251|Buka hadiah {n}
+252|Lewati
+253|Standar
+254|Sport
+255|Elite
+256|Legendaris
+257|KENDARAAN
+258|KENDARAAN BARU
+259|KOIN

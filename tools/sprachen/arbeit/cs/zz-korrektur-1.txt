@@ -1,0 +1,34 @@
+11|Odkaz už neplatí nebo byl použit.
+18|Tento kód není platný. Zkontroluj zadání.
+50|Tvoje poslední uložená hra byla poškozená. Teď hraješ ze zálohy: <b>{time}</b>. Všechno, co potom přibylo jízdou nebo nákupem, chybí. Poškozený soubor jsme uschovali.
+54|Tvoje uložená hra v tomto zařízení je poškozená. Nic jsme nepřepsali. Dokud se nerozhodneš, nic se neukládá.
+76|V závěsu
+91|{count, plural, one {# vyzkoušené auto} few {# vyzkoušená auta} many {# vyzkoušeného auta} other {# vyzkoušených aut}}
+353|Srovnání: ty a {name}
+377|Na startu mají oba stejný provoz, ten pak reaguje na tvou jízdu. Bez nitra, záchrany a bonusů. Duch do tebe nemůže narazit.
+464|Resetovat
+624|Kromě dálnice teď můžeš projet Alpský průsmyk, Tokyo Bay, Dunový okruh i Red Canyon.
+685|Další velká odměna
+693|K vyzvednutí do půlnoci v sekci „Úkoly“.
+711|Adrenalinový sjezd
+753|<i>ČLENSTVÍ OD</i>{date}
+844|Zobrazit hlavní cenu: {prize}
+908|Policejní maják
+1049|Resetovat
+1239|další rival od {n}
+1331|Rallebijec
+1354|Závod v noci. Je o něco rychlejší – doženeš ho jen díky závětří.
+1388|Outlaw vždycky vyhrává.
+1641|Otevřít webový obchod
+1752|Menu a hlášení
+1755|Prohlídka menu
+1767|Menu
+1795|Sériové zapůjčené auto · bez nitra, záchrany a bonusů
+1872|Policejní maják
+2016|Tvoje auto už se rozjíždí. Přejeď jednou po displeji – pak to začne a lišta menu zmizí.
+2129|Prohlídka menu
+2352|Tituly získáš v Battle Passu, za poražené rivaly, od úrovně mistrovství 5 a za úroveň V u úspěchů.
+2504|Resetovat kameru
+2521|Bez nitra, záchrany a bonusů
+2556|Hledat řidiče: #12345678 nebo přezdívka
+2670|Zopakovat prohlídku menu

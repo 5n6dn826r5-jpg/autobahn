@@ -1,0 +1,260 @@
+2088|38|Nitro unten rechts antippen|Tap Nitro at the bottom right|tutorial.station.nitro.goal: Tutorial, Kurzziel. unten rechts = Stelle auf dem Bildschirm; der Knopf bleibt auch in Schriften von rechts nach links rechts
+2089|210|Tipp unten rechts auf Nitro: {sec, plural, one {# Sekunde} other {# Sekunden}} mehr Tempo und doppelte Punkte. Hier bekommst du 2 Kanister gratis – Nachschub gibt’s im Shop und bei der Tagesbelohnung.|Tap Nitro at the bottom right: {sec, plural, one {# second} other {# seconds}} of extra speed and double points. You get 2 canisters for free here – find more in the shop and in the daily reward.|tutorial.station.nitro.text: Tutorial, Anleitung. sec = 3,5 (Dezimalzahl, schon im Format der Sprache); Kanister = eine Nitro-Ladung; Shop und Tagesbelohnung sind Bereiche des Spiels. Der Knopf ist in jeder Sprache unten rechts
+2090|130|Der runde Knopf mit der Flasche, ganz unten rechts. Daneben ist die Hupe – die ist nur zum Spaß.|The round button with the bottle, at the very bottom right. Next to it is the horn – that’s just for fun.|tutorial.station.nitro.tip: Tutorial, Tipp
+2091|26|Nitro gezündet!|Nitro activated!|tutorial.station.nitro.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2092|30|Ausbrechen|Skidding|tutorial.station.spinout.title: Tutorial, Titel der Lektion: das Heck des Autos bricht aus, es gerät ins Schleudern
+2093|38|Schnell tippen!|Tap fast!|tutorial.station.spinout.goal: Tutorial, Kurzziel: schnell auf den Bildschirm tippen
+2094|170|Gleich bricht dein Heck aus! Die Zeit läuft langsamer – tipp so schnell du kannst, bis der Kreis voll ist.|The rear of your car is about to break loose! Time slows down – tap as fast as you can until the circle is full.|tutorial.station.spinout.text: Tutorial, Anleitung. Heck = hinterer Teil des Autos; Kreis = Anzeige, die sich beim Tippen füllt
+2095|120|Mit zwei Fingern abwechselnd tippen geht am schnellsten.|Alternate taps with two fingers – that’s the fastest way.|tutorial.station.spinout.tip: Tutorial, Tipp
+2096|140|Zu langsam – das Auto dreht sich weg, im echten Spiel wäre die Runde vorbei. Nochmal!|Too slow – the car spins out. In the real game, your run would be over. Try again!|tutorial.station.spinout.fail: Tutorial-Karte, rote Zeile: nicht schnell genug getippt. Runde = eine Fahrt
+2097|28|Kontrolle zurückgewonnen!|Control regained!|tutorial.station.spinout.ok: Tutorial, Erfolgsstempel (gross, eine Zeile): Auto wieder abgefangen
+2098|30|Blitzer & Pannenautos|Speed cameras & breakdowns|tutorial.station.speedCamera.title: Tutorial, Titel der Lektion. Blitzer = Radarkasten am Strassenrand; Pannenauto = liegengebliebenes Auto auf dem Standstreifen
+2099|40|Pannenauto meiden, Blitzer mitnehmen|Avoid the breakdown, trigger the camera|tutorial.station.speedCamera.goal: Tutorial, Kurzziel. Blitzer mitnehmen = schnell daran vorbeifahren, das bringt Punkte
+2100|200|Auf dem Standstreifen stehen manchmal Pannenautos – nicht reinfahren! Der Blitzer bringt dagegen Punkte: je schneller, desto mehr (ab {speed}).|Sometimes there are broken-down cars on the hard shoulder – don’t hit them! Speed cameras, on the other hand, earn you points: the faster you go, the more you get (from {speed}).|tutorial.station.speedCamera.text: Tutorial, Anleitung. speed = „120 km/h“ mit Einheit
+2101|120|Bleib auf den drei Fahrspuren, dann klappt’s von allein.|Stay in the three lanes and it’ll work all by itself.|tutorial.station.speedCamera.tip: Tutorial, Tipp
+2102|26|Geblitzt!|Caught by speed camera!|tutorial.station.speedCamera.ok: Tutorial, Erfolgsstempel (gross, eine Zeile): der Radarkasten hat dich fotografiert
+2103|30|Ausfahrten|Exits|tutorial.station.exit.title: Tutorial, Titel der Lektion: Autobahnausfahrten
+2104|38|An der Ausfahrt vorbeifahren|Drive past the exit|tutorial.station.exit.goal: Tutorial, Kurzziel in der schmalen Leiste
+2105|180|Jede Ausfahrt, an der du vorbeifährst, gibt Bonuspunkte. Ab Multiplikator ×3 ist es eine „{bonus}“ – doppelt so viel!|Every exit you drive past earns bonus points. With a ×3 multiplier or higher, it counts as “{bonus}” – twice as many points!|tutorial.station.exit.text: Tutorial, Anleitung. bonus = Name der Punktemeldung, schon übersetzt (score.action.exitRush, deutsch „Ausfahrt im Rausch“)
+2106|26|Ausfahrt!|Exit!|tutorial.station.exit.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2107|30|Polizei|Police|tutorial.station.police.title: Tutorial, Titel der Lektion
+2108|38|Durchhalten, bis sie aufgibt|Hold out until they give up|tutorial.station.police.goal: Tutorial, Kurzziel. sie = die Polizei
+2109|280|3× zu knapp überholt oder zu lange auf dem Standstreifen? Dann kommt die Polizei. Halte durch, bis sie aufgibt (sonst 30 Sekunden, hier nur 12), oder lass sie in den Verkehr krachen. Während der Jagd zählen Punkte doppelt.|Overtook too closely 3 times or stayed on the hard shoulder too long? Then the police come. Hold out until they give up (normally 30 seconds, only 12 here), or make them crash into traffic. During the chase, points count double.|tutorial.station.police.text: Tutorial, Anleitung. sonst = ausserhalb des Tutorials; Jagd = Verfolgung
+2110|140|Fahr dicht an Autos vorbei – dann muss die Polizei ausweichen („{bonus}“) und crasht vielleicht.|Drive close past other cars – then the police have to swerve (“{bonus}”) and might crash.|tutorial.station.police.tip: Tutorial, Tipp. bonus = Name der Punktemeldung, schon übersetzt (score.action.policeTricked, deutsch „Polizei ausgetrickst“)
+2111|26|Polizei abgehängt!|Escaped the police!|tutorial.station.police.ok: Tutorial, Erfolgsstempel (gross, eine Zeile): der Verfolgung entkommen
+2112|30|Events|Events|tutorial.station.events.title: Tutorial, Titel der Lektion: Ereignisse auf der Strecke
+2113|40|Vor der Baustelle die Spur wechseln|Change lanes before the roadworks|tutorial.station.events.goal: Tutorial, Kurzziel in der schmalen Leiste
+2114|210|Je mehr Kilometer du insgesamt fährst, desto mehr Events schalten sich frei: Tunnel, Rettungsgasse, Unwetter … Hier eine Baustelle – eine Spur ist gesperrt.|The more kilometers you drive in total, the more events you unlock: tunnels, emergency corridors, storms… Here’s a roadworks zone – one lane is closed.|tutorial.station.events.text: Tutorial, Anleitung. Rettungsgasse = freie Gasse zwischen den Spuren für Krankenwagen und Feuerwehr
+2115|120|Achte auf die Warnschilder und wechsle rechtzeitig die Spur.|Watch for the warning signs and change lanes in time.|tutorial.station.events.tip: Tutorial, Tipp
+2116|26|Baustelle gemeistert!|Roadworks cleared!|tutorial.station.events.ok: Tutorial, Erfolgsstempel (gross, eine Zeile)
+2117|20|Crash|Crash|tutorial.station.crash.title: Tutorial, Titel der letzten Lektion und Zeile über dem Beispiel-Ergebnis. Unfall, darf „Crash“ bleiben [darf gleich bleiben]
+2118|38|Links in die Leitplanke|Into the guardrail on the left|tutorial.station.crash.goal: Tutorial, Kurzziel: absichtlich in die linke Leitplanke fahren
+2119|170|Ein Crash beendet die Runde. Probier’s aus: Fahr links in die Leitplanke!|A crash ends the run. Try it out: drive into the guardrail on the left!|tutorial.station.crash.text: Tutorial, Anleitung. Runde = eine Fahrt
+2120||Nach dem Crash siehst du deine Punkte, Münzen und XP für den Battle Pass. Im Tutorial wird natürlich nichts gewertet.|After a crash, you see your points, coins, and XP for the Battle Pass. Of course, nothing counts in the tutorial.|tutorial.station.crash.result: Beispiel-Ergebnis am Ende des Tutorials. Battle Pass bleibt, XP bleibt
+2121|26|Runde vorbei!|Run finished!|tutorial.station.crash.ok: Tutorial, Erfolgsstempel (gross, eine Zeile) und Überschrift des Beispiel-Ergebnisses. Runde = eine Fahrt
+2122|16|Punkte|Points|tutorial.result.points: Beispiel-Ergebnis, Etikett links; rechts steht die Punktzahl
+2123|8|XP|XP|tutorial.result.xp: Beispiel-Ergebnis, Etikett links: Erfahrungspunkte im Battle Pass [darf gleich bleiben]
+2124|32|Tutorial geschafft!|Tutorial complete!|tutorial.done.title: Abschlussfenster des Tutorials, Überschrift
+2125||Du bist bereit für die Autobahn.|You’re ready for the highway.|tutorial.done.text: Abschlussfenster des Tutorials
+2126||Neben Klassisch gibt’s noch Geisterfahrer (der ganze Verkehr kommt dir entgegen), Zeitrennen ({distance} gegen die Uhr) und 1v1 gegen deine Freunde – auswählbar unter dem Logo.|Besides Classic, there’s also Wrong way (all the traffic comes toward you), Time trial ({distance} against the clock), and 1v1 against your friends – choose them below the logo.|tutorial.done.modes: Abschlussfenster. Klassisch, Geisterfahrer, Zeitrennen und 1v1 sind Spielmodi: gleich nennen wie in mode.classic.name, mode.wrongway.name, mode.timetrial.name und mode.duel.name. Geisterfahrer = Falschfahrer. distance = „5 km“ mit Einheit. Logo = Schriftzug im Hauptmenü
+2127|26|Deine Belohnung|Your reward|tutorial.done.reward: Abschlussfenster, Zeile über den gewonnenen Münzen und Nitro
+2128||Die Belohnung hast du schon bekommen.|You’ve already received the reward.|tutorial.done.already: Abschlussfenster, wenn das Tutorial wiederholt wurde
+2129|18|Zur Menü-Tour|Start menu tour|tutorial.done.tour: Abschlussfenster, roter Knopf: startet den Rundgang durch die Menüs
+2130|14|Fertig|Done|tutorial.done.close: Abschlussfenster, zweiter Knopf: schliessen
+2131|26|Garage|Garage|tutorial.tour.garage.title: Menü-Tour, Titel der Sprechblase am Knopf Garage. Gleich wie der Menüpunkt home.nav.garage
+2132||Hier wählst du dein Auto aus und kaufst neue.|This is where you choose your car and buy new ones.|tutorial.tour.garage.text: Menü-Tour, Sprechblase
+2133|26|Tuning & Optik|Tuning & looks|tutorial.tour.tuning.title: Menü-Tour, Titel der Sprechblase. Tuning = Leistung verbessern, Optik = Aussehen
+2134||Tuning macht dein Auto schneller (Motor, Nitro …). In der Optik änderst du nur das Aussehen: Lack, Felgen, Sticker, Unterboden.|Tuning makes your car faster (engine, nitro…). Under Looks, you only change its appearance: paint, rims, stickers, underglow.|tutorial.tour.tuning.text: Menü-Tour, Sprechblase. Unterboden = Unterbodenbeleuchtung
+2135|26|Showroom|Showroom|tutorial.tour.showroom.title: Menü-Tour, Titel der Sprechblase: öffentliches Schaufenster mit einem Auto des Spielers. Gleich wie showroom.title
+2136||Dein Showroom ist dein öffentliches Fahrerprofil: Such dir hier aus deinen Autos eins aus. Andere sehen es mit Lack, Tuning und Kennzeichen, dazu deine Fahrerdaten, und können es liken. Was öffentlich ist, legst du in den Einstellungen unter „Konto“ fest.|Your showroom is your public driver profile: pick one of your cars here. Others see it with its paint, tuning, and license plate, along with your driver details, and can like it. You decide what’s public in the settings under “Account”.|tutorial.tour.showroom.text: Menü-Tour, Sprechblase. „Konto“ = Bereich in den Einstellungen, gleich nennen wie settings.account.label; liken = mit „Gefällt mir“ markieren
+2137|26|Kennzeichen|License plate|tutorial.tour.plate.title: Menü-Tour, Titel der Sprechblase: Nummernschild am Auto
+2138||In deinem Profil (oben links) richtest du dein eigenes Kennzeichen ein.|Set up your own license plate in your profile (top left).|tutorial.tour.plate.text: Menü-Tour, Sprechblase. oben links = Stelle auf dem Bildschirm (in Sprachen von rechts nach links: oben rechts)
+2139|26|Aufgaben|Tasks|tutorial.tour.tasks.title: Menü-Tour, Titel der Sprechblase am Menüpunkt Aufgaben. Gleich wie home.nav.tasks
+2140||Tägliche und wöchentliche Aufgaben bringen extra Münzen.|Daily and weekly tasks earn you extra coins.|tutorial.tour.tasks.text: Menü-Tour, Sprechblase
+2141|26|Battle Pass|Battle Pass|tutorial.tour.pass.title: Menü-Tour, Titel der Sprechblase am Menüpunkt Pass [darf gleich bleiben]
+2142||Mit jeder Fahrt sammelst du XP und steigst Stufen auf. Die Gratis-Reihe bekommt jeder, Premium hat zusätzliche Belohnungen.|Every run earns you XP and moves you up through the tiers. Everyone gets the free track; premium adds extra rewards.|tutorial.tour.pass.text: Menü-Tour, Sprechblase. Stufen = Stufen im Battle Pass; Gratis-Reihe und Premium = die beiden Belohnungsreihen
+2143|30|Bestenliste & Freunde|Leaderboard & friends|tutorial.tour.board.title: Menü-Tour, Titel der Sprechblase am Menüpunkt Bestenliste (home.nav.leaderboard)
+2144||Vergleich dich mit anderen, finde Freunde und fordere sie zum 1v1 heraus.|Compare yourself with others, find friends, and challenge them to a 1v1.|tutorial.tour.board.text: Menü-Tour, Sprechblase. 1v1 = Duell, bleibt
+2145|26|Modus|Mode|tutorial.tour.mode.title: Menü-Tour, Titel der Sprechblase an der Modusauswahl
+2146||Hier wählst du den Modus: Klassisch, Geisterfahrer, Zeitrennen oder 1v1.|Choose the mode here: Classic, Wrong way, Time trial, or 1v1.|tutorial.tour.mode.text: Menü-Tour, Sprechblase. Spielmodi gleich nennen wie in mode.classic.name, mode.wrongway.name, mode.timetrial.name und mode.duel.name
+2147|26|Einstellungen|Settings|tutorial.tour.settings.title: Menü-Tour, Titel der letzten Sprechblase. Gleich wie settings.title
+2148||Hier kannst du das Tutorial jederzeit wiederholen.|You can replay the tutorial here at any time.|tutorial.tour.settings.text: Menü-Tour, Sprechblase am Knopf in den Einstellungen
+2149|18|Tour beenden|End tour|tutorial.tourBar.end: Menü-Tour, kleiner Knopf oben in der Sprechblase
+2150|34|Tippen = weiter|Tap to continue|tutorial.tourBar.hint: Menü-Tour, kleine Zeile unten in der Sprechblase: irgendwo tippen zeigt die nächste Stelle
+2151|12|Modus|Mode|home.mode.label: Startseite, kleine Zeile über dem Namen des gewählten Spielmodus (Knopf öffnet die Modusauswahl); wird per CSS in Großbuchstaben gezeigt
+2152|11|Rekord|Record|home.record.points: Startseite, Etikett über der höchsten Punktzahl im gewählten Modus
+2153|11|Bestzeit|Best time|home.record.time: Startseite, Etikett über der schnellsten Zeit im Zeitrennen auf der gewählten Strecke
+2154||Rekord {mode}: {points}|{mode} record: {points}|home.record.pointsLabel: Startseite, nur für Vorleseprogramme. mode = Name des Spielmodus (Klassisch, Geisterfahrer), points = Punktzahl
+2155||Bestzeit Zeitrennen {track}: {time}|Time trial best time, {track}: {time}|home.record.timeLabel: Startseite, nur für Vorleseprogramme. track = Streckenname, time = Zeit wie 01:23,42
+2156||Bestzeit Zeitrennen {track}: noch keine|Time trial best time, {track}: none yet|home.record.timeLabelNone: Startseite, nur für Vorleseprogramme: auf dieser Strecke wurde noch kein Zeitrennen beendet. track = Streckenname
+2157||Shop öffnen|Open shop|home.shop.open: Startseite, Symbolknopf oben rechts (Einkaufswagen), nur für Vorleseprogramme
+2158||{count, plural, one {Postfach, # ungelesen} other {Postfach, # ungelesen}}|{count, plural, one {Inbox, # unread} other {Inbox, # unread}}|home.mail.unread: Startseite, Symbolknopf Postfach (Nachrichten im Spiel), nur für Vorleseprogramme. count = Anzahl ungelesener Nachrichten
+2159||Strecke: {track}, {region}. Strecke wählen|Route: {track}, {region}. Choose route|home.track.label: Startseite, Knopf unter dem Auto, nur für Vorleseprogramme. track = Streckenname, region = Land. Der zweite Satz sagt, was der Knopf tut
+2160||Fahrerprofil öffnen|Open driver profile|home.profile.open: Startseite oben links, Knopf mit Bild und Name des Spielers, nur für Vorleseprogramme
+2161|11|Garage|Garage|home.nav.garage: Leiste unten, Knopf unter einem Symbol: eigene Autos ansehen und kaufen [darf gleich bleiben]
+2162|11|Aufgaben|Tasks|home.nav.tasks: Leiste unten, Knopf unter einem Symbol: tägliche und wöchentliche Aufgaben mit Belohnung
+2163|11|Pass|Pass|home.nav.pass: Leiste unten, Knopf unter einem Symbol: Battle Pass (Saisonbelohnungen), kein Gebirgspass [darf gleich bleiben]
+2164|12|Bestenliste|Leaderboard|home.nav.leaderboard: Leiste unten, Knopf unter einem Symbol: Rangliste aller Spieler
+2165|11|Rivalen|Rivals|home.nav.rivals: Leiste unten, Knopf unter einem Symbol: Rennen gegen Gegner der Kampagne
+2166|18|Postfach|Inbox|page.mail.title: Seitentitel und Vorlesetext des Symbols auf der Startseite: Nachrichten im Spiel (Neuigkeiten, Geschenke, Freunde)
+2167|18|Menü|Menu|page.menu.title: Seitentitel und Vorlesetext des Symbols auf der Startseite: Übersicht aller Bereiche
+2168|18|Einstellungen|Settings|settings.title: Seitentitel und Vorlesetext des Symbols auf der Startseite
+2169|16|Klassisch|Classic|mode.classic.name: Spielmodus, Name auf der Startseite, in der Modusauswahl und in Ergebnissen: normales Spiel auf der eigenen Fahrbahn
+2170|60|Normaler Verkehr, Polizei und Events|Normal traffic, police, and events|mode.classic.text: Modusauswahl, Beschreibung unter „Klassisch“. Events = Ereignisse auf der Strecke wie Stau oder Baustelle
+2171|16|Geisterfahrer|Wrong way|mode.wrongway.name: Spielmodus, Name auf der Startseite, in der Modusauswahl und in Ergebnissen: man fährt auf der falschen Seite gegen den Verkehr
+2172|70|Alle kommen dir entgegen. Wie lange hältst du durch?|Everyone’s coming right at you. How long can you last?|mode.wrongway.text: Modusauswahl, Beschreibung unter „Geisterfahrer“
+2173|16|Zeitrennen|Time trial|mode.timetrial.name: Spielmodus, Name auf der Startseite, in der Modusauswahl und in Ergebnissen: 5 km gegen die Uhr
+2174|70|5 km, 5 Tore: erreiche das Ziel vor Ablauf der Zeit|5 km, 5 gates: reach the finish before time runs out|mode.timetrial.text: Modusauswahl, Beschreibung unter „Zeitrennen“. Tore = Kontrolltore über der Fahrbahn
+2175|22|1v1 gegen Freunde|1v1 against friends|mode.duel.name: Spielmodus in der Modusauswahl: direktes Rennen Spieler gegen Spieler
+2176|60|Live gegen einen Freund, 3 Runden|Live against a friend, 3 rounds|mode.duel.text: Modusauswahl, Beschreibung unter „1v1 gegen Freunde“. Runden = Durchgänge des Duells (nicht Streckenrunden)
+2177|10|{count, plural, one {Münzen} other {Münzen}}|{count, plural, one {coin} other {coins}}|page.coins.unit: Steht überall klein und goldfarben direkt hinter einer Zahl: „1.500 Münzen“ (Preise, Guthaben). Nur das Wort, die Zahl steht davor. count = diese Zahl, für die passende Mehrzahlform
+2178||{name} (gesperrt)|{name} (locked)|page.profile.cosmeticLocked: Profil, Kachel eines Banners oder Rahmens, nur für Vorleseprogramme: noch nicht freigeschaltet. name = Name des Banners oder Rahmens
+2179|26|Profil bearbeiten|Edit profile|page.profile.edit.title: Titel des Fensters, in dem man Spielername und Bild ändert; auch Knopf im Fahrerprofil neben „Kennzeichen ändern“
+2180||Profilbild wählen|Choose profile picture|page.profile.edit.photo: Fenster „Profil bearbeiten“, rundes Bild als Knopf, nur für Vorleseprogramme
+2181|30|Profilbild entfernen|Remove profile picture|page.profile.edit.removePhoto: Fenster „Profil bearbeiten“, Textknopf unter dem Bild
+2182|26|Dein Spielername|Your player name|page.profile.edit.namePlaceholder: Fenster „Profil bearbeiten“, grauer Hinweis im leeren Eingabefeld
+2183|18|{count, plural, one {#× geschafft} other {#× geschafft}}|{count, plural, one {#× completed} other {#× completed}}|page.events.done: Übersicht der Streckenereignisse (Stau, Baustelle …): wie oft das Ereignis gemeistert wurde. count = Anzahl
+2184|16|ab {km} km|from {km} km|page.events.unlockAt: Übersicht der Streckenereignisse: kommt erst ab dieser Gesamtstrecke des Spielers vor. km = Zahl
+2185|20|Verpasst|Missed|page.tasks.missed: Aufgaben-Seite, Überschrift: Aufgaben vom letzten Zeitraum, die nicht rechtzeitig geschafft wurden
+2186|28|Verpasst · {done} / {goal}|Missed · {done} / {goal}|page.tasks.missedProgress: Aufgaben-Seite, Zeile unter einer verpassten Aufgabe. done = erreichter Stand, goal = Ziel (Zahlen)
+2187|32|Verpasst · {done} / {goal} km|Missed · {done} / {goal} km|page.tasks.missedProgressKm: Wie page.tasks.missedProgress, für Aufgaben in Kilometern. done und goal = Zahlen
+2188||{count, plural, one {# Münze nicht erhalten} other {# Münzen nicht erhalten}}|{count, plural, one {# coin not received} other {# coins not received}}|page.tasks.missedReward: Aufgaben-Seite, durchgestrichene Belohnung einer verpassten Aufgabe, nur für Vorleseprogramme. count = Münzen
+2189|20|Rekord|Record|page.stats.record: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: höchste Punktzahl
+2190|20|Fahrten|Runs|page.stats.runs: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: Anzahl gespielter Fahrten
+2191|20|Kilometer|Kilometers|page.stats.kilometers: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: insgesamt gefahrene Kilometer (Zahl ohne Einheit darüber)
+2192|20|Längste Fahrt|Longest run|page.stats.longestRun: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: längste Strecke in einer Fahrt, in km
+2193|20|Höchsttempo|Top speed|page.stats.topSpeed: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: höchste gefahrene Geschwindigkeit
+2194|20|Haarscharf|Razor-close|page.stats.closeCalls: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: Anzahl extrem knapper Überholmanöver (Fachbegriff im Spiel, bringt Punkte)
+2195|24|Polizei abgehängt|Escaped the police|page.stats.policeEscaped: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: wie oft man der Polizei entkommen ist
+2196|24|Polizei gecrasht|Police crashed|page.stats.policeCrashed: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: wie viele Polizeiautos bei der Verfolgung einen Unfall hatten
+2197|26|Drängler ausgewichen|Tailgaters dodged|page.stats.tailgaters: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: wie oft man einem Drängler (Auto, das von hinten dicht auffährt) Platz gemacht hat
+2198|24|Nitro gezündet|Nitro used|page.stats.nitro: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: wie oft Nitro benutzt wurde
+2199|26|Bester Multiplikator|Best multiplier|page.stats.multiplier: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: höchster Punkte-Multiplikator, z. B. ×5
+2200|20|Fahrzeit|Driving time|page.stats.playTime: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: gesamte Spielzeit in Fahrten
+2201|20|Längste Serie|Longest streak|page.stats.streak: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: meiste Tage hintereinander gespielt
+2202|26|Aufgaben geschafft|Tasks completed|page.stats.tasks: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: Anzahl erledigter Aufgaben
+2203|20|Autos|Cars|page.stats.cars: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: Autos im Besitz, z. B. 12 / 40
+2204|22|Lieblingsauto|Favorite car|page.stats.favorite: Statistik-Kachel im Fahrerprofil, kleines Etikett unter dem Wert: am meisten gefahrenes Auto
+2205|28|Kennzeichen ändern?|Change license plate?|page.plate.confirmTitle: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Titel
+2206|28|Zu wenig Münzen|Not enough coins|page.plate.notEnoughTitle: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Titel, wenn das Guthaben nicht reicht
+2207|32|Bisheriges Kennzeichen|Current license plate|page.plate.current: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Zeile über dem Bild des alten Kennzeichens
+2208|32|Neues Kennzeichen|New license plate|page.plate.new: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Zeile über dem Bild des neuen Kennzeichens
+2209|26|Aktuelles Guthaben|Current balance|page.plate.balance: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Zeile der Abrechnung, rechts steht der Betrag in Münzen. Auch Zeile im Fahrerprofil, Bereich Münzen
+2210|26|Änderungskosten|Cost of change|page.plate.cost: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Zeile der Abrechnung, rechts steht der Preis in Münzen
+2211|26|Verbleibendes Guthaben|Remaining balance|page.plate.balanceAfter: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Zeile der Abrechnung, Betrag nach dem Kauf
+2212|26|Nächste Änderung|Next change|page.plate.nextCost: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Zeile der Abrechnung: so viel kostet die übernächste Änderung
+2213||Für diese Kennzeichenänderung benötigst du {cost}.<br>Dein Guthaben beträgt {balance}.<br>Dir fehlen noch {missing}.|You need {cost} for this license plate change.<br>Your balance is {balance}.<br>You’re still {missing} short.|page.plate.notEnough: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Hinweis bei zu wenig Guthaben, drei kurze Zeilen. cost, balance, missing = Beträge samt Währung, z. B. „1.500 Münzen“
+2214|30|{count, plural, one {Für # Münze ändern} other {Für # Münzen ändern}}|{count, plural, one {Change for # coin} other {Change for # coins}}|page.plate.buy: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Kaufknopf. count = Preis in Münzen
+2215||Dieses Kennzeichen hat schon jemand.|Someone already has this license plate.|page.plate.taken: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Fehlermeldung, ein anderer Spieler benutzt es bereits
+2216||Dieses Kennzeichen hat schon jemand. Bitte ein anderes wählen.|Someone already has this license plate. Please choose another one.|page.plate.takenChooseOther: Erste Einrichtung des Fahrerprofils, Fehlermeldung bei der Wahl des Kennzeichens
+2217||Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.|The price has changed. Nothing was charged. Please check the new amount.|page.plate.priceChanged: Fenster vor dem kostenpflichtigen Ändern des Kennzeichens: Hinweis im neu geöffneten Fenster, weil sich der Preis inzwischen geändert hat
+2218|34|Banner „{name}“|“{name}” banner|page.pass.bannerReward: Battle Pass, Name einer Belohnung: Hintergrund für die Fahrerkarte. name = Name des Banners. Anführungszeichen der Sprache benutzen
+2219|34|Rahmen „{name}“|“{name}” frame|page.pass.frameReward: Battle Pass, Name einer Belohnung: Rahmen um das Profilbild. name = Name des Rahmens. Anführungszeichen der Sprache benutzen
+2220|40|Belohnungen der letzten Saison|Rewards from last season|page.pass.lateTitle: Postfach, Titel einer Nachricht nach dem Saisonwechsel des Battle Pass
+2221||Erreicht, aber nicht abgeholt. Schon gutgeschrieben: {items}.|Reached but not claimed. Already credited: {items}.|page.pass.lateText: Postfach, Text dazu: Belohnungen waren verdient, wurden nicht abgeholt und sind automatisch gutgeschrieben. items = Aufzählung mit Kommas, z. B. „5.000 Münzen, Banner „Neon““
+2222|24|Zum Battle Pass|Go to Battle Pass|page.pass.lateAction: Postfach, Knopf unter der Nachricht: öffnet den Battle Pass
+2223|48|Battle Pass · Stufe {level}, nachgereicht|Battle Pass · Tier {level}, credited later|page.pass.lateSource: Freischaltungs-Fenster, Zeile unter dem Namen der Belohnung: woher sie kommt. level = Stufe im Battle Pass; nachgereicht = nach Saisonende automatisch gutgeschrieben
+2224||{count}× {item}|{count}× {item}|page.pass.lateTimes: Teil einer Aufzählung in der Nachricht: gleiche Belohnung mehrfach. count = Anzahl, item = Name der Belohnung [darf gleich bleiben]
+2225|16|noch {d} T {h} Std|{d} d {h} h left|page.timeLeft.daysHours: Sehr kurze Restzeit. d = Tage, h = Stunden, knappe Abkürzungen
+2226|18|noch {h} Std {m} Min|{h} h {m} min left|page.timeLeft.hoursMinutes: Sehr kurze Restzeit. h = Stunden, m = Minuten
+2227|14|noch {m} Min|{m} min left|page.timeLeft.minutes: Sehr kurze Restzeit. m = Minuten
+2228|18|Showroom|Showroom|showroom.title: Seitentitel und Fenstertitel: Ausstellungsraum, in dem andere das eigene Auto in 3D sehen [darf gleich bleiben]
+2229||Leg zuerst ein Fahrerprofil an, damit andere dein Auto sehen können.|Create a driver profile first so others can see your car.|showroom.needProfile: Kleines Fenster, wenn man den Showroom ohne Profil öffnet
+2230|26|Auto ausstellen|Display a car|showroom.choose.title: Fenstertitel: Auswahl, welches eigene Auto im Showroom steht
+2231||Tippe auf ein Auto aus deiner Garage. Andere sehen es mit deinem Lack und Tuning.|Tap a car from your garage. Others see it with your paint and tuning.|showroom.choose.text: Fenster „Auto ausstellen“, Erklärung
+2232|16|Ausgestellt|On display|showroom.choose.current: Fenster „Auto ausstellen“, Marke mit Haken am Auto, das gerade im Showroom steht
+2233||Gemerkt, aber noch nicht hochgeladen. Das passiert automatisch, sobald der Server wieder erreichbar ist.|Saved, but not uploaded yet. That happens automatically as soon as the server can be reached again.|showroom.choose.notSent: Fenster „Auto ausstellen“, Meldung nach der Wahl ohne Verbindung
+2234|36|{name} melden|Report {name}|showroom.report.title: Fenster zum Melden eines Spielers: Titel, name = Spielername. melden = wegen Regelverstoß anzeigen
+2235||Warum meldest du diesen Spieler? Wir prüfen jede Meldung.|Why are you reporting this player? We review every report.|showroom.report.text: Fenster zum Melden eines Spielers: Frage über den Gründen
+2236|44|Anstößiger Name|Offensive name|showroom.report.reasonName: Fenster zum Melden eines Spielers: Grund zum Ankreuzen
+2237|48|Anstößiges Kennzeichen oder Fahrzeug|Offensive license plate or vehicle|showroom.report.reasonPlate: Fenster zum Melden eines Spielers: Grund zum Ankreuzen
+2238|44|Betrug oder Cheaten|Fraud or cheating|showroom.report.reasonCheating: Fenster zum Melden eines Spielers: Grund zum Ankreuzen (Schummeln im Spiel)
+2239|44|Etwas anderes|Something else|showroom.report.reasonOther: Fenster zum Melden eines Spielers: Grund zum Ankreuzen
+2240|50|Optional: was genau? (max. 300 Zeichen)|Optional: what exactly? (max. 300 characters)|showroom.report.notePlaceholder: Fenster zum Melden eines Spielers: grauer Hinweis im leeren Textfeld
+2241|44|Spieler auch blockieren|Also block player|showroom.report.alsoBlock: Fenster zum Melden eines Spielers: Kästchen zum Ankreuzen
+2242|28|Meldung senden|Send report|showroom.report.send: Fenster zum Melden eines Spielers: Knopf
+2243||Dein Online-Profil fehlt noch.|You don’t have an online profile yet.|showroom.report.needProfile: Fenster zum Melden eines Spielers: Fehlermeldung, der Spieler ist noch nicht online angelegt
+2244||Meldung gerade nicht möglich. Bitte später erneut versuchen.|Can’t send a report right now. Please try again later.|showroom.report.failed: Fenster zum Melden eines Spielers: Fehlermeldung ohne Verbindung
+2245|36|Danke für deine Meldung|Thanks for your report|showroom.report.thanksTitle: Fenster zum Melden eines Spielers: Titel nach dem Senden
+2246||Wir sehen sie uns an.|We’ll look into it.|showroom.report.thanks: Fenster zum Melden eines Spielers: Text nach dem Senden, „sie“ = die Meldung
+2247||Wir sehen sie uns an. Der Spieler ist für dich blockiert.|We’ll look into it. You’ve now blocked this player.|showroom.report.thanksBlocked: Fenster zum Melden eines Spielers: Text nach dem Senden, wenn der Spieler auch blockiert wurde. „sie“ = die Meldung
+2248|30|Blockierte Spieler|Blocked players|settings.blocked.title: Fenstertitel und Eintrag in den Einstellungen: Spieler, die man ausgeblendet hat
+2249|20|Spieler|Player|settings.blocked.unnamed: Fenster „Blockierte Spieler“: Ersatz, wenn der Name des blockierten Spielers fehlt
+2250|14|Aufheben|Unblock|settings.blocked.remove: Fenster „Blockierte Spieler“: Knopf neben dem Namen: Blockierung aufheben
+2251||Du hast niemanden blockiert.|You haven’t blocked anyone.|settings.blocked.none: Fenster „Blockierte Spieler“: leere Liste
+2252||Blockierte Spieler siehst du nicht in Bestenlisten und Showroom, und ihre 1v1-Einladungen werden nicht angezeigt.|You don’t see blocked players in leaderboards or the showroom, and their 1v1 invitations aren’t shown.|settings.blocked.text: Fenster „Blockierte Spieler“: Erklärung unter der Liste
+2253|20|Fertig|Done|settings.blocked.done: Fenster „Blockierte Spieler“: Knopf zum Schließen
+2254|26|Code einlösen|Redeem code|settings.gift.title: Fenstertitel und Eintrag im Menü: Geschenkcode eingeben
+2255||Gib deinen Geschenkcode ein, um exklusive Belohnungen zu erhalten.|Enter your gift code to get exclusive rewards.|settings.gift.text: Fenster „Code einlösen“ (Geschenkcode): Erklärung
+2256||Geschenkcode|Gift code|settings.gift.inputLabel: Fenster „Code einlösen“ (Geschenkcode): Eingabefeld, nur für Vorleseprogramme
+2257|12|Einfügen|Paste|settings.gift.paste: Fenster „Code einlösen“ (Geschenkcode): kleiner Knopf im Feld: Text aus der Zwischenablage einsetzen
+2258||Aus der Zwischenablage einfügen|Paste from clipboard|settings.gift.pasteLabel: Fenster „Code einlösen“ (Geschenkcode): derselbe Knopf, nur für Vorleseprogramme
+2259||Einfügen nicht erlaubt – bitte lange tippen und „Einfügen“ wählen.|Pasting not allowed – touch and hold, then choose “Paste”.|settings.gift.pasteDenied: Fenster „Code einlösen“ (Geschenkcode): Meldung, wenn das Gerät den Zugriff auf die Zwischenablage verweigert. „Einfügen“ = Eintrag im Menü des Geräts
+2260|18|Einlösen|Redeem|settings.gift.redeem: Fenster „Code einlösen“ (Geschenkcode): Hauptknopf
+2261|18|Prüfe …|Checking…|settings.gift.checking: Fenster „Code einlösen“ (Geschenkcode): Hauptknopf, während der Code geprüft wird
+2262|18|Konto|Account|settings.account.label: Einstellungen, Zeile und Bereich für das Spielerkonto (Anmeldung), kein Bankkonto
+2263|44|Gast – nicht gesichert|Guest – not backed up|settings.account.statusGuest: Einstellungen, kleine Zeile unter „Konto“: ohne Anmeldung, der Spielstand liegt nur auf dem Gerät
+2264|44|Offline – wird später gesichert|Offline – will be backed up later|settings.account.statusOffline: Einstellungen, kleine Zeile unter „Konto“: angemeldet, aber gerade keine Verbindung
+2265|44|Angemeldet · Sicherung ausstehend|Signed in · backup pending|settings.account.statusPending: Einstellungen, kleine Zeile unter „Konto“: neueste Fortschritte sind noch nicht hochgeladen
+2266|44|Angemeldet · gesichert|Signed in · backed up|settings.account.statusSaved: Einstellungen, kleine Zeile unter „Konto“: Spielstand ist hochgeladen
+2267||{date} {time}|{date} {time}|settings.account.dateTime: Spielerkonto (Anmeldung und Sicherung des Spielstands): Zeitpunkt der letzten Sicherung. date = Datum, time = Uhrzeit [darf gleich bleiben]
+2268|16|noch nie|never|settings.account.never: Spielerkonto (Anmeldung und Sicherung des Spielstands): steht statt des Zeitpunkts in „Letzte Sicherung: …“
+2269|48|Letzte Sicherung: <b>{at}</b>|Last backup: <b>{at}</b>|settings.account.lastBackup: Spielerkonto (Anmeldung und Sicherung des Spielstands): at = Datum und Uhrzeit oder „noch nie“
+2270|70|Letzte Sicherung: <b>{at}</b> · neue Fortschritte warten|Last backup: <b>{at}</b> · new progress waiting|settings.account.lastBackupPending: Spielerkonto (Anmeldung und Sicherung des Spielstands): wie zuvor, dazu: neuere Fortschritte sind noch nicht gesichert. at = Datum und Uhrzeit oder „noch nie“
+2271|34|Highway-Overdose-Konto|Highway Overdose account|settings.account.providerOwn: Spielerkonto (Anmeldung und Sicherung des Spielstands): eigenes Konto des Spiels mit E-Mail und Passwort (im Gegensatz zu Google, Apple, Facebook). „Highway Overdose“ bleibt unverändert
+2272|24|ohne E-Mail|no email|settings.account.noEmail: Spielerkonto (Anmeldung und Sicherung des Spielstands): steht statt der E-Mail-Adresse, wenn das Konto keine hat
+2273|26|Dein Konto|Your account|settings.account.title: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fenstertitel nach der Anmeldung
+2274|44|Angemeldet mit {provider}|Signed in with {provider}|settings.account.signedInWith: Spielerkonto (Anmeldung und Sicherung des Spielstands): provider = Google, Apple, Facebook oder Highway-Overdose-Konto
+2275|18|Abmelden|Sign out|settings.account.signOut: Spielerkonto (Anmeldung und Sicherung des Spielstands): Knopf
+2276|18|Jetzt sichern|Back up now|settings.account.saveNow: Spielerkonto (Anmeldung und Sicherung des Spielstands): Knopf: Spielstand sofort hochladen
+2277|18|Sichere …|Backing up…|settings.account.saving: Spielerkonto (Anmeldung und Sicherung des Spielstands): derselbe Knopf, während hochgeladen wird
+2278||Gesichert.|Backed up.|settings.account.saved: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach dem Hochladen
+2279||Keine Verbindung. Es wird automatisch gesichert, sobald du online bist.|No connection. Your progress will be backed up automatically as soon as you’re online.|settings.account.saveOffline: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach „Jetzt sichern“ ohne Internet
+2280||Sichern hat nicht geklappt.|Backup failed.|settings.account.saveFailed: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach „Jetzt sichern“
+2281||Abgemeldet. Dein Spielstand bleibt auf diesem Gerät.|Signed out. Your saved progress stays on this device.|settings.account.signedOut: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach dem Abmelden
+2282|28|Konto löschen|Delete account|settings.account.delete: Spielerkonto (Anmeldung und Sicherung des Spielstands): Textknopf ganz unten
+2283|28|Passwort vergessen|Forgot password|settings.account.forgotTitle: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fenstertitel
+2284|24|Konto erstellen|Create account|settings.account.create: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fenstertitel und Hauptknopf bei der Registrierung
+2285|24|Anmelden|Sign in|settings.account.signIn: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fenstertitel und Hauptknopf bei der Anmeldung
+2286||Gib deine E-Mail ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.|Enter your email. You’ll get a link to set a new password.|settings.account.forgotText: Spielerkonto (Anmeldung und Sicherung des Spielstands): Erklärung unter „Passwort vergessen“
+2287||Mit Konto wird dein Spielstand gesichert. Du kannst ihn auf ein neues Handy mitnehmen und verlierst nichts, wenn du die App löschst.|With an account, your progress is backed up. You can take it with you to a new phone and won’t lose anything if you delete the app.|settings.account.text: Spielerkonto (Anmeldung und Sicherung des Spielstands): Erklärung bei Anmeldung und Registrierung
+2288||Als Gast wird nur auf diesem Gerät gespeichert. Wird die App gelöscht, ist der Fortschritt weg.|As a guest, your progress is only saved on this device. If the app is deleted, your progress is gone.|settings.account.guestNote: Spielerkonto (Anmeldung und Sicherung des Spielstands): Warnhinweis mit Schloss-Symbol
+2289|32|Mit {provider} anmelden|Sign in with {provider}|settings.account.signInWith: Spielerkonto (Anmeldung und Sicherung des Spielstands): Knopf mit Logo. provider = Google, Apple oder Facebook
+2290|42|oder mit Highway-Overdose-Konto|or with a Highway Overdose account|settings.account.orOwn: Spielerkonto (Anmeldung und Sicherung des Spielstands): Trennzeile zwischen den Knöpfen für Google/Apple/Facebook und dem Formular mit E-Mail und Passwort
+2291|24|E-Mail|Email|settings.account.email: Spielerkonto (Anmeldung und Sicherung des Spielstands): Eingabefeld für die E-Mail-Adresse
+2292|24|Passwort|Password|settings.account.password: Spielerkonto (Anmeldung und Sicherung des Spielstands): Eingabefeld
+2293|36|Passwort (mind. 8 Zeichen)|Password (min. 8 characters)|settings.account.passwordMin: Spielerkonto (Anmeldung und Sicherung des Spielstands): Eingabefeld bei der Registrierung
+2294|32|Passwort wiederholen|Repeat password|settings.account.passwordRepeat: Spielerkonto (Anmeldung und Sicherung des Spielstands): zweites Eingabefeld, zur Kontrolle
+2295|24|Link schicken|Send link|settings.account.sendLink: Spielerkonto (Anmeldung und Sicherung des Spielstands): Hauptknopf unter „Passwort vergessen“
+2296|32|Mail erneut senden|Resend email|settings.account.resend: Spielerkonto (Anmeldung und Sicherung des Spielstands): Knopf: Bestätigungsmail noch einmal schicken
+2297|32|Erneut senden in {seconds} s|Resend in {seconds} s|settings.account.resendIn: Spielerkonto (Anmeldung und Sicherung des Spielstands): derselbe Knopf, gesperrt mit Countdown. seconds = Zahl
+2298|34|Zurück zur Anmeldung|Back to sign-in|settings.account.backToSignIn: Spielerkonto (Anmeldung und Sicherung des Spielstands): Textknopf unter dem Formular
+2299|36|Schon ein Konto? Anmelden|Already have an account? Sign in|settings.account.haveAccount: Spielerkonto (Anmeldung und Sicherung des Spielstands): Textknopf unter der Registrierung
+2300|34|Neues Konto erstellen|Create new account|settings.account.newAccount: Spielerkonto (Anmeldung und Sicherung des Spielstands): Textknopf unter der Anmeldung
+2301|34|Passwort vergessen?|Forgot password?|settings.account.forgotLink: Spielerkonto (Anmeldung und Sicherung des Spielstands): Textknopf unter der Anmeldung
+2302||Bitte eine gültige E-Mail eingeben.|Please enter a valid email.|settings.account.emailInvalid: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fehlermeldung am Formular
+2303||Das Passwort braucht mindestens 8 Zeichen.|The password needs at least 8 characters.|settings.account.passwordShort: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fehlermeldung am Formular
+2304||Bitte das Passwort eingeben.|Please enter the password.|settings.account.passwordMissing: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fehlermeldung am Formular
+2305||Die Passwörter sind nicht gleich.|The passwords don’t match.|settings.account.passwordMismatch: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fehlermeldung: beide Eingaben unterscheiden sich
+2306||Wenn es ein Konto mit <b>{email}</b> gibt, ist ein Link unterwegs. Schau auch im Spam-Ordner nach.|If there’s an account with <b>{email}</b>, a link is on its way. Check your spam folder too.|settings.account.linkSent: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach „Link schicken“. email = Adresse
+2307||Fast geschafft: Wir haben dir eine Mail an <b>{email}</b> geschickt. Tippe auf den Link darin und melde dich dann hier an.|Almost done: we’ve sent an email to <b>{email}</b>. Tap the link in it, then sign in here.|settings.account.confirmSent: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach der Registrierung. email = Adresse
+2308||Angemeldet. Dein Spielstand wird ab jetzt automatisch gesichert.|Signed in. From now on, your progress is backed up automatically.|settings.account.signedIn: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach der Anmeldung
+2309||E-Mail bestätigt – du bist angemeldet.|Email confirmed – you’re signed in.|settings.account.emailConfirmed: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach dem Tippen auf den Link in der Bestätigungsmail
+2310|28|Konto löschen?|Delete account?|settings.account.deleteTitle: Spielerkonto (Anmeldung und Sicherung des Spielstands): Titel des Bestätigungsfensters
+2311||Gelöscht werden deine Anmeldung, der Spielstand in der Cloud und dein Online-Profil (Bestenliste, Freunde, Showroom). Das lässt sich <b>nicht rückgängig</b> machen.<br><br>Der Spielstand auf diesem Gerät bleibt als Gast erhalten.|This deletes your sign-in, your saved progress in the cloud, and your online profile (leaderboard, friends, showroom). This <b>can’t be undone</b>.<br><br>The saved progress on this device stays, and you keep playing as a guest.|settings.account.deleteText: Spielerkonto (Anmeldung und Sicherung des Spielstands): Warnung im Bestätigungsfenster
+2312|12|LÖSCHEN|DELETE|settings.account.deleteWord: Spielerkonto (Anmeldung und Sicherung des Spielstands): dieses Wort muss der Spieler zum Bestätigen eintippen. GROSSBUCHSTABEN, wo die Schrift das kennt; ein einziges kurzes Wort ohne Leerzeichen, das sich leicht tippen lässt
+2313|40|Zum Bestätigen {word} eingeben|Type {word} to confirm|settings.account.deletePlaceholder: Spielerkonto (Anmeldung und Sicherung des Spielstands): grauer Hinweis im Eingabefeld. word = Text aus settings.account.deleteWord
+2314||Bestätigung|Confirmation|settings.account.deleteInputLabel: Spielerkonto (Anmeldung und Sicherung des Spielstands): dasselbe Eingabefeld, nur für Vorleseprogramme
+2315|24|Endgültig löschen|Delete permanently|settings.account.deleteFinal: Spielerkonto (Anmeldung und Sicherung des Spielstands): roter Knopf im Bestätigungsfenster
+2316|24|Lösche …|Deleting…|settings.account.deleting: Spielerkonto (Anmeldung und Sicherung des Spielstands): derselbe Knopf, während gelöscht wird
+2317||Löschen hat nicht geklappt.|Deletion failed.|settings.account.deleteFailed: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fehlermeldung
+2318||Dein Konto wurde gelöscht.|Your account has been deleted.|settings.account.deleted: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach dem Löschen
+2319|40|Welchen Spielstand behalten?|Which save do you want to keep?|settings.account.chooseTitle: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fenstertitel: Gerät und Konto haben verschiedene Spielstände
+2320||Auf diesem Gerät und in deinem Konto liegen unterschiedliche Spielstände. Der andere wird ersetzt – vorher legen wir eine Sicherung auf dem Gerät ab.|There are different saves on this device and in your account. The one you don’t choose will be replaced – we’ll store a backup on this device first.|settings.account.chooseText: Spielerkonto (Anmeldung und Sicherung des Spielstands): Erklärung dazu
+2321|18|Dieses Gerät|This device|settings.account.thisDevice: Spielerkonto (Anmeldung und Sicherung des Spielstands): Überschrift der linken Auswahlkarte
+2322|18|Konto (Cloud)|Account (cloud)|settings.account.cloud: Spielerkonto (Anmeldung und Sicherung des Spielstands): Überschrift der rechten Auswahlkarte
+2323|28|{km} km · {runs, plural, one {# Fahrt} other {# Fahrten}}|{km} km · {runs, plural, one {# run} other {# runs}}|settings.account.saveDrives: Spielerkonto (Anmeldung und Sicherung des Spielstands): Zeile auf der Auswahlkarte. km = gefahrene Kilometer, runs = Anzahl Fahrten
+2324|28|{cars, plural, one {# Auto} other {# Autos}} · {coins}|{cars, plural, one {# car} other {# cars}} · {coins}|settings.account.saveCars: Spielerkonto (Anmeldung und Sicherung des Spielstands): Zeile auf der Auswahlkarte. cars = Anzahl Autos, coins = Betrag samt Währung, z. B. „1.500 Münzen“
+2325|32|Beide zusammenführen|Merge both|settings.account.merge: Spielerkonto (Anmeldung und Sicherung des Spielstands): Knopf unter den beiden Auswahlkarten
+2326||Autos, Teile und Rekorde aus beiden. Name und Münzen kommen aus dem Konto.|Cars, parts, and records from both. Name and coins come from the account.|settings.account.mergeText: Spielerkonto (Anmeldung und Sicherung des Spielstands): Erklärung unter „Beide zusammenführen“
+2327|28|Neues Passwort|New password|settings.account.newPassword: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fenstertitel nach dem Tippen auf den Link in der Mail
+2328|40|Neues Passwort (mind. 8 Zeichen)|New password (min. 8 characters)|settings.account.newPasswordMin: Spielerkonto (Anmeldung und Sicherung des Spielstands): Eingabefeld
+2329|28|Wiederholen|Repeat|settings.account.repeat: Spielerkonto (Anmeldung und Sicherung des Spielstands): zweites Eingabefeld für das neue Passwort
+2330||Mindestens 8 Zeichen.|At least 8 characters.|settings.account.minLength: Spielerkonto (Anmeldung und Sicherung des Spielstands): Fehlermeldung unter dem neuen Passwort
+2331||Passwort geändert. Du bist angemeldet.|Password changed. You’re signed in.|settings.account.passwordChanged: Spielerkonto (Anmeldung und Sicherung des Spielstands): Meldung nach dem Speichern des neuen Passworts
+2332|16|Autobahn|Autobahn|world.autobahn.title: Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis)
+2333|18|Deutschland|Germany|world.autobahn.region: Land der Strecke, klein über oder neben dem Namen
+2334|44|Waldbrücken und Windräder|Forest bridges and wind turbines|world.autobahn.landmarks: Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Autobahn“ sieht
+2335|16|Alpenpass|Alpine Pass|world.alpenpass.title: Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis). „Alpenpass“ = Passstrasse im Gebirge, nicht Battle Pass
+2336|18|Schweiz|Switzerland|world.alpenpass.region: Land der Strecke, klein über oder neben dem Namen
+2337|44|Bergsee und Viadukte|Mountain lake and viaducts|world.alpenpass.landmarks: Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Alpenpass“ sieht
+2338|16|Tokyo Bay|Tokyo Bay|world.tokyo_bay.title: Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis)
+2339|18|Japan|Japan|world.tokyo_bay.region: Land der Strecke, klein über oder neben dem Namen
+2340|44|Hochstraßen im Neonlicht|Elevated highways in neon light|world.tokyo_bay.landmarks: Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Tokyo Bay“ sieht
+2341|16|Dünenring|Dune Ring|world.duenenring.title: Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis)
+2342|18|Emirate|Emirates|world.duenenring.region: Land der Strecke, klein über oder neben dem Namen
+2343|44|Sandrücken im Abendlicht|Sand ridges in the evening light|world.duenenring.landmarks: Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Dünenring“ sieht
+2344|16|Red Canyon|Red Canyon|world.red_canyon.title: Name der Strecke (Streckenwahl, Knopf im Hauptmenü, Ergebnis)
+2345|18|USA|USA|world.red_canyon.region: Land der Strecke, klein über oder neben dem Namen
+2346|44|Sandstein und Stahlbrücken|Sandstone and steel bridges|world.red_canyon.landmarks: Streckenwahl, eine Zeile Beschreibung: was man auf der Strecke „Red Canyon“ sieht
+2347||{item} {detail}|{item}: {detail}|pass.reward.detail: Battle Pass, unter dem Fortschrittsbalken in „Noch 500 XP bis …“: eine Belohnung in Kurzform. item = Sorte oder Name, detail = Eigenname oder Dauer, z. B. „Hupe Retro-Doppelhorn“, „Banner Skyline bei Nacht“, „XP-Boost 3 Fahrten“. Reihenfolge oder Satzzeichen anpassen, wenn nötig, z. B. „{item}: {detail}“ [darf gleich bleiben]

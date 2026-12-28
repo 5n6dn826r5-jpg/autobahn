@@ -1,0 +1,259 @@
+260|DIAMONDS
+261|BANNER
+262|PROFILE FRAME
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> coin</small>} other {+#<small> coins</small>}}
+266|{count, plural, one {+#<small> diamond</small>} other {+#<small> diamonds</small>}}
+267|COINS RECEIVED
+268|DIAMONDS RECEIVED
+269|{count, plural, one {+ {n} <small> coin</small>} other {+ {n} <small> coins</small>}}
+270|{count, plural, one {+ {n} <small> diamond</small>} other {+ {n} <small> diamonds</small>}}
+271|{count, plural, one {BALANCE {n} coin} other {BALANCE {n} coins}}
+272|{count, plural, one {BALANCE {n} diamond} other {BALANCE {n} diamonds}}
+273|Power
+274|Top speed
+275|Swipe to rotate
+276|DELIVERY COMPLETE
+277|{count, plural, one {+ # COIN} other {+ # COINS}}
+278|{count, plural, one {+ # DIAMOND} other {+ # DIAMONDS}}
+279|Drive now
+280|Go to garage
+281|{kind} · <span>{rarity}</span>
+282|Vehicle
+283|Paint
+284|Title
+285|Profile frame
+286|Banner
+287|Badge
+288|Reward
+289|Common
+290|Rare
+291|Epic
+292|Legendary
+293|View in garage
+294|View in profile
+295|Done
+296|Skip all
+297|Create a driver profile with a name first.
+298|Several players have this name. Use the driver ID.
+299|No player found.
+300|That’s you.
+301|Already friends or request pending.
+302|Too many open requests.
+303|Only friends can be invited.
+304|The invitation has expired.
+305|Your online profile isn’t signed in on this device.
+306|The server has a different best time. Set the time again, then share it.
+307|The recording is damaged or too large.
+308|This isn’t available right now. Try again later.
+309|No connection right now. Please try again.
+310|Didn’t work.
+311|Try again
+312|Sending…
+313|Sure?
+314|Done
+315|Car
+316|1v1
+317|1v1 against friends
+318|{rounds, plural, one {# round} other {# rounds}} · you both drive at the same time in the same traffic · whoever crashes first loses the round · no police, no loss of control
+319|Your driver ID
+320|Copy
+321|Copied ✓
+322|Player name or driver ID
+323|Add
+324|Enter a player name or driver ID.
+325|You’ve blocked this player.
+326|You’re friends now!
+327|Request sent.
+328|Friends
+329|– tap to invite
+330|No friends yet. Add someone by name or driver ID.
+331|{count, plural, one {# 1v1 win} other {# 1v1 wins}}
+332|Block
+333|Block {name}
+334|Remove {name}
+335|Blocked
+336|blocked
+337|Player blocked.
+338|Friend added.
+339|Friend removed. Shared ghosts are no longer visible to either of you.
+340|Requests
+341|Sent
+342|Received on {date}
+343|Sent on {date}
+344|Accept
+345|Decline
+346|waiting for reply
+347|Withdraw
+348|Withdraw request to {name}
+349|Request withdrawn.
+350|Request declined.
+351|This request no longer exists.
+352|Compare
+353|Compare with {name}
+354|Comparison
+355|You vs. {name}
+356|You
+357|Gap
+358|Favorite car
+359|Records by mode
+360|Time trials by route
+361|Times only count if the route, vehicle, and rules versions match. A dash means no time submitted yet.
+362|Comparison not possible.
+363|Ghost
+364|Ghost
+365|View {name}’s ghost on {world}
+366|Run shared by
+367|Loaner car
+368|Same car for both, stock
+369|Time
+370|{delta} vs. your best time
+371|You don’t have a best time here yet
+372|World
+373|Route
+374|{count, plural, one {# gate} other {# gates}}, finish at {km} km
+375|Rules
+376|{start} s to start, +{bonus} s per gate
+377|Same starting traffic for both; it reacts to how you drive. No nitro, rescue, or extras. The ghost can’t ram you.
+378|Start time trial
+379|Shared time trials
+380|– only selected friends can see them
+381|{time} · with {count, plural, one {# friend} other {# friends}}
+382|Revoke
+383|Delete?
+384|Ghost deleted. No one can load it anymore.
+385|Share ghost
+386|You don’t have any friends yet. Add someone by name or driver ID first.
+387|Open friends list
+388|Selected friends can race against your run. They only see your time and driving line. You can revoke access at any time; friends who aren’t selected lose access.
+389|Send
+390|Time wasn’t accepted.
+391|Sharing didn’t work.
+392|{count, plural, one {Shared with # friend.} other {Shared with # friends.}}
+393|Access revoked for all friends.
+394|Invite to 1v1
+395|Invite {name}
+396|Couldn’t send the invitation.
+397|Waiting for {name}…
+398|Invitation sent. {name} has to accept. The request is valid for 2 minutes.
+399|Rematch requested. {name} has to accept. The request is valid for 2 minutes.
+400|No answer. The invitation has expired.
+401|{name} declined.
+402|Invitation expired
+403|The invitation from {name} is no longer valid.
+404|{name} challenges you
+405|The invitation opens as soon as you’re done here.
+406|{name} challenges you!
+407|{name} wants a rematch!
+408|1v1 · {rounds, plural, one {# round} other {# rounds}}
+409|Accept
+410|Decline
+411|The invitation is no longer valid.
+412|Connecting to {name}…
+413|Starting any moment.
+414|Round {round} of {total}
+415|GO!
+416|Round won!
+417|Round lost
+418|Next round starting soon…
+419|Match over
+420|You win the match!
+421|{name} wins
+422|Total 1v1 wins: {count}
+423|Rematch?
+424|Request rematch
+425|No, I’m done
+426|Couldn’t start a rematch. Send an invitation from the friends list.
+427|Match canceled
+428|Match canceled.
+429|Connection lost. Match canceled, it doesn’t count.
+430|Couldn’t connect. Match canceled, it doesn’t count.
+431|{name} didn’t join. Match canceled.
+432|{name} left the match. It doesn’t count.
+433|{name} is using a different version of the game. You both need to reload the game, then the match will work.
+434|{distance} m · {score} pts
+435|All cars
+436|All
+437|Owned
+438|Not owned
+439|Single view in 3D
+440|Grid
+441|List
+442|Sort by
+443|Reverse order
+444|Unlock order
+445|Price
+446|Power (hp)
+447|Top speed
+448|Name
+449|Category
+450|All categories
+451|Cars for sale
+452|Buyable now
+454|Special tasks
+455|Brand
+456|All brands
+457|Car or brand
+458|Search for car or brand
+459|Filters
+460|Filters and sorting
+461|{count, plural, one {Filters and sorting, # active} other {Filters and sorting, # active}}
+462|Favorites
+463|“{text}”
+464|Reset
+465|{count, plural, one {# car} other {# cars}}
+466|{count, plural, one {# car} other {# cars}} · {filter}
+467|Reset filters
+468|You already own all available vehicles.
+469|Switch to “{tab}” to see them.
+470|Show all cars
+471|Favorites are always cars you own.
+472|Tap the star on a car you still want to mark it as your dream car.
+473|You don’t have any favorites yet.
+474|Tap the heart on a car you own. It’ll show up here and at the very front of the garage.
+475|Cars you can buy aren’t yours yet.
+476|Switch to “{tab}”.
+477|Show cars not owned
+478|There’s no car you can buy right now.
+479|Keep driving: kilometers unlock new cars, coins pay for them.
+480|No car found.
+481|{filter} – in “{tab}”
+482|Selected
+483|From {distance}
+484|Pass tier {tier}
+485|Coming soon
+486|Special task
+487|Favorite
+488|Dream car
+489|{n} hp
+490|Distance
+491|Near miss
+492|Razor-close
+493|Through the gap
+494|Slalom
+495|Maneuver streak
+496|Nitro maneuver
+497|Exits
+498|Wrong way 5 km
+499|Control regained
+500|Finish 100 runs of at least 1 km each
+501|runs
+502|Pass 9 exits in one run
+503|exits
+504|Drive a total of 100 km with the same car
+505|Get 500 near misses or razor-close passes
+506|maneuvers
+507|Cover 25 km in a single run
+508|Collect a total of {points} points across all runs
+509|points
+510|Beat OVERDOSE in Rivals mode (can’t be bought)
+511|win
+512|Survive five minutes in one run in Wrong way mode
+513|seconds
+514|Apply
+515|Applied
+516|Buy
+517|Saturation
+518|Brightness
+519|Color wheel: hue and saturation

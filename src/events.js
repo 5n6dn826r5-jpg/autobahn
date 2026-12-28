@@ -4,11 +4,12 @@
 // Hindernisse starten nur, wenn traffic.passable einen Weg findet (naechstes/platz), sonst etwas später.
 // Kein echtes Licht in der Szene (würde alle Shader neu übersetzen): Leuchten sind selbstleuchtende Flächen.
 import * as THREE from 'three';
-import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261226051401';
-import { laneX } from './world.js?v=20261226051401';
-import { EVENTS, TRAFFIC } from './config.js?v=20261226051401';
-import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261226051401';
-import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261226051401';
+import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261228050039';
+import { laneX } from './world.js?v=20261228050039';
+import { EVENTS, TRAFFIC } from './config.js?v=20261228050039';
+import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261228050039';
+import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261228050039';
+import { t, th, beiWechsel } from './i18n.js?v=20261228050039';
 
 const kmh = (v) => v / 3.6;
 export function mulberry32(seed) {
@@ -196,7 +197,7 @@ function wegFrei(c, features, neu) {
 // ---------------------------------------------------------------- Events
 class Stau {
   constructor(D) { this.D = D; this.t = 0; this.phase = 'warn'; this.key = 'stau'; }
-  start() { this.D.sign('stau', 'STAUENDE', 'Warnblinker voraus'); this.D.sound.play('tap', { gain: 0.7, rate: 0.6 }); }
+  start() { this.D.sign('stau', t('event.jam.title'), t('event.jam.text')); this.D.sound.play('tap', { gain: 0.7, rate: 0.6 }); }
   update(dt, c) {
     this.t += dt;
     if (this.phase === 'warn' && this.t > 3.5) { this.phase = 'jam'; this.t = 0; }
@@ -232,7 +233,7 @@ class Baustelle {
     this.r0 = r0;
     return F.zoneKonflikt(r0, r0 + LEN) === null && r0 < c.rP + F.leadFor() + 900 && r0 + LEN < F.nextExitR + 1200;
   }
-  start(c) { this.zone = this.D.features.addZone(c.rP, this.r0 ?? c.rP, this.D.rnd); this.D.banner('Baustelle voraus'); }
+  start(c) { this.zone = this.D.features.addZone(c.rP, this.r0 ?? c.rP, this.D.rnd); this.D.banner(t('event.roadworks.ahead')); }
   update(dt, c) {
     if (this.zone.passed || !this.D.features.zones.includes(this.zone)) this.finish(this.zone.passed, c);
   }
@@ -278,7 +279,7 @@ class Ladung {
   }
   update(dt, c) {
     for (const b of this.boxes) b.m.position.set(b.x, b.y, c.rP - b.r);
-    if (!this.warned && this.r0 - c.rP < Math.max(320, c.ps * 4.5)) { this.warned = true; this.D.sign('ladung', 'VERLORENE LADUNG', ['Links', 'Mitte', 'Rechts'][this.lane] + ' auf der Fahrbahn'); }
+    if (!this.warned && this.r0 - c.rP < Math.max(320, c.ps * 4.5)) { this.warned = true; this.D.sign('ladung', t('event.cargo.title'), t(['event.cargo.left', 'event.cargo.middle', 'event.cargo.right'][this.lane])); }
     if (c.rP > this.zone.r1) this.zone.passed = true;
     if (c.rP > this.r0 + 40) this.finish(true);
   }
@@ -347,7 +348,7 @@ class Rtw extends Gasse {
     setPlate(this.v.car, 'D|GE|RD|112');
     c.traffic.cars.push(this.e);
     this.blocked = 0; this.space = false; this.chg = null; this.t = 0;
-    this.D.banner('Martinshorn! Rettungsgasse bilden');
+    this.D.banner(t('event.ambulance.warn'));
   }
   update(dt, c) {
     this.t += dt;
@@ -368,7 +369,7 @@ class Rtw extends Gasse {
       if (gap < 16) {
         target = c.ps - (10 - gap) * 0.7;
         this.blocked += dt;
-        if (!this.hinted) { this.hinted = true; this.D.sign('rtw', 'RETTUNGSGASSE', 'Platz machen – Spur wechseln'); }
+        if (!this.hinted) { this.hinted = true; this.D.sign('rtw', t('event.ambulance.title'), t('event.ambulance.text')); }
       }
     } else if (behind && this.blocked > 0 && !this.space) {
       this.space = true;                                   // du bist ausgewichen
@@ -382,7 +383,7 @@ class Rtw extends Gasse {
     drive(e, this, c, dt, target, !(behind && inLane));
     if (!this.counted && e.z < -e.len) {
       this.counted = true;
-      if (this.space) { this.D.score.action('rettungsgasse'); this.D.banner('Rettungsgasse gebildet!', true); this.ok = true; }
+      if (this.space) { this.D.score.action('rettungsgasse'); this.D.banner(t('event.ambulance.done'), true); this.ok = true; }
     }
   }
   finish(ok, c) {
@@ -433,7 +434,7 @@ class Schwer {
     const on = (this.t * 3) % 2 < 1;
     for (const v of [this.h, this.s]) { v.lights[0].material = on ? ORANGE.on : ORANGE.off; v.lights[1].material = on ? ORANGE.off : ORANGE.on; v.halo.material.opacity = 0.55 + 0.35 * Math.sin(this.t * 19); }
     this.eh.speed = this.es.speed = kmh(62);
-    if (!this.warned && this.eh.z > -Math.max(360, (c.ps - this.eh.speed) * 4.5)) { this.warned = true; this.D.sign('schwer', 'SCHWERTRANSPORT', 'Überbreite – links vorbei'); }
+    if (!this.warned && this.eh.z > -Math.max(360, (c.ps - this.eh.speed) * 4.5)) { this.warned = true; this.D.sign('schwer', t('event.heavy.title'), t('event.heavy.text')); }
     if (this.eh.hit || this.es.hit) return this.finish(false, c);
     if (this.gone || this.t > 90) this.finish(this.eh.z > 0, c);
   }
@@ -461,7 +462,7 @@ class Konvoi extends Gasse {
   update(dt, c) {
     this.t += dt; this.nextT -= dt;
     const leer = this.leer(c);
-    if (!this.los) { if (leer) { this.los = true; this.D.banner('Sportwagen-Konvoi!', true); } else if (this.t > 25) return this.finish(false, c); else return; }
+    if (!this.los) { if (leer) { this.los = true; this.D.banner(t('event.convoy.start'), true); } else if (this.t > 25) return this.finish(false, c); else return; }
     if (this.queue.length && this.nextT <= 0) {
       const z = TRAFFIC.despawnBehind - 3, x = laneX(this.lane);
       const free = !c.traffic.cars.some((o) => Math.abs(o.x - x) < 2 && Math.abs(o.z - z) < 12) && !(Math.abs(c.player.x - x) < 2.2 && c.player.len / 2 + 8 > z);
@@ -505,7 +506,7 @@ class Unwetter {
   constructor(D) { this.D = D; this.key = 'unwetter'; this.spray = []; }
   start() {
     this.D.weather.stormT = 38; this.t = 0;
-    this.D.sign('unwetter', 'UNWETTERWARNUNG', 'Starkregen – schlechte Sicht');
+    this.D.sign('unwetter', t('event.storm.title'), t('event.storm.text'));
     this.D.el.storm.classList.add('on');
   }
   update(dt, c) {
@@ -534,7 +535,7 @@ class Unwetter {
 class Schlaf {
   constructor(D) { this.D = D; this.key = 'schlaf'; }
   start() { this.t = 0; this.dim = 0; this.awake = false; this.D.el.sleep.classList.add('on'); }
-  tap() { if (this.dim > 0.12 && !this.awake) { this.awake = true; this.D.sound.play('tap', { gain: 0.9, rate: 1.4 }); this.D.score.action('wach'); this.D.banner('Wach!', true); } }
+  tap() { if (this.dim > 0.12 && !this.awake) { this.awake = true; this.D.sound.play('tap', { gain: 0.9, rate: 1.4 }); this.D.score.action('wach'); this.D.banner(t('event.sleep.awake'), true); } }
   update(dt, c) {
     this.t += dt;
     if (this.awake) this.dim = Math.max(0, this.dim - dt * 3);
@@ -571,7 +572,7 @@ export class EventDirector {
     this.msgQ = []; this.msgT = 0; this.runDone = {};
     // Anzeigen: Warnschild oben, Sekundenschlaf, Regen auf der Scheibe
     const sign = document.createElement('div'); sign.id = 'evsign'; sign.setAttribute('role', 'status'); sign.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40"></svg><div><b></b><span></span></div>';
-    const sleep = document.createElement('div'); sleep.id = 'evsleep'; sleep.innerHTML = '<p>Augen auf!<small>Tippe, um wach zu bleiben</small></p>';
+    const sleep = document.createElement('div'); sleep.id = 'evsleep'; const schlafText = () => { sleep.innerHTML = `<p>${th('event.sleep.title')}<small>${th('event.sleep.text')}</small></p>`; }; schlafText(); beiWechsel(schlafText);
     const storm = document.createElement('div'); storm.id = 'evstorm';
     const blue = document.createElement('div'); blue.id = 'evblue';      // Blaulicht von hinten (RTW ist hinter der Kamera)
     stage.append(storm, blue, sleep, sign);
@@ -653,7 +654,7 @@ export class EventDirector {
   update(dt, c) {
     this.lastCtx = c;
     this.msgT -= dt;
-    if (this.msgQ.length && this.msgT <= 0) { this.banner(this.msgQ.shift(), true); this.msgT = 3; }
+    if (this.msgQ.length && this.msgT <= 0) { const k = this.msgQ.shift(); this.banner(t('event.unlocked', { event: () => EVENTS.list[k].name }), true); this.msgT = 3; }
     if (!this.enabled) return;
     this.runT += dt;
     // Freischaltungen melden
@@ -661,7 +662,7 @@ export class EventDirector {
     if (this.checkT <= 0) {
       this.checkT = 1;
       const seen = this.save.career.evSeen;
-      for (const [k, v] of Object.entries(EVENTS.list)) if (!seen.includes(k) && this.unlocked(k)) { seen.push(k); if (v.unlockKm > 0 || seen.length > 2) this.msgQ.push(`Neues Event freigeschaltet: ${v.name}`); }
+      for (const [k, v] of Object.entries(EVENTS.list)) if (!seen.includes(k) && this.unlocked(k)) { seen.push(k); if (v.unlockKm > 0 || seen.length > 2) this.msgQ.push(k); }
     }
     if (this.cur) { this.cur.update(dt, c); if (this.cur.done) this.end(this.cur); }
     if (this.tun) { this.tun.update(dt, c); if (this.tun.done) this.end(this.tun); }

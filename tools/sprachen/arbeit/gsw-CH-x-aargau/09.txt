@@ -1,0 +1,260 @@
+2080|Em Drängler usgwiche!
+2081|Last Second
+2082|Erscht bi «{now}» uswiiche
+2083|Fahr uf das langsam Auto zue und wächsle erscht im allerletschte Moment d Spur.
+2084|Wart uf «{now}» – s Spiel wird derfür churz langsamer.
+2085|Jetzt!
+2086|Last Second!
+2087|Nitro
+2088|Unde rechts uf Nitro tippe
+2089|Tipp unde rechts uf Nitro: {sec} Sekunde meh Tempo und doppelti Pünkt. Do bechunsch 2 Kanischter gratis – Nochschub gits im Shop und bi de Tagesbelohnig.
+2090|De rund Chnopf mit de Fläsche, ganz unde rechts. Dernäbe isch d Hupe – die isch nur zum Spass.
+2091|Nitro zündet!
+2092|Usbräche
+2093|Schnäll tippe!
+2094|Jetzt bricht dir denn grad s Heck us! D Ziit lauft langsamer – tipp so schnäll wie du chasch, bis de Kreis voll isch.
+2095|Am schnällschte gohts, wenn du mit zwei Finger abwächselnd tippsch.
+2096|Z langsam – s Auto dreht weg. Im echte Spiel wär d Rundi jetzt verbii. Nomol!
+2097|Wider under Kontrolle!
+2098|Blitzer & Panneautos
+2099|Panneautos uswiiche, Blitzer mitnäh
+2100|Uf em Pannestreife stönd mängisch Panneautos – ned drifahre! De Blitzer bringt derfür Pünkt: je schnäller, umso meh (ab {speed}).
+2101|Bliib uf de drei Fahrspure, denn gohts vo elei.
+2102|Blitzt worde!
+2103|Usfahrte
+2104|A de Usfahrt verbiifahre
+2105|Für jedi Usfahrt, wo du dra verbiifahrsch, gits Bonuspünkt. Ab Multiplikator ×3 heissts «{bonus}» – und git doppelt so viel!
+2106|Usfahrt!
+2107|Polizei
+2108|Durehalte, bis si ufgit
+2109|3× z knapp überholt oder z lang uf em Pannestreife? Denn chunt d Polizei. Halt dure, bis si ufgit (süsch 30 Sekunde, do nur 12), oder loh si in Verkehr ine crashe. Solang si dich jagt, zähled d Pünkt doppelt.
+2110|Fahr dicht a Autos verbii – denn mues d Polizei uswiiche («{bonus}») und crasht villicht.
+2111|Polizei abghänkt!
+2112|Events
+2113|Vor de Baustell d Spur wächsle
+2114|Je meh Kilometer du insgesamt fahrsch, umso meh Events werded freigschaltet: Tunnel, Rettigsgass, Unwätter … Do isch es e Baustell – ei Spur isch gsperrt.
+2115|Lueg uf d Warnschilder und wächsle früeh gnueg d Spur.
+2116|Baustell gmeischteret!
+2117|Crash
+2118|Links i d Leitplanke
+2119|Noch emene Crash isch d Rundi fertig. Probiers us: Fahr links i d Leitplanke!
+2120|Noch em Crash gsehsch dini Pünkt, Münze und XP für de Battle Pass. Im Tutorial zählt natürlich nüt dervo.
+2121|Rundi verbii!
+2122|Pünkt
+2123|XP
+2124|Tutorial gschafft!
+2125|Du bisch parat für d Autobahn.
+2126|Näbe Klassisch gits no Geischterfahrer (de ganz Verkehr chunt dir entgäge), Ziitrenne ({distance} gäge d Uhr) und 1v1 gäge dini Fründe – uswähle chasch das under em Logo.
+2127|Dini Belohnig
+2128|D Belohnig hesch scho becho.
+2129|Zu de Menü-Tour
+2130|Fertig
+2131|Garage
+2132|Do wählsch dis Auto us und chaufsch neui.
+2133|Tuning & Optik
+2134|Tuning macht dis Auto schnäller (Motor, Nitro …). Bi de Optik änderisch nur, wies usgseht: Lack, Felge, Sticker, Underbode.
+2135|Showroom
+2136|Din Showroom isch dis öffentlich Fahrerprofil: Suech dir do eis vo dine Autos us. Anderi gsehnd das Auto mit Lack, Tuning und Nummereschild, derzue dini Fahrerdate, und chöned es Like gäh. Was öffentlich isch, stellsch i de Iistellige under «Konto» ii.
+2137|Nummereschild
+2138|I dim Profil (obe links) richtisch dis eiget Nummereschild ii.
+2139|Ufgabe
+2140|Täglichi und wöchentlichi Ufgabe bringed extra Münze.
+2141|Battle Pass
+2142|Mit jedere Fahrt sammlisch XP und chunsch Stufe um Stufe wiiter. D Gratis-Reihe bechömed alli, Premium het zuesätzlichi Belohnige.
+2143|Ranglischte & Fründe
+2144|Verglich dich mit andere, find Fründe und forder si zum 1v1 use.
+2145|Modus
+2146|Do wählsch de Modus us: Klassisch, Geischterfahrer, Ziitrenne oder 1v1.
+2147|Iistellige
+2148|Do chasch s Tutorial jederziit nomol mache.
+2149|Tour beände
+2150|Tippe = wiiter
+2151|Modus
+2152|Rekord
+2153|Beschtziit
+2154|Rekord {mode}: {points}
+2155|Beschtziit Ziitrenne {track}: {time}
+2156|Beschtziit Ziitrenne {track}: no keini
+2157|Shop ufmache
+2158|{count, plural, one {Poschtfach, # ungläse} other {Poschtfach, # ungläse}}
+2159|Strecki: {track}, {region}. Strecki uswähle
+2160|Fahrerprofil ufmache
+2161|Garage
+2162|Ufgabe
+2163|Pass
+2164|Ranglischte
+2165|Rivale
+2166|Poschtfach
+2167|Menü
+2168|Iistellige
+2169|Klassisch
+2170|Normale Verkehr, Polizei und Events
+2171|Geischterfahrer
+2172|Alli chömed dir entgäge. Wie lang haltisch dure?
+2173|Ziitrenne
+2174|5 km, 5 Tor: Schaffs is Ziel, bevor d Ziit abgloffe isch
+2175|1v1 gäge Fründe
+2176|Live gäge en Fründ, 3 Rundene
+2177|{count, plural, one {Münze} other {Münze}}
+2178|{name} (gsperrt)
+2179|Profil ändere
+2180|Profilbild uswähle
+2181|Profilbild entferne
+2182|Din Spielername
+2183|{count, plural, one {#× gschafft} other {#× gschafft}}
+2184|ab {km} km
+2185|Verpasst
+2186|Verpasst · {done} / {goal}
+2187|Verpasst · {done} / {goal} km
+2188|{count, plural, one {# Münze ned becho} other {# Münze ned becho}}
+2189|Rekord
+2190|Fahrte
+2191|Kilometer
+2192|Längschti Fahrt
+2193|Höchschttempo
+2194|Hoorscharf
+2195|Polizei abghänkt
+2196|Polizei gcrasht
+2197|Em Drängler usgwiche
+2198|Nitro zündet
+2199|Beschte Multiplikator
+2200|Fahrziit
+2201|Längschti Serie
+2202|Ufgabe gschafft
+2203|Autos
+2204|Lieblingsauto
+2205|Nummereschild ändere?
+2206|Z wenig Münze
+2207|Bisherigs Nummereschild
+2208|Neus Nummereschild
+2209|Aktuells Guethabe
+2210|Choschte für d Änderig
+2211|Guethabe nochhär
+2212|Nächschti Änderig
+2213|Zum s Nummereschild ändere bruuchsch {cost}.<br>Du hesch {balance}.<br>Dir fähled no {missing}.
+2214|{count, plural, one {Für # Münze ändere} other {Für # Münze ändere}}
+2215|Das Nummereschild het scho öpper.
+2216|Das Nummereschild het scho öpper. Bitte wähl es anders us.
+2217|De Priis het sich gänderet. Es isch nüt abzoge worde. Bitte lueg de neu Betrag aa.
+2218|Banner «{name}»
+2219|Rahme «{name}»
+2220|Belohnige vo de letschte Saison
+2221|Erreicht, aber ned abgholt. Scho guetgschribe: {items}.
+2222|Zum Battle Pass
+2223|Battle Pass · Stufe {level}, nochträglich guetgschribe
+2224|{count}× {item}
+2225|no {d} T {h} Std
+2226|no {h} Std {m} Min
+2227|no {m} Min
+2228|Showroom
+2229|Mach zerscht es Fahrerprofil, denn chöned anderi dis Auto gseh.
+2230|Auto usstelle
+2231|Tipp uf es Auto us dinere Garage. Anderi gsehnds mit dim Lack und Tuning.
+2232|Usgstellt
+2233|Isch gmerkt, aber no ned ufeglade. Das passiert automatisch, sobald de Server wider erreichbar isch.
+2234|{name} melde
+2235|Werum wotsch de Spieler melde? Mir prüefed jedi Meldig.
+2236|Aastössige Name
+2237|Aastössigs Nummereschild oder Auto
+2238|Bschiss oder Cheate
+2239|Öppis anders
+2240|Optional: Was gnau? (max. 300 Zeiche)
+2241|Spieler au blockiere
+2242|Meldig abschicke
+2243|Dis Online-Profil fählt no.
+2244|Melde goht grad ned. Bitte probiers spöter nomol.
+2245|Danke für dini Meldig
+2246|Mir lueged si aa.
+2247|Mir lueged si aa. De Spieler isch für dich blockiert.
+2248|Blockierti Spieler
+2249|Spieler
+2250|Nümm blockiere
+2251|Du hesch niemer blockiert.
+2252|Blockierti Spieler gsehsch weder i de Ranglischte no im Showroom, und ihri 1v1-Iiladige werded dir ned aazeigt.
+2253|Fertig
+2254|Code iilöse
+2255|Gib din Gschänkcode ii, denn bechunsch exklusivi Belohnige.
+2256|Gschänkcode
+2257|Iifüege
+2258|Us de Zwüscheablag iifüege
+2259|Iifüege isch ned erlaubt – bitte lang druftippe und «Einfügen» uswähle.
+2260|Iilöse
+2261|Am Prüefe …
+2262|Konto
+2263|Gascht – ned gsicheret
+2264|Offline – wird spöter gsicheret
+2265|Aagmeldet · Sicherig no offe
+2266|Aagmeldet · gsicheret
+2267|{date} {time}
+2268|no nie
+2269|Letschti Sicherig: <b>{at}</b>
+2270|Letschti Sicherig: <b>{at}</b> · neui Fortschritt warted no
+2271|Highway-Overdose-Konto
+2272|ohni E-Mail
+2273|Dis Konto
+2274|Aagmeldet mit {provider}
+2275|Abmelde
+2276|Jetzt sichere
+2277|Am Sichere …
+2278|Gsicheret.
+2279|Kei Verbindig. Sobald du online bisch, wird automatisch gsicheret.
+2280|S Sichere het ned funktioniert.
+2281|Abgmeldet. Din Spielstand bliibt uf dem Grät.
+2282|Konto lösche
+2283|Passwort vergässe
+2284|Konto erstelle
+2285|Aamelde
+2286|Gib dini E-Mail ii. Du bechunsch en Link zum es neus Passwort setze.
+2287|Mit emene Konto wird din Spielstand gsicheret. Du chasch ihn uf es neus Handy mitnäh und verlürsch nüt, wenn du d App löschisch.
+2288|Als Gascht wird nur uf dem Grät gspeicheret. Wenn d App glöscht wird, isch din Fortschritt weg.
+2289|Mit {provider} aamelde
+2290|oder mit em Highway-Overdose-Konto
+2291|E-Mail
+2292|Passwort
+2293|Passwort (mind. 8 Zeiche)
+2294|Passwort widerhole
+2295|Link schicke
+2296|Mail nomol schicke
+2297|Nomol schicke i {seconds} s
+2298|Zrugg zum Aamelde
+2299|Scho es Konto? Aamelde
+2300|Neus Konto erstelle
+2301|Passwort vergässe?
+2302|Bitte gib e gültigi E-Mail ii.
+2303|S Passwort bruucht mindeschtens 8 Zeiche.
+2304|Bitte gib s Passwort ii.
+2305|D Passwörter sind ned gliich.
+2306|Wenns es Konto mit <b>{email}</b> git, isch en Link underwägs. Lueg au im Spam-Ordner.
+2307|Fascht gschafft: Mir händ dir es Mail a <b>{email}</b> gschickt. Tipp det uf de Link und meld dich denn do aa.
+2308|Aagmeldet. Din Spielstand wird ab jetzt automatisch gsicheret.
+2309|E-Mail bestätigt – du bisch aagmeldet.
+2310|Konto lösche?
+2311|Glöscht werded dini Aameldig, de Spielstand i de Cloud und dis Online-Profil (Ranglischte, Fründe, Showroom). Das chasch <b>nümm rückgängig</b> mache.<br><br>De Spielstand uf dem Grät bliibt als Gascht erhalte.
+2312|LÖSCHE
+2313|Zum Bestätige {word} iigäh
+2314|Zum Bestätige
+2315|Endgültig lösche
+2316|Am Lösche …
+2317|S Lösche het ned funktioniert.
+2318|Dis Konto isch glöscht worde.
+2319|Wele Spielstand wotsch bhalte?
+2320|Uf dem Grät und i dim Konto sind verschiedeni Spielständ. De ander wird ersetzt – vorhär mached mir e Sicherig uf em Grät.
+2321|Das Grät
+2322|Konto (Cloud)
+2323|{km} km · {runs, plural, one {# Fahrt} other {# Fahrte}}
+2324|{cars, plural, one {# Auto} other {# Autos}} · {coins}
+2325|Beidi zämefüehre
+2326|Autos, Teil und Rekord us beidne. Name und Münze chömed us em Konto.
+2327|Neus Passwort
+2328|Neus Passwort (mind. 8 Zeiche)
+2329|Widerhole
+2330|Mindeschtens 8 Zeiche.
+2331|Passwort gänderet. Du bisch aagmeldet.
+2332|Autobahn
+2333|Dütschland
+2334|Waldbrugge und Windräder
+2335|Alpepass
+2336|Schwiiz
+2337|Bärgsee und Viadukt
+2338|Tokyo Bay
+2339|Japan

@@ -1,0 +1,618 @@
+{
+  "duel.error.profile": {
+    "de": "Leg zuerst ein Fahrerprofil mit Namen an.",
+    "wo": "Fenster „1v1“, Hinweis: ohne Fahrerprofil mit Namen geht weder Freundesliste noch 1v1"
+  },
+  "duel.error.ambiguous": {
+    "de": "Mehrere Spieler heißen so – nimm die Fahrer-ID.",
+    "wo": "Freund hinzufügen: Der eingegebene Name passt auf mehrere Spieler. Fahrer-ID = 8-stellige Nummer jedes Spielers"
+  },
+  "duel.error.notFound": {
+    "de": "Kein Spieler gefunden.",
+    "wo": "Freund hinzufügen: Suche ohne Treffer"
+  },
+  "duel.error.self": {
+    "de": "Das bist du selbst.",
+    "wo": "Freund hinzufügen: Der Spieler hat den eigenen Namen oder die eigene Fahrer-ID eingegeben"
+  },
+  "duel.error.already": {
+    "de": "Schon befreundet oder angefragt.",
+    "wo": "Freund hinzufügen: Freundschaft oder offene Anfrage besteht schon"
+  },
+  "duel.error.tooMany": {
+    "de": "Zu viele offene Anfragen.",
+    "wo": "Freund hinzufügen: Der Spieler hat schon zu viele unbeantwortete Freundschaftsanfragen"
+  },
+  "duel.error.notFriend": {
+    "de": "Nur Freunde können eingeladen werden.",
+    "wo": "1v1-Einladung an jemanden, der (nicht mehr) befreundet ist"
+  },
+  "duel.error.expired": {
+    "de": "Die Einladung ist abgelaufen.",
+    "wo": "1v1-Einladung wurde zu spät angenommen"
+  },
+  "duel.error.auth": {
+    "de": "Dein Online-Profil ist auf diesem Gerät nicht angemeldet.",
+    "wo": "Fehlermeldung bei Freundesliste, 1v1 oder Teilen einer Fahrt"
+  },
+  "duel.error.otherBest": {
+    "de": "Auf dem Server liegt eine andere Bestzeit – fahr die Zeit noch einmal und teile dann.",
+    "wo": "Teilen einer Zeitrennen-Fahrt: gespeicherte Bestzeit und Fahrt passen nicht zusammen"
+  },
+  "duel.error.data": {
+    "de": "Die Aufzeichnung ist beschädigt oder zu groß.",
+    "wo": "Teilen einer Zeitrennen-Fahrt: aufgezeichnete Fahrt lässt sich nicht verwenden"
+  },
+  "duel.error.unavailable": {
+    "de": "Das ist gerade nicht verfügbar. Versuch es später noch einmal.",
+    "wo": "Freundesliste, 1v1, Teilen: Der Server bietet die Funktion im Moment nicht an"
+  },
+  "duel.error.offlineRetry": {
+    "de": "Gerade keine Verbindung – bitte noch einmal versuchen.",
+    "wo": "Kurze Meldung unter einem Eingabefeld oder Knopf: Der Aufruf ist nicht durchgekommen, der Spieler soll es noch einmal antippen"
+  },
+  "duel.error.failed": {
+    "de": "Hat nicht geklappt.",
+    "wo": "Freundesliste: Eine Aktion (Anfrage senden, Freigabe löschen) ist ohne bekannten Grund fehlgeschlagen"
+  },
+  "duel.retry": {
+    "de": "Noch einmal versuchen",
+    "wo": "Knopf unter einer Verbindungsmeldung: Freundesliste neu laden",
+    "max": 26
+  },
+  "duel.sending": {
+    "de": "Wird gesendet …",
+    "wo": "Meldung, während eine Freundschaftsanfrage oder eine geteilte Fahrt an den Server geht"
+  },
+  "duel.sure": {
+    "de": "Sicher?",
+    "wo": "Knopf „Freund entfernen“ oder „Blockieren“ nach dem ersten Tippen: Zum Bestätigen noch einmal tippen",
+    "max": 12
+  },
+  "duel.done": {
+    "de": "Fertig",
+    "wo": "Knopf, der ein Fenster nach Abschluss schließt (Fahrt geteilt, Match gewonnen)",
+    "max": 18
+  },
+  "duel.car": {
+    "de": "Auto",
+    "wo": "Beschriftung vor einem Autonamen (Vergleich mit einem Freund, Vorschau einer geteilten Fahrt)",
+    "max": 16
+  },
+  "duel.heading": {
+    "de": "1v1",
+    "wo": "Kurze Überschrift des Fensters „1 gegen 1“",
+    "max": 14,
+    "gleich": true
+  },
+  "duel.title": {
+    "de": "1v1 gegen Freunde",
+    "wo": "Überschrift des Fensters mit Freundesliste und Einladungen",
+    "max": 26
+  },
+  "duel.rules": {
+    "de": "{rounds, plural, one {# Runde} other {# Runden}} · beide fahren gleichzeitig mit demselben Verkehr · wer zuerst crasht, verliert die Runde · ohne Polizei und Kontrollverlust",
+    "wo": "Regeln des 1v1 unten in der Freundesliste. Runde = Duellrunde (rounds ist immer 3). crashen = einen Unfall bauen. Kontrollverlust = Zufallsereignis, bei dem das Auto ausbricht"
+  },
+  "duel.driverId.label": {
+    "de": "Deine Fahrer-ID",
+    "wo": "Beschriftung, direkt dahinter steht die Nummer (#12345678) und ein Knopf zum Kopieren",
+    "max": 24
+  },
+  "duel.driverId.copy": {
+    "de": "Kopieren",
+    "wo": "Kleiner Knopf: eigene Fahrer-ID in die Zwischenablage kopieren",
+    "max": 12
+  },
+  "duel.driverId.copied": {
+    "de": "Kopiert ✓",
+    "wo": "Derselbe Knopf, nachdem kopiert wurde. Haken behalten",
+    "max": 12
+  },
+  "duel.add.placeholder": {
+    "de": "Spielername oder Fahrer-ID",
+    "wo": "Grauer Text im leeren Eingabefeld, mit dem man Freunde hinzufügt",
+    "max": 28
+  },
+  "duel.add.button": {
+    "de": "Hinzufügen",
+    "wo": "Knopf neben dem Eingabefeld: Freundschaftsanfrage an den eingegebenen Spieler senden",
+    "max": 14
+  },
+  "duel.add.tooShort": {
+    "de": "Gib einen Spielernamen oder eine Fahrer-ID ein.",
+    "wo": "Meldung, wenn beim Hinzufügen nichts oder zu wenig eingegeben wurde"
+  },
+  "duel.add.isBlocked": {
+    "de": "Diesen Spieler hast du blockiert.",
+    "wo": "Meldung: Der eingegebene Spieler steht auf der eigenen Blockierliste"
+  },
+  "duel.add.nowFriends": {
+    "de": "Ihr seid jetzt Freunde!",
+    "wo": "Meldung: Der andere hatte schon angefragt, dadurch sind beide sofort befreundet"
+  },
+  "duel.add.sent": {
+    "de": "Anfrage gesendet.",
+    "wo": "Meldung: Freundschaftsanfrage ist unterwegs"
+  },
+  "duel.friends.heading": {
+    "de": "Freunde",
+    "wo": "Überschrift über der Freundesliste, dahinter klein „– zum Einladen antippen“",
+    "max": 16
+  },
+  "duel.friends.tapToInvite": {
+    "de": "– zum Einladen antippen",
+    "wo": "Kleiner Zusatz hinter der Überschrift „Freunde“: Freund antippen lädt zum 1v1 ein. Gedankenstrich am Anfang behalten",
+    "max": 32
+  },
+  "duel.friends.empty": {
+    "de": "Noch keine Freunde – füge jemanden über Namen oder Fahrer-ID hinzu.",
+    "wo": "Steht anstelle der Freundesliste, wenn sie leer ist"
+  },
+  "duel.friends.wins": {
+    "de": "{count, plural, one {# 1v1-Sieg} other {# 1v1-Siege}}",
+    "wo": "Freundesliste, klein unter dem Namen: gewonnene 1v1-Matches dieses Spielers",
+    "max": 20
+  },
+  "duel.friends.block": {
+    "de": "Blockieren",
+    "wo": "Knopf bei einer Freundschaftsanfrage: Spieler blockieren",
+    "max": 14
+  },
+  "duel.friends.blockLabel": {
+    "de": "{name} blockieren",
+    "wo": "Vorlesetext des Knopfs „Blockieren“. name = Fahrername"
+  },
+  "duel.friends.removeLabel": {
+    "de": "{name} entfernen",
+    "wo": "Vorlesetext des Knopfs ✕ an einem Freund: aus der Freundesliste entfernen. name = Fahrername"
+  },
+  "duel.friends.blockedHeading": {
+    "de": "Blockiert",
+    "wo": "Überschrift über blockierten Spielern in der Freundesliste",
+    "max": 18
+  },
+  "duel.friends.blockedState": {
+    "de": "blockiert",
+    "wo": "Zustand auf der Kachel eines blockierten Spielers",
+    "max": 18
+  },
+  "duel.friends.blocked": {
+    "de": "Spieler blockiert.",
+    "wo": "Meldung nach dem Blockieren"
+  },
+  "duel.friends.added": {
+    "de": "Freund hinzugefügt.",
+    "wo": "Meldung nach dem Annehmen einer Freundschaftsanfrage"
+  },
+  "duel.friends.removed": {
+    "de": "Freund entfernt. Geteilte Geister sind für euch beide nicht mehr sichtbar.",
+    "wo": "Meldung nach dem Entfernen. Geist = aufgezeichnete Fahrt, gegen die man im Zeitrennen antritt (durchsichtiges Auto)"
+  },
+  "duel.request.heading": {
+    "de": "Anfragen",
+    "wo": "Überschrift über eingegangenen Freundschaftsanfragen",
+    "max": 18
+  },
+  "duel.request.sentHeading": {
+    "de": "Gesendet",
+    "wo": "Überschrift über selbst gesendeten, noch offenen Freundschaftsanfragen",
+    "max": 18
+  },
+  "duel.request.receivedOn": {
+    "de": "Anfrage vom {date}",
+    "wo": "Klein unter dem Namen: Tag, an dem die Freundschaftsanfrage kam. date = Datum in Ziffern",
+    "max": 26
+  },
+  "duel.request.sentOn": {
+    "de": "Angefragt am {date}",
+    "wo": "Klein unter dem Namen: Tag, an dem man selbst angefragt hat. date = Datum in Ziffern",
+    "max": 26
+  },
+  "duel.request.accept": {
+    "de": "Annehmen",
+    "wo": "Kleiner Knopf: Freundschaftsanfrage annehmen",
+    "max": 12
+  },
+  "duel.request.decline": {
+    "de": "Nein",
+    "wo": "Kleiner Knopf neben „Annehmen“: Freundschaftsanfrage ablehnen (kurz halten)",
+    "max": 10
+  },
+  "duel.request.waiting": {
+    "de": "wartet auf Antwort",
+    "wo": "Zustand auf der Kachel einer gesendeten Freundschaftsanfrage",
+    "max": 22
+  },
+  "duel.request.withdraw": {
+    "de": "Zurückziehen",
+    "wo": "Kleiner Knopf: eigene Freundschaftsanfrage zurücknehmen",
+    "max": 14
+  },
+  "duel.request.withdrawLabel": {
+    "de": "Anfrage an {name} zurückziehen",
+    "wo": "Vorlesetext des Knopfs „Zurückziehen“. name = Fahrername"
+  },
+  "duel.request.withdrawn": {
+    "de": "Anfrage zurückgezogen.",
+    "wo": "Meldung nach dem Zurücknehmen der eigenen Freundschaftsanfrage"
+  },
+  "duel.request.declined": {
+    "de": "Anfrage abgelehnt.",
+    "wo": "Meldung nach dem Ablehnen einer Freundschaftsanfrage"
+  },
+  "duel.request.gone": {
+    "de": "Diese Anfrage gibt es nicht mehr.",
+    "wo": "Meldung: Der andere hat seine Freundschaftsanfrage inzwischen zurückgenommen"
+  },
+  "duel.compare.button": {
+    "de": "Vergleich",
+    "wo": "Kleiner Knopf auf der Kachel eines Freundes: öffnet den Vergleich der Rekorde",
+    "max": 12
+  },
+  "duel.compare.buttonLabel": {
+    "de": "Mit {name} vergleichen",
+    "wo": "Vorlesetext des Knopfs „Vergleich“. name = Fahrername"
+  },
+  "duel.compare.heading": {
+    "de": "Vergleich",
+    "wo": "Überschrift des Fensters, solange der Vergleich lädt oder fehlschlägt",
+    "max": 20
+  },
+  "duel.compare.title": {
+    "de": "Du gegen {name}",
+    "wo": "Überschrift des Vergleichsfensters. name = Name des Freundes"
+  },
+  "duel.compare.you": {
+    "de": "Du",
+    "wo": "Tabellenkopf über den eigenen Werten",
+    "max": 10
+  },
+  "duel.compare.gap": {
+    "de": "Abstand",
+    "wo": "Tabellenkopf: Unterschied zwischen beiden Werten (Punkte oder Sekunden)",
+    "max": 12
+  },
+  "duel.compare.favoriteCar": {
+    "de": "Lieblingsauto",
+    "wo": "Tabellenzeile: das am häufigsten gefahrene Auto",
+    "max": 18
+  },
+  "duel.compare.records": {
+    "de": "Rekorde je Modus",
+    "wo": "Zwischenüberschrift in der Vergleichstabelle: beste Punktzahl je Spielmodus",
+    "max": 32
+  },
+  "duel.compare.timeTrials": {
+    "de": "Zeitrennen je Strecke",
+    "wo": "Zwischenüberschrift in der Vergleichstabelle: Bestzeiten im Modus Zeitrennen, eine Zeile je Strecke",
+    "max": 32
+  },
+  "duel.compare.note": {
+    "de": "Zeiten zählen nur mit gleicher Strecken-, Fahrzeug- und Regelversion. Ein Strich heißt: noch keine gemeldete Zeit.",
+    "wo": "Hinweis unter der Vergleichstabelle. Strich = das Zeichen „–“ in der Tabelle"
+  },
+  "duel.compare.failed": {
+    "de": "Vergleich nicht möglich.",
+    "wo": "Meldung: Der Server liefert keinen Vergleich mit diesem Spieler"
+  },
+  "duel.ghost.heading": {
+    "de": "Geist",
+    "wo": "Überschrift der Vorschau einer geteilten Fahrt. Geist = aufgezeichnete Fahrt als durchsichtiges Auto (englisch „ghost“), nicht der Modus Geisterfahrer",
+    "max": 18
+  },
+  "duel.ghost.button": {
+    "de": "Geist",
+    "wo": "Kleiner Knopf in der Vergleichstabelle: geteilte Fahrt (Geist) des Freundes auf dieser Strecke ansehen",
+    "max": 12
+  },
+  "duel.ghost.viewLabel": {
+    "de": "Geist von {name} auf {world} ansehen",
+    "wo": "Vorlesetext des Knopfs „Geist“. name = Fahrername, world = Name der Strecke"
+  },
+  "duel.ghost.sharedBy": {
+    "de": "Freigegebene Fahrt von",
+    "wo": "Kleine Zeile, direkt darunter steht groß der Name des Freundes",
+    "max": 30
+  },
+  "duel.ghost.loaner": {
+    "de": "Leihwagen",
+    "wo": "Ersatz für den Autonamen: Im Zeitrennen fahren alle dasselbe geliehene Auto",
+    "max": 20
+  },
+  "duel.ghost.carNote": {
+    "de": "Einheitswagen, Serie, für beide gleich",
+    "wo": "Zusatz zum Auto der geteilten Fahrt. Serie = ohne Tuning, ab Werk"
+  },
+  "duel.ghost.time": {
+    "de": "Zeit",
+    "wo": "Beschriftung: Fahrzeit der geteilten Fahrt",
+    "max": 14
+  },
+  "duel.ghost.toYourBest": {
+    "de": "{delta} zu deiner Bestzeit",
+    "wo": "Unterschied der geteilten Fahrt zur eigenen Bestzeit. delta = z. B. „+1,20 s“ (langsamer) oder „−0,53 s“ (schneller)"
+  },
+  "duel.ghost.noBest": {
+    "de": "Du hast hier noch keine Bestzeit",
+    "wo": "Zusatz zur Zeit der geteilten Fahrt: Der Spieler ist diese Strecke im Zeitrennen noch nie zu Ende gefahren"
+  },
+  "duel.ghost.world": {
+    "de": "Welt",
+    "wo": "Beschriftung vor dem Namen der Streckenwelt (z. B. Alpenpass, Schweiz)",
+    "max": 14
+  },
+  "duel.ghost.track": {
+    "de": "Strecke",
+    "wo": "Beschriftung vor der Länge der Zeitrennen-Strecke (5 km)",
+    "max": 14
+  },
+  "duel.ghost.trackInfo": {
+    "de": "{count, plural, one {# Zwischentor} other {# Zwischentore}}, Ziel bei {km} km",
+    "wo": "Zusatz zur Strecke. Zwischentor = Tor über der Strasse, das Zeit gutschreibt. count = Anzahl, km = Streckenlänge"
+  },
+  "duel.ghost.rules": {
+    "de": "Regeln",
+    "wo": "Beschriftung vor den Regeln des Zeitrennens",
+    "max": 14
+  },
+  "duel.ghost.rulesTime": {
+    "de": "{start} s Startzeit, je Tor {bonus} s dazu",
+    "wo": "Regeln des Zeitrennens: Man beginnt mit {start} Sekunden, jedes Tor schenkt {bonus} Sekunden. s = Sekunden"
+  },
+  "duel.ghost.rulesInfo": {
+    "de": "Gleicher Startverkehr für beide, er reagiert auf deine Fahrweise. Ohne Nitro, Rettung und Extras. Der Geist kann dich nicht rammen.",
+    "wo": "Regeln beim Fahren gegen eine geteilte Fahrt. Rettung = Weiterfahren nach einem Crash. Extras = Pickups und Boni"
+  },
+  "duel.ghost.start": {
+    "de": "Zeitrennen starten",
+    "wo": "Grosser Knopf: Zeitrennen gegen die geteilte Fahrt beginnen",
+    "max": 24
+  },
+  "duel.shared.heading": {
+    "de": "Geteilte Zeitrennen",
+    "wo": "Überschrift in der Freundesliste: eigene Zeitrennen-Fahrten, die für Freunde freigegeben sind",
+    "max": 26
+  },
+  "duel.shared.note": {
+    "de": "– nur ausgewählte Freunde sehen sie",
+    "wo": "Kleiner Zusatz hinter „Geteilte Zeitrennen“. Gedankenstrich am Anfang behalten",
+    "max": 44
+  },
+  "duel.shared.item": {
+    "de": "{time} · an {count, plural, one {# Freund} other {# Freunde}}",
+    "wo": "Geteilte Fahrt: time = Fahrzeit 01:23,42, count = Zahl der Freunde, die sie sehen dürfen",
+    "max": 30
+  },
+  "duel.shared.revoke": {
+    "de": "Zurückziehen",
+    "wo": "Kleiner Knopf: Freigabe einer geteilten Fahrt aufheben",
+    "max": 14
+  },
+  "duel.shared.revokeSure": {
+    "de": "Löschen?",
+    "wo": "Derselbe Knopf nach dem ersten Tippen: Zum Bestätigen noch einmal tippen",
+    "max": 12
+  },
+  "duel.shared.revoked": {
+    "de": "Geist gelöscht. Niemand kann ihn mehr laden.",
+    "wo": "Meldung nach dem Aufheben der Freigabe. Geist = geteilte Zeitrennen-Fahrt"
+  },
+  "duel.share.heading": {
+    "de": "Geist teilen",
+    "wo": "Überschrift des Fensters, in dem man Freunde auswählt, die gegen die eigene Zeitrennen-Fahrt antreten dürfen",
+    "max": 20
+  },
+  "duel.share.noFriends": {
+    "de": "Du hast noch keine Freunde. Füge zuerst jemanden über Namen oder Fahrer-ID hinzu.",
+    "wo": "Fenster „Geist teilen“ ohne Freunde"
+  },
+  "duel.share.openFriends": {
+    "de": "Freunde öffnen",
+    "wo": "Knopf darunter: öffnet die Freundesliste",
+    "max": 22
+  },
+  "duel.share.note": {
+    "de": "Ausgewählte Freunde können gegen deine Fahrt antreten. Sie sehen nur Zeit und Fahrlinie. Du kannst die Freigabe jederzeit zurückziehen; nicht ausgewählte Freunde verlieren den Zugriff.",
+    "wo": "Erklärung im Fenster „Geist teilen“ über der Auswahl der Freunde"
+  },
+  "duel.share.send": {
+    "de": "Senden",
+    "wo": "Knopf: Fahrt für die ausgewählten Freunde freigeben",
+    "max": 14
+  },
+  "duel.share.timeRejected": {
+    "de": "Zeit wurde nicht angenommen.",
+    "wo": "Meldung: Der Server hat die Zeitrennen-Zeit abgelehnt"
+  },
+  "duel.share.failed": {
+    "de": "Teilen hat nicht geklappt.",
+    "wo": "Meldung im Fenster „Geist teilen“"
+  },
+  "duel.share.done": {
+    "de": "{count, plural, one {Geteilt mit # Freund.} other {Geteilt mit # Freunden.}}",
+    "wo": "Meldung nach dem Senden. count = Zahl der ausgewählten Freunde"
+  },
+  "duel.share.revokedAll": {
+    "de": "Freigabe für alle Freunde zurückgezogen.",
+    "wo": "Meldung nach dem Senden, wenn kein Freund ausgewählt war"
+  },
+  "duel.invite.button": {
+    "de": "1v1 einladen",
+    "wo": "Knopf im Vergleich: Freund zu einem 1v1 einladen",
+    "max": 20
+  },
+  "duel.invite.tileLabel": {
+    "de": "{name} einladen",
+    "wo": "Vorlesetext der Kachel eines Freundes: antippen lädt zum 1v1 ein. name = Fahrername"
+  },
+  "duel.invite.failed": {
+    "de": "Einladung ging nicht.",
+    "wo": "Meldung: 1v1-Einladung konnte nicht gesendet werden"
+  },
+  "duel.invite.waiting": {
+    "de": "Warte auf {name} …",
+    "wo": "Überschrift, solange der Freund die 1v1-Einladung noch nicht beantwortet hat"
+  },
+  "duel.invite.sent": {
+    "de": "Einladung gesendet. {name} muss annehmen – die Anfrage gilt 2 Minuten.",
+    "wo": "Text darunter. name = Fahrername"
+  },
+  "duel.invite.rematchSent": {
+    "de": "Revanche angefragt. {name} muss annehmen – die Anfrage gilt 2 Minuten.",
+    "wo": "Text darunter, wenn man nach einem verlorenen Match eine Revanche fordert. name = Fahrername"
+  },
+  "duel.invite.noAnswer": {
+    "de": "Keine Antwort – Einladung abgelaufen.",
+    "wo": "Meldung: Der Freund hat nicht rechtzeitig reagiert"
+  },
+  "duel.invite.declined": {
+    "de": "{name} hat abgelehnt.",
+    "wo": "Meldung: Der Freund will jetzt kein 1v1. name = Fahrername"
+  },
+  "duel.invite.expiredTitle": {
+    "de": "Einladung abgelaufen",
+    "wo": "Hinweis oben am Rand, fett: eine erhaltene Einladung gilt nicht mehr",
+    "max": 30
+  },
+  "duel.invite.expiredText": {
+    "de": "Die Einladung von {name} gilt nicht mehr.",
+    "wo": "Text unter „Einladung abgelaufen“. name = Fahrername"
+  },
+  "duel.invite.pendingTitle": {
+    "de": "{name} fordert dich heraus",
+    "wo": "Hinweis oben am Rand, fett, während noch ein anderes Fenster offen ist. name = Fahrername"
+  },
+  "duel.invite.pendingText": {
+    "de": "Die Einladung öffnet sich, sobald du hier fertig bist.",
+    "wo": "Text darunter: Einladung erscheint, wenn das offene Fenster geschlossen ist"
+  },
+  "duel.invite.challenge": {
+    "de": "{name} fordert dich heraus!",
+    "wo": "Grosse Überschrift des Einladungsfensters. name = Fahrername"
+  },
+  "duel.invite.wantsRematch": {
+    "de": "{name} will eine Revanche!",
+    "wo": "Grosse Überschrift, wenn derselbe Gegner gleich nach dem Match wieder einlädt. name = Fahrername"
+  },
+  "duel.invite.format": {
+    "de": "1v1 · {rounds, plural, one {# Runde} other {# Runden}}",
+    "wo": "Zeile im Einladungsfenster. Runde = Duellrunde (rounds ist immer 3)",
+    "max": 28
+  },
+  "duel.invite.accept": {
+    "de": "Annehmen",
+    "wo": "Grosser Knopf: 1v1-Einladung annehmen",
+    "max": 20
+  },
+  "duel.invite.decline": {
+    "de": "Ablehnen",
+    "wo": "Grosser Knopf: 1v1-Einladung ablehnen",
+    "max": 20
+  },
+  "duel.invite.gone": {
+    "de": "Die Einladung gilt nicht mehr.",
+    "wo": "Meldung nach „Annehmen“: Einladung wurde zurückgenommen oder ist abgelaufen"
+  },
+  "duel.connect.title": {
+    "de": "Verbinde mit {name} …",
+    "wo": "Überschrift, während die Verbindung zum Gegner aufgebaut wird. name = Fahrername"
+  },
+  "duel.connect.text": {
+    "de": "Gleich geht’s los.",
+    "wo": "Text darunter"
+  },
+  "duel.round.of": {
+    "de": "Runde {round} von {total}",
+    "wo": "Countdown und Zwischenstand im 1v1. Runde = Duellrunde",
+    "max": 22
+  },
+  "duel.round.go": {
+    "de": "LOS!",
+    "wo": "Countdown 3, 2, 1, LOS! Sehr gross in der Bildmitte. GROSSBUCHSTABEN, wo die Schrift das kennt",
+    "max": 6
+  },
+  "duel.round.won": {
+    "de": "Runde gewonnen!",
+    "wo": "Überschrift nach einer Duellrunde",
+    "max": 22
+  },
+  "duel.round.lost": {
+    "de": "Runde verloren",
+    "wo": "Überschrift nach einer Duellrunde",
+    "max": 22
+  },
+  "duel.round.next": {
+    "de": "Nächste Runde gleich …",
+    "wo": "Text unter dem Zwischenstand, die nächste Duellrunde startet von selbst"
+  },
+  "duel.match.over": {
+    "de": "Match beendet",
+    "wo": "Kleine Zeile über dem Endergebnis des 1v1 (alle Runden gefahren)",
+    "max": 24
+  },
+  "duel.match.youWin": {
+    "de": "Du gewinnst das Match!",
+    "wo": "Überschrift: 1v1 gewonnen"
+  },
+  "duel.match.oppWins": {
+    "de": "{name} gewinnt",
+    "wo": "Überschrift: 1v1 verloren. name = Name des Gegners"
+  },
+  "duel.match.totalWins": {
+    "de": "1v1-Siege gesamt: {count}",
+    "wo": "Unter dem Endergebnis: alle je gewonnenen 1v1-Matches"
+  },
+  "duel.rematch.question": {
+    "de": "Revanche?",
+    "wo": "Frage nach einem verlorenen Match, darunter zwei Knöpfe"
+  },
+  "duel.rematch.ask": {
+    "de": "Revanche fordern",
+    "wo": "Grosser Knopf: denselben Gegner sofort noch einmal einladen",
+    "max": 22
+  },
+  "duel.rematch.no": {
+    "de": "Nein, fertig",
+    "wo": "Knopf darunter: keine Revanche, Fenster schließen",
+    "max": 22
+  },
+  "duel.rematch.failed": {
+    "de": "Revanche ging nicht – lade über die Freundesliste ein.",
+    "wo": "Meldung: Der Gegner lässt sich nicht direkt noch einmal einladen"
+  },
+  "duel.abort.title": {
+    "de": "Match abgebrochen",
+    "wo": "Überschrift: Das 1v1 endete vorzeitig, niemand gewinnt oder verliert",
+    "max": 26
+  },
+  "duel.abort.byYou": {
+    "de": "Match abgebrochen.",
+    "wo": "Text darunter: Der Spieler hat selbst „Abbrechen“ getippt"
+  },
+  "duel.abort.lost": {
+    "de": "Verbindung verloren – Match abgebrochen, keine Wertung.",
+    "wo": "Text darunter. keine Wertung = zählt weder als Sieg noch als Niederlage"
+  },
+  "duel.abort.noConnection": {
+    "de": "Verbindung nicht möglich – Match abgebrochen, keine Wertung.",
+    "wo": "Text darunter: Verbindung kam gar nicht erst zustande"
+  },
+  "duel.abort.notJoined": {
+    "de": "{name} ist nicht beigetreten – Match abgebrochen.",
+    "wo": "Text darunter. name = Name des Gegners"
+  },
+  "duel.abort.oppLeft": {
+    "de": "{name} hat das Match verlassen – keine Wertung.",
+    "wo": "Text darunter. name = Name des Gegners"
+  },
+  "duel.abort.version": {
+    "de": "{name} fährt mit einer anderen Spielversion. Ladet beide das Spiel neu, dann klappt das Match.",
+    "wo": "Text darunter. name = Name des Gegners"
+  },
+  "duel.hud.gap": {
+    "de": "{distance} m · {score} Pkt.",
+    "wo": "Anzeige während der Duellrunde, sehr klein unter dem Namen des Gegners: distance = eigener Vorsprung (+) oder Rückstand (-) auf den Gegner in Metern, score = Punkte des Gegners. Pkt. = Punkte (abgekürzt)",
+    "max": 20
+  }
+}

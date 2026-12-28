@@ -1,0 +1,260 @@
+1301|{goal}× Controllo recuperato
+1302|{n} / {goal} × Combo da maestro
+1303|{goal}× Combo da maestro
+1304|Tim Tachimetro
+1305|Verde lime Tim
+1306|Principiante, sbaglia spesso – perfetto per iniziare.
+1307|Domatachimetri
+1308|E così la matricola sei tu? Ci si vede.
+1309|Spero che tu abbia tutta la giornata!
+1310|Eh eh, ciao ciao!
+1311|Uff, c’è mancato poco!
+1312|Ehi, aspettami!
+1313|Le vedi le mie luci posteriori?
+1314|Ok… sei forte.
+1315|Magari la prossima volta, matricola.
+1316|La Famigliona
+1317|Celeste Famigliona
+1318|Un rivale divertente, sorprendentemente veloce, che ama la corsia d’emergenza.
+1319|Terrore delle famiglie
+1320|La mamma ha detto che oggi posso correre!
+1321|Allacciate le cinture, bambini!
+1322|Largo, passa la famiglia!
+1323|Ops! I bambini dormono!
+1324|Abbiamo fatto una sosta, ok?
+1325|Chi frena perde!
+1326|Ok… sei forte. I bambini sono a bocca aperta.
+1327|Un’auto di famiglia ti ha dato la paga. Ahia.
+1328|Ralle Retrò
+1329|Arancione retrò Ralle
+1330|Fa sempre lo slalom e intanto blocca le corsie.
+1331|Spazza-Ralle
+1332|Una volta era tutto meglio – anche le auto.
+1333|Old school, baby!
+1334|Il retrò batte il moderno!
+1335|Oplà, che bello slalom!
+1336|Il mio carburatore ha bisogno di un attimo…
+1337|Sinistra, destra, sinistra – ci riesci?
+1338|Ok… sei forte. Quasi come negli anni ’80.
+1339|I classici vincono, c’è poco da fare.
+1340|Il Tallonatore
+1341|Nero opaco Tallonatore
+1342|Ti si incolla al paraurti, ti pressa e ti spinge verso il traffico.
+1343|Incubo dei tallonatori
+1344|La corsia di sinistra è la mia corsia.
+1345|Fammi spazio o me lo prendo!
+1346|A destra è libero, lumaca!
+1347|Levati!
+1348|Ti sto col fiato sul collo…
+1349|Gradisci un colpo di abbaglianti?
+1350|Ok… sei forte. Rispetto.
+1351|Te l’avevo detto: fammi spazio!
+1352|Falco notturno
+1353|Violetto Falco notturno
+1354|Gara di notte. È un po’ più veloce di te: lo raggiungi solo sfruttando la scia.
+1355|Caccia al falco
+1356|La notte è mia.
+1357|Resta attaccato alle mie luci posteriori.
+1358|La notte è troppo veloce per te.
+1359|Per un pelo. Ma con eleganza.
+1360|Sfrutta la mia scia, finché puoi.
+1361|Al buio non ti si vede nemmeno.
+1362|Ok… sei forte. Ora la notte è tua.
+1363|Al buio non hai scampo.
+1364|I Gemelli
+1365|Turchese Gemello
+1366|Magenta Gemello
+1367|Due avversari insieme: devi tagliare il traguardo prima di entrambi. Uno blocca, l’altro scappa.
+1368|Spaccagemelli
+1369|Noi siamo in due. Tu no.
+1370|In due è meglio!
+1371|Uno di noi è sempre davanti.
+1372|Ehi – fratello, attento!
+1373|Ci pensa mio fratello.
+1374|Dai, superaci… se ci riesci.
+1375|Ok… sei forte. Persino contro tutti e due.
+1376|Due contro uno – era ovvio.
+1377|Outlaw
+1378|Rosso sangue Outlaw
+1379|Brutale in accelerazione, più debole ad alta velocità. La polizia vi insegue entrambi.
+1380|Braccio della legge
+1381|Regole? Mai sentite.
+1382|Senti le sirene? Sono per noi.
+1383|Il V8 ti saluta!
+1384|Ah! Quasi!
+1385|Agli alti mi manca il fiato…
+1386|Gli sbirri beccano prima te!
+1387|Ok… sei forte. Per chi rispetta la legge.
+1388|Gli outlaw vincono sempre.
+1389|Il Professore
+1390|Argento Professore
+1391|Traiettorie perfette, zero errori. Lo batti solo usando il nitro al momento giusto (3 nitro in dotazione per la gara).
+1392|Bocciaprofessori
+1393|Interessante. Facciamo due calcoli.
+1394|La traiettoria ideale non mente mai.
+1395|La fisica è dalla mia parte.
+1396|Preciso come sempre.
+1397|Una piccola deviazione. Correzione in corso.
+1398|La tua traiettoria è… inefficiente.
+1399|Ok… sei forte. Questo non era nei calcoli.
+1400|Come previsto.
+1401|Diavolo
+1402|Diavolo Inferno
+1403|A metà gara arrivano anche un nubifragio e un tunnel.
+1404|Esorcista
+1405|L’inferno ti dà il benvenuto.
+1406|Tra poco si mette male.
+1407|Brucia!
+1408|Scotta, eh?
+1409|La tempesta è dalla mia parte.
+1410|Lo senti il calore?
+1411|Ok… sei forte. Diabolicamente forte.
+1412|Va’ all’inferno.
+1413|OVERDOSE Black
+1414|Gara in 3 fasi: traffico intenso → polizia → nubifragio. 3 nitro in dotazione per la gara.
+1415|Antidoto a OVERDOSE
+1416|Non hai idea di cosa ti aspetta.
+1417|Che lentezza.
+1418|Non cambia nulla.
+1419|Sei solo un’ombra.
+1420|Ok… sei forte. Ora l’Overdose sei tu.
+1421|Torna quando sarai all’altezza.
+1422|km/h
+1423|Scia
+1424|pronta
+1425|esci ora
+1426|Giro di prova: {car} – una corsa
+1427|Auto
+1428|Hai un regalo nella posta
+1429|Passaggio ravvicinato
+1430|Niente nitro
+1431|Nitro finito
+1432|Niente nitro – acquistalo nel negozio
+1433|Polizia!
+1434|Rinforzi!
+1435|Schianto della polizia!
+1436|La polizia si arrende
+1437|Seminata!
+1438|Polizia disattivata
+1439|Autovelox · {speed}
+1440|Seconda chance!
+1441|Si riparte!
+1442|{sec, plural, one {{n} secondo} many {{n} di secondi} other {{n} secondi}}
+1443|+{count, plural, one {# punto} many {# di punti} other {# punti}}
+1444|+{count, plural, one {# moneta} many {# di monete} other {# monete}}
+1445|Vita extra raccolta
+1446|Super boost
+1447|XP doppi
+1448|+1 diamante
+1449|Preparazione dell’auto in prestito…
+1450|Traguardo!
+1451|Tempo scaduto
+1452|Fantasma: {name}
+1453|Fantasma del tuo miglior tempo
+1454|Amico
+1455|La corsa salvata è danneggiata.
+1456|Fantasma non caricato: {reason} Si parte senza fantasma.
+1457|La condivisione è stata revocata.
+1458|Il fantasma è stato eliminato.
+1459|Profilo online non connesso.
+1460|Tempo di attesa scaduto.
+1461|Nessun profilo online.
+1462|Il server ha rifiutato la richiesta.
+1463|Nessuna registrazione disponibile.
+1464|La registrazione è danneggiata.
+1465|I fantasmi non sono ancora attivi sul server.
+1466|Nell’1v1 non c’è pausa
+1467|Terminare significa arrendersi: la gara è persa.
+1468|Terminare significa arrendersi: non conta nessun tempo.
+1469|Nel tutorial non conta nulla. Puoi continuare più tardi.
+1470|Percorso
+1471|Modalità
+1472|Distanza
+1473|Velocità
+1474|Tempo
+1475|Punti
+1476|Rivali
+1477|1v1
+1478|In flagrante!
+1479|Alt, polizia!
+1480|Ritiro
+1481|Corsa terminata
+1482|Round vinto
+1483|{points, plural, one {# punto} many {# di punti} other {# punti}} · {distance}
+1484|Spento
+1485|Bianco-argento
+1486|Viola
+1487|Rosso
+1489|Fiamme
+1490|Scoppiettii
+1491|Coda improvvisa
+1492|Cantiere
+1493|Carico perso
+1494|Tunnel
+1495|Corridoio di soccorso
+1496|Trasporto eccezionale
+1497|Nubifragio
+1498|Convoglio di sportive
+1499|Colpo di sonno
+1500|Nuovo evento sbloccato: {event}
+1501|CODA IMPROVVISA
+1502|Quattro frecce più avanti
+1503|Cantiere più avanti
+1504|CARICO PERSO
+1505|A sinistra sulla carreggiata
+1506|Al centro della carreggiata
+1507|A destra sulla carreggiata
+1508|Sirena! Forma il corridoio di soccorso
+1509|CORRIDOIO DI SOCCORSO
+1510|Fai spazio – cambia corsia
+1511|Corridoio di soccorso formato!
+1512|TRASPORTO ECCEZIONALE
+1513|Fuori sagoma – passa a sinistra
+1514|Convoglio di sportive!
+1515|ALLERTA METEO
+1516|Pioggia forte – poca visibilità
+1517|Occhi aperti!
+1518|Apri gli occhi!
+1519|Tocca per non addormentarti
+1520|Corsa con boost – non conta per la classifica
+1521|Round 1v1 – non conta per la classifica
+1522|Questa corsa non conta per la classifica.
+1523|Per la classifica conta solo la corsa fino a qui.
+1524|Boost monete: +{count, plural, one {# moneta} many {# di monete} other {# monete}}
+1525|Incarico speciale {car} – auto sbloccata
+1526|Incarico speciale {car} – completato (auto presto disponibile)
+1527|Incarico speciale · {task}
+1528|Maestria {car} · Livello {level}
+1529|Titolo “{title}”
+1530|{name} {tier}
+1531|Obiettivo · {goal}
+1532|Negozio
+1533|Battle Pass
+1534|Diamanti: apri il negozio
+1535|{count, plural, one {#{open} diamante{close}} many {#{open} di diamanti{close}} other {#{open} diamanti{close}}}
+1536|Per i diamanti serve un account di gioco
+1537|Accedi per acquistarli o spenderli.
+1538|Accedi
+1539|Accedi, così i diamanti restano legati al tuo account di gioco.
+1540|Negozio non raggiungibile
+1541|Caricamento del saldo…
+1542|Pagamento in verifica ({count}). I diamanti compariranno dopo la conferma.
+1543|Accedi con il tuo account di gioco.
+1544|Nessuna connessione al negozio. Nulla è stato addebitato o accreditato.
+1545|Manca la risposta del negozio. Stiamo verificando se l’operazione è stata registrata. Non viene mai addebitata due volte.
+1546|Il negozio non è ancora attivo sul server.
+1547|Ti {count, plural, one {manca # diamante} many {mancano # di diamanti} other {mancano # diamanti}}.
+1548|Il prezzo o l’offerta sono cambiati. Non è stato addebitato nulla: controlla di nuovo.
+1549|La stagione è cambiata o è finita. Non è stato addebitato nulla.
+1550|Hai già raggiunto l’ultimo livello.
+1551|Non restano così tanti livelli. Non è stato addebitato nulla.
+1552|I tuoi progressi nel pass non sono ancora sincronizzati. Non è stato addebitato nulla. Aspetta un attimo e riprova.
+1553|Acquisto annullato. Non è stato addebitato nulla.
+1554|Il pagamento è ancora in verifica. I diamanti arrivano appena viene confermato.
+1555|Gli acquisti non sono ancora attivi.
+1556|Gli acquisti funzionano solo nell’app scaricata dall’App Store o da Google Play.
+1557|Qui non è possibile fare acquisti.
+1558|Lo store non ha completato l’acquisto.
+1559|Hai già il Pass Premium.
+1560|Il tuo profilo pilota non è ancora connesso online. Non è stato addebitato nulla. Riavvia il gioco con una connessione a Internet e riprova.
+1561|Crea prima un profilo pilota con un nome. Il Pass Premium è legato al tuo profilo. Non è stato addebitato nulla.

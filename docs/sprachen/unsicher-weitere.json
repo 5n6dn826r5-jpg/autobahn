@@ -1,0 +1,668 @@
+{
+ "ko": [
+  {
+   "nummer": 1304,
+   "grund": "Fahrername Tim als 티미 übertragen, weil 팀 wie „Team“ gelesen würde; Fahrernamen gelten laut Regel eigentlich als unveränderlich",
+   "alternative": "속도계 팀"
+  },
+  {
+   "nummer": 1372,
+   "grund": "형제여 klingt scherzhaft altmodisch; Koreanisch müsste sonst älteren oder jüngeren Bruder festlegen",
+   "alternative": "헉, 형, 조심해!"
+  },
+  {
+   "nummer": 1720,
+   "grund": "Koreanisch zählt in 만/억, der Platzhalter liefert aber Millionen; {n}M ist in Spielen verständlich",
+   "alternative": "{n}백만"
+  },
+  {
+   "nummer": 1721,
+   "grund": "Wie 1720, der Platzhalter liefert Milliarden",
+   "alternative": "{n}십억"
+  },
+  {
+   "nummer": 2552,
+   "grund": "Zeit hier als 시간, die Zeile 369 nutzt für die gefahrene Zeit 기록 (gilt auch für 2553)",
+   "alternative": "전체 · 기록"
+  }
+ ],
+ "zh-Hans": [
+  {
+   "nummer": 367,
+   "grund": "借用车 für Leihwagen ist verständlich, aber kein fester Spielbegriff; gilt für alle Leihwagen-Zeilen.",
+   "alternative": "租用车"
+  },
+  {
+   "nummer": 373,
+   "grund": "赛程 meint hier die Länge der Strecke, kann auch als Spielplan gelesen werden (auch 1248, 1261, 1262).",
+   "alternative": "路程"
+  },
+  {
+   "nummer": 329,
+   "grund": "Der Strich am Anfang steht hinter einer Überschrift und wurde wie im Original belassen (auch 380, 2590, 2598, 2599, 2604).",
+   "alternative": "· 点击即可邀请"
+  },
+  {
+   "nummer": 527,
+   "grund": "礼车 für die dunkelste Scheibentönung „Limo“ ist wörtlich; ob Spieler das als Stufe verstehen, ist offen.",
+   "alternative": "深黑"
+  },
+  {
+   "nummer": 1719,
+   "grund": "{n}M und {n}B (1720) sind in chinesischen Spielen üblich, heimisch wären 万/亿, das ginge nur mit anderer Umrechnung im Code.",
+   "alternative": "{n} 百万"
+  },
+  {
+   "nummer": 838,
+   "grund": "跳级 ist kurz und verständlich, erinnert aber an das Überspringen einer Schulklasse.",
+   "alternative": "跳过"
+  }
+ ],
+ "tr": [
+  {
+   "nummer": 415,
+   "grund": "LOS! als „BAS!“ (gib Gas), wegen höchstens 6 Zeichen sehr knapp",
+   "alternative": "BAŞLA!"
+  },
+  {
+   "nummer": 372,
+   "grund": "„Dünya“ vor einem Streckennamen ist wörtlich, wirkt etwas ungewohnt",
+   "alternative": "Bölge"
+  },
+  {
+   "nummer": 816,
+   "grund": "Missionen und Aufgaben heissen beide „Görevler“; laut Begriffsliste gewollt, im Menü aber nicht unterscheidbar",
+   "alternative": "Pass görevleri"
+  },
+  {
+   "nummer": 1239,
+   "grund": "Deutsch sagt „Stufe“, der Kontext meint den nötigen Ruf für den nächsten Rivalen",
+   "alternative": "sonraki rakip: {n}"
+  },
+  {
+   "nummer": 2225,
+   "grund": "Bei zweistelligen Tagen 17 bis 18 Zeichen statt 16, dafür verständlich",
+   "alternative": "{d} g {h} sa kaldı"
+  },
+  {
+   "nummer": 1720,
+   "grund": "„Mr“ ist die übliche Kurzform für Milliarde, vielen Spielern aber weniger geläufig",
+   "alternative": "{n} Mlr"
+  }
+ ],
+ "nl": [
+  {
+   "nummer": 226,
+   "grund": "Einzelwort unter grosser Zahl steht gross (Diamant/Diamanten), die Münz-Entsprechungen 662 und 2177 klein; je nach Darstellung uneinheitlich",
+   "alternative": "{count, plural, one {diamant} other {diamanten}}"
+  },
+  {
+   "nummer": 1583,
+   "grund": "„speelt af“ ist umgangssprachlich; 2409 nutzt „Video wordt afgespeeld…“, das hier über die 20 Zeichen geht",
+   "alternative": "Video wordt afgespeeld…"
+  },
+  {
+   "nummer": 2621,
+   "grund": "count zählt nur die Abzeichen, daher „badges plus titels“; etwas nüchtern",
+   "alternative": "{count, plural, one {# badge en titels} other {# badges en titels}}"
+  }
+ ],
+ "zh-Hant": [
+  {
+   "nummer": 1720,
+   "grund": "Mio. als {n}M: bei Spielern verständlich, üblich wären in Taiwan aber 萬/億; das ginge nur mit anderer Umrechnung im Code.",
+   "alternative": "{n} 百萬"
+  },
+  {
+   "nummer": 1721,
+   "grund": "Mrd. als {n}B, gleicher Grund wie 1720.",
+   "alternative": "{n} 十億"
+  },
+  {
+   "nummer": 2388,
+   "grund": "破百 {n} 秒 ist gängiger Autojargon, die Zahl 100 steht nur als Wort da (Hinweis des Werkzeugs).",
+   "alternative": "0–100 {n} 秒"
+  },
+  {
+   "nummer": 2517,
+   "grund": "起跑陣容 klingt etwas nach Mannschaftsaufstellung; ich habe nicht nachgesehen, was unter der Überschrift steht.",
+   "alternative": "起跑設定"
+  },
+  {
+   "nummer": 929,
+   "grund": "Name eines Boosts frei nach der Wirkung übersetzt, vorher wörtlich 警察緩衝.",
+   "alternative": "警察晚到"
+  }
+ ],
+ "pl": [
+  {
+   "nummer": 1641,
+   "grund": "24 Zeichen bei höchstens 22, dafür einheitlich „sklep internetowy“; Platz im Knopf nicht angesehen",
+   "alternative": "Otwórz sklep online"
+  },
+  {
+   "nummer": 1642,
+   "grund": "23 Zeichen bei höchstens 22",
+   "alternative": "Dalej do sklepu"
+  },
+  {
+   "nummer": 2312,
+   "grund": "KASUJ statt des üblicheren USUŃ, weil es sich ohne Sonderzeichen tippen lässt",
+   "alternative": "USUŃ"
+  },
+  {
+   "nummer": 2226,
+   "grund": "Hier „h“, sonst überall „godz.“, aus Platzgründen gelassen",
+   "alternative": "jeszcze {h} godz. {m} min"
+  },
+  {
+   "nummer": 2225,
+   "grund": "Hier „h“, sonst überall „godz.“, aus Platzgründen gelassen",
+   "alternative": "jeszcze {d} d {h} godz."
+  },
+  {
+   "nummer": 2420,
+   "grund": "„stage“ als ungebeugtes Lehnwort ist in der Tuningszene üblich, für andere Spieler etwas fremd",
+   "alternative": "Najwyższy poziom tuningu osiągnięty. …"
+  },
+  {
+   "nummer": 2542,
+   "grund": "Reiter „Na czas“ weicht vom Modusnamen „Próba czasowa“ ab, der nicht in 11 Zeichen passt",
+   "alternative": "Czasówka"
+  }
+ ],
+ "ru": [
+  {
+   "nummer": 753,
+   "grund": "„НАЧАЛО КАРЬЕРЫ“ ist freier als „Mitglied seit“, weil der Monat im Nominativ eingesetzt wird („ДЕКАБРЬ 2026“) und „В ИГРЕ С“ den Genitiv verlangt.",
+   "alternative": "<i>В ИГРЕ С</i>{date}, falls das Datum gebeugt oder als Zahl kommt"
+  },
+  {
+   "nummer": 2579,
+   "grund": "Gleiches Problem mit dem Monatsnamen: „начало: октябрь 2026“ ist richtig, aber etwas knapp.",
+   "alternative": "с {date}, falls der Monat im Genitiv eingesetzt wird"
+  },
+  {
+   "nummer": 924,
+   "grund": "„Легенда асфальта“ ist geschlechtsneutral, verliert aber das Wort König.",
+   "alternative": "Король асфальта"
+  },
+  {
+   "nummer": 1905,
+   "grund": "Wegen der Länge steht hier „Краска“ statt des sonst benutzten „Свободный выбор цвета“.",
+   "alternative": "Выбор цвета · нужно ещё {price}"
+  },
+  {
+   "nummer": 1568,
+   "grund": "Boost heisst sonst „буст“, hier „Ускорение“, weil laut Kontext der Tempo-Schub von Nitro gemeint ist.",
+   "alternative": "Буст"
+  }
+ ],
+ "uk": [
+  {
+   "nummer": 2163,
+   "grund": "Leistenknopf jetzt lateinisch «Pass», weil «Пас» im Ukrainischen vor allem ein Zuspiel im Sport ist",
+   "alternative": "Battle Pass (11 Zeichen, genau an der Grenze)"
+  },
+  {
+   "nummer": 2497,
+   "grund": "Zeilenname vor einem Autonamen, das Original meint das Auto mit den meisten Fahrten",
+   "alternative": "Найчастіше за кермом"
+  },
+  {
+   "nummer": 355,
+   "grund": "«vs» gewählt, weil «проти» den Genitiv des Namens verlangen würde",
+   "alternative": "Ти та {name}"
+  },
+  {
+   "nummer": 1425,
+   "grund": "«обганяй» (überhole) statt wörtlich zur Seite ziehen; die Begriffsliste nennt «вбік»",
+   "alternative": "вбік"
+  },
+  {
+   "nummer": 491,
+   "grund": "«Близько» für Knapp vorbei ist kurz und weicht von der Begriffsliste («Ледь розминулися») ab, wird aber durchgehend so benutzt (auch 1429, 2032)",
+   "alternative": "На волосині"
+  },
+  {
+   "nummer": 1254,
+   "grund": "Bei Rennergebnissen steht «Суперник № {place}» statt «Місце {place}» (so in 1234, 1252, 1253, 1369); bewusst belassen, weil «Місце» hier wie die Zielplatzierung klingt",
+   "alternative": "Гонку виграно · Місце {place}"
+  }
+ ],
+ "id": [
+  {
+   "nummer": 635,
+   "grund": "Sehr enges Etikett (7 Zeichen), daher Kurzform „Hr ini“",
+   "alternative": "Hari ini (8 Zeichen), falls der Platz reicht"
+  },
+  {
+   "nummer": 1262,
+   "grund": "Sichtbarer Text knapp an der Längengrenze, weil „rival“ zur Klarheit ergänzt wurde",
+   "alternative": "Jarak: <b>{distance}</b> · sedikit lebih kuat dari kali pertama"
+  },
+  {
+   "nummer": 70,
+   "grund": "Name der Ausfahrten-Reihe als Profiltitel, „Pintu berikutnya“ kann ohne Kontext als „nächste Tür“ gelesen werden",
+   "alternative": "Pintu keluar tol"
+  },
+  {
+   "nummer": 691,
+   "grund": "„AMAN“ (sicher) wirkt als Überschrift nach dem Abholen etwas knapp",
+   "alternative": "TERSIMPAN"
+  },
+  {
+   "nummer": 1163,
+   "grund": "Deutsch sagt „Rechteckig“, das Schild ist laut Kontext fast quadratisch, daher „Persegi“ belassen",
+   "alternative": "Persegi panjang {size}"
+  }
+ ],
+ "th": [
+  {
+   "nummer": 173,
+   "grund": "Bannername mit Wortspiel, als Lehnwort übertragen",
+   "alternative": "สายตาอุโมงค์"
+  },
+  {
+   "nummer": 372,
+   "grund": "Welt = Streckenwelt; โลก klingt nach Planet, เส้นทาง steht schon in der nächsten Zeile",
+   "alternative": "โลก"
+  },
+  {
+   "nummer": 955,
+   "grund": "Knopf öffnet das Kaufblatt; jetzt gleicher Wortlaut wie 'Premium freischalten' (1667)",
+   "alternative": "ซื้อพรีเมียม"
+  },
+  {
+   "nummer": 1361,
+   "grund": "Anrede เธอ beim Rivalen Nachtfalke wirkt eher weich, andere Rivalen sagen แก (gilt auch für 1362, 1363)",
+   "alternative": "ในความมืด แทบมองไม่เห็นแกเลย"
+  },
+  {
+   "nummer": 2523,
+   "grund": "Gegner im Zeitrennen heißt wie der Bereich Rivalen (คู่แข่ง), ebenso 2524",
+   "alternative": "คู่ต่อสู้"
+  },
+  {
+   "nummer": 2562,
+   "grund": "Rang 'hinter {count}' ist sehr knapp, Kontext nicht nachgeschlagen",
+   "alternative": "หลังอันดับ {count}"
+  }
+ ],
+ "vi": [
+  {
+   "nummer": 2312,
+   "grund": "Bestätigungswort bewusst ohne Tonzeichen (leichter zu tippen). Nicht geprüft, ob das Spiel auch die Eingabe mit Tonzeichen annimmt.",
+   "alternative": "XÓA"
+  },
+  {
+   "nummer": 691,
+   "grund": "„ĐÃ BỎ TÚI“ (eingesackt) ist locker und nennt nur die Belohnung, nicht die gesicherte Serie.",
+   "alternative": "ĐÃ NHẬN"
+  },
+  {
+   "nummer": 711,
+   "grund": "Freie Übertragung mit Umgangssprache (phiêu = im Rausch).",
+   "alternative": "Lối ra thăng hoa"
+  },
+  {
+   "nummer": 837,
+   "grund": "„Nhảy cấp“ ist wörtlich nah; der Knopf öffnet aber einen Kauf. Gilt auch für 838 und 1647.",
+   "alternative": "Mua cấp"
+  },
+  {
+   "nummer": 1822,
+   "grund": "„Điều khiển“ steht auch für „Steuerung“ in den Einstellungen (2650); wegen der Länge belassen.",
+   "alternative": "Cảm giác lái"
+  },
+  {
+   "nummer": 2542,
+   "grund": "Reiter „Zeitrennen“ ist wegen 11 Zeichen auf „Thời gian“ gekürzt, der Modus heißt sonst „Đua thời gian“.",
+   "alternative": "Đua giờ"
+  }
+ ],
+ "ms": [
+  {
+   "nummer": 635,
+   "grund": "Kachel fasst nur 7 Zeichen, deshalb Kini (jetzt) statt des üblichen Hari ini (8 Zeichen).",
+   "alternative": "Hari ini"
+  },
+  {
+   "nummer": 1772,
+   "grund": "Ein Zeichen über der Richtlänge 14, dafür eindeutig; vorher Gerbang depan (kann vorderes Tor heissen). Im Spiel nicht angesehen.",
+   "alternative": "Gerbang depan"
+  },
+  {
+   "nummer": 706,
+   "grund": "In Malaysia herrscht Linksverkehr, rechts überholen ist dort normal; der Reiz des Verbotenen geht ohne Erklärung verloren.",
+   "alternative": "Potong di kanan (unverändert lassen)"
+  },
+  {
+   "nummer": 2010,
+   "grund": "Ausbrechen des Hecks als tergelincir (wegrutschen) übersetzt, beim Rivalen-Auftrag dagegen als Kawalan diperoleh semula.",
+   "alternative": "Hilang kawalan"
+  },
+  {
+   "nummer": 2341,
+   "grund": "Gumuk ist das richtige, aber seltene Wort für Düne.",
+   "alternative": "Litar Bukit Pasir"
+  },
+  {
+   "nummer": 1051,
+   "grund": "„frei“ meint bei Schriften die Lizenz, percuma heisst kostenlos; gilt auch für 1218, 1221 und 1227.",
+   "alternative": "bebas"
+  }
+ ],
+ "hi": [
+  {
+   "nummer": 810,
+   "grund": "Muss dem Wortlaut im hindi-sprachigen Chrome entsprechen; am Gerät nicht geprüft.",
+   "alternative": "<b>ऐप इंस्टॉल करें</b> या <b>होम स्क्रीन में जोड़ें</b> चुनें"
+  },
+  {
+   "nummer": 804,
+   "grund": "Muss dem Wortlaut im hindi-sprachigen iOS entsprechen; am Gerät nicht geprüft.",
+   "alternative": "<b>शेयर करें</b> और फिर <b>होम स्क्रीन पर जोड़ें</b> चुनें (शायद नीचे स्क्रॉल करना पड़े)"
+  },
+  {
+   "nummer": 1272,
+   "grund": "Knapper Platz (14); mit eingesetzter Zahl etwas länger als vorgesehen.",
+   "alternative": "{n} से. से हारे!"
+  },
+  {
+   "nummer": 2638,
+   "grund": "Höfliche Mehrzahlform (चाहते हैं) ist formal männlich, bei Spielerinnen nicht ganz neutral.",
+   "alternative": "{name} की ओर से फ़्रेंड रिक्वेस्ट"
+  },
+  {
+   "nummer": 472,
+   "grund": "चाहते हैं ist als höfliche Mehrzahl üblich, aber formal männlich (gilt ebenso für andere आप-Sätze).",
+   "alternative": "अपनी मनपसंद कार को स्टार से ड्रीम कार बनाएँ।"
+  }
+ ],
+ "sv": [
+  {
+   "nummer": 1412,
+   "grund": "Tonfall: vorher das derbere „Dra åt helvete.“, jetzt wörtlicher und passend zur Teufelsfigur",
+   "alternative": "Dra åt helvete."
+  },
+  {
+   "nummer": 2361,
+   "grund": "Format von {date} nicht im Spiel gesehen; „kördes“ ergänzt, damit es nicht wie „seit“ klingt",
+   "alternative": "den {date}"
+  },
+  {
+   "nummer": 2099,
+   "grund": "Pannenauto knapp umschrieben, genau an der Längengrenze",
+   "alternative": "Undvik haveristen, ta fartkameran"
+  },
+  {
+   "nummer": 179,
+   "grund": "„Rödmarkerat“ meint den roten Bereich am Drehzahlmesser; das Deutsche „Rote Linie“ lässt offen, was gemeint ist",
+   "alternative": "Röda linjen"
+  },
+  {
+   "nummer": 2610,
+   "grund": "„svit“ steht auch für die Tagesserie, hier ist die Manöverkette gemeint",
+   "alternative": "Kör om, väj undan och håll igång din manöversvit."
+  }
+ ],
+ "da": [
+  {
+   "nummer": 2430,
+   "grund": "Reiter heisst Stickers, im Fliesstext steht klistermærke(r). Wegen des engen Platzes (höchstens 12 Zeichen) belassen, Klistermærker hat 13.",
+   "alternative": "Klistermærker"
+  },
+  {
+   "nummer": 495,
+   "grund": "Manøvrestribe ist verständlich, aber ein selbst gebildetes Wort; an anderen Stellen heisst die Manöverserie combo.",
+   "alternative": "Manøvrecombo"
+  },
+  {
+   "nummer": 1499,
+   "grund": "Mikrosøvn ist fachlich richtig, im Alltag aber weniger geläufig.",
+   "alternative": "Træt ved rattet"
+  },
+  {
+   "nummer": 2098,
+   "grund": "havarist wird auch für Schiffe benutzt; im Verkehrszusammenhang verständlich.",
+   "alternative": "Fartkameraer og havarerede biler (32 Zeichen, höchstens 30)"
+  },
+  {
+   "nummer": 1642,
+   "grund": "Videre til appbutikken füllt die 22 Zeichen genau aus, auf schmalen Geräten nicht geprüft.",
+   "alternative": "Til appbutikken"
+  }
+ ],
+ "nb": [
+  {
+   "nummer": 1822,
+   "grund": "Handling = Håndtering ist verständlich, unter Autofans sagt man auch veigrep oder kjøreegenskaper (letzteres zu lang).",
+   "alternative": "Veigrep"
+  },
+  {
+   "nummer": 2372,
+   "grund": "Imperativ «Tun» ist korrekt, wirkt aber kurz und ungewohnt (nur vorgelesen).",
+   "alternative": "Åpne tuning for denne bilen"
+  },
+  {
+   "nummer": 522,
+   "grund": "Toning für getönte Scheiben ist richtig, ohne Kontext etwas offen.",
+   "alternative": "Solfilm"
+  },
+  {
+   "nummer": 2621,
+   "grund": "Eine Zahl zählt Abzeichen und Titel zusammen, die Einzahl «1 merke og titler» klingt holprig.",
+   "alternative": "Merker og titler: #"
+  },
+  {
+   "nummer": 2276,
+   "grund": "«Ta kopi nå» ist wegen der Länge (18 Zeichen) verkürzt, das genaue Wort wäre 20 Zeichen lang.",
+   "alternative": "Sikkerhetskopier nå"
+  }
+ ],
+ "fi": [
+  {
+   "nummer": 72,
+   "grund": "Freie Redewendung (Vastarannan kiiski = Querkopf) für den Erfolg 'Gegen den Strom'; witzig, aber nicht wörtlich.",
+   "alternative": "Vastavirtaan"
+  },
+  {
+   "nummer": 1378,
+   "grund": "Apostroph vor der Endung bei englischem Namen auf -w; die Schreibweise schwankt.",
+   "alternative": "Outlawin verenpunainen"
+  },
+  {
+   "nummer": 1899,
+   "grund": "Kurzform für Perl-Sättigung, 17 statt etwa 16 Zeichen; 'hohto' heisst Schimmer, nicht ausdrücklich Perle.",
+   "alternative": "Helmiäisen kylläisyys"
+  },
+  {
+   "nummer": 2388,
+   "grund": "Reihenfolge '3,9 s 0–100' ist knapp; beibehalten, weil die Zahl laut Kontext gross vorn steht.",
+   "alternative": "0–100 {n} s"
+  },
+  {
+   "nummer": 2562,
+   "grund": "'yli 100' für 'hinter 100' ist nur zusammen mit 'Sijasi:' eindeutig.",
+   "alternative": "sijan {count} jälkeen"
+  }
+ ],
+ "cs": [
+  {
+   "nummer": 1331,
+   "grund": "Scherztitel „Ralle-Räumer“ frei als Wortspiel nach „drakobijec“ übertragen, Stabreim geht verloren",
+   "alternative": "Přemožitel Ralleho"
+  },
+  {
+   "nummer": 1319,
+   "grund": "„Postrach rodiny“ kann als Schreck der eigenen Familie gelesen werden, unverändert gelassen",
+   "alternative": "Postrach rodinek"
+  },
+  {
+   "nummer": 321,
+   "grund": "„Hotovo ✓“ statt „Kopiert“ wegen höchstens 12 Zeichen",
+   "alternative": "Zkopírováno ✓"
+  },
+  {
+   "nummer": 431,
+   "grund": "„se nepřipojuje“ im Präsens, um das Geschlecht zu vermeiden, klingt leicht ungewohnt",
+   "alternative": "{name} chybí – zápas zrušen."
+  },
+  {
+   "nummer": 1800,
+   "grund": "„nastejno: {name}“ ist knapp, weil der Name nicht gebeugt werden kann",
+   "alternative": "stejný čas: {name}"
+  },
+  {
+   "nummer": 1492,
+   "grund": "„Stavba“ für Baustelle ist verständlich und durchgehend benutzt, im Strassenverkehr sagt man oft auch „uzavírka“ oder „práce na silnici“",
+   "alternative": "Práce na silnici"
+  }
+ ],
+ "ro": [
+  {
+   "nummer": 804,
+   "grund": "Genauer Wortlaut des iOS-Menüpunkts auf Rumänisch nicht am Gerät geprüft (gilt auch für „Partajează“ in 803)",
+   "alternative": "Adaugă la ecranul principal"
+  },
+  {
+   "nummer": 810,
+   "grund": "Genauer Wortlaut des Chrome-Menüpunkts auf Rumänisch nicht am Gerät geprüft",
+   "alternative": "Adaugă la ecranul de pornire"
+  },
+  {
+   "nummer": 622,
+   "grund": "„Condu singur“ ist grammatisch männlich, der Spieler soll möglichst offen bleiben",
+   "alternative": "Condu fără adversar"
+  },
+  {
+   "nummer": 1842,
+   "grund": "Frontlippe: „Lip față“ ist Tuner-Jargon",
+   "alternative": "Prelungire față"
+  },
+  {
+   "nummer": 2312,
+   "grund": "Bestätigungswort „ELIMINA“ weicht vom Knopf „Șterge definitiv“ ab; belassen, weil es ohne Sonderzeichen tippbar ist",
+   "alternative": "STERGE"
+  }
+ ],
+ "el": [
+  {
+   "nummer": 2542,
+   "grund": "Reiter heißt wegen der sehr engen Leiste „Χρόνοι“, der Modus sonst überall „Χρονομέτρηση“ (12 Zeichen bei höchstens 11).",
+   "alternative": "Χρονομέτρηση, falls der Platz im Spiel reicht"
+  },
+  {
+   "nummer": 1769,
+   "grund": "„ΤΕΡΜΑ“ als kurze Anzeige (auch in 1788), sonst heißt das Ziel „Τερματισμός“.",
+   "alternative": "ΤΕΡΜΑΤΙΣΜΟΣ (11 Zeichen bei höchstens 8)"
+  },
+  {
+   "nummer": 931,
+   "grund": "„Boost εκκίνησης“ nennt den Multiplikator nicht; der Untertitel (932) erklärt ihn.",
+   "alternative": "Πολλαπλασιαστής εκκίνησης (25 Zeichen bei höchstens 22)"
+  },
+  {
+   "nummer": 2125,
+   "grund": "„Du bist bereit“ wäre im Griechischen geschlechtsgebunden, daher frei mit „Der Autobahn wartet auf dich“ übersetzt.",
+   "alternative": "Είσαι έτοιμος για τον αυτοκινητόδρομο."
+  }
+ ],
+ "hu": [
+  {
+   "nummer": 929,
+   "grund": "Freier Name für den Boost, sinngemäß „Schonfrist vor der Polizei“",
+   "alternative": "Rendőrségi puffer"
+  },
+  {
+   "nummer": 711,
+   "grund": "Sinngemäß nach dem Kontext (Geschwindigkeitsrausch) übersetzt, nicht wörtlich",
+   "alternative": "Lehajtó sebességmámorban"
+  },
+  {
+   "nummer": 708,
+   "grund": "„nyitva“ kann auch als Zustand „ist offen“ gelesen werden; mit 211, 1006, 1508 und 1511 einheitlich belassen",
+   "alternative": "Mentőfolyosó kialakítva"
+  },
+  {
+   "nummer": 1429,
+   "grund": "Weicht bewusst von „Szoros előzés“ ab, weil die Einblendung im Modus Geisterfahrer Gegenverkehr meint",
+   "alternative": "Szoros előzés"
+  },
+  {
+   "nummer": 1271,
+   "grund": "„sofőr“ ergänzt, damit die Ziffer 1 erhalten bleibt und der Satz natürlich klingt",
+   "alternative": "Mostantól te vagy az első."
+  }
+ ],
+ "sr-Latn": [
+  {
+   "nummer": 2541,
+   "grund": "Sehr enger Reiter: „Prijatelji“ hat 10 statt 9 Zeichen, am Gerät nicht geprüft",
+   "alternative": "Drugari"
+  },
+  {
+   "nummer": 1478,
+   "grund": "Ein Zeichen länger als vorgesehen (15 statt 14), grosse Meldung",
+   "alternative": "Uhvaćeno!"
+  },
+  {
+   "nummer": 919,
+   "grund": "Titel „Nachtfalke“ ist hier „Noćna ptica“, der gleichnamige Rivale (1352) heisst „Noćni soko“",
+   "alternative": "Noćni soko"
+  },
+  {
+   "nummer": 2312,
+   "grund": "Bestätigungswort als Substantiv, der Löschen-Knopf heisst sonst „Obriši“",
+   "alternative": "OBRIŠI"
+  },
+  {
+   "nummer": 1369,
+   "grund": "„Ti nemaš nikog“ ist etwas freier als „Du nicht“, dafür geschlechtsneutral",
+   "alternative": "Nas je dvojica. A ti?"
+  },
+  {
+   "nummer": 198,
+   "grund": "„Svetlost fenjera“ klingt nach alten Laternen, gemeint sind wohl Strassenlaternen",
+   "alternative": "Ulična svetla"
+  }
+ ],
+ "hr": [
+  {
+   "nummer": 2541,
+   "grund": "Reiter in sehr enger Leiste, 10 statt 9 Zeichen; einheitlich mit dem Rest, im Spiel auf Umbruch prüfen",
+   "alternative": "Ekipa"
+  },
+  {
+   "nummer": 563,
+   "grund": "Farbname 17 statt 16 Zeichen, nun gleich gebildet wie die anderen Neonfarben",
+   "alternative": "Neonsko roza"
+  },
+  {
+   "nummer": 553,
+   "grund": "Autobahnblau: grammatisch richtig, aber als Farbname ungewohnt",
+   "alternative": "Plava s autoceste"
+  },
+  {
+   "nummer": 962,
+   "grund": "Geschenkcode: „Poklon kod“ ist üblich, die strenge Rechtschreibung verlangt einen Bindestrich (betrifft alle Stellen)",
+   "alternative": "Poklon-kod"
+  },
+  {
+   "nummer": 728,
+   "grund": "Begrüssung in der Mehrzahl, weil die Einzahl das Geschlecht verrät (auch 745, 1987)",
+   "alternative": "DOBRO DOŠAO/DOŠLA"
+  },
+  {
+   "nummer": 339,
+   "grund": "„ni tebi ni njemu“ ist grammatisch männlich (bezogen auf prijatelj)",
+   "alternative": "Prijatelj je uklonjen. Podijeljeni duhovi više nisu vidljivi nikome od vas."
+  },
+  {
+   "nummer": 1415,
+   "grund": "Titel mit unbeugbarem Namen wirkt leicht steif",
+   "alternative": "Krotitelj OVERDOSEA"
+  }
+ ]
+}

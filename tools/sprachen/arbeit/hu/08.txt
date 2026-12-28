@@ -1,0 +1,260 @@
+1827|Végsebesség
+1828|Ültetés
+1829|Dőlés
+1830|Stabilitás sávváltáskor
+1831|Kormányreakció
+1832|Tapadás
+1833|Sávváltás sebessége
+1834|Boost időtartama
+1835|Extra sebesség
+1836|Boost ereje
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Hátsó szárny
+1841|Diffúzor
+1842|Első toldat
+1843|Küszöbök
+1844|Motorháztető
+1845|Widebody
+1846|Visszafogott
+1847|Sport
+1848|Race
+1849|Performance
+1850|Széles
+1851|Autó színe
+1852|Fényes fekete
+1853|Mattfekete
+1854|Karbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Neon bekapcsolása
+1859|Előnézet
+1860|Nappal
+1861|Éjszaka
+1862|Mód
+1863|Állandó
+1864|Lélegző
+1865|Szivárvány
+1866|Hullám
+1867|Kétszínű
+1868|Sebesség
+1869|Lüktetés
+1870|Színváltás
+1871|Parázs
+1872|Rendőrségi villogó
+1873|Éjkék
+1875|Szín szerkesztése
+1876|1. szín
+1877|2. szín
+1878|Elöl
+1879|Hátul
+1880|Neonszínek
+1881|Erősség
+1882|ki
+1883|Egyszeri {price} ennél az autónál, utána minden szín és mód ingyenes.
+1884|Neon · hiányzik {price}
+1885|Neon megvétele · {price}
+1886|Alvázneon
+1887|Felület
+1888|Fényes
+1889|Tiszta, éles tükröződések
+1890|Matt
+1891|Széles, lágy fénytükröződések
+1892|Szatén
+1893|Enyhe selymes fény
+1894|Metál
+1895|Fémes csillogás
+1896|Gyöngyház
+1897|Második szín, a látószöggel változik
+1898|Gyöngyház színe
+1899|Telítettség
+1900|Erősség
+1901|Gyári fényezés
+1902|Gyári · {hex}
+1903|Szabad fényezés feloldva ennél az autónál – minden szín és felület ingyenes.
+1904|Szabad fényezés: egyszeri {price} ennél az autónál, utána minden szín és felület ingyenes. A gyári fényezés mindig ingyenes. Egyenleg: {balance}
+1905|Fényezés · hiányzik {price}
+1906|Fényezés megvétele · {price}
+1907|Szabad fényezés
+1908|Pass-fényezések
+1909|Különleges fényezés
+1910|Pass-fényezés a Battle Passból – minden autódra ingyen.
+1911|Sarki fehér gyöngyház
+1912|Karbonfekete
+1913|Ipari rozsda
+1914|Kaméleon
+1915|Króm Racing Red
+1916|Neonragyogás
+1917|Midnight Run
+1918|Krómezüst
+1919|Szatén grafit
+1920|Mesterfényezés
+1921|Színkör: felniszín
+1922|Gyári felni
+1923|Felniszín feloldva ennél az autónál – minden szín ingyenes.
+1924|Felniszín: egyszeri {price} ennél az autónál, utána minden szín ingyenes. A gyári felni mindig ingyenes. Egyenleg: {balance}
+1925|Felniszín · hiányzik {price}
+1926|Felniszín megvétele · {price}
+1927|Felniszín
+1928|Boost-színek
+1929|Eredeti
+1930|Színkör: boost színe
+1931|Boost-szín feloldva ennél az autónál – minden szín ingyenes. Csak külső, a boost ereje nem változik.
+1932|Boost-szín: egyszeri {price} ennél az autónál, utána minden szín ingyenes. Az eredeti mindig ingyenes. Csak külső, nem ad több teljesítményt. Egyenleg: {balance}
+1933|Boost-szín · hiányzik {price}
+1934|Boost-szín megvétele · {price}
+1935|Boost-szín
+1936|Számok
+1937|Csíkok
+1938|Formák
+1939|Lángok
+1940|Szponzorok
+1941|Tagek
+1942|Riválisok
+1943|Mód
+1944|Forgatás
+1945|Elhelyezés
+1946|Visszavonás
+1947|Ismét
+1948|{index} / {total}
+1949|+ Új matrica
+1950|Elforgatás
+1951|Méret
+1952|Másolat készítése
+1953|Előrébb hozás
+1954|Hátrébb küldés
+1955|Húzással forgatod az autót, fel-le húzva a látószög változik, két ujjal nagyíthatsz. Matricázáshoz válaszd ezt: „{place}”.
+1956|Koppints egy fényezett részre a matrica felragasztásához: „{name}”.
+1957|Húzd el a matricát az áthelyezéshez, vagy koppints máshová. Matricára koppintva kiválasztod.
+1958|Válassz fent egy matricát, vagy koppints egy már felragasztottra.
+1959|{count, plural, one {Legfeljebb # matrica autónként.} other {Legfeljebb # matrica autónként.}}
+1960|Ide nem kerülhet matrica: az ablakok, lámpák, gumik és rendszámok védettek.
+1961|{n}. sz.
+1962|Dupla csík
+1963|Fekete dupla csík
+1964|Oldalcsík
+1965|Három csík
+1966|Sebességvonalak
+1967|V-minta
+1968|Kockás zászló
+1969|Méhsejt
+1970|Céltábla
+1971|Ferde sávok
+1972|Hot rod lángok
+1973|Kék lángok
+1974|Tribal lángok
+1975|Acél és tűz
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|{place}. HELY
+1979|Klasszikus
+1980|Íves
+1981|Neon
+1982|MOTOROLAJ AZ AUTÓPÁLYÁRA
+1983|TAPADÁS MINDEN PÁLYÁRA
+1984|RACING TEAM
+1985|ENERGIAITAL
+1986|PERFORMANCE PARTS
+1987|Üdvözöl a Highway Overdose
+1988|Van kedved egy gyors vezetési leckéhez? Pár perc alatt megismersz minden manővert, a nitrót, a rendőrséget és az eseményeket – a végén pedig jutalom vár.
+1989|Jutalom: {coins, plural, one {# érme} other {# érme}} + {nitro} nitró
+1990|Oktatás indítása
+1991|Már játszottam
+1992|Folytatod az oktatást?
+1993|Legutóbb itt tartottál: {n}. lecke. Innen folytatod?
+1994|Folytatás
+1995|Lecke {i} / {n}
+1996|Kihagyás
+1997|Lecke kihagyása
+1998|Lecke ▸▸
+1999|Tipp: {text}
+2000|Kihagyod az oktatást?
+2001|Később a beállításokban megismételheted. A jutalom csak a teljes oktatásért jár.
+2002|Igen, kihagyom
+2003|Gyakorlok még
+2004|Ütközés – semmi baj, az oktatásban egyszerűen újrakezded.
+2005|Kicsin múlt – próbáld újra!
+2006|Indulás
+2007|Pontok
+2008|Manőverek
+2009|Nitró
+2010|Megcsúszás
+2011|Úton
+2012|Rendőrség
+2013|Események
+2014|A futam vége
+2015|Indulás
+2016|Az autód már gurul. Húzd végig egyszer az ujjad a kijelzőn – és már indulsz is, a menüsor pedig eltűnik.
+2017|Rajta!
+2018|Kormányzás
+2019|Teljesen balra, aztán jobbra
+2020|Az autód követi az ujjad. Húzd teljesen balra, aztán teljesen jobbra.
+2021|Csak hagyd rajta az ujjad, és told oldalra – nem kell pöccintened.
+2022|Szép kormányzás!
+2023|Leállósáv
+2024|Rövid időre a leállósávra és vissza
+2025|Jobbra van a leállósáv – hajts rá egy kicsit, aztán gyere vissza. Ha 3 másodpercnél tovább maradsz, jön a rendőrség. Ha hozzáérsz a szalagkorláthoz: ütközés.
+2026|Húzd teljesen jobbra, maradj ott egy kicsit, majd vissza a sávba.
+2027|Rá, aztán gyorsan vissza!
+2028|Pontok és szorzó
+2029|Minden manőver pontot ér. Ha 4 másodpercen belül többet is megcsinálsz, a szorzó akár ×5-ig nő (ekkor jár ez a bónusz: „{combo}”). Minden megtett méter is számít.
+2030|Értem!
+2031|Szoros előzés
+2032|Szoros előzés – 90 cm alatt
+2033|Előzd meg az előtted haladó autót 90 cm-nél kisebb távolsággal.
+2034|Maradj a mellette lévő sávban, de húzódj közel a vonalhoz.
+2035|Szoros előzés!
+2036|Hajszálnyi előzés
+2037|Hajszálnyi előzés – 25 cm alatt
+2038|Most még szorosabban: 25 cm alatt – szinte súroljátok egymást.
+2039|Húzódj közvetlenül mellé, miközben elhaladsz. Egy kis bátorság!
+2040|Hajszálnyi előzés!
+2041|Át a résen
+2042|Középen át a résen
+2043|Két autó egymás mellett – hajts át középen, a kettő között.
+2044|Maradj a középső sávban.
+2045|Át a résen!
+2046|Dupla sávváltás
+2047|Két sáv egy mozdulattal
+2048|Válts egy mozdulattal két sávot – teljesen balról teljesen jobbra vagy fordítva.
+2049|Egy gyors, hosszú húzás az ujjaddal, megállás nélkül.
+2050|Dupla sávváltás!
+2051|Szlalom
+2052|Balra – jobbra – balra, gyorsan
+2053|Balra, jobbra, balra: három sávváltás gyorsan egymás után.
+2054|Rövid, gyors húzások ide-oda – az egészre {sec, plural, one {# másodperced} other {# másodperced}} van.
+2055|Szlalom!
+2056|Előzés jobbról
+2057|Szoros előzés jobbról
+2058|Előzd meg az autót szorosan a jobb oldalán.
+2059|Maradj tőle jobbra, és húzódj közel a vonalhoz.
+2060|Előzés jobbról!
+2061|Szélárnyék
+2062|Szorosan a kamion mögé, aztán ki
+2063|Hajts szorosan a kamion mögé (kevesebb mint {gap}), aztán húzódj ki oldalra.
+2064|Menj egészen közel, aztán ki oldalra – mielőtt belehajtasz.
+2065|Szélárnyék!
+2066|Kocsisor
+2067|5 autó 3 másodperc alatt
+2068|Előzz meg öt autót 3 másodperc alatt. Az előtted haladó kocsisor tökéletes ehhez – csak maradj mellette.
+2069|Ne húzódj a kocsisorba, csak száguldj el mellette a szomszédos sávban.
+2070|Kocsisor!
+2071|Kamionos előzés
+2072|El mindkét kamion mellett (bal szabad)
+2073|Két kamion előzi egymást, és két sávot elfoglal. Húzz el mindkettő mellett.
+2074|A szabad sáv a bal szélső.
+2075|Kamionosok lehagyva!
+2076|Tolakodó
+2077|Kerüld ki a tolakodót, és húzz el
+2078|Mindjárt valaki gátlástalanul bevág a sávodba. Térj ki előle, és hajts el mellette.
+2079|Figyeld az indexet – aztán azonnal térj ki abba a sávba, ahonnan jött.
+2080|Tolakodó kikerülve!
+2081|Utolsó pillanat
+2082|Csak erre térj ki: „{now}”
+2083|Hajts a lassú autó felé, és csak a legutolsó pillanatban válts sávot.
+2084|Várd meg ezt: „{now}” – a játék ehhez rövid időre lelassul.
+2085|Most!
+2086|Utolsó pillanat!
+2087|Nitró

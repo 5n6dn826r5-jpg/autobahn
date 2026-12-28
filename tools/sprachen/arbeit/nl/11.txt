@@ -1,0 +1,78 @@
+2608|Spelmodus
+2609|Hoogste score
+2610|Haal in, wijk uit en houd je reeks vast.
+2611|Tegenliggers
+2612|Vind het gat tussen de tegenliggers.
+2613|{distance} · {gates, plural, one {# poort} other {# poorten}}
+2614|Haal de finish voordat de tijd om is.
+2615|Live · 3 rondes
+2616|Jullie rijden tegelijk in hetzelfde verkeer.
+2617|Record {points}
+2618|Besttijd {time}
+2619|Nitro, diamanten, pakketten
+2620|1v1, vergelijken, gedeelde ritten
+2621|{count, plural, one {# badge plus titels} other {# badges plus titels}}
+2622|Banner, kader, kenteken
+2623|Nieuws en cadeaus
+2624|Beeld, geluid, besturing, account
+2625|Cadeaucode invoeren
+2626|Rijderspost
+2627|{count, plural, one {# ongelezen} other {# ongelezen}}
+2628|Alles gelezen
+2629|Berichten
+2630|Cadeau
+2631|Cadeau bekeken
+2632|Al bijgeschreven op {date}
+2633|Bijgeschreven op {date}
+2634|Bekeken op {date}
+2635|Bekijken
+2636|Wordt geopend…
+2637|Vriendschapsverzoek
+2638|{name} wil vrienden met je worden
+2639|Naar de vriendenlijst
+2640|{name} heeft je een rit gestuurd
+2641|{track} · {time}
+2642|Ertegen racen
+2643|Melding
+2644|Nieuws
+2645|Kies een naam in je rijdersprofiel, dan zie je hier vriendschapsverzoeken en gedeelde ritten.
+2646|Berichten van vrienden zijn nog niet ingesteld op de server.
+2647|Berichten van vrienden zijn nu niet bereikbaar.
+2648|Beeld
+2649|Geluid
+2650|Besturing
+2651|Grafische kwaliteit
+2652|Laag: minder decor, geen schaduwen en spiegelingen, lagere resolutie
+2653|Automatisch
+2654|Hoog
+2655|Laag
+2656|Spiegelingen
+2657|Lak, glas en nat wegdek
+2658|uit bij lage grafische kwaliteit
+2659|Minder beweging
+2660|zonder camerabewegingen, lichtpulsen en telanimaties
+2661|volgt de systeeminstelling
+2662|Gestabiliseerde camera
+2663|minder schudden en kantelen
+2664|Bediening tijdens het rijden
+2665|Kant van nitro en claxon, snelheidsmeter aan de andere kant
+2666|Rechtshandig
+2667|Linkshandig
+2668|Hulp
+2669|Rijtutorial opnieuw doen
+2670|Menutour opnieuw doen
+2671|{count, plural, one {# geblokkeerd} other {# geblokkeerd}}
+2672|Privacy
+2673|Openbaar profiel
+2674|Showroom zichtbaar
+2675|Kenteken tonen
+2676|Autostatistieken tonen
+2677|Je kenteken wordt alleen verstuurd als “{option}” aanstaat. Anders zien anderen een neutrale plaat.
+2678|Opslaan mislukt
+2679|Je apparaat heeft geen ruimte meer voor je spelstand. Alles wat je vanaf nu verdient, ben je kwijt als je het spel sluit. Maak opslagruimte vrij.
+2680|Je apparaat heeft geen ruimte meer voor je spelstand. Alles wat je vanaf nu verdient, ben je kwijt als je het spel sluit. Maak opslagruimte vrij of maak met een account een back-up van je spelstand.
+2681|Afstand
+2682|{points} · {distance}
+2683|Aankoop teruggedraaid
+2684|Je bevestigde saldo was niet genoeg voor deze aankoop. Het artikel is teruggegeven, je saldo klopt weer.
+2685|De prijs was gewijzigd voordat de aankoop was bevestigd. Je hebt je munten terug. Laad het spel opnieuw om de actuele prijzen te zien.

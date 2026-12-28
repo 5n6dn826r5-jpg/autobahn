@@ -1,0 +1,260 @@
+2348|Premium teď získáš dárkovým kódem.
+2349|{place}. místo: {name}, {value}
+2350|Odznaky v profilu
+2351|Zatím žádný odznak. Úspěchy odemykáš jízdou.
+2352|Tituly získáš v Battle Passu, za poražené rivaly, od úrovně mistrovství 5 a na úrovni úspěchu V.
+2353|Bez titulu
+2354|Vybrané vozidlo
+2355|Mistrovství: úroveň {level}
+2356|Vzdálenost
+2357|Série
+2358|Podle dřívějších pravidel
+2359|Bodování se změnilo. Tyto rekordy ti zůstanou, nové jízdy se počítají zvlášť.
+2360|do {date}
+2361|dne {date}
+2362|Časovka: {track}
+2363|SPZ
+2364|Příští změna SPZ: <b>{price}</b>. Zkoušení, náhodná SPZ i jiný formát značky jsou zdarma.
+2365|Každá SPZ existuje jen jednou: obsazené jsou zamčené.
+2366|Garáž
+2367|Již brzy
+2368|Filtrovat vozidla
+2369|{tab}, {count, plural, one {# vozidlo} few {# vozidla} many {# vozidla} other {# vozidel}}
+2370|Předchozí auto
+2371|Další auto
+2372|Tunit toto auto
+2373|Označit jako vysněné auto
+2374|Vysněné auto
+2375|zbývá {km} km
+2376|chybí {price}
+2377|Označit jako oblíbené
+2378|Odebrat z oblíbených
+2379|Zobrazení
+2380|Zpět na přehled
+2381|Koupeno a vybráno.
+2382|Zobrazit vlastněná
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mistrovství · úroveň {level}
+2386|Nejvyšší úroveň
+2387|Další odměna: <em>{reward}</em>
+2388|{n} s na 100
+2389|Speciální úkol: {task}
+2390|{progress} · úkol splněn
+2391|{progress} · úkol splněn – uloženo
+2392|{progress} · pak zdarma
+2393|Jen v Battle Passu · úroveň {level} (Premium)
+2394|Jen v Battle Passu · úroveň {level} (zdarma)
+2395|V obchodě se nedá koupit – odemkneš v passu.
+2396|Od {km} km · {price}
+2397|Ihned · {price}
+2398|Najeto: {done} / {goal} km · zbývá {left} km
+2399|Najeto: {done} / {goal} km · vzdálenost splněna
+2400|Do ceny chybí {price}
+2401|Jet
+2402|Koupit · {price}
+2403|Battle Pass · úroveň {level}
+2404|Zamčeno · zbývá {km} km
+2405|Zamčeno · chybí {price}
+2406|Zkušební jízda · video
+2407|{count, plural, one {jedna jízda · dnes ještě #×} few {jedna jízda · dnes ještě #×} many {jedna jízda · dnes ještě #×} other {jedna jízda · dnes ještě #×}}
+2408|Pro dnešek vyčerpáno
+2409|Video běží…
+2410|Potvrdit nákup
+2411|Tuning
+2412|Vzhled
+2413|nevybráno
+2414|Namontováno
+2415|Koupeno
+2416|Sériový stav: vyšší zrychlení a maximální rychlost získáš od Stage I.
+2417|Sériový stav: snížení, menší náklony a klidnější změnu pruhu získáš od Stage I.
+2418|Sériový stav: přímější řízení, lepší přilnavost a rychlejší změnu pruhu získáš od Stage I.
+2419|Sériový stav: delší a silnější boost získáš od Stage I.
+2420|Nejvyšší Stage dosažen. Všechny ti zůstanou a kdykoli je můžeš přepínat.
+2421|Stage {level} namontován
+2422|Sériový stav aktivní
+2423|Namontovat Stage {level}
+2424|Vrátit sériový stav
+2425|Nejdřív kup Stage {level}
+2426|Koupit Stage {level} · {price}
+2427|{area}: Stage {level}
+2428|Zpět na motor, podvozek, řízení a nitro
+2429|Boost
+2430|Samolepky
+2431|Bodykit
+2432|Doplňky
+2433|Klakson
+2434|Kouř
+2435|Výfuk
+2436|Pass: úroveň {level}
+2437|Battle Pass
+2438|Náhled
+2439|Nasazeno
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Vybrat
+2443|Zvuk výfuku
+2444|Původní zvuk
+2445|Sport
+2446|Hlubší při zátěži
+2447|Race
+2448|Přímý a drsný
+2449|od motoru Stage {level}
+2450|Poslechnout
+2451|Efekt
+2452|Plameny při zážehu a na konci nitra · Střílení z výfuku se ozve na konci nitra a u Race při ubrání plynu
+2453|Burnout při startu
+2454|Barevný kouř při dvojité změně pruhu, slalomu a ztrátě kontroly
+2455|Klepnutím si poslechneš · za jízdy tlačítkem klaksonu
+2456|Tvoje osobní SPZ
+2457|Tvoje osobní SPZ – platí pro všechna tvoje auta
+2458|Změnit SPZ
+2459|Rychlý výběr
+2460|Povrch: {part}
+2461|Díly se načítají…
+2462|Díly teď nejsou dostupné. Objeví se, jakmile budeš zase online.
+2463|Pro toto vozidlo nejsou žádné díly bodykitu.
+2464|Pro tento model není k dispozici: {parts}.
+2465|Jeden nákup odemkne všechny varianty a povrchy dílu. Jen vzhled: jízdní vlastnosti i kolizní plocha zůstávají stejné.
+2466|Málo mincí · {price}
+2467|Použít · {price}
+2468|Showroom se načítá…
+2469|Zpět na žebříček
+2470|Vybrat auto
+2471|Zablokovat
+2472|Odblokovat
+2473|Nahlásit
+2474|K prohlížení profilů jiných řidičů potřebuješ připojení k internetu.
+2475|Veřejný profil řidiče nenalezen.
+2476|Tento profil řidiče je soukromý.
+2477|Tento showroom není veřejný.
+2478|Zatím nemáš vystavené žádné vozidlo. Vyber si jedno ze svých aut.
+2479|Tento hráč zatím nemá vystavené žádné vozidlo.
+2480|Toto vozidlo ve tvé aktuální verzi hry zatím není k dispozici.
+2481|Vozidlo se nepodařilo načíst.
+2482|{rank}. místo
+2483|Lajky za všechna vozidla
+2484|To se mi líbí
+2485|Vlastním vozidlům lajk dát nemůžeš
+2486|Nejdřív si vytvoř profil řidiče, pak můžeš dávat lajky.
+2487|Tvůj lajk se nepodařilo uložit. Zkus to znovu.
+2488|Údaje o vozidle
+2489|Výkon
+2490|→ {value}
+2491|Najeto s tímto autem
+2492|Stage {level}
+2493|Statistika řidiče
+2494|Maximální rychlost
+2495|Najeté kilometry
+2496|Vozidla
+2497|Nejvíc jízd
+2498|Splněné mise
+2499|Získané lajky
+2500|Světlo: den/noc se světlomety
+2501|Nastartovat motor
+2502|Klakson
+2503|Boost
+2504|Obnovit kameru
+2505|Vybrat trať
+2506|Trať
+2507|Úspěchy
+2508|z {total} úspěchů
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Úroveň {stage}: {goal}
+2512|Všechny úrovně splněny · titul odemčen
+2513|Odměna za úroveň: odznak {stages} · na úrovni V navíc titul „{title}“
+2514|{region} / {distance}
+2515|Čas na startu
+2516|Čtyři brány přidají každá {bonus} s
+2517|Průběh trati: brány na 1. až 4. km, cíl na 5. km
+2518|Startovní rošt
+2519|Stejné auto pro všechny · sériové
+2520|Tvůj nejlepší čas
+2521|Bez nitra, záchrany a doplňků
+2522|Změnit trať
+2523|Soupeř
+2524|Soupeř v časovce
+2525|Bez ducha
+2526|Jen ty a hodiny
+2527|Jede s tebou jako duch
+2528|Načítají se sdílené jízdy přátel…
+2529|Zvol si v profilu řidiče přezdívku a přátelé ti budou moct posílat jízdy jako duchy.
+2530|Na této trati zatím není žádná sdílená jízda od přátel.
+2531|Sdílené jízdy na serveru zatím nejsou nastavené.
+2532|Sdílené jízdy teď nejsou dostupné. Jet můžeš i tak.
+2533|Sdílená jízda
+2534|Poslat nejlepší čas přátelům
+2535|Ty určíš, kdo ho smí vidět
+2536|Zapůjčené auto se načítá…
+2537|Načítá se auto a duch…
+2538|Žebříček
+2539|Týden
+2540|Celkem
+2541|Přátelé
+2542|Časovka
+2543|Showroom
+2544|Moje
+2545|Tento týden
+2546|Tento týden zatím nikdo nedostal žádný lajk.
+2547|Zatím žádná vystavená vozidla.
+2548|Seznam showroomů teď není dostupný (offline?)
+2549|Klasika · body
+2550|Protisměr · body
+2551|Zatím žádní přátelé s rekordem. Přátele přidáš přes menu.
+2552|Celkem · čas
+2553|Přátelé · čas
+2554|Na této trati zatím nikdo nemá zapsaný čas.
+2555|Ukázat moji pozici
+2556|Hledat řidiče: #12345678 nebo jméno
+2557|Hledat řidiče
+2558|Hledat
+2559|Hledá se…
+2560|K hledání profilů jiných řidičů potřebuješ připojení k internetu.
+2561|Tvoje pořadí: {rank}
+2562|až za {count}.
+2563|Tento týden zatím žádná započítaná jízda
+2564|Zatím žádná započítaná jízda
+2565|Zvol si v profilu řidiče přezdívku a uvidíš tady své přátele a časovky.
+2566|Zvolit přezdívku a zapojit se
+2567|Zatím žádná jízda
+2568|Podle dřívějších pravidel · do {date}
+2569|Tento týden ještě nikdo nejel – buď první!
+2570|Zatím žádné záznamy – buď první!
+2571|Tento seznam na serveru zatím není nastavený.
+2572|Seznam teď není dostupný (offline?)
+2573|Žebříček teď není dostupný (offline?)
+2574|za volantem: {car}
+2575|Profil teď není dostupný.
+2576|Můj showroom
+2577|Vybrat a prohlédnout auto
+2578|Profil řidiče
+2579|od: {date}
+2580|ode dneška
+2581|Rámeček SPZ
+2582|Bez rámečku
+2583|{count} z {total}
+2584|1v1 a porovnání
+2585|Zkopírovat ID řidiče #{id}
+2586|ID řidiče zkopírováno
+2587|ID řidiče: {id}
+2588|Osobní rekordy
+2589|Titul
+2590|– až tři
+2591|Banner a rámeček
+2592|Klepni na banner nebo rámeček.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|Vybráno: {name} – vidět i v žebříčku, v seznamu přátel a v 1v1.
+2596|Události
+2597|Statistiky jízd
+2598|– jízdy, kilometry a rekordy vidí ostatní řidiči
+2599|– tvůj profil není veřejný
+2600|Těsná předjetí
+2601|Herní doba
+2602|Vlastněná vozidla
+2603|Vybráno
+2604|– jen pro tebe
+2605|Celkem vyděláno
+2606|Celkem utraceno
+2607|Vybrat režim

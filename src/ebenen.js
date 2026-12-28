@@ -2,6 +2,7 @@
 // Die oberste Ebene bekommt den Fokus, alles darunter ist inaktiv (inert), Tab läuft im Kreis,
 // Escape und „Zurück“ (Browser, Android) schließen genau eine Ebene. In der Fahrt führt „Zurück“ in die Pause.
 // Ebenen anderer Module werden nur beobachtet (TAFEL), nicht umgebaut.
+import { t, beiWechsel } from './i18n.js?v=20261228050039';
 
 const sichtbar = (e) => !!e && e.getClientRects().length > 0;
 /** auch nicht durchsichtig oder ausgeblendet: nur solche Elemente dürfen den Fokus zurückbekommen */
@@ -15,23 +16,25 @@ const tippe = (...wahl) => (el) => {
 // sel: Element · an: Klasse, die „offen“ bedeutet · zu: schließen · selbst: führt Fokus, Tab und Escape schon selbst
 // seite: Menüleiste bleibt bedienbar · fest: lässt sich nicht wegdrücken · raus: „Zurück“ verlässt das Spiel
 const TAFEL = [
-  { sel: '.rv-modal', name: 'Rivale', zu: tippe('[data-a="x"]', '[data-a="ok"]') },
-  { sel: '.tt-modal', an: 'show', name: 'Einführung', zu: tippe('[data-a="no"]', '[data-a="close"]', '[data-a="ok"]', '[data-a="skip"]') },
-  { sel: '#ttour', name: 'Menü-Tour', zu: tippe('.tt-bend') },
-  { sel: '#rivals', name: 'Rivalen', zu: tippe('.rv-x') },
-  { sel: '#gate', name: 'Installation', raus: true },
-  { sel: '#passreveal', an: 'on', name: 'Belohnung', zu: tippe('[data-r="weiter"]') },
-  { sel: '#delivery', name: 'Lieferung', zu: tippe('.dl-next', '[data-close-d]', '.dl-skip') },
-  { sel: '#onboard', name: 'Fahrerprofil einrichten', fest: true },
-  { sel: '#duel', name: '1v1 gegen Freunde', zu: tippe('[data-back]', '.dclose', '[data-x]') },
-  { sel: '.hoc', name: 'Rundenergebnis', selbst: true },
-  { sel: '#hounlock', an: 'show', name: 'Freischaltung', zu: tippe('[data-skip]', '[data-next]') },
-  { sel: '#dailypop', name: 'Tagesbelohnung', selbst: true, zu: tippe('[data-later]') },
-  { sel: '#ttres', an: 'show', name: 'Zeitrennen', zu: tippe('[data-done]') },
-  { sel: '#adminpin', an: 'show', name: 'Leitstelle', zu: tippe('[data-n="x"]') },
-  { sel: '#pause', an: 'show', name: 'Pause', zu: tippe('#presume') },
-  { sel: '#modal', an: 'show', name: 'Hinweis' },
-  { sel: '#screen', an: 'open', name: 'Menü', seite: true },
+  { sel: '#sprachmenue', get name() { return t('language.title'); }, zu: (el) => { const b = el.querySelector('[data-ab]') || el.querySelector('[data-zu]'); b.click(); return true; } },
+  { sel: '#sprachhinweis', get name() { return t('language.setting'); }, zu: tippe('[data-weiter]') },
+  { sel: '.rv-modal', get name() { return t('system.layer.rival'); }, zu: tippe('[data-a="x"]', '[data-a="ok"]') },
+  { sel: '.tt-modal', an: 'show', get name() { return t('system.layer.intro'); }, zu: tippe('[data-a="no"]', '[data-a="close"]', '[data-a="ok"]', '[data-a="skip"]') },
+  { sel: '#ttour', get name() { return t('system.layer.menuTour'); }, zu: tippe('.tt-bend') },
+  { sel: '#rivals', get name() { return t('rivals.page.title'); }, zu: tippe('.rv-x') },
+  { sel: '#gate', get name() { return t('system.layer.install'); }, raus: true },
+  { sel: '#passreveal', an: 'on', get name() { return t('system.layer.reward'); }, zu: tippe('[data-r="weiter"]') },
+  { sel: '#delivery', get name() { return t('system.layer.delivery'); }, zu: tippe('.dl-next', '[data-close-d]', '.dl-skip') },
+  { sel: '#onboard', get name() { return t('system.layer.driverProfile'); }, fest: true },
+  { sel: '#duel', get name() { return t('duel.title'); }, zu: tippe('[data-back]', '.dclose', '[data-x]') },
+  { sel: '.hoc', get name() { return t('crash.aria.result'); }, selbst: true },
+  { sel: '#hounlock', an: 'show', get name() { return t('system.layer.unlock'); }, zu: tippe('[data-skip]', '[data-next]') },
+  { sel: '#dailypop', get name() { return t('tasks.daily.title'); }, selbst: true, zu: tippe('[data-later]') },
+  { sel: '#ttres', an: 'show', get name() { return t('mode.timetrial.name'); }, zu: tippe('[data-done]') },
+  { sel: '#adminpin', an: 'show', get name() { return t('system.layer.controlRoom'); }, zu: tippe('[data-n="x"]') },
+  { sel: '#pause', an: 'show', get name() { return t('pause.title'); }, zu: tippe('#presume') },
+  { sel: '#modal', an: 'show', get name() { return t('common.notice'); } },
+  { sel: '#screen', an: 'open', get name() { return t('system.layer.menu'); }, seite: true },
 ];
 const ALLE = TAFEL.map((t) => t.sel).join(',');
 const FOKUS = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -85,6 +88,8 @@ export function createEbenen({ stage, schliessen = {}, fahrt, wechsel }) {
       k.setAttribute('aria-label', (h && h.textContent.trim()) || o.t.name); k.dataset.ename = '1';
     }
   }
+  // Sprachwechsel: selbst gesetzte Namen offener Ebenen neu setzen (Fokus und Reihenfolge bleiben)
+  beiWechsel(() => queueMicrotask(() => { for (const o of liste()) { const k = kasten(o); if (k && k.dataset.ename) benennen(o); } }));      // erst, wenn alle Überschriften umgestellt sind
   function fokus(o) {
     const k = kasten(o), a = document.activeElement;
     if (o.el.contains(a) && a !== o.el) return;

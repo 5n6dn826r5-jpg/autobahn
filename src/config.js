@@ -1,5 +1,6 @@
 // Alle Spielwerte an einer Stelle, damit sie nach Testrunden leicht angepasst werden können.
 // Einheiten: Meter, Sekunden, km/h (wo angegeben).
+import { t } from './i18n.js?v=20261228050039';
 
 export const ROAD = {
   laneWidth: 3.75,          // deutsche Autobahn: 3,75 m pro Spur
@@ -267,15 +268,15 @@ export const EVENTS = {
   gap: [35, 70],             // Sekunden Pause nach einem Event
   tunnelGap: [80, 150],      // Tunnel darf zusätzlich laufen, eigener Abstand
   list: {
-    stau:      { name: 'Stauende',          unlockKm: 0 },
-    baustelle: { name: 'Baustelle',         unlockKm: 0 },
-    ladung:    { name: 'Verlorene Ladung',  unlockKm: 25 },
-    tunnel:    { name: 'Tunnel',            unlockKm: 25 },
-    rtw:       { name: 'Rettungsgasse',     unlockKm: 75 },
-    schwer:    { name: 'Schwertransport',   unlockKm: 150 },
-    unwetter:  { name: 'Unwetter',          unlockKm: 300 },
-    konvoi:    { name: 'Sportwagen-Konvoi', unlockKm: 500 },
-    schlaf:    { name: 'Sekundenschlaf',    unlockKm: 800 },
+    stau:      { get name() { return t('event.name.jam'); },       unlockKm: 0 },
+    baustelle: { get name() { return t('event.name.roadworks'); }, unlockKm: 0 },
+    ladung:    { get name() { return t('event.name.cargo'); },     unlockKm: 25 },
+    tunnel:    { get name() { return t('event.name.tunnel'); },    unlockKm: 25 },
+    rtw:       { get name() { return t('event.name.ambulance'); }, unlockKm: 75 },
+    schwer:    { get name() { return t('event.name.heavy'); },     unlockKm: 150 },
+    unwetter:  { get name() { return t('event.name.storm'); },     unlockKm: 300 },
+    konvoi:    { get name() { return t('event.name.convoy'); },    unlockKm: 500 },
+    schlaf:    { get name() { return t('event.name.sleep'); },     unlockKm: 800 },
   },
 };
 
@@ -307,10 +308,10 @@ export const STRECKENBONI = {
   pickupTol: 0.35,                                                // Toleranz zur Fahrzeugbreite (m)
   sightS: 2.0, planMinM: 90,                                      // mindestens 2 s freie Sicht (inkl. Nitro)
   items: {
-    herz: { tile: 5, weight: 10, minAtM: 1500, shieldS: 2.5, color: '#ff4356', label: 'Extraleben gesammelt' },
-    superboost: { tile: 1, weight: 50, durationS: 4, factor: 1.5, color: '#509fff', label: 'Superboost' },
-    xp: { tile: 2, weight: 30, durationS: 15, multiplier: 2, color: '#bc8aff', label: 'Doppelte XP' },
-    diamant: { tile: 4, weight: 10, perUtcDay: 3, color: '#53e1ff', label: '+1 Diamant' },
+    herz: { tile: 5, weight: 10, minAtM: 1500, shieldS: 2.5, color: '#ff4356', get label() { return t('run.bonus.heart'); } },
+    superboost: { tile: 1, weight: 50, durationS: 4, factor: 1.5, color: '#509fff', get label() { return t('run.bonus.superboost'); } },
+    xp: { tile: 2, weight: 30, durationS: 15, multiplier: 2, color: '#bc8aff', get label() { return t('run.bonus.doubleXp'); } },
+    diamant: { tile: 4, weight: 10, perUtcDay: 3, color: '#53e1ff', get label() { return t('run.bonus.diamond'); } },
   },
   diamonds: true,                                                 // Schalter: Streckendiamanten (Server: supabase-streckenboni.sql)
 };

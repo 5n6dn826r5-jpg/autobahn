@@ -1,0 +1,356 @@
+0|E-Mail-Adresse oder Passwort falsch.
+910|Reifenqualm Weiss-Silber
+911|Reifenqualm Lila
+912|Reifenqualm Rot
+1039|Farbiger Reifenqualm bei Doppel- und Slalom-Manövern und bei Kontrollverlust. Tuning → Optik → Extras → Qualm.
+1442|{sec, plural, one {{n} Sekunde} other {{n} Sekunden}}
+1453|Geist: deine Bestzeit
+1612|<b>Dir fehlen {count, plural, other {#{open} Diamanten{close}}}.</b>
+1799|Deine Bestzeit ist im Ziel
+2025|Rechts ist der Pannenstreifen – fahr kurz drauf und wieder runter. Bleibst du länger als 3 Sekunden, kommt die Polizei. Leitplanke berühren = Crash.
+2054|Kurze, schnelle Züge hin und her – alles innert {sec, plural, one {# Sekunde} other {# Sekunden}}.
+2078|Gleich zieht jemand ohne Rücksicht in deine Spur. Weich aus und fahr an ihm vorbei.
+2089|Tipp unten rechts auf Nitro: {sec, plural, one {# Sekunde} other {# Sekunden}} mehr Tempo und doppelte Punkte. Hier bekommst du 2 Kanister gratis – Nachschub gibt’s im Shop und bei der Tagesbelohnung.
+2214|{count, plural, one {Für # Münze ändern} other {Für # Münzen ändern}}
+2272|ohne E-Mail-Adresse
+2291|E-Mail-Adresse
+2309|E-Mail-Adresse bestätigt – du bist angemeldet.
+2347|{item} {detail}
+2348|Premium gibt es aktuell per Geschenkcode.
+2349|Platz {place}: {name}, {value}
+2350|Abzeichen im Profil
+2351|Noch kein Abzeichen. Erfolge schaltest du beim Fahren frei.
+2352|Titel gibt es im Battle Pass, für besiegte Rivalen, ab Meisterschaftsstufe 5 und auf Erfolgsstufe V.
+2353|Ohne Titel
+2354|Ausgewähltes Fahrzeug
+2355|Meisterschaft Stufe {level}
+2356|Distanz
+2357|Serie
+2358|Nach früheren Regeln
+2359|Die Wertung wurde überarbeitet. Diese Rekorde bleiben dir erhalten, neue Fahrten zählen getrennt.
+2360|bis {date}
+2361|vom {date}
+2362|Zeitrennen {track}
+2363|Nummernschild
+2364|Nächste Änderung des Nummernschilds: <b>{price}</b>. Ausprobieren, Zufall und ein anderes Schildformat sind gratis.
+2365|Jedes Nummernschild gibt es nur einmal: vergebene sind gesperrt.
+2366|Garage
+2367|Demnächst verfügbar
+2368|Fahrzeuge filtern
+2369|{tab}, {count, plural, one {# Fahrzeug} other {# Fahrzeuge}}
+2370|Voriges Auto
+2371|Nächstes Auto
+2372|Dieses Auto tunen
+2373|Als Wunschauto markieren
+2374|Wunschauto
+2375|noch {km} km
+2376|noch {price}
+2377|Als Favorit markieren
+2378|Favorit entfernen
+2379|Ansicht
+2380|Zurück zur Übersicht
+2381|Gekauft und ausgewählt.
+2382|Im Besitz ansehen
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Meisterschaft · Stufe {level}
+2386|Höchste Stufe
+2387|Nächste Belohnung: <em>{reward}</em>
+2388|{n} s auf 100
+2389|Sonderaufgabe: {task}
+2390|{progress} · Aufgabe erfüllt
+2391|{progress} · Aufgabe erfüllt – gespeichert
+2392|{progress} · danach gratis
+2393|Nur im Battle Pass · Stufe {level} (Premium)
+2394|Nur im Battle Pass · Stufe {level} (Gratis)
+2395|Nicht im Shop kaufbar – im Pass freispielen.
+2396|Ab {km} km · {price}
+2397|Sofort · {price}
+2398|Gefahren: {done} / {goal} km · noch {left} km
+2399|Gefahren: {done} / {goal} km · Strecke erreicht
+2400|Noch {price} bis zum Preis
+2401|Fahren
+2402|Kaufen · {price}
+2403|Battle Pass · Stufe {level}
+2404|Gesperrt · noch {km} km
+2405|Gesperrt · noch {price}
+2406|Probefahrt · Video
+2407|{count, plural, one {eine Fahrt · noch #× heute} other {eine Fahrt · noch #× heute}}
+2408|Für heute aufgebraucht
+2409|Video läuft …
+2410|Kauf bestätigen
+2411|Tuning
+2412|Optik
+2413|nicht gewählt
+2414|Eingebaut
+2415|Gekauft
+2416|Serienzustand: Mehr Beschleunigung und Höchstgeschwindigkeit gibt es ab Stufe I.
+2417|Serienzustand: Tieferlegung, weniger Wanken und mehr Ruhe beim Spurwechsel gibt es ab Stufe I.
+2418|Serienzustand: Direktere Lenkung, mehr Grip und schnellere Spurwechsel gibt es ab Stufe I.
+2419|Serienzustand: Längeren und stärkeren Schub gibt es ab Stufe I.
+2420|Höchste Stufe erreicht. Alle Stufen bleiben gekauft und lassen sich jederzeit wechseln.
+2421|Stufe {level} eingebaut
+2422|Serie eingebaut
+2423|Stufe {level} einbauen
+2424|Serie einbauen
+2425|Erst Stufe {level} kaufen
+2426|Stufe {level} kaufen · {price}
+2427|{area} Stufe {level}
+2428|Zurück zu Motor, Federung, Handling, Nitro
+2429|Boost
+2430|Sticker
+2431|Bodykit
+2432|Extras
+2433|Hupe
+2434|Qualm
+2435|Auspuff
+2436|Pass-Stufe {level}
+2437|Battle Pass
+2438|Vorschau
+2439|Ausgerüstet
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Auswählen
+2443|Auspuffsound
+2444|Originalklang
+2445|Sport
+2446|Tiefer unter Last
+2447|Race
+2448|Direkt und rau
+2449|ab Motor Stufe {level}
+2450|Anhören
+2451|Effekt
+2452|Flammen beim Zünden und Ende von Nitro · Fehlzündungen knallen am Ende und in Race beim Gaswegnehmen
+2453|Burnout beim Start
+2454|Farbiger Qualm bei Doppel-, Slalom-Manövern und Kontrollverlust
+2455|Antippen zum Probehören · beim Fahren mit dem Hupen-Knopf
+2456|Dein persönliches Nummernschild
+2457|Dein persönliches Nummernschild – gilt für alle deine Autos
+2458|Nummernschild ändern
+2459|Schnellauswahl
+2460|Oberfläche {part}
+2461|Teile werden geladen …
+2462|Die Teile sind gerade nicht erreichbar. Sie erscheinen, sobald du wieder online bist.
+2463|Für dieses Fahrzeug gibt es keine Bodykit-Teile.
+2464|Für dieses Modell nicht verfügbar: {parts}.
+2465|Ein Kauf schaltet alle Varianten und Oberflächen des Teils frei. Nur Optik: Fahrverhalten und Trefferfläche bleiben unverändert.
+2466|Zu wenig Münzen · {price}
+2467|Übernehmen · {price}
+2468|Showroom lädt …
+2469|Zurück zur Rangliste
+2470|Auto auswählen
+2471|Blockieren
+2472|Blockierung aufheben
+2473|Melden
+2474|Zum Betrachten anderer Fahrerprofile benötigst du eine Internetverbindung.
+2475|Kein öffentliches Fahrerprofil gefunden.
+2476|Dieses Fahrerprofil ist privat.
+2477|Dieser Showroom ist nicht öffentlich.
+2478|Du hast noch kein Fahrzeug ausgestellt. Such dir eins deiner Autos aus.
+2479|Dieser Spieler hat noch kein Fahrzeug ausgestellt.
+2480|Dieses Fahrzeug ist in deiner aktuellen Spielversion noch nicht verfügbar.
+2481|Das Fahrzeug konnte nicht geladen werden.
+2482|Platz {rank}
+2483|Likes für alle Fahrzeuge
+2484|Gefällt mir
+2485|Eigene Fahrzeuge kannst du nicht liken
+2486|Leg zuerst ein Fahrerprofil an, um Likes zu vergeben.
+2487|Dein Like konnte nicht gespeichert werden. Versuche es erneut.
+2488|Fahrzeugdaten
+2489|Leistung
+2490|→ {value}
+2491|Mit diesem Auto gefahren
+2492|Stufe {level}
+2493|Fahrerstatistik
+2494|Höchstgeschwindigkeit
+2495|Gefahrene Kilometer
+2496|Fahrzeuge
+2497|Meistgefahren
+2498|Abgeschlossene Missionen
+2499|Erhaltene Likes
+2500|Licht: Tag/Nacht mit Scheinwerfern
+2501|Motor starten
+2502|Hupe
+2503|Boost
+2504|Kamera zurücksetzen
+2505|Strecke wählen
+2506|Strecke
+2507|Erfolge
+2508|von {total} Erfolgen
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Stufe {stage}: {goal}
+2512|Alle Stufen erreicht · Titel freigeschaltet
+2513|Belohnung je Stufe: Abzeichen {stages} · Stufe V zusätzlich Titel «{title}»
+2514|{region} / {distance}
+2515|Startzeit
+2516|Vier Zwischentore geben je {bonus} s
+2517|Streckenverlauf: Tore bei 1 bis 4 km, Ziel bei 5 km
+2518|Startaufstellung
+2519|Einheitswagen · Serie
+2520|Deine Bestzeit
+2521|Ohne Nitro, Rettung und Extras
+2522|Strecke wechseln
+2523|Gegner
+2524|Gegner im Zeitrennen
+2525|Ohne Geist
+2526|Allein gegen die Uhr
+2527|Fährt als Geist mit
+2528|Geteilte Fahrten von Freunden werden geladen …
+2529|Gib dir im Fahrerprofil einen Namen, dann können Freunde dir Fahrten als Geist schicken.
+2530|Noch keine geteilte Fahrt eines Freundes auf dieser Strecke.
+2531|Geteilte Fahrten sind auf dem Server noch nicht eingerichtet.
+2532|Geteilte Fahrten gerade nicht erreichbar. Du kannst trotzdem fahren.
+2533|Geteilte Fahrt
+2534|Bestzeit an Freunde senden
+2535|Du wählst, wer sie sehen darf
+2536|Leihwagen lädt …
+2537|Leihwagen und Geist laden …
+2538|Rangliste
+2539|Woche
+2540|Gesamt
+2541|Freunde
+2542|Zeitrennen
+2543|Showroom
+2544|Meine
+2545|Diese Woche
+2546|Diese Woche hat noch niemand Likes bekommen.
+2547|Noch keine ausgestellten Fahrzeuge.
+2548|Showroom-Liste gerade nicht erreichbar (offline?)
+2549|Klassisch · Punkte
+2550|Geisterfahrer · Punkte
+2551|Noch keine Freunde mit Rekord. Füge Freunde über das Menü hinzu.
+2552|Gesamt · Zeit
+2553|Freunde · Zeit
+2554|Auf dieser Strecke hat noch niemand eine Zeit gemeldet.
+2555|Meine Position zeigen
+2556|Fahrer suchen: #12345678 oder Name
+2557|Fahrer suchen
+2558|Suchen
+2559|Sucht …
+2560|Zum Suchen anderer Fahrerprofile benötigst du eine Internetverbindung.
+2561|Dein Platz {rank}
+2562|hinter {count}
+2563|Diese Woche noch keine gewertete Runde
+2564|Noch keine gewertete Runde
+2565|Gib dir im Fahrerprofil einen Namen, dann siehst du hier deine Freunde und Zeitrennen.
+2566|Namen wählen, um mitzumachen
+2567|Noch keine Runde gefahren
+2568|Nach früheren Regeln · bis {date}
+2569|Diese Woche ist noch niemand gefahren – sei der Erste!
+2570|Noch keine Einträge – sei der Erste!
+2571|Diese Liste ist auf dem Server noch nicht eingerichtet.
+2572|Liste gerade nicht erreichbar (offline?)
+2573|Rangliste gerade nicht erreichbar (offline?)
+2574|fährt {car}
+2575|Profil gerade nicht erreichbar.
+2576|Mein Showroom
+2577|Auto auswählen und ansehen
+2578|Fahrerprofil
+2579|seit {date}
+2580|ab jetzt
+2581|Nummernschild-Rahmen
+2582|Ohne Rahmen
+2583|{count} von {total}
+2584|1v1 und Vergleich
+2585|Fahrer-ID #{id} kopieren
+2586|Fahrer-ID kopiert
+2587|Fahrer-ID: {id}
+2588|Persönliche Bestwerte
+2589|Titel
+2590|– bis zu drei
+2591|Banner & Rahmen
+2592|Tippe auf ein Banner oder einen Rahmen.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} ausgewählt – auch in Rangliste, Freundesliste und im 1v1 sichtbar.
+2596|Events
+2597|Fahrstatistiken
+2598|– Fahrten, Kilometer und Rekorde sehen andere Fahrer
+2599|– dein Profil ist nicht öffentlich
+2600|Knappe Überholmanöver
+2601|Spielzeit
+2602|Eigene Fahrzeuge
+2603|Ausgewählt
+2604|– nur für dich
+2605|Insgesamt verdient
+2606|Insgesamt ausgegeben
+2607|Modus wählen
+2608|Spielmodus
+2609|Höchstpunktzahl
+2610|Überhole, weiche aus und halte deine Serie.
+2611|Gegenverkehr
+2612|Finde die Lücke im Gegenverkehr.
+2613|{distance} · {gates, plural, one {# Tor} other {# Tore}}
+2614|Erreiche das Ziel vor Ablauf der Zeit.
+2615|Live · 3 Runden
+2616|Ihr fahrt gleichzeitig mit demselben Verkehr.
+2617|Rekord {points}
+2618|Bestzeit {time}
+2619|Nitro, Diamanten, Pakete
+2620|1v1, Vergleich, geteilte Fahrten
+2621|{count, plural, one {# Abzeichen und Titel} other {# Abzeichen und Titel}}
+2622|Banner, Rahmen, Nummernschild
+2623|Neuigkeiten und Geschenke
+2624|Grafik, Sound, Steuerung, Konto
+2625|Geschenkcode eingeben
+2626|Fahrerpost
+2627|{count, plural, one {# ungelesen} other {# ungelesen}}
+2628|Alles gelesen
+2629|Nachrichten
+2630|Geschenk
+2631|Geschenk angesehen
+2632|Schon gutgeschrieben am {date}
+2633|Gutgeschrieben am {date}
+2634|Angesehen am {date}
+2635|Ansehen
+2636|Wird geöffnet …
+2637|Freundschaftsanfrage
+2638|{name} möchte mit dir befreundet sein
+2639|Zur Freundesliste
+2640|{name} hat dir eine Fahrt geschickt
+2641|{track} · {time}
+2642|Dagegen fahren
+2643|Hinweis
+2644|Neuigkeit
+2645|Gib dir im Fahrerprofil einen Namen, dann siehst du hier Freundschaftsanfragen und geteilte Fahrten.
+2646|Freundesnachrichten sind auf dem Server noch nicht eingerichtet.
+2647|Freundesnachrichten gerade nicht erreichbar.
+2648|Grafik
+2649|Sound
+2650|Steuerung
+2651|Grafikdetails
+2652|Niedrig: weniger Deko, keine Schatten und Spiegelungen, geringere Auflösung
+2653|Automatisch
+2654|Hoch
+2655|Niedrig
+2656|Spiegelungen
+2657|Lack, Glas und nasse Fahrbahn
+2658|bei niedriger Grafik aus
+2659|Bewegung reduzieren
+2660|ohne Kamerafahrten, Lichtimpulse und Zählanimationen
+2661|folgt der Systemeinstellung
+2662|Stabilisierte Kamera
+2663|weniger Wackeln und Neigung
+2664|Bedienung während der Fahrt
+2665|Seite von Nitro und Hupe, Tacho gegenüber
+2666|Rechtshändig
+2667|Linkshändig
+2668|Hilfen
+2669|Fahrt-Tutorial wiederholen
+2670|Menü-Tour wiederholen
+2671|{count, plural, one {# blockiert} other {# blockiert}}
+2672|Privatsphäre
+2673|Öffentliches Profil
+2674|Showroom sichtbar
+2675|Nummernschild anzeigen
+2676|Fahrzeugstatistiken anzeigen
+2677|Dein Nummernschild wird nur übertragen, wenn «{option}» an ist. Sonst sehen andere ein neutrales Schild.
+2678|Speichern fehlgeschlagen
+2679|Dein Gerät hat keinen Platz mehr für den Spielstand. Was du ab jetzt verdienst, ist nach dem Schliessen weg. Gib Speicher frei.
+2680|Dein Gerät hat keinen Platz mehr für den Spielstand. Was du ab jetzt verdienst, ist nach dem Schliessen weg. Gib Speicher frei oder sichere deinen Stand mit einem Konto.
+2681|Strecke
+2682|{points} · {distance}
+2683|Kauf zurückgenommen
+2684|Dein bestätigtes Guthaben hat für diesen Kauf nicht gereicht. Der Artikel ist zurückgegeben, dein Guthaben stimmt wieder.
+2685|Der Preis hatte sich geändert, bevor der Kauf bestätigt war. Du hast die Münzen zurück. Bitte lade das Spiel neu, damit du die aktuellen Preise siehst.

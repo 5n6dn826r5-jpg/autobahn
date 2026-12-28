@@ -1,0 +1,260 @@
+2348|A Premium jelenleg ajándékkóddal érhető el.
+2349|{place}. hely: {name}, {value}
+2350|Jelvények a profilban
+2351|Még nincs jelvényed. A trófeákat vezetés közben oldod fel.
+2352|Címet a Battle Passban, legyőzött riválisokért, 5-ös mesterszinttől és a trófeák V. szintjén kapsz.
+2353|Cím nélkül
+2354|Kiválasztott jármű
+2355|{level}. mesterszint
+2356|Táv
+2357|Sorozat
+2358|Korábbi szabályok szerint
+2359|A pontozást átdolgoztuk. Ezek a rekordjaid megmaradnak, az új futamok külön számítanak.
+2360|eddig: {date}
+2361|ekkor: {date}
+2362|Időfutam: {track}
+2363|Rendszám
+2364|Következő rendszámcsere: <b>{price}</b>. A próbálgatás, a véletlen rendszám és a másik táblaforma ingyenes.
+2365|Minden rendszámból csak egy van: a foglaltak zárolva vannak.
+2366|Garázs
+2367|Hamarosan
+2368|Járművek szűrése
+2369|{tab}, {count, plural, one {# jármű} other {# jármű}}
+2370|Előző autó
+2371|Következő autó
+2372|Autó tuningolása
+2373|Megjelölés álomautóként
+2374|Álomautó
+2375|még {km} km
+2376|hiányzik {price}
+2377|Megjelölés kedvencként
+2378|Eltávolítás a kedvencek közül
+2379|Nézet
+2380|Vissza az áttekintéshez
+2381|Megvetted és kiválasztottad.
+2382|Saját autók megnézése
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mesterszint · {level}. szint
+2386|Legmagasabb szint
+2387|Következő jutalom: <em>{reward}</em>
+2388|{n} mp 100-ra
+2389|Különleges feladat: {task}
+2390|{progress} · Feladat teljesítve
+2391|{progress} · Feladat teljesítve – elmentve
+2392|{progress} · utána ingyenes
+2393|Csak a Battle Passban · {level}. szint (Premium)
+2394|Csak a Battle Passban · {level}. szint (ingyenes)
+2395|A boltban nem kapható – a Passban szerezheted meg.
+2396|{km} km-től · {price}
+2397|Azonnal · {price}
+2398|Megtéve: {done} / {goal} km · még {left} km
+2399|Megtéve: {done} / {goal} km · táv elérve
+2400|A vételárhoz hiányzik {price}
+2401|Vezetés
+2402|Vásárlás · {price}
+2403|Battle Pass · {level}. szint
+2404|Zárolva · még {km} km
+2405|Zárolva · hiányzik {price}
+2406|Próbaút · Videó
+2407|{count, plural, one {egy futam · ma még #×} other {egy futam · ma még #×}}
+2408|Mára elfogyott
+2409|Megy a videó…
+2410|Vásárlás megerősítése
+2411|Tuning
+2412|Külső
+2413|nincs kiválasztva
+2414|Beszerelve
+2415|Megvéve
+2416|Gyári állapot: nagyobb gyorsulás és végsebesség az I. fokozattól jár.
+2417|Gyári állapot: ültetés, kisebb dőlés és nyugodtabb sávváltás az I. fokozattól jár.
+2418|Gyári állapot: közvetlenebb kormányzás, jobb tapadás és gyorsabb sávváltás az I. fokozattól jár.
+2419|Gyári állapot: hosszabb és erősebb boost az I. fokozattól jár.
+2420|Elérted a legmagasabb fokozatot. Minden megvett fokozat megmarad, és bármikor válthatsz köztük.
+2421|{level}. fokozat beszerelve
+2422|Gyári beszerelve
+2423|{level}. fokozat beszerelése
+2424|Gyári beszerelése
+2425|Előbb: {level}. fokozat
+2426|{level}. fokozat · {price}
+2427|{area}, {level}. fokozat
+2428|Vissza: motor, futómű, irányítás, nitró
+2429|Boost
+2430|Matricák
+2431|Bodykit
+2432|Extrák
+2433|Duda
+2434|Füst
+2435|Kipufogó
+2436|Pass, {level}. szint
+2437|Battle Pass
+2438|Előnézet
+2439|Felszerelve
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Kiválasztás
+2443|Kipufogóhang
+2444|Eredeti hang
+2445|Sport
+2446|Gáznál mélyebb
+2447|Race
+2448|Közvetlen és nyers
+2449|{level}. motorfokozattól
+2450|Meghallgatás
+2451|Effekt
+2452|Lángok a nitró indulásakor és végén · A durrogás a végén szól, Race hangnál gázelvételkor is
+2453|Kipörgés rajtnál
+2454|Színes füst dupla sávváltásnál, szlalomnál és megcsúszáskor
+2455|Koppints a meghallgatáshoz · vezetés közben a dudagombbal szól
+2456|Saját rendszámod
+2457|Saját rendszámod – minden autódra érvényes
+2458|Rendszám módosítása
+2459|Gyorsválasztás
+2460|Felület: {part}
+2461|Alkatrészek betöltése…
+2462|Az alkatrészek most nem érhetők el. Megjelennek, amint újra online vagy.
+2463|Ehhez a járműhöz nincsenek bodykit-elemek.
+2464|Ehhez a modellhez nem érhető el: {parts}.
+2465|Egy vásárlás az elem összes változatát és felületét feloldja. Csak külső: a vezethetőség és az ütközési felület nem változik.
+2466|Kevés az érméd · {price}
+2467|Alkalmazás · {price}
+2468|Showroom betöltése…
+2469|Vissza a ranglistához
+2470|Autó kiválasztása
+2471|Letiltás
+2472|Letiltás feloldása
+2473|Jelentés
+2474|Más sofőrprofilok megtekintéséhez internetkapcsolat kell.
+2475|Nem található nyilvános sofőrprofil.
+2476|Ez a sofőrprofil privát.
+2477|Ez a showroom nem nyilvános.
+2478|Még nem állítottál ki járművet. Válassz egyet az autóid közül.
+2479|Ez a játékos még nem állított ki járművet.
+2480|Ez a jármű a játék jelenlegi verziójában még nem érhető el nálad.
+2481|A járművet nem sikerült betölteni.
+2482|{rank}. hely
+2483|Az összes jármű lájkjai
+2484|Tetszik
+2485|A saját járműveidet nem lájkolhatod
+2486|A lájkoláshoz előbb hozz létre egy sofőrprofilt.
+2487|A lájkodat nem sikerült menteni. Próbáld újra.
+2488|Járműadatok
+2489|Teljesítmény
+2490|→ {value}
+2491|Ezzel az autóval megtéve
+2492|{level}. fokozat
+2493|Sofőrstatisztika
+2494|Végsebesség
+2495|Megtett kilométerek
+2496|Járművek
+2497|Legtöbbet vezetett
+2498|Teljesített küldetések
+2499|Kapott lájkok
+2500|Fény: nappal/éjszaka fényszóróval
+2501|Motor indítása
+2502|Duda
+2503|Boost
+2504|Kamera visszaállítása
+2505|Pálya választása
+2506|Pálya
+2507|Trófeák
+2508|/ {total} trófea
+2509|{value} / {goal}
+2510|/ {goal}
+2511|{stage}. szint: {goal}
+2512|Minden szint elérve · Cím feloldva
+2513|Jutalom szintenként: jelvény {stages} · az V. szinten „{title}” cím is
+2514|{region} / {distance}
+2515|Kezdőidő
+2516|Négy köztes kapu, egyenként +{bonus} mp
+2517|Az útvonal: kapuk 1–4 km-nél, cél 5 km-nél
+2518|Rajtrács
+2519|Egyforma autó · Gyári
+2520|Legjobb időd
+2521|Nitró, folytatás és extrák nélkül
+2522|Másik pálya
+2523|Ellenfél
+2524|Ellenfél az időfutamban
+2525|Szellem nélkül
+2526|Egyedül az óra ellen
+2527|Szellemként veled tart
+2528|A barátok megosztott futamainak betöltése…
+2529|Adj meg egy nevet a sofőrprofilodban, és a barátaid szellemként küldhetnek neked futamokat.
+2530|Ezen a pályán még nincs barátod által megosztott futam.
+2531|A megosztott futamok még nincsenek beállítva a szerveren.
+2532|A megosztott futamok most nem érhetők el. Azért vezethetsz.
+2533|Megosztott futam
+2534|Legjobb idő küldése barátoknak
+2535|Te döntöd el, ki láthatja
+2536|Kölcsönautó betöltése…
+2537|Kölcsönautó, szellem betöltése…
+2538|Ranglista
+2539|Hét
+2540|Összes
+2541|Barátok
+2542|Időfutam
+2543|Showroom
+2544|Saját
+2545|Ez a hét
+2546|Ezen a héten még senki sem kapott lájkot.
+2547|Még nincsenek kiállított járművek.
+2548|A showroomlista most nem érhető el (offline?)
+2549|Klasszikus · Pont
+2550|Szembeforgalom · Pont
+2551|Még nincs rekorddal rendelkező barátod. Barátokat a menüben adhatsz hozzá.
+2552|Összes · Idő
+2553|Barátok · Idő
+2554|Ezen a pályán még senki sem küldött be időt.
+2555|Saját helyezésem
+2556|Keresés: #12345678 vagy név
+2557|Sofőr keresése
+2558|Keresés
+2559|Keresés…
+2560|Más sofőrprofilok kereséséhez internetkapcsolat kell.
+2561|Helyezésed: {rank}
+2562|{count}. után
+2563|A héten még nincs értékelt futamod
+2564|Még nincs értékelt futamod
+2565|Adj meg egy nevet a sofőrprofilodban, és itt látod majd a barátaidat és az időfutamokat.
+2566|Válassz nevet a részvételhez
+2567|Még nincs futamod
+2568|Korábbi szabályok szerint · eddig: {date}
+2569|Ezen a héten még senki sem vezetett – légy te az első!
+2570|Még nincs bejegyzés – légy te az első!
+2571|Ez a lista még nincs beállítva a szerveren.
+2572|A lista most nem érhető el (offline?)
+2573|A ranglista most nem érhető el (offline?)
+2574|autója: {car}
+2575|A profil most nem érhető el.
+2576|Showroomom
+2577|Autó kiválasztása és megtekintése
+2578|Sofőrprofil
+2579|kezdete: {date}
+2580|mostantól
+2581|Rendszámkeret
+2582|Keret nélkül
+2583|{count} / {total}
+2584|1v1 és összehasonlítás
+2585|Azonosító másolása: #{id}
+2586|Sofőrazonosító másolva
+2587|Sofőrazonosító: {id}
+2588|Egyéni csúcsok
+2589|Cím
+2590|– legfeljebb három
+2591|Banner és keret
+2592|Koppints egy bannerre vagy egy keretre.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} kiválasztva – a ranglistán, a barátlistán és 1v1-ben is látszik.
+2596|Események
+2597|Vezetési statisztika
+2598|– a futamokat, kilométereket és rekordokat más sofőrök is látják
+2599|– a profilod nem nyilvános
+2600|Szoros előzések
+2601|Játékidő
+2602|Saját járművek
+2603|Kiválasztva
+2604|– csak te látod
+2605|Összes bevétel
+2606|Összes kiadás
+2607|Mód választása

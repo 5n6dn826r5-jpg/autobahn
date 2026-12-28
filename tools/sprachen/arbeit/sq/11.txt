@@ -1,0 +1,178 @@
+2508|nga {total} arritje
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Niveli {stage}: {goal}
+2512|Të gjitha nivelet u arritën · Titulli u zhbllokua
+2513|Shpërblimi për nivel: distinktivi {stages} · në nivelin V edhe titulli “{title}”
+2514|{region} / {distance}
+2515|Koha në start
+2516|Katër portat e ndërmjetme japin nga {bonus} s
+2517|Pamja e rrugës: porta në 1 deri në 4 km, finishi në 5 km
+2518|Rreshtimi në start
+2519|E njëjta për të gjithë · origjinale
+2520|Koha jote më e mirë
+2521|Pa nitro, shpëtim dhe ekstra
+2522|Ndrysho rrugën
+2523|Kundërshtari
+2524|Kundërshtari në garën me kohën
+2525|Pa fantazmë
+2526|Vetëm ti kundër orës
+2527|Vjen me ty si fantazmë
+2528|Po ngarkohen xhirot e ndara nga miqtë…
+2529|Vendos një emër në profilin e shoferit, që miqtë të mund të të dërgojnë xhiro si fantazma.
+2530|Ende asnjë xhiro e ndarë nga miqtë në këtë rrugë.
+2531|Xhirot e ndara ende nuk janë konfiguruar në server.
+2532|Xhirot e ndara nuk janë të arritshme tani. Megjithatë mund të ngasësh.
+2533|Xhiro e ndarë
+2534|Dërgoju miqve kohën më të mirë
+2535|Ti zgjedh kush mund ta shohë
+2536|Makina po ngarkohet…
+2537|Po ngarkohen makina e fantazma…
+2538|Renditja
+2539|Java
+2540|Gjithsej
+2541|Miqtë
+2542|Garë kohe
+2543|Showroom
+2544|Të miat
+2545|Këtë javë
+2546|Këtë javë ende askush nuk ka marrë like.
+2547|Ende nuk ka automjete të ekspozuara.
+2548|Lista e showroom-it nuk është e arritshme tani (offline?)
+2549|Klasik · Pikë
+2550|Kundër trafikut · Pikë
+2551|Ende asnjë mik me rekord. Shto miq përmes menysë.
+2552|Të gjithë · Koha
+2553|Miqtë · Koha
+2554|Në këtë rrugë ende askush nuk ka regjistruar një kohë.
+2555|Shfaq pozicionin tim
+2556|Kërko shofer: #12345678 ose emër
+2557|Kërko shofer
+2558|Kërko
+2559|Po kërkohet…
+2560|Për të kërkuar profile të shoferëve të tjerë të duhet lidhje interneti.
+2561|Vendi yt: {rank}
+2562|pas {count}
+2563|Këtë javë ende asnjë xhiro e llogaritur
+2564|Ende asnjë xhiro e llogaritur
+2565|Vendos një emër në profilin e shoferit dhe këtu do t’i shohësh miqtë dhe garat me kohën.
+2566|Zgjidh një emër për të marrë pjesë
+2567|Ende asnjë xhiro
+2568|Sipas rregullave të vjetra · deri më {date}
+2569|Këtë javë ende askush nuk ka ngarë – fillo ti!
+2570|Ende asnjë rezultat – fillo ti!
+2571|Kjo listë ende nuk është konfiguruar në server.
+2572|Lista nuk është e arritshme tani (offline?)
+2573|Renditja nuk është e arritshme tani (offline?)
+2574|nget {car}
+2575|Profili nuk është i arritshëm tani.
+2576|Showroom-i im
+2577|Zgjidh dhe shiko makinën
+2578|Profili i shoferit
+2579|që nga {date}
+2580|nga tani
+2581|Korniza e targës
+2582|Pa kornizë
+2583|{count} nga {total}
+2584|1v1 dhe krahasim
+2585|Kopjo ID-në e shoferit #{id}
+2586|ID-ja e shoferit u kopjua
+2587|ID-ja e shoferit: {id}
+2588|Rekordet personale
+2589|Titulli
+2590|– deri në tre
+2591|Baneri & korniza
+2592|Prek një baner ose një kornizë.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name}: u zgjodh – duket edhe në renditje, te lista e miqve dhe në 1v1.
+2596|Eventet
+2597|Statistikat e ngasjes
+2598|– xhirot, kilometrat dhe rekordet i shohin edhe shoferët e tjerë
+2599|– profili yt nuk është publik
+2600|Kalime të ngushta
+2601|Koha e lojës
+2602|Automjete të miat
+2603|I zgjedhur
+2604|– vetëm për ty
+2605|Fituar gjithsej
+2606|Shpenzuar gjithsej
+2607|Zgjidh modalitetin
+2608|Modaliteti i lojës
+2609|Sa më shumë pikë
+2610|Parakalo, shmangu dhe mbaje serinë.
+2611|Trafik përballë
+2612|Gjej hapësirën në trafikun përballë.
+2613|{distance} · {gates, plural, one {# portë} other {# porta}}
+2614|Arri finishin para se të mbarojë koha.
+2615|Live · 3 raunde
+2616|Ngisni njëkohësisht në të njëjtin trafik.
+2617|Rekord {points}
+2618|Koha më e mirë {time}
+2619|Nitro, diamante, paketa
+2620|1v1, krahasim, xhiro të ndara
+2621|{count, plural, one {# distinktiv dhe tituj} other {# distinktivë dhe tituj}}
+2622|Baner, kornizë, targë
+2623|Lajme dhe dhurata
+2624|Grafika, zëri, komandat, llogaria
+2625|Shkruaj kodin dhuratë
+2626|Posta e shoferit
+2627|{count, plural, one {# i palexuar} other {# të palexuara}}
+2628|Gjithçka e lexuar
+2629|Mesazhet
+2630|Dhuratë
+2631|Dhurata u pa
+2632|U shtua tashmë më {date}
+2633|U shtua më {date}
+2634|U pa më {date}
+2635|Shiko
+2636|Po hapet…
+2637|Kërkesë miqësie
+2638|{name} do të lidhë miqësi me ty
+2639|Te lista e miqve
+2640|{name} të dërgoi një xhiro
+2641|{track} · {time}
+2642|Ngit kundër saj
+2643|Njoftim
+2644|Lajm
+2645|Vendos një emër në profilin e shoferit dhe këtu do të shohësh kërkesat e miqësisë dhe xhirot e ndara.
+2646|Mesazhet e miqve ende nuk janë konfiguruar në server.
+2647|Mesazhet e miqve nuk janë të arritshme tani.
+2648|Grafika
+2649|Zëri
+2650|Komandat
+2651|Cilësia e grafikës
+2652|E ulët: më pak dekor, pa hije dhe reflektime, rezolucion më i ulët
+2653|Automatike
+2654|E lartë
+2655|E ulët
+2656|Reflektime
+2657|Boja, xhami dhe rruga e lagur
+2658|fikur kur grafika është e ulët
+2659|Zvogëlo lëvizjen
+2660|pa lëvizje kamere, pulsime drite dhe animacione numërimi
+2661|ndjek cilësimin e sistemit
+2662|Kamerë e stabilizuar
+2663|më pak dridhje dhe anim
+2664|Komandat gjatë ngasjes
+2665|Ana e nitros dhe borisë, shpejtësimatësi në anën tjetër
+2666|Dora e djathtë
+2667|Dora e majtë
+2668|Ndihmë
+2669|Përsërit tutorialin e ngasjes
+2670|Përsërit turin e menysë
+2671|{count, plural, one {# i bllokuar} other {# të bllokuar}}
+2672|Privatësia
+2673|Profil publik
+2674|Showroom i dukshëm
+2675|Shfaq targën
+2676|Shfaq statistikat e automjeteve
+2677|Targa jote transmetohet vetëm nëse “{option}” është aktiv. Përndryshe të tjerët shohin një targë neutrale.
+2678|Ruajtja dështoi
+2679|Pajisja jote nuk ka më vend për progresin e lojës. Çfarë fiton nga tani humbet pasi ta mbyllësh lojën. Liro hapësirë.
+2680|Pajisja jote nuk ka më vend për progresin e lojës. Çfarë fiton nga tani humbet pasi ta mbyllësh lojën. Liro hapësirë ose ruaje progresin me një llogari.
+2681|Distanca
+2682|{points} · {distance}
+2683|Blerja u kthye mbrapsht
+2684|Gjendja jote e konfirmuar nuk mjaftoi për këtë blerje. Artikulli u kthye dhe gjendja jote është përsëri e saktë.
+2685|Çmimi kishte ndryshuar para se të konfirmohej blerja. Monedhat t’u kthyen. Ringarko lojën për të parë çmimet aktuale.

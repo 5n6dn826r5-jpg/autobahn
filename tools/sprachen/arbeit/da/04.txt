@@ -1,0 +1,260 @@
+781|Brug kun ét mellemrum ad gangen.
+782|Tilladt er bogstaver, tal, mellemrum, _ . og -.
+783|Mindst 3 tegn.
+784|Højst 16 tegn.
+785|Navnet skal have mindst ét bogstav eller tal.
+786|Dette navn er ikke tilladt. Vælg et andet.
+787|Dette navn er reserveret til spillet.
+788|Gemmer …
+789|Prisen er ændret. Tjek det nye beløb.
+790|Du skal bruge {count, plural, one {# mønt} other {# mønter}} for at ændre nummerpladen.
+791|Der er nye priser. Genindlæs spillet.
+792|Der er ikke trukket noget.
+793|Kunne ikke gemme – der er ikke trukket noget.
+794|Hent Highway Overdose
+795|Føj spillet til din hjemmeskærm – så starter det som en rigtig app, i fuld skærm, med lyd og også uden internet.
+796|Version {date} {time}
+797|Kopiér link
+798|Link kopieret ✓
+799|Spil her i browseren alligevel
+800|Highway Overdose er lavet til mobilen. Åbn dette link på din iPhone eller Android-telefon, og føj spillet til hjemmeskærmen.
+801|Sådan!
+802|Highway Overdose er nu på din startskærm. Åbn det der for at spille.
+803|Tryk nederst på <b>•••</b> eller på <b>Del</b>-symbolet
+804|Vælg <b>Del</b> og derefter <b>Føj til hjemmeskærm</b> (rul evt. ned)
+805|Tryk på <b>Tilføj</b> øverst til højre
+806|Start <b>Highway Overdose</b> fra hjemmeskærmen
+807|<b>Har du åbnet linket i WhatsApp, Instagram eller lignende?</b> Så virker det ikke der. Kopiér linket, og åbn det i <b>Safari</b>.
+808|Installer app
+809|Tryk på <b>⋮</b> øverst til højre i Chrome
+810|Vælg <b>Installer app</b> eller <b>Føj til startskærm</b>
+811|Bekræft med <b>Installer</b>
+812|Start <b>Highway Overdose</b> fra startskærmen
+813|Du er i en app som Instagram eller WhatsApp. Åbn først linket i <b>Chrome</b>.
+814|Battle Pass
+815|Belønninger
+816|Missioner
+817|Boosts
+818|Titler
+819|{d} d {h} t
+820|{h} t {m} min
+821|{m} min
+822|Sæson {n}
+823|{time} tilbage
+824|Premium
+825|Gratis
+826|Trin {n}
+827|TRIN
+828|Vis trin {n}
+829|Vælg trin
+830|Trin
+831|Højeste trin
+832|Forrige trin
+833|Næste trin
+834|<b>{xp} XP</b> til {reward}
+835|Nå trin {n} for at låse op.
+836|Ny belønning klar
+837|Spring trin over
+838|Spring over
+839|Fremskridt
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|{xp} XP mangler
+843|XP
+844|Se hovedpræmien {prize}
+845|Hovedpræmie · Trin {n}
+846|Hent
+847|Allerede hentet
+848|{count, plural, one {# belønning klar} other {# belønninger klar}}
+849|Gå dertil
+850|belønninger klar til at hente
+851|hentet
+852|hent
+853|kan hentes
+854|kræver Premium
+855|låst
+856|Trin {n}, {track}, {reward}, {state}
+857|Trin {n} · {track}
+858|Trin {n} · {track} · kan hentes nu
+859|Fra trin {n}
+860|Premium · fra trin {n}
+861|Bonuskiste
+862|Se bonuskiste
+863|Pr. {xp} XP <b>{coins, plural, one {+# mønt} other {+# mønter}}</b>
+864|Pr. {xp} XP <b>{coins, plural, one {+# mønt} other {+# mønter}}</b> · <b>{count, plural, one {# kiste} other {# kister}} klar</b>
+865|{count, plural, one {Hent bonuskiste} other {Hent bonuskister ×#}}
+866|{count, plural, one {Hent bonuskiste} other {Hent bonuskister ×#}} · +{coins}
+867|Du har nået trin {n}. For hver {xp} XP mere får du en bonuskiste.
+868|Fra trin {n} får du en bonuskiste for hver {xp} XP mere.
+869|Til missionerne
+870|{count, plural, one {+# mønt} other {+# mønter}}
+871|{a} + {b}
+872|+ {extra}
+873|Titel
+874|Banner
+875|Ramme
+876|Horn
+877|Lak
+878|Sæsonlak
+879|Nummerplade
+880|Undervognslys
+881|Startanimation
+882|Ekstra
+883|Titlen ”{name}”
+884|Hornet ”{name}”
+885|Lakken ”{name}”
+886|Sæsonlakken ”{name}”
+887|Nummerpladen ”{name}”
+888|Undervognslyset ”{name}”
+889|Startanimationen ”{name}”
+890|Retro-dobbelthorn
+891|Fabrikssirene
+892|Italiensk fanfare
+893|Skibshorn
+894|Polarhvid perleeffekt
+895|Karbonsort
+896|Industrirust
+897|Kamæleon
+898|Krom Racing Red
+899|Neonglød
+900|Kromsølv
+901|Midnight Run
+902|Sort retro
+903|Kromramme
+904|Sæsonramme
+905|Pulserende
+906|Farveskift
+907|Gløder
+908|Politiblink
+909|Natblå
+910|Hvid-sølv dækrøg
+911|Lilla dækrøg
+912|Rød dækrøg
+913|Udstødningsflammer
+914|Knald i udstødningen
+915|Burnout
+916|Motorvejsræser
+917|Tunnelrotte
+918|Politiets skræk
+919|Natteravn
+920|Nødsporets konge
+921|Highway Legend
+922|Bilskruer
+923|Nattevagt
+924|Asfaltkonge
+925|XP-boost
+926|2× XP i {count, plural, one {# tur} other {# ture}}
+927|Møntboost
+928|2× mønter i {count, plural, one {# tur} other {# ture}}
+929|Politibuffer
+930|Politiet kommer først efter 5 tætte overhalinger i stedet for 3 ({count, plural, one {# tur} other {# ture}})
+931|Startmultiplikator
+932|Alle handlinger ×{factor} ({count, plural, one {# tur} other {# ture}})
+933|Ny chance
+934|Kør videre 1× efter et crash ({count, plural, one {# tur} other {# ture}})
+935|×{n}
+936|{count, plural, one {# tur} other {# ture}}
+937|{name} · {info}
+938|Aktiv · {count, plural, one {# tur} other {# ture}} tilbage
+939|Aktiv
+940|Aktivér
+941|Aktivér alligevel
+942|Findes her
+943|Ikke i passet denne sæson.
+944|{ready} klar · {active} aktive
+945|Pass-boost · ikke hjertet fra vejen
+946|Ny chance er et pass-boost. Hjertet, du samler op på vejen, har ikke noget med det at gøre.
+947|{count, plural, one {# tur} other {# ture}} uden rangliste
+948|{count, plural, one {Med dette boost tæller din næste tur ikke på ranglisten.} other {Med dette boost tæller ingen af dine næste # ture på ranglisten.}}
+949|I brug
+950|Vælg titel
+951|{count, plural, one {# låst op} other {# låst op}}
+952|Din titel står på dit kørerkort. Hent den første i passet.
+953|Fjern titel
+954|I denne sæson
+955|Få Premium
+956|Se Premium
+957|Premium for {price}
+958|Premium aktiv
+959|Premium-pass
+960|Premium-rækken er låst op for denne sæson.
+961|Få adgang til denne sæsons Premium-belønninger. Du springer ikke nogen trin over ved at låse op.
+962|Gavekode
+963|Premium er ikke tilgængeligt lige nu.
+964|Hør igen
+965|Til garagen
+966|Trin {n} · nu i din garage
+967|Hentet · {reward}
+968|Bonuskiste · {count, plural, one {+# mønt} other {+# mønter}}
+969|Ny daglig mission
+970|{boost} aktiveret
+971|{title} valgt
+972|Titel fjernet
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP-boost ×2)
+975|Battle Pass: +{xp} XP (heraf {bonus} fra Dobbelt XP)
+976|Pass-trin {n} nået!
+977|Mission klaret: {mission} (+{xp} XP)
+978|Klaret
+979|Byt
+980|Daglige
+981|Ugentlige
+982|Nye missioner om
+983|Ugentlige missioner kører uafhængigt af de daglige.
+984|Du har brugt dagens bytte.
+985|Du kan bytte én åben mission om dagen.
+986|Byt mission
+987|Vil du bytte ”{mission}” til en ny daglig mission? Dit hidtidige fremskridt i missionen går tabt. Ét bytte om dagen.
+988|Missionen findes ikke længere
+989|Kør {count} km
+990|Lav {count, plural, one {# tæt overhaling} other {# tætte overhalinger}}
+991|Lav {count, plural, one {# tæt overhaling} other {# tætte overhalinger}} på én tur
+992|Klar ”Hårfint” {count}×
+993|Klar ”Hårfint” {count}× på én tur
+994|Slip fra politiet {count}×
+995|Slip fra politiet {count}× på én tur
+996|Kør en tur på over {count} km
+997|{count, plural, one {Kør # tur på over {min} km} other {Kør # ture på over {min} km}}
+998|Nå multiplikator ×{count}
+999|{count, plural, one {# tur med multiplikator ×{min}} other {# ture med multiplikator ×{min}}}
+1000|Nå multiplikator ×{min} på {count, plural, one {# tur} other {# ture}}
+1001|Brug nitro {count}×
+1002|Kør {count} km i træk uden crash
+1003|Kør forbi {count, plural, one {# frakørsel} other {# frakørsler}} på én tur
+1004|{count, plural, one {# tur} other {# ture}} med mindst {min, plural, one {# frakørsel} other {# frakørsler}}
+1005|Gennemfør {count, plural, one {# event} other {# events}}
+1006|Dan en redningskorridor {count}×
+1007|Kør gennem {count, plural, one {# tunnel} other {# tunneler}}
+1008|Nå {count} km/t
+1009|{count, plural, one {# tur} other {# ture}} over {min} km/t
+1010|Nå {min} km/t på {count, plural, one {# tur} other {# ture}}
+1011|{count, plural, one {# point} other {# point}} på én tur
+1012|Saml {count, plural, one {# point} other {# point}}
+1013|Brug slipstream {count}×
+1014|Undvig {count, plural, one {# vejbisse} other {# vejbisser}}
+1015|Kør {count} km i Mod trafikken
+1016|Spil {count, plural, one {# 1v1-match} other {# 1v1-matcher}}
+1017|Vind {count, plural, one {# 1v1-match} other {# 1v1-matcher}}
+1018|{count}× ”Overhalet højre om”
+1019|Klar {count, plural, one {# vejarbejde} other {# vejarbejder}}
+1020|Bliv blitzet {count}×
+1021|Saml {count, plural, one {# mønt} other {# mønter}}
+1022|Saml {count, plural, one {# mønt} other {# mønter}} på ture
+1023|Kør på {count, plural, one {# dag} other {# forskellige dage}}
+1024|Klar {count, plural, one {# daglig mission} other {# daglige missioner}}
+1025|Overstå uvejr {count}×
+1026|Passér {count, plural, one {# særtransport} other {# særtransporter}}
+1027|Kør {count, plural, one {# tur} other {# ture}}
+1028|{a} {b}
+1029|{info} Kommer med en opdatering.
+1030|{info}. Aktivér under fanen ”{tab}” i passet.
+1031|{info}. Ture med boost tæller ikke på ranglisten. Aktivér under fanen ”{tab}” i passet.
+1032|{count, plural, one {# mønt direkte på saldoen.} other {# mønter direkte på saldoen.}}
+1033|Bilen kommer direkte i din garage, inklusive tuning og udseende.
+1034|Vises på dit kørerkort under dit navn. Vælg den under fanen ”{tab}” i passet.
+1035|Baggrund for dit kørerkort og din plads på ranglisten.
+1036|Ramme om dit profilbillede – i profilen og på ranglisten.
+1037|Ramme til din nummerplade, på alle dine biler. Vælg den i profilen under ”Nummerpladeramme”.
+1038|Ny tilstand til undervognslys. Tuning → Udseende → Ekstra → Undervognslys (kræver undervognslys på bilen).
+1039|Farvet dækrøg ved dobbelt vognbaneskift, slalom og kontroltab. Tuning → Udseende → Ekstra → Røg.
+1040|Når du kører fra start, spinner hjulene kort – med røg i din røgfarve.

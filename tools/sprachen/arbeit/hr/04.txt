@@ -1,0 +1,260 @@
+781|Koristi samo jednostruke razmake.
+782|Dopuštena su slova, brojevi, razmaci, _ . i -.
+783|Najmanje 3 znaka.
+784|Najviše 16 znakova.
+785|Ime mora imati barem jedno slovo ili broj.
+786|Ovo ime nije dopušteno. Odaberi drugo.
+787|Ovo je ime rezervirano za igru.
+788|Upravo se sprema…
+789|Cijena se promijenila. Provjeri novi iznos.
+790|Za ovu promjenu registarske oznake trebaš {count, plural, one {# novčić} few {# novčića} other {# novčića}}.
+791|Cijene su nove. Ponovno učitaj igru.
+792|Ništa nije naplaćeno.
+793|Spremanje nije uspjelo – ništa nije naplaćeno.
+794|Nabavi Highway Overdose
+795|Dodaj igru na početni zaslon – pokretat će se kao prava aplikacija, preko cijelog zaslona, sa zvukom i bez interneta.
+796|Verzija {date} {time}
+797|Kopiraj poveznicu
+798|Poveznica kopirana ✓
+799|Ipak igraj ovdje u pregledniku
+800|Highway Overdose napravljen je za mobitel. Otvori ovu poveznicu na svom iPhoneu ili Android mobitelu i dodaj igru na početni zaslon.
+801|Uspjelo je!
+802|Highway Overdose sada je na tvom početnom zaslonu. Otvori ga ondje da zaigraš.
+803|Dodirni <b>•••</b> pri dnu ili ikonu <b>Dijeli</b>
+804|Odaberi <b>Dijeli</b>, a zatim <b>Dodaj na početni zaslon</b> (po potrebi pomakni prema dolje)
+805|Dodirni <b>Dodaj</b> gore desno
+806|Pokreni <b>Highway Overdose</b> s početnog zaslona
+807|<b>Poveznica je otvorena u WhatsAppu, Instagramu ili sličnoj aplikaciji?</b> Ondje neće raditi. Kopiraj poveznicu i otvori je u <b>Safariju</b>.
+808|Instaliraj aplikaciju
+809|U Chromeu dodirni <b>⋮</b> gore desno
+810|Odaberi <b>Instaliraj aplikaciju</b> ili <b>Dodaj na početni zaslon</b>
+811|Potvrdi s <b>Instaliraj</b>
+812|Pokreni <b>Highway Overdose</b> s početnog zaslona
+813|Trenutačno koristiš aplikaciju kao što je Instagram ili WhatsApp. Najprije otvori poveznicu u <b>Chromeu</b>.
+814|Battle Pass
+815|Nagrade
+816|Misije
+817|Boostovi
+818|Titule
+819|{d} d {h} h
+820|{h} h {m} min
+821|{m} min
+822|Sezona {n}
+823|Još {time}
+824|Premium
+825|Besplatno
+826|Razina {n}
+827|RAZINA
+828|Prikaži razinu {n}
+829|Odaberi razinu
+830|Razine
+831|Maks. razina
+832|Prethodne razine
+833|Sljedeće razine
+834|Još <b>{xp} XP</b> do nagrade: {reward}
+835|Dosegni razinu {n} za otključavanje.
+836|Nova nagrada čeka
+837|Preskoči razine
+838|Preskoči
+839|Napredak
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Nedostaje {xp} XP
+843|XP
+844|Pogledaj glavnu nagradu: {prize}
+845|Glavna nagrada · Razina {n}
+846|Preuzmi
+847|Već preuzeto
+848|{count, plural, one {# nagrada za preuzimanje} few {# nagrade za preuzimanje} other {# nagrada za preuzimanje}}
+849|Idi onamo
+850|nepreuzete nagrade
+851|preuzeto
+852|preuzmi
+853|dostupno
+854|potreban Premium
+855|zaključano
+856|Razina {n}, {track}, {reward}, {state}
+857|Razina {n} · {track}
+858|Razina {n} · {track} · preuzmi sada
+859|Od razine {n}
+860|Premium · od razine {n}
+861|Bonus škrinja
+862|Pogledaj bonus škrinju
+863|Za svakih {xp} XP <b>{coins, plural, one {+# novčić} few {+# novčića} other {+# novčića}}</b>
+864|Za svakih {xp} XP <b>{coins, plural, one {+# novčić} few {+# novčića} other {+# novčića}}</b> · <b>{count, plural, one {# škrinja spremna} few {# škrinje spremne} other {# škrinja spremno}}</b>
+865|{count, plural, one {Preuzmi bonus škrinju} few {Preuzmi bonus škrinje ×#} other {Preuzmi bonus škrinje ×#}}
+866|{count, plural, one {Preuzmi bonus škrinju} few {Preuzmi bonus škrinje ×#} other {Preuzmi bonus škrinje ×#}} · +{coins}
+867|Dosegnuta je razina {n}. Za svakih daljnjih {xp} XP dobivaš bonus škrinju.
+868|Od razine {n} za svakih daljnjih {xp} XP dobivaš bonus škrinju.
+869|Na misije
+870|{count, plural, one {+# novčić} few {+# novčića} other {+# novčića}}
+871|{a} + {b}
+872|+ {extra}
+873|Titula
+874|Banner
+875|Okvir
+876|Truba
+877|Lak
+878|Sezonski lak
+879|Registracija
+880|Podsvjetljenje
+881|Animacija starta
+882|Dodatak
+883|Titula „{name}”
+884|Truba „{name}”
+885|Lak „{name}”
+886|Sezonski lak „{name}”
+887|Registarska oznaka „{name}”
+888|Podsvjetljenje „{name}”
+889|Animacija starta „{name}”
+890|Retro dvostruka truba
+891|Tvornička sirena
+892|Talijanska fanfara
+893|Brodska truba
+894|Polarno bijela biserna
+895|Karbonsko crna
+896|Industrijska hrđa
+897|Kameleon
+898|Krom Racing Red
+899|Neonski sjaj
+900|Krom srebrna
+901|Midnight Run
+902|Crni retro
+903|Kromirani okvir
+904|Sezonski okvir
+905|Pulsiranje
+906|Izmjena boja
+907|Žar
+908|Policijski blic
+909|Noćno plava
+910|Bijelo-srebrni dim guma
+911|Lila dim guma
+912|Crveni dim guma
+913|Plamen iz ispuha
+914|Pucanje ispuha
+915|Burnout
+916|Jurilica s autoceste
+917|Tunelski štakor
+918|Strah i trepet policije
+919|Noćni sokol
+920|Kralj zaustavne trake
+921|Highway Legend
+922|Garažni majstor
+923|Noćna smjena
+924|Kralj asfalta
+925|XP boost
+926|2× XP za {count, plural, one {# vožnju} few {# vožnje} other {# vožnji}}
+927|Boost za novčiće
+928|2× novčići za {count, plural, one {# vožnju} few {# vožnje} other {# vožnji}}
+929|Policijska odgoda
+930|Policija tek nakon 5 umjesto 3 tijesna prolaza ({count, plural, one {# vožnja} few {# vožnje} other {# vožnji}})
+931|Početni množitelj
+932|Sve akcije ×{factor} ({count, plural, one {# vožnja} few {# vožnje} other {# vožnji}})
+933|Druga prilika
+934|1× vozi dalje nakon sudara ({count, plural, one {# vožnja} few {# vožnje} other {# vožnji}})
+935|×{n}
+936|{count, plural, one {# vožnja} few {# vožnje} other {# vožnji}}
+937|{name} · {info}
+938|Aktivno · još {count, plural, one {# vožnja} few {# vožnje} other {# vožnji}}
+939|Aktivno
+940|Aktiviraj
+941|Ipak aktiviraj
+942|Gdje ga ima
+943|Ove sezone nije u passu.
+944|{ready} dostupno · {active} aktivno
+945|Boost iz passa · nije srce s ceste
+946|Druga prilika je boost iz passa. Srce koje skupiš na cesti s tim nema veze.
+947|{count, plural, one {# vožnja} few {# vožnje} other {# vožnji}} bez ljestvice
+948|{count, plural, one {S ovim boostom sljedeća se # vožnja ne računa za ljestvicu.} few {S ovim boostom sljedeće # vožnje ne računaju se za ljestvicu.} other {S ovim boostom sljedećih # vožnji ne računa se za ljestvicu.}}
+949|Aktivna titula
+950|Odaberi titulu
+951|{count, plural, one {# otključana} few {# otključane} other {# otključanih}}
+952|Tvoja titula stoji na tvojoj vozačkoj kartici. Prvu osvoji u passu.
+953|Skini titulu
+954|Ove sezone
+955|Uzmi Premium
+956|Pogledaj Premium
+957|Premium za {price}
+958|Premium aktivan
+959|Premium Pass
+960|Premium niz nagrada otključan je za ovu sezonu.
+961|Dobij pristup Premium nagradama ove sezone. Otključavanje ne preskače razine.
+962|Poklon kod
+963|Premium trenutačno nije dostupan.
+964|Poslušaj ponovno
+965|U garažu
+966|Razina {n} · sada u tvojoj garaži
+967|Preuzeto · {reward}
+968|Bonus škrinja · {count, plural, one {+# novčić} few {+# novčića} other {+# novčića}}
+969|Nova dnevna misija
+970|Aktivirano: {boost}
+971|Nova titula: {title}
+972|Titula skinuta
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP boost ×2)
+975|Battle Pass: +{xp} XP (od toga {bonus} kroz Dvostruki XP)
+976|Dosegnuta razina passa {n}!
+977|Misija izvršena: {mission} (+{xp} XP)
+978|Izvršeno
+979|Zamijeni
+980|Dnevno
+981|Tjedno
+982|Nove misije za
+983|Tjedne misije teku neovisno o dnevnim misijama.
+984|Današnja je zamjena iskorištena.
+985|Svaki dan možeš zamijeniti jednu neizvršenu misiju.
+986|Zamijeni misiju
+987|Zamijeniti „{mission}” novom dnevnom misijom? Dosadašnji napredak ove misije propada. Jedna zamjena dnevno.
+988|Misija više nije dostupna
+989|Prijeđi {count} km
+990|Prođi tijesno {count}×
+991|Prođi tijesno {count}× u jednoj vožnji
+992|Izvedi {count}× „Za dlaku”
+993|Izvedi {count}× „Za dlaku” u jednoj vožnji
+994|Pobjegni policiji {count}×
+995|Pobjegni policiji {count}× u jednoj vožnji
+996|Prijeđi više od {count} km u jednoj vožnji
+997|{count, plural, one {Odvozi # vožnju dulju od {min} km} few {Odvozi # vožnje dulje od {min} km} other {Odvozi # vožnji duljih od {min} km}}
+998|Dosegni množitelj ×{count}
+999|{count, plural, one {# vožnja s množiteljem ×{min}} few {# vožnje s množiteljem ×{min}} other {# vožnji s množiteljem ×{min}}}
+1000|Dosegni množitelj ×{min} u {count, plural, one {# vožnji} few {# vožnje} other {# vožnji}}
+1001|Upotrijebi nitro {count}×
+1002|Prijeđi {count} km u komadu bez sudara
+1003|Prođi {count, plural, one {# izlaz} few {# izlaza} other {# izlaza}} u jednoj vožnji
+1004|Prođi {min, plural, one {# izlaz} few {# izlaza} other {# izlaza}} po vožnji u {count, plural, one {# vožnji} few {# vožnje} other {# vožnji}}
+1005|Završi {count, plural, one {# događaj} few {# događaja} other {# događaja}}
+1006|Otvori koridor za hitnu {count}×
+1007|Prođi kroz {count, plural, one {# tunel} few {# tunela} other {# tunela}}
+1008|Dosegni {count} km/h
+1009|{count, plural, one {# vožnja} few {# vožnje} other {# vožnji}} preko {min} km/h
+1010|Dosegni {min} km/h u {count, plural, one {# vožnji} few {# vožnje} other {# vožnji}}
+1011|{count, plural, one {# bod} few {# boda} other {# bodova}} u jednoj vožnji
+1012|Skupi {count, plural, one {# bod} few {# boda} other {# bodova}}
+1013|{count}× zavjetrina
+1014|Izbjegni {count, plural, one {# nestrpljivca} few {# nestrpljivca} other {# nestrpljivaca}}
+1015|Prijeđi {count} km u načinu Suprotni smjer
+1016|Odigraj {count, plural, one {# 1v1 meč} few {# 1v1 meča} other {# 1v1 mečeva}}
+1017|Pobijedi u {count, plural, one {# 1v1 meču} few {# 1v1 meča} other {# 1v1 mečeva}}
+1018|{count}× „Pretjecanje zdesna”
+1019|Svladaj {count, plural, one {# zonu radova} few {# zone radova} other {# zona radova}}
+1020|Neka te radar snimi {count}×
+1021|Skupi {count, plural, one {# novčić} few {# novčića} other {# novčića}}
+1022|Skupi {count, plural, one {# novčić} few {# novčića} other {# novčića}} u vožnjama
+1023|Vozi {count, plural, one {# dan} few {# različita dana} other {# različitih dana}}
+1024|Izvrši {count, plural, one {# dnevnu misiju} few {# dnevne misije} other {# dnevnih misija}}
+1025|Preživi oluju {count}×
+1026|Prođi {count, plural, one {# izvanredni prijevoz} few {# izvanredna prijevoza} other {# izvanrednih prijevoza}}
+1027|Odvozi {count, plural, one {# vožnju} few {# vožnje} other {# vožnji}}
+1028|{a} {b}
+1029|{info} Dolazi s ažuriranjem.
+1030|{info}. Aktiviraj u passu pod „{tab}”.
+1031|{info}. Vožnje s boostom ne računaju se za ljestvicu. Aktiviraj u passu pod „{tab}”.
+1032|{count, plural, one {# novčić odmah na račun.} few {# novčića odmah na račun.} other {# novčića odmah na račun.}}
+1033|Auto dolazi ravno u tvoju garažu, zajedno s tuningom i izgledom.
+1034|Prikazuje se na tvojoj vozačkoj kartici ispod imena. Odabir u passu pod „{tab}”.
+1035|Pozadina tvoje vozačke kartice i tvog mjesta na ljestvici.
+1036|Okvir oko tvoje profilne slike – u profilu i na ljestvici.
+1037|Okvir za tvoju registarsku oznaku, za sve tvoje aute. Odabir u profilu pod „Okvir registarske oznake”.
+1038|Novi način podsvjetljenja. Tuning → Izgled → Dodaci → Podsvjetljenje (auto mora imati podsvjetljenje).
+1039|Dim guma u boji pri dvostrukoj promjeni trake, slalomu i gubitku kontrole. Tuning → Izgled → Dodaci → Dim.
+1040|Pri kretanju se kotači nakratko zavrte u prazno – uz dim u tvojoj boji dima.

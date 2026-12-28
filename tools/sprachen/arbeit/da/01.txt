@@ -1,0 +1,260 @@
+0|Forkert e-mail eller adgangskode.
+1|Tryk først på linket i bekræftelsesmailen.
+2|Der findes allerede en konto med denne e-mail. Log ind.
+3|Adgangskoden er for svag (mindst 8 tegn, ikke for enkel).
+4|For mange forsøg. Prøv igen om et par minutter.
+5|Denne e-mailadresse er ugyldig.
+6|Det er ikke muligt at oprette en konto lige nu.
+7|Den nye adgangskode skal være en anden end den gamle.
+8|Det lykkedes ikke. Prøv igen senere.
+9|Ingen internetforbindelse.
+10|Linket er udløbet. Brug ”Glemt adgangskode” igen.
+11|Linket er udløbet eller allerede brugt.
+12|Du kunne ikke logges ind.
+13|Du er allerede logget ind med en anden konto. Log først ud der, og åbn så linket igen.
+14|Kontoen kan ikke slettes lige nu. Prøv igen senere.
+15|Hvis adressen ikke er bekræftet endnu, er en ny mail på vej. Tjek også din spammappe.
+16|Den sidste mail er lige blevet sendt. Vent et øjeblik.
+17|Uden navn
+18|Koden er ugyldig. Tjek det, du har skrevet.
+19|Koden er allerede indløst.
+20|Koden er desværre udløbet.
+21|Koden er ikke længere tilgængelig.
+22|Du ejer allerede denne bil.
+23|For mange ugyldige forsøg. Vent et øjeblik.
+24|Din kørerprofil kunne ikke bekræftes.
+25|Du skal have internetforbindelse for at indløse en kode.
+26|Der kunne ikke oprettes forbindelse til serveren. Prøv igen senere.
+27|Koden indeholder diamanter. De hører til din spilkonto: Log ind, og indløs den derefter. Koden er stadig gyldig.
+28|Gavekoder er ikke sat op på serveren endnu.
+29|Daglig backup
+30|før synkronisering
+31|før en opdatering
+32|uden dato
+33|{backup} · {driver}
+34|{km} km · {runs, plural, one {# tur} other {# ture}} · {cars, plural, one {# bil} other {# biler}} · {coins, plural, one {# mønt} other {# mønter}}
+35|Indlæs backup
+36|Vælg det gemte spil, du vil fortsætte med. Det nuværende bliver gemt som backup.
+37|Der er ingen læsbar backup på denne enhed.
+38|Backuppen kunne ikke indlæses. Intet er ændret.
+39|Vil du starte helt forfra?
+40|Du starter uden biler, mønter og rekorder. Kopien af dit gamle gemte spil bliver liggende på denne enhed.
+41|Start forfra
+42|Det lykkedes ikke: Enhedens lager er fuldt eller låst.
+43|Spillet kan ikke gemme
+44|Din browser giver ikke spillet lov til at gemme. Du kan godt køre, men alt er væk, når du lukker spillet. Tillad webstedsdata for denne side, eller forlad privat tilstand.
+45|Forstået
+46|Åbent i to vinduer
+47|Spillet kører i et andet vindue med en anden profil. For at intet bliver overskrevet, gemmer dette vindue ikke længere.
+48|Genindlæs
+49|Gemt spil gendannet
+50|Dit seneste gemte spil var beskadiget. Du spiller nu med backuppen fra <b>{time}</b>. Det, du har kørt eller købt efter det, mangler. Vi har beholdt den beskadigede fil.
+51|Vælg en anden backup
+52|Spil videre
+53|Gemt spil kan ikke læses
+54|Dit gemte spil på denne enhed er beskadiget. Vi har ikke overskrevet noget. Der bliver ikke gemt, før du har valgt.
+55|Indlæs backup ({count})
+56|Log ind med konto
+57|Gemt spil
+58|Dette vindue gemmer ikke
+59|Kan ikke læses, der bliver ikke gemt
+60|Backup fra {time} indlæst
+61|Distance
+62|Køreevner
+63|Samling
+64|Kilometerjæger
+65|{km} km i alt
+66|Udholdenhed
+67|{km} km på én tur
+68|Klar til start
+69|{count, plural, one {# tur} other {# ture}}
+70|Næste frakørsel
+71|{count, plural, one {# frakørsel passeret} other {# frakørsler passeret}}
+72|Mod strømmen
+73|{km} km som spøgelsesbilist
+74|Millimeterpræcision
+75|{count, plural, one {# hårfin passage} other {# hårfine passager}}
+76|I suget
+77|{count, plural, one {# slipstream-boost} other {# slipstream-boosts}}
+78|Vejarbejdsproffen
+79|{count, plural, one {# vejarbejde uden kontakt} other {# vejarbejder uden kontakt}}
+80|Overhalingsbanen
+81|{count, plural, one {# point på én tur} other {# point på én tur}}
+82|Træfsikker
+83|{count, plural, one {# port i tidsløb} other {# porte i tidsløb}}
+84|På sekundet
+85|{count, plural, one {# tidsløb gennemført} other {# tidsløb gennemført}}
+86|Personlig topform
+87|{count, plural, one {# egen bedste tid slået} other {# egne bedste tider slået}}
+88|Min samling
+89|{count, plural, one {# ejet bil} other {# ejede biler}}
+90|Alsidig
+91|{count, plural, one {# bil kørt} other {# forskellige biler kørt}}
+92|Yndlingsbil
+93|{km} km med én bil
+94|Mesterværk
+95|{count, plural, one {# bil på niveau 10} other {# biler på niveau 10}}
+96|Stribemester
+97|{count, plural, one {# dag i træk} other {# dage i træk}}
+98|Bliv ved
+99|{count, plural, one {# daglig opgave hentet} other {# daglige opgaver hentet}}
+100|Opdagelsesrejsende
+101|{count, plural, one {# rute med 5 km} other {# ruter med 5 km}}
+102|På sporet
+103|{count, plural, one {# gennemført spøgelsesløb} other {# gennemførte spøgelsesløb}}
+104|Tvekamp
+105|{count, plural, one {# gennemført 1v1-duel} other {# gennemførte 1v1-dueller}}
+106|{count, plural, one {Præstation: {list}} other {Præstationer: {list}}}
+107|{name} {tier}
+108|{name} {tier} (titel)
+109|Første meter
+110|Prof
+111|Emblemet ”{name}”
+112|Titlen ”{title}”
+113|Profilrammen ”Stål”
+114|Profilrammen ”Mesterguld”
+115|Banneret ”Apex”
+116|Lakken ”Grafit satin”
+117|Eksklusiv mesterlak
+118|Mestring {car}: niveau {level} · {reward}
+119|{car}-kører
+120|{car}-ekspert
+121|Battle Pass
+122|Mestring
+123|Præstation
+124|OK
+125|Næste
+126|Tilbage
+127|Luk
+128|Annuller
+129|Bekræft
+130|Gem
+131|Slet
+132|Senere
+133|Prøv igen
+134|Ja
+135|Nej
+136|Gratis
+137|Låst
+138|Ejet
+139|Indlæser …
+140|Bemærk
+141|Ingen forbindelse lige nu.
+142|Det lykkedes ikke. Prøv igen senere.
+143|Mønter
+144|Diamanter
+145|Nitro
+146|{count, plural, one {# mønt} other {# mønter}}
+147|{count, plural, one {# diamant} other {# diamanter}}
+148|{count, plural, one {# nitro} other {# nitro}}
+149|{n} XP
+150|{count, plural, one {# point} other {# point}}
+151|{n} p.
+152|{n} km
+153|{n} m
+154|{n} km/t
+155|{n} s
+156|{count, plural, one {# dag} other {# dage}}
+157|{count, plural, one {# t} other {# t}}
+158|{count, plural, one {# min.} other {# min.}}
+159|{count, plural, one {# sek.} other {# sek.}}
+160|{d, plural, one {# dag} other {# dage}} {h} t
+161|{h} t {m} min.
+162|Standard
+163|Sjælden
+164|Episk
+165|Legendarisk
+166|Asfalt
+167|Autoværn
+168|Midterrabat
+169|Nattekørsel
+170|Blåt blink
+171|Redningskorridor
+172|Multiplikator
+173|Tunnelsyn
+174|Carbon Red
+175|Duellant
+176|Phantom
+177|Eventjæger
+178|Overdose
+179|Det røde felt
+180|Champion
+181|Midnight
+182|Sølvpil
+183|Skyline om natten
+184|Fuldmåne over byen
+185|Ildskær
+186|Apex
+187|Enkel
+188|Sølvkant
+189|Krom
+190|Havariblink
+191|Sirene
+192|Racing Red
+193|Dobbeltstriber
+194|Vejsprøjt
+195|Platin
+196|Krone
+197|Code Black
+198|Lygteskær
+199|Midnight Run
+200|Gløder
+201|Guldfeber
+202|Stål
+203|Mesterguld
+204|Fra starten
+205|{km} km i alt
+206|Rekord {points}
+207|Sluppet fra politiet {count}×
+208|Multiplikatorrekord ×{n}
+209|{count, plural, one {# 1v1-sejr} other {# 1v1-sejre}}
+210|{count, plural, one {# event gennemført} other {# events gennemført}}
+211|{count}× redningskorridor dannet
+212|{count}× uvejr overstået
+213|Kun med gavekode
+214|Battle Pass sæson {n}
+215|Mestring niveau {n} med én bil
+216|Turens resultat
+217|Point
+218|Point i alt
+219|Distance
+220|Rekord
+221|Ny rekord
+222|Rangliste
+223|Frem til redningen
+224|Din tur tæller frem til redningen ved {distance}. Point efter det tæller kun med i turens resultat.
+225|Belønninger
+226|{count, plural, one {Diamant} other {Diamanter}}
+227|Opgaver
+228|Fordobl mønter
+229|Video
+230|Mønter fordoblet
+231|Ingen video – prøv igen
+232|Fordoblet med video
+233|Turdetaljer
+234|Luk turdetaljer
+235|Tilbage i løbet?
+236|Kør videre med {points, plural, one {# point} other {# point}}. {note}
+237|Brug ekstraliv
+238|Hvis du afslutter turen, mister du dit ekstraliv.
+239|Vil du køre videre?
+240|Se en reklamevideo til ende, og kør videre med <strong>{points, plural, one {# point} other {# point}}</strong>.
+241|Se reklame og kør videre
+242|REKLAME
+243|Se video og kør videre
+244|Ingen belønning, turen tæller stadig
+245|Afslut tur
+246|LEVERING ANKOMMET
+247|{count, plural, one {# BELØNNING MODTAGET} other {# BELØNNINGER MODTAGET}}
+248|TRYK FOR AT AFSLØRE
+249|{done}/{total} AFSLØRET
+250|Afslør alle
+251|Afslør belønning {n}
+252|Spring over
+253|Standard
+254|Sport
+255|Elite
+256|Legendarisk
+257|BIL
+258|NY BIL
+259|MØNTER

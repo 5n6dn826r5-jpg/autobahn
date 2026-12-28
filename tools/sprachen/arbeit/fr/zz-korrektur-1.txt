@@ -1,0 +1,31 @@
+13|Un autre compte est déjà connecté. Déconnecte-toi d’abord de celui-ci, puis ouvre à nouveau le lien.
+50|Ta dernière progression était endommagée. Tu joues maintenant avec la sauvegarde du <b>{time}</b>. Il manque tes courses et tes achats faits depuis. Nous avons conservé le fichier endommagé.
+211|Couloir de secours formé {count} fois
+212|Orage traversé {count} fois
+339|Ami retiré. Les fantômes partagés ne sont plus visibles, ni pour toi ni pour cette personne.
+802|Highway Overdose est maintenant sur ton écran d’accueil. Pour jouer, ouvre-le depuis cet écran.
+807|<b>Lien ouvert dans WhatsApp, Instagram ou une autre appli ?</b> L’installation n’y est pas possible. Copie le lien et ouvre-le dans <b>Safari</b>.
+970|Activé : {boost}
+971|Titre équipé : {title}
+1025|{count, plural, one {Survis à # orage} many {Survis à # d’orages} other {Survis à # orages}}
+1026|Dépasse {count, plural, one {# convoi exceptionnel} many {# de convois exceptionnels} other {# convois exceptionnels}}
+1216|Dimensions : avant 300 × 80, arrière 500 × 110 ou 300 × 160 (Wikipédia/VTS). Police : D-DIN comme approximation de la police des plaques suisses. 6 chiffres au maximum ; les maximums par canton ne sont pas tous documentés. Bord et hauteurs des caractères déduits d’images de référence.
+1233|Gagne de la réputation dans tes courses normales et réussis le défi du prochain rival : il viendra alors t’affronter. Pour ce duel, tu conduis une voiture de prêt d’origine.
+1237|BATTU
+1257|Arrêt par la police, course perdue · Rival n° {place}
+1278|La police est à vos trousses !
+1491|Queue de bouchon
+1797|Envoyer le fantôme aux amis
+1900|Intensité
+1955|Glisse pour tourner la voiture, vers le haut ou le bas pour changer l’angle de vue, et zoome avec deux doigts. Pour coller un sticker, choisis « {place} ».
+1957|Fais glisser le sticker pour le déplacer ou appuie à un autre endroit. Appuie sur un sticker pour le sélectionner.
+2020|Ta voiture suit ton doigt. Fais-le glisser tout à gauche, puis tout à droite.
+2089|Appuie sur Nitro en bas à droite : {sec, plural, one {# seconde} many {# de secondes} other {# secondes}} de vitesse en plus et des points doublés. Voici 2 bonbonnes gratuites. Tu en trouveras d’autres dans la boutique et avec la récompense du jour.
+2149|Terminer la visite
+2175|1v1 entre amis
+2455|Appuie pour écouter · en roulant, utilise le bouton de klaxon
+2474|Une connexion Internet est nécessaire pour voir les autres profils pilote.
+2560|Une connexion Internet est nécessaire pour chercher d’autres profils pilote.
+2610|Double, esquive et garde ton enchaînement.
+2611|Trafic en sens inverse
+2612|Trouve la brèche dans le trafic en sens inverse.

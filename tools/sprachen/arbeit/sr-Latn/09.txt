@@ -1,0 +1,260 @@
+2088|Dodirni nitro dole desno
+2089|Dole desno dodirni nitro: {sec, plural, one {# sekunda} few {# sekunde} other {# sekundi}} veće brzine i dupli poeni. Ovde dobijaš 2 boce besplatno – nove te čekaju u prodavnici i uz dnevnu nagradu.
+2090|Okruglo dugme s bocom, skroz dole desno. Pored je sirena – ona je samo za zabavu.
+2091|Nitro upaljen!
+2092|Proklizavanje
+2093|Dodiruj brzo!
+2094|Uskoro će ti zadnji kraj prokliziti! Vreme teče sporije – dodiruj što brže možeš dok se krug ne napuni.
+2095|Najbrže ide naizmenično sa dva prsta.
+2096|Presporo – auto se zavrteo, u pravoj igri bi vožnja bila gotova. Još jednom!
+2097|Kontrola povraćena!
+2098|Radari i auta u kvaru
+2099|Izbegni kvar, uhvati radar
+2100|Na zaustavnoj traci ponekad stoje auta u kvaru – ne udaraj u njih! Radar, s druge strane, donosi poene: što brže, to više (od {speed}).
+2101|Ostani u tri vozne trake i uspeće samo od sebe.
+2102|Radar te je slikao!
+2103|Izlazi
+2104|Prođi pored izlaza
+2105|Svaki izlaz pored kog prođeš donosi bonus poene. Od množioca ×3 to je „{bonus}“ – duplo više!
+2106|Izlaz!
+2107|Policija
+2108|Izdrži dok ne odustane
+2109|3× pretesno preticanje ili predugo na zaustavnoj traci? Tada stiže policija. Izdrži dok ne odustane (inače 30 sekundi, ovde samo 12) ili je navedi da udari u saobraćaj. Tokom potere poeni se računaju duplo.
+2110|Vozi tik uz druga auta – tada policija mora da se sklanja („{bonus}“) i možda se slupa.
+2111|Bekstvo od policije!
+2112|Događaji
+2113|Promeni traku pre radova
+2114|Što više kilometara ukupno pređeš, to više događaja otključavaš: tunel, spasilački koridor, nevreme… Ovde su radovi na putu – jedna traka je zatvorena.
+2115|Pazi na znakove upozorenja i na vreme promeni traku.
+2116|Radovi savladani!
+2117|Sudar
+2118|Levo u zaštitnu ogradu
+2119|Sudar završava vožnju. Isprobaj: udari levo u zaštitnu ogradu!
+2120|Posle sudara vidiš svoje poene, novčiće i XP za Battle Pass. U tutorijalu se, naravno, ništa ne računa.
+2121|Vožnja je gotova!
+2122|Poeni
+2123|XP
+2124|Tutorijal završen!
+2125|Autoput te čeka.
+2126|Osim režima Klasično postoje i Kontra smer (sav saobraćaj ti ide u susret), Trka na vreme ({distance} protiv sata) i 1v1 protiv prijatelja – biraš ih ispod logotipa.
+2127|Tvoja nagrada
+2128|Nagradu već imaš.
+2129|Obilazak menija
+2130|Gotovo
+2131|Garaža
+2132|Ovde biraš svoj auto i kupuješ nove.
+2133|Tuning i izgled
+2134|Tuning ubrzava tvoj auto (motor, nitro…). U odeljku Izgled menjaš samo spoljašnjost: lak, felne, nalepnice, podni neon.
+2135|Salon
+2136|Salon je tvoj javni profil vozača: ovde izaberi jedan od svojih automobila. Drugi ga vide sa lakom, tuningom i tablicom, uz tvoje podatke o vozaču, i mogu da ga lajkuju. Šta je javno, određuješ u podešavanjima pod „Nalog“.
+2137|Tablica
+2138|Na svom profilu (gore levo) podešavaš sopstvenu tablicu.
+2139|Zadaci
+2140|Dnevni i nedeljni zadaci donose dodatne novčiće.
+2141|Battle Pass
+2142|Svakom vožnjom skupljaš XP i podižeš nivo. Besplatne nagrade dobijaju svi, a premium donosi dodatne.
+2143|Rang-lista i prijatelji
+2144|Uporedi se s drugima, nađi prijatelje i izazovi ih na 1v1.
+2145|Režim
+2146|Ovde biraš režim: Klasično, Kontra smer, Trka na vreme ili 1v1.
+2147|Podešavanja
+2148|Ovde možeš da ponoviš tutorijal u svakom trenutku.
+2149|Završi obilazak
+2150|Dodirni = dalje
+2151|Režim
+2152|Rekord
+2153|Najbolje
+2154|Rekord {mode}: {points}
+2155|Najbolje vreme, Trka na vreme {track}: {time}
+2156|Najbolje vreme, Trka na vreme {track}: još nema
+2157|Otvori prodavnicu
+2158|{count, plural, one {Sanduče, # nepročitana} few {Sanduče, # nepročitane} other {Sanduče, # nepročitanih}}
+2159|Staza: {track}, {region}. Izaberi stazu
+2160|Otvori profil vozača
+2161|Garaža
+2162|Zadaci
+2163|Pass
+2164|Rang-lista
+2165|Rivali
+2166|Sanduče
+2167|Meni
+2168|Podešavanja
+2169|Klasično
+2170|Običan saobraćaj, policija i događaji
+2171|Kontra smer
+2172|Svi ti idu u susret. Koliko dugo možeš da izdržiš?
+2173|Trka na vreme
+2174|5 km, 5 kapija: stigni na cilj pre isteka vremena
+2175|1v1 protiv prijatelja
+2176|Uživo protiv prijatelja, 3 runde
+2177|{count, plural, one {novčić} few {novčića} other {novčića}}
+2178|{name} (zaključano)
+2179|Izmeni profil
+2180|Izaberi sliku profila
+2181|Ukloni sliku profila
+2182|Tvoje ime igrača
+2183|{count, plural, one {#× uspešno} few {#× uspešno} other {#× uspešno}}
+2184|od {km} km
+2185|Propušteno
+2186|Propušteno · {done} / {goal}
+2187|Propušteno · {done} / {goal} km
+2188|{count, plural, one {# novčić nije primljen} few {# novčića nisu primljena} other {# novčića nije primljeno}}
+2189|Rekord
+2190|Vožnje
+2191|Kilometri
+2192|Najduža vožnja
+2193|Najveća brzina
+2194|Za dlaku
+2195|Bekstva od policije
+2196|Slupana policija
+2197|Izbegnuti nestrpljivci
+2198|Upaljen nitro
+2199|Najveći množilac
+2200|Vreme vožnje
+2201|Najduži niz
+2202|Završeni zadaci
+2203|Automobili
+2204|Omiljeni auto
+2205|Promeniti tablicu?
+2206|Premalo novčića
+2207|Dosadašnja tablica
+2208|Nova tablica
+2209|Trenutno stanje
+2210|Cena promene
+2211|Preostalo stanje
+2212|Sledeća promena
+2213|Za ovu promenu tablice potrebno je: {cost}.<br>Tvoje stanje: {balance}.<br>Nedostaje ti još: {missing}.
+2214|{count, plural, one {Promeni za # novčić} few {Promeni za # novčića} other {Promeni za # novčića}}
+2215|Ovu tablicu već neko ima.
+2216|Ovu tablicu već neko ima. Izaberi drugu.
+2217|Cena se promenila. Ništa nije naplaćeno. Proveri novi iznos.
+2218|Baner „{name}“
+2219|Okvir „{name}“
+2220|Nagrade iz prošle sezone
+2221|Osvojeno, ali nije preuzeto. Već dodato: {items}.
+2222|Na Battle Pass
+2223|Battle Pass · nivo {level}, naknadno dodato
+2224|{count}× {item}
+2225|još {d} d {h} h
+2226|još {h} h {m} min
+2227|još {m} min
+2228|Salon
+2229|Prvo napravi profil vozača da bi drugi videli tvoj auto.
+2230|Izloži auto
+2231|Dodirni auto iz svoje garaže. Drugi ga vide sa tvojim lakom i tuningom.
+2232|Izloženo
+2233|Zapamćeno, ali još nije otpremljeno. To će se desiti automatski čim server ponovo bude dostupan.
+2234|Prijavi igrača: {name}
+2235|Zašto prijavljuješ ovog igrača? Proveravamo svaku prijavu.
+2236|Uvredljivo ime
+2237|Uvredljiva tablica ili vozilo
+2238|Prevara ili varanje u igri
+2239|Nešto drugo
+2240|Nije obavezno: šta tačno? (najviše 300 znakova)
+2241|Blokiraj i igrača
+2242|Pošalji prijavu
+2243|Još nemaš onlajn profil.
+2244|Prijava trenutno nije moguća. Pokušaj ponovo kasnije.
+2245|Hvala na prijavi
+2246|Pogledaćemo je.
+2247|Pogledaćemo je. Igrač je blokiran za tebe.
+2248|Blokirani igrači
+2249|Igrač
+2250|Odblokiraj
+2251|Nemaš blokiranih igrača.
+2252|Blokirane igrače ne vidiš na rang-listama i u salonu, a njihovi 1v1 pozivi se ne prikazuju.
+2253|Gotovo
+2254|Iskoristi kod
+2255|Unesi svoj poklon kod i preuzmi ekskluzivne nagrade.
+2256|Poklon kod
+2257|Nalepi
+2258|Nalepi iz privremene memorije
+2259|Lepljenje nije dozvoljeno – dodirni i zadrži, pa izaberi „Nalepi“.
+2260|Iskoristi
+2261|Provera…
+2262|Nalog
+2263|Gost – bez rezervne kopije
+2264|Oflajn – kopija će biti sačuvana kasnije
+2265|Prijavljeno · kopija je na čekanju
+2266|Prijavljeno · sačuvano
+2267|{date} {time}
+2268|još nikad
+2269|Poslednja kopija: <b>{at}</b>
+2270|Poslednja kopija: <b>{at}</b> · novi napredak čeka
+2271|Highway Overdose nalog
+2272|bez imejla
+2273|Tvoj nalog
+2274|Način prijave: {provider}
+2275|Odjavi se
+2276|Sačuvaj kopiju
+2277|Čuvanje…
+2278|Sačuvano.
+2279|Nema veze. Kopija će se automatski sačuvati čim budeš na mreži.
+2280|Čuvanje kopije nije uspelo.
+2281|Odjava je uspela. Tvoja sačuvana igra ostaje na ovom uređaju.
+2282|Obriši nalog
+2283|Zaboravljena lozinka
+2284|Napravi nalog
+2285|Prijavi se
+2286|Unesi svoj imejl. Dobićeš link pomoću kog postavljaš novu lozinku.
+2287|Uz nalog tvoja sačuvana igra ima rezervnu kopiju. Možeš da je preneseš na novi telefon i ništa ne gubiš ako obrišeš aplikaciju.
+2288|Kao gost čuvaš igru samo na ovom uređaju. Ako se aplikacija obriše, napredak nestaje.
+2289|Prijavi se: {provider}
+2290|ili uz Highway Overdose nalog
+2291|Imejl
+2292|Lozinka
+2293|Lozinka (najmanje 8 znakova)
+2294|Ponovi lozinku
+2295|Pošalji link
+2296|Ponovo pošalji imejl
+2297|Pošalji ponovo za {seconds} s
+2298|Nazad na prijavu
+2299|Već imaš nalog? Prijavi se
+2300|Napravi novi nalog
+2301|Zaboravljena lozinka?
+2302|Unesi ispravan imejl.
+2303|Lozinka mora da ima najmanje 8 znakova.
+2304|Unesi lozinku.
+2305|Lozinke se ne poklapaju.
+2306|Ako postoji nalog sa adresom <b>{email}</b>, link je na putu. Proveri i neželjenu poštu.
+2307|Skoro gotovo: poslali smo ti imejl na <b>{email}</b>. Dodirni link u njemu, a zatim se prijavi ovde.
+2308|Prijava je uspela. Tvoja igra se od sada automatski čuva u rezervnoj kopiji.
+2309|Imejl je potvrđen – prijava je uspela.
+2310|Obrisati nalog?
+2311|Brišu se tvoja prijava, sačuvana igra u oblaku i tvoj onlajn profil (rang-lista, prijatelji, salon). To <b>ne može da se opozove</b>.<br><br>Sačuvana igra na ovom uređaju ostaje, a ti nastavljaš kao gost.
+2312|BRISANJE
+2313|Unesi {word} za potvrdu
+2314|Potvrda
+2315|Trajno obriši
+2316|Brisanje…
+2317|Brisanje nije uspelo.
+2318|Tvoj nalog je obrisan.
+2319|Koju sačuvanu igru zadržati?
+2320|Na ovom uređaju i na tvom nalogu nalaze se različite sačuvane igre. Druga će biti zamenjena – pre toga na uređaju pravimo rezervnu kopiju.
+2321|Ovaj uređaj
+2322|Nalog (oblak)
+2323|{km} km · {runs, plural, one {# vožnja} few {# vožnje} other {# vožnji}}
+2324|{cars, plural, one {# auto} few {# auta} other {# auta}} · {coins}
+2325|Spoji obe
+2326|Automobili, delovi i rekordi iz obe. Ime i novčići dolaze sa naloga.
+2327|Nova lozinka
+2328|Nova lozinka (najmanje 8 znakova)
+2329|Ponovi
+2330|Najmanje 8 znakova.
+2331|Lozinka je promenjena. Prijava je uspela.
+2332|Autoput
+2333|Nemačka
+2334|Šumski mostovi i vetrenjače
+2335|Alpski prevoj
+2336|Švajcarska
+2337|Planinsko jezero i vijadukti
+2338|Tokyo Bay
+2339|Japan
+2340|Nadvožnjaci u neonskom svetlu
+2341|Prsten dina
+2342|Emirati
+2343|Peščani grebeni u večernjem svetlu
+2344|Red Canyon
+2345|SAD
+2346|Peščar i čelični mostovi
+2347|{item}: {detail}

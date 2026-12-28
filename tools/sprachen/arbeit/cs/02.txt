@@ -1,0 +1,260 @@
+260|DIAMANTY
+261|BANNER
+262|RÁMEČEK PROFILU
+263|BATTLE PASS
+264|Premium {season}
+265|{count, plural, one {+#<small> mince</small>} few {+#<small> mince</small>} many {+#<small> mince</small>} other {+#<small> mincí</small>}}
+266|{count, plural, one {+#<small> diamant</small>} few {+#<small> diamanty</small>} many {+#<small> diamantu</small>} other {+#<small> diamantů</small>}}
+267|ZÍSKANÉ MINCE
+268|ZÍSKANÉ DIAMANTY
+269|{count, plural, one {+ {n} <small> mince</small>} few {+ {n} <small> mince</small>} many {+ {n} <small> mince</small>} other {+ {n} <small> mincí</small>}}
+270|{count, plural, one {+ {n} <small> diamant</small>} few {+ {n} <small> diamanty</small>} many {+ {n} <small> diamantu</small>} other {+ {n} <small> diamantů</small>}}
+271|{count, plural, one {ZŮSTATEK {n} mince} few {ZŮSTATEK {n} mince} many {ZŮSTATEK {n} mince} other {ZŮSTATEK {n} mincí}}
+272|{count, plural, one {ZŮSTATEK {n} diamant} few {ZŮSTATEK {n} diamanty} many {ZŮSTATEK {n} diamantu} other {ZŮSTATEK {n} diamantů}}
+273|Výkon
+274|Max. rychlost
+275|Přejetím otočíš
+276|ZÁSILKA PŘEVZATA
+277|{count, plural, one {+ # MINCE} few {+ # MINCE} many {+ # MINCE} other {+ # MINCÍ}}
+278|{count, plural, one {+ # DIAMANT} few {+ # DIAMANTY} many {+ # DIAMANTU} other {+ # DIAMANTŮ}}
+279|Jet hned
+280|Do garáže
+281|{kind} · <span>{rarity}</span>
+282|Vozidlo
+283|Lak
+284|Titul
+285|Rámeček profilu
+286|Banner
+287|Odznak
+288|Odměna
+289|Běžné
+290|Vzácné
+291|Epické
+292|Legendární
+293|Zobrazit v garáži
+294|Zobrazit v profilu
+295|Hotovo
+296|Přeskočit vše
+297|Nejdřív si vytvoř profil řidiče s přezdívkou.
+298|Tuto přezdívku má víc hráčů – použij ID řidiče.
+299|Žádný hráč nenalezen.
+300|To jsi ty.
+301|Už jste přátelé nebo je žádost odeslaná.
+302|Příliš mnoho nevyřízených žádostí.
+303|Pozvat jde jen přátele.
+304|Platnost pozvánky vypršela.
+305|Tvůj online profil není v tomto zařízení přihlášený.
+306|Na serveru je jiný nejlepší čas – zajeď ho znovu a pak ho sdílej.
+307|Záznam je poškozený nebo příliš velký.
+308|Tohle teď není dostupné. Zkus to znovu později.
+309|Momentálně bez připojení – zkus to prosím znovu.
+310|Nepovedlo se to.
+311|Zkusit znovu
+312|Odesílání…
+313|Opravdu?
+314|Hotovo
+315|Auto
+316|1v1
+317|1v1 proti přátelům
+318|{rounds, plural, one {# kolo} few {# kola} many {# kola} other {# kol}} · oba jedete současně ve stejném provozu · kdo první nabourá, prohrává kolo · bez policie a ztráty kontroly
+319|Tvoje ID řidiče
+320|Kopírovat
+321|Hotovo ✓
+322|Přezdívka nebo ID řidiče
+323|Přidat
+324|Zadej přezdívku hráče nebo ID řidiče.
+325|Tohoto hráče máš zablokovaného.
+326|Teď jste přátelé!
+327|Žádost odeslána.
+328|Přátelé
+329|– klepnutím pozveš
+330|Zatím žádní přátelé – přidej někoho podle přezdívky nebo ID řidiče.
+331|{count, plural, one {# výhra v 1v1} few {# výhry v 1v1} many {# výhry v 1v1} other {# výher v 1v1}}
+332|Zablokovat
+333|Zablokovat: {name}
+334|Odebrat: {name}
+335|Blokovaní
+336|blokováno
+337|Hráč zablokován.
+338|Přidáno do přátel.
+339|Odebráno z přátel. Sdílené duchy už nevidí ani jeden z vás.
+340|Žádosti
+341|Odeslané
+342|Žádost z {date}
+343|Odesláno {date}
+344|Přijmout
+345|Ne
+346|čeká na odpověď
+347|Stáhnout
+348|Stáhnout žádost pro: {name}
+349|Žádost stažena.
+350|Žádost odmítnuta.
+351|Tato žádost už neexistuje.
+352|Srovnat
+353|Srovnat se: {name}
+354|Srovnání
+355|Ty vs. {name}
+356|Ty
+357|Rozdíl
+358|Oblíbené auto
+359|Rekordy podle režimu
+360|Časovky podle tratě
+361|Časy se počítají jen při stejné verzi tratě, vozidla a pravidel. Pomlčka znamená: zatím žádný nahlášený čas.
+362|Srovnání není možné.
+363|Duch
+364|Duch
+365|Zobrazit ducha: {name}, {world}
+366|Jízdu sdílí
+367|Zapůjčené auto
+368|Jednotné auto, sériové, pro oba stejné
+369|Čas
+370|{delta} oproti tvému nejlepšímu času
+371|Tady ještě nemáš nejlepší čas
+372|Svět
+373|Trať
+374|{count, plural, one {# průjezdní brána} few {# průjezdní brány} many {# průjezdní brány} other {# průjezdních bran}}, cíl na {km} km
+375|Pravidla
+376|{start} s na startu, +{bonus} s za každou bránu
+377|Na startu mají oba stejný provoz, ten pak reaguje na tvou jízdu. Bez nitra, záchrany a extra bonusů. Duch do tebe nemůže narazit.
+378|Spustit časovku
+379|Sdílené časovky
+380|– vidí je jen vybraní přátelé
+381|{time} · pro {count, plural, one {# přítele} few {# přátele} many {# přítele} other {# přátel}}
+382|Zrušit
+383|Smazat?
+384|Duch smazán. Už ho nikdo nenačte.
+385|Sdílet ducha
+386|Zatím nemáš žádné přátele. Nejdřív někoho přidej podle přezdívky nebo ID řidiče.
+387|Otevřít přátele
+388|Vybraní přátelé se můžou utkat s tvou jízdou. Uvidí jen čas a jízdní stopu. Sdílení můžeš kdykoli zrušit; nevybraní přátelé ztratí přístup.
+389|Odeslat
+390|Čas nebyl přijat.
+391|Sdílení se nepovedlo.
+392|{count, plural, one {Sdíleno s # přítelem.} few {Sdíleno se # přáteli.} many {Sdíleno s # přítele.} other {Sdíleno s # přáteli.}}
+393|Sdílení zrušeno pro všechny přátele.
+394|Pozvat na 1v1
+395|Pozvat: {name}
+396|Pozvánku se nepodařilo odeslat.
+397|Čeká se na: {name}…
+398|Pozvánka odeslána. {name} ji musí přijmout – platí 2 minuty.
+399|Žádost o odvetu odeslána. {name} ji musí přijmout – platí 2 minuty.
+400|Žádná odpověď – platnost pozvánky vypršela.
+401|{name} odmítá.
+402|Pozvánka vypršela
+403|Pozvánka už neplatí. Odesílatel: {name}.
+404|{name} tě vyzývá
+405|Pozvánka se otevře, jakmile tady skončíš.
+406|{name} tě vyzývá!
+407|{name} chce odvetu!
+408|1v1 · {rounds, plural, one {# kolo} few {# kola} many {# kola} other {# kol}}
+409|Přijmout
+410|Odmítnout
+411|Pozvánka už neplatí.
+412|Připojování: {name}…
+413|Za chvilku začínáme.
+414|Kolo {round} z {total}
+415|JEĎ!
+416|Kolo vyhráno!
+417|Kolo prohráno
+418|Další kolo za chvilku…
+419|Konec zápasu
+420|Vyhráváš zápas!
+421|{name} vítězí
+422|Výhry v 1v1 celkem: {count}
+423|Odveta?
+424|Chci odvetu
+425|Ne, končím
+426|Odveta se nepovedla – pošli pozvánku ze seznamu přátel.
+427|Zápas zrušen
+428|Zápas zrušen.
+429|Spojení ztraceno – zápas zrušen, nepočítá se.
+430|Připojení není možné – zápas zrušen, nepočítá se.
+431|{name} se nepřipojuje – zápas zrušen.
+432|{name} opouští zápas – nepočítá se.
+433|{name} má jinou verzi hry. Oba hru znovu načtěte, pak bude zápas fungovat.
+434|{distance} m · {score} b.
+435|Všechna auta
+436|Všechna
+437|Vlastníš
+438|Nevlastníš
+439|Jedno auto ve 3D
+440|Mřížka
+441|Seznam
+442|Řadit
+443|Obrátit pořadí
+444|Odemčení
+445|Cena
+446|Výkon (k)
+447|Max. rychlost
+448|Název
+449|Kategorie
+450|Všechny kategorie
+451|Auta na prodej
+452|Lze koupit hned
+454|Speciální úkoly
+455|Značka
+456|Všechny značky
+457|Auto nebo značka
+458|Hledat auto nebo značku
+459|Filtry
+460|Filtry a řazení
+461|{count, plural, one {Filtry a řazení, # aktivní} few {Filtry a řazení, # aktivní} many {Filtry a řazení, # aktivního} other {Filtry a řazení, # aktivních}}
+462|Oblíbené
+463|„{text}“
+464|Obnovit
+465|{count, plural, one {# auto} few {# auta} many {# auta} other {# aut}}
+466|{count, plural, one {# auto} few {# auta} many {# auta} other {# aut}} · {filter}
+467|Zrušit filtry
+468|Všechna dostupná vozidla už vlastníš.
+469|Přepni na „{tab}“ a prohlédni si je.
+470|Zobrazit všechna auta
+471|Oblíbená jsou vždy jen tvoje vlastní auta.
+472|Auto, které ještě chceš získat, označ hvězdičkou jako vysněné.
+473|Zatím nemáš žádná oblíbená auta.
+474|Klepni u svého auta na srdce a najdeš ho tady i úplně vpředu v garáži.
+475|Auta, která jdou koupit, ještě nevlastníš.
+476|Přepni na „{tab}“.
+477|Zobrazit nevlastněná
+478|Teď nejde koupit žádné auto.
+479|Jezdi dál: kilometry odemykají nová auta, mincemi je zaplatíš.
+480|Žádné auto nenalezeno.
+481|{filter} – v záložce „{tab}“
+482|Vybráno
+483|Od {distance}
+484|Pass: úroveň {tier}
+485|Již brzy
+486|Speciální úkol
+487|Oblíbené
+488|Vysněné auto
+489|{n} k
+490|Vzdálenost
+491|Těsně kolem
+492|O vlásek
+493|Skrz mezeru
+494|Slalom
+495|Série
+496|Manévr s nitrem
+497|Sjezdy
+498|Protisměr 5 km
+499|Kontrola zpět
+500|Dokonči 100 jízd, každou aspoň na 1 km
+501|jízd
+502|Projeď kolem 9 sjezdů v jedné jízdě
+503|sjezdů
+504|Ujeď celkem 100 km s jedním a tím samým autem
+505|Projeď 500× těsně kolem nebo o vlásek
+506|manévrů
+507|Ujeď 25 km v jediné jízdě
+508|Nasbírej celkem {points} bodů ve všech jízdách
+509|bodů
+510|Poraz OVERDOSE v režimu Rivalové (nejde koupit)
+511|výhra
+512|Vydrž v režimu Protisměr pět minut v jedné jízdě
+513|sekund
+514|Použít
+515|Použito
+516|Koupit
+517|Sytost
+518|Jas
+519|Barevný kruh: odstín a sytost
+520|Lak

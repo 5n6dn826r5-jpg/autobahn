@@ -1,0 +1,259 @@
+1820|Fäderig
+1821|Tüüfer, wankt weniger, ruhiger bim Spurwächsel
+1822|Handling
+1823|Direkteri Länkig, meh Grip, schnällere Spurwächsel
+1824|Nitro
+1825|Längere und stärchere Schub
+1826|0–100 km/h
+1827|Höchschttempo
+1828|Tüüferlegig
+1829|Wanke
+1830|Stabilität bim Spurwächsel
+1831|Reaktion bim Länke
+1832|Grip
+1833|Spurwächsel-Tempo
+1834|Schub-Duur
+1835|Extra-Tempo
+1836|Schubchraft
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Heckspoiler
+1841|Heckdiffusor
+1842|Frontlippe
+1843|Siiteschweller
+1844|Motorhuube
+1845|Widebody
+1846|Dezent
+1847|Sport
+1848|Race
+1849|Performance
+1850|Breit
+1851|Wagefarb
+1852|Glanzschwarz
+1853|Mattschwarz
+1854|Carbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Underbodeliecht aaschalte
+1859|Vorschau
+1860|Tag
+1861|Nacht
+1862|Modus
+1863|Static
+1864|Breathing
+1865|Rainbow
+1866|Wave
+1867|Dual Color
+1868|Speed
+1869|Pulsiere
+1870|Farbwächsel
+1871|Gluet
+1872|Polizei-Blitz
+1873|Nachtblau
+1875|Farb ändere
+1876|Farb 1
+1877|Farb 2
+1878|Vorne
+1879|Hinde
+1880|Neonfarbe
+1881|Intensität
+1882|us
+1883|Eimol {price} für das Auto zahle, denn sind alli Farbe und Modi gratis.
+1884|Underbode · no {price}
+1885|Underbode chaufe · {price}
+1886|Underbodeliecht
+1887|Oberflächi
+1888|Glanz
+1889|Klari, scharfi Spieglige
+1890|Matt
+1891|Breiti, weichi Liechtreflex
+1892|Satin
+1893|Liechte Siideglanz
+1894|Metallic
+1895|Metallische Schimmer
+1896|Perleffekt
+1897|Zweiti Farb, wächslet mit em Blickwinkel
+1898|Perlfarb
+1899|Perl-Sättigig
+1900|Stärki
+1901|Lack ab Werk
+1902|Ab Werk · {hex}
+1903|Freii Lackwahl für das Auto freigschaltet – alli Farbe und Oberflächene gratis.
+1904|Freii Lackwahl: Eimol {price} für das Auto zahle, denn sind alli Farbe und Oberflächene gratis. De Lack ab Werk isch immer gratis. Guethabe: {balance}
+1905|Freii Lackwahl · no {price}
+1906|Lack chaufe · {price}
+1907|Freii Lackwahl
+1908|Pass-Lack
+1909|Spezial-Lack
+1910|Pass-Lack us em Battle Pass – gratis für alli dini Autos.
+1911|Polarwiiss Perleffekt
+1912|Carbon-Schwarz
+1913|Industrie-Roscht
+1914|Chamäleon
+1915|Chrom Racing Red
+1916|Neon-Glow
+1917|Midnight Run
+1918|Chrom Silber
+1919|Graphit Satin
+1920|Meischterlack
+1921|Farbkreis: Felgefarb
+1922|Felge ab Werk
+1923|Felgefarb für das Auto freigschaltet – alli Farbe gratis.
+1924|Felgefarb: Eimol {price} für das Auto zahle, denn sind alli Farbe gratis. D Felge ab Werk isch immer gratis. Guethabe: {balance}
+1925|Felgefarb · no {price}
+1926|Felge chaufe · {price}
+1927|Felgefarb
+1928|Boost-Farbe
+1929|Original
+1930|Farbkreis: Boost-Farb
+1931|Boost-Farb für das Auto freigschaltet – alli Farbe gratis. Isch nur Optik, de Boost bliibt gliich starch.
+1932|Boost-Farb: Eimol {price} für das Auto zahle, denn sind alli Farbe gratis. Original isch immer gratis. Isch nur Optik, meh Leischtig gits ned. Guethabe: {balance}
+1933|Boost-Farb · no {price}
+1934|Boost chaufe · {price}
+1935|Boost-Farb
+1936|Nummere
+1937|Streife
+1938|Forme
+1939|Flamme
+1940|Sponsore
+1941|Tags
+1942|Rivale
+1943|Modus
+1944|Drehe
+1945|Platziere
+1946|Rückgängig
+1947|Widerhole
+1948|{index} vo {total}
+1949|+ Neue Sticker
+1950|Winkel
+1951|Grössi
+1952|Kopiere
+1953|Wiiter füre
+1954|Wiiter hindere
+1955|Zieh, denn dreht sich s Auto. Ufe oder abe änderet de Blickwinkel, mit zwei Finger zoomsch. Zum Ufchläbe «{place}» uswähle.
+1956|Zum «{name}» ufchläbe tippsch uf e lackierti Stell.
+1957|Zum Verschiebe ziehsch de Sticker oder tippsch det ane, wo er söll sii. Wenn du uf en Sticker tippsch, isch er usgwählt.
+1958|Wähl obe en Sticker us oder tipp uf eine, wo scho chläbt.
+1959|{count, plural, one {Maximal # Sticker pro Auto.} other {Maximal # Sticker pro Auto.}}
+1960|Do goht kei Sticker ane: Schiibe, Liechter, Pneu und Nummereschild sind gschützt.
+1961|Nr. {n}
+1962|Doppelstreife
+1963|Doppelstreife schwarz
+1964|Siitestreife
+1965|Drei Streife
+1966|Speedlines
+1967|Chevrons
+1968|Zielflagge
+1969|Wabe
+1970|Zielschiibe
+1971|Schrägi Balke
+1972|Hot-Rod-Flamme
+1973|Blaui Flamme
+1974|Tribal-Flamme
+1975|Stahl & Feuer
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|PLATZ {place}
+1979|Classic
+1980|Boge
+1981|Neon
+1982|MOTORENÖL FÜR D BAHN
+1983|GRIP FÜR JEDI BAHN
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Willkomme bi Highway Overdose
+1988|Luscht uf e churzi Fahrstund? I paar Minute kennsch alli Manöver, Nitro, Polizei und Events – und am Schluss gits e Belohnig.
+1989|Belohnig: {coins, plural, one {# Münze} other {# Münze}} + {nitro} Nitro
+1990|Tutorial starte
+1991|Ich ha scho mol gspielt
+1992|Tutorial wiitermache?
+1993|Du bisch zletscht bi de Station {n} gsi. Wotsch det wiitermache?
+1994|Wiitermache
+1995|Station {i} / {n}
+1996|Überspringe
+1997|Station überspringe
+1998|Station ▸▸
+1999|Tipp: {text}
+2000|Tutorial überspringe?
+2001|Du chasch es spöter i de Iistellige nomol mache. D Belohnig gits nur, wenn du s ganz Tutorial machsch.
+2002|Jo, überspringe
+2003|Wiiter üebe
+2004|Crash – kei Problem, im Tutorial gohts eifach nomol los.
+2005|Knapp dernäbe – grad nomol!
+2006|Losfahre
+2007|Pünkt
+2008|Manöver
+2009|Nitro
+2010|Usbräche
+2011|Uf de Strecki
+2012|Polizei
+2013|Events
+2014|Ändi vo de Rundi
+2015|Losfahre
+2016|Dis Auto rollt scho. Zieh eimol übers Display – denn gohts los und s Menü verschwindet.
+2017|Los gohts!
+2018|Länke
+2019|Ganz links, denn ganz rechts
+2020|Dis Auto folgt dim Finger. Ziehs ganz uf links und denn ganz uf rechts.
+2021|Loh de Finger eifach druf und schieb uf d Siite – wüsche muesch ned.
+2022|Suuber glänkt!
+2023|Pannestreife
+2024|Churz uf de Pannestreife und zrugg
+2025|Rechts isch de Pannestreife – fahr churz druf und wider weg. Bliibsch länger als 3 Sekunde, chunt d Polizei. Leitplanke berüehrt = Crash.
+2026|Zieh ganz uf rechts, bliib churz det und denn zrugg i d Spur.
+2027|Churz druf, wider weg!
+2028|Pünkt & Multiplikator
+2029|Jedes Manöver git Pünkt. Schaffsch mehreri innert 4 Sekunde, stiigt de Multiplikator bis ×5 (denn gits de «{combo}»). Jede Meter, wo du fahrsch, zählt au.
+2030|Verstande!
+2031|Knapp überholt
+2032|Knapp verbii – under 90 cm
+2033|Überhol s Auto vor dir mit weniger als 90 cm Abstand.
+2034|Bliib i de Spur näbedra, aber zieh ganz dicht a d Linie zu ihm ane.
+2035|Knapp überholt!
+2036|Hoorscharf
+2037|Hoorscharf verbii – under 25 cm
+2038|Jetzt no änger: under 25 cm – fascht Lack a Lack.
+2039|Zieh direkt näbe s ander Auto, während du verbiifahrsch. E chli Muet!
+2040|Hoorscharf!
+2041|Dur d Lücke
+2042|Zmitts dur d Lücke
+2043|Zwei Autos näbenand – fahr i de Mitti zwüsche beidne dure.
+2044|Bliib i de mittlere Spur.
+2045|Dur d Lücke!
+2046|Doppelte Spurwächsel
+2047|Zwei Spure i eim Zug
+2048|Wächsle i eim Zug über zwei Spure – vo ganz links uf ganz rechts oder umgekehrt.
+2049|En schnälle, lange Zug mit em Finger, ohni Stopp.
+2050|Doppelte Spurwächsel!
+2051|Slalom
+2052|Links – rechts – links, schnäll
+2053|Links, rechts, links: drei Spurwächsel schnäll hinderenand.
+2054|Churzi, schnälli Züg hin und här – alles innert {sec} Sekunde.
+2055|Slalom!
+2056|Rechts überholt
+2057|Rechts knapp verbii
+2058|Überhol s Auto knapp uf de rechte Siite.
+2059|Bliib rechts dernäbe und zieh dicht a d Linie ane.
+2060|Rechts überholt!
+2061|Windschatte
+2062|Dicht hinder de Laschtwage, denn use
+2063|Fahr dicht hinder de Laschtwage (under {gap}) und zieh denn use.
+2064|Ganz dicht ane, denn uf d Siite use – bevor du ihm hinde drifahrsch.
+2065|Windschatte!
+2066|Kolonne
+2067|5 Autos i 3 Sekunde
+2068|Überhol föif Autos i 3 Sekunde. D Kolonne vor dir isch perfekt derfür – bliib eifach näbedra.
+2069|Ned i d Kolonne zieh, eifach i de Spur näbedra verbiirausche.
+2070|Kolonne!
+2071|Elefanterenne
+2072|A beidne Laschtwage verbii (links frei)
+2073|Zwei Laschtwage überholed sich und blockiered zwei Spure. Zieh a beidne verbii.
+2074|Di frei Spur isch ganz links.
+2075|Elefanterenne überholt!
+2076|Drängler
+2077|Em Drängler uswiiche und verbii
+2078|Jetzt zieht dir denn grad öpper rücksichtslos i d Spur. Wiich us und fahr a ihm verbii.
+2079|Lueg uf de Blinker – und wiich denn sofort i die Spur us, wo er här chunt.

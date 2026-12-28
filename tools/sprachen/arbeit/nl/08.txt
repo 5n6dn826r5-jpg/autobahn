@@ -1,0 +1,260 @@
+1827|Topsnelheid
+1828|Verlaging
+1829|Overhellen
+1830|Stabiliteit bij baanwissels
+1831|Stuurreactie
+1832|Grip
+1833|Snelheid van baanwissel
+1834|Duur van boost
+1835|Extra snelheid
+1836|Kracht van boost
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Achterspoiler
+1841|Achterdiffuser
+1842|Frontlip
+1843|Sideskirts
+1844|Motorkap
+1845|Widebody
+1846|Subtiel
+1847|Sport
+1848|Race
+1849|Performance
+1850|Breed
+1851|Autokleur
+1852|Glanzend zwart
+1853|Matzwart
+1854|Carbon
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Underglow aan
+1859|Voorbeeld
+1860|Dag
+1861|Nacht
+1862|Modus
+1863|Static
+1864|Breathing
+1865|Rainbow
+1866|Wave
+1867|Dual Color
+1868|Speed
+1869|Pulseren
+1870|Kleurwissel
+1871|Gloed
+1872|Politieflits
+1873|Nachtblauw
+1875|Kleur bewerken
+1876|Kleur 1
+1877|Kleur 2
+1878|Voor
+1879|Achter
+1880|Neonkleuren
+1881|Intensiteit
+1882|uit
+1883|Eenmalig {price} voor deze auto, daarna zijn alle kleuren en modi gratis.
+1884|Underglow · nog {price} nodig
+1885|Underglow kopen · {price}
+1886|Underglow
+1887|Afwerking
+1888|Glans
+1889|Heldere, scherpe spiegelingen
+1890|Mat
+1891|Brede, zachte lichtreflecties
+1892|Satijn
+1893|Lichte zijdeglans
+1894|Metallic
+1895|Metaalachtige glans
+1896|Parelmoer
+1897|Tweede kleur, verandert met de kijkhoek
+1898|Parelkleur
+1899|Parelverzadiging
+1900|Sterkte
+1901|Fabriekslak
+1902|Fabriek · {hex}
+1903|Vrije lakkeuze ontgrendeld voor deze auto – alle kleuren en afwerkingen gratis.
+1904|Vrije lakkeuze: eenmalig {price} voor deze auto, daarna zijn alle kleuren en afwerkingen gratis. Fabriekslak is altijd gratis. Saldo: {balance}
+1905|Vrije lakkeuze · nog {price} nodig
+1906|Lak kopen · {price}
+1907|Vrije lakkeuze
+1908|Pass-lakken
+1909|Speciale lakken
+1910|Pass-lak uit de Battle Pass – gratis voor al je auto’s.
+1911|Poolwit parelmoer
+1912|Carbonzwart
+1913|Industriële roest
+1914|Kameleon
+1915|Chroom Racing Red
+1916|Neonglow
+1917|Midnight Run
+1918|Chroom zilver
+1919|Grafiet satijn
+1920|Meesterlak
+1921|Kleurencirkel: velgkleur
+1922|Standaardvelg
+1923|Velgkleur ontgrendeld voor deze auto – alle kleuren gratis.
+1924|Velgkleur: eenmalig {price} voor deze auto, daarna zijn alle kleuren gratis. De standaardvelg is altijd gratis. Saldo: {balance}
+1925|Velgkleur · nog {price} nodig
+1926|Velgen kopen · {price}
+1927|Velgkleur
+1928|Boostkleuren
+1929|Origineel
+1930|Kleurencirkel: boostkleur
+1931|Boostkleur ontgrendeld voor deze auto – alle kleuren gratis. Alleen voor de looks, de boost blijft even sterk.
+1932|Boostkleur: eenmalig {price} voor deze auto, daarna zijn alle kleuren gratis. Origineel is altijd gratis. Alleen voor de looks, geen extra prestaties. Saldo: {balance}
+1933|Boostkleur · nog {price} nodig
+1934|Boost kopen · {price}
+1935|Boostkleur
+1936|Nummers
+1937|Strepen
+1938|Vormen
+1939|Vlammen
+1940|Sponsors
+1941|Tags
+1942|Rivalen
+1943|Modus
+1944|Draaien
+1945|Plaatsen
+1946|Ongedaan maken
+1947|Opnieuw uitvoeren
+1948|{index} van {total}
+1949|+ Nieuwe sticker
+1950|Rotatie
+1951|Grootte
+1952|Dupliceren
+1953|Naar voren
+1954|Naar achteren
+1955|Sleep om de auto te draaien, sleep omhoog of omlaag voor een andere kijkhoek, zoom met twee vingers. Kies “{place}” om te plakken.
+1956|Tik op een gelakte plek om “{name}” te plakken.
+1957|Versleep de sticker of tik op een andere plek. Tik op een sticker om hem te selecteren.
+1958|Kies hierboven een sticker of tik op een sticker die al op de auto zit.
+1959|{count, plural, one {Maximaal # sticker per auto.} other {Maximaal # stickers per auto.}}
+1960|Hier kan geen sticker: ruiten, lampen, banden en kenteken zijn beschermd.
+1961|Nr. {n}
+1962|Dubbele streep
+1963|Dubbele streep zwart
+1964|Zijstreep
+1965|Drie strepen
+1966|Speedlines
+1967|Chevrons
+1968|Finishvlag
+1969|Honingraat
+1970|Schietschijf
+1971|Schuine strepen
+1972|Hotrodvlammen
+1973|Blauwe vlammen
+1974|Tribalvlammen
+1975|Stahl & Feuer
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|PLAATS {place}
+1979|Classic
+1980|Boog
+1981|Neon
+1982|MOTOROLIE VOOR ELKE BAAN
+1983|GRIP OP ELKE BAAN
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Welkom bij Highway Overdose
+1988|Zin in een korte rijles? In een paar minuten ken je alle manoeuvres, nitro, politie en events – en aan het eind krijg je een beloning.
+1989|Beloning: {coins, plural, one {# munt} other {# munten}} + {nitro} nitro
+1990|Tutorial starten
+1991|Terugkerende speler
+1992|Tutorial hervatten?
+1993|Je was gebleven bij les {n}. Wil je daar verdergaan?
+1994|Verdergaan
+1995|Les {i} / {n}
+1996|Overslaan
+1997|Les overslaan
+1998|Les ▸▸
+1999|Tip: {text}
+2000|Tutorial overslaan?
+2001|Je kunt hem later opnieuw doen via de instellingen. De beloning krijg je alleen voor de complete tutorial.
+2002|Ja, overslaan
+2003|Verder oefenen
+2004|Crash – geen probleem, in de tutorial begin je gewoon opnieuw.
+2005|Net niet – meteen nog een keer!
+2006|Wegrijden
+2007|Punten
+2008|Manoeuvres
+2009|Nitro
+2010|Slippen
+2011|Onderweg
+2012|Politie
+2013|Events
+2014|Einde rit
+2015|Wegrijden
+2016|Je auto rolt al. Veeg één keer over het scherm – dan ga je los en verdwijnt de menubalk.
+2017|Daar gaan we!
+2018|Sturen
+2019|Helemaal links, dan helemaal rechts
+2020|Je auto volgt je vinger. Sleep hem helemaal naar links en dan helemaal naar rechts.
+2021|Laat je vinger gewoon liggen en schuif opzij – vegen hoeft niet.
+2022|Mooi gestuurd!
+2023|Vluchtstrook
+2024|Even op de vluchtstrook en terug
+2025|Rechts ligt de vluchtstrook – rijd er even op en weer af. Blijf je er langer dan 3 seconden, dan komt de politie. Vangrail raken = crash.
+2026|Sleep helemaal naar rechts, blijf er even en ga terug naar je baan.
+2027|Even erop, weer eraf!
+2028|Punten & multiplier
+2029|Elke manoeuvre levert punten op. Doe je er meerdere binnen 4 seconden, dan stijgt de multiplier tot ×5 (dan krijg je “{combo}”). Elke gereden meter telt ook mee.
+2030|Begrepen!
+2031|Krap ingehaald
+2032|Krap langs – minder dan 90 cm
+2033|Haal de auto voor je in met minder dan 90 cm afstand.
+2034|Blijf op de baan ernaast, maar sleep dicht naar de lijn aan zijn kant.
+2035|Krap ingehaald!
+2036|Rakelings
+2037|Rakelings langs – minder dan 25 cm
+2038|Nu nog krapper: minder dan 25 cm – bijna lak tegen lak.
+2039|Sleep er vlak naast terwijl je voorbijrijdt. Beetje lef!
+2040|Rakelings!
+2041|Door het gat
+2042|Midden door het gat
+2043|Twee auto’s naast elkaar – rijd er precies tussendoor.
+2044|Blijf op de middelste baan.
+2045|Door het gat!
+2046|Dubbele baanwissel
+2047|Twee banen in één beweging
+2048|Wissel in één beweging over twee banen – van helemaal links naar helemaal rechts of andersom.
+2049|Eén snelle, lange haal met je vinger, zonder te stoppen.
+2050|Dubbele baanwissel!
+2051|Slalom
+2052|Links – rechts – links, snel
+2053|Links, rechts, links: drie baanwissels snel achter elkaar.
+2054|Korte, snelle halen heen en weer – alles binnen {sec, plural, one {# seconde} other {# seconden}}.
+2055|Slalom!
+2056|Rechts ingehaald
+2057|Rechts krap langs
+2058|Haal de auto krap in aan de rechterkant.
+2059|Blijf er rechts naast en sleep dicht naar de lijn.
+2060|Rechts ingehaald!
+2061|Slipstream
+2062|Dicht achter de truck, dan eruit
+2063|Rijd dicht achter de truck (minder dan {gap}) en wijk dan uit.
+2064|Heel dichtbij, dan opzij eruit – voordat je erop knalt.
+2065|Slipstream!
+2066|Colonne
+2067|5 auto’s in 3 seconden
+2068|Haal vijf auto’s in binnen 3 seconden. De colonne voor je is er perfect voor – blijf er gewoon naast.
+2069|Sleep niet de colonne in, maar scheur er gewoon langs op de baan ernaast.
+2070|Colonne!
+2071|Truckduel
+2072|Langs beide trucks (links is vrij)
+2073|Twee trucks halen elkaar in en blokkeren twee banen. Ga ze allebei voorbij.
+2074|De vrije baan is helemaal links.
+2075|Truckduel ingehaald!
+2076|Bumperklever
+2077|Ontwijk de bumperklever en ga erlangs
+2078|Zo meteen schiet iemand zonder te kijken jouw baan op. Wijk uit en rijd erlangs.
+2079|Let op het knipperlicht – wijk dan meteen uit naar de baan waar de ander vandaan komt.
+2080|Bumperklever ontweken!
+2081|Op het nippertje
+2082|Pas bij “{now}” uitwijken
+2083|Rijd op de langzame auto af en wissel pas op het allerlaatste moment van baan.
+2084|Wacht op “{now}” – het spel wordt daarvoor even langzamer.
+2085|Nu!
+2086|Op het nippertje!
+2087|Nitro

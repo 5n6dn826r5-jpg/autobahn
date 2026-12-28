@@ -1,0 +1,260 @@
+1562||Der Premium-Pass ist gerade nicht im Shop.|The Premium Pass isn’t in the shop right now.|shop.error.off: Meldung: Premium-Pass wird zurzeit nicht angeboten
+1563||Der Kauf konnte noch nicht bestätigt werden. Er wird beim nächsten Start erneut geprüft.|The purchase couldn’t be confirmed yet. It will be checked again the next time you start the game.|shop.error.verify: Meldung: bezahlt, aber der Server konnte es noch nicht prüfen. „Start“ = Spielstart
+1564||Das hat nicht geklappt. Es wurde nichts gebucht.|That didn’t work. Nothing was charged.|shop.error.unknown: Meldung bei unbekanntem Fehler im Shop
+1565|24|Diamanten tauschen|Exchange diamonds|shop.hero.exchange: Shop, Reiter Münzen: kleine Zeile über der großen Überschrift „Münzen“. Man gibt Diamanten aus und erhält Münzen
+1566|20|Webshop|Web shop|shop.hero.webshop: Shop, Reiter Diamanten im Browser: kleine Zeile über der Überschrift. Verkauf auf der Website
+1567|20|Store|Store|shop.hero.store: Shop, Reiter Diamanten in der App: kleine Zeile über der Überschrift. Gemeint ist der App-Store des Handys
+1568|20|Boost|Boost|shop.hero.nitro: Shop, Reiter Nitro: kleine Zeile über der Überschrift „Nitro“. Boost = Tempo-Schub
+1569|34|Ein Vorrat für alle Autos|One supply for all cars|shop.hero.nitroText: Shop, Reiter Nitro: Zeile unter der Überschrift. Gekauftes Nitro gilt für jedes eigene Auto
+1570|20|Saison {no}|Season {no}|shop.hero.season: Shop, Reiter Battle Pass: kleine Zeile über dem Namen der Saison. no = Nummer, z. B. 01
+1571|20|Gratis|Free|shop.free.heading: Shop, Überschrift über den kostenlosen Belohnungen (für das Ansehen eines Werbevideos)
+1572|34|Gratis: {coins, plural, one {# Münze} other {# Münzen}} + {nitro} Nitro|Free: {coins, plural, one {# coin} other {# coins}} + {nitro} nitro|shop.free.gift: Shop, Zeile mit kostenloser Belohnung. coins = Münzen, nitro = Anzahl Nitro-Kanister
+1573|40|Video ansehen · noch {left}× heute|Watch a video · {left}× left today|shop.free.giftLeft: Shop, kleine Zeile darunter: Werbevideo ansehen, left = wie oft es heute noch geht
+1574|44|Für heute aufgebraucht – morgen wieder|Used up for today – back tomorrow|shop.free.usedUp: Shop, kleine Zeile: Tagesgrenze der kostenlosen Belohnung erreicht
+1575|32|Doppelte Battle-Pass-XP|Double Battle Pass XP|shop.free.xp: Shop, Zeile mit kostenloser Belohnung: eine Fahrt bringt doppelte Erfahrungspunkte
+1576|44|Aktiv für deine nächste Fahrt|Active for your next run|shop.free.xpActive: Shop, kleine Zeile: doppelte XP sind schon eingeschaltet. Fahrt = eine Spielrunde
+1577|44|Für die nächste Fahrt · noch {left}× heute|For the next run · {left}× left today|shop.free.xpLeft: Shop, kleine Zeile: gilt für eine Fahrt, left = wie oft es heute noch geht
+1578|32|Tägliches Glücksrad|Daily lucky wheel|shop.free.wheel: Shop, Zeile: Glücksrad, einmal am Tag drehen
+1579|44|Münzen, Nitro oder XP-Boost gewinnen|Win coins, nitro, or an XP boost|shop.free.wheelText: Shop, kleine Zeile: mögliche Gewinne am Glücksrad
+1580|44|Heute schon gedreht – morgen wieder|Already spun today – back tomorrow|shop.free.wheelUsed: Shop, kleine Zeile: Glücksrad wurde heute schon gedreht
+1581||+{coins, plural, one {# Münze} other {# Münzen}} und {nitro} Nitro erhalten.|+{coins, plural, one {# coin} other {# coins}} and {nitro} nitro received.|shop.free.giftReceived: Shop, Bestätigung nach dem Werbevideo
+1582||Doppelte Battle-Pass-XP für deine nächste Fahrt aktiv.|Double Battle Pass XP active for your next run.|shop.free.xpReceived: Shop, Bestätigung nach dem Werbevideo
+1583|20|Video läuft …|Video playing…|shop.video.running: Status, während ein Werbevideo gezeigt wird (Shop, Glücksrad, Knöpfe nach einem Crash)
+1584||Kein Video verfügbar oder abgebrochen – es gab nichts. Versuch es gleich noch einmal.|No video available or it was canceled – no reward this time. Try again in a moment.|shop.video.noReward: Shop, Hinweis: kein Werbevideo vorhanden oder vorzeitig geschlossen, deshalb keine Belohnung
+1585||Kein Video verfügbar oder abgebrochen. Versuch es gleich noch einmal.|No video available or it was canceled. Try again in a moment.|shop.video.unavailable: Glücksrad, Hinweis: ohne ganz angesehenes Werbevideo dreht das Rad nicht
+1586|22|Glücksrad|Lucky wheel|shop.wheel.title: Fenster mit dem Glücksrad: Überschrift
+1587||1× am Tag drehen – nach einem kurzen Video.|Spin once a day – after a short video.|shop.wheel.rule: Glücksrad, Regel über dem Knopf
+1588||Heute schon gedreht – morgen wieder.|Already spun today – back tomorrow.|shop.wheel.used: Glücksrad, wenn heute schon gedreht wurde (ganzer Satz mit Punkt)
+1589|24|Drehen · Video|Spin · Video|shop.wheel.spin: Glücksrad, Knopf: startet ein Werbevideo und dreht danach das Rad
+1590||Das Rad dreht …|The wheel is spinning…|shop.wheel.spinning: Glücksrad, Status während der Drehung
+1591||Gewonnen: <b>{prize}</b>|You won: <b>{prize}</b>|shop.wheel.won: Glücksrad, Ergebnis. prize = Gewinn, z. B. „500 Münzen“ oder „2 Nitro“
+1592||Gewonnen: <b>{prize}</b> – im Battle Pass unter Boosts aktivieren.|You won: <b>{prize}</b> – activate it in the Battle Pass under Boosts.|shop.wheel.wonBoost: Glücksrad, Ergebnis XP-Boost. „Boosts“ ist der Name des Abschnitts im Battle Pass
+1593|30|XP-Boost (3 Fahrten)|XP boost (3 runs)|shop.wheel.prizeBoost: Glücksrad, Gewinn: drei Fahrten lang mehr Erfahrungspunkte
+1594|8|{n}× N₂O|{n}× N₂O|shop.wheel.fieldNitro: Beschriftung eines Felds auf dem Glücksrad: Anzahl Nitro-Kanister (N₂O = Nitro) [darf gleich bleiben]
+1595|8|XP ×2|XP ×2|shop.wheel.fieldXp: Beschriftung eines Felds auf dem Glücksrad: doppelte Erfahrungspunkte [darf gleich bleiben]
+1596|26|Münzen tauschen|Exchange for coins|shop.exchange.title: Titel des Bestätigungsfensters und Knopf: Diamanten ausgeben, um Münzen zu erhalten (nicht umgekehrt). Kein Echtgeld
+1597||Gerade gibt es keine Tauschangebote.|There are no exchange offers right now.|shop.exchange.none: Shop, Reiter Münzen: Liste ist leer. Tausch = Diamanten gegen Münzen
+1598|30|Tausch wählen|Choose an exchange|shop.exchange.choose: Shop, Reiter Münzen: Überschrift über der Liste der Angebote (Diamanten gegen Münzen)
+1599||{coins, plural, one {# Münze} other {# Münzen}} für {diamonds, plural, one {# Diamant} other {# Diamanten}}|{coins, plural, one {# coin} other {# coins}} for {diamonds, plural, one {# diamond} other {# diamonds}}|shop.exchange.aria: Vorlesetext eines Angebots: coins = was man erhält, diamonds = was man bezahlt
+1600||{coins, plural, one {# Münze} other {# Münzen}} für {diamonds, plural, one {# Diamant} other {# Diamanten}} – zu wenig Diamanten|{coins, plural, one {# coin} other {# coins}} for {diamonds, plural, one {# diamond} other {# diamonds}} – not enough diamonds|shop.exchange.ariaShort: Vorlesetext eines Angebots, wenn das Guthaben nicht reicht. coins = was man erhält, diamonds = was man bezahlt
+1601|38|{percent} % mehr Münzen je Diamant|{percent}% more coins per diamond|shop.exchange.bonus: Shop, kleine Zeile am Angebot: Mengenvorteil gegenüber dem kleinsten Tausch. percent = Zahl ohne Prozentzeichen; Abstand vor % nach den Regeln der Sprache
+1602||Du bezahlst mit Diamanten aus deinem Guthaben – kein Echtgeld, kein Rücktausch.|You pay with diamonds from your balance – no real money, no exchanging back.|shop.exchange.info: Shop, Reiter Münzen, Hinweis unter der Liste. Rücktausch = Münzen wieder in Diamanten
+1603||Ausgabe aus deinem Guthaben. Kein Rücktausch.|Paid from your balance. Coins can’t be exchanged back.|shop.exchange.terms: Bestätigungsfenster beim Tausch: bezahlt wird mit vorhandenen Diamanten; Münzen lassen sich nicht zurücktauschen
+1604|28|{count, plural, one {# Diamant} other {# Diamanten}} tauschen|Exchange {count, plural, one {# diamond} other {# diamonds}}|shop.exchange.confirm: Knopf, der den Tausch auslöst. count = Diamanten, die ausgegeben werden
+1605||{count, plural, one {# Münze} other {# Münzen}} gutgeschrieben.|{count, plural, one {# coin} other {# coins}} added.|shop.exchange.done: Shop, Bestätigung nach dem Tausch. count = erhaltene Münzen
+1606|22|Du bekommst|You get|shop.label.receive: Bestätigungsfenster, linke Spalte: was man erhält (rechts steht die Menge Münzen)
+1607|22|Kosten|Cost|shop.label.cost: Bestätigungsfenster, linke Spalte: was man bezahlt (rechts steht die Menge Diamanten)
+1608|22|Dein Guthaben|Your balance|shop.label.balance: Bestätigungsfenster, linke Spalte: vorhandene Diamanten
+1609|24|Diamanten danach|Diamonds after|shop.label.diamondsAfter: Bestätigungsfenster, linke Spalte: Diamanten, die nach dem Kauf übrig bleiben
+1610|24|Münzen danach|Coins after|shop.label.coinsAfter: Bestätigungsfenster, linke Spalte: Münzstand nach dem Tausch
+1611|22|Saison|Season|shop.label.season: Bestätigungsfenster, linke Spalte: Battle-Pass-Saison (rechts steht die Kennung)
+1612||<b>Dir fehlen {count, plural, other {#{open} Diamanten{close}}}.</b>|<b>You’re {count, plural, one {#{open} diamond{close}} other {#{open} diamonds{close}}} short.</b>|shop.short.missing: Bestätigungsfenster, wenn das Guthaben nicht reicht. Der ganze Satz steht fett (<b>…</b>). count = fehlende Diamanten. {open} und {close} umschließen das Wort „Diamanten“ samt Leerzeichen davor (eigene Farbe): beide genau einmal behalten, die Zahl (#) bleibt außerhalb. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen.
+1613|28|Zu den Diamantpaketen|See diamond packs|shop.short.toPacks: Knopf: öffnet den Reiter, in dem man Diamanten kaufen kann (kauft nichts)
+1614|24|Wird gebucht …|Processing…|shop.action.booking: Knopf, während der Server den Kauf mit Diamanten bucht
+1615|28|Neue Vorschau nötig|New preview needed|shop.action.newPreview: Knopf (gesperrt): Angebot hat sich geändert, das Fenster muss neu geöffnet werden
+1616|28|{count, plural, one {# Diamant} other {# Diamanten}} ausgeben|Spend {count, plural, one {# diamond} other {# diamonds}}|shop.action.spend: Knopf, der den Kauf auslöst. count = Preis in Diamanten
+1617||Gerade gibt es keine Diamantpakete.|There are no diamond packs right now.|shop.pack.none: Shop, Reiter Diamanten: Liste ist leer
+1618|24|Pakete|Packs|shop.pack.heading: Shop, Reiter Diamanten: Überschrift über den Diamantpaketen
+1619||Diamantpaket {name}, {count, plural, one {# Diamant} other {# Diamanten}}, {price} – {status}|{name} diamond pack, {count, plural, one {# diamond} other {# diamonds}}, {price} – {status}|shop.pack.aria: Vorlesetext eines Diamantpakets. name = Paketname (Eigenname wie „Turbo“), price = Preis mit Währung oder „Preis nicht verfügbar“, status = was der Knopf tut
+1620||Preis nicht verfügbar|Price not available|shop.pack.noPrice: Teil des Vorlesetexts eines Diamantpakets, steht anstelle des Preises
+1621||Noch nicht freigeschaltet|Not available yet|shop.pack.statusClosed: Vorlesetext, Zustand eines Diamantpakets: Käufe sind noch ausgeschaltet
+1622||Nicht verfügbar|Not available|shop.pack.statusUnavailable: Vorlesetext, Zustand eines Diamantpakets
+1623||Im Webshop kaufen|Buy in the web shop|shop.pack.statusWeb: Vorlesetext, Aktion eines Diamantpakets: Kauf auf der Website
+1624||Kaufen|Buy|shop.pack.statusBuy: Vorlesetext, Aktion eines Diamantpakets: Kauf über den App-Store
+1625||Preis lädt …|Loading price…|shop.pack.statusLoading: Vorlesetext, Zustand eines Diamantpakets
+1626|40|Paket {name}|{name} pack|shop.pack.sub: Shop, kleine Zeile unter der Menge. name = Paketname (Eigenname: Starter, Turbo, Nitro, Overdrive, Overdose)
+1627|44|Paket {name} · {unit} je 100|{name} pack · {unit} per 100|shop.pack.subUnit: Shop, kleine Zeile unter der Menge. unit = Preis mit Währung für 100 Diamanten. Um „je 100“ stehen geschützte Leerzeichen
+1628|50|Paket {name} · bester Stückpreis|{name} pack · best unit price|shop.pack.subBest: Shop, kleine Zeile unter der Menge: dieses Paket hat den niedrigsten Preis pro Diamant
+1629|62|Paket {name} · {unit} je 100 · bester Stückpreis|{name} pack · {unit} per 100 · best unit price|shop.pack.subUnitBest: Shop, kleine Zeile unter der Menge. unit = Preis mit Währung für 100 Diamanten; niedrigster Preis pro Diamant
+1630||Kauf mit echtem Geld im Webshop auf highwayoverdose.com. Die Diamanten erscheinen danach automatisch im Spiel.|Real-money purchase in the web shop at highwayoverdose.com. The diamonds then appear in the game automatically.|shop.pack.infoWeb: Shop, Hinweis unter den Paketen (Browser). Die Adresse bleibt unverändert
+1631||Kauf mit echtem Geld über deinen Store. Es gilt der dort angezeigte Preis.|Real-money purchase through your store. The price shown there applies.|shop.pack.infoStore: Shop, Hinweis unter den Paketen (App). Store = App Store oder Google Play
+1632||Diamanten verfallen nicht, auch nicht beim Saisonwechsel. Keine Auszahlung, kein Rücktausch, kein Handel zwischen Spielern.|Diamonds don’t expire, not even when the season changes. No cash-out, no exchanging back, no trading between players.|shop.pack.terms: Shop, Kleingedrucktes unter den Diamantpaketen. Keine Auszahlung = nicht in Geld umwandelbar
+1633|22|Diamantpaket|Diamond pack|shop.pack.kicker: Kauffenster für ein Paket: kleine Zeile ganz oben
+1634|14|Fahrer|Driver|shop.pack.driver: Kauffenster: für wen gekauft wird (Spieler); darunter steht der Fahrername
+1635|14|Gast|Guest|shop.pack.guest: Kauffenster: steht anstelle des Fahrernamens, wenn es keinen gibt
+1636|18|Gesamtpreis|Total price|shop.pack.total: Kauffenster: über dem Preis in echtem Geld
+1637||Kauf mit echtem Geld|Real-money purchase|shop.pack.realMoney: Kauffenster, Kleingedrucktes
+1638||Kauf mit echtem Geld · {price}|Real-money purchase · {price}|shop.pack.realMoneyPrice: Kauffenster, Kleingedrucktes. price = Preis mit Währung
+1639||Der Kauf läuft im Webshop. Melde dich dort mit demselben Spielkonto an.|The purchase takes place in the web shop. Sign in there with the same game account.|shop.pack.viaWeb: Kauffenster, Kleingedrucktes (Browser)
+1640||Der Store zeigt dir den endgültigen Preis und fragt nach deiner Bestätigung.|The store shows you the final price and asks you to confirm.|shop.pack.viaStore: Kauffenster, Kleingedrucktes (App). Store = App Store oder Google Play
+1641|22|Webshop öffnen|Open web shop|shop.pack.openWeb: Kauffenster, Hauptknopf im Browser: öffnet die Website, kauft noch nichts
+1642|22|Weiter zum Store|Continue to store|shop.pack.openStore: Kauffenster, Hauptknopf in der App: weiter zum App Store oder zu Google Play
+1643||Webshop geöffnet. Nach dem Kauf erscheinen die Diamanten hier.|Web shop opened. After the purchase, the diamonds will appear here.|shop.pack.webOpened: Shop, Hinweis nach dem Öffnen der Website
+1644||{count, plural, one {# Diamant} other {# Diamanten}} gutgeschrieben.|{count, plural, one {# diamond} other {# diamonds}} added.|shop.pack.done: Shop, Bestätigung nach einem Kauf mit echtem Geld
+1645|16|Testmodus|Test mode|shop.test.badge: Shop, Etikett: Käufe werden nur ausprobiert
+1646||Es wird kein echtes Geld abgebucht.|No real money will be charged.|shop.test.text: Shop, Satz hinter dem Etikett „Testmodus“
+1647|30|Stufen überspringen|Skip tiers|shop.skip.title: Battle Pass: Stufen mit Diamanten sofort freischalten (Knopf, Überschrift, Fenstertitel)
+1648|30|Mit Diamanten · ab {n}|With diamonds · from {n}|shop.skip.from: Knopf im Battle Pass, zweite Zeile. n = kleinster Preis in Diamanten
+1649||Gerade läuft keine Saison. Stufen können nicht gekauft werden.|There’s no season running right now. Tiers can’t be bought.|shop.skip.noSeason: Shop, Reiter Battle Pass: zwischen zwei Saisons
+1650||Du hast die letzte Stufe erreicht.|You’ve reached the last tier.|shop.skip.done: Shop, Reiter Battle Pass: es gibt keine Stufe mehr zu kaufen
+1651|20|Bis zum Ende|To the last tier|shop.skip.toEnd: Shop, Angebot: alle restlichen Stufen des Battle Pass
+1652|20|{count, plural, one {# Stufe} other {# Stufen}}|{count, plural, one {# tier} other {# tiers}}|shop.skip.tiers: Shop, Angebot: Anzahl Battle-Pass-Stufen
+1653|28|Stufe {from} auf {to}|Tier {from} to {to}|shop.skip.fromTo: Shop, kleine Zeile am Angebot: von der aktuellen Stufe bis zur neuen Stufe im Battle Pass
+1654|52|Stufe {from} auf {to} · je Stufe {percent} % günstiger|Tier {from} to {to} · {percent}% cheaper per tier|shop.skip.fromToSaving: Shop, kleine Zeile am Angebot mit Mengenvorteil. percent = Zahl ohne Prozentzeichen; Abstand vor % nach den Regeln der Sprache
+1655||Du bist auf Stufe {level} von {tiers}. Stufen schalten die Belohnungen frei, die du dann wie gewohnt abholst. Premium-Belohnungen gibt es nur mit dem Premium-Pass – ein Stufenkauf schaltet ihn nicht frei.|You’re on tier {level} of {tiers}. Tiers unlock the rewards, which you then claim as usual. Premium rewards are only available with the Premium Pass – buying tiers doesn’t unlock it.|shop.skip.info: Shop, Reiter Battle Pass, Kleingedrucktes. „ihn“ = den Premium-Pass
+1656||Diese Belohnungen werden abholbar:|You’ll be able to claim these rewards:|shop.skip.rewards: Fenster „Stufen überspringen“, Zeile über der Liste der Belohnungen
+1657||Diese Belohnungen werden abholbar (Premium nur mit Premium-Pass):|You’ll be able to claim these rewards (premium only with the Premium Pass):|shop.skip.rewardsNoPremium: Fenster „Stufen überspringen“, Zeile über der Liste, wenn der Spieler den Premium-Pass nicht hat
+1658|6|Stufe|Tier|shop.skip.colTier: Belohnungsliste, Spaltenkopf: Nummer der Battle-Pass-Stufe (sehr schmale Spalte)
+1659|14|Gratis|Free|shop.skip.colFree: Belohnungsliste, Spaltenkopf: kostenlose Reihe des Battle Pass
+1660|14|Premium|Premium|shop.skip.colPremium: Belohnungsliste, Spaltenkopf: Reihe des Premium-Passes [darf gleich bleiben]
+1661|22|Aktuelle Stufe|Current tier|shop.skip.current: Fenster „Stufen überspringen“, linke Spalte: Battle-Pass-Stufe jetzt
+1662|22|Zielstufe|Target tier|shop.skip.target: Fenster „Stufen überspringen“, linke Spalte: Battle-Pass-Stufe nach dem Kauf
+1663||Dein Fortschritt innerhalb der Stufe bleibt erhalten. Fahrerlevel und Bestenliste ändern sich nicht.|Your progress within the tier is kept. Your driver level and the leaderboard don’t change.|shop.skip.terms: Fenster „Stufen überspringen“, Kleingedrucktes. Fahrerlevel = Stufe des Spielerprofils, nicht Battle Pass
+1664||Stufe {level} erreicht. Hol dir deine Belohnungen im Battle Pass.|Tier {level} reached. Claim your rewards in the Battle Pass.|shop.skip.reached: Shop, Bestätigung nach dem Stufenkauf
+1665|20|Premium-Pass|Premium Pass|shop.premium.name: Produktname: bezahlte Reihe des Battle Pass
+1666|28|Schon freigeschaltet|Already unlocked|shop.premium.unlocked: Shop, kleine Zeile unter „Premium-Pass“: gehört dem Spieler schon
+1667|28|Diese Saison|This season|shop.premium.thisSeason: Shop, neben oder unter „Premium-Pass“: gilt nur für die laufende Saison
+1668|28|Premium freischalten|Unlock premium|shop.premium.unlock: Fenstertitel: Premium-Pass mit Diamanten kaufen
+1669||Schaltet die Premium-Reihe dieser Saison frei, auch für schon erreichte Stufen. Gilt nur für die laufende Saison.|Unlocks this season’s premium track, including for tiers you’ve already reached. Only valid for the current season.|shop.premium.terms: Fenster „Premium freischalten“, Kleingedrucktes
+1670||Premium-Pass freigeschaltet. Hol dir deine Premium-Belohnungen im Battle Pass.|Premium Pass unlocked. Claim your premium rewards in the Battle Pass.|shop.premium.done: Shop, Bestätigung nach dem Kauf
+1671|30|Banner „{name}“|“{name}” banner|shop.reward.bannerNamed: Belohnungsliste: Hintergrundbild der Fahrerkarte. name = Name des Banners. Anführungszeichen der Sprache benutzen
+1672|20|Banner|Banner|shop.reward.banner: Belohnungsliste: Hintergrundbild der Fahrerkarte, Name unbekannt
+1673|30|Rahmen „{name}“|“{name}” frame|shop.reward.frameNamed: Belohnungsliste: Rahmen um das Profilbild. name = Name des Rahmens. Anführungszeichen der Sprache benutzen
+1674|20|Rahmen|Frame|shop.reward.frame: Belohnungsliste: Rahmen um das Profilbild, Name unbekannt
+1675|20|Belohnung|Reward|shop.reward.other: Belohnungsliste: Belohnung ohne bekannten Namen
+1676||{coins, plural, one {# Münze} other {# Münzen}} aus dem Shop übernommen.|{coins, plural, one {# coin} other {# coins}} added from the shop.|shop.grant.coins: Shop, Hinweis: Gutschrift vom Server ist im Spielstand angekommen
+1677||{tiers, plural, one {# Battle-Pass-Stufe} other {# Battle-Pass-Stufen}} aus dem Shop übernommen.|{tiers, plural, one {# Battle Pass tier} other {# Battle Pass tiers}} added from the shop.|shop.grant.tiers: Shop, Hinweis: gekaufte Stufen sind im Spielstand angekommen
+1678||{coins, plural, one {# Münze} other {# Münzen}} und {tiers, plural, one {# Battle-Pass-Stufe} other {# Battle-Pass-Stufen}} aus dem Shop übernommen.|{coins, plural, one {# coin} other {# coins}} and {tiers, plural, one {# Battle Pass tier} other {# Battle Pass tiers}} added from the shop.|shop.grant.both: Shop, Hinweis: Münzen und gekaufte Stufen sind im Spielstand angekommen
+1679|30|Kanister wählen|Choose canisters|shop.nitro.choose: Shop, Reiter Nitro: Überschrift über den zwei Angeboten. Kanister = Nitro-Flasche
+1680|16|{count, plural, one {# Kanister} other {# Kanister}}|{count, plural, one {# canister} other {# canisters}}|shop.nitro.cans: Shop, Nitro-Angebot: Anzahl Nitro-Flaschen
+1681|18|+{count, plural, one {# Kanister} other {# Kanister}}|+{count, plural, one {# canister} other {# canisters}}|shop.nitro.plusCans: Kauffenster Nitro, große Zeile: so viele Nitro-Flaschen kommen dazu
+1682|26|{count, plural, one {# Münze} other {# Münzen}} pro Stück|{count, plural, one {# coin} other {# coins}} each|shop.nitro.each: Shop, Nitro-Angebot: Preis je Nitro-Flasche in Münzen
+1683||{count, plural, one {# Kanister} other {# Kanister}} Nitro für {price, plural, one {# Münze} other {# Münzen}}, {each, plural, one {# Münze} other {# Münzen}} pro Stück|{count, plural, one {# canister} other {# canisters}} of nitro for {price, plural, one {# coin} other {# coins}}, {each, plural, one {# coin} other {# coins}} each|shop.nitro.aria: Vorlesetext eines Nitro-Angebots. count = Anzahl Flaschen, price = Gesamtpreis, each = Preis je Flasche
+1684|16|{percent} % günstiger|{percent}% off|shop.nitro.saving: Shop, Schleife am 5er-Paket Nitro. percent = Zahl ohne Prozentzeichen; Abstand vor % nach den Regeln der Sprache
+1685|26|Doppelte Punkte|Double points|shop.nitro.double: Shop, Reiter Nitro, Infokasten: Überschrift. Mit Nitro zählen alle Punkte doppelt
+1686|26|{n}-fache Punkte|{n}× points|shop.nitro.multi: Shop, Reiter Nitro, Infokasten: Überschrift, falls der Faktor nicht 2 ist. n = Faktor, z. B. 1,5
+1687||Solange Nitro aktiv ist, zählen deine Punkte doppelt. Die Kanister gelten für alle deine Autos.|While nitro is active, your points count double. The canisters work for all your cars.|shop.nitro.infoDouble: Shop, Reiter Nitro, Infokasten
+1688||Solange Nitro aktiv ist, zählen deine Punkte ×{n}. Die Kanister gelten für alle deine Autos.|While nitro is active, your points count ×{n}. The canisters work for all your cars.|shop.nitro.infoMulti: Shop, Reiter Nitro, Infokasten, falls der Faktor nicht 2 ist. n = Faktor, z. B. 1,5
+1689|24|Nitro kaufen|Buy nitro|shop.nitro.buyTitle: Kauffenster Nitro: Titel
+1690|22|Kaufen für {price}|Buy for {price}|shop.nitro.buyFor: Kauffenster Nitro, Hauptknopf. price = Münzsymbol und Betrag in Münzen
+1691|26|+{count, plural, one {# Nitro-Kanister} other {# Nitro-Kanister}}|+{count, plural, one {# nitro canister} other {# nitro canisters}}|shop.nitro.added: Kurze Einblendung nach dem Kauf
+1692|24|Nicht genug Platz|Not enough space|shop.nitro.fullTitle: Kauffenster Nitro: Titel, wenn der Nitro-Vorrat voll ist
+1693||Dein Vorrat fasst höchstens {max} Kanister. Du hast schon {have}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.|Your supply holds up to {max} canisters. You already have {have}. The whole pack doesn’t fit – that’s why the purchase is blocked.|shop.nitro.fullText: Kauffenster Nitro, Vorrat ganz voll. max = Obergrenze, have = vorhandene Kanister
+1694||Dein Vorrat fasst höchstens {max} Kanister. Du hast schon {have}, es {free, plural, one {passt nur noch # dazu} other {passen nur noch # dazu}}. Das ganze Paket passt nicht hinein – deshalb ist der Kauf gesperrt.|Your supply holds up to {max} canisters. You already have {have}, so {free, plural, one {only # more fits} other {only # more fit}}. The whole pack doesn’t fit – that’s why the purchase is blocked.|shop.nitro.partText: Kauffenster Nitro, Vorrat fast voll. max = Obergrenze, have = vorhandene Kanister, free = freie Plätze
+1695|24|Zu wenig Münzen|Not enough coins|shop.nitro.shortTitle: Kauffenster Nitro: Titel, wenn die Münzen nicht reichen
+1696||Kosten: {cost, plural, one {# Münze} other {# Münzen}}. Dir fehlen <b>{missing, plural, other {# Münzen}}</b>. Du kannst Diamanten gegen Münzen tauschen – nichts passiert automatisch.|Cost: {cost, plural, one {# coin} other {# coins}}. You’re <b>{missing, plural, one {# coin} other {# coins}}</b> short. You can exchange diamonds for coins – nothing happens automatically.|shop.nitro.shortText: Kauffenster Nitro. cost = Preis, missing = fehlende Münzen. Der Tausch (Diamanten ausgeben, Münzen erhalten) ist freiwillig und startet nie von selbst. Einzahl kann vorkommen: in Sprachen mit eigener Einzahl eine one-Form anlegen.
+1697|20|Preis|Price|buy.label.price: Kauffenster, linke Spalte: Preis des Artikels
+1698|20|Guthaben|Balance|buy.label.balance: Kauffenster, linke Spalte: vorhandene Münzen
+1699|20|Danach|After purchase|buy.label.after: Kauffenster, linke Spalte: Münzen, die nach dem Kauf übrig bleiben
+1700|20|Dir fehlen|Still needed|buy.label.missing: Kauffenster, linke Spalte: so viele Münzen fehlen noch (rechts steht der Betrag)
+1701|14|Kaufen|Buy|buy.action.buy: Kauffenster, Hauptknopf
+1702|30|{action} · {price}|{action} · {price}|buy.action.withPrice: Kauffenster, Hauptknopf: action = z. B. „Kaufen“, price = Betrag mit „Münzen“ [darf gleich bleiben]
+1703|24|Nicht gekauft|Purchase failed|buy.error.title: Fenster nach einem fehlgeschlagenen Kauf: Titel
+1704||Deine Münzen reichen nicht mehr. Es wurde nichts abgebucht.|You no longer have enough coins. Nothing was charged.|buy.error.coins: Kauf fehlgeschlagen: Münzstand hat sich inzwischen geändert
+1705||Das gehört dir schon. Es wurde nichts abgebucht.|You already own this. Nothing was charged.|buy.error.owned: Kauf fehlgeschlagen: Artikel ist schon im Besitz
+1706||Dein Spielstand lässt sich gerade nicht speichern. Es wurde nichts abgebucht.|Your progress can’t be saved right now. Nothing was charged.|buy.error.save: Kauf fehlgeschlagen: Speichern auf dem Gerät geht nicht
+1707||Der Kauf ist gerade nicht möglich. Es wurde nichts abgebucht.|This purchase isn’t possible right now. Nothing was charged.|buy.error.unavailable: Kauf fehlgeschlagen: sonstiger Grund
+1708||Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.|The price has changed. Nothing was charged. Please check the new amount.|buy.error.priceChanged: Hinweis im Kauffenster: Preis wurde seit der Anzeige geändert, der neue steht darunter
+1709|24|Neue Preise|New prices|buy.version.title: Fenster: das Spiel wurde aktualisiert und hat andere Preise. Titel
+1710||Es gibt eine neue Version des Spiels mit geänderten Preisen. Es wurde nichts abgebucht. Bitte lade das Spiel neu.|There’s a new version of the game with changed prices. Nothing was charged. Please reload the game.|buy.version.text: Text im selben Fenster
+1711||Es gibt neue Preise. Bitte lade das Spiel neu.|There are new prices. Please reload the game.|buy.version.short: Kurze Fassung im Kauffenster für Nitro
+1712|20|Neu laden|Reload|buy.version.reload: Knopf: Seite/Spiel neu laden
+1713||Münzen: {n}|Coins: {n}|wallet.aria.coins: Vorlesetext der Guthabenleiste (nur Anzeige). n = Anzahl oder „nicht verfügbar“
+1714||Münzen: {n}. Münzen tauschen|Coins: {n}. Exchange diamonds for coins|wallet.aria.coinsAction: Vorlesetext der Guthabenleiste als Knopf: Stand und Aktion. „Münzen tauschen“ = Diamanten ausgeben, Münzen erhalten
+1715||Diamanten: {n}|Diamonds: {n}|wallet.aria.diamonds: Vorlesetext der Guthabenleiste (nur Anzeige). n = Anzahl oder „nicht verfügbar“
+1716||Diamanten: {n}. Diamanten kaufen|Diamonds: {n}. Buy diamonds|wallet.aria.diamondsAction: Vorlesetext der Guthabenleiste als Knopf: Stand und Aktion
+1717||Nitro-Kanister: {n}|Nitro canisters: {n}|wallet.aria.nitro: Vorlesetext der Guthabenleiste (nur Anzeige). n = Anzahl Nitro-Flaschen
+1718||Nitro-Kanister: {n}. Nitro kaufen|Nitro canisters: {n}. Buy nitro|wallet.aria.nitroAction: Vorlesetext der Guthabenleiste als Knopf: Stand und Aktion
+1719||nicht verfügbar|not available|wallet.unavailable: Vorlesetext anstelle der Zahl, z. B. „Diamanten: nicht verfügbar“ (klein geschrieben, steht im Satz)
+1720|8|{n} Mio.|{n}M|wallet.compact.million: Guthabenleiste, wenn der Platz nicht reicht: n Millionen mit höchstens einer Nachkommastelle. Kürzeste übliche Form, im Zweifel „{n}M“. Immer Millionen, auch wo sonst in anderen Stufen gezählt wird
+1721|8|{n} Mrd.|{n}B|wallet.compact.billion: Guthabenleiste, wenn der Platz nicht reicht: n Milliarden (10^9) mit höchstens einer Nachkommastelle. Kürzeste übliche Form, im Zweifel „{n}B“
+1722||Spiel wird geladen|Loading game|start.loading: Ladebildschirm, Name des Fortschrittsbalkens (Vorleseprogramm)
+1723|90|Fahrtipp · Ziehe nach links oder rechts, um die Spur zu wechseln.|Driving tip · Drag left or right to change lanes.|start.tip.lane: Ladebildschirm, wechselnder Tipp
+1724|120|Fahrtipp · Bleib hinter einem Auto, bis die blaue Anzeige voll ist, dann ausscheren: Windschatten.|Driving tip · Stay behind a car until the blue gauge is full, then pull out: that’s the slipstream.|start.tip.slipstream: Ladebildschirm, Tipp. Windschatten = Fahren dicht hinter einem Auto gibt danach Tempo
+1725|110|Fahrtipp · Baustellen kündigen sich {distance} vorher an. Wechsle früh auf eine offene Spur.|Driving tip · Roadworks are announced {distance} in advance. Switch to an open lane early.|start.tip.roadworks: Ladebildschirm, Tipp. distance = z. B. „1.200 m“
+1726|90|Fahrtipp · Im Zeitrennen schenkt jedes der vier Tore 14 Sekunden.|Driving tip · In time trials, each of the four gates adds 14 seconds.|start.tip.timeTrial: Ladebildschirm, Tipp. Tore = Zeittore über der Strecke, die man durchfährt
+1727|100|Fahrtipp · Knappe Überholmanöver bringen Extrapunkte, Kontakt kostet die Serie.|Driving tip · Near misses earn extra points, but contact costs you your multiplier.|start.tip.closePass: Ladebildschirm, Tipp. Kontakt = ein anderes Auto berühren; Serie = Punkte-Multiplikator
+1728|28|Ziehen zum Losfahren|Drag to start|start.hint.drag: Hauptmenü über dem Auto: mit dem Finger ziehen startet die Fahrt
+1729|12|Pause|Pause|pause.title: Überschrift des Pausefensters und Name des Pauseknopfs
+1730|20|Weiterfahren|Resume|pause.resume: Pausefenster, Hauptknopf
+1731|22|Runde beenden|End run|pause.quit: Pausefenster, Knopf: Fahrt beenden, Ergebnis zählt
+1732||Beenden zählt die Runde: Punkte, Kilometer und Münzen bleiben.|If you end the run, it counts: you keep your points, kilometers, and coins.|pause.quitNote: Pausefenster, Hinweis unter „Runde beenden“
+1733|14|Sound|Sound|pause.sound: Pausefenster, Lautstärkeregler gesamt
+1734|14|Motor|Engine|pause.engine: Pausefenster, Lautstärkeregler Motorgeräusch
+1735|14|Musik|Music|pause.music: Pausefenster, Lautstärkeregler
+1736|16|Vibration|Vibration|pause.vibration: Pausefenster, Schalter: Gerät vibriert bei Kontakt
+1737|12|Polizei|Police|run.police.label: Fahrt, Balken während einer Verfolgung durch die Polizei
+1738|18|Kontrollverlust|Out of control|run.control.lost: Fahrt, grosse Meldung: Auto schleudert
+1739|22|Schnell tippen!|Tap fast!|run.control.tapFast: Fahrt, Aufforderung: schnell auf den Bildschirm tippen, um das Auto abzufangen
+1740|28|Kontrolle zurückgewonnen|Control regained|run.control.regained: Fahrt, Erfolgsmeldung nach dem Abfangen
+1741||Hupen|Honk|run.horn: Fahrt, Name des Hupenknopfs (Vorleseprogramm)
+1742||Nitro zünden|Use nitro|run.nitro.fire: Fahrt, Name des Nitroknopfs (Vorleseprogramm)
+1743|18|Standstreifen|Hard shoulder|run.shoulder: Fahrt, Anzeige: Auto fährt auf dem Standstreifen (Pannenstreifen); darunter läuft eine Zeit ab
+1744|10|Crash|Crash|run.crash: Grosse Meldung nach einem Unfall und Überschrift des Ergebnisfensters. Kurz, darf „Crash“ bleiben [darf gleich bleiben]
+1745|26|Version {version}|Version {version}|system.version: Hauptmenü oben rechts, klein: Stand des Spiels. version = Datum und Uhrzeit oder „dev“
+1746|30|Motor und Auspuff|Engine and exhaust|audio.group.engine: Einstellungen, Ton: Regler für die Lautstärke dieser Geräusche
+1747|30|Turbo und Mechanik|Turbo and mechanical sounds|audio.group.turbo: Einstellungen, Ton: Regler für Turbolader und mechanische Geräusche
+1748|30|Wind und Straße|Wind and road|audio.group.wind: Einstellungen, Ton: Regler für Fahrtwind und Rollgeräusche
+1749|30|Nitro und Super Boost|Nitro and super boost|audio.group.boost: Einstellungen, Ton: Regler für die Geräusche von Nitro und Superboost
+1750|30|Fehlzündungen|Backfires|audio.group.backfire: Einstellungen, Ton: Regler für das Knallen aus dem Auspuff
+1751|30|Verkehr und Umgebung|Traffic and surroundings|audio.group.traffic: Einstellungen, Ton: Regler für andere Autos, Regen, Sirenen
+1752|30|Menü und Meldungen|Menu and notifications|audio.group.menu: Einstellungen, Ton: Regler für Knopftöne und Signaltöne
+1753||Rivale|Rival|system.layer.rival: Vorleseprogramm, Name des Fensters: Vorstellung eines Computergegners
+1754||Einführung|Introduction|system.layer.intro: Vorleseprogramm, Name des Fensters: Fragen und Hinweise zum Tutorial
+1755||Menü-Tour|Menu tour|system.layer.menuTour: Vorleseprogramm, Name des Fensters: Rundgang durch die Menüs
+1757||Installation|Installation|system.layer.install: Vorleseprogramm, Name der Seite: Spiel als App auf den Startbildschirm legen
+1758||Belohnung|Reward|system.layer.reward: Vorleseprogramm, Name des Fensters: Eine Belohnung aus dem Battle Pass wird gezeigt
+1759||Lieferung|Delivery|system.layer.delivery: Vorleseprogramm, Name des Fensters: Ein Geschenk wird als Lieferung enthüllt
+1760||Fahrerprofil einrichten|Set up driver profile|system.layer.driverProfile: Vorleseprogramm, Name der Seite beim ersten Start: Name, Bild und Kennzeichen wählen
+1763||Freischaltung|New unlock|system.layer.unlock: Vorleseprogramm, Name des Fensters: Neues Auto, neuer Titel oder Ähnliches wurde freigeschaltet
+1766||Leitstelle|Control room|system.layer.controlRoom: Vorleseprogramm, Name des Fensters: PIN-Abfrage des Verwaltungsmodus (nur für den Entwickler)
+1767||Menü|Menu|system.layer.menu: Vorleseprogramm, Name einer Vollbild-Seite ohne eigene Überschrift
+1768||{time}|{time}|timeTrial.clock: Reine Anzeige einer Fahrzeit (01:23,42), nichts zu übersetzen [darf gleich bleiben]
+1769|8|ZIEL|FINISH|timeTrial.gate.finish: Schild über der Ziellinie und Anzeige oben rechts beim Erreichen des Ziels. GROSSBUCHSTABEN, wo die Schrift das kennt
+1770|16|TOR {gate}  +{bonus} S|GATE {gate}  +{bonus} S|timeTrial.gate.bonus: Schild über der Strasse im Zeitrennen: Nummer des Tors und Zeitgutschrift in Sekunden. S = Sekunden. GROSSBUCHSTABEN, wo die Schrift das kennt; zwei Leerzeichen vor dem Plus behalten
+1771|12|Restzeit|Time left|timeTrial.hud.timeLeft: Anzeige während des Zeitrennens, klein über der ablaufenden Uhr
+1772|14|Nächstes Tor|Next gate|timeTrial.hud.nextGate: Anzeige oben rechts, klein über der Entfernung zum nächsten Tor
+1773|14|Ziel|Finish|timeTrial.hud.finishNext: Dieselbe Stelle, wenn als Nächstes die Ziellinie kommt
+1774|9|{n} M|{n} M|timeTrial.hud.distance: Entfernung bis zum nächsten Tor. M = Meter, gross geschrieben, wo die Schrift das kennt
+1775|14|{km} / {total} KM|{km} / {total} KM|timeTrial.hud.progress: Gefahrene Strecke von Gesamtstrecke, z. B. 1,234 / 5 KM. KM gross geschrieben, wo die Schrift das kennt
+1776|12|Tor {gate} / {total}|Gate {gate} / {total}|timeTrial.hud.gateOf: Kleines Etikett: nächstes Tor von allen Toren samt Ziel, z. B. Tor 2 / 5
+1777|16|Tor {gate}  +{bonus} s|Gate {gate}  +{bonus} s|timeTrial.hud.gatePassed: Kurzer Text in der Bildmitte beim Durchfahren eines Tors: Nummer und Zeitgutschrift in Sekunden. Zwei Leerzeichen vor dem Plus behalten
+1778|22|Abschnitt {time}|Sector {time}|timeTrial.hud.sector: Zeile darunter: Zeit für die Strecke seit dem letzten Tor. time = z. B. „14,32 s“
+1779|24|{delta} zur Bestzeit|{delta} vs. best time|timeTrial.hud.deltaToBest: Neben der Strecke: Unterschied zur eigenen Bestzeit am letzten Tor. delta = z. B. „−0,53 s“ (schneller) oder „+1,20 s“ (langsamer)
+1780||{world} / Zeitrennen|{world} / Time trial|timeTrial.result.heading: Kleine Zeile oben auf der Ergebniskarte. world = Name der Strecke, Zeitrennen = Spielmodus
+1781|18|Ziel|Finished|timeTrial.result.finished: Grosse Überschrift der Ergebniskarte: Ziel erreicht (danach folgt ein roter Punkt)
+1782|24|Zeit abgelaufen|Time’s up|timeTrial.result.timeout: Grosse Überschrift: Zeitrennen nicht geschafft, die Uhr war auf null
+1783|24|Crash|Crash|timeTrial.result.crash: Grosse Überschrift: Zeitrennen durch einen Unfall beendet
+1784|24|Aufgegeben|You gave up|timeTrial.result.quit: Grosse Überschrift: Der Spieler hat das Zeitrennen selbst beendet
+1785|34|Zu lange auf dem Standstreifen|Too long on the hard shoulder|timeTrial.result.shoulder: Grosse Überschrift: Zeitrennen beendet, weil zu lange auf dem Standstreifen gefahren wurde
+1786|18|Nicht beendet|Not finished|timeTrial.result.notFinished: Steht anstelle der Zeit, wenn das Ziel nicht erreicht wurde
+1787|18|{from} – {to} km|{from} – {to} km|timeTrial.result.sector: Abschnitt der Strecke, z. B. „0 – 1 km“
+1788|22|{from} – {to} km · Ziel|{from} – {to} km · Finish|timeTrial.result.sectorFinish: Letzter Abschnitt der Strecke bis zur Ziellinie, z. B. „4 – 5 km · Ziel“
+1789||Abschnitte|Sectors|timeTrial.result.sectorsLabel: Vorlesetext der Liste mit den Zeiten je Streckenabschnitt
+1790||Neue Bestzeit · {delta}|New best time · {delta}|timeTrial.result.newBest: Ergebniskarte: eigene Bestzeit verbessert. delta = Verbesserung, z. B. „−0,53 s“
+1791||Erste Bestzeit auf dieser Strecke|First best time on this route|timeTrial.result.firstBest: Ergebniskarte: Strecke zum ersten Mal zu Ende gefahren
+1792||{delta} zur Bestzeit {time}|{delta} vs. best time {time}|timeTrial.result.toBest: Ergebniskarte: langsamer als die eigene Bestzeit. delta = z. B. „+1,20 s“, time = Bestzeit 01:23,42
+1793||Bestzeit {time}|Best time {time}|timeTrial.result.best: Ergebniskarte nach nicht beendeter Fahrt: eigene Bestzeit zum Vergleich. time = 01:23,42
+1794||Kein Tor erreicht|No gate reached|timeTrial.result.noGate: Ergebniskarte: Fahrt endete vor dem ersten Tor
+1795||Leihwagen Serie · ohne Nitro, Rettung und Extras|Stock loaner car · no nitro, rescue, or extras|timeTrial.result.note: Fusszeile der Ergebniskarte: Bedingungen. Leihwagen Serie = geliehenes Auto ohne Tuning, Rettung = Weiterfahren nach einem Crash
+1796|22|Nochmal fahren|Drive again|timeTrial.result.again: Grosser Knopf auf der Ergebniskarte: Zeitrennen sofort noch einmal starten
+1797|34|Als Geist an Freunde senden|Send to friends as a ghost|timeTrial.result.share: Knopf auf der Ergebniskarte: Freunde dürfen gegen diese Fahrt antreten. Geist = aufgezeichnete Fahrt als durchsichtiges Auto
+1798|34|{name} im Ziel|{name} has finished|ghost.label.finished: Zeile während des Zeitrennens gegen einen Freund: Sein Geist (durchsichtiges Auto) ist schon im Ziel. name = Fahrername
+1799|34|Deine Bestzeit ist im Ziel|Your ghost has finished|ghost.label.finishedOwn: Dasselbe, wenn man gegen die eigene Bestzeit fährt. Sinn: „Deine Bestzeit ist schon im Ziel“ (deutscher Text ist holprig, bitte natürlich übersetzen)
+1800|34|gleichauf mit {name}|level with {name}|ghost.label.level: Zeile während des Zeitrennens: genau auf gleicher Höhe wie der Geist des Freundes. name = Fahrername
+1801|34|gleichauf mit deiner Bestzeit|level with your best time|ghost.label.levelOwn: Dasselbe gegen die eigene Bestzeit
+1802|34|{delta} hinter {name}|{delta} behind {name}|ghost.label.behind: Zeile während des Zeitrennens: Rückstand auf den Geist des Freundes. delta = z. B. „+0,53 s“, name = Fahrername
+1803|34|{delta} hinter deiner Bestzeit|{delta} behind your best time|ghost.label.behindOwn: Dasselbe gegen die eigene Bestzeit
+1804|34|{delta} vor {name}|{delta} ahead of {name}|ghost.label.ahead: Zeile während des Zeitrennens: Vorsprung auf den Geist des Freundes. delta = z. B. „−0,53 s“, name = Fahrername
+1805|34|{delta} vor deiner Bestzeit|{delta} ahead of your best time|ghost.label.aheadOwn: Dasselbe gegen die eigene Bestzeit
+1806||Anderes Aufzeichnungsformat.|Different recording format.|ghost.error.format: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die Aufzeichnung stammt aus einer unpassenden Spielversion
+1807||Gehört zu einer anderen Strecke oder Regelversion.|It belongs to a different route or rules version.|ghost.error.otherTrack: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die Fahrt gilt nicht für die heutige Strecke
+1808||Aufzeichnung unvollständig.|The recording is incomplete.|ghost.error.incomplete: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Daten fehlen
+1809||Unmögliche Zeit.|Impossible time.|ghost.error.impossibleTime: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die gespeicherte Zeit kann nicht stimmen
+1810||Zeit passt nicht zur Aufzeichnung.|The time doesn’t match the recording.|ghost.error.timeMismatch: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Zeit und Länge der Aufzeichnung widersprechen sich
+1811||Zeit passt nicht zur gemeldeten Bestzeit.|The time doesn’t match the reported best time.|ghost.error.serverMismatch: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Der Server kennt eine andere Zeit
+1812||Zwischenzeiten fehlen.|Split times are missing.|ghost.error.splitsMissing: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Zwischenzeit = Zeit an einem Tor
+1813||Aufzeichnung nicht plausibel.|The recording isn’t plausible.|ghost.error.implausible: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die Bewegung kann so nicht gefahren worden sein
+1814||Die Fahrt endet vor dem Ziel.|The run ends before the finish.|ghost.error.endsEarly: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Die Aufzeichnung reicht nicht bis zur Ziellinie
+1815||Zwischenzeiten passen nicht zur Uhr.|The split times don’t match the clock.|ghost.error.splitsClock: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Zwischenzeit = Zeit an einem Tor, Uhr = Countdown des Zeitrennens
+1816||Zwischenzeiten passen nicht zur Fahrt.|The split times don’t match the run.|ghost.error.splitsRun: Grund, warum eine aufgezeichnete Fahrt (Geist) nicht geladen wird. Steht in der Meldung „Geist nicht geladen: … Fahrt ohne Geist.“ Zwischenzeit = Zeit an einem Tor
+1817|12|Serie|Stock|tuning.stock: Werkszustand ohne Umbau oder ohne gekauftes Teil (Tuningstufe 0, Felgen, Bodykit). Nicht „Serie“ im Sinn von Abfolge
+1818|12|Motor|Engine|tuning.area.engine.name: Tuning, Reiter und Titel des Bereichs
+1819|60|Mehr Beschleunigung und Höchstgeschwindigkeit|More acceleration and top speed|tuning.area.engine.info: Tuning, was der Bereich „Motor“ bringt
+1820|12|Federung|Suspension|tuning.area.suspension.name: Tuning, Reiter und Titel des Bereichs (Fahrwerk)
+1821|60|Tieferlegung, weniger Wanken, ruhiger beim Spurwechsel|Lowered ride, less body roll, steadier lane changes|tuning.area.suspension.info: Tuning, was der Bereich „Federung“ bringt. Wanken = seitliches Neigen der Karosserie
+1822|12|Handling|Handling|tuning.area.handling.name: Tuning, Reiter und Titel des Bereichs (Lenkung und Grip)
+1823|60|Direktere Lenkung, mehr Grip, schnellerer Spurwechsel|More direct steering, more grip, faster lane changes|tuning.area.handling.info: Tuning, was der Bereich „Handling“ bringt
+1824|12|Nitro|Nitro|tuning.area.nitro.name: Tuning, Reiter und Titel des Bereichs (Lachgas-Schub) [darf gleich bleiben]
+1825|60|Längerer und stärkerer Schub|Longer and stronger boost|tuning.area.nitro.info: Tuning, was der Bereich „Nitro“ bringt
+1826|30|0–100 km/h|0–100 km/h|tuning.effect.acceleration: Tuning, Tabelle mit der Wirkung einer Stufe, Zeilenname: Beschleunigungszeit, Einheit wie common.unit.kmh [darf gleich bleiben]

@@ -1,0 +1,260 @@
+520|Paint
+521|Rims
+522|Tint
+523|Underglow
+524|None
+525|Light
+526|Medium
+527|Limo
+528|Off
+529|Standard
+530|Retro twin horn
+531|Factory siren
+532|Italian fanfare
+533|Ship’s horn
+534|Blue
+535|Red
+536|Green
+537|Yellow
+538|Orange
+539|Violet
+540|Purple
+541|White
+542|Black
+543|Silver
+544|Gold
+545|Bronze
+546|Chrome
+547|Pink
+548|Cyan
+549|Magenta
+550|Turquoise
+551|Baby blue
+552|Petrol blue
+553|Autobahn blue
+554|Polar white
+555|Nardo gray
+556|Neon blue
+557|Ice blue
+558|Toxic green
+559|Golden yellow
+560|Neon red
+561|Electric blue
+562|Lime green
+563|Neon pink
+564|Pure white
+565|Warm white
+566|Racing Red
+567|Choose language
+568|Search languages
+569|Clear search
+570|Use device language
+571|Current
+572|Suggested for your device
+573|All languages
+574|No matching language found.
+575|Preview
+576|One more run?
+577|Apply
+578|This language needs to be downloaded first, but there’s no connection right now. The game stays in {name}.
+579|{wanted} couldn’t be loaded without a connection. Until it can, the game runs in {name}.
+580|Language changed
+581|Undo: back to {name}
+582|Language
+583|Change language
+584|Language: {name}. Choose language
+585|English
+586|German
+587|German (Switzerland)
+588|Swiss German (Aargau)
+589|French
+590|Italian
+591|Spanish (Spain)
+592|Spanish (Latin America)
+593|Portuguese (Brazil)
+594|Portuguese (Portugal)
+595|Dutch
+596|Polish
+597|Turkish
+598|Russian
+599|Ukrainian
+600|Arabic
+601|Japanese
+602|Korean
+603|Chinese (Simplified)
+604|Chinese (Traditional)
+605|Indonesian
+606|Thai
+607|Vietnamese
+608|Hindi
+609|Malay
+610|Swedish
+611|Danish
+612|Norwegian
+613|Finnish
+614|Czech
+615|Romanian
+616|Greek
+617|Hungarian
+618|Albanian
+619|Croatian
+620|Serbian (Latin script)
+621|New mode: Time trial
+622|5 km against the clock: you start with {start} s, and each of the four gates gives you {bonus} s more. Drive alone, against your best time, or against a run shared by a friend.
+623|Five routes
+624|Besides the Autobahn, you can now drive over the Alpine Pass, through Tokyo Bay, around the Dune Ring, and through Red Canyon.
+625|105 achievements
+626|21 series with five levels each. Level V comes with a profile title. Your previous runs count too.
+627|Slipstream and roadworks
+628|Stay {min} to {max} m behind a car until the blue gauge is full, then pull out into a free lane: for a short time, you go up to {plus} km/h faster. Roadworks are announced {distance} in advance.
+629|Go to time trial
+630|Choose route
+631|View achievements
+632|Tasks
+633|Tasks, reward available
+634|Today
+635|Today
+636|This week
+637|Day {n}
+638|Week {n}
+639|Claim
+640|Claimed
+641|Counts in Classic, Wrong way, and 1v1, but not in Time trial or against rivals.
+642|{count, plural, one {# day left} other {# days left}}
+643|{count, plural, one {# h left} other {# h left}}
+644|Ends soon
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Drive a total of {km} km
+649|Drive {km} km this week
+650|Drive {km} km in a single run
+651|Drive {km} km in Wrong way mode
+652|{count, plural, one {Get # near miss or razor-close pass} other {Get # near misses or razor-close passes}}
+653|{count, plural, one {Make # razor-close pass} other {Make # razor-close passes}}
+654|{count, plural, one {Pass # exit} other {Pass # exits}}
+655|{count, plural, one {Reach the ×5 multiplier # time} other {Reach the ×5 multiplier # times}}
+656|{count, plural, one {Finish # run of at least {km} km} other {Finish # runs of at least {km} km each}}
+657|Task
+658|Task rewards added for you
+659|{coins, plural, one {Finished but not claimed ({days}): {tasks}. The # coin has already been credited.} other {Finished but not claimed ({days}): {tasks}. The # coins have already been credited.}}
+660|{task} (+{coins})
+661|Go to tasks
+662|{count, plural, one {coin} other {coins}}
+663|{count, plural, one {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# coin} other {+# coins}}
+665|{coins, plural, one {+# coin · +{nitro} nitro} other {+# coins · +{nitro} nitro}}
+666|New day – list updated
+667|Daily reward
+668|7 days
+669|Days {from} to {to}
+670|Claim day {n}
+671|Claimed today
+672|Tomorrow
+673|More tomorrow
+674|{count, plural, one {Next in # h} other {Next in # h}}
+675|Next one soon
+676|Back to tasks
+677|Your streak
+678|{count, plural, one {# day} other {# days}}
+679|{count, plural, one {#-day streak} other {#-day streak}}
+680|Start your streak
+681|Claim every day to keep your streak.
+682|+{percent}% on your coins
+683|Streak bonus +{percent}%
+684|If you miss a day, your streak starts over.
+685|Next highlight
+686|{coins, plural, one {# coin + {nitro} nitro} other {# coins + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Day {n}, claimed
+689|Day {n}, today
+690|DAY {n}
+691|SECURED
+692|Day {n} of 7
+693|You can claim it under “Tasks” until midnight.
+694|Your balance has been updated.
+695|Reward received
+696|Claim now
+697|Near miss
+698|Razor-close
+699|Double lane change
+700|Slalom
+701|Through the gap
+702|Convoy
+703|Truck race overtaken
+704|Last second
+705|Slipstream
+706|Overtook on the right
+707|Roadworks cleared
+708|Emergency corridor formed
+709|Stayed awake
+710|Exit
+711|Adrenaline exit
+712|Combo master
+713|Tailgater dodged
+714|Escaped the police
+715|Police crashed
+716|Police outsmarted
+717|Caught by speed camera
+718|Control regained
+719|{action} {count}×
+720|Nitro
+721|Police
+722|Boost
+723|Setup
+724|Step {step} of {total}
+725|Profile
+726|License plate
+727|Driver card
+728|WELCOME TO<br><span>HIGHWAY OVERDOSE</span>
+729|Create your driver profile. It takes less than a minute.
+730|Driver name
+731|3 to 16 characters
+732|Your car
+733|Your first car
+734|Already in your garage
+735|YOUR LICENSE PLATE
+736|The first one is free. Later changes cost coins.
+737|Your license plates so far. Which one will be your personal plate?
+738|Profile
+739|Profile, {cars}
+740|Each license plate exists only once.
+741|YOUR DRIVER CARD
+742|Everything right? You can change it later in your profile.
+743|Edit
+744|Start driving
+745|WELCOME, {name}
+746|YOUR JOURNEY STARTS NOW.
+747|Skip
+748|Your driver card
+749|DRIVER CARD
+750|DRIVER ID
+751|Driver
+752|Your license plate
+753|<i>MEMBER SINCE</i>{date}
+754|<i>DISTANCE DRIVEN</i>{n} KM
+755|Profile picture
+756|Choose profile picture
+757|Choose picture from gallery
+758|Your own pictures stay private on this device.
+759|Use initials
+760|Crop picture
+761|Zoom
+762|Apply
+763|That’s not an image file.
+764|The picture is too large (25 MB maximum).
+765|The picture is too small.
+766|This browser can’t open HEIC. Please choose a JPG.
+767|The picture couldn’t be read.
+768|Black racing helmet
+769|White racing helmet
+770|Red racing helmet
+771|Gold racing helmet
+772|Race car driver
+773|Turbocharger
+774|Tachometer
+775|Sports car, front
+776|Sports car, rear
+777|Checkered flag
+778|Highway at night
+779|The name contains invisible control characters.

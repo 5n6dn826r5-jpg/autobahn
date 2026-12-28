@@ -1,0 +1,260 @@
+521|Disky
+522|Tónování
+523|Neony
+524|Žádné
+525|Lehké
+526|Střední
+527|Limuzína
+528|Vypnuto
+529|Standardní
+530|Retro dvojklakson
+531|Tovární siréna
+532|Italská fanfára
+533|Lodní houkačka
+534|Modrá
+535|Červená
+536|Zelená
+537|Žlutá
+538|Oranžová
+539|Fialová
+540|Purpurová
+541|Bílá
+542|Černá
+543|Stříbrná
+544|Zlatá
+545|Bronzová
+546|Chromová
+547|Růžová
+548|Azurová
+549|Magenta
+550|Tyrkysová
+551|Světle modrá
+552|Petrolejová
+553|Dálniční modrá
+554|Polární bílá
+555|Šedá Nardo
+556|Neonově modrá
+557|Ledově modrá
+558|Jedovatě zelená
+559|Zlatožlutá
+560|Neonově červená
+561|Electric Blue
+562|Lime Green
+563|Neonově růžová
+564|Čistě bílá
+565|Teplá bílá
+566|Racing Red
+567|Vybrat jazyk
+568|Hledat jazyk
+569|Vymazat hledání
+570|Použít jazyk zařízení
+571|Aktuální
+572|Vhodné pro tvé zařízení
+573|Všechny jazyky
+574|Žádný odpovídající jazyk nenalezen.
+575|Náhled
+576|Dáš ještě jednu jízdu?
+577|Použít
+578|Tento jazyk se musí nejdřív stáhnout, ale teď chybí připojení. Zůstává jazyk: {name}.
+579|Bez připojení se tento jazyk nepodařilo načíst: {wanted}. Hra zatím používá jazyk: {name}.
+580|Jazyk změněn
+581|Vrátit zpět: {name}
+582|Jazyk
+583|Změnit jazyk
+584|Jazyk: {name}. Vybrat jazyk
+585|Angličtina
+586|Němčina
+587|Němčina (Švýcarsko)
+588|Švýcarská němčina (Aargau)
+589|Francouzština
+590|Italština
+591|Španělština (Španělsko)
+592|Španělština (Latinská Amerika)
+593|Portugalština (Brazílie)
+594|Portugalština (Portugalsko)
+595|Nizozemština
+596|Polština
+597|Turečtina
+598|Ruština
+599|Ukrajinština
+600|Arabština
+601|Japonština
+602|Korejština
+603|Čínština (zjednodušená)
+604|Čínština (tradiční)
+605|Indonéština
+606|Thajština
+607|Vietnamština
+608|Hindština
+609|Malajština
+610|Švédština
+611|Dánština
+612|Norština
+613|Finština
+614|Čeština
+615|Rumunština
+616|Řečtina
+617|Maďarština
+618|Albánština
+619|Chorvatština
+620|Srbština (latinka)
+621|Nový režim: Časovka
+622|5 km proti hodinám: začínáš s {start} s a každá ze čtyř bran ti přidá {bonus} s. Jeď sólo, proti svému nejlepšímu času nebo proti jízdě, kterou s tebou sdílí někdo z přátel.
+623|Pět tratí
+624|Kromě dálnice teď můžeš jezdit přes Alpský průsmyk, skrz Tokyo Bay, po Dunovém okruhu a skrz Red Canyon.
+625|105 úspěchů
+626|21 řad, každá s pěti úrovněmi. Za úroveň V získáš titul do profilu. Dosavadní jízdy se počítají.
+627|Závětří a stavby
+628|Drž se {min} až {max} m za autem, dokud se modrý ukazatel nenaplní, a pak vyjeď do volného pruhu: na chvíli pojedeš až o {plus} km/h rychleji. Stavby jsou ohlášené {distance} předem.
+629|Na časovku
+630|Vybrat trať
+631|Zobrazit úspěchy
+632|Úkoly
+633|Úkoly, odměna k dispozici
+634|Dnes
+635|Dnes
+636|Tento týden
+637|Den {n}
+638|{n}. týden
+639|Vyzvednout
+640|Vyzvednuto
+641|Počítá se v režimech Klasika, Protisměr a 1v1, ne v Časovce a proti rivalům.
+642|{count, plural, one {Zbývá # den} few {Zbývají # dny} many {Zbývá # dne} other {Zbývá # dní}}
+643|{count, plural, one {Zbývá # h} few {Zbývají # h} many {Zbývá # h} other {Zbývá # h}}
+644|Brzy končí
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Ujeď celkem {km} km
+649|Ujeď tento týden {km} km
+650|Ujeď {km} km v jediné jízdě
+651|Ujeď {km} km v režimu Protisměr
+652|{count, plural, one {Zvládni # průjezd těsně nebo o vlásek} few {Zvládni # průjezdy těsně nebo o vlásek} many {Zvládni # průjezdu těsně nebo o vlásek} other {Zvládni # průjezdů těsně nebo o vlásek}}
+653|{count, plural, one {Projeď #× o vlásek} few {Projeď #× o vlásek} many {Projeď #× o vlásek} other {Projeď #× o vlásek}}
+654|{count, plural, one {Projeď kolem # sjezdu} few {Projeď kolem # sjezdů} many {Projeď kolem # sjezdu} other {Projeď kolem # sjezdů}}
+655|{count, plural, one {Dosáhni #× násobiče ×5} few {Dosáhni #× násobiče ×5} many {Dosáhni #× násobiče ×5} other {Dosáhni #× násobiče ×5}}
+656|{count, plural, one {Dokonči # jízdu aspoň na {km} km} few {Dokonči # jízdy aspoň na {km} km} many {Dokonči # jízdy aspoň na {km} km} other {Dokonči # jízd aspoň na {km} km}}
+657|Úkol
+658|Dodatečná odměna za úkoly
+659|{coins, plural, one {Splněno, ale nevyzvednuto ({days}): {tasks}. # mince už je připsaná.} few {Splněno, ale nevyzvednuto ({days}): {tasks}. # mince už jsou připsané.} many {Splněno, ale nevyzvednuto ({days}): {tasks}. # mince už je připsáno.} other {Splněno, ale nevyzvednuto ({days}): {tasks}. # mincí už je připsáno.}}
+660|{task} (+{coins})
+661|Přejít na úkoly
+662|{count, plural, one {mince} few {mince} many {mince} other {mincí}}
+663|{count, plural, one {+ # nitro} few {+ # nitro} many {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# mince} few {+# mince} many {+# mince} other {+# mincí}}
+665|{coins, plural, one {+# mince · +{nitro} nitro} few {+# mince · +{nitro} nitro} many {+# mince · +{nitro} nitro} other {+# mincí · +{nitro} nitro}}
+666|Nový den – přehled aktualizován
+667|Denní odměna
+668|7 dní
+669|Den {from} až {to}
+670|Vyzvednout den {n}
+671|Dnes vyzvednuto
+672|Zítra
+673|Zítra pokračujeme
+674|{count, plural, one {Další za # h} few {Další za # h} many {Další za # h} other {Další za # h}}
+675|Další už za chvilku
+676|Zpět na úkoly
+677|Tvoje série
+678|{count, plural, one {# den} few {# dny} many {# dne} other {# dní}}
+679|{count, plural, one {Série: # den} few {Série: # dny} many {Série: # dne} other {Série: # dní}}
+680|Začni svou sérii
+681|Vyzvedávej denně a udrž si sérii.
+682|+{percent} % k tvým mincím
+683|Bonus za sérii +{percent} %
+684|Když vynecháš den, série začne od začátku.
+685|Další vrchol
+686|{coins, plural, one {# mince + {nitro} nitro} few {# mince + {nitro} nitro} many {# mince + {nitro} nitro} other {# mincí + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Den {n}, vyzvednuto
+689|Den {n}, dnes
+690|DEN {n}
+691|ZAJIŠTĚNO
+692|Den {n} ze 7
+693|K vyzvednutí do půlnoci v nabídce „Úkoly“.
+694|Tvůj zůstatek byl aktualizován.
+695|Odměna získána
+696|Vyzvednout hned
+697|Těsné předjetí
+698|O vlásek
+699|Dvojitá změna pruhu
+700|Slalom
+701|Skrz mezeru
+702|Kolona
+703|Souboj kamionů předjet
+704|V poslední vteřině
+705|Závětří
+706|Předjetí zprava
+707|Stavba zvládnuta
+708|Záchranářská ulička
+709|Bez mikrospánku
+710|Sjezd
+711|Sjezd v rauši
+712|Mistr komba
+713|Únik agresorovi
+714|Policie setřesena
+715|Policie nabourala
+716|Policie přelstěna
+717|Radar tě vyfotil
+718|Kontrola zpět
+719|{action} {count}×
+720|Nitro
+721|Policie
+722|Boost
+723|Nastavení
+724|Krok {step} z {total}
+725|Profil
+726|SPZ
+727|Karta řidiče
+728|VÍTEJ VE HŘE<br><span>HIGHWAY OVERDOSE</span>
+729|Vytvoř si profil řidiče. Nezabere to ani minutu.
+730|Přezdívka řidiče
+731|3 až 16 znaků
+732|Tvoje auto
+733|Tvoje první auto
+734|Už stojí v tvé garáži
+735|TVOJE SPZ
+736|První je zdarma. Pozdější změny stojí mince.
+737|Tvoje dosavadní SPZ – která bude ta osobní?
+738|Profil
+739|Profil, {cars}
+740|Každá SPZ existuje jen jednou.
+741|TVOJE KARTA ŘIDIČE
+742|Je všechno správně? Později ji můžeš změnit v profilu.
+743|Upravit
+744|Vyrazit
+745|VÍTEJ, {name}
+746|TVOJE CESTA ZAČÍNÁ.
+747|Přeskočit
+748|Tvoje karta řidiče
+749|DRIVER CARD
+750|DRIVER ID
+751|Řidič
+752|Tvoje SPZ
+753|<i>ČLENEM OD</i>{date}
+754|<i>UJETÁ VZDÁLENOST</i>{n} KM
+755|Profilový obrázek
+756|Vybrat profilový obrázek
+757|Vybrat obrázek z galerie
+758|Tvoje vlastní obrázky zůstávají soukromé v tomto zařízení.
+759|Použít iniciály
+760|Vybrat výřez
+761|Zoom
+762|Použít
+763|Tohle není soubor s obrázkem.
+764|Obrázek je příliš velký (nejvýš 25 MB).
+765|Obrázek je příliš malý.
+766|Tento prohlížeč neumí otevřít HEIC. Vyber prosím JPG.
+767|Obrázek se nepodařilo přečíst.
+768|Černá závodní helma
+769|Bílá závodní helma
+770|Červená závodní helma
+771|Zlatá závodní helma
+772|Závodník
+773|Turbodmychadlo
+774|Otáčkoměr
+775|Sporťák zepředu
+776|Sporťák zezadu
+777|Cílová vlajka
+778|Dálnice v noci
+779|Přezdívka obsahuje neviditelné řídicí znaky.
+780|Zadej prosím přezdívku.

@@ -1,0 +1,260 @@
+781|Chỉ dùng từng dấu cách đơn.
+782|Cho phép chữ cái, số, dấu cách, _ . và -.
+783|Ít nhất 3 ký tự.
+784|Tối đa 16 ký tự.
+785|Tên cần có ít nhất một chữ cái hoặc một số.
+786|Tên này không được phép. Vui lòng chọn tên khác.
+787|Tên này được dành riêng cho game.
+788|Đang lưu…
+789|Giá đã thay đổi. Vui lòng kiểm tra số tiền mới.
+790|Để đổi biển số này, bạn cần {count, plural, other {# xu}}.
+791|Đã có giá mới. Vui lòng tải lại game.
+792|Chưa bị trừ xu nào.
+793|Lưu không thành công – chưa bị trừ xu nào.
+794|Cài Highway Overdose
+795|Thêm game vào màn hình chính – game sẽ mở như một ứng dụng thật, toàn màn hình, có âm thanh và chơi được cả khi không có internet.
+796|Phiên bản {date} {time}
+797|Sao chép liên kết
+798|Đã chép liên kết ✓
+799|Vẫn chơi ngay trong trình duyệt
+800|Highway Overdose được làm cho điện thoại. Hãy mở liên kết này trên iPhone hoặc điện thoại Android và thêm game vào màn hình chính.
+801|Xong rồi!
+802|Highway Overdose đã có trên màn hình chính của bạn. Mở game ở đó để chơi.
+803|Nhấn vào <b>•••</b> hoặc biểu tượng <b>Chia sẻ</b> ở phía dưới
+804|Chọn <b>Chia sẻ</b> rồi <b>Thêm vào MH chính</b> (có thể cần cuộn xuống)
+805|Nhấn <b>Thêm</b> ở góc trên bên phải
+806|Mở <b>Highway Overdose</b> từ màn hình chính
+807|<b>Mở liên kết trong WhatsApp, Instagram hay ứng dụng tương tự?</b> Ở đó không cài được. Hãy sao chép liên kết và mở trong <b>Safari</b>.
+808|Cài đặt ứng dụng
+809|Trong Chrome, nhấn <b>⋮</b> ở góc trên bên phải
+810|Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>
+811|Xác nhận bằng <b>Cài đặt</b>
+812|Mở <b>Highway Overdose</b> từ màn hình chính
+813|Bạn đang ở trong một ứng dụng như Instagram hoặc WhatsApp. Trước tiên hãy mở liên kết trong <b>Chrome</b>.
+814|Battle Pass
+815|Phần thưởng
+816|Thử thách
+817|Boost
+818|Danh hiệu
+819|{d} ngày {h} giờ
+820|{h} giờ {m} phút
+821|{m} phút
+822|Mùa {n}
+823|Còn {time}
+824|Premium
+825|Miễn phí
+826|Cấp {n}
+827|CẤP
+828|Hiện cấp {n}
+829|Chọn cấp
+830|Cấp
+831|Cấp tối đa
+832|Các cấp trước
+833|Các cấp sau
+834|Còn <b>{xp} XP</b> đến {reward}
+835|Đạt cấp {n} để mở khóa.
+836|Có phần thưởng mới để nhận
+837|Bỏ qua cấp
+838|Bỏ qua
+839|Tiến độ
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|Còn thiếu {xp} XP
+843|XP
+844|Xem giải lớn {prize}
+845|Giải lớn · Cấp {n}
+846|Nhận
+847|Đã nhận rồi
+848|{count, plural, other {# phần thưởng để nhận}}
+849|Đến đó
+850|phần thưởng chưa nhận
+851|đã nhận
+852|nhận
+853|có thể nhận
+854|cần Premium
+855|đã khóa
+856|Cấp {n}, {track}, {reward}, {state}
+857|Cấp {n} · {track}
+858|Cấp {n} · {track} · nhận được ngay
+859|Từ cấp {n}
+860|Premium · từ cấp {n}
+861|Rương thưởng
+862|Xem rương thưởng
+863|Mỗi {xp} XP <b>{coins, plural, other {+# xu}}</b>
+864|Mỗi {xp} XP <b>{coins, plural, other {+# xu}}</b> · <b>{count, plural, other {# rương}} sẵn sàng</b>
+865|{count, plural, =1 {Nhận rương thưởng} other {Nhận # rương thưởng}}
+866|{count, plural, =1 {Nhận rương thưởng} other {Nhận # rương thưởng}} · +{coins}
+867|Bạn đã đạt cấp {n}. Cứ mỗi {xp} XP tiếp theo, bạn nhận một rương thưởng.
+868|Từ cấp {n}, cứ mỗi {xp} XP tiếp theo sẽ có một rương thưởng.
+869|Đến thử thách
+870|{count, plural, other {+# xu}}
+871|{a} + {b}
+872|+ {extra}
+873|Danh hiệu
+874|Banner
+875|Khung
+876|Còi
+877|Sơn
+878|Sơn mùa giải
+879|Biển số
+880|Đèn gầm
+881|Hiệu ứng xuất phát
+882|Thêm
+883|Danh hiệu “{name}”
+884|Còi “{name}”
+885|Sơn “{name}”
+886|Sơn mùa giải “{name}”
+887|Biển số “{name}”
+888|Đèn gầm “{name}”
+889|Hiệu ứng xuất phát “{name}”
+890|Còi đôi cổ điển
+891|Còi nhà máy
+892|Kèn Ý
+893|Còi tàu thủy
+894|Trắng Bắc Cực ngọc trai
+895|Đen carbon
+896|Gỉ công nghiệp
+897|Tắc kè hoa
+898|Chrome Racing Red
+899|Neon phát sáng
+900|Chrome bạc
+901|Midnight Run
+902|Đen cổ điển
+903|Khung chrome
+904|Khung mùa giải
+905|Nhịp sáng
+906|Đổi màu
+907|Than hồng
+908|Chớp cảnh sát
+909|Xanh đêm
+910|Khói lốp trắng bạc
+911|Khói lốp tím
+912|Khói lốp đỏ
+913|Lửa ống xả
+914|Tiếng nổ ống xả
+915|Burnout
+916|Quái xế cao tốc
+917|Chuột hầm
+918|Khắc tinh của cảnh sát
+919|Cú đêm
+920|Vua làn khẩn cấp
+921|Highway Legend
+922|Dân độ xe
+923|Ca đêm
+924|Vua mặt đường
+925|Boost XP
+926|2× XP trong {count, plural, other {# lượt chạy}}
+927|Boost xu
+928|2× xu trong {count, plural, other {# lượt chạy}}
+929|Hoãn cảnh sát
+930|Cảnh sát chỉ xuất hiện sau 5 lần vượt sát thay vì 3 ({count, plural, other {# lượt chạy}})
+931|Hệ số khởi đầu
+932|Mọi hành động ×{factor} ({count, plural, other {# lượt chạy}})
+933|Cơ hội thứ hai
+934|Chạy tiếp 1× sau khi đâm xe ({count, plural, other {# lượt chạy}})
+935|×{n}
+936|{count, plural, other {# lượt chạy}}
+937|{name} · {info}
+938|Đang bật · còn {count, plural, other {# lượt chạy}}
+939|Đang bật
+940|Kích hoạt
+941|Vẫn kích hoạt
+942|Nơi nhận
+943|Mùa này không có trong Pass.
+944|{ready} có sẵn · {active} đang bật
+945|Boost của Pass · không phải trái tim trên đường
+946|Cơ hội thứ hai là boost của Pass. Trái tim bạn nhặt trên đường là thứ riêng, không liên quan.
+947|{count, plural, other {# lượt chạy}} không tính xếp hạng
+948|{count, plural, =1 {Với boost này, lượt chạy tiếp theo không được tính vào bảng xếp hạng.} other {Với boost này, cả # lượt chạy tiếp theo đều không được tính vào bảng xếp hạng.}}
+949|Đang dùng
+950|Chọn danh hiệu
+951|{count, plural, other {# đã mở khóa}}
+952|Danh hiệu của bạn hiện trên thẻ tay đua. Hãy lấy danh hiệu đầu tiên trong Pass.
+953|Gỡ danh hiệu
+954|Trong mùa này
+955|Mua Premium
+956|Xem Premium
+957|Premium giá {price}
+958|Đã có Premium
+959|Premium Pass
+960|Dãy phần thưởng Premium đã được mở khóa cho mùa này.
+961|Nhận quyền lấy các phần thưởng Premium của mùa này. Mở khóa Premium không giúp bỏ qua cấp nào.
+962|Mã quà tặng
+963|Hiện không thể mua Premium.
+964|Nghe lại
+965|Đến gara
+966|Cấp {n} · giờ đã ở trong gara của bạn
+967|Đã nhận · {reward}
+968|Rương thưởng · {count, plural, other {+# xu}}
+969|Thử thách ngày mới
+970|Đã kích hoạt {boost}
+971|Đã dùng {title}
+972|Đã gỡ danh hiệu
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (Boost XP ×2)
+975|Battle Pass: +{xp} XP (trong đó {bonus} nhờ Nhân đôi XP)
+976|Đạt cấp Pass {n}!
+977|Xong thử thách: {mission} (+{xp} XP)
+978|Hoàn thành
+979|Đổi
+980|Hằng ngày
+981|Hằng tuần
+982|Thử thách mới sau
+983|Thử thách tuần chạy độc lập với thử thách ngày.
+984|Bạn đã dùng lượt đổi hôm nay.
+985|Mỗi ngày bạn có thể đổi một thử thách chưa hoàn thành.
+986|Đổi thử thách
+987|Đổi “{mission}” lấy một thử thách ngày mới? Tiến độ hiện có của thử thách này sẽ mất. Mỗi ngày đổi một lần.
+988|Thử thách không còn nữa
+989|Chạy {count} km
+990|Vượt sát {count} lần
+991|Vượt sát {count} lần trong một lượt chạy
+992|Đạt “Siêu sát” {count} lần
+993|Đạt “Siêu sát” {count} lần trong một lượt chạy
+994|Cắt đuôi cảnh sát {count} lần
+995|Cắt đuôi cảnh sát {count} lần trong một lượt
+996|Chạy một lượt dài hơn {count} km
+997|{count, plural, other {Chạy # lượt dài hơn {min} km}}
+998|Đạt hệ số nhân ×{count}
+999|{count, plural, other {# lượt chạy có hệ số nhân ×{min}}}
+1000|Đạt hệ số nhân ×{min} trong {count, plural, other {# lượt chạy}}
+1001|Dùng nitro {count} lần
+1002|Chạy {count} km liền mạch không đâm xe
+1003|Đi qua {count, plural, other {# lối ra}} (một lượt chạy)
+1004|Đi qua {min, plural, other {# lối ra}} mỗi lượt trong {count, plural, other {# lượt chạy}}
+1005|Hoàn thành {count, plural, other {# sự kiện}}
+1006|Mở làn cứu hộ {count} lần
+1007|Chạy qua {count, plural, other {# đường hầm}}
+1008|Đạt {count} km/h
+1009|{count, plural, other {# lượt chạy}} trên {min} km/h
+1010|Đạt {min} km/h trong {count, plural, other {# lượt chạy}}
+1011|{count, plural, other {# điểm}} trong một lượt chạy
+1012|Ghi {count, plural, other {# điểm}}
+1013|Núp gió {count} lần
+1014|Né {count, plural, other {# xe bám đuôi}}
+1015|Chạy {count} km ở chế độ Ngược chiều
+1016|Chơi {count, plural, other {# trận 1v1}}
+1017|Thắng {count, plural, other {# trận 1v1}}
+1018|{count}× “Vượt bên phải”
+1019|Vượt qua {count, plural, other {# công trường}}
+1020|Dính bắn tốc độ {count} lần
+1021|Thu thập {count, plural, other {# xu}}
+1022|Thu thập {count, plural, other {# xu}} khi chạy
+1023|Chạy trong {count, plural, =1 {1 ngày} other {# ngày khác nhau}}
+1024|Hoàn thành {count, plural, other {# thử thách ngày}}
+1025|Vượt qua giông bão {count} lần
+1026|Vượt {count, plural, other {# xe siêu trọng}}
+1027|Chạy {count, plural, other {# lượt}}
+1028|{a} {b}
+1029|{info} Sẽ có trong một bản cập nhật.
+1030|{info}. Kích hoạt trong mục “{tab}” của Pass.
+1031|{info}. Lượt chạy có boost không được tính vào bảng xếp hạng. Kích hoạt trong mục “{tab}” của Pass.
+1032|{count, plural, other {# xu vào thẳng tài khoản ngay.}}
+1033|Xe vào thẳng gara của bạn, kèm theo đồ độ và ngoại hình.
+1034|Hiện trên thẻ tay đua, bên dưới tên của bạn. Chọn trong mục “{tab}” của Pass.
+1035|Nền cho thẻ tay đua và cho dòng của bạn trên bảng xếp hạng.
+1036|Khung quanh ảnh hồ sơ của bạn – trong hồ sơ và trên bảng xếp hạng.
+1037|Khung cho biển số, dùng cho tất cả xe của bạn. Chọn trong hồ sơ tại mục “Khung biển số”.
+1038|Chế độ đèn gầm mới. Độ xe → Ngoại hình → Phụ kiện → Đèn gầm (xe cần có đèn gầm).
+1039|Khói lốp có màu khi chuyển hai làn, lạng lách và khi mất lái. Độ xe → Ngoại hình → Phụ kiện → Khói.
+1040|Khi xuất phát, bánh xe quay trượt một chút – với khói theo màu khói của bạn.

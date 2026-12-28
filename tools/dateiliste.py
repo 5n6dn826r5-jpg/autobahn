@@ -42,6 +42,7 @@ class Liste:
             self.fehler.append('index.html: src/main.js ohne ?v=')
         self._html()
         self._code()
+        self._sprachen()
         self._styles()
         self._grund()
 
@@ -106,6 +107,17 @@ class Liste:
                 if ziel not in gesehen:
                     gesehen.add(ziel)
                     offen.append(ziel)
+
+    def _sprachen(self):
+        """Rückfallsprachen gehören zum KERN. Das Paket der benutzten Sprache holt der Service Worker selbst dazu (sw.js, sprachpakete)."""
+        js = lies(self.root / 'src/sprachstart.js')
+        self.sprachen = re.findall(r"\{ ?k: '([\w-]+)'", js)
+        if len(self.sprachen) < 2:
+            self.fehler.append('src/sprachstart.js: Sprachliste nicht gefunden')
+        for k in ('de', 'en'):
+            self._dazu(self.kern, f'data/sprachen/{k}.json', True, 'Rückfallsprache')
+        for k in self.sprachen:
+            self._da(f'data/sprachen/{k}.json', 'src/sprachstart.js')
 
     def _styles(self):
         """Schriften gehören zum KERN, Bilder zum GRUND"""
@@ -192,7 +204,7 @@ def pruefe_ordner(l, ordner):
     """Enthält der Ordner alles, was index.html, Importe, Stylesheets und feste Pfade nennen – und alle Ordner, die das Spiel nachlädt?"""
     ziel = pathlib.Path(ordner)
     fehlt = [p for p in dict.fromkeys(l.pfade()) if not (ziel / p).is_file()]
-    for d in ('models/cars', 'models/tuning', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates'):
+    for d in ('models/cars', 'models/tuning', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates', 'data/sprachen'):
         for f in (l.root / d).rglob('*'):
             r = f.relative_to(l.root)
             if f.is_file() and not (ziel / r).is_file():

@@ -1,6 +1,7 @@
 // Tacho unten links: Skala bis zum Tacho-Ende des Autos, rote Marke bei der Vmax, Nadel und Zahl.
 // Ein einziges SVG; pro Bild werden nur Nadel, Bogen und Zahl geändert.
 // HUD-Regeln nach dem Skill „game-ui-frontend“ (openai/plugins, MIT): kompakt am Rand, Mitte und Auto frei.
+import { th } from './i18n.js?v=20261228050039';
 
 const C = 100;                    // Mittelpunkt im viewBox 0..200
 const A0 = 140, SWEEP = 260;      // Skala von 140° (unten links) im Uhrzeigersinn über 260°
@@ -63,7 +64,7 @@ export class Tacho {
       </g>
       <circle cx="100" cy="100" r="9" class="tcap"/>
       <text x="100" y="150" class="tnum">0</text>
-      <text x="100" y="166" class="tunit">km/h</text>
+      <text x="100" y="166" class="tunit" data-t="run.speedUnit">${th('run.speedUnit')}</text>
     </svg>`;
     this.needle = this.el.querySelector('.tneedle');
     this.val = this.el.querySelector('.tval');

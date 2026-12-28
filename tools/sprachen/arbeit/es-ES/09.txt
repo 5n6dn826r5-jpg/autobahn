@@ -1,0 +1,260 @@
+2088|Toca Nitro abajo a la derecha
+2089|Toca Nitro abajo a la derecha: {sec, plural, one {# segundo} many {# de segundos} other {# segundos}} de velocidad extra y puntos dobles. Aquí te damos 2 botellas gratis; consigue más en la Tienda y con la recompensa diaria.
+2090|El botón redondo con la botella, abajo del todo a la derecha. Al lado está el claxon, que es solo por diversión.
+2091|¡Nitro activado!
+2092|Derrape
+2093|¡Toca rápido!
+2094|¡Se te va a ir la parte de atrás! El tiempo se ralentiza: toca tan rápido como puedas hasta llenar el círculo.
+2095|Lo más rápido es tocar con dos dedos, alternándolos.
+2096|Demasiado lento: el coche hace un trompo; en el juego real, la carrera se habría acabado. ¡Otra vez!
+2097|¡Control recuperado!
+2098|Radares y coches averiados
+2099|Evita el averiado, pasa por el radar
+2100|En el arcén a veces hay coches averiados: ¡no choques con ellos! El radar, en cambio, da puntos: cuanto más rápido vayas, más puntos (a partir de {speed}).
+2101|Quédate en los tres carriles y saldrá solo.
+2102|¡Te ha pillado el radar!
+2103|Salidas
+2104|Pasa de largo la salida
+2105|Cada salida que dejas atrás da puntos extra. A partir del multiplicador ×3 es una «{bonus}»: ¡el doble de puntos!
+2106|¡Salida!
+2107|Policía
+2108|Aguanta hasta que se rinda
+2109|¿3 adelantamientos demasiado ajustados o demasiado tiempo en el arcén? Entonces viene la policía. Aguanta hasta que se rinda (normalmente 30 segundos, aquí solo 12) o haz que se estrelle contra el tráfico. Durante la persecución, los puntos valen el doble.
+2110|Pasa muy cerca de otros coches: la policía tendrá que esquivarlos («{bonus}») y quizá se estrelle.
+2111|¡Policía despistada!
+2112|Eventos
+2113|Cambia de carril antes de las obras
+2114|Cuantos más kilómetros recorras en total, más eventos se desbloquean: túnel, pasillo de emergencia, temporal… Aquí hay obras: un carril está cerrado.
+2115|Fíjate en las señales de aviso y cambia de carril a tiempo.
+2116|¡Obras superadas!
+2117|Choque
+2118|Contra el guardarraíl izquierdo
+2119|Un choque termina la carrera. Pruébalo: ¡choca contra el guardarraíl de la izquierda!
+2120|Después del choque ves tus puntos, monedas y XP para el Battle Pass. En el tutorial, claro, no cuenta nada.
+2121|¡Fin de la carrera!
+2122|Puntos
+2123|XP
+2124|¡Tutorial completado!
+2125|Ya puedes lanzarte a la autopista.
+2126|Además de Clásico, también hay Sentido contrario (todo el tráfico te viene de frente), Contrarreloj ({distance} contra el reloj) y 1v1 contra tus amigos: elígelos debajo del logo.
+2127|Tu recompensa
+2128|Ya recibiste la recompensa.
+2129|Ir al tour del menú
+2130|Hecho
+2131|Garaje
+2132|Aquí eliges tu coche y compras otros nuevos.
+2133|Tuning y estética
+2134|El tuning hace tu coche más rápido (motor, nitro…). En Estética solo cambias el aspecto: pintura, llantas, pegatinas, neones.
+2135|Showroom
+2136|Tu showroom es tu perfil público de piloto: elige aquí uno de tus coches. Los demás lo verán con su pintura, su tuning y su matrícula, junto con tus datos de piloto, y podrán darle «Me gusta». Decide qué es público en los ajustes, en «Cuenta».
+2137|Matrícula
+2138|En tu perfil (arriba a la izquierda) configuras tu propia matrícula.
+2139|Retos
+2140|Los retos diarios y semanales dan monedas extra.
+2141|Battle Pass
+2142|Con cada carrera ganas XP y subes de nivel. La línea gratis es para todos; Premium tiene recompensas adicionales.
+2143|Clasificación y amigos
+2144|Compárate con otros, encuentra amigos y desafíalos a un 1v1.
+2145|Modo
+2146|Aquí eliges el modo: Clásico, Sentido contrario, Contrarreloj o 1v1.
+2147|Ajustes
+2148|Aquí puedes repetir el tutorial cuando quieras.
+2149|Terminar tour
+2150|Toca para continuar
+2151|Modo
+2152|Récord
+2153|Mejor tiempo
+2154|Récord en {mode}: {points}
+2155|Mejor tiempo en Contrarreloj, {track}: {time}
+2156|Mejor tiempo en Contrarreloj, {track}: aún ninguno
+2157|Abrir tienda
+2158|{count, plural, one {Buzón, # sin leer} many {Buzón, # sin leer} other {Buzón, # sin leer}}
+2159|Ruta: {track}, {region}. Elegir ruta
+2160|Abrir perfil de piloto
+2161|Garaje
+2162|Retos
+2163|Pase
+2164|Clasificación
+2165|Rivales
+2166|Buzón
+2167|Menú
+2168|Ajustes
+2169|Clásico
+2170|Tráfico normal, policía y eventos
+2171|Sentido contrario
+2172|Todos te vienen de frente. ¿Cuánto aguantas?
+2173|Contrarreloj
+2174|5 km, 5 controles: llega a la meta antes de que acabe el tiempo
+2175|1v1 contra amigos
+2176|En directo contra un amigo, 3 rondas
+2177|{count, plural, one {moneda} many {de monedas} other {monedas}}
+2178|{name} (bloqueado)
+2179|Editar perfil
+2180|Elegir foto de perfil
+2181|Quitar foto de perfil
+2182|Tu nombre de jugador
+2183|{count, plural, one {#× superado} many {#× superado} other {#× superado}}
+2184|desde {km} km
+2185|Sin completar
+2186|Sin completar · {done} / {goal}
+2187|Sin completar · {done} / {goal} km
+2188|{count, plural, one {# moneda no recibida} many {# de monedas no recibidas} other {# monedas no recibidas}}
+2189|Récord
+2190|Carreras
+2191|Kilómetros
+2192|Carrera más larga
+2193|Velocidad máxima
+2194|Por los pelos
+2195|Policía despistada
+2196|Policía estrellada
+2197|Macarras esquivados
+2198|Nitro activado
+2199|Mejor multiplicador
+2200|Tiempo al volante
+2201|Racha más larga
+2202|Retos completados
+2203|Coches
+2204|Coche favorito
+2205|¿Cambiar la matrícula?
+2206|Faltan monedas
+2207|Matrícula actual
+2208|Matrícula nueva
+2209|Saldo actual
+2210|Coste del cambio
+2211|Saldo restante
+2212|Próximo cambio
+2213|Para este cambio de matrícula necesitas {cost}.<br>Tu saldo es de {balance}.<br>Te faltan {missing}.
+2214|{count, plural, one {Cambiar por # moneda} many {Cambiar por # de monedas} other {Cambiar por # monedas}}
+2215|Alguien ya tiene esta matrícula.
+2216|Alguien ya tiene esta matrícula. Elige otra.
+2217|El precio ha cambiado. No se ha cobrado nada. Comprueba el nuevo importe.
+2218|Banner «{name}»
+2219|Marco «{name}»
+2220|Recompensas de la última temporada
+2221|Conseguidas, pero no recogidas. Ya abonadas: {items}.
+2222|Ir al Battle Pass
+2223|Battle Pass · Nivel {level}, entrega posterior
+2224|{count}× {item}
+2225|quedan {d} d {h} h
+2226|quedan {h} h {m} min
+2227|quedan {m} min
+2228|Showroom
+2229|Crea primero un perfil de piloto para que otros puedan ver tu coche.
+2230|Exponer un coche
+2231|Toca un coche de tu garaje. Los demás lo verán con tu pintura y tu tuning.
+2232|Expuesto
+2233|Guardado, pero aún sin subir. Se subirá automáticamente en cuanto el servidor vuelva a estar disponible.
+2234|Denunciar a {name}
+2235|¿Por qué denuncias a este jugador? Revisamos todas las denuncias.
+2236|Nombre ofensivo
+2237|Matrícula o vehículo ofensivos
+2238|Fraude o trampas
+2239|Otro motivo
+2240|Opcional: ¿qué exactamente? (máx. 300 caracteres)
+2241|Bloquear también al jugador
+2242|Enviar denuncia
+2243|Aún no tienes un perfil en línea.
+2244|Ahora mismo no se puede enviar la denuncia. Inténtalo más tarde.
+2245|Gracias por tu denuncia
+2246|La revisaremos.
+2247|La revisaremos. Has bloqueado a este jugador.
+2248|Jugadores bloqueados
+2249|Jugador
+2250|Desbloquear
+2251|No has bloqueado a nadie.
+2252|No ves a los jugadores bloqueados en las clasificaciones ni en el showroom, y sus invitaciones a 1v1 no se muestran.
+2253|Hecho
+2254|Canjear código
+2255|Introduce tu código de regalo para recibir recompensas exclusivas.
+2256|Código de regalo
+2257|Pegar
+2258|Pegar desde el portapapeles
+2259|No se permite pegar: mantén pulsado el campo y elige «Pegar».
+2260|Canjear
+2261|Comprobando…
+2262|Cuenta
+2263|Modo invitado: sin copia de seguridad
+2264|Sin conexión: la copia se hará más tarde
+2265|Sesión iniciada · copia pendiente
+2266|Sesión iniciada · copia guardada
+2267|{date} {time}
+2268|nunca
+2269|Última copia: <b>{at}</b>
+2270|Última copia: <b>{at}</b> · hay progreso nuevo pendiente
+2271|Cuenta de Highway Overdose
+2272|sin correo
+2273|Tu cuenta
+2274|Sesión iniciada con {provider}
+2275|Cerrar sesión
+2276|Guardar copia
+2277|Guardando…
+2278|Copia guardada.
+2279|Sin conexión. La copia se guardará automáticamente en cuanto tengas conexión.
+2280|No se ha podido guardar la copia.
+2281|Sesión cerrada. Tu partida guardada se queda en este dispositivo.
+2282|Eliminar cuenta
+2283|He olvidado la contraseña
+2284|Crear cuenta
+2285|Iniciar sesión
+2286|Escribe tu correo. Recibirás un enlace para elegir una contraseña nueva.
+2287|Con una cuenta, tu partida tiene copia de seguridad. Puedes llevártela a un móvil nuevo y no pierdes nada si borras la app.
+2288|En modo invitado solo se guarda en este dispositivo. Si se borra la app, se pierde el progreso.
+2289|Iniciar sesión con {provider}
+2290|o con tu cuenta de Highway Overdose
+2291|Correo
+2292|Contraseña
+2293|Contraseña (mín. 8 caracteres)
+2294|Repetir contraseña
+2295|Enviar enlace
+2296|Reenviar correo
+2297|Reenviar en {seconds} s
+2298|Volver al inicio de sesión
+2299|¿Ya tienes cuenta? Inicia sesión
+2300|Crear una cuenta nueva
+2301|He olvidado la contraseña
+2302|Escribe un correo válido.
+2303|La contraseña necesita al menos 8 caracteres.
+2304|Escribe la contraseña.
+2305|Las contraseñas no coinciden.
+2306|Si existe una cuenta con <b>{email}</b>, hay un enlace en camino. Mira también en la carpeta de spam.
+2307|Ya casi está: te hemos enviado un correo a <b>{email}</b>. Toca el enlace que contiene y luego inicia sesión aquí.
+2308|Sesión iniciada. A partir de ahora se hará una copia de seguridad de tu partida automáticamente.
+2309|Correo confirmado: has iniciado sesión.
+2310|¿Eliminar la cuenta?
+2311|Se eliminarán tu inicio de sesión, la partida guardada en la nube y tu perfil en línea (clasificación, amigos, showroom). Esto <b>no se puede deshacer</b>.<br><br>La partida guardada en este dispositivo se conserva en modo invitado.
+2312|ELIMINAR
+2313|Escribe {word} para confirmar
+2314|Confirmación
+2315|Eliminar para siempre
+2316|Eliminando…
+2317|No se ha podido eliminar.
+2318|Tu cuenta se ha eliminado.
+2319|¿Qué partida quieres conservar?
+2320|En este dispositivo y en tu cuenta hay partidas guardadas distintas. La que no elijas se sustituirá; antes guardaremos una copia de seguridad en el dispositivo.
+2321|Este dispositivo
+2322|Cuenta (nube)
+2323|{km} km · {runs, plural, one {# carrera} many {# de carreras} other {# carreras}}
+2324|{cars, plural, one {# coche} many {# de coches} other {# coches}} · {coins}
+2325|Combinar ambas
+2326|Coches, piezas y récords de ambas. El nombre y las monedas vienen de la cuenta.
+2327|Contraseña nueva
+2328|Contraseña nueva (mín. 8 caracteres)
+2329|Repetir
+2330|Al menos 8 caracteres.
+2331|Contraseña cambiada. Has iniciado sesión.
+2332|Autobahn
+2333|Alemania
+2334|Puentes entre bosques y aerogeneradores
+2335|Paso alpino
+2336|Suiza
+2337|Lago de montaña y viaductos
+2338|Tokyo Bay
+2339|Japón
+2340|Autopistas elevadas entre luces de neón
+2341|Anillo de dunas
+2342|Emiratos
+2343|Crestas de arena al atardecer
+2344|Red Canyon
+2345|EE. UU.
+2346|Arenisca y puentes de acero
+2347|{item}: {detail}

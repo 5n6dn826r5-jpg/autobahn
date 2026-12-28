@@ -1,0 +1,73 @@
+223|Bis zum Wiiterfahre
+224|Für d Ranglischte zellt d Fahrt bis {distance}. Det bisch noch em Crash wiitergfahre, und d Pünkt, wo nochher chömed, zelled nur fürs Resultat vo de Rundi.
+377|Beidi started im gliiche Verkehr, er reagiert druf, wie du fahrsch. Ohni Nitro, Extraläbe und Extras. De Geischt cha dich ned ramme.
+1379|Brutal bim Beschleunige, schwächer bi höchem Tempo. D Polizei jagt euch beidi.
+1551|So viel Stufe hets nümm. Es isch nüt abzoge worde.
+1625|Priis am Lade …
+1723|Fahrtipp · Zieh uf links oder rechts, denn wächslisch d Spur.
+1779|{delta} zu de Beschtziit
+1792|{delta} zu de Beschtziit {time}
+1795|Leihwage ab Werk · ohni Nitro, Extraläbe und Extras
+1955|Zieh, denn dräit sich s Auto. Ziehsch ufe oder abe, änderet sich de Blickwinkel, mit zwei Finger zoomsch. Zum Ufchläbe «{place}» uswähle.
+2039|Zieh bim Verbiifahre direkt näbe s ander Auto. E chli Muet!
+2311|Glöscht werded dini Aameldig, de Spielstand i de Cloud und dis Online-Profil (Ranglischte, Fründe, Showroom). Das chasch <b>nümm rückgängig</b> mache.<br><br>De Spielstand uf dem Grät bliibt dir als Gascht.
+2521|Ohni Nitro, Extraläbe und Extras
+2677|Dis Nummereschild wird nur mitgschickt, wenn «{option}» aa isch. Süsch gsehnd anderi es neutrals Schild.
+14|Das Konto chasch grad ned lösche. Probiers spöter nomol.
+24|Mir händ dis Fahrerprofil ned chönne bestätige.
+25|Zum en Code iilöse bruuchsch e Internetverbindig.
+38|S Lade vo dere Sicherig het ned funktioniert. Es isch nüt gänderet worde.
+198|Latärneliecht
+244|Kei Belohnig, aber d Fahrt zellt
+330|No kei Fründe – füeg öpper über de Name oder d Fahrer-ID hinzue.
+386|Du hesch no kei Fründe. Füeg zerscht öpper über de Name oder d Fahrer-ID hinzue.
+388|Usgwählti Fründe chöned gäge dini Fahrt aaträte. Si gsehnd nur Ziit und Fahrlinie. Du chasch d Freigab jederziit zruggzieh. Fründe, wo ned usgwählt sind, händ denn kei Zuegriff meh.
+391|S Teile het ned funktioniert.
+431|{name} isch ned cho – Match abbroche.
+472|Es Auto, wo du no wotsch ha, markiersch mit em Stärn als Wunschauto.
+500|100 Rundene fahre, jedi mindeschtens 1 km
+519|Farbchreis: Farbton und Sättigig
+579|Ohni Verbindig chasch {wanted} ned lade. Bis das goht, lauft s Spiel uf {name}.
+622|5 km gäge d Uhr: Du fangsch mit {start} s aa, jedes vo de vier Tor git dir {bonus} s derzue. Fahr elei, gäge dini Beschtziit oder gäge e Fahrt, wo en Fründ mit dir teilt het.
+626|21 Reihe, jedi mit föif Stufe. Uf Stufe V gits en Profiltitel. Dini bisherige Fahrte zelled mit.
+707|Baustell gschafft
+767|Das Bild isch ned läsbar.
+849|Anespringe
+867|Du hesch Stufe {n} gschafft. Pro {xp} wiiteri XP gits e Bonus-Chischte.
+868|Ab Stufe {n} gits pro {xp} wiiteri XP e Bonus-Chischte.
+930|D Polizei chunt erscht, wenn du 5× statt 3× knapp überholt hesch ({count, plural, one {# Fahrt} other {# Fahrte}})
+983|Wuchemissione händ mit de Tagesmissione nüt z tue.
+1164|{size} mit UK-Fäld
+1456|Geischt ned glade: {reason} Du fahrsch ohni Geischt.
+1463|Es git kei Ufzeichnig.
+1500|Neue Event freigschaltet: {event}
+1555|Chaufe isch no ned freigschaltet.
+1560|Dis Fahrerprofil isch online no ned aagmeldet. Es isch nüt abzoge worde. Start s Spiel neu, sobald du Internet hesch, und probiers nomol.
+1636|Total
+1706|S Speichere vom Spielstand goht grad ned. Es isch nüt abzoge worde.
+1727|Fahrtipp · Knapp überhole git Extrapünkt, aber bi Kontakt isch d Serie weg.
+1813|D Ufzeichnig cha so ned stimme.
+1817|Ab Werk
+1921|Farbchreis: Felgefarb
+1930|Farbchreis: Boost-Farb
+1965|Drü Streife
+2053|Links, rechts, links: drü Spurwächsel schnäll hinderenand.
+2054|Churzi, schnälli Züg hi und här – alles innert {sec, plural, one {# Sekunde} other {# Sekunde}}.
+2069|Zieh ned i d Kolonne, rausch eifach uf de Spur dernäbe verbii.
+2073|Zwei Laschtwage überholed enand und blockiered zwei Spure. Zieh a beidne verbii.
+2094|Jetzt bricht dir denn grad s Heck us! D Ziit lauft langsamer – tipp so schnäll wie du chasch, bis de Chreis voll isch.
+2101|Bliib uf de drü Fahrspure, denn gohts vo elei.
+2116|Baustell gschafft!
+2216|Das Nummereschild het scho öpper. Bitte nimm es anders.
+2422|Serieteil iibout
+2424|Serieteil iiboue
+2481|S Lade vom Auto het ned funktioniert.
+2487|Dis Like isch ned gspeicheret worde. Probiers nomol.
+2516|Vier Zwüschetor, jedes git {bonus} s
+2678|S Speichere het ned funktioniert
+1214|520 × 110, ohni Länderfäld, ohni Ortsbezug. Nur Buechstabe, wo latiinisch und kyrillisch gliich usgsehnd: A E O J K M T.
+1218|FE-Mittelschrift (GL-Nummernschild, frei), bi z lange Kombinatione Engschrift wie i de FZV. Plakette vereifacht zeichnet. Euro-Fäld 44 mm über d Innehöchi (d Quelle nennt 45 × 88 mm, zeichnet isch es noch Referenzfotos).
+1220|520 × 110, Nummere gilt fürs ganze Land (ned a en Ort bunde). Fäld rechts: Departementsnummere frei wählbar. Buechstabe ohni I, O, U; SS und WW werded ned vergäh.
+1224|Hinde 520 × 110, vorne 360 × 110. S Fäld rechts (Johr/Provinz) isch freiwillig. Buechstabe ohni I, O, Q, U.
+1226|520 × 110, Rahmelinie mit Eckeradius 12. Rots Fäld: Regionalcode und di letschte zwei Buechstabe kyrillisch. Buechstabe ohni Q, W, X, Y.
+1230|520 × 110, blaue TR-Streife ohni EU-Stärn. Name vo de Schrift ned aagäh: D-DIN Bold isch ähnlich. Buechstabe ohni Ç Ğ İ Ö Ş Ü Q W X; noch em Provinzcode höchschtens 6 Zeiche.

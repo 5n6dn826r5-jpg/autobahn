@@ -1,0 +1,260 @@
+2348|De momento, o Premium só está disponível com código de oferta.
+2349|N.º {place}: {name}, {value}
+2350|Emblemas no perfil
+2351|Ainda não tens emblemas. Desbloqueias conquistas a conduzir.
+2352|Ganhas títulos no Battle Pass, ao vencer rivais, a partir do nível 5 de mestria e no nível V das conquistas.
+2353|Sem título
+2354|Veículo selecionado
+2355|Mestria nível {level}
+2356|Distância
+2357|Série
+2358|Pelas regras anteriores
+2359|A pontuação foi revista. Estes recordes continuam a ser teus, as novas corridas contam em separado.
+2360|até {date}
+2361|de {date}
+2362|Contrarrelógio {track}
+2363|Matrícula
+2364|Próxima alteração de matrícula: <b>{price}</b>. Experimentar, gerar ao acaso e mudar o formato da placa é grátis.
+2365|Cada matrícula é única: as que já têm dono estão bloqueadas.
+2366|Garagem
+2367|Disponível em breve
+2368|Filtrar veículos
+2369|{tab}, {count, plural, one {# veículo} many {# de veículos} other {# veículos}}
+2370|Carro anterior
+2371|Carro seguinte
+2372|Fazer tuning a este carro
+2373|Marcar como carro de sonho
+2374|Carro de sonho
+2375|faltam {km} km
+2376|faltam {price}
+2377|Marcar como favorito
+2378|Remover dos favoritos
+2379|Vista
+2380|Voltar à vista geral
+2381|Comprado e selecionado.
+2382|Ver os meus
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mestria · Nível {level}
+2386|Nível máximo
+2387|Próxima recompensa: <em>{reward}</em>
+2388|{n} s aos 100
+2389|Tarefa especial: {task}
+2390|{progress} · Tarefa cumprida
+2391|{progress} · Tarefa cumprida – guardada
+2392|{progress} · depois é grátis
+2393|Só no Battle Pass · Nível {level} (Premium)
+2394|Só no Battle Pass · Nível {level} (Grátis)
+2395|Não se compra na loja – desbloqueia-o no passe.
+2396|Desde {km} km · {price}
+2397|Já disponível · {price}
+2398|Percorridos: {done} / {goal} km · faltam {left} km
+2399|Percorridos: {done} / {goal} km · distância atingida
+2400|Ainda te faltam {price}
+2401|Conduzir
+2402|Comprar · {price}
+2403|Battle Pass · Nível {level}
+2404|Bloqueado · faltam {km} km
+2405|Bloqueado · faltam {price}
+2406|Test drive · Vídeo
+2407|{count, plural, one {uma corrida · ainda #× hoje} many {uma corrida · ainda #× hoje} other {uma corrida · ainda #× hoje}}
+2408|Por hoje acabou
+2409|Vídeo em curso…
+2410|Confirmar compra
+2411|Tuning
+2412|Visual
+2413|não selecionado
+2414|Instalado
+2415|Comprado
+2416|De série: mais aceleração e velocidade máxima só a partir do nível I.
+2417|De série: rebaixamento, menos adornamento e mais calma a mudar de faixa só a partir do nível I.
+2418|De série: direção mais direta, mais aderência e mudança de faixa mais rápida só a partir do nível I.
+2419|De série: impulso mais longo e mais forte só a partir do nível I.
+2420|Nível máximo atingido. Todos os níveis continuam a ser teus e podes mudar entre eles quando quiseres.
+2421|Nível {level} instalado
+2422|Versão de série ativa
+2423|Instalar nível {level}
+2424|Repor versão de série
+2425|Compra antes o nível {level}
+2426|Comprar nível {level} · {price}
+2427|{area}: nível {level}
+2428|Voltar a Motor, Suspensão, Condução, Nitro
+2429|Boost
+2430|Autocolantes
+2431|Body kit
+2432|Extras
+2433|Buzina
+2434|Fumo
+2435|Escape
+2436|Nível {level} do passe
+2437|Battle Pass
+2438|Antevisão
+2439|Equipado
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Equipar
+2443|Som do escape
+2444|Som original
+2445|Sport
+2446|Mais grave em carga
+2447|Race
+2448|Direto e áspero
+2449|requer motor nível {level}
+2450|Ouvir
+2451|Efeito
+2452|Chamas ao ativar e ao acabar o nitro · Os estouros soam no fim e, com Race, ao aliviar o acelerador
+2453|Burnout no arranque
+2454|Fumo colorido nas mudanças duplas de faixa, no slalom e na perda de controlo
+2455|Toca para ouvir · ao conduzir, usa o botão da buzina
+2456|A tua matrícula pessoal
+2457|A tua matrícula pessoal – válida para todos os teus carros
+2458|Alterar matrícula
+2459|Seleção rápida
+2460|Acabamento: {part}
+2461|A carregar as peças…
+2462|De momento, as peças não estão acessíveis. Aparecem assim que voltares a estar online.
+2463|Não há peças de body kit para este veículo.
+2464|Não disponível para este modelo: {parts}.
+2465|Uma compra desbloqueia todas as variantes e acabamentos da peça. Só visual: o comportamento do carro e a área de colisão não mudam.
+2466|Moedas insuficientes · {price}
+2467|Aplicar · {price}
+2468|A carregar o showroom…
+2469|Voltar à classificação
+2470|Escolher carro
+2471|Bloquear
+2472|Desbloquear
+2473|Denunciar
+2474|Para veres outros perfis de piloto, precisas de ligação à internet.
+2475|Nenhum perfil de piloto público encontrado.
+2476|Este perfil de piloto é privado.
+2477|Este showroom não é público.
+2478|Ainda não tens nenhum veículo em exposição. Escolhe um dos teus carros.
+2479|Este jogador ainda não tem nenhum veículo em exposição.
+2480|Este veículo ainda não está disponível na tua versão atual do jogo.
+2481|Não foi possível carregar o veículo.
+2482|N.º {rank}
+2483|Gostos de todos os veículos
+2484|Gosto
+2485|Não podes dar gosto aos teus próprios veículos
+2486|Cria primeiro um perfil de piloto para poderes dar gostos.
+2487|Não foi possível guardar o teu gosto. Tenta de novo.
+2488|Dados do veículo
+2489|Potência
+2490|→ {value}
+2491|Percorridos com este carro
+2492|Nível {level}
+2493|Estatísticas do piloto
+2494|Velocidade máxima
+2495|Quilómetros percorridos
+2496|Veículos
+2497|Mais conduzido
+2498|Missões concluídas
+2499|Gostos recebidos
+2500|Luz: dia/noite com faróis
+2501|Ligar o motor
+2502|Buzina
+2503|Boost
+2504|Repor câmara
+2505|Escolher percurso
+2506|Percurso
+2507|Conquistas
+2508|de {total} conquistas
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Nível {stage}: {goal}
+2512|Todos os níveis alcançados · Título desbloqueado
+2513|Recompensa por nível: emblema {stages} · No nível V, também o título “{title}”
+2514|{region} / {distance}
+2515|Tempo inicial
+2516|Quatro pórticos intermédios dão {bonus} s cada
+2517|Traçado: pórticos do km 1 ao km 4, meta aos 5 km
+2518|Grelha de partida
+2519|Carro único · de série
+2520|O teu melhor tempo
+2521|Sem nitro, salvamento nem extras
+2522|Mudar de percurso
+2523|Adversário
+2524|Adversário no Contrarrelógio
+2525|Sem fantasma
+2526|Só tu contra o relógio
+2527|Acompanha-te como fantasma
+2528|A carregar as corridas partilhadas dos teus amigos…
+2529|Define um nome no perfil de piloto para os teus amigos te poderem enviar corridas como fantasma.
+2530|Ainda não há corridas partilhadas por amigos neste percurso.
+2531|As corridas partilhadas ainda não estão configuradas no servidor.
+2532|De momento, as corridas partilhadas não estão acessíveis. Podes correr na mesma.
+2533|Corrida partilhada
+2534|Enviar melhor tempo a amigos
+2535|Tu escolhes quem o pode ver
+2536|A carregar carro emprestado…
+2537|A carregar carro e fantasma…
+2538|Classificação
+2539|Semana
+2540|Geral
+2541|Amigos
+2542|Tempos
+2543|Showroom
+2544|Minhas
+2545|Esta semana
+2546|Esta semana, ainda ninguém recebeu gostos.
+2547|Ainda não há veículos em exposição.
+2548|De momento, a lista do showroom não está acessível (offline?)
+2549|Clássico · Pontos
+2550|Contramão · Pontos
+2551|Ainda não há amigos com recorde. Adiciona amigos através do menu.
+2552|Geral · Tempo
+2553|Amigos · Tempo
+2554|Ainda ninguém registou um tempo neste percurso.
+2555|Mostrar a minha posição
+2556|Procurar piloto: #12345678 ou nome
+2557|Procurar piloto
+2558|Procurar
+2559|A procurar…
+2560|Para procurares outros perfis de piloto, precisas de ligação à internet.
+2561|A tua posição: {rank}
+2562|abaixo do {count}.º
+2563|Esta semana, ainda sem corridas pontuadas
+2564|Ainda sem corridas pontuadas
+2565|Define um nome no perfil de piloto e verás aqui os teus amigos e os contrarrelógios.
+2566|Escolher nome para participar
+2567|Ainda não fizeste nenhuma corrida
+2568|Pelas regras anteriores · até {date}
+2569|Esta semana ainda ninguém conduziu – estreia tu a lista!
+2570|Ainda não há entradas – estreia tu a lista!
+2571|Esta lista ainda não está configurada no servidor.
+2572|De momento, a lista não está acessível (offline?)
+2573|De momento, a classificação não está acessível (offline?)
+2574|conduz {car}
+2575|De momento, o perfil não está acessível.
+2576|O meu showroom
+2577|Escolher e ver carro
+2578|Perfil de piloto
+2579|desde {date}
+2580|a partir de agora
+2581|Moldura da matrícula
+2582|Sem moldura
+2583|{count} de {total}
+2584|1v1 e comparação
+2585|Copiar ID de piloto #{id}
+2586|ID de piloto copiado
+2587|ID de piloto: {id}
+2588|Recordes pessoais
+2589|Título
+2590|– até três
+2591|Banner e moldura
+2592|Toca num banner ou numa moldura.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|Selecionaste {name} – também visível na classificação, na lista de amigos e no 1v1.
+2596|Eventos
+2597|Estatísticas de condução
+2598|– os outros pilotos veem corridas, quilómetros e recordes
+2599|– o teu perfil não é público
+2600|Ultrapassagens à justa
+2601|Tempo de jogo
+2602|Os meus veículos
+2603|Selecionado
+2604|– só para ti
+2605|Total ganho
+2606|Total gasto
+2607|Escolher modo

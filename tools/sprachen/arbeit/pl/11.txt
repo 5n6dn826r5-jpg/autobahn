@@ -1,0 +1,78 @@
+2608|Tryb gry
+2609|Najwyższy wynik
+2610|Wyprzedzaj, omijaj i utrzymaj swoją serię.
+2611|Ruch z naprzeciwka
+2612|Znajdź lukę w ruchu z naprzeciwka.
+2613|{distance} · {gates, plural, one {# bramka} few {# bramki} many {# bramek} other {# bramki}}
+2614|Dotrzyj na metę, zanim skończy się czas.
+2615|Na żywo · 3 rundy
+2616|Jedziecie jednocześnie w tym samym ruchu.
+2617|Rekord {points}
+2618|Rekord czasu {time}
+2619|Nitro, diamenty, pakiety
+2620|1v1, porównanie, duchy znajomych
+2621|{count, plural, one {# odznaka i tytuły} few {# odznaki i tytuły} many {# odznak i tytuły} other {# odznaki i tytuły}}
+2622|Baner, ramka, tablice
+2623|Nowości i prezenty
+2624|Grafika, dźwięk, sterowanie, konto
+2625|Wpisz kod podarunkowy
+2626|Poczta kierowcy
+2627|{count, plural, one {# nieprzeczytana} few {# nieprzeczytane} many {# nieprzeczytanych} other {# nieprzeczytanej}}
+2628|Wszystko przeczytane
+2629|Wiadomości
+2630|Prezent
+2631|Prezent obejrzany
+2632|Już dopisano do konta: {date}
+2633|Dopisano do konta: {date}
+2634|Obejrzano: {date}
+2635|Zobacz
+2636|Otwieranie…
+2637|Zaproszenie do znajomych
+2638|{name} chce dodać cię do znajomych
+2639|Do listy znajomych
+2640|{name} przesyła ci przejazd
+2641|{track} · {time}
+2642|Zmierz się z nim
+2643|Informacja
+2644|Nowość
+2645|Ustaw nick w profilu kierowcy, a zobaczysz tutaj zaproszenia do znajomych i udostępnione przejazdy.
+2646|Wiadomości od znajomych nie są jeszcze skonfigurowane na serwerze.
+2647|Wiadomości od znajomych są teraz nieosiągalne.
+2648|Grafika
+2649|Dźwięk
+2650|Sterowanie
+2651|Szczegóły grafiki
+2652|Niskie: mniej dekoracji, bez cieni i odbić, niższa rozdzielczość
+2653|Automatyczne
+2654|Wysokie
+2655|Niskie
+2656|Odbicia
+2657|Lakier, szkło i mokra jezdnia
+2658|wyłączone przy niskiej grafice
+2659|Ogranicz ruch
+2660|bez ruchów kamery, impulsów światła i animacji liczników
+2661|zgodnie z ustawieniem systemu
+2662|Stabilizowana kamera
+2663|mniej drgań i przechyłów
+2664|Sterowanie podczas jazdy
+2665|Strona z nitro i klaksonem, prędkościomierz po przeciwnej
+2666|Praworęczne
+2667|Leworęczne
+2668|Pomoc
+2669|Powtórz samouczek jazdy
+2670|Powtórz przewodnik po menu
+2671|{count, plural, one {# zablokowany} few {# zablokowanych} many {# zablokowanych} other {# zablokowanego}}
+2672|Prywatność
+2673|Profil publiczny
+2674|Showroom widoczny
+2675|Pokazuj tablice
+2676|Pokazuj statystyki pojazdów
+2677|Twoje tablice są przesyłane tylko wtedy, gdy opcja „{option}” jest włączona. W przeciwnym razie inni widzą neutralne tablice.
+2678|Zapis nie powiódł się
+2679|Na twoim urządzeniu nie ma już miejsca na zapis gry. Wszystko, co zdobędziesz od teraz, przepadnie po zamknięciu gry. Zwolnij pamięć.
+2680|Na twoim urządzeniu nie ma już miejsca na zapis gry. Wszystko, co zdobędziesz od teraz, przepadnie po zamknięciu gry. Zwolnij pamięć lub zabezpiecz swój zapis za pomocą konta.
+2681|Dystans
+2682|{points} · {distance}
+2683|Zakup cofnięty
+2684|Twój potwierdzony stan konta nie wystarczył na ten zakup. Przedmiot został zwrócony, a stan konta znów się zgadza.
+2685|Cena zmieniła się, zanim zakup został potwierdzony. Monety wróciły do ciebie. Wczytaj grę ponownie, aby zobaczyć aktualne ceny.

@@ -1,0 +1,260 @@
+2088|Tik rechtsonder op Nitro
+2089|Tik rechtsonder op Nitro: {sec, plural, one {# seconde} other {# seconden}} meer snelheid en dubbele punten. Hier krijg je 2 flessen gratis – nieuwe vind je in de shop en bij de dagbeloning.
+2090|De ronde knop met de fles, helemaal rechtsonder. Daarnaast zit de claxon – die is alleen voor de lol.
+2091|Nitro gebruikt!
+2092|Slippen
+2093|Tik snel!
+2094|Zo meteen breekt de achterkant van je auto uit! De tijd loopt langzamer – tik zo snel als je kunt tot de cirkel vol is.
+2095|Om en om tikken met twee vingers gaat het snelst.
+2096|Te langzaam – de auto tolt weg, in het echte spel was je rit nu voorbij. Nog een keer!
+2097|Controle hersteld!
+2098|Flitspalen & pechauto’s
+2099|Pechauto ontwijken, flitspaal pakken
+2100|Op de vluchtstrook staan soms pechauto’s – rijd er niet tegenaan! De flitspaal levert juist punten op: hoe sneller, hoe meer (vanaf {speed}).
+2101|Blijf op de drie rijbanen, dan gaat het vanzelf goed.
+2102|Geflitst!
+2103|Afritten
+2104|Rijd langs de afrit
+2105|Elke afrit waar je langsrijdt, geeft bonuspunten. Vanaf multiplier ×3 is het een “{bonus}” – twee keer zoveel!
+2106|Afrit!
+2107|Politie
+2108|Volhouden tot ze opgeven
+2109|3× te krap ingehaald of te lang op de vluchtstrook? Dan komt de politie. Houd vol tot ze opgeeft (normaal 30 seconden, hier maar 12) of laat haar op het verkeer knallen. Tijdens de achtervolging tellen punten dubbel.
+2110|Rijd dicht langs auto’s – dan moet de politie uitwijken (“{bonus}”) en crasht ze misschien.
+2111|Politie afgeschud!
+2112|Events
+2113|Wissel van baan vóór de wegwerkzone
+2114|Hoe meer kilometers je in totaal rijdt, hoe meer events je ontgrendelt: tunnels, reddingsstrook, noodweer… Hier zijn het wegwerkzaamheden – één baan is afgesloten.
+2115|Let op de waarschuwingsborden en wissel op tijd van baan.
+2116|Wegwerk doorstaan!
+2117|Crash
+2118|Links tegen de vangrail
+2119|Een crash beëindigt de rit. Probeer het maar: rijd links tegen de vangrail!
+2120|Na de crash zie je je punten, munten en XP voor de Battle Pass. In de tutorial telt natuurlijk niets mee.
+2121|Rit voorbij!
+2122|Punten
+2123|XP
+2124|Tutorial voltooid!
+2125|Je bent klaar voor de snelweg.
+2126|Naast Klassiek zijn er ook Spookrijder (al het verkeer komt op je af), Tijdrit ({distance} tegen de klok) en 1v1 tegen je vrienden – te kiezen onder het logo.
+2127|Je beloning
+2128|Je hebt de beloning al gekregen.
+2129|Naar de menutour
+2130|Klaar
+2131|Garage
+2132|Hier kies je je auto en koop je nieuwe.
+2133|Tuning & looks
+2134|Tuning maakt je auto sneller (motor, nitro…). Bij Looks verander je alleen het uiterlijk: lak, velgen, stickers, underglow.
+2135|Showroom
+2136|Je showroom is je openbare rijdersprofiel: kies hier een van je auto’s. Anderen zien hem met lak, tuning en kenteken, plus je rijdersgegevens, en kunnen hem liken. Wat openbaar is, bepaal je in de instellingen onder “Account”.
+2137|Kenteken
+2138|In je profiel (linksboven) stel je je eigen kenteken in.
+2139|Opdrachten
+2140|Dagelijkse en wekelijkse opdrachten leveren extra munten op.
+2141|Battle Pass
+2142|Met elke rit verdien je XP en stijg je in level. Het gratis deel krijgt iedereen, Premium heeft extra beloningen.
+2143|Ranglijst & vrienden
+2144|Vergelijk jezelf met anderen, vind vrienden en daag ze uit voor een 1v1.
+2145|Modus
+2146|Hier kies je de modus: Klassiek, Spookrijder, Tijdrit of 1v1.
+2147|Instellingen
+2148|Hier kun je de tutorial altijd opnieuw doen.
+2149|Tour stoppen
+2150|Tik om verder te gaan
+2151|Modus
+2152|Record
+2153|Besttijd
+2154|Record {mode}: {points}
+2155|Besttijd Tijdrit {track}: {time}
+2156|Besttijd Tijdrit {track}: nog geen
+2157|Shop openen
+2158|{count, plural, one {Postvak, # ongelezen} other {Postvak, # ongelezen}}
+2159|Route: {track}, {region}. Route kiezen
+2160|Rijdersprofiel openen
+2161|Garage
+2162|Opdrachten
+2163|Pass
+2164|Ranglijst
+2165|Rivalen
+2166|Postvak
+2167|Menu
+2168|Instellingen
+2169|Klassiek
+2170|Normaal verkeer, politie en events
+2171|Spookrijder
+2172|Iedereen komt op je af. Hoelang houd je het vol?
+2173|Tijdrit
+2174|5 km, 5 poorten: haal de finish voordat de tijd om is
+2175|1v1 tegen vrienden
+2176|Live tegen een vriend, 3 rondes
+2177|{count, plural, one {munt} other {munten}}
+2178|{name} (vergrendeld)
+2179|Profiel bewerken
+2180|Profielfoto kiezen
+2181|Profielfoto verwijderen
+2182|Je spelersnaam
+2183|{count, plural, one {#× gehaald} other {#× gehaald}}
+2184|vanaf {km} km
+2185|Gemist
+2186|Gemist · {done} / {goal}
+2187|Gemist · {done} / {goal} km
+2188|{count, plural, one {# munt niet ontvangen} other {# munten niet ontvangen}}
+2189|Record
+2190|Ritten
+2191|Kilometers
+2192|Langste rit
+2193|Topsnelheid
+2194|Rakelings
+2195|Politie afgeschud
+2196|Politie gecrasht
+2197|Bumperklever ontweken
+2198|Nitro gebruikt
+2199|Beste multiplier
+2200|Rijtijd
+2201|Langste reeks
+2202|Opdrachten voltooid
+2203|Auto’s
+2204|Favoriete auto
+2205|Kenteken wijzigen?
+2206|Te weinig munten
+2207|Huidig kenteken
+2208|Nieuw kenteken
+2209|Huidig saldo
+2210|Kosten van wijziging
+2211|Resterend saldo
+2212|Volgende wijziging
+2213|Voor deze kentekenwijziging heb je {cost} nodig.<br>Je saldo is {balance}.<br>Je komt nog {missing} tekort.
+2214|{count, plural, one {Wijzigen voor # munt} other {Wijzigen voor # munten}}
+2215|Iemand anders heeft dit kenteken al.
+2216|Iemand anders heeft dit kenteken al. Kies een ander kenteken.
+2217|De prijs is veranderd. Er is niets afgeschreven. Controleer het nieuwe bedrag.
+2218|Banner “{name}”
+2219|Kader “{name}”
+2220|Beloningen van vorig seizoen
+2221|Behaald, maar niet opgehaald. Al bijgeschreven: {items}.
+2222|Naar de Battle Pass
+2223|Battle Pass · Level {level}, later bijgeschreven
+2224|{count}× {item}
+2225|nog {d} d {h} u
+2226|nog {h} u {m} min
+2227|nog {m} min
+2228|Showroom
+2229|Maak eerst een rijdersprofiel aan, zodat anderen je auto kunnen zien.
+2230|Auto tentoonstellen
+2231|Tik op een auto uit je garage. Anderen zien hem met jouw lak en tuning.
+2232|Tentoongesteld
+2233|Onthouden, maar nog niet geüpload. Dat gebeurt automatisch zodra de server weer bereikbaar is.
+2234|{name} melden
+2235|Waarom meld je deze speler? We controleren elke melding.
+2236|Aanstootgevende naam
+2237|Aanstootgevend kenteken of voertuig
+2238|Bedrog of cheaten
+2239|Iets anders
+2240|Optioneel: wat precies? (max. 300 tekens)
+2241|Speler ook blokkeren
+2242|Melding versturen
+2243|Je hebt nog geen onlineprofiel.
+2244|Melden lukt nu niet. Probeer het later opnieuw.
+2245|Bedankt voor je melding
+2246|We gaan ernaar kijken.
+2247|We gaan ernaar kijken. Je hebt deze speler nu geblokkeerd.
+2248|Geblokkeerde spelers
+2249|Speler
+2250|Deblokkeren
+2251|Je hebt niemand geblokkeerd.
+2252|Geblokkeerde spelers zie je niet in ranglijsten en de showroom, en hun 1v1-uitnodigingen worden niet getoond.
+2253|Klaar
+2254|Code inwisselen
+2255|Voer je cadeaucode in om exclusieve beloningen te krijgen.
+2256|Cadeaucode
+2257|Plakken
+2258|Plakken vanaf het klembord
+2259|Plakken niet toegestaan – houd je vinger op het veld en kies “Plakken”.
+2260|Inwisselen
+2261|Controleren…
+2262|Account
+2263|Gast – geen back-up
+2264|Offline – back-up volgt later
+2265|Ingelogd · back-up volgt nog
+2266|Ingelogd · back-up gemaakt
+2267|{date} {time}
+2268|nog nooit
+2269|Laatste back-up: <b>{at}</b>
+2270|Laatste back-up: <b>{at}</b> · nieuwe voortgang wacht nog
+2271|Highway Overdose-account
+2272|geen e-mailadres
+2273|Je account
+2274|Ingelogd met {provider}
+2275|Uitloggen
+2276|Nu back-up maken
+2277|Back-up maken…
+2278|Back-up gemaakt.
+2279|Geen verbinding. Er wordt automatisch een back-up gemaakt zodra je online bent.
+2280|Back-up maken is niet gelukt.
+2281|Uitgelogd. Je spelstand blijft op dit apparaat staan.
+2282|Account verwijderen
+2283|Wachtwoord vergeten
+2284|Account aanmaken
+2285|Inloggen
+2286|Voer je e-mailadres in. Je krijgt een link waarmee je een nieuw wachtwoord instelt.
+2287|Met een account wordt er een back-up van je spelstand gemaakt. Je kunt hem meenemen naar een nieuwe telefoon en raakt niets kwijt als je de app verwijdert.
+2288|Als gast wordt alleen op dit apparaat opgeslagen. Wordt de app verwijderd, dan is je voortgang weg.
+2289|Inloggen met {provider}
+2290|of met Highway Overdose-account
+2291|E-mailadres
+2292|Wachtwoord
+2293|Wachtwoord (min. 8 tekens)
+2294|Wachtwoord herhalen
+2295|Link sturen
+2296|Mail opnieuw sturen
+2297|Opnieuw sturen over {seconds} s
+2298|Terug naar inloggen
+2299|Al een account? Inloggen
+2300|Nieuw account aanmaken
+2301|Wachtwoord vergeten?
+2302|Voer een geldig e-mailadres in.
+2303|Het wachtwoord moet minstens 8 tekens hebben.
+2304|Voer het wachtwoord in.
+2305|De wachtwoorden zijn niet hetzelfde.
+2306|Als er een account met <b>{email}</b> bestaat, is er een link onderweg. Kijk ook in je spammap.
+2307|Bijna klaar: we hebben een mail gestuurd naar <b>{email}</b>. Tik op de link daarin en log dan hier in.
+2308|Ingelogd. Vanaf nu wordt er automatisch een back-up van je spelstand gemaakt.
+2309|E-mailadres bevestigd – je bent ingelogd.
+2310|Account verwijderen?
+2311|Je login, je spelstand in de cloud en je onlineprofiel (ranglijst, vrienden, showroom) worden verwijderd. Dit kun je <b>niet ongedaan</b> maken.<br><br>De spelstand op dit apparaat blijft behouden als gast.
+2312|VERWIJDER
+2313|Typ {word} om te bevestigen
+2314|Bevestiging
+2315|Definitief verwijderen
+2316|Verwijderen…
+2317|Verwijderen is niet gelukt.
+2318|Je account is verwijderd.
+2319|Welke spelstand wil je houden?
+2320|Op dit apparaat en in je account staan verschillende spelstanden. De andere wordt vervangen – vooraf zetten we een back-up op het apparaat.
+2321|Dit apparaat
+2322|Account (cloud)
+2323|{km} km · {runs, plural, one {# rit} other {# ritten}}
+2324|{cars, plural, one {# auto} other {# auto’s}} · {coins}
+2325|Beide samenvoegen
+2326|Auto’s, onderdelen en records uit allebei. Naam en munten komen uit het account.
+2327|Nieuw wachtwoord
+2328|Nieuw wachtwoord (min. 8 tekens)
+2329|Herhalen
+2330|Minstens 8 tekens.
+2331|Wachtwoord gewijzigd. Je bent ingelogd.
+2332|Autobahn
+2333|Duitsland
+2334|Bosbruggen en windmolens
+2335|Alpenpas
+2336|Zwitserland
+2337|Bergmeer en viaducten
+2338|Tokyo Bay
+2339|Japan
+2340|Verhoogde snelwegen in neonlicht
+2341|Duinenring
+2342|Emiraten
+2343|Zandruggen in het avondlicht
+2344|Red Canyon
+2345|VS
+2346|Zandsteen en stalen bruggen
+2347|{item}: {detail}

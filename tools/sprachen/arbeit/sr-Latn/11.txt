@@ -1,0 +1,78 @@
+2608|Režim igre
+2609|Najviše poena
+2610|Pretiči, izbegavaj i održavaj niz.
+2611|Saobraćaj u susret
+2612|Pronađi procep u saobraćaju iz suprotnog smera.
+2613|{distance} · {gates, plural, one {# kapija} few {# kapije} other {# kapija}}
+2614|Stigni na cilj pre isteka vremena.
+2615|Uživo · 3 runde
+2616|Vozite istovremeno, u istom saobraćaju.
+2617|Rekord {points}
+2618|Najbolje {time}
+2619|Nitro, dijamanti, paketi
+2620|1v1, poređenje, podeljene vožnje
+2621|{count, plural, one {# značka i titule} few {# značke i titule} other {# znački i titule}}
+2622|Baner, okvir, tablica
+2623|Novosti i pokloni
+2624|Grafika, zvuk, upravljanje, nalog
+2625|Unesi poklon kod
+2626|Pošta za vozača
+2627|{count, plural, one {# nepročitana} few {# nepročitane} other {# nepročitanih}}
+2628|Sve je pročitano
+2629|Poruke
+2630|Poklon
+2631|Pogledan poklon
+2632|Već dodato {date}
+2633|Dodato {date}
+2634|Pogledano {date}
+2635|Pogledaj
+2636|Otvaranje…
+2637|Zahtev za prijateljstvo
+2638|{name} želi da budete prijatelji
+2639|Na listu prijatelja
+2640|{name} ti šalje vožnju
+2641|{track} · {time}
+2642|Vozi protiv nje
+2643|Obaveštenje
+2644|Novost
+2645|Upiši ime na profilu vozača, pa ćeš ovde videti zahteve za prijateljstvo i podeljene vožnje.
+2646|Poruke prijatelja još nisu podešene na serveru.
+2647|Poruke prijatelja trenutno nisu dostupne.
+2648|Grafika
+2649|Zvuk
+2650|Upravljanje
+2651|Kvalitet grafike
+2652|Nisko: manje ukrasa, bez senki i odsjaja, niža rezolucija
+2653|Automatski
+2654|Visoko
+2655|Nisko
+2656|Odsjaji
+2657|Lak, staklo i mokar kolovoz
+2658|isključeno uz nisku grafiku
+2659|Smanji pokrete
+2660|bez kretanja kamere, svetlosnih impulsa i animacija brojanja
+2661|prati podešavanje sistema
+2662|Stabilizovana kamera
+2663|manje podrhtavanja i naginjanja
+2664|Komande tokom vožnje
+2665|Strana za nitro i sirenu, brzinomer je na suprotnoj
+2666|Za dešnjake
+2667|Za levake
+2668|Pomoć
+2669|Ponovi tutorijal vožnje
+2670|Ponovi obilazak menija
+2671|{count, plural, one {# blokiran} few {# blokirana} other {# blokiranih}}
+2672|Privatnost
+2673|Javni profil
+2674|Vidljiv salon
+2675|Prikaži tablicu
+2676|Prikaži statistiku vozila
+2677|Tvoja tablica se šalje samo kada je uključeno „{option}“. U suprotnom drugi vide neutralnu tablicu.
+2678|Čuvanje nije uspelo
+2679|Tvoj uređaj više nema mesta za sačuvanu igru. Sve što od sada zaradiš nestaje kada zatvoriš igru. Oslobodi prostor.
+2680|Tvoj uređaj više nema mesta za sačuvanu igru. Sve što od sada zaradiš nestaje kada zatvoriš igru. Oslobodi prostor ili sačuvaj napredak uz nalog.
+2681|Pređeni put
+2682|{points} · {distance}
+2683|Kupovina je poništena
+2684|Tvoje potvrđeno stanje nije bilo dovoljno za ovu kupovinu. Artikal je vraćen, a tvoje stanje je ponovo tačno.
+2685|Cena se promenila pre nego što je kupovina potvrđena. Novčići su ti vraćeni. Ponovo učitaj igru da vidiš aktuelne cene.

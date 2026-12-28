@@ -5,12 +5,13 @@
 // Alles andere ist ein Platzhalter: nie kaufbar, nie auswählbar, nie im Besitz – auch nicht bei genug Münzen
 // oder erfüllter Aufgabe. Kilometer und Aufgaben laufen trotzdem weiter und bleiben gespeichert.
 
-import { vehicleInfo, fullName } from './marken.js?v=20261226051401';
-import { CARS } from './garage.js?v=20261226051401';
-import { writeSave, alteRekorde } from './save.js?v=20261226051401';
-import { AUTO_PREIS } from './preise.js?v=20261226051401';
-import { zahle } from './kauf.js?v=20261226051401';
-import { merkeFahrt } from './coins.js?v=20261226051401';
+import { vehicleInfo, fullName } from './marken.js?v=20261228050039';
+import { CARS } from './garage.js?v=20261228050039';
+import { writeSave, alteRekorde } from './save.js?v=20261228050039';
+import { AUTO_PREIS } from './preise.js?v=20261228050039';
+import { zahle } from './kauf.js?v=20261228050039';
+import { merkeFahrt } from './coins.js?v=20261228050039';
+import { t } from './i18n.js?v=20261228050039';
 
 /** Belohnungen in Münzen */
 export const CR = {
@@ -30,8 +31,9 @@ export const CR = {
 
 /** Bezeichnungen für die Auswertung */
 export const CR_LABELS = {
-  strecke: 'Strecke', knapp: 'Knapp vorbei', haarscharf: 'Haarscharf vorbei', luecke: 'Durch die Lücke', slalom: 'Slalom',
-  serie: 'Serie', nitro: 'Nitro-Manöver', ausfahrt: 'Ausfahrten', geister5km: 'Geisterfahrer 5 km', kontrolle: 'Kontrolle zurückgewonnen',
+  get strecke() { return t('car.credit.distance'); }, get knapp() { return t('car.credit.nearMiss'); }, get haarscharf() { return t('car.credit.hairline'); },
+  get luecke() { return t('car.credit.gap'); }, get slalom() { return t('car.credit.slalom'); }, get serie() { return t('car.credit.streak'); }, get nitro() { return t('car.credit.nitro'); },
+  get ausfahrt() { return t('car.credit.exits'); }, get geister5km() { return t('car.credit.wrongWay'); }, get kontrolle() { return t('car.credit.controlRegained'); },
 };
 
 // Reihenfolge der Garage. Vorhandene Spielerautos behalten ihre IDs (golf, mx5, e60, …).
@@ -66,15 +68,16 @@ const REGULAR = [
 ];
 
 // Sonderfahrzeuge: dauerhaft, ohne Zeitlimit. value(c) = Fortschritt aus save.career, goal = Ziel.
+// unit: 'km' ist eine Kennung (goal und value in Metern), sonst das Wort hinter „12 / 100“.
 const SPECIAL = [
-  { key: 'multipla', name: fullName('multipla'), task: '100 Runden mit je mindestens 1 km beenden', goal: 100, value: (c) => c.runs1km, unit: 'Runden' },
-  { key: 'manta', name: fullName('manta'), task: '9 Ausfahrten in einer Runde passieren', goal: 9, value: (c) => c.bestExitsRun, unit: 'Ausfahrten' },
-  { key: 'm3e30', name: fullName('m3e30'), task: 'Mit ein und demselben Auto insgesamt 100 km fahren', goal: 100000, value: (c) => Math.max(0, ...Object.values(c.carMeters)), unit: 'km' },
-  { key: 'evo2', name: fullName('evo2'), task: '500-mal knapp oder sehr knapp vorbeifahren', goal: 500, value: (c) => c.nearMisses, unit: 'Manöver' },
-  { key: 'quattro', name: fullName('quattro'), task: 'In einer einzigen Runde 25 km schaffen', goal: 25000, value: (c) => c.bestRunMeters, unit: 'km' },
-  { key: 'm3gtr', name: fullName('m3gtr'), task: 'Insgesamt 1.000.000 Punkte über alle Runden sammeln', goal: 1000000, value: (c) => c.totalScore, unit: 'Punkte' },
-  { key: 'jesko_od', name: fullName('jesko_od'), task: 'OVERDOSE im Rivalen-Modus besiegen (nicht kaufbar)', goal: 1, value: (c) => c.rivalOD || 0, unit: 'Sieg' },
-  { key: 'carreragt', name: fullName('carreragt'), task: 'Im Geisterfahrer-Modus fünf Minuten in einer Runde durchhalten', goal: 300, value: (c) => c.bestGhostTime, unit: 'Sekunden' },
+  { key: 'multipla', name: fullName('multipla'), get task() { return t('car.task.multipla.text'); }, goal: 100, value: (c) => c.runs1km, get unit() { return t('car.task.multipla.unit'); } },
+  { key: 'manta', name: fullName('manta'), get task() { return t('car.task.manta.text'); }, goal: 9, value: (c) => c.bestExitsRun, get unit() { return t('car.task.manta.unit'); } },
+  { key: 'm3e30', name: fullName('m3e30'), get task() { return t('car.task.m3e30.text'); }, goal: 100000, value: (c) => Math.max(0, ...Object.values(c.carMeters)), unit: 'km' },
+  { key: 'evo2', name: fullName('evo2'), get task() { return t('car.task.evo2.text'); }, goal: 500, value: (c) => c.nearMisses, get unit() { return t('car.task.evo2.unit'); } },
+  { key: 'quattro', name: fullName('quattro'), get task() { return t('car.task.quattro.text'); }, goal: 25000, value: (c) => c.bestRunMeters, unit: 'km' },
+  { key: 'm3gtr', name: fullName('m3gtr'), get task() { return t('car.task.m3gtr.text', { points: 1000000 }); }, goal: 1000000, value: (c) => c.totalScore, get unit() { return t('car.task.m3gtr.unit'); } },
+  { key: 'jesko_od', name: fullName('jesko_od'), get task() { return t('car.task.jesko_od.text'); }, goal: 1, value: (c) => c.rivalOD || 0, get unit() { return t('car.task.jesko_od.unit'); } },
+  { key: 'carreragt', name: fullName('carreragt'), get task() { return t('car.task.carreragt.text'); }, goal: 300, value: (c) => c.bestGhostTime, get unit() { return t('car.task.carreragt.unit'); } },
 ];
 
 const MODEL = new Map(CARS.filter((c) => c.model).map((c) => [c.key, c]));
@@ -328,6 +331,6 @@ export class RunCredits {
 
   /** Zeilen für die Auswertung (größte zuerst) */
   list() {
-    return Object.entries(this.rows).map(([k, r]) => ({ key: k, label: CR_LABELS[k] || k, n: r.n, cr: r.cr })).sort((a, b) => b.cr - a.cr);
+    return Object.entries(this.rows).map(([k, r]) => ({ key: k, get label() { return CR_LABELS[k] || k; }, n: r.n, cr: r.cr })).sort((a, b) => b.cr - a.cr);
   }
 }

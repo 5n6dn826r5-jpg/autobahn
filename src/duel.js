@@ -2,36 +2,39 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
-import { walletHTML, paintWallets } from './wallet.js?v=20261226051401';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261226051401';
-import { sauber } from './fremd.js?v=20261226051401';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261226051401';
-import { loadModel } from './glbcar.js?v=20261226051401';
-import { CARS } from './garage.js?v=20261226051401';
-import { applyCustom } from './custom.js?v=20261226051401';
-import { customFor, selOf, writeSave, REGELN } from './save.js?v=20261226051401';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261226051401';
-import { cleanSel } from './showroom.js?v=20261226051401';
-import { kitBereit, kitErsetzen, kitLaden } from './bodykit.js?v=20261226051401';
-import { avatarMarkup } from './profile.js?v=20261226051401';
-import { framed, safeCos } from './cosmetics.js?v=20261226051401';
-import { WORLD_IDS, worldById } from './worlds.js?v=20261226051401';
-import { ttKey, ttBest, fmtTime, fmtDelta, TT } from './timetrial.js?v=20261226051401';
+import { walletHTML, paintWallets } from './wallet.js?v=20261228050039';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261228050039';
+import { sauber } from './fremd.js?v=20261228050039';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261228050039';
+import { loadModel } from './glbcar.js?v=20261228050039';
+import { CARS } from './garage.js?v=20261228050039';
+import { applyCustom } from './custom.js?v=20261228050039';
+import { customFor, selOf, writeSave, REGELN } from './save.js?v=20261228050039';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261228050039';
+import { cleanSel } from './showroom.js?v=20261228050039';
+import { kitBereit, kitErsetzen, kitLaden } from './bodykit.js?v=20261228050039';
+import { avatarMarkup } from './profile.js?v=20261228050039';
+import { framed, safeCos } from './cosmetics.js?v=20261228050039';
+import { WORLD_IDS, worldById } from './worlds.js?v=20261228050039';
+import { ttKey, ttBest, fmtTime, fmtDelta, laufend, zahlBild, TT } from './timetrial.js?v=20261228050039';
+import { t, th, zahl, plus, datum, beiWechsel } from './i18n.js?v=20261228050039';
 /** Kennung der Regeln: Beide im 1v1 brauchen denselben Verkehr und dieselbe Strecke */
 const FAIR = `r${REGELN.klassisch}s${TT.version.track}`;
 
 const ROUNDS = 3, LOST_AFTER = 10000, ANTWORT_MS = 12000, EINLADUNG_MS = 125000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ERR = { profil: 'Leg zuerst ein Fahrerprofil mit Namen an.', mehrdeutig: 'Mehrere Spieler heißen so – nimm die Fahrer-ID.', unbekannt: 'Kein Spieler gefunden.', selbst: 'Das bist du selbst.', schon: 'Schon befreundet oder angefragt.', zuviele: 'Zu viele offene Anfragen.', keinfreund: 'Nur Freunde können eingeladen werden.', abgelaufen: 'Die Einladung ist abgelaufen.', auth: 'Dein Online-Profil ist auf diesem Gerät nicht angemeldet.', keinebestzeit: 'Auf dem Server liegt eine andere Bestzeit – fahr die Zeit noch einmal und teile dann.', daten: 'Die Aufzeichnung ist beschädigt oder zu groß.' };
-const MISSING = 'Das ist gerade nicht verfügbar. Versuch es später noch einmal.';
-const OFFLINE = 'Gerade keine Verbindung.';
+/** Fehlercodes des Servers → Text; unbekannte Codes bekommen den Text der Stelle (sonst), Rohtext vom Server erscheint nie */
+const ERR = { profil: 'duel.error.profile', mehrdeutig: 'duel.error.ambiguous', unbekannt: 'duel.error.notFound', selbst: 'duel.error.self', schon: 'duel.error.already', zuviele: 'duel.error.tooMany', keinfreund: 'duel.error.notFriend', abgelaufen: 'duel.error.expired', auth: 'duel.error.auth', keinebestzeit: 'duel.error.otherBest', daten: 'duel.error.data' };
+const errKey = (r, sonst) => ERR[r && r.err] || sonst;
+const MISSING = 'duel.error.unavailable', OFFLINE = 'common.error.offline', NOCHMAL = 'duel.error.offlineRetry';
+const TAG = { day: '2-digit', month: '2-digit', year: 'numeric' };
 /** Serveraufruf mit Zeitgrenze: eine hängende Verbindung lässt keine Ansicht stehen */
 const ruf = (fn, body) => new Promise((ok, nein) => {
   const t = setTimeout(() => nein(new Error(`${fn} zeit`)), ANTWORT_MS);
   rpc(fn, body).then(ok, nein).finally(() => clearTimeout(t));
 });
 /** Zahl aus einer fremden Nachricht: nur endliche Werte, auf den fahrbaren Bereich begrenzt */
-const zahl = (v, lo, hi, sonst = lo) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : sonst);
+const grenze = (v, lo, hi, sonst = lo) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : sonst);
 
 // ---------------------------------------------------------------- Realtime (Phoenix-Protokoll, nur Broadcast)
 class Channel {
@@ -103,34 +106,35 @@ export function createDuel(h) {
   /** angenommene Freunde, mit denen gespielt und geteilt werden kann */
   const freunde = () => friends.filter((f) => f.status === 'accepted' && !gesperrt(f.id));
   /** Tag der Anfrage; Server ohne die Angabe (at): kein Datum */
-  const tag = (f) => { const d = f.at ? new Date(f.at) : null; return d && !isNaN(d) ? d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : ''; };
-  function lobbyHTML(msg = '') {
+  const tag = (f) => { const d = f.at ? new Date(f.at) : null; return d && !isNaN(d) ? d : null; };
+  // Meldungen der Freundesliste kommen als Funktion (() => th('…')): übersetzt wird erst beim Anzeigen, auch wenn dazwischen geladen wurde
+  function lobbyHTML(msg = null) {
     const acc = freunde(), zu = friends.filter((f) => f.status === 'accepted' && gesperrt(f.id)), inc = friends.filter((f) => f.status === 'pending' && f.dir === 'in'), out = friends.filter((f) => f.status === 'pending' && f.dir === 'out');
-    const tile = (f, inner, attrs = '') => `<li class="dtile lbbn bn-${safeCos(f.cos).b}" ${attrs}>${av(f, 'md')}<b>${esc(f.name)}</b><small>${f.status === 'pending' && tag(f) ? `${f.dir === 'in' ? 'Anfrage vom' : 'Angefragt am'} ${tag(f)}` : `${f.w1v1 || 0} 1v1-${+f.w1v1 === 1 ? 'Sieg' : 'Siege'}`}</small>${inner}</li>`;
-    return `<div class="dpanel"><div class="dhead"><h2>1v1 gegen Freunde</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>${walletHTML()}
+    const tile = (f, inner, attrs = '') => `<li class="dtile lbbn bn-${safeCos(f.cos).b}" ${attrs}>${av(f, 'md')}<b translate="no">${esc(f.name)}</b><small>${f.status === 'pending' && tag(f) ? (f.dir === 'in' ? th('duel.request.receivedOn', { date: () => datum(tag(f), TAG) }) : th('duel.request.sentOn', { date: () => datum(tag(f), TAG) })) : th('duel.friends.wins', { count: +f.w1v1 || 0 })}</small>${inner}</li>`;
+    return `<div class="dpanel"><div class="dhead"><h2>${th('duel.title')}</h2><button class="dclose" data-x aria-label="${th('common.close')}">✕</button></div>${walletHTML()}
       <div class="dscroll">
-        <p class="dcode">Deine Fahrer-ID <b>#${esc(save.profile.driverId)}</b> <button class="dsmall" id="dcopy">Kopieren</button></p>
-        <div class="dadd"><input id="dq" placeholder="Spielername oder Fahrer-ID" maxlength="16" autocomplete="off"><button class="carbtn go" id="dadd">Hinzufügen</button></div>
-        <p class="dmsg" id="dmsg" role="status">${esc(msg)}</p>
+        <p class="dcode">${th('duel.driverId.label')} <b translate="no">#${esc(save.profile.driverId)}</b> <button class="dsmall" id="dcopy">${th('duel.driverId.copy')}</button></p>
+        <div class="dadd"><input id="dq" placeholder="${th('duel.add.placeholder')}" maxlength="16" autocomplete="off"><button class="carbtn go" id="dadd">${th('duel.add.button')}</button></div>
+        <p class="dmsg" id="dmsg" role="status">${msg ? msg() : ''}</p>
         <div class="dlists">
-        ${inc.length ? `<h3 class="th">Anfragen</h3><ul class="dgrid">${inc.map((f) => tile(f, `<span class="dbtns"><button class="dsmall go" data-acc="${esc(f.id)}">Annehmen</button><button class="dsmall" data-dec="${esc(f.id)}">Nein</button></span><span class="dbtns"><button class="dsmall" data-blk="${esc(f.id)}" aria-label="${esc(f.name)} blockieren">Blockieren</button></span>`)).join('')}</ul>` : ''}
-        <h3 class="th">Freunde <span class="thsub">– zum Einladen antippen</span></h3>
-        <ul class="dgrid">${acc.length ? acc.map((f) => tile(f, `<button class="dsmall dx" data-rem="${esc(f.id)}" aria-label="${esc(f.name)} entfernen">✕</button><button class="dsmall dcmp" data-cmp="${esc(f.id)}" aria-label="Mit ${esc(f.name)} vergleichen">Vergleich</button>`, `data-inv="${esc(f.id)}" role="button" tabindex="0" aria-label="${esc(f.name)} einladen"`)).join('') : '<li class="empty">Noch keine Freunde – füge jemanden über Namen oder Fahrer-ID hinzu.</li>'}</ul>
-        ${out.length ? `<h3 class="th">Gesendet</h3><ul class="dgrid">${out.map((f) => tile(f, `<span class="dwait">wartet auf Antwort</span><span class="dbtns"><button class="dsmall" data-rev="${esc(f.id)}" aria-label="Anfrage an ${esc(f.name)} zurückziehen">Zurückziehen</button></span>`)).join('')}</ul>` : ''}
-        ${zu.length ? `<h3 class="th">Blockiert</h3><ul class="dgrid">${zu.map((f) => tile(f, `<span class="dwait">blockiert</span><button class="dsmall dx" data-rem="${esc(f.id)}" aria-label="${esc(f.name)} entfernen">✕</button>`)).join('')}</ul>` : ''}
+        ${inc.length ? `<h3 class="th">${th('duel.request.heading')}</h3><ul class="dgrid">${inc.map((f) => tile(f, `<span class="dbtns"><button class="dsmall go" data-acc="${esc(f.id)}">${th('duel.request.accept')}</button><button class="dsmall" data-dec="${esc(f.id)}">${th('duel.request.decline')}</button></span><span class="dbtns"><button class="dsmall" data-blk="${esc(f.id)}" aria-label="${th('duel.friends.blockLabel', { name: f.name })}">${th('duel.friends.block')}</button></span>`)).join('')}</ul>` : ''}
+        <h3 class="th">${th('duel.friends.heading')} <span class="thsub">${th('duel.friends.tapToInvite')}</span></h3>
+        <ul class="dgrid">${acc.length ? acc.map((f) => tile(f, `<button class="dsmall dx" data-rem="${esc(f.id)}" aria-label="${th('duel.friends.removeLabel', { name: f.name })}">✕</button><button class="dsmall dcmp" data-cmp="${esc(f.id)}" aria-label="${th('duel.compare.buttonLabel', { name: f.name })}">${th('duel.compare.button')}</button>`, `data-inv="${esc(f.id)}" role="button" tabindex="0" aria-label="${th('duel.invite.tileLabel', { name: f.name })}"`)).join('') : `<li class="empty">${th('duel.friends.empty')}</li>`}</ul>
+        ${out.length ? `<h3 class="th">${th('duel.request.sentHeading')}</h3><ul class="dgrid">${out.map((f) => tile(f, `<span class="dwait">${th('duel.request.waiting')}</span><span class="dbtns"><button class="dsmall" data-rev="${esc(f.id)}" data-t="duel.request.withdraw" aria-label="${th('duel.request.withdrawLabel', { name: f.name })}">${th('duel.request.withdraw')}</button></span>`)).join('')}</ul>` : ''}
+        ${zu.length ? `<h3 class="th">${th('duel.friends.blockedHeading')}</h3><ul class="dgrid">${zu.map((f) => tile(f, `<span class="dwait">${th('duel.friends.blockedState')}</span><button class="dsmall dx" data-rem="${esc(f.id)}" aria-label="${th('duel.friends.removeLabel', { name: f.name })}">✕</button>`)).join('')}</ul>` : ''}
         <div id="dshared"></div>
         </div>
-        <p class="dnote">3 Runden · beide fahren gleichzeitig mit demselben Verkehr · wer zuerst crasht, verliert die Runde · ohne Polizei und Kontrollverlust</p>
+        <p class="dnote">${th('duel.rules', { rounds: ROUNDS })}</p>
       </div></div>`;
   }
-  async function openLobby(msg = '') {
-    if (!save.profile.name || !save.profile.token) { show(`<div class="dpanel"><div class="dhead"><h2>1v1</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>${walletHTML()}<p class="dmsg">${ERR.profil}</p></div>`); return; }
+  async function openLobby(msg = null) {
+    if (!save.profile.name || !save.profile.token) { show(`<div class="dpanel"><div class="dhead"><h2>${th('duel.heading')}</h2><button class="dclose" data-x aria-label="${th('common.close')}">✕</button></div>${walletHTML()}<p class="dmsg">${th('duel.error.profile')}</p></div>`); return; }
     lobbyOpen = true;
-    show('<div class="dpanel"><p class="dmsg">Lädt …</p></div>');
+    show(`<div class="dpanel"><p class="dmsg">${th('common.loading')}</p></div>`);
     const ok = live();
     try { await loadFriends(); } catch (e) {
       if (!ok()) return;
-      show(`<div class="dpanel"><div class="dhead"><h2>1v1</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>${walletHTML()}<p class="dmsg">${e.status === 404 ? MISSING : OFFLINE}</p><button class="carbtn wide" data-neu>Noch einmal versuchen</button></div>`, (el) => el.querySelector('[data-neu]').addEventListener('click', () => openLobby()));
+      show(`<div class="dpanel"><div class="dhead"><h2>${th('duel.heading')}</h2><button class="dclose" data-x aria-label="${th('common.close')}">✕</button></div>${walletHTML()}<p class="dmsg">${th(e.status === 404 ? MISSING : OFFLINE)}</p><button class="carbtn wide" data-neu>${th('duel.retry')}</button></div>`, (el) => el.querySelector('[data-neu]').addEventListener('click', () => openLobby()));
       return;
     }
     if (!lobbyOpen || !ok()) return;
@@ -138,21 +142,21 @@ export function createDuel(h) {
     startPolling();
   }
   function bindLobby(el) {
-    const msg = (t) => { const m = el.querySelector('#dmsg'); if (m) m.textContent = t; };      // Fenster kann inzwischen zu sein
-    el.querySelector('#dcopy').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = 'Kopiert ✓'; } catch { e.target.textContent = save.profile.driverId; } });
+    const msg = (text) => { const m = el.querySelector('#dmsg'); if (m) m.textContent = text; };      // Fenster kann inzwischen zu sein
+    el.querySelector('#dcopy').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(save.profile.driverId); e.target.textContent = t('duel.driverId.copied'); } catch { e.target.textContent = save.profile.driverId; } });
     const add = async () => {
       const q = el.querySelector('#dq').value.trim();
       const knopf = el.querySelector('#dadd');
       if (knopf.disabled) return;
-      if (q.length < 2) { msg('Gib einen Spielernamen oder eine Fahrer-ID ein.'); return; }
-      if (gesperrt(q.replace(/^#/, ''))) { msg('Diesen Spieler hast du blockiert.'); return; }
+      if (q.length < 2) { msg(t('duel.add.tooShort')); return; }
+      if (gesperrt(q.replace(/^#/, ''))) { msg(t('duel.add.isBlocked')); return; }
       const ok = live();
-      knopf.disabled = true; msg('Wird gesendet …');
+      knopf.disabled = true; msg(t('duel.sending'));
       try {
         const r = await ruf('autobahn_friend_add', { ...auth(), p_query: q.replace(/^#(?=\d{8}$)/, '') });
         if (!ok()) return;
-        openLobby(r && r.ok ? (r.accepted ? 'Ihr seid jetzt Freunde!' : 'Anfrage gesendet.') : (ERR[r && r.err] || 'Hat nicht geklappt.'));
-      } catch (e) { if (ok()) { knopf.disabled = false; msg(e.status === 404 ? MISSING : 'Gerade keine Verbindung – bitte noch einmal versuchen.'); } }
+        openLobby(r && r.ok ? (r.accepted ? () => th('duel.add.nowFriends') : () => th('duel.add.sent')) : () => th(errKey(r, 'duel.error.failed')));
+      } catch (e) { if (ok()) { knopf.disabled = false; msg(t(e.status === 404 ? MISSING : NOCHMAL)); } }
     };
     el.querySelector('#dadd').addEventListener('click', add);
     el.querySelector('#dq').addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
@@ -163,7 +167,7 @@ export function createDuel(h) {
       if (b.dataset.cmp) return openCompare(friends.find((f) => f.id === b.dataset.cmp));
       if (b.dataset.inv) return invite(friends.find((f) => f.id === b.dataset.inv));
       const D = b.dataset;
-      if ((D.rem || D.blk) && !b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Sicher?'; return; }
+      if ((D.rem || D.blk) && !b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = t('duel.sure'); return; }
       const id = D.acc || D.dec || D.rem || D.rev || D.blk, action = D.acc ? 'accept' : D.dec || D.blk ? 'decline' : 'remove';
       if (D.blk) {      // wirkt sofort und auch ohne Netz; aufheben geht unter „Blockierte Spieler“ in den Einstellungen
         const f = friends.find((x) => x.id === id);
@@ -175,12 +179,12 @@ export function createDuel(h) {
       try { r = await ruf('autobahn_friend_set', { ...auth(), p_other: id, p_action: action }); } catch {
         if (!ok()) return;
         b.disabled = false;
-        if (D.blk) openLobby('Spieler blockiert.'); else msg('Gerade keine Verbindung – bitte noch einmal versuchen.');
+        if (D.blk) openLobby(() => th('duel.friends.blocked')); else msg(t(NOCHMAL));
         return;
       }
       if (!ok()) return;
-      openLobby(D.blk ? 'Spieler blockiert.' : D.rev ? 'Anfrage zurückgezogen.' : r === false && D.acc ? 'Diese Anfrage gibt es nicht mehr.'
-        : { accept: 'Freund hinzugefügt.', decline: 'Anfrage abgelehnt.', remove: 'Freund entfernt. Geteilte Geister sind für euch beide nicht mehr sichtbar.' }[action]);
+      openLobby(D.blk ? () => th('duel.friends.blocked') : D.rev ? () => th('duel.request.withdrawn') : r === false && D.acc ? () => th('duel.request.gone')
+        : { accept: () => th('duel.friends.added'), decline: () => th('duel.request.declined'), remove: () => th('duel.friends.removed') }[action]);
     });
     loadShared(el);
   }
@@ -188,38 +192,37 @@ export function createDuel(h) {
   // ---------------------------------------------------------------- Vergleich je Modus und Strecke (Punkt 32)
   async function openCompare(f) {
     if (!f) return;
-    show(`<div class="dpanel"><div class="dhead"><h2>Vergleich</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div><p class="dmsg">Lädt …</p></div>`);
+    show(`<div class="dpanel"><div class="dhead"><h2>${th('duel.compare.heading')}</h2><button class="dclose" data-x aria-label="${th('common.close')}">✕</button></div><p class="dmsg">${th('common.loading')}</p></div>`);
     let r; const ok = live();
     // für mich freigegebene Fahrten dieses Freundes; ohne Antwort bleibt der Vergleich ohne die Knöpfe „Geist“
     const geister = ruf('autobahn_ghost_inbox', auth()).then((l) => (Array.isArray(l) ? l : []).filter((g) => g && g.id && g.time > 0 && g.by && String(g.by.id) === String(f.id)), () => []);
     try { r = await ruf('autobahn_friend_compare', { ...auth(), p_other: f.id }); } catch (e) {
       if (!ok()) return;
-      show(`<div class="dpanel"><div class="dhead"><h2>Vergleich</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div><p class="dmsg">${e.status === 404 ? MISSING : OFFLINE}</p><button class="dsmall" data-back>Zurück</button></div>`, (el) => el.querySelector('[data-back]').addEventListener('click', () => openLobby()));
+      show(`<div class="dpanel"><div class="dhead"><h2>${th('duel.compare.heading')}</h2><button class="dclose" data-x aria-label="${th('common.close')}">✕</button></div><p class="dmsg">${th(e.status === 404 ? MISSING : OFFLINE)}</p><button class="dsmall" data-back>${th('common.back')}</button></div>`, (el) => el.querySelector('[data-back]').addEventListener('click', () => openLobby()));
       return;
     }
     if (!ok()) return;
-    if (!r || !r.ok) { openLobby(ERR[r && r.err] || 'Vergleich nicht möglich.'); return; }
+    if (!r || !r.ok) { openLobby(() => th(errKey(r, 'duel.compare.failed'))); return; }
     const A = r.me || {}, B = r.friend || {};
-    const pts = (v) => Number(v).toLocaleString('de-DE');
     const row = (label, a, b, fmt, lowWins = false, key = '') => {
       const has = (v) => v !== null && v !== undefined && v > 0;
       const win = has(a) && has(b) ? (lowWins ? (a < b ? 'a' : b < a ? 'b' : '') : (a > b ? 'a' : b > a ? 'b' : '')) : has(a) ? 'a' : has(b) ? 'b' : '';
-      return `<tr${key ? ` data-k="${esc(key)}"` : ''}><th scope="row">${label}</th><td class="${win === 'a' ? 'lead' : ''}">${has(a) ? fmt(a) : '–'}</td><td class="${win === 'b' ? 'lead' : ''}">${has(b) ? fmt(b) : '–'}</td><td class="${win === 'a' ? 'lead' : ''}">${has(a) && has(b) ? (lowWins ? fmtDelta((a - b) / 1000) : `${a < b ? '−' : '+'}${pts(Math.abs(a - b))}`) : '–'}</td></tr>`;
+      return `<tr${key ? ` data-k="${esc(key)}"` : ''}><th scope="row">${label}</th><td class="${win === 'a' ? 'lead' : ''}">${has(a) ? fmt(a) : '–'}</td><td class="${win === 'b' ? 'lead' : ''}">${has(b) ? fmt(b) : '–'}</td><td class="${win === 'a' ? 'lead' : ''}">${has(a) && has(b) ? (lowWins ? fmtDelta((a - b) / 1000) : plus(a - b)) : '–'}</td></tr>`;
     };
     const auto = (k) => { const c = CARS.find((x) => x.key === k); return c ? esc(c.name) : '–'; };
     const autoZeile = (name, mein, sein) => `<tr><th scope="row">${name}</th><td>${auto(mein)}</td><td>${auto(sein)}</td><td></td></tr>`;
     // Lieblingsauto nur, wenn der Freund seine Statistik öffentlich zeigt (sonst fav = null). Server ohne fav: gewähltes Auto wie bisher
     const liebling = (Object.entries(save.carRuns || {}).sort((a, b) => b[1] - a[1])[0] || [save.cars.selected])[0];
-    const autos = 'fav' in B ? (B.fav ? autoZeile('Lieblingsauto', liebling, B.fav) : '') : B.car || f.car ? autoZeile('Auto', save.cars.selected, B.car || f.car) : '';
-    const tt = WORLD_IDS.map((id) => worldById(id)).map((w) => row(w.title, A.tt?.[ttKey(w.id)], B.tt?.[ttKey(w.id)], (ms) => fmtTime(ms / 1000), true, ttKey(w.id))).join('');
-    show(`<div class="dpanel"><div class="dhead"><h2>Du gegen ${esc(B.name || f.name)}</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>
+    const autos = 'fav' in B ? (B.fav ? autoZeile(th('duel.compare.favoriteCar'), liebling, B.fav) : '') : B.car || f.car ? autoZeile(th('duel.car'), save.cars.selected, B.car || f.car) : '';
+    const tt = WORLD_IDS.map((id) => worldById(id)).map((w) => row(th(`world.${w.id}.title`), A.tt?.[ttKey(w.id)], B.tt?.[ttKey(w.id)], (ms) => fmtTime(ms / 1000), true, ttKey(w.id))).join('');
+    show(`<div class="dpanel"><div class="dhead"><h2>${th('duel.compare.title', { name: B.name || f.name })}</h2><button class="dclose" data-x aria-label="${th('common.close')}">✕</button></div>
       <div class="dscroll">
-        <table class="dcmpt"><thead><tr><th></th><th scope="col">Du</th><th scope="col">${esc(B.name || f.name)}</th><th scope="col">Abstand</th></tr></thead>
-          <tbody>${autos}<tr class="sec"><th colspan="4">Rekorde je Modus</th></tr>
-          ${row('Klassisch', A.best, B.best, pts)}${row('Geisterfahrer', A.gbest, B.gbest, pts)}
-          <tr class="sec"><th colspan="4">Zeitrennen je Strecke</th></tr>${tt}</tbody></table>
-        <p class="dnote">Zeiten zählen nur mit gleicher Strecken-, Fahrzeug- und Regelversion. Ein Strich heißt: noch keine gemeldete Zeit.</p>
-        <div class="dbtns wide"><button class="carbtn go" data-inv>1v1 einladen</button><button class="dsmall" data-back>Zurück</button></div>
+        <table class="dcmpt"><thead><tr><th></th><th scope="col">${th('duel.compare.you')}</th><th scope="col" translate="no">${esc(B.name || f.name)}</th><th scope="col">${th('duel.compare.gap')}</th></tr></thead>
+          <tbody>${autos}<tr class="sec"><th colspan="4">${th('duel.compare.records')}</th></tr>
+          ${row(th('mode.classic.name'), A.best, B.best, zahl)}${row(th('mode.wrongway.name'), A.gbest, B.gbest, zahl)}
+          <tr class="sec"><th colspan="4">${th('duel.compare.timeTrials')}</th></tr>${tt}</tbody></table>
+        <p class="dnote">${th('duel.compare.note')}</p>
+        <div class="dbtns wide"><button class="carbtn go" data-inv>${th('duel.invite.button')}</button><button class="dsmall" data-back>${th('common.back')}</button></div>
       </div></div>`, (el) => {
       el.querySelector('[data-inv]').addEventListener('click', () => invite(f));
       el.querySelector('[data-back]').addEventListener('click', () => openLobby());
@@ -230,7 +233,7 @@ export function createDuel(h) {
           const z = zeilen.find((x) => x.isConnected && x.dataset.k === g.key);      // nur Strecken- und Regelversion von heute
           if (!z || z.querySelector('.dgeist')) continue;
           const b = document.createElement('button');
-          b.className = 'dsmall dgeist'; b.textContent = 'Geist'; b.setAttribute('aria-label', `Geist von ${f.name} auf ${z.cells[0].textContent} ansehen`);
+          b.className = 'dsmall dgeist'; b.textContent = t('duel.ghost.button'); b.setAttribute('aria-label', t('duel.ghost.viewLabel', { name: f.name, world: () => t(`world.${String(g.key).split('|')[0]}.title`) }));
           b.addEventListener('click', () => { h.sound.play('tap', { gain: 0.5 }); openGeist(g, f); });
           z.cells[0].append(b);
         }
@@ -240,22 +243,22 @@ export function createDuel(h) {
 
   // ---------------------------------------------------------------- Vorschau einer freigegebenen Fahrt: alles in einem Block, Start von hier
   function openGeist(g, f) {
-    const W = worldById(String(g.key).split('|')[0]), wagen = CARS.find((c) => c.key === TT.loaner), t = g.time / 1000, meine = ttBest(save, W.id);
+    const W = worldById(String(g.key).split('|')[0]), wagen = CARS.find((c) => c.key === TT.loaner), zeit = g.time / 1000, meine = ttBest(save, W.id);
     const zeile = (l, b, s = '') => `<div><dt>${l}</dt><dd><b>${b}</b>${s ? `<small>${s}</small>` : ''}</dd></div>`;
-    show(`<div class="dpanel"><div class="dhead"><h2>Geist</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>
+    show(`<div class="dpanel"><div class="dhead"><h2>${th('duel.ghost.heading')}</h2><button class="dclose" data-x aria-label="${th('common.close')}">✕</button></div>
       <div class="dscroll">
         <div class="dgv">
-          <div class="dgk" style="background-image:linear-gradient(90deg,rgba(9,10,15,.88),rgba(9,10,15,.35)),url('assets/menus/welten/${W.id}.webp')">${av(f, 'md')}<span><small>Freigegebene Fahrt von</small><b>${esc(f.name)}</b></span></div>
+          <div class="dgk" style="background-image:linear-gradient(var(--zur-seite,90deg),rgba(9,10,15,.88),rgba(9,10,15,.35)),url('assets/menus/welten/${W.id}.webp')">${av(f, 'md')}<span><small>${th('duel.ghost.sharedBy')}</small><b translate="no">${esc(f.name)}</b></span></div>
           <dl>
-            ${zeile('Auto', wagen ? esc(wagen.name) : 'Leihwagen', 'Einheitswagen, Serie, für beide gleich')}
-            ${zeile('Zeit', fmtTime(t), meine ? `${fmtDelta(t - meine.time)} zu deiner Bestzeit` : 'Du hast hier noch keine Bestzeit')}
-            ${zeile('Welt', W.title, W.region)}
-            ${zeile('Strecke', `${TT.lengthM / 1000} km`, `${TT.gates} Zwischentore, Ziel bei ${TT.lengthM / 1000} km`)}
-            ${zeile('Regeln', `${TT.startS} s Startzeit, je Tor ${TT.bonusS} s dazu`, 'Gleicher Startverkehr für beide, er reagiert auf deine Fahrweise. Ohne Nitro, Rettung und Extras. Der Geist kann dich nicht rammen.')}
+            ${zeile(th('duel.car'), wagen ? esc(wagen.name) : th('duel.ghost.loaner'), th('duel.ghost.carNote'))}
+            ${zeile(th('duel.ghost.time'), fmtTime(zeit), meine ? th('duel.ghost.toYourBest', { delta: () => fmtDelta(zeit - meine.time) }) : th('duel.ghost.noBest'))}
+            ${zeile(th('duel.ghost.world'), th(`world.${W.id}.title`), th(`world.${W.id}.region`))}
+            ${zeile(th('duel.ghost.track'), th('common.unit.km', { n: TT.lengthM / 1000 }), th('duel.ghost.trackInfo', { count: TT.gates, km: TT.lengthM / 1000 }))}
+            ${zeile(th('duel.ghost.rules'), th('duel.ghost.rulesTime', { start: TT.startS, bonus: TT.bonusS }), th('duel.ghost.rulesInfo'))}
           </dl>
         </div>
       </div>
-      <div class="dbtns wide"><button class="carbtn go" data-los>Zeitrennen starten</button><button class="dsmall" data-back>Zurück</button></div></div>`, (el) => {
+      <div class="dbtns wide"><button class="carbtn go" data-los>${th('duel.ghost.start')}</button><button class="dsmall" data-back>${th('common.back')}</button></div></div>`, (el) => {
       el.querySelector('[data-back]').addEventListener('click', () => openCompare(f));
       el.querySelector('[data-los]').addEventListener('click', () => { closeUi(); h.startGhost({ kind: 'friend', id: g.id, name: f.name, key: g.key }, W.id); });
     });
@@ -268,48 +271,47 @@ export function createDuel(h) {
     let mine;
     try { mine = await ruf('autobahn_ghost_mine', auth()); } catch { return; }   // ohne Migration: Bereich bleibt leer
     if (!Array.isArray(mine) || !mine.length || !box.isConnected) return;
-    const wname = (key) => { const id = WORLD_IDS.find((w) => ttKey(w) === key); return id ? worldById(id).title : key.split('|')[0]; };
-    box.innerHTML = `<h3 class="th">Geteilte Zeitrennen <span class="thsub">– nur ausgewählte Freunde sehen sie</span></h3>
-      <ul class="dshl">${mine.map((g) => `<li><span><b>${esc(wname(g.key))}</b><small>${fmtTime(g.time / 1000)} · an ${g.to.length} ${g.to.length === 1 ? 'Freund' : 'Freunde'}</small></span><button class="dsmall" data-unshare="${esc(g.key)}">Zurückziehen</button></li>`).join('')}</ul>`;
+    const wname = (key) => { const id = WORLD_IDS.find((w) => ttKey(w) === key); return id ? th(`world.${id}.title`) : esc(key.split('|')[0]); };
+    box.innerHTML = `<h3 class="th">${th('duel.shared.heading')} <span class="thsub">${th('duel.shared.note')}</span></h3>
+      <ul class="dshl">${mine.map((g) => `<li><span><b>${wname(g.key)}</b><small>${th('duel.shared.item', { time: () => fmtTime(g.time / 1000), count: g.to.length })}</small></span><button class="dsmall" data-unshare="${esc(g.key)}">${th('duel.shared.revoke')}</button></li>`).join('')}</ul>`;
     box.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-unshare]');
       if (!b) return;
-      if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Löschen?'; return; }
+      if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = t('duel.shared.revokeSure'); return; }
       const ok = live();
-      try { const r = await ruf('autobahn_ghost_revoke', { ...auth(), p_key: b.dataset.unshare, p_viewer: null }); if (!ok()) return; openLobby(r && r.ok ? 'Geist gelöscht. Niemand kann ihn mehr laden.' : 'Hat nicht geklappt.'); } catch { if (ok()) openLobby('Gerade keine Verbindung.'); }
+      try { const r = await ruf('autobahn_ghost_revoke', { ...auth(), p_key: b.dataset.unshare, p_viewer: null }); if (!ok()) return; openLobby(r && r.ok ? () => th('duel.shared.revoked') : () => th('duel.error.failed')); } catch { if (ok()) openLobby(() => th(OFFLINE)); }
     });
   }
   /** Bestzeit-Geist bewusst an ausgewählte Freunde senden (aufgerufen von der Ergebniskarte oder der Startseite) */
   async function shareGhost(g) {
-    const panel = (body, bind) => show(`<div class="dpanel"><div class="dhead"><h2>Geist teilen</h2><button class="dclose" data-x aria-label="Schließen">✕</button></div>${body}</div>`, bind);
-    if (!save.profile.name || !save.profile.token) { panel(`<p class="dmsg">${ERR.profil}</p>`); return; }
-    panel('<p class="dmsg">Lädt …</p>');
+    const panel = (body, bind) => show(`<div class="dpanel"><div class="dhead"><h2>${th('duel.share.heading')}</h2><button class="dclose" data-x aria-label="${th('common.close')}">✕</button></div>${body}</div>`, bind);
+    if (!save.profile.name || !save.profile.token) { panel(`<p class="dmsg">${th('duel.error.profile')}</p>`); return; }
+    panel(`<p class="dmsg">${th('common.loading')}</p>`);
     let shared = []; const ok = live();
-    try { await loadFriends(); } catch (e) { if (!ok()) return; panel(`<p class="dmsg">${e.status === 404 ? MISSING : 'Gerade keine Verbindung.'}</p>`); return; }
+    try { await loadFriends(); } catch (e) { if (!ok()) return; panel(`<p class="dmsg">${th(e.status === 404 ? MISSING : OFFLINE)}</p>`); return; }
     try { const mine = await ruf('autobahn_ghost_mine', auth()); const m = Array.isArray(mine) && mine.find((x) => x.key === g.key); if (m) shared = m.to; } catch { /* Vorauswahl leer */ }
     if (!ok()) return;
     const acc = freunde();
-    if (!acc.length) { panel('<p class="dmsg">Du hast noch keine Freunde. Füge zuerst jemanden über Namen oder Fahrer-ID hinzu.</p><div class="dbtns wide"><button class="carbtn go" data-lobby>Freunde öffnen</button></div>', (el) => el.querySelector('[data-lobby]').addEventListener('click', () => openLobby())); return; }
-    const wname = worldById(g.world).title;
+    if (!acc.length) { panel(`<p class="dmsg">${th('duel.share.noFriends')}</p><div class="dbtns wide"><button class="carbtn go" data-lobby>${th('duel.share.openFriends')}</button></div>`, (el) => el.querySelector('[data-lobby]').addEventListener('click', () => openLobby())); return; }
     panel(`<div class="dscroll">
-        <p class="gsharesub"><b>${esc(wname)}</b> · ${fmtTime(g.time)}</p>
-        <p class="dnote">Ausgewählte Freunde können gegen deine Fahrt antreten. Sie sehen nur Zeit und Fahrlinie. Du kannst die Freigabe jederzeit zurückziehen; nicht ausgewählte Freunde verlieren den Zugriff.</p>
-        <ul class="dpick">${acc.map((f) => `<li><label>${av(f)}<span>${esc(f.name)}</span><input type="checkbox" value="${esc(f.id)}" ${shared.includes(f.id) ? 'checked' : ''}></label></li>`).join('')}</ul>
+        <p class="gsharesub"><b>${th(`world.${worldById(g.world).id}.title`)}</b> · <span>${fmtTime(g.time)}</span></p>
+        <p class="dnote">${th('duel.share.note')}</p>
+        <ul class="dpick">${acc.map((f) => `<li><label>${av(f)}<span translate="no">${esc(f.name)}</span><input type="checkbox" value="${esc(f.id)}" ${shared.includes(f.id) ? 'checked' : ''}></label></li>`).join('')}</ul>
         <p class="dmsg" id="dmsg" role="status"></p>
-        <div class="dbtns wide"><button class="carbtn go" data-send>Senden</button><button class="dsmall" data-x>Abbrechen</button></div>
+        <div class="dbtns wide"><button class="carbtn go" data-send>${th('duel.share.send')}</button><button class="dsmall" data-x>${th('common.cancel')}</button></div>
       </div>`, (el) => {
       el.querySelector('[data-send]').addEventListener('click', async (e) => {
-        const b = e.currentTarget, to = [...el.querySelectorAll('.dpick input:checked')].map((i) => i.value), msg = (t) => { el.querySelector('#dmsg').textContent = t; };
-        b.disabled = true; msg('Wird gesendet …');
+        const b = e.currentTarget, to = [...el.querySelectorAll('.dpick input:checked')].map((i) => i.value), msg = (text) => { el.querySelector('#dmsg').textContent = text; };
+        b.disabled = true; msg(t('duel.sending'));
         try {
-          const ms = Math.round(g.time * 1000), splits = g.splits.map((t) => Math.round(t * 1000)); splits[splits.length - 1] = ms;
+          const ms = Math.round(g.time * 1000), splits = g.splits.map((x) => Math.round(x * 1000)); splits[splits.length - 1] = ms;
           const s1 = await ruf('autobahn_tt_submit', { ...auth(), p_key: g.key, p_time_ms: ms, p_splits: splits });
-          if (!s1 || !s1.ok) { msg(ERR[s1 && s1.err] || 'Zeit wurde nicht angenommen.'); b.disabled = false; return; }
+          if (!s1 || !s1.ok) { msg(t(errKey(s1, 'duel.share.timeRejected'))); b.disabled = false; return; }
           const r = await ruf('autobahn_ghost_publish', { ...auth(), p_key: g.key, p_time_ms: ms, p_data: g.data, p_to: to });
-          if (!r || !r.ok) { msg(ERR[r && r.err] || 'Teilen hat nicht geklappt.'); b.disabled = false; return; }
+          if (!r || !r.ok) { msg(t(errKey(r, 'duel.share.failed'))); b.disabled = false; return; }
           if (!root.isConnected || root.hidden) return;
-          panel(`<p class="dmsg">${r.shared ? `Geteilt mit ${r.shared} ${r.shared === 1 ? 'Freund' : 'Freunden'}.` : 'Freigabe für alle Freunde zurückgezogen.'}</p><div class="dbtns wide"><button class="carbtn go" data-x>Fertig</button></div>`);
-        } catch (err) { msg(err.status === 404 ? MISSING : 'Gerade keine Verbindung – bitte noch einmal versuchen.'); b.disabled = false; }
+          panel(`<p class="dmsg">${r.shared ? th('duel.share.done', { count: r.shared }) : th('duel.share.revokedAll')}</p><div class="dbtns wide"><button class="carbtn go" data-x>${th('duel.done')}</button></div>`);
+        } catch (err) { msg(t(err.status === 404 ? MISSING : NOCHMAL)); b.disabled = false; }
       });
     });
   }
@@ -321,13 +323,13 @@ export function createDuel(h) {
     try {
       const r = await ruf('autobahn_invite', { ...auth(), p_friend: f.id });
       if (!ok()) { if (r && r.ok) ruf('autobahn_invite_set', { ...auth(), p_invite: r.id, p_action: 'cancel' }).catch(() => {}); return; }
-      if (!r || !r.ok) { openLobby(ERR[r && r.err] || 'Einladung ging nicht.'); return; }
+      if (!r || !r.ok) { openLobby(() => th(errKey(r, 'duel.invite.failed'))); return; }
       waitInv = { id: r.id, seed: r.seed, opp: f, t0: Date.now() };
-      show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(f, 'big')}<h2>Warte auf ${esc(f.name)} …</h2><p class="dmsg" id="dwm">${rematch ? 'Revanche angefragt' : 'Einladung gesendet'}. ${esc(f.name)} muss annehmen – die Anfrage gilt 2 Minuten.</p><button class="carbtn wide" id="dcancel">Abbrechen</button></div>`, (el) => {
+      show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(f, 'big')}<h2>${th('duel.invite.waiting', { name: f.name })}</h2><p class="dmsg" id="dwm">${rematch ? th('duel.invite.rematchSent', { name: f.name }) : th('duel.invite.sent', { name: f.name })}</p><button class="carbtn wide" id="dcancel">${th('common.cancel')}</button></div>`, (el) => {
         el.querySelector('#dcancel').addEventListener('click', () => { einladungWeg(); openLobby(); });
       });
       startPolling(2000);
-    } catch (e) { if (ok()) openLobby(e.status === 404 ? MISSING : OFFLINE); }
+    } catch (e) { if (ok()) openLobby(() => th(e.status === 404 ? MISSING : OFFLINE)); }
   }
   function startPolling(ms = 0) {
     clearTimeout(pollT);
@@ -337,7 +339,7 @@ export function createDuel(h) {
   async function poll() {
     try {
       // Frist läuft auch ohne Netz ab: das Warten endet immer
-      if (waitInv && Date.now() - waitInv.t0 > EINLADUNG_MS) { waitInv = null; openLobby('Keine Antwort – Einladung abgelaufen.'); return; }
+      if (waitInv && Date.now() - waitInv.t0 > EINLADUNG_MS) { waitInv = null; openLobby(() => th('duel.invite.noAnswer')); return; }
       if (!save.profile.token || !navigator.onLine || document.hidden) return;
       if (M) return;                                                     // im Match keine neuen Einladungen
       const run = h.getRun();
@@ -347,7 +349,7 @@ export function createDuel(h) {
         const o = (r.out || []).find((x) => x.id === waitInv.id);
         if (o && o.status === 'accepted') { const w = waitInv; waitInv = null; return startMatch(w.id, w.seed, true, w.opp); }
         if (o && (o.status === 'declined' || o.status === 'cancelled')) {
-          const nm = waitInv.opp.name; waitInv = null; openLobby(o && o.status === 'declined' ? `${nm} hat abgelehnt.` : 'Keine Antwort – Einladung abgelaufen.'); return;
+          const nm = waitInv.opp.name; waitInv = null; openLobby(o && o.status === 'declined' ? () => th('duel.invite.declined', { name: nm }) : () => th('duel.invite.noAnswer')); return;
         }
       }
       const rein = (r.in || []).filter((x) => x.from && !gesperrt(x.from.id));
@@ -360,14 +362,15 @@ export function createDuel(h) {
   // Eine Einladung legt sich nie über ein Fenster oder eine Seite: Dann steht oben ein Hinweis, und sie geht auf, sobald alles zu ist.
   // Die Frist läuft dabei weiter; der Server nimmt eine abgelaufene Einladung nicht mehr an.
   let offen = null, offenT = null, hinweisT = null;
+  /** titel, text: HTML aus th() */
   function melde(f, titel, text) {
-    hinweis.innerHTML = `${av(f)}<span><b>${esc(titel)}</b><small>${esc(text)}</small></span>`; hinweis.hidden = false;
+    hinweis.innerHTML = `${av(f)}<span><b>${titel}</b><small>${text}</small></span>`; hinweis.hidden = false;
     const bis = Date.now() + 7000;
     clearInterval(hinweisT); hinweisT = setInterval(() => { if (Date.now() > bis || h.getRun().mode !== 'idle') { hinweis.hidden = true; clearInterval(hinweisT); } }, 250);      // nie während einer Fahrt
   }
   function einladungVorbei() {
     const f = offen.inv.from; offen = null; clearTimeout(offenT);
-    if (h.getRun().mode === 'idle' && !M) melde(f, 'Einladung abgelaufen', `Die Einladung von ${f.name} gilt nicht mehr.`);
+    if (h.getRun().mode === 'idle' && !M) melde(f, th('duel.invite.expiredTitle'), th('duel.invite.expiredText', { name: f.name }));
   }
   /** eigenes Fenster offen: nur die Freundesliste ohne angefangene Eingabe und das Matchergebnis (Revanche) machen Platz */
   function platzFrei() {
@@ -381,15 +384,15 @@ export function createDuel(h) {
     if (!offen) return;
     if (Date.now() > offen.bis) { einladungVorbei(); return; }
     if (platzFrei()) { const { inv } = offen; offen = null; hinweis.hidden = true; askInvite(inv); return; }
-    if (h.getRun().mode === 'idle' && !offen.gemeldet) { offen.gemeldet = true; h.sound.play('coins', { gain: 0.4 }); melde(offen.inv.from, `${offen.inv.from.name} fordert dich heraus`, 'Die Einladung öffnet sich, sobald du hier fertig bist.'); }
+    if (h.getRun().mode === 'idle' && !offen.gemeldet) { offen.gemeldet = true; h.sound.play('coins', { gain: 0.4 }); melde(offen.inv.from, th('duel.invite.pendingTitle', { name: offen.inv.from.name }), th('duel.invite.pendingText')); }
     offenT = setTimeout(einladungZeigen, 300);
   }
   function askInvite(inv) {
     const f = inv.from;
     h.sound.play('coins', { gain: 0.5 });
     const rev = lastOpp && lastOpp.id && lastOpp.id === f.id && Date.now() - lastOpp.t < 300000;
-    show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(f, 'big')}<h2>${esc(f.name)} ${rev ? 'will eine Revanche!' : 'fordert dich heraus!'}</h2><p class="dmsg">1v1 · 3 Runden</p>
-      <button class="carbtn go wide" id="dacc">Annehmen</button><button class="carbtn wide" id="ddec">Ablehnen</button></div>`, (el) => {
+    show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(f, 'big')}<h2>${rev ? th('duel.invite.wantsRematch', { name: f.name }) : th('duel.invite.challenge', { name: f.name })}</h2><p class="dmsg">${th('duel.invite.format', { rounds: ROUNDS })}</p>
+      <button class="carbtn go wide" id="dacc">${th('duel.invite.accept')}</button><button class="carbtn wide" id="ddec">${th('duel.invite.decline')}</button></div>`, (el) => {
       el.querySelector('#dacc').addEventListener('click', async (e) => {
         if (e.currentTarget.disabled) return;
         e.currentTarget.disabled = true;                  // Doppeltipp nimmt nicht zweimal an
@@ -397,9 +400,9 @@ export function createDuel(h) {
         try {
           const r = await ruf('autobahn_invite_set', { ...auth(), p_invite: inv.id, p_action: 'accept' });
           if (!ok() || M) return;
-          if (!r || !r.ok) { openLobby(ERR[r && r.err] || 'Die Einladung gilt nicht mehr.'); return; }
+          if (!r || !r.ok) { openLobby(() => th(errKey(r, 'duel.invite.gone'))); return; }
           startMatch(inv.id, r.seed, false, r.from || f);
-        } catch { if (ok()) openLobby(OFFLINE); }
+        } catch { if (ok()) openLobby(() => th(OFFLINE)); }
       });
       el.querySelector('#ddec').addEventListener('click', () => { ruf('autobahn_invite_set', { ...auth(), p_invite: inv.id, p_action: 'decline' }).catch(() => {}); closeUi(); });
     });
@@ -409,19 +412,19 @@ export function createDuel(h) {
   function startMatch(id, seed, host, opp) {
     clearTimeout(pollT);
     M = { id, seed: seed | 0, host, opp: { ...opp }, round: 0, wins: [0, 0], phase: 'connect', lastRx: Date.now(), heard: false, my: null, their: null, pos: null, ghost: null, sendT: 0 };
-    show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(opp, 'big')}<h2>Verbinde mit ${esc(opp.name)} …</h2><p class="dmsg">Gleich geht’s los.</p><button class="carbtn wide" id="dleave">Abbrechen</button></div>`, (el) => {
-      el.querySelector('#dleave').addEventListener('click', () => abort('Match abgebrochen.', true));
+    show(`<div class="dpanel dwaitp">${walletHTML({ locked: true })}${av(opp, 'big')}<h2>${th('duel.connect.title', { name: opp.name })}</h2><p class="dmsg">${th('duel.connect.text')}</p><button class="carbtn wide" id="dleave">${th('common.cancel')}</button></div>`, (el) => {
+      el.querySelector('#dleave').addEventListener('click', () => abort(th('duel.abort.byYou'), true));
     });
     const m = M;
     try {
-      M.ch = new Channel(`ho-duel-${id}`, (ev, p) => { if (M === m && p && typeof p === 'object') onMsg(ev, p); }, (s) => { if (M === m && (s === 'error' || s === 'closed') && M.phase !== 'done') abort('Verbindung verloren – Match abgebrochen, keine Wertung.'); });
-    } catch { abort('Verbindung nicht möglich – Match abgebrochen, keine Wertung.'); return; }
+      M.ch = new Channel(`ho-duel-${id}`, (ev, p) => { if (M === m && p && typeof p === 'object') onMsg(ev, p); }, (s) => { if (M === m && (s === 'error' || s === 'closed') && M.phase !== 'done') abort(th('duel.abort.lost')); });
+    } catch { abort(th('duel.abort.noConnection')); return; }
     M.hiT = setInterval(() => { if (M) M.ch.send('hi', { ...me(), host, regel: FAIR }); }, 1000);
     M.watch = setInterval(() => {
       if (!M) return;
       if (M.phase !== 'run' || h.getRun().mode !== 'run') M.ch.send('ping', {});
       const limit = M.heard ? LOST_AFTER : 30000;
-      if (Date.now() - M.lastRx > limit) abort(M.heard ? 'Verbindung verloren – Match abgebrochen, keine Wertung.' : `${M.opp.name} ist nicht beigetreten – Match abgebrochen.`);
+      if (Date.now() - M.lastRx > limit) abort(M.heard ? th('duel.abort.lost') : th('duel.abort.notJoined', { name: M.opp.name }));
     }, 1000);
   }
   function onMsg(ev, p) {
@@ -431,21 +434,21 @@ export function createDuel(h) {
       if (!M.heard) {
         M.heard = true; clearInterval(M.hiT); M.ch.send('hi', { ...me(), host: M.host, regel: FAIR });
         // andere Spielfassung = anderer Verkehr und andere Strecke: kein faires Match (ältere Fassungen schicken gar keine Angabe)
-        if (p.regel !== FAIR) { abort(`${M.opp.name} fährt mit einer anderen Spielversion. Ladet beide das Spiel neu, dann klappt das Match.`, true); return; }
+        if (p.regel !== FAIR) { abort(th('duel.abort.version', { name: M.opp.name }), true); return; }
         Object.assign(M.opp, { name: String(p.name || M.opp.name || '').slice(0, 24), avatar: typeof p.avatar === 'string' && p.avatar.startsWith('av:') ? p.avatar : null, car: p.car, cos: p.cos, sel: p.sel || null, low: Number.isFinite(p.low) ? Math.max(0, Math.min(0.1, p.low)) : 0, id: p.id || M.opp.id });
         const oi = CARS.find((c) => c.key === p.car);
         if (oi && hasModel(oi.shape)) loadModel(oi.shape);      // Modell des Gegners schon während des Countdowns laden
         if (M.host) spaeter(nextRound, 1200);
       }
     } else if (ev === 'go') { if (!M.host && p.r === M.round + 1 && p.r <= ROUNDS) countdown(p.r); }
-    else if (ev === 'p') { if (p.r === M.round && Number.isFinite(p.d) && Number.isFinite(p.x)) M.pos = { x: zahl(p.x, -15, 15), d: zahl(p.d, 0, 1e6), s: zahl(p.s, 0, 160), sc: zahl(p.sc, 0, 1e9), at: performance.now() }; }
+    else if (ev === 'p') { if (p.r === M.round && Number.isFinite(p.d) && Number.isFinite(p.x)) M.pos = { x: grenze(p.x, -15, 15), d: grenze(p.d, 0, 1e6), s: grenze(p.s, 0, 160), sc: grenze(p.sc, 0, 1e9), at: performance.now() }; }
     else if (ev === 'cr') {
       if (p.r !== M.round) return;
       // Gegenüber wiederholt sein Ergebnis: meins kam dort nicht an – einmal nachreichen
       if (M.their) { if (M.my && !p.nach) M.ch.send('cr', { r: M.round, ...M.my, nach: true }); return; }
-      if (M.phase === 'run') theirCrash({ t: zahl(p.t, 0, 1e5), d: zahl(p.d, 0, 1e6), alive: !!p.alive });
+      if (M.phase === 'run') theirCrash({ t: grenze(p.t, 0, 1e5), d: grenze(p.d, 0, 1e6), alive: !!p.alive });
     }
-    else if (ev === 'bye') abort(`${M.opp.name} hat das Match verlassen – keine Wertung.`);
+    else if (ev === 'bye') abort(th('duel.abort.oppLeft', { name: M.opp.name }));
   }
   /** Zeitschaltung, die nur im selben Match noch wirkt */
   function spaeter(f, ms) { const m = M; setTimeout(() => { if (M && M === m) f(); }, ms); }
@@ -461,7 +464,7 @@ export function createDuel(h) {
     h.toIdle();
     let n = 3;
     const tick = () => {
-      show(`<div class="dcount"><p>Runde ${r} von ${ROUNDS}</p><b>${n > 0 ? n : 'LOS!'}</b><span>${esc(save.profile.name)} ${M.wins[0]} : ${M.wins[1]} ${esc(M.opp.name)}</span></div>`);
+      show(`<div class="dcount"><p>${th('duel.round.of', { round: r, total: ROUNDS })}</p><b>${n > 0 ? n : th('duel.round.go')}</b><span translate="no">${esc(save.profile.name)} ${M.wins[0]} : ${M.wins[1]} ${esc(M.opp.name)}</span></div>`);
       h.sound.play('tap', { gain: 0.8, rate: n > 0 ? 1 : 1.5 });
       if (n === 0) {
         spaeter(() => { closeUi(); M.phase = 'run'; buildGhost(); h.startRound(M.seed + r * 7919); updateHud(); }, 350);
@@ -486,7 +489,7 @@ export function createDuel(h) {
       // du fährst noch: Runde gewonnen, endet jetzt auch für dich
       const run = h.getRun();
       M.my = { t: Math.max(run.runT, p.t + 0.001), d: run.d, alive: true };
-      M.stopping = true; h.endRound('Runde gewonnen'); M.stopping = false;
+      M.stopping = true; h.endRound('Runde gewonnen' /* Kennung für endRun in main.js, nicht der Anzeigetext */); M.stopping = false;
       M.ch.send('cr', { r: M.round, t: M.my.t, d: M.my.d, alive: true });   // dem anderen sagen: Runde vorbei, ich war noch drin
     }
     resolve();
@@ -507,9 +510,9 @@ export function createDuel(h) {
     const last = M.round >= ROUNDS;
     spaeter(() => {
       if (last) return matchEnd();
-      show(`<div class="dpanel dres">${walletHTML({ locked: true })}<p class="dk">Runde ${M.round} von ${ROUNDS}</p><h2 class="${iWin ? 'win' : 'loss'}">${iWin ? 'Runde gewonnen!' : 'Runde verloren'}</h2>
-        <div class="dvs"><span>${av(me())}<b>${esc(save.profile.name)}</b><i>${Math.round(a.d)} m</i></span><strong>${M.wins[0]} : ${M.wins[1]}</strong><span>${av(M.opp)}<b>${esc(M.opp.name)}</b><i>${Math.round(b.d)} m</i></span></div>
-        <p class="dmsg">Nächste Runde gleich …</p></div>`);
+      show(`<div class="dpanel dres">${walletHTML({ locked: true })}<p class="dk">${th('duel.round.of', { round: M.round, total: ROUNDS })}</p><h2 class="${iWin ? 'win' : 'loss'}">${iWin ? th('duel.round.won') : th('duel.round.lost')}</h2>
+        <div class="dvs"><span>${av(me())}<b translate="no">${esc(save.profile.name)}</b><i>${th('common.unit.m', { n: String(Math.round(a.d)) })}</i></span><strong>${M.wins[0]} : ${M.wins[1]}</strong><span>${av(M.opp)}<b translate="no">${esc(M.opp.name)}</b><i>${th('common.unit.m', { n: String(Math.round(b.d)) })}</i></span></div>
+        <p class="dmsg">${th('duel.round.next')}</p></div>`);
       if (M.host) spaeter(nextRound, 4200);
     }, 1400);
   }
@@ -525,28 +528,29 @@ export function createDuel(h) {
     const opp = M.opp, w = [...M.wins];
     leave(false);
     h.toIdle();
-    show(`<div class="dpanel dres">${walletHTML({ locked: true })}<p class="dk">Match beendet</p><h2 class="${won ? 'win' : 'loss'}">${won ? 'Du gewinnst das Match!' : `${esc(opp.name)} gewinnt`}</h2>
-      <div class="dvs"><span>${av(me())}<b>${esc(save.profile.name)}</b></span><strong>${w[0]} : ${w[1]}</strong><span>${av(opp)}<b>${esc(opp.name)}</b></span></div>
-      <p class="dmsg">1v1-Siege gesamt: ${C.wins1v1}</p>
-      ${won ? '<button class="carbtn go wide" data-x>Fertig</button>' : '<p class="dmsg">Revanche?</p><button class="carbtn go wide" id="drev">Revanche fordern</button><button class="carbtn wide" data-x>Nein, fertig</button>'}</div>`, (el) => {
+    show(`<div class="dpanel dres">${walletHTML({ locked: true })}<p class="dk">${th('duel.match.over')}</p><h2 class="${won ? 'win' : 'loss'}">${won ? th('duel.match.youWin') : th('duel.match.oppWins', { name: opp.name })}</h2>
+      <div class="dvs"><span>${av(me())}<b translate="no">${esc(save.profile.name)}</b></span><strong>${w[0]} : ${w[1]}</strong><span>${av(opp)}<b translate="no">${esc(opp.name)}</b></span></div>
+      <p class="dmsg">${th('duel.match.totalWins', { count: C.wins1v1 || 0 })}</p>
+      ${won ? `<button class="carbtn go wide" data-x>${th('duel.done')}</button>` : `<p class="dmsg">${th('duel.rematch.question')}</p><button class="carbtn go wide" id="drev">${th('duel.rematch.ask')}</button><button class="carbtn wide" data-x>${th('duel.rematch.no')}</button>`}</div>`, (el) => {
       const b = el.querySelector('#drev');
       if (b) b.addEventListener('click', async () => {
         b.disabled = true;
         try { if (!friends.some((f) => f.id === opp.id)) await loadFriends(); } catch { /* unten */ }
         const f = friends.find((x) => x.id === opp.id && x.status === 'accepted') || (opp.id ? { ...opp } : null);
-        if (!f) { openLobby('Revanche ging nicht – lade über die Freundesliste ein.'); return; }
+        if (!f) { openLobby(() => th('duel.rematch.failed')); return; }
         invite(f, true);
       });
     });
     lastOpp = { id: opp.id, t: Date.now() };
   }
+  /** text: HTML aus th() */
   function abort(text, mine = false) {
     if (!M) return;
     if (mine && M.ch) M.ch.send('bye', {});
     const wasRun = M.phase === 'run';
     leave(false);
     if (wasRun || h.getRun().mode !== 'idle') h.toIdle();
-    show(`<div class="dpanel dres">${walletHTML({ locked: true })}<h2 class="loss">Match abgebrochen</h2><p class="dmsg">${esc(text)}</p><button class="carbtn wide" data-x>OK</button></div>`);
+    show(`<div class="dpanel dres">${walletHTML({ locked: true })}<h2 class="loss">${th('duel.abort.title')}</h2><p class="dmsg">${text}</p><button class="carbtn wide" data-x>${th('common.ok')}</button></div>`);
   }
   function leave(sendBye) {
     if (!M) return;
@@ -597,9 +601,15 @@ export function createDuel(h) {
   function hideGhost() { if (M && M.ghost) M.ghost.car.group.visible = false; }
   function updateHud() {
     if (!M) return;
-    hud.hidden = false;
-    hud.innerHTML = `${av(M.opp)}<span class="dhn">${esc(M.opp.name)}<small id="dhd">–</small></span><b class="dhs">${M.wins[0]}:${M.wins[1]}</b>`;
+    hud.hidden = false; M.abstand = null;
+    hud.innerHTML = `${av(M.opp)}<span class="dhn" translate="no">${esc(M.opp.name)}<small id="dhd">–</small></span><b class="dhs">${M.wins[0]}:${M.wins[1]}</b>`;
   }
+  /** Vorsprung und Punkte des Gegners: in jedem Bild, nach einem Sprachwechsel noch einmal mit denselben Werten */
+  function zeigeAbstand() {
+    const el = hud.querySelector('#dhd'), a = M && M.abstand;
+    if (el && a) el.textContent = laufend('duel.hud.gap', { distance: `${a.diff >= 0 ? '+' : ''}${zahlBild(a.diff)}`, score: zahlBild(a.sc) });
+  }
+  beiWechsel(zeigeAbstand);
   /** jedes Bild während der Runde */
   function frame(dt) {
     if (!M || M.phase !== 'run') return;
@@ -612,8 +622,8 @@ export function createDuel(h) {
     const z = -(od - run.d);
     g.car.group.visible = z > -320 && z < 25 && !M.their;
     g.car.group.position.set(p.x, 0, z);
-    const el = hud.querySelector('#dhd');
-    if (el) { const diff = Math.round(run.d - od); el.textContent = `${diff >= 0 ? '+' : ''}${diff.toLocaleString('de-DE')} m · ${(p.sc || 0).toLocaleString('de-DE')} Pkt.`; }
+    M.abstand = { diff: Math.round(run.d - od), sc: p.sc || 0 };
+    zeigeAbstand();
   }
 
   // Einladungen auch außerhalb der Lobby bemerken (wenn Freunde da sind)

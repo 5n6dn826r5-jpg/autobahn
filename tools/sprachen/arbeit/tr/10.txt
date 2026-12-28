@@ -1,0 +1,260 @@
+2348|Premium şu anda hediye koduyla alınıyor.
+2349|{place}. sıra: {name}, {value}
+2350|Profildeki rozetler
+2351|Henüz rozet yok. Başarımları sürerek açarsın.
+2352|Unvanlar Battle Pass'ten, yenilen rakiplerden, ustalıkta 5. seviyeden itibaren ve başarımların V. kademesinde gelir.
+2353|Unvansız
+2354|Seçili araç
+2355|Ustalık seviyesi {level}
+2356|Mesafe
+2357|Seri
+2358|Eski kurallara göre
+2359|Puanlama yenilendi. Bu rekorlar sende kalır, yeni sürüşler ayrı sayılır.
+2360|{date} tarihine dek
+2361|{date} tarihli
+2362|Zamana karşı, {track}
+2363|Plaka
+2364|Sonraki plaka değişikliği: <b>{price}</b>. Denemek, rastgele plaka ve plaka biçimini değiştirmek ücretsiz.
+2365|Her plakadan yalnızca bir tane var: Alınmış olanlar kilitli.
+2366|Garaj
+2367|Çok yakında
+2368|Araçları filtrele
+2369|{tab}, {count, plural, one {# araç} other {# araç}}
+2370|Önceki araç
+2371|Sonraki araç
+2372|Bu aracı modifiye et
+2373|Hayalindeki araç olarak işaretle
+2374|Hayalindeki araç
+2375|{km} km kaldı
+2376|{price} kaldı
+2377|Favori olarak işaretle
+2378|Favorilerden çıkar
+2379|Gösterim
+2380|Genel görünüme dön
+2381|Satın alındı ve seçildi.
+2382|Sendekileri gör
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Ustalık · Seviye {level}
+2386|En yüksek seviye
+2387|Sonraki ödül: <em>{reward}</em>
+2388|100'e {n} sn
+2389|Özel görev: {task}
+2390|{progress} · görev tamam
+2391|{progress} · görev tamam – kaydedildi
+2392|{progress} · sonra ücretsiz
+2393|Yalnızca Battle Pass'te · Kademe {level} (Premium)
+2394|Yalnızca Battle Pass'te · Kademe {level} (Ücretsiz)
+2395|Mağazada satılmaz, kilidini Pass'te açarsın.
+2396|{km} km'den sonra · {price}
+2397|Hemen · {price}
+2398|Gidilen: {done} / {goal} km · {left} km kaldı
+2399|Gidilen: {done} / {goal} km · mesafe tamam
+2400|{price} daha gerekiyor
+2401|Sür
+2402|Satın al · {price}
+2403|Battle Pass · Kademe {level}
+2404|Kilitli · {km} km kaldı
+2405|Kilitli · {price} eksik
+2406|Test sürüşü · Video
+2407|{count, plural, one {tek sürüş · bugün #× kaldı} other {tek sürüş · bugün #× kaldı}}
+2408|Bugünlük hakkın bitti
+2409|Video oynuyor…
+2410|Satın almayı onayla
+2411|Modifiye
+2412|Görünüm
+2413|seçili değil
+2414|Takılı
+2415|Alındı
+2416|Orijinal hâli: Daha fazla hızlanma ve maksimum hız I. seviyeden itibaren gelir.
+2417|Orijinal hâli: Alçaltma, daha az yalpalama ve daha sakin şerit değişimi I. seviyeden itibaren gelir.
+2418|Orijinal hâli: Daha direkt direksiyon, daha çok tutunma ve daha hızlı şerit değişimi I. seviyeden itibaren gelir.
+2419|Orijinal hâli: Daha uzun ve daha güçlü hızlanma I. seviyeden itibaren gelir.
+2420|En yüksek seviyeye ulaştın. Satın aldığın tüm seviyeler sende kalır, aralarında istediğin zaman geçiş yapabilirsin.
+2421|Seviye {level} takılı
+2422|Orijinal takılı
+2423|Seviye {level} tak
+2424|Orijinali tak
+2425|Önce seviye {level} al
+2426|Seviye {level} al · {price}
+2427|{area} seviye {level}
+2428|Motor, süspansiyon, yol tutuş, nitro bölümlerine dön
+2429|Boost
+2430|Çıkartma
+2431|Bodykit
+2432|Ekstralar
+2433|Korna
+2434|Duman
+2435|Egzoz
+2436|Pass kademesi {level}
+2437|Battle Pass
+2438|Önizleme
+2439|Kullanımda
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Seç
+2443|Egzoz sesi
+2444|Orijinal ses
+2445|Spor
+2446|Yük altında daha tok
+2447|Yarış
+2448|Direkt ve sert
+2449|motor seviyesi {level}
+2450|Dinle
+2451|Efekt
+2452|Alevler nitro ateşlenince ve biterken çıkar · Patlamalar nitro bitince, Yarış sesinde gaz kesince de duyulur
+2453|Kalkışta burnout
+2454|Çift şerit değişiminde, slalomda ve kontrol kaybında renkli duman
+2455|Dinlemek için dokun · sürerken korna düğmesiyle
+2456|Kişisel plakan
+2457|Kişisel plakan, tüm araçların için geçerli
+2458|Plakayı değiştir
+2459|Hızlı seçim
+2460|{part}: yüzey
+2461|Parçalar yükleniyor…
+2462|Parçalara şu anda ulaşılamıyor. Yeniden çevrimiçi olunca görünürler.
+2463|Bu araç için bodykit parçası yok.
+2464|Bu model için mevcut değil: {parts}.
+2465|Bir satın alma, parçanın tüm çeşitlerini ve yüzeylerini açar. Yalnızca görünüm: Sürüş özellikleri ve çarpışma alanı değişmez.
+2466|Yeterli jeton yok · {price}
+2467|Uygula · {price}
+2468|Showroom yükleniyor…
+2469|Sıralamaya dön
+2470|Araç seç
+2471|Engelle
+2472|Engeli kaldır
+2473|Şikâyet et
+2474|Diğer sürücü profillerini görmek için internet bağlantısı gerekiyor.
+2475|Herkese açık sürücü profili bulunamadı.
+2476|Bu sürücü profili gizli.
+2477|Bu showroom herkese açık değil.
+2478|Henüz araç sergilemiyorsun. Araçlarından birini seç.
+2479|Bu oyuncu henüz araç sergilemiyor.
+2480|Bu araç şu anki oyun sürümünde henüz mevcut değil.
+2481|Araç yüklenemedi.
+2482|{rank}. sıra
+2483|Tüm araçların aldığı beğeniler
+2484|Beğen
+2485|Kendi araçlarını beğenemezsin
+2486|Beğenmek için önce bir sürücü profili oluştur.
+2487|Beğenin kaydedilemedi. Tekrar dene.
+2488|Araç verileri
+2489|Güç
+2490|→ {value}
+2491|Bu araçla gidilen
+2492|Seviye {level}
+2493|Sürücü istatistikleri
+2494|Maksimum hız
+2495|Gidilen kilometre
+2496|Araçlar
+2497|En çok kullanılan
+2498|Tamamlanan görevler
+2499|Alınan beğeniler
+2500|Işık: gündüz veya farlar açık gece
+2501|Motoru çalıştır
+2502|Korna
+2503|Boost
+2504|Kamerayı sıfırla
+2505|Parkur seç
+2506|Parkur
+2507|Başarımlar
+2508|/ {total} başarım
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Kademe {stage}: {goal}
+2512|Tüm kademeler tamam · Unvan açıldı
+2513|Kademe başına ödül: {stages} rozeti · V. kademede ayrıca “{title}” unvanı
+2514|{region} / {distance}
+2515|Başlangıç süresi
+2516|Dört ara kapının her biri +{bonus} sn
+2517|Parkur planı: 1 ile 4 km arasında kapılar, 5 km'de bitiş
+2518|Başlangıç düzeni
+2519|Herkese aynı araç · Orijinal
+2520|En iyi süren
+2521|Nitro, kurtarma ve ekstralar yok
+2522|Parkuru değiştir
+2523|Rakip
+2524|Zamana karşı modunda rakip
+2525|Hayaletsiz
+2526|Saate karşı tek başına
+2527|Hayalet olarak seninle sürer
+2528|Arkadaşların paylaştığı sürüşler yükleniyor…
+2529|Sürücü profilinde kendine bir ad ver, böylece arkadaşların sana hayalet olarak sürüş gönderebilir.
+2530|Bu parkurda henüz arkadaşlarının paylaştığı bir sürüş yok.
+2531|Paylaşılan sürüşler sunucuda henüz kurulmadı.
+2532|Paylaşılan sürüşlere şu anda ulaşılamıyor. Yine de sürebilirsin.
+2533|Paylaşılan sürüş
+2534|En iyi süreyi arkadaşlara gönder
+2535|Kimin görebileceğini sen seçersin
+2536|Ödünç araç yükleniyor…
+2537|Ödünç araç ve hayalet yükleniyor…
+2538|Sıralama
+2539|Hafta
+2540|Genel
+2541|Arkadaşlar
+2542|Zamana karşı
+2543|Showroom
+2544|Benim
+2545|Bu hafta
+2546|Bu hafta henüz kimse beğeni almadı.
+2547|Henüz sergilenen araç yok.
+2548|Showroom listesine şu anda ulaşılamıyor (çevrimdışı mı?)
+2549|Klasik · Puan
+2550|Ters yön · Puan
+2551|Henüz rekoru olan arkadaşın yok. Menüden arkadaş ekle.
+2552|Genel · Süre
+2553|Arkadaşlar · Süre
+2554|Bu parkurda henüz kimse süre bildirmedi.
+2555|Yerimi göster
+2556|Sürücü ara: #12345678 veya ad
+2557|Sürücü ara
+2558|Ara
+2559|Aranıyor…
+2560|Diğer sürücü profillerini aramak için internet bağlantısı gerekiyor.
+2561|Sıran: {rank}
+2562|{count}+
+2563|Bu hafta henüz sıralamaya giren sürüş yok
+2564|Henüz sıralamaya giren sürüş yok
+2565|Sürücü profilinde kendine bir ad ver, böylece burada arkadaşlarını ve Zamana karşı sürelerini görürsün.
+2566|Katılmak için ad seç
+2567|Henüz sürüş yok
+2568|Eski kurallara göre · {date} tarihine dek
+2569|Bu hafta henüz kimse sürmedi. İlk sen ol!
+2570|Henüz kayıt yok. İlk sen ol!
+2571|Bu liste sunucuda henüz kurulmadı.
+2572|Listeye şu anda ulaşılamıyor (çevrimdışı mı?)
+2573|Sıralamaya şu anda ulaşılamıyor (çevrimdışı mı?)
+2574|{car} sürüyor
+2575|Profile şu anda ulaşılamıyor.
+2576|Showroom'um
+2577|Araç seç ve incele
+2578|Sürücü profili
+2579|{date} tarihinden beri
+2580|şu andan itibaren
+2581|Plaka çerçevesi
+2582|Çerçevesiz
+2583|{count} / {total}
+2584|1v1 ve karşılaştırma
+2585|Sürücü ID'sini kopyala: #{id}
+2586|Sürücü ID'si kopyalandı
+2587|Sürücü ID'si: {id}
+2588|Kişisel en iyiler
+2589|Unvan
+2590|– en fazla üç
+2591|Banner ve çerçeve
+2592|Bir banner'a veya çerçeveye dokun.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} seçildi. Sıralamada, arkadaş listesinde ve 1v1'de de görünür.
+2596|Yol olayları
+2597|Sürüş istatistikleri
+2598|– sürüş, kilometre ve rekorları diğer sürücüler görür
+2599|– profilin herkese açık değil
+2600|Kıl payı geçişler
+2601|Oyun süresi
+2602|Sendeki araçlar
+2603|Seçili araç
+2604|– yalnızca sana görünür
+2605|Toplam kazanılan
+2606|Toplam harcanan
+2607|Mod seç

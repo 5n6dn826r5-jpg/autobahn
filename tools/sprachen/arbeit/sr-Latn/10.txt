@@ -1,0 +1,260 @@
+2348|Premium je trenutno dostupan uz poklon kod.
+2349|{place}. mesto: {name}, {value}
+2350|Značke na profilu
+2351|Još nemaš značku. Dostignuća otključavaš vožnjom.
+2352|Titule dobijaš u Battle Passu, za pobeđene rivale, od 5. nivoa majstorstva i na nivou V dostignuća.
+2353|Bez titule
+2354|Izabrano vozilo
+2355|Majstorstvo, nivo {level}
+2356|Razdaljina
+2357|Niz
+2358|Po ranijim pravilima
+2359|Bodovanje je prerađeno. Ovi rekordi ti ostaju, a nove vožnje se računaju odvojeno.
+2360|do {date}
+2361|od {date}
+2362|Trka na vreme: {track}
+2363|Tablica
+2364|Sledeća promena tablice: <b>{price}</b>. Isprobavanje, nasumičan izbor i drugi format tablice su besplatni.
+2365|Svaka tablica postoji samo jednom: zauzete su zaključane.
+2366|Garaža
+2367|Uskoro dostupno
+2368|Filtriraj vozila
+2369|{tab}, {count, plural, one {# vozilo} few {# vozila} other {# vozila}}
+2370|Prethodni auto
+2371|Sledeći auto
+2372|Tuniraj ovaj auto
+2373|Označi kao željeni auto
+2374|Željeni auto
+2375|još {km} km
+2376|još {price}
+2377|Označi kao omiljeni
+2378|Ukloni iz omiljenih
+2379|Prikaz
+2380|Nazad na pregled
+2381|Kupljeno i izabrano.
+2382|Prikaži moje aute
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Majstorstvo · nivo {level}
+2386|Najviši nivo
+2387|Sledeća nagrada: <em>{reward}</em>
+2388|{n} s do 100
+2389|Specijalni zadatak: {task}
+2390|{progress} · Zadatak ispunjen
+2391|{progress} · Zadatak ispunjen – sačuvano
+2392|{progress} · zatim besplatno
+2393|Samo u Battle Passu · nivo {level} (Premium)
+2394|Samo u Battle Passu · nivo {level} (besplatno)
+2395|Nije na prodaju u prodavnici – osvoji ga u passu.
+2396|Od {km} km · {price}
+2397|Odmah · {price}
+2398|Pređeno: {done} / {goal} km · još {left} km
+2399|Pređeno: {done} / {goal} km · uslov ispunjen
+2400|Do cene nedostaje: {price}
+2401|Vozi
+2402|Kupi · {price}
+2403|Battle Pass · nivo {level}
+2404|Zaključano · još {km} km
+2405|Zaključano · još {price}
+2406|Probna vožnja · Video
+2407|{count, plural, one {jedna vožnja · još #× danas} few {jedna vožnja · još #× danas} other {jedna vožnja · još #× danas}}
+2408|Potrošeno za danas
+2409|Video je u toku…
+2410|Potvrdi kupovinu
+2411|Tuning
+2412|Izgled
+2413|nije izabran
+2414|Ugrađeno
+2415|Kupljeno
+2416|Fabričko stanje: veće ubrzanje i maksimalnu brzinu dobijaš od nivoa I.
+2417|Fabričko stanje: spuštanje, manje naginjanje i mirniju promenu trake dobijaš od nivoa I.
+2418|Fabričko stanje: direktnije upravljanje, bolje prianjanje i bržu promenu trake dobijaš od nivoa I.
+2419|Fabričko stanje: duži i jači nalet dobijaš od nivoa I.
+2420|Najviši nivo je dostignut. Svi kupljeni nivoi ostaju tvoji i možeš da ih menjaš u svakom trenutku.
+2421|Nivo {level} ugrađen
+2422|Fabrički ugrađen
+2423|Ugradi nivo {level}
+2424|Ugradi fabrički
+2425|Prvo kupi nivo {level}
+2426|Kupi nivo {level} · {price}
+2427|{area}, nivo {level}
+2428|Nazad na motor, vešanje, upravljanje, nitro
+2429|Boost
+2430|Nalepnice
+2431|Bodykit
+2432|Dodaci
+2433|Sirena
+2434|Dim
+2435|Auspuh
+2436|Nivo passa {level}
+2437|Battle Pass
+2438|Pregled
+2439|Opremljeno
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Opremi
+2443|Zvuk auspuha
+2444|Originalni zvuk
+2445|Sport
+2446|Dublji pod gasom
+2447|Race
+2448|Direktan i grub
+2449|od motora nivoa {level}
+2450|Poslušaj
+2451|Efekat
+2452|Plamen pri paljenju i na kraju nitra · pucanje iz auspuha čuje se na kraju, a uz Race i pri puštanju gasa
+2453|Burnout na startu
+2454|Dim u boji pri duploj promeni trake, slalomu i gubitku kontrole
+2455|Dodirni da poslušaš · u vožnji koristi dugme za sirenu
+2456|Tvoja lična tablica
+2457|Tvoja lična tablica – važi za sve tvoje automobile
+2458|Promeni tablicu
+2459|Brzi izbor
+2460|Završna obrada: {part}
+2461|Učitavanje delova…
+2462|Delovi trenutno nisu dostupni. Pojaviće se čim ponovo budeš na mreži.
+2463|Za ovo vozilo nema bodykit delova.
+2464|Nije dostupno za ovaj model: {parts}.
+2465|Jedna kupovina otključava sve varijante i završne obrade dela. Samo izgled: ponašanje u vožnji i zona sudara ostaju isti.
+2466|Premalo novčića · {price}
+2467|Primeni · {price}
+2468|Učitavanje salona…
+2469|Nazad na rang-listu
+2470|Izaberi auto
+2471|Blokiraj
+2472|Odblokiraj
+2473|Prijavi
+2474|Za pregled profila drugih vozača potrebna ti je internet veza.
+2475|Nije pronađen nijedan javni profil vozača.
+2476|Ovaj profil vozača je privatan.
+2477|Ovaj salon nije javan.
+2478|Još nemaš izloženo vozilo. Izaberi jedan od svojih automobila.
+2479|Ovaj igrač još nema izloženo vozilo.
+2480|Ovo vozilo još nije dostupno u tvojoj trenutnoj verziji igre.
+2481|Učitavanje vozila nije uspelo.
+2482|{rank}. mesto
+2483|Lajkovi za sva vozila
+2484|Sviđa mi se
+2485|Ne možeš da lajkuješ sopstvena vozila
+2486|Prvo napravi profil vozača da bi delio lajkove.
+2487|Čuvanje lajka nije uspelo. Pokušaj ponovo.
+2488|Podaci o vozilu
+2489|Snaga
+2490|→ {value}
+2491|Pređeno ovim autom
+2492|Nivo {level}
+2493|Statistika vozača
+2494|Maksimalna brzina
+2495|Pređeni kilometri
+2496|Vozila
+2497|Najviše vožen
+2498|Završene misije
+2499|Dobijeni lajkovi
+2500|Svetlo: dan/noć sa farovima
+2501|Pokreni motor
+2502|Sirena
+2503|Boost
+2504|Vrati kameru
+2505|Izaberi stazu
+2506|Staza
+2507|Dostignuća
+2508|od {total} dostignuća
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Nivo {stage}: {goal}
+2512|Svi nivoi dostignuti · titula otključana
+2513|Nagrada po nivou: značka {stages} · nivo V donosi i titulu „{title}“
+2514|{region} / {distance}
+2515|Početno vreme
+2516|Četiri usputne kapije daju po {bonus} s
+2517|Tok staze: kapije na 1 do 4 km, cilj na 5 km
+2518|Startna postava
+2519|Isti auto za sve · fabrički
+2520|Tvoje najbolje vreme
+2521|Bez nitra, spasavanja i dodataka
+2522|Promeni stazu
+2523|Protivnik
+2524|Protivnik u trci na vreme
+2525|Bez duha
+2526|Samo ti i sat
+2527|Vozi uz tebe kao duh
+2528|Učitavanje vožnji koje su podelili prijatelji…
+2529|Upiši ime na profilu vozača, pa prijatelji mogu da ti šalju vožnje kao duha.
+2530|Još nema podeljenih vožnji prijatelja na ovoj stazi.
+2531|Podeljene vožnje još nisu podešene na serveru.
+2532|Podeljene vožnje trenutno nisu dostupne. Ipak možeš da voziš.
+2533|Podeljena vožnja
+2534|Pošalji rekord prijateljima
+2535|Ti biraš ko sme da ga vidi
+2536|Učitavanje auta…
+2537|Učitavanje auta i duha…
+2538|Rang-lista
+2539|Nedelja
+2540|Ukupno
+2541|Drugari
+2542|Na vreme
+2543|Salon
+2544|Moje
+2545|Ove nedelje
+2546|Ove nedelje još niko nije dobio lajk.
+2547|Još nema izloženih vozila.
+2548|Lista salona trenutno nije dostupna (oflajn?)
+2549|Klasično · Poeni
+2550|Kontra smer · Poeni
+2551|Još nema prijatelja sa rekordom. Dodaj prijatelje preko menija.
+2552|Ukupno · Vreme
+2553|Prijatelji · Vreme
+2554|Na ovoj stazi još niko nije prijavio vreme.
+2555|Prikaži moju poziciju
+2556|Traži vozača: #12345678 ili ime
+2557|Traži vozača
+2558|Traži
+2559|Pretraga…
+2560|Za pretragu profila drugih vozača potrebna ti je internet veza.
+2561|Tvoje mesto: {rank}
+2562|iza {count}
+2563|Ove nedelje još nema bodovanih vožnji
+2564|Još nema bodovanih vožnji
+2565|Upiši ime na profilu vozača, pa ćeš ovde videti prijatelje i trke na vreme.
+2566|Izaberi ime i pridruži se
+2567|Još nema vožnji
+2568|Po ranijim pravilima · do {date}
+2569|Ove nedelje još niko nije vozio – prvo mesto čeka na tebe!
+2570|Još nema rezultata – prvo mesto čeka na tebe!
+2571|Ova lista još nije podešena na serveru.
+2572|Lista trenutno nije dostupna (oflajn?)
+2573|Rang-lista trenutno nije dostupna (oflajn?)
+2574|vozi {car}
+2575|Profil trenutno nije dostupan.
+2576|Moj salon
+2577|Izaberi i pogledaj auto
+2578|Profil vozača
+2579|od {date}
+2580|od sada
+2581|Okvir tablice
+2582|Bez okvira
+2583|{count} od {total}
+2584|1v1 i poređenje
+2585|Kopiraj ID vozača #{id}
+2586|ID vozača je kopiran
+2587|ID vozača: {id}
+2588|Lični rekordi
+2589|Titula
+2590|– najviše tri
+2591|Baner i okvir
+2592|Dodirni baner ili okvir.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|Izabrano: {name} – vidi se i na rang-listi, na listi prijatelja i u 1v1.
+2596|Događaji
+2597|Statistika vožnje
+2598|– vožnje, kilometre i rekorde vide drugi vozači
+2599|– tvoj profil nije javan
+2600|Tesna preticanja
+2601|Vreme igranja
+2602|Sopstvena vozila
+2603|Izabrano
+2604|– samo za tebe
+2605|Ukupno zarađeno
+2606|Ukupno potrošeno
+2607|Izaberi režim

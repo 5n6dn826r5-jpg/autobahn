@@ -1,0 +1,260 @@
+521|Fælge
+522|Toning
+523|Undervognslys
+524|Ingen
+525|Let
+526|Mellem
+527|Limo
+528|Fra
+529|Standard
+530|Retro-dobbelthorn
+531|Fabrikssirene
+532|Italiensk fanfare
+533|Skibshorn
+534|Blå
+535|Rød
+536|Grøn
+537|Gul
+538|Orange
+539|Violet
+540|Lilla
+541|Hvid
+542|Sort
+543|Sølv
+544|Guld
+545|Bronze
+546|Krom
+547|Pink
+548|Cyan
+549|Magenta
+550|Turkis
+551|Babyblå
+552|Petroleumsblå
+553|Autobahnblå
+554|Polarhvid
+555|Nardogrå
+556|Neonblå
+557|Isblå
+558|Giftgrøn
+559|Gyldengul
+560|Neonrød
+561|Electric Blue
+562|Lime Green
+563|Neonpink
+564|Ren hvid
+565|Varm hvid
+566|Racing Red
+567|Vælg sprog
+568|Søg efter sprog
+569|Ryd søgning
+570|Brug enhedens sprog
+571|Aktuelt
+572|Passer til din enhed
+573|Alle sprog
+574|Intet sprog fundet.
+575|Eksempel
+576|En tur til?
+577|Anvend
+578|Sproget skal hentes først, men der er ingen forbindelse lige nu. Spillet bliver på {name}.
+579|{wanted} kunne ikke indlæses uden forbindelse. Indtil da kører spillet på {name}.
+580|Sprog ændret
+581|Fortryd: tilbage til {name}
+582|Sprog
+583|Skift sprog
+584|Sprog: {name}. Vælg sprog
+585|Engelsk
+586|Tysk
+587|Tysk (Schweiz)
+588|Schweizertysk (Aargau)
+589|Fransk
+590|Italiensk
+591|Spansk (Spanien)
+592|Spansk (Latinamerika)
+593|Portugisisk (Brasilien)
+594|Portugisisk (Portugal)
+595|Nederlandsk
+596|Polsk
+597|Tyrkisk
+598|Russisk
+599|Ukrainsk
+600|Arabisk
+601|Japansk
+602|Koreansk
+603|Kinesisk (forenklet)
+604|Kinesisk (traditionelt)
+605|Indonesisk
+606|Thailandsk
+607|Vietnamesisk
+608|Hindi
+609|Malajisk
+610|Svensk
+611|Dansk
+612|Norsk
+613|Finsk
+614|Tjekkisk
+615|Rumænsk
+616|Græsk
+617|Ungarsk
+618|Albansk
+619|Kroatisk
+620|Serbisk (latinsk skrift)
+621|Ny tilstand: Tidsløb
+622|5 km mod uret: Du starter med {start} s, og hver af de fire porte giver dig {bonus} s. Kør alene, mod din bedste tid eller mod en tur, som en ven har delt.
+623|Fem ruter
+624|Ud over Autobahn kan du nu køre over Alpepasset, gennem Tokyo Bay, rundt på Klitringen og gennem Red Canyon.
+625|105 præstationer
+626|21 serier med fem trin hver. På trin V får du en profiltitel. Dine tidligere ture tæller med.
+627|Slipstream og vejarbejde
+628|Hold dig {min} til {max} m bag en bil, indtil den blå måler er fuld, og træk så ud i en fri vognbane: Så kører du kortvarigt op til {plus} km/t hurtigere. Vejarbejde varsles {distance} før.
+629|Til tidsløb
+630|Vælg rute
+631|Se præstationer
+632|Opgaver
+633|Opgaver, belønning klar
+634|I dag
+635|I dag
+636|Denne uge
+637|Dag {n}
+638|Uge {n}
+639|Hent
+640|Hentet
+641|Tæller i Klassisk, Mod trafikken og 1v1, men ikke i Tidsløb og mod rivaler.
+642|{count, plural, one {# dag igen} other {# dage igen}}
+643|{count, plural, one {# t igen} other {# t igen}}
+644|Slutter snart
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Kør i alt {km} km
+649|Kør {km} km i denne uge
+650|Kør {km} km på en enkelt tur
+651|Kør {km} km i Mod trafikken
+652|{count, plural, one {Klar # tæt eller hårfin passage} other {Klar # tætte eller hårfine passager}}
+653|{count, plural, one {Kør hårfint forbi # gang} other {Kør hårfint forbi # gange}}
+654|{count, plural, one {Passér # frakørsel} other {Passér # frakørsler}}
+655|{count, plural, one {Nå multiplikator ×5 # gang} other {Nå multiplikator ×5 # gange}}
+656|{count, plural, one {Kør # tur på mindst {km} km} other {Kør # ture på mindst {km} km}}
+657|Opgave
+658|Opgavebelønning eftersendt
+659|{coins, plural, one {Klaret, men ikke hentet ({days}): {tasks}. Den # mønt er allerede sat ind.} other {Klaret, men ikke hentet ({days}): {tasks}. De # mønter er allerede sat ind.}}
+660|{task} (+{coins})
+661|Til opgaverne
+662|{count, plural, one {mønt} other {mønter}}
+663|{count, plural, one {+ # nitro} other {+ # nitro}}
+664|{count, plural, one {+# mønt} other {+# mønter}}
+665|{coins, plural, one {+# mønt · +{nitro} nitro} other {+# mønter · +{nitro} nitro}}
+666|Ny dag – listen er opdateret
+667|Daglig belønning
+668|7 dage
+669|Dag {from} til {to}
+670|Hent dag {n}
+671|Hentet i dag
+672|I morgen
+673|Mere i morgen
+674|{count, plural, one {Næste om # t} other {Næste om # t}}
+675|Snart en ny
+676|Tilbage til opgaver
+677|Din stribe
+678|{count, plural, one {# dag} other {# dage}}
+679|{count, plural, one {# dag i træk} other {# dage i træk}}
+680|Start din stribe
+681|Hent hver dag, og hold striben i live.
+682|+{percent} % på dine mønter
+683|Stribebonus +{percent} %
+684|Misser du en dag, starter striben forfra.
+685|Næste højdepunkt
+686|{coins, plural, one {# mønt + {nitro} nitro} other {# mønter + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Dag {n}, hentet
+689|Dag {n}, i dag
+690|DAG {n}
+691|SIKRET
+692|Dag {n} af 7
+693|Kan hentes under ”Opgaver” indtil midnat.
+694|Din saldo er opdateret.
+695|Belønning modtaget
+696|Hent nu
+697|Tæt overhaling
+698|Hårfint
+699|Dobbelt vognbaneskift
+700|Slalom
+701|Gennem hullet
+702|Kolonne
+703|Lastbilduel overhalet
+704|I sidste sekund
+705|Slipstream
+706|Overhalet højre om
+707|Vejarbejde klaret
+708|Redningskorridor dannet
+709|Holdt dig vågen
+710|Frakørsel
+711|Frakørsel i fartrus
+712|Combomester
+713|Vejbisse undveget
+714|Sluppet fra politiet
+715|Politiet crashede
+716|Politiet snydt
+717|Blitzet
+718|Kontrol genvundet
+719|{action} {count}×
+720|Nitro
+721|Politi
+722|Boost
+723|Opsætning
+724|Trin {step} af {total}
+725|Profil
+726|Nummerplade
+727|Kørerkort
+728|VELKOMMEN TIL<br><span>HIGHWAY OVERDOSE</span>
+729|Opret din kørerprofil. Det tager under et minut.
+730|Kørernavn
+731|3 til 16 tegn
+732|Din bil
+733|Din første bil
+734|Står allerede i din garage
+735|DIN NUMMERPLADE
+736|Den første er gratis. Senere ændringer koster mønter.
+737|Dine hidtidige nummerplader – hvilken skal være din personlige?
+738|Profil
+739|Profil, {cars}
+740|Hver nummerplade findes kun én gang.
+741|DIT KØRERKORT
+742|Er alt rigtigt? Du kan ændre det senere i profilen.
+743|Rediger
+744|Kør løs
+745|VELKOMMEN, {name}
+746|DIN REJSE BEGYNDER NU.
+747|Spring over
+748|Dit kørerkort
+749|DRIVER CARD
+750|DRIVER ID
+751|Kører
+752|Din nummerplade
+753|<i>MEDLEM SIDEN</i>{date}
+754|<i>KØRT DISTANCE</i>{n} KM
+755|Profilbillede
+756|Vælg profilbillede
+757|Vælg billede fra galleriet
+758|Dine egne billeder forbliver private på denne enhed.
+759|Brug initialer
+760|Beskær billedet
+761|Zoom
+762|Anvend
+763|Det er ikke en billedfil.
+764|Billedet er for stort (højst 25 MB).
+765|Billedet er for lille.
+766|Denne browser kan ikke åbne HEIC. Vælg et JPG-billede.
+767|Billedet kunne ikke læses.
+768|Sort racerhjelm
+769|Hvid racerhjelm
+770|Rød racerhjelm
+771|Guldfarvet racerhjelm
+772|Racerkører
+773|Turbolader
+774|Omdrejningstæller
+775|Sportsvogn forfra
+776|Sportsvogn bagfra
+777|Målflag
+778|Motorvej om natten
+779|Navnet indeholder usynlige styretegn.
+780|Skriv et spillernavn.

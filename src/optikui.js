@@ -1,12 +1,13 @@
 // HIGHWAY OVERDOSE – Optik-Menü im Tuning: Tabs Lack, Sticker.
 // Alles erscheint sofort in der 3D-Vorschau; gespeichert (und ggf. bezahlt) wird erst mit „Übernehmen“ bzw. nach Bestätigung.
 // Wer die Optik verlässt, ohne zu übernehmen, bekommt den gespeicherten Zustand zurück.
-import { optionOf } from './custom.js?v=20261226051401';
-import { selOf } from './save.js?v=20261226051401';
-import { masteryOf } from './mastery.js?v=20261226051401';
-import { FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261226051401';
-import { OPTIK_PREIS } from './preise.js?v=20261226051401';
-import { zahle, kaufDialog } from './kauf.js?v=20261226051401';
+import { optionOf } from './custom.js?v=20261228050039';
+import { selOf } from './save.js?v=20261228050039';
+import { masteryOf } from './mastery.js?v=20261228050039';
+import { FINISHES, PASS_PAINTS, sanitizeFx, STICKERS, STICKER_CATS, MAX_STICKERS, stickerThumb, oldFinish } from './optik.js?v=20261228050039';
+import { OPTIK_PREIS } from './preise.js?v=20261228050039';
+import { zahle, kaufDialog } from './kauf.js?v=20261228050039';
+import { t, th, roh, beiWechsel } from './i18n.js?v=20261228050039';
 
 const I = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
@@ -39,13 +40,17 @@ function hexToHsv(n) {
   return { h: ((h * 60) + 360) % 360, s: mx ? d / mx : 0, v: mx };
 }
 const BOOST_PRICE = OPTIK_PREIS.boost;    // Boost-Farbe: einmal je Auto, Original bleibt gratis – nur Optik, kein Leistungsplus
-const BOOST_PRESETS = [['Neonblau', 0x1f6bff], ['Eisblau', 0x9fd8ff], ['Cyan', 0x00e5ff], ['Rot', 0xff2a1a], ['Orange', 0xff7a00], ['Giftgrün', 0x5cff1f], ['Violett', 0x8a3dff], ['Pink', 0xff2fb4], ['Goldgelb', 0xffc21a], ['Weiß', 0xf4f7ff]];
+// Textschlüssel des Namens, Farbe
+const BOOST_PRESETS = [['custom.color.neonBlue', 0x1f6bff], ['custom.color.iceBlue', 0x9fd8ff], ['custom.color.cyan', 0x00e5ff], ['custom.color.red', 0xff2a1a], ['custom.color.orange', 0xff7a00], ['custom.color.toxicGreen', 0x5cff1f], ['custom.color.violet', 0x8a3dff], ['custom.color.pink', 0xff2fb4], ['custom.color.goldenYellow', 0xffc21a], ['custom.color.white', 0xf4f7ff]];
 const RIM_PRICE = OPTIK_PREIS.felgen;      // Felgenfarbe: einmal je Auto (wie früher eine Felgenfarbe), danach jede Farbe gratis
 const PAINT_PRICE = OPTIK_PREIS.lack;   // freie Lackwahl: einmal je Auto
 const SIZE = { nummer: 0.42, streifen: 0.6, form: 0.5, flamme: 1.15, sponsor: 0.62, tag: 0.8 };
 const sizeOf = (t) => (t === 'side' ? 1.6 : t === 'twin' || t === 'twinB' ? 0.55
   : STICKERS[t].cat === 'tag' ? SIZE.tag * Math.min(1, STICKERS[t].aspect)   // Tags: längste Seite 0,8 m (Neon steht hochkant)
   : SIZE[STICKERS[t].cat]);
+
+let offen = null;                         // Auffrischen der gerade sichtbaren Optik (es gibt höchstens eine)
+beiWechsel(() => offen && offen());
 
 export function createOptikUI(h) {
   // h: { save, garage, crTxt, esc, svg, modal, closeModal, sound, writeSave, refresh, fit3d, onApply }
@@ -80,6 +85,7 @@ export function createOptikUI(h) {
   }
   /** Optik verlassen (anderer Bereich, anderes Auto, Menü zu): ohne Übernahme gilt wieder der gespeicherte Stand */
   function leave() {
+    offen = null;
     if (!car) return;
     cancelAnimationFrame(raf);
     draft = clone(saved); sel = -1; armed = null; mode = 'drehen';
@@ -99,8 +105,16 @@ export function createOptikUI(h) {
   const placing = () => tab === 'sticker' && mode === 'platzieren';
 
   // ---------------------------------------------------------------- Rendern
+  /** Preis als Wert für th() */
+  const preis = (n) => () => roh(crTxt(n));
+  /** nach einem Sprachwechsel neu beschriften; Entwurf, Auswahl und gespeicherter Stand bleiben */
+  function auffrischen() {
+    if (!draft || !tb || !tb.isConnected || !tb.querySelector(tab === 'sticker' ? '#sthint' : '#pinfo')) return;
+    if (tab === 'lack') renderPaint(); else if (tab === 'felgen') renderRim(); else if (tab === 'boost') renderBoost(); else renderStickers();
+    setButton();
+  }
   function render(target, button, which) {
-    tb = target; btn = button; tab = which;
+    tb = target; btn = button; tab = which; offen = auffrischen;
     garage.hold = true;
     garage.boostPreview(tab === 'boost');
     if (tab === 'lack') renderPaint();
@@ -113,23 +127,23 @@ export function createOptikUI(h) {
 
   function setButton() {
     btn.className = 'carbtn'; btn.disabled = false;
-    if (!dirty()) { btn.innerHTML = `${svg('check', 18)}Übernommen`; btn.classList.add('own'); btn.disabled = true; return; }
+    if (!dirty()) { btn.innerHTML = `${svg('check', 18)}${th('custom.button.applied')}`; btn.classList.add('own'); btn.disabled = true; return; }
     if (needsBoostPay()) {
-      if (save.coins < BOOST_PRICE) { btn.innerHTML = `${svg('lock', 18)}Boost-Farbe · noch ${crTxt(BOOST_PRICE - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Boost kaufen · ${crTxt(BOOST_PRICE)}`; btn.classList.add('buy'); }
+      if (save.coins < BOOST_PRICE) { btn.innerHTML = `${svg('lock', 18)}${th('optic.boost.button.missing', { price: preis(BOOST_PRICE - save.coins) })}`; btn.disabled = true; }
+      else { btn.innerHTML = th('optic.boost.button.buy', { price: preis(BOOST_PRICE) }); btn.classList.add('buy'); }
       return;
     }
     if (needsRimPay()) {
-      if (save.coins < RIM_PRICE) { btn.innerHTML = `${svg('lock', 18)}Felgenfarbe · noch ${crTxt(RIM_PRICE - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Felgen kaufen · ${crTxt(RIM_PRICE)}`; btn.classList.add('buy'); }
+      if (save.coins < RIM_PRICE) { btn.innerHTML = `${svg('lock', 18)}${th('optic.rims.button.missing', { price: preis(RIM_PRICE - save.coins) })}`; btn.disabled = true; }
+      else { btn.innerHTML = th('optic.rims.button.buy', { price: preis(RIM_PRICE) }); btn.classList.add('buy'); }
       return;
     }
     if (needsPay()) {
-      if (save.coins < PAINT_PRICE) { btn.innerHTML = `${svg('lock', 18)}Freie Lackwahl · noch ${crTxt(PAINT_PRICE - save.coins)}`; btn.disabled = true; }
-      else { btn.innerHTML = `Lack kaufen · ${crTxt(PAINT_PRICE)}`; btn.classList.add('buy'); }
+      if (save.coins < PAINT_PRICE) { btn.innerHTML = `${svg('lock', 18)}${th('optic.paint.button.missing', { price: preis(PAINT_PRICE - save.coins) })}`; btn.disabled = true; }
+      else { btn.innerHTML = th('optic.paint.button.buy', { price: preis(PAINT_PRICE) }); btn.classList.add('buy'); }
       return;
     }
-    btn.textContent = 'Übernehmen'; btn.classList.add('go');
+    btn.textContent = t('custom.button.apply'); btn.classList.add('go');
   }
 
   // ---------------------------------------------------------------- Felgen: nur Farbe (Farbkreis wie beim Lack)
@@ -137,12 +151,12 @@ export function createOptikUI(h) {
   function renderRim() {
     if (draft.rimFx !== null) rimHsv = hexToHsv(draft.rimFx);
     tb.innerHTML = `<div class="paintrow">
-        <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="Farbkreis: Felgenfarbe"></canvas>
+        <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="${th('optic.rims.wheel')}"></canvas>
         <div class="pcol">
-          <div class="pfrow"><div class="pfield" id="pfield"></div><button class="werk${draft.rimFx === null ? ' on' : ''}" data-rimserie>Serie</button></div>
+          <div class="pfrow"><div class="pfield" id="pfield"></div><button class="werk${draft.rimFx === null ? ' on' : ''}" data-rimserie>${th('tuning.stock')}</button></div>
           <div class="phex" id="phex"></div>
-          <label class="osl"><span>Sättigung</span><input type="range" id="psat" min="0" max="100" step="0.5"></label>
-          <label class="osl"><span>Helligkeit</span><input type="range" id="pval" min="0" max="100" step="0.5"></label>
+          <label class="osl"><span>${th('custom.slider.saturation')}</span><input type="range" id="psat" min="0" max="100" step="0.5"></label>
+          <label class="osl"><span>${th('custom.slider.brightness')}</span><input type="range" id="pval" min="0" max="100" step="0.5"></label>
         </div>
       </div><p class="pinfo" id="pinfo"></p>`;
     drawWheel();
@@ -176,31 +190,31 @@ export function createOptikUI(h) {
       }
     }
     q('#pfield').style.background = draft.rimFx === null ? 'linear-gradient(135deg,#d9dde2,#7d848c)' : hex6(draft.rimFx);
-    q('#phex').textContent = draft.rimFx === null ? 'Serienfelge' : hex6(draft.rimFx);
+    q('#phex').textContent = draft.rimFx === null ? t('optic.rims.stock') : hex6(draft.rimFx);
     q('[data-rimserie]').classList.toggle('on', draft.rimFx === null);
     q('#psat').value = rimHsv.s * 100; q('#pval').value = rimHsv.v * 100;
     q('#psat').style.setProperty('--a', hex6(hsvToHex(rimHsv.h, 0, rimHsv.v))); q('#psat').style.setProperty('--b', hex6(hsvToHex(rimHsv.h, 1, rimHsv.v)));
     q('#pval').style.setProperty('--b', hex6(hsvToHex(rimHsv.h, rimHsv.s, 1)));
     q('#pinfo').innerHTML = cust.rimUnlock
-      ? `${svg('check', 14)} Felgenfarbe für dieses Auto freigeschaltet – alle Farben gratis.`
-      : `Felgenfarbe: einmalig ${crTxt(RIM_PRICE)} für dieses Auto, danach alle Farben gratis. Serienfelge ist immer kostenlos. Guthaben: ${crTxt(save.coins)}`;
+      ? `${svg('check', 14)} ${th('optic.rims.unlocked')}`
+      : th('optic.rims.offer', { price: preis(RIM_PRICE), balance: preis(save.coins) });
   }
 
   // ---------------------------------------------------------------- Boost-Farbe: Vorlagen + Farbkreis, Vorschau mit Boost-Stößen
   let boostHsv = { h: 215, s: 0.9, v: 1 };
   function renderBoost() {
     if (draft.boost !== null) boostHsv = hexToHsv(draft.boost);
-    tb.innerHTML = `<div class="bpre" role="group" aria-label="Boost-Farben">
-        <button data-bpre="-1" class="bvor"><i style="background:linear-gradient(135deg,#cdeeff,#2f7dff)"></i>Original</button>
-        ${BOOST_PRESETS.map(([n, c], i) => `<button data-bpre="${i}" class="bvor"><i style="background:${hex6(c)}"></i>${n}</button>`).join('')}
+    tb.innerHTML = `<div class="bpre" role="group" aria-label="${th('optic.boost.presets')}">
+        <button data-bpre="-1" class="bvor"><i style="background:linear-gradient(135deg,#cdeeff,#2f7dff)"></i>${th('optic.boost.original')}</button>
+        ${BOOST_PRESETS.map(([n, c], i) => `<button data-bpre="${i}" class="bvor"><i style="background:${hex6(c)}"></i>${th(n)}</button>`).join('')}
       </div>
       <div class="paintrow">
-        <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="Farbkreis: Boost-Farbe"></canvas>
+        <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="${th('optic.boost.wheel')}"></canvas>
         <div class="pcol">
           <div class="pfrow"><div class="pfield" id="pfield"></div></div>
           <div class="phex" id="phex"></div>
-          <label class="osl"><span>Sättigung</span><input type="range" id="psat" min="0" max="100" step="0.5"></label>
-          <label class="osl"><span>Helligkeit</span><input type="range" id="pval" min="20" max="100" step="0.5"></label>
+          <label class="osl"><span>${th('custom.slider.saturation')}</span><input type="range" id="psat" min="0" max="100" step="0.5"></label>
+          <label class="osl"><span>${th('custom.slider.brightness')}</span><input type="range" id="pval" min="20" max="100" step="0.5"></label>
         </div>
       </div><p class="pinfo" id="pinfo"></p>`;
     drawWheel();
@@ -239,35 +253,35 @@ export function createOptikUI(h) {
       }
     }
     q('#pfield').style.background = draft.boost === null ? 'linear-gradient(135deg,#cdeeff,#2f7dff)' : hex6(draft.boost);
-    q('#phex').textContent = draft.boost === null ? 'Original' : hex6(draft.boost);
+    q('#phex').textContent = draft.boost === null ? t('optic.boost.original') : hex6(draft.boost);
     tb.querySelectorAll('[data-bpre]').forEach((b) => { const i = +b.dataset.bpre; b.classList.toggle('on', i < 0 ? draft.boost === null : draft.boost === BOOST_PRESETS[i][1]); });
     q('#psat').value = boostHsv.s * 100; q('#pval').value = boostHsv.v * 100;
     q('#psat').style.setProperty('--a', hex6(hsvToHex(boostHsv.h, 0, boostHsv.v))); q('#psat').style.setProperty('--b', hex6(hsvToHex(boostHsv.h, 1, boostHsv.v)));
     q('#pval').style.setProperty('--b', hex6(hsvToHex(boostHsv.h, boostHsv.s, 1)));
     q('#pinfo').innerHTML = cust.boostUnlock
-      ? `${svg('check', 14)} Boost-Farbe für dieses Auto freigeschaltet – alle Farben gratis. Nur Optik, der Boost bleibt gleich stark.`
-      : `Boost-Farbe: einmalig ${crTxt(BOOST_PRICE)} für dieses Auto, danach alle Farben gratis. Original ist immer kostenlos. Nur Optik, kein Leistungsplus. Guthaben: ${crTxt(save.coins)}`;
+      ? `${svg('check', 14)} ${th('optic.boost.unlocked')}`
+      : th('optic.boost.offer', { price: preis(BOOST_PRICE), balance: preis(save.coins) });
   }
 
   // ---------------------------------------------------------------- Lack
   function renderPaint() {
     const fin = draft.fx ? draft.fx.finish : null;
     tb.innerHTML = `<div class="paintrow">
-        <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="Farbkreis: Farbton und Sättigung"></canvas>
+        <canvas class="cwheel" id="cwheel" width="320" height="320" aria-label="${th('custom.colorWheel')}"></canvas>
         <div class="pcol">
-          <div class="pfrow"><div class="pfield" id="pfield"></div><button class="werk${draft.fx ? '' : ' on'}" data-werk>Werkslack</button></div>
+          <div class="pfrow"><div class="pfield" id="pfield"></div><button class="werk${draft.fx ? '' : ' on'}" data-werk>${th('optic.paint.factory')}</button></div>
           <div class="phex" id="phex"></div>
-          <label class="osl"><span>Sättigung</span><input type="range" id="psat" min="0" max="100" step="0.5"></label>
-          <label class="osl"><span>Helligkeit</span><input type="range" id="pval" min="0" max="100" step="0.5"></label>
+          <label class="osl"><span>${th('custom.slider.saturation')}</span><input type="range" id="psat" min="0" max="100" step="0.5"></label>
+          <label class="osl"><span>${th('custom.slider.brightness')}</span><input type="range" id="pval" min="0" max="100" step="0.5"></label>
         </div>
       </div>
-      <div class="fins" role="radiogroup" aria-label="Oberfläche">${FINISHES.map(([k, n]) => `<button role="radio" data-fin="${k}" aria-checked="${k === fin}" title="${n}">${n}</button>`).join('')}</div>
-      ${passPaints().length ? `<div class="ppaints" role="radiogroup" aria-label="Pass-Lacke"><span class="ppk">${svg('star', 13)}Sonder-Lacke<b id="ppname"></b></span>${passPaints().map((k) => { const P = PASS_PAINTS[k];
-        return `<button role="radio" data-ppaint="${k}" aria-checked="${isPassFx(draft.fx) && samefx(P.fx, draft.fx)}" class="fin-${P.fx.finish}" style="--c:${hex6(P.fx.hex)};--p:${hex6(P.fx.pearl)}" title="${P.name}" aria-label="${P.name}"><i></i></button>`; }).join('')}</div>` : ''}
+      <div class="fins" role="radiogroup" aria-label="${th('optic.finish.label')}">${FINISHES.map(([k, n]) => `<button role="radio" data-fin="${k}" aria-checked="${k === fin}" title="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+      ${passPaints().length ? `<div class="ppaints" role="radiogroup" aria-label="${th('optic.passPaint.group')}"><span class="ppk">${svg('star', 13)}${th('optic.passPaint.title')}<b id="ppname"></b></span>${passPaints().map((k) => { const P = PASS_PAINTS[k];
+        return `<button role="radio" data-ppaint="${k}" aria-checked="${isPassFx(draft.fx) && samefx(P.fx, draft.fx)}" class="fin-${P.fx.finish}" style="--c:${hex6(P.fx.hex)};--p:${hex6(P.fx.pearl)}" title="${esc(P.name)}" aria-label="${esc(P.name)}"><i></i></button>`; }).join('')}</div>` : ''}
       <div class="pearl" id="pearl"${fin === 'perl' && !isPassFx(draft.fx) ? '' : ' hidden'}>
-        <label class="osl hue"><span>Perlfarbe</span><input type="range" id="phue" min="0" max="360" step="1"></label>
-        <label class="osl"><span>Perl-Sättigung</span><input type="range" id="psat2" min="0" max="100" step="1"></label>
-        <label class="osl"><span>Stärke</span><input type="range" id="pamt" min="0" max="100" step="1"></label>
+        <label class="osl hue"><span>${th('optic.pearl.color')}</span><input type="range" id="phue" min="0" max="360" step="1"></label>
+        <label class="osl"><span>${th('optic.pearl.saturation')}</span><input type="range" id="psat2" min="0" max="100" step="1"></label>
+        <label class="osl"><span>${th('optic.pearl.strength')}</span><input type="range" id="pamt" min="0" max="100" step="1"></label>
       </div>
       <p class="pinfo" id="pinfo"></p>`;
     drawWheel();
@@ -339,7 +353,7 @@ export function createOptikUI(h) {
     }
     const q = (s) => tb.querySelector(s);
     if (q('#pfield')) q('#pfield').style.background = hex6(hex);
-    if (q('#phex')) q('#phex').textContent = draft.fx ? hex6(hex) : `Werk · ${hex6(hex)}`;
+    if (q('#phex')) q('#phex').textContent = draft.fx ? hex6(hex) : t('optic.paint.factoryHex', { hex: hex6(hex) });
     if (q('#psat')) { q('#psat').value = hsv.s * 100; q('#psat').style.setProperty('--a', hex6(hsvToHex(hsv.h, 0, hsv.v))); q('#psat').style.setProperty('--b', hex6(hsvToHex(hsv.h, 1, hsv.v))); }
     if (q('#pval')) { q('#pval').value = hsv.v * 100; q('#pval').style.setProperty('--b', hex6(hsvToHex(hsv.h, hsv.s, 1))); }
     if (q('#phue')) { q('#phue').value = pearlHsv.h; q('#psat2').value = pearlHsv.s * 100; q('#pamt').value = (draft.fx ? draft.fx.amt : 0.6) * 100; }
@@ -350,9 +364,9 @@ export function createOptikUI(h) {
     if (q('#pearl')) q('#pearl').hidden = !(draft.fx && draft.fx.finish === 'perl' && !isPassFx(draft.fx));
     if (q('#ppname')) { const k = Object.keys(PASS_PAINTS).find((x) => draft.fx && samefx(PASS_PAINTS[x].fx, draft.fx)); q('#ppname').textContent = k ? ` · ${PASS_PAINTS[k].name}` : ''; }
     if (q('#pinfo')) {
-      q('#pinfo').innerHTML = isPassFx(draft.fx) ? `${svg('star', 14)} Pass-Lack aus dem Battle Pass – für alle deine Autos gratis.` : cust.paintUnlock
-        ? `${svg('check', 14)} Freie Lackwahl für dieses Auto freigeschaltet – alle Farben und Oberflächen gratis.`
-        : `Freie Lackwahl: einmalig ${crTxt(PAINT_PRICE)} für dieses Auto, danach alle Farben und Oberflächen gratis. Werkslack ist immer kostenlos. Guthaben: ${crTxt(save.coins)}`;
+      q('#pinfo').innerHTML = isPassFx(draft.fx) ? `${svg('star', 14)} ${th('optic.passPaint.info')}` : cust.paintUnlock
+        ? `${svg('check', 14)} ${th('optic.paint.unlocked')}`
+        : th('optic.paint.offer', { price: preis(PAINT_PRICE), balance: preis(save.coins) });
     }
   }
 
@@ -361,25 +375,25 @@ export function createOptikUI(h) {
     const n = draft.stickers.length;
     const s = sel >= 0 ? draft.stickers[sel] : null;
     tb.innerHTML = `<div class="stbar">
-        <div class="seg" role="radiogroup" aria-label="Modus">
-          <button role="radio" data-mode="drehen" aria-checked="${mode === 'drehen'}">${ic('orbit', 18)}Drehen</button>
-          <button role="radio" data-mode="platzieren" aria-checked="${mode === 'platzieren'}">${ic('pin', 18)}Platzieren</button>
+        <div class="seg" role="radiogroup" aria-label="${th('optic.stickerTool.mode')}">
+          <button role="radio" data-mode="drehen" aria-checked="${mode === 'drehen'}">${ic('orbit', 18)}${th('optic.stickerTool.rotateCar')}</button>
+          <button role="radio" data-mode="platzieren" aria-checked="${mode === 'platzieren'}">${ic('pin', 18)}${th('optic.stickerTool.place')}</button>
         </div>
-        <button class="ib" data-undo aria-label="Rückgängig"${hist.length ? '' : ' disabled'}>${ic('undo')}</button>
-        <button class="ib" data-redo aria-label="Wiederholen"${fut.length ? '' : ' disabled'}>${ic('redo')}</button>
+        <button class="ib" data-undo aria-label="${th('optic.stickerTool.undo')}"${hist.length ? '' : ' disabled'}>${ic('undo')}</button>
+        <button class="ib" data-redo aria-label="${th('optic.stickerTool.redo')}"${fut.length ? '' : ' disabled'}>${ic('redo')}</button>
       </div>
-      ${s ? '' : `<div class="chips stcats">${STICKER_CATS.filter(([k]) => k !== 'rival' || Object.values(STICKERS).some((d) => d.rival && rvWon(d.rival))).map(([k, nm]) => `<button data-stcat="${k}" class="${k === stCat ? 'on' : ''}">${nm}</button>`).join('')}</div>
+      ${s ? '' : `<div class="chips stcats">${STICKER_CATS.filter(([k]) => k !== 'rival' || Object.values(STICKERS).some((d) => d.rival && rvWon(d.rival))).map(([k, nm]) => `<button data-stcat="${k}" class="${k === stCat ? 'on' : ''}">${esc(nm)}</button>`).join('')}</div>
       <div class="stlist">${Object.entries(STICKERS).filter(([, d]) => d.cat === stCat && (!d.rival || rvWon(d.rival))).map(([k, d]) => `<button class="stk${armed === k ? ' armed' : ''}" data-st="${k}"${d.thumbBg ? ` style="background:${d.thumbBg}"` : ''} aria-label="${esc(d.name)}"><img src="${stickerThumb(k)}" alt=""></button>`).join('')}</div>`}
       <p class="sthint" id="sthint">${hint()}</p>
       ${s ? `<div class="sttools">
-        <div class="stsel"><b>${esc(STICKERS[s.t].name)}</b><small>${sel + 1} von ${n}</small><button class="stnew" data-act="new">+ Neuer Sticker</button></div>
-        <label class="osl"><span>Drehung</span><input type="range" id="strot" min="-180" max="180" step="1" value="${Math.round((s.r * 180) / Math.PI)}"></label>
-        <label class="osl"><span>Größe</span><input type="range" id="stsize" min="8" max="160" step="1" value="${Math.round(s.s * 100)}"></label>
+        <div class="stsel"><b>${esc(STICKERS[s.t].name)}</b><small>${th('optic.stickerTool.position', { index: sel + 1, total: n })}</small><button class="stnew" data-act="new">${th('optic.stickerTool.new')}</button></div>
+        <label class="osl"><span>${th('optic.stickerTool.rotation')}</span><input type="range" id="strot" min="-180" max="180" step="1" value="${Math.round((s.r * 180) / Math.PI)}"></label>
+        <label class="osl"><span>${th('optic.stickerTool.size')}</span><input type="range" id="stsize" min="8" max="160" step="1" value="${Math.round(s.s * 100)}"></label>
         <div class="stbtns">
-          <button class="ib" data-act="dup" aria-label="Duplizieren"${n >= MAX_STICKERS ? ' disabled' : ''}>${ic('copy')}</button>
-          <button class="ib" data-act="up" aria-label="Nach vorn"${sel < n - 1 ? '' : ' disabled'}>${ic('up')}</button>
-          <button class="ib" data-act="down" aria-label="Nach hinten"${sel > 0 ? '' : ' disabled'}>${ic('down')}</button>
-          <button class="ib del" data-act="del" aria-label="Löschen">${ic('trash')}</button>
+          <button class="ib" data-act="dup" aria-label="${th('optic.stickerTool.duplicate')}"${n >= MAX_STICKERS ? ' disabled' : ''}>${ic('copy')}</button>
+          <button class="ib" data-act="up" aria-label="${th('optic.stickerTool.forward')}"${sel < n - 1 ? '' : ' disabled'}>${ic('up')}</button>
+          <button class="ib" data-act="down" aria-label="${th('optic.stickerTool.backward')}"${sel > 0 ? '' : ' disabled'}>${ic('down')}</button>
+          <button class="ib del" data-act="del" aria-label="${th('common.delete')}">${ic('trash')}</button>
         </div></div>` : ''}`;
     const rot = tb.querySelector('#strot'), size = tb.querySelector('#stsize');
     if (rot) {
@@ -389,13 +403,14 @@ export function createOptikUI(h) {
       size.addEventListener('input', () => { draft.stickers[sel].s = size.value / 100; preview(); setButton(); });
     }
   }
+  /** Hinweis unter den Stickern (HTML) */
   function hint() {
-    if (mode === 'drehen') return 'Ziehen dreht das Auto, nach oben/unten ändert den Blickwinkel, zwei Finger zoomen. Zum Aufkleben „Platzieren“ wählen.';
-    if (armed) return `Tippe auf eine lackierte Stelle, um „${esc(STICKERS[armed].name)}“ aufzukleben.`;
-    if (sel >= 0) return 'Sticker ziehen zum Verschieben oder auf eine andere Stelle tippen. Antippen eines Stickers wählt ihn aus.';
-    return draft.stickers.length >= MAX_STICKERS ? `Maximal ${MAX_STICKERS} Sticker pro Auto.` : 'Wähle oben einen Sticker oder tippe einen aufgeklebten an.';
+    if (mode === 'drehen') return th('optic.stickerHint.rotate', { place: () => t('optic.stickerTool.place') });
+    if (armed) { const d = STICKERS[armed]; return th('optic.stickerHint.armed', { name: () => d.name }); }
+    if (sel >= 0) return th('optic.stickerHint.selected');
+    return draft.stickers.length >= MAX_STICKERS ? th('optic.stickerHint.max', { count: MAX_STICKERS }) : th('optic.stickerHint.choose');
   }
-  function flash(t) { const e = tb && tb.querySelector('#sthint'); if (e) { e.textContent = t; e.classList.add('warn'); setTimeout(() => { if (e.isConnected) { e.classList.remove('warn'); e.textContent = hint(); } }, 1800); } }
+  function flash(text) { const e = tb && tb.querySelector('#sthint'); if (e) { e.textContent = text; e.classList.add('warn'); setTimeout(() => { if (e.isConnected) { e.classList.remove('warn'); e.innerHTML = hint(); } }, 1800); } }
   // Rückgängig/Wiederholen: Zustand der Sticker vor jeder Änderung merken
   let snapTaken = false;
   function snapshot() { if (snapTaken) return; hist.push(JSON.stringify(draft.stickers)); if (hist.length > 60) hist.shift(); fut = []; snapTaken = true; setTimeout(() => { snapTaken = false; }, 0); }
@@ -408,8 +423,8 @@ export function createOptikUI(h) {
       const hit = garage.pick(e.clientX, e.clientY);
       if (armed) {
         if (!hit) return;
-        if (hit.kind !== 'paint') { flash('Hier geht kein Sticker: Scheiben, Leuchten, Reifen und Kennzeichen sind geschützt.'); return; }
-        if (draft.stickers.length >= MAX_STICKERS) { flash(`Maximal ${MAX_STICKERS} Sticker pro Auto.`); return; }
+        if (hit.kind !== 'paint') { flash(t('optic.stickerHint.protected')); return; }
+        if (draft.stickers.length >= MAX_STICKERS) { flash(t('optic.stickerHint.max', { count: MAX_STICKERS })); return; }
         snapshot();
         draft.stickers.push({ t: armed, p: hit.point, n: hit.normal, r: 0, s: sizeOf(armed) });
         sel = draft.stickers.length - 1; armed = null;
@@ -424,7 +439,7 @@ export function createOptikUI(h) {
         Object.assign(draft.stickers[sel], { p: hit.point, n: hit.normal });
         drag = { moved: true }; preview(); setButton(); return;
       }
-      if (hit && hit.kind === 'protected') flash('Hier geht kein Sticker: Scheiben, Leuchten, Reifen und Kennzeichen sind geschützt.');
+      if (hit && hit.kind === 'protected') flash(t('optic.stickerHint.protected'));
       return;
     }
     if (type === 'move' && drag && sel >= 0) {
@@ -460,24 +475,24 @@ export function createOptikUI(h) {
 
   // ---------------------------------------------------------------- Klicks im Panel
   function click(e) {
-    const t = e.target;
-    const fin = t.closest('[data-fin]');
+    const z = e.target;
+    const fin = z.closest('[data-fin]');
     if (fin) { ensureFx(); draft.fx.finish = fin.dataset.fin; if (draft.fx.finish === 'perl' && !draft.fx.pearl) draft.fx.pearl = hsvToHex(pearlHsv.h, pearlHsv.s, 1); syncPaint(); preview(); setButton(); sound.play('tap', { gain: 0.4 }); return true; }
-    if (t.closest('[data-werk]')) { draft.fx = null; hsv = hexToHsv(factoryHex()); syncPaint(); preview(); setButton(); sound.play('tap', { gain: 0.4 }); return true; }
-    const md = t.closest('[data-mode]');
+    if (z.closest('[data-werk]')) { draft.fx = null; hsv = hexToHsv(factoryHex()); syncPaint(); preview(); setButton(); sound.play('tap', { gain: 0.4 }); return true; }
+    const md = z.closest('[data-mode]');
     if (md) { mode = md.dataset.mode; if (mode === 'drehen') armed = null; renderStickers(); sound.play('tap', { gain: 0.4 }); return true; }
-    const cat = t.closest('[data-stcat]');
+    const cat = z.closest('[data-stcat]');
     if (cat) { stCat = cat.dataset.stcat; renderStickers(); return true; }
-    const st = t.closest('[data-st]');
+    const st = z.closest('[data-st]');
     if (st) {
       armed = armed === st.dataset.st ? null : st.dataset.st;
       if (armed) { mode = 'platzieren'; sel = -1; }
       renderStickers(); sound.play('tap', { gain: 0.4 }); return true;
     }
-    const act = t.closest('[data-act]');
+    const act = z.closest('[data-act]');
     if (act) { stickerAct(act.dataset.act); sound.play('tap', { gain: 0.45 }); return true; }
-    if (t.closest('[data-undo]') && hist.length) { fut.push(JSON.stringify(draft.stickers)); draft.stickers = JSON.parse(hist.pop()); sel = Math.min(sel, draft.stickers.length - 1); preview(); renderStickers(); setButton(); return true; }
-    if (t.closest('[data-redo]') && fut.length) { hist.push(JSON.stringify(draft.stickers)); draft.stickers = JSON.parse(fut.pop()); sel = Math.min(sel, draft.stickers.length - 1); preview(); renderStickers(); setButton(); return true; }
+    if (z.closest('[data-undo]') && hist.length) { fut.push(JSON.stringify(draft.stickers)); draft.stickers = JSON.parse(hist.pop()); sel = Math.min(sel, draft.stickers.length - 1); preview(); renderStickers(); setButton(); return true; }
+    if (z.closest('[data-redo]') && fut.length) { hist.push(JSON.stringify(draft.stickers)); draft.stickers = JSON.parse(fut.pop()); sel = Math.min(sel, draft.stickers.length - 1); preview(); renderStickers(); setButton(); return true; }
     return false;
   }
 
@@ -496,29 +511,29 @@ export function createOptikUI(h) {
   function button() {
     if (!dirty()) return;
     if (needsBoostPay()) {
-      confirmBuy('Boost-Farbe', 'boost', 'boostUnlock', () => { commit(); if (tab === 'boost') syncBoost(); setButton(); });
+      confirmBuy(() => th('optic.boost.purchase'), 'boost', 'boostUnlock', () => { commit(); if (tab === 'boost') syncBoost(); setButton(); });
       return;
     }
     if (needsRimPay()) {
-      confirmBuy('Felgenfarbe', 'felgen', 'rimUnlock', () => { commit(); if (tab === 'felgen') syncRim(); setButton(); });
+      confirmBuy(() => th('optic.rims.purchase'), 'felgen', 'rimUnlock', () => { commit(); if (tab === 'felgen') syncRim(); setButton(); });
       return;
     }
     if (needsPay()) {
-      confirmBuy('Freie Lackwahl', 'lack', 'paintUnlock', () => { commit(); if (tab === 'lack') syncPaint(); setButton(); });
+      confirmBuy(() => th('optic.paint.purchase'), 'lack', 'paintUnlock', () => { commit(); if (tab === 'lack') syncPaint(); setButton(); });
       return;
     }
     commit(); sound.play('tap', { gain: 0.6 });
     if (tab === 'lack') syncPaint(); else if (tab === 'felgen') syncRim(); else if (tab === 'boost') syncBoost(); else renderStickers();
     setButton();
   }
-  /** Freischaltung kaufen: art = Kennung in preise.js, feld = Merker im Spielstand (nie doppelt abbuchen) */
+  /** Freischaltung kaufen: what = Funktion → Name (HTML), art = Kennung in preise.js, feld = Merker im Spielstand (nie doppelt abbuchen) */
   function confirmBuy(what, art, feld, done) {
     const c = cust, key = car.key;
     kaufDialog({ save, modal, closeModal, crTxt }, {
-      titel: what, name: esc(car.name), ids: `optik:${art}:${key}`, knopf: 'Kaufen',
-      buche: (preis) => {
+      titel: what, name: esc(car.name), ids: `optik:${art}:${key}`,
+      buche: (betrag) => {
         if (c[feld] || c !== cust) return { ok: false };
-        const r = zahle(save, `optik:${art}:${key}`, preis);
+        const r = zahle(save, `optik:${art}:${key}`, betrag);
         if (r.ok) c[feld] = true;
         return r;
       },

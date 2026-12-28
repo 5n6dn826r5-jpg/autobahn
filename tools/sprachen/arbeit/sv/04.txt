@@ -1,0 +1,260 @@
+781|Använd bara enkla mellanslag.
+782|Tillåtna är bokstäver, siffror, mellanslag, _ . och -.
+783|Minst 3 tecken.
+784|Högst 16 tecken.
+785|Namnet behöver minst en bokstav eller siffra.
+786|Namnet är inte tillåtet. Välj ett annat.
+787|Namnet är reserverat för spelet.
+788|Sparar …
+789|Priset har ändrats. Kontrollera det nya beloppet.
+790|Du behöver {count, plural, one {# mynt} other {# mynt}} för att byta regskylt.
+791|Det finns nya priser. Ladda om spelet.
+792|Inget har dragits.
+793|Det gick inte att spara. Inget har dragits.
+794|Skaffa Highway Overdose
+795|Lägg till spelet på hemskärmen, så startar det som en riktig app: i helskärm, med ljud och även utan internet.
+796|Version {date} {time}
+797|Kopiera länk
+798|Länken kopierad ✓
+799|Spela här i webbläsaren ändå
+800|Highway Overdose är gjort för mobilen. Öppna länken på din iPhone eller Android-mobil och lägg till spelet på hemskärmen.
+801|Klart!
+802|Highway Overdose finns nu på din hemskärm. Öppna det där för att spela.
+803|Tryck på <b>•••</b> eller på symbolen <b>Dela</b> längst ner
+804|Välj <b>Dela</b> och sedan <b>Lägg till på hemskärmen</b> (du kan behöva bläddra ner)
+805|Tryck på <b>Lägg till</b> uppe till höger
+806|Starta <b>Highway Overdose</b> från hemskärmen
+807|<b>Öppnade du länken i WhatsApp, Instagram eller liknande?</b> Då går det inte. Kopiera länken och öppna den i <b>Safari</b>.
+808|Installera appen
+809|Tryck på <b>⋮</b> uppe till höger i Chrome
+810|Välj <b>Installera appen</b> eller <b>Lägg till på startskärmen</b>
+811|Bekräfta med <b>Installera</b>
+812|Starta <b>Highway Overdose</b> från startskärmen
+813|Du är i en app som Instagram eller WhatsApp. Öppna först länken i <b>Chrome</b>.
+814|Battle Pass
+815|Belöningar
+816|Uppdrag
+817|Boostar
+818|Titlar
+819|{d} d {h} tim
+820|{h} tim {m} min
+821|{m} min
+822|Säsong {n}
+823|{time} kvar
+824|Premium
+825|Gratis
+826|Nivå {n}
+827|NIVÅ
+828|Visa nivå {n}
+829|Välj nivå
+830|Nivåer
+831|Maxnivå
+832|Föregående nivåer
+833|Nästa nivåer
+834|<b>{xp} XP</b> kvar till {reward}
+835|Nå nivå {n} för att låsa upp.
+836|Ny belöning att hämta
+837|Hoppa över nivåer
+838|Hoppa över
+839|Framsteg
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|{xp} XP kvar
+843|XP
+844|Visa huvudpriset {prize}
+845|Huvudpris · Nivå {n}
+846|Hämta
+847|Redan hämtad
+848|{count, plural, one {# belöning att hämta} other {# belöningar att hämta}}
+849|Gå dit
+850|belöningar att hämta
+851|hämtad
+852|hämta
+853|kan hämtas
+854|kräver Premium
+855|låst
+856|Nivå {n}, {track}, {reward}, {state}
+857|Nivå {n} · {track}
+858|Nivå {n} · {track} · kan hämtas nu
+859|Från nivå {n}
+860|Premium · från nivå {n}
+861|Bonuslåda
+862|Visa bonuslådan
+863|<b>{coins, plural, one {+# mynt} other {+# mynt}}</b> per {xp} XP
+864|<b>{coins, plural, one {+# mynt} other {+# mynt}}</b> per {xp} XP · <b>{count, plural, one {# låda} other {# lådor}} att hämta</b>
+865|{count, plural, one {Hämta bonuslåda} other {Hämta # bonuslådor}}
+866|{count, plural, one {Hämta bonuslåda} other {Hämta # bonuslådor}} · +{coins}
+867|Du har nått nivå {n}. För varje ytterligare {xp} XP får du en bonuslåda.
+868|Från nivå {n} får du en bonuslåda för varje ytterligare {xp} XP.
+869|Till uppdragen
+870|{count, plural, one {+# mynt} other {+# mynt}}
+871|{a} + {b}
+872|+ {extra}
+873|Titel
+874|Banner
+875|Ram
+876|Tuta
+877|Lack
+878|Säsongslack
+879|Regskylt
+880|Underglow
+881|Startanimation
+882|Extra
+883|Titeln ”{name}”
+884|Tutan ”{name}”
+885|Lacken ”{name}”
+886|Säsongslacken ”{name}”
+887|Regskylten ”{name}”
+888|Underglow ”{name}”
+889|Startanimationen ”{name}”
+890|Retrodubbelhorn
+891|Fabrikssiren
+892|Italiensk fanfar
+893|Fartygshorn
+894|Polarvit pärlemor
+895|Kolfibersvart
+896|Industrirost
+897|Kameleont
+898|Krom Racing Red
+899|Neonglöd
+900|Kromsilver
+901|Midnight Run
+902|Svart retro
+903|Kromram
+904|Säsongsram
+905|Pulserande
+906|Färgväxling
+907|Glöd
+908|Polisblixt
+909|Nattblå
+910|Vitsilvrig däckrök
+911|Lila däckrök
+912|Röd däckrök
+913|Avgasflammor
+914|Baktändningar
+915|Burnout
+916|Motorvägsdåre
+917|Tunnelråtta
+918|Polisens mardröm
+919|Nattuggla
+920|Vägrenens härskare
+921|Highway Legend
+922|Mekare
+923|Nattskift
+924|Asfaltens härskare
+925|XP-boost
+926|2× XP i {count, plural, one {# körning} other {# körningar}}
+927|Myntboost
+928|2× mynt i {count, plural, one {# körning} other {# körningar}}
+929|Polisbuffert
+930|Polisen kommer först efter 5 tajta omkörningar, inte 3 ({count, plural, one {# körning} other {# körningar}})
+931|Startmultiplikator
+932|Alla manövrer ×{factor} ({count, plural, one {# körning} other {# körningar}})
+933|Andra chansen
+934|Kör vidare 1× efter en krasch ({count, plural, one {# körning} other {# körningar}})
+935|×{n}
+936|{count, plural, one {# körning} other {# körningar}}
+937|{name} · {info}
+938|Aktiv · {count, plural, one {# körning} other {# körningar}} kvar
+939|Aktiv
+940|Aktivera
+941|Aktivera ändå
+942|Finns på
+943|Finns inte i passet den här säsongen.
+944|{ready} tillgängliga · {active} aktiva
+945|Passboost · inte hjärtat från vägen
+946|Andra chansen är en passboost. Hjärtat som du plockar upp på vägen är något annat.
+947|{count, plural, one {# körning} other {# körningar}} utanför topplistan
+948|{count, plural, one {Med den här boosten räknas nästa körning inte för topplistan.} other {Med den här boosten räknas ingen av de nästa # körningarna för topplistan.}}
+949|Används
+950|Välj titel
+951|{count, plural, one {# upplåst} other {# upplåsta}}
+952|Din titel visas på ditt förarkort. Hämta den första i passet.
+953|Ta bort titeln
+954|Den här säsongen
+955|Skaffa Premium
+956|Visa Premium
+957|Premium för {price}
+958|Premium är aktivt
+959|Premiumpass
+960|Premiumraden är upplåst för den här säsongen.
+961|Få tillgång till säsongens premiumbelöningar. Upplåsningen hoppar inte över några nivåer.
+962|Presentkod
+963|Premium är inte tillgängligt just nu.
+964|Lyssna igen
+965|Till garaget
+966|Nivå {n} · nu i ditt garage
+967|Hämtat · {reward}
+968|Bonuslåda · {count, plural, one {+# mynt} other {+# mynt}}
+969|Nytt dagsuppdrag
+970|{boost} aktiverad
+971|{title} används nu
+972|Titeln borttagen
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP-boost ×2)
+975|Battle Pass: +{xp} XP (varav {bonus} från Dubbel XP)
+976|Passnivå {n} nådd!
+977|Uppdrag klart: {mission} (+{xp} XP)
+978|Klart
+979|Byt ut
+980|Dagliga
+981|Veckovisa
+982|Nya uppdrag om
+983|Veckouppdragen löper oberoende av dagsuppdragen.
+984|Du har använt dagens byte.
+985|Du kan byta ut ett oavslutat uppdrag per dag.
+986|Byt ut uppdrag
+987|Vill du byta ut ”{mission}” mot ett nytt dagsuppdrag? Dina framsteg i uppdraget går förlorade. Ett byte per dag.
+988|Uppdraget finns inte längre
+989|Kör {count} km
+990|{count, plural, one {Gör # tajt omkörning} other {Gör # tajta omkörningar}}
+991|{count, plural, one {Gör # tajt omkörning} other {Gör # tajta omkörningar}} i en körning
+992|Få ”Hårfint” {count}×
+993|Få ”Hårfint” {count}× i en körning
+994|Skaka av polisen {count}×
+995|Skaka av polisen {count}× i en körning
+996|Kör över {count} km i en körning
+997|{count, plural, one {Gör # körning över {min} km} other {Gör # körningar över {min} km}}
+998|Nå multiplikatorn ×{count}
+999|{count, plural, one {# körning med multiplikator ×{min}} other {# körningar med multiplikator ×{min}}}
+1000|Nå multiplikatorn ×{min} i {count, plural, one {# körning} other {# körningar}}
+1001|Använd nitro {count}×
+1002|Kör {count} km i sträck utan krasch
+1003|Passera {count, plural, one {# avfart} other {# avfarter}} i en körning
+1004|Passera {min, plural, one {# avfart} other {# avfarter}} i {count, plural, one {# körning} other {var och en av # körningar}}
+1005|Klara {count, plural, one {# event} other {# event}}
+1006|Bilda räddningsgata {count}×
+1007|Kör genom {count, plural, one {# tunnel} other {# tunnlar}}
+1008|Nå {count} km/h
+1009|{count, plural, one {# körning} other {# körningar}} över {min} km/h
+1010|Nå {min} km/h i {count, plural, one {# körning} other {# körningar}}
+1011|{count, plural, one {# poäng} other {# poäng}} i en körning
+1012|Samla {count, plural, one {# poäng} other {# poäng}}
+1013|Utnyttja slipstream {count}×
+1014|Undvik {count, plural, one {# vägbuffel} other {# vägbufflar}}
+1015|Kör {count} km i läget Mot trafiken
+1016|Spela {count, plural, one {# 1v1-match} other {# 1v1-matcher}}
+1017|Vinn {count, plural, one {# 1v1-match} other {# 1v1-matcher}}
+1018|{count}× ”Omkörd till höger”
+1019|Klara {count, plural, one {# vägarbete} other {# vägarbeten}}
+1020|Fastna i en fartkamera {count}×
+1021|Samla {count, plural, one {# mynt} other {# mynt}}
+1022|Samla {count, plural, one {# mynt} other {# mynt}} i körningar
+1023|Kör {count, plural, one {# dag} other {# olika dagar}}
+1024|Klara {count, plural, one {# dagsuppdrag} other {# dagsuppdrag}}
+1025|Klara oväder {count}×
+1026|Passera {count, plural, one {# specialtransport} other {# specialtransporter}}
+1027|Gör {count, plural, one {# körning} other {# körningar}}
+1028|{a} {b}
+1029|{info} Kommer i en uppdatering.
+1030|{info}. Aktivera i passet under fliken ”{tab}”.
+1031|{info}. Boostade körningar räknas inte för topplistan. Aktivera i passet under fliken ”{tab}”.
+1032|{count, plural, one {# mynt direkt till ditt saldo.} other {# mynt direkt till ditt saldo.}}
+1033|Bilen hamnar direkt i ditt garage, med tuning och utseende.
+1034|Visas på ditt förarkort under namnet. Välj den i passet under fliken ”{tab}”.
+1035|Bakgrund till ditt förarkort och din rad i topplistan.
+1036|Ram runt din profilbild – i profilen och i topplistan.
+1037|Ram till din regskylt, för alla dina bilar. Välj den i profilen under ”Skyltram”.
+1038|Nytt läge för underglow. Tuning → Utseende → Extra → Underglow (kräver underglow på bilen).
+1039|Färgad däckrök vid dubbla filbyten, slalom och sladdar. Tuning → Utseende → Extra → Rök.
+1040|Hjulen spinner kort när du kör iväg – med rök i din rökfärg.

@@ -1,0 +1,78 @@
+2608|Mode game
+2609|Skor tertinggi
+2610|Salip, menghindar, dan jaga kombomu.
+2611|Arus berlawanan
+2612|Temukan celah di arus berlawanan.
+2613|{distance} · {gates, plural, other {# gate}}
+2614|Capai finis sebelum waktu habis.
+2615|Live · 3 ronde
+2616|Kalian jalan bersamaan dengan lalu lintas yang sama.
+2617|Rekor {points}
+2618|Waktu terbaik {time}
+2619|Nitro, diamond, paket
+2620|1v1, perbandingan, perjalanan teman
+2621|{count, plural, other {# lencana dan gelar}}
+2622|Banner, bingkai, pelat nomor
+2623|Kabar baru dan hadiah
+2624|Grafis, suara, kontrol, akun
+2625|Masukkan kode hadiah
+2626|Pesan untuk driver
+2627|{count, plural, other {# belum dibaca}}
+2628|Semua terbaca
+2629|Pesan
+2630|Hadiah
+2631|Hadiah sudah dilihat
+2632|Sudah ditambahkan pada {date}
+2633|Ditambahkan pada {date}
+2634|Dilihat pada {date}
+2635|Lihat
+2636|Membuka …
+2637|Permintaan pertemanan
+2638|{name} ingin berteman denganmu
+2639|Ke daftar teman
+2640|{name} mengirimimu perjalanan
+2641|{track} · {time}
+2642|Lawan ghost ini
+2643|Info
+2644|Kabar baru
+2645|Isi nama di profil driver, lalu kamu melihat permintaan pertemanan dan perjalanan yang dibagikan di sini.
+2646|Pesan dari teman belum disiapkan di server.
+2647|Pesan dari teman sedang tidak bisa dijangkau.
+2648|Grafis
+2649|Suara
+2650|Kontrol
+2651|Kualitas grafis
+2652|Rendah: dekorasi lebih sedikit, tanpa bayangan dan pantulan, resolusi lebih rendah
+2653|Otomatis
+2654|Tinggi
+2655|Rendah
+2656|Pantulan
+2657|Cat, kaca, dan jalan basah
+2658|mati pada grafis rendah
+2659|Kurangi gerakan
+2660|tanpa gerakan kamera, denyut cahaya, dan animasi hitungan
+2661|mengikuti setelan sistem
+2662|Kamera stabil
+2663|guncangan dan kemiringan berkurang
+2664|Kontrol saat jalan
+2665|Sisi untuk nitro dan klakson, spidometer di sisi lain
+2666|Tangan kanan
+2667|Tangan kiri
+2668|Bantuan
+2669|Ulangi tutorial mengemudi
+2670|Ulangi tur menu
+2671|{count, plural, other {# diblokir}}
+2672|Privasi
+2673|Profil publik
+2674|Showroom terlihat
+2675|Tampilkan pelat nomor
+2676|Tampilkan statistik kendaraan
+2677|Pelat nomormu hanya dikirim kalau “{option}” aktif. Kalau tidak, orang lain melihat pelat netral.
+2678|Gagal menyimpan
+2679|Perangkatmu tidak punya ruang lagi untuk data game. Yang kamu dapat mulai sekarang hilang setelah game ditutup. Kosongkan penyimpanan.
+2680|Perangkatmu tidak punya ruang lagi untuk data game. Yang kamu dapat mulai sekarang hilang setelah game ditutup. Kosongkan penyimpanan atau cadangkan datamu dengan akun.
+2681|Jarak
+2682|{points} · {distance}
+2683|Pembelian dibatalkan
+2684|Saldo terkonfirmasimu tidak cukup untuk pembelian ini. Barangnya sudah dikembalikan, saldomu sudah benar lagi.
+2685|Harganya berubah sebelum pembelian dikonfirmasi. Koinmu sudah kembali. Muat ulang game untuk melihat harga terbaru.

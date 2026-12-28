@@ -1,12 +1,15 @@
 // Garage: Besitzfilter, Suche, Sortierung, Marke, Kategorie, Favoriten – und die Übersicht als Raster oder Liste.
 // Rein zum Finden und Ansehen: Antippen zeigt ein Auto, ausgerüstet wird erst mit „Fahren“ in der 3D-Ansicht.
-import { VEHICLES, carState } from './career.js?v=20261226051401';
+import { VEHICLES, carState } from './career.js?v=20261228050039';
+import { t, th, zahl, beiWechsel } from './i18n.js?v=20261228050039';
 
-export const GF_TABS = [['all', 'Alle'], ['own', 'Im Besitz'], ['not', 'Nicht im Besitz']];
-export const ANSICHTEN = [['3d', 'Einzelansicht in 3D', 'wuerfel'], ['raster', 'Raster', 'raster'], ['liste', 'Liste', 'zeilen']];
+/** Tabellenzeile [Kennung, Name, …]: Der Name wird erst beim Lesen übersetzt und stimmt so auch nach einem Sprachwechsel */
+const zeile = (k, key, ...rest) => Object.defineProperty([k, '', ...rest], 1, { get: () => t(key), enumerable: true });
+export const GF_TABS = [zeile('all', 'garageList.tab.all'), zeile('own', 'garageList.tab.owned'), zeile('not', 'garageList.tab.notOwned')];
+export const ANSICHTEN = [zeile('3d', 'garageList.view.single3d', 'wuerfel'), zeile('raster', 'garageList.view.grid', 'raster'), zeile('liste', 'garageList.view.list', 'zeilen')];
 // Schlüssel, Name, übliche Richtung (1 = aufsteigend)
-export const SORTEN = [['frei', 'Freischaltung', 1], ['preis', 'Preis', 1], ['ps', 'Leistung (PS)', -1], ['vmax', 'Höchsttempo', -1], ['name', 'Name', 1]];
-export const ARTEN = [['', 'Alle Kategorien'], ['kauf', 'Kaufautos'], ['jetzt', 'Jetzt kaufbar'], ['pass', 'Battle Pass'], ['sonder', 'Sonderaufgaben']];
+export const SORTEN = [zeile('frei', 'garageList.sort.unlock', 1), zeile('preis', 'garageList.sort.price', 1), zeile('ps', 'garageList.sort.power', -1), zeile('vmax', 'garageList.sort.topSpeed', -1), zeile('name', 'garageList.sort.name', 1)];
+export const ARTEN = [zeile('', 'garageList.category.all'), zeile('kauf', 'garageList.category.purchase'), zeile('jetzt', 'garageList.category.buyableNow'), zeile('pass', 'pass.name'), zeile('sonder', 'garageList.category.special')];
 export const MARKEN = [...new Map(VEHICLES.map((v) => [v.brand, v.brandName])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'de'));
 
 const KEY = 'ho.garage.filter';      // eigener Schlüssel: der Spielstand bleibt unberührt
@@ -52,7 +55,6 @@ export function createGarageListe(h) {
   const favs = () => (save.cars.favs ||= []);
   const besitz = (i) => carState(save, VEHICLES[i].key).owned;
   const inTab = (f, i) => f === 'all' || (f === 'own') === besitz(i);
-  const zahl = (n) => Math.round(n).toLocaleString('de-DE');
 
   function passt(i) {
     const v = VEHICLES[i];
@@ -84,61 +86,63 @@ export function createGarageListe(h) {
   /** zusätzlich zum Besitz aktive Filter */
   function aktiv() {
     const l = [];
-    if (g.q.trim()) l.push(`„${g.q.trim()}“`);
+    if (g.q.trim()) l.push(t('garageList.filter.query', { text: g.q.trim() }));
     if (g.marke) l.push((MARKEN.find(([k]) => k === g.marke) || [])[1]);
     if (g.art) l.push((ARTEN.find(([k]) => k === g.art) || [])[1]);
-    if (g.fav) l.push('Favoriten');
+    if (g.fav) l.push(t('garageList.filter.favorites'));
     return l;
   }
+  const aktivText = () => aktiv().join(' · ');
   function zuruecksetzen() { g.q = ''; g.marke = ''; g.art = ''; g.fav = false; sichern(); }
 
   /** Warum ist die Auswahl leer? { icon, titel, text, knopf: [Aktion, Beschriftung] } */
   function leer() {
-    const z = zahlen();
-    if (g.f === 'not' && !z.not) return { icon: 'check', titel: 'Du besitzt bereits alle verfügbaren Fahrzeuge.', text: 'Wechsle zu „Alle“, um sie dir anzusehen.', knopf: ['alle', 'Alle Autos zeigen'] };
-    if (g.fav && g.f === 'not') return { icon: 'heart', titel: 'Favoriten sind immer deine eigenen Autos.', text: 'Ein Auto, das du noch haben willst, markierst du mit dem Stern als Wunschauto.', knopf: ['reset', 'Filter zurücksetzen'] };
-    if (g.fav && !favs().length) return { icon: 'heart', titel: 'Du hast noch keine Favoriten.', text: 'Tippe bei einem eigenen Auto auf das Herz, dann steht es hier und in der Garage ganz vorn.', knopf: ['reset', 'Filter zurücksetzen'] };
+    const z = zahlen(), reset = ['reset', t('garageList.empty.reset')], alle = () => t('garageList.tab.all'), eigene = () => t('garageList.tab.owned'), andere = () => t('garageList.tab.notOwned');
+    if (g.f === 'not' && !z.not) return { icon: 'check', titel: t('garageList.empty.ownAll.title'), text: t('garageList.empty.ownAll.text', { tab: alle }), knopf: ['alle', t('garageList.empty.ownAll.button')] };
+    if (g.fav && g.f === 'not') return { icon: 'heart', titel: t('garageList.empty.favoritesOwned.title'), text: t('garageList.empty.favoritesOwned.text'), knopf: reset };
+    if (g.fav && !favs().length) return { icon: 'heart', titel: t('garageList.empty.noFavorites.title'), text: t('garageList.empty.noFavorites.text'), knopf: reset };
     if (g.art === 'jetzt' && !g.q.trim() && !g.marke && !g.fav) return g.f === 'own'
-      ? { icon: 'cart', titel: 'Kaufbare Autos besitzt du noch nicht.', text: 'Wechsle zu „Nicht im Besitz“.', knopf: ['nicht', 'Nicht im Besitz zeigen'] }
-      : { icon: 'cart', titel: 'Gerade ist kein Auto kaufbar.', text: 'Fahr weiter: Kilometer schalten neue Autos frei, Münzen bezahlen sie.', knopf: ['reset', 'Filter zurücksetzen'] };
-    return { icon: 'search', titel: 'Kein Auto gefunden.', text: `${aktiv().join(' · ')}${g.f === 'own' ? ' – unter „Im Besitz“' : g.f === 'not' ? ' – unter „Nicht im Besitz“' : ''}`, knopf: ['reset', 'Filter zurücksetzen'] };
+      ? { icon: 'cart', titel: t('garageList.empty.buyableOwned.title'), text: t('garageList.empty.buyableOwned.text', { tab: andere }), knopf: ['nicht', t('garageList.empty.buyableOwned.button')] }
+      : { icon: 'cart', titel: t('garageList.empty.nothingBuyable.title'), text: t('garageList.empty.nothingBuyable.text'), knopf: reset };
+    return { icon: 'search', titel: t('garageList.empty.noMatch.title'), text: g.f === 'all' ? aktivText() : t('garageList.empty.noMatch.inTab', { filter: aktivText, tab: g.f === 'own' ? eigene : andere }), knopf: reset };
   }
 
   // ---------- Übersicht ----------
   let wurzel = null, gezeigt = null, mehr = !!(g.marke || g.art || g.fav || g.sort !== 'frei');
+  /** [Klasse, Symbol, Text (HTML)] */
   function stand(v, st) {
-    if (st.status === 'selected') return ['dein', 'check', 'Ausgewählt'];
-    if (st.owned) return ['own', 'key', 'Im Besitz'];
+    if (st.status === 'selected') return ['dein', 'check', th('garageList.status.selected')];
+    if (st.owned) return ['own', 'key', th('common.owned')];
     if (st.status === 'buy') return ['buy', 'cart', crTxt(v.price)];
     if (st.status === 'cr') return ['cr', '', crTxt(v.price)];
-    if (st.status === 'km') return ['km', 'lock', `Ab ${zahl(v.km)} km`];
-    if (st.status === 'pass') return ['pass', 'star', `Pass-Stufe ${v.pass.tier}`];
-    if (st.status === 'soon') return ['km', 'clock', 'Demnächst'];
-    return ['task', 'star', 'Sonderaufgabe'];
+    if (st.status === 'km') return ['km', 'lock', th('garageList.status.fromDistance', { distance: () => t('common.unit.km', { n: v.km }) })];
+    if (st.status === 'pass') return ['pass', 'star', th('garageList.status.passTier', { tier: v.pass.tier })];
+    if (st.status === 'soon') return ['km', 'clock', th('garageList.status.soon')];
+    return ['task', 'star', th('garageList.status.specialTask')];
   }
   function karte(i) {
     const v = VEHICLES[i], st = carState(save, v.key), [cls, ic, txt] = stand(v, st), c = v.car;
     const herz = st.owned && favs().includes(v.key), wunsch = !st.owned && save.career.wish === v.key;
     return `<li><button class="gkarte ${cls}${v.key === gezeigt ? ' vor' : ''}" data-auto="${i}" data-key="${v.key}"${st.selected ? ' aria-current="true"' : ''}>
         <span class="gbild"><img src="assets/cars/${esc(v.key)}.webp" alt="" loading="lazy" decoding="async" width="320" height="180">${herz ? `<i class="gmark">${svg('heart', 15)}</i>` : wunsch ? `<i class="gmark w">${svg('star', 15)}</i>` : ''}</span>
-        <span class="gtext"><small>${esc(v.brandName)}</small><b>${esc(v.model)}</b>${c ? `<span class="gwerte">${zahl(c.ps)} PS<i></i>${zahl(c.vmax)} km/h</span>` : ''}</span>
+        <span class="gtext"><small>${esc(v.brandName)}</small><b>${esc(v.model)}</b>${c ? `<span class="gwerte">${th('car.unit.ps', { n: () => zahl(c.ps) })}<i></i>${th('common.unit.kmh', { n: () => zahl(c.vmax) })}</span>` : ''}</span>
         <span class="gstand">${ic ? svg(ic, 14) : ''}<span>${txt}</span></span>
-        ${herz ? '<span class="nurvor">Favorit</span>' : wunsch ? '<span class="nurvor">Wunschauto</span>' : ''}</button></li>`;
+        ${herz ? `<span class="nurvor">${th('garageList.card.favorite')}</span>` : wunsch ? `<span class="nurvor">${th('garageList.card.wish')}</span>` : ''}</button></li>`;
   }
   const kopfHTML = () => `<div class="glkopf">
       <div class="glplatz"></div>
-      <div class="glsuche"><label class="glfeld">${svg('search', 20)}<input type="search" id="gsuche" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="Auto oder Marke" aria-label="Auto oder Marke suchen"></label>
-        <button class="glmehr" data-mehr aria-expanded="false" aria-controls="glwahl">${svg('regler', 20)}<span>Filter</span><i hidden></i></button></div>
+      <div class="glsuche"><label class="glfeld">${svg('search', 20)}<input type="search" id="gsuche" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="${th('garageList.search.placeholder')}" aria-label="${th('garageList.search.label')}" data-t-platz="garageList.search.placeholder" data-t-label="garageList.search.label"></label>
+        <button class="glmehr" data-mehr aria-expanded="false" aria-controls="glwahl">${svg('regler', 20)}<span data-t="garageList.filter.button">${th('garageList.filter.button')}</span><i hidden></i></button></div>
       <div class="glwahl" id="glwahl" hidden>
-        <label class="glsel"><small>Sortieren</small><select data-w="sort">${SORTEN.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
-        <button class="gldir" data-dir aria-label="Reihenfolge umkehren">${svg('umkehr', 20)}</button>
-        <label class="glsel"><small>Marke</small><select data-w="marke"><option value="">Alle Marken</option>${MARKEN.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></label>
-        <label class="glsel"><small>Kategorie</small><select data-w="art">${ARTEN.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
-        <button class="glfav" data-fav aria-pressed="false">${svg('heart', 18)}<span>Favoriten</span></button>
+        <label class="glsel"><small data-t="garageList.sort.label">${th('garageList.sort.label')}</small><select data-w="sort">${SORTEN.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></label>
+        <button class="gldir" data-dir aria-label="${th('garageList.sort.reverse')}" data-t-label="garageList.sort.reverse">${svg('umkehr', 20)}</button>
+        <label class="glsel"><small data-t="garageList.brand.label">${th('garageList.brand.label')}</small><select data-w="marke"><option value="" data-t="garageList.brand.all">${th('garageList.brand.all')}</option>${MARKEN.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></label>
+        <label class="glsel"><small data-t="garageList.category.label">${th('garageList.category.label')}</small><select data-w="art">${ARTEN.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></label>
+        <button class="glfav" data-fav aria-pressed="false">${svg('heart', 18)}<span data-t="garageList.filter.favorites">${th('garageList.filter.favorites')}</span></button>
       </div>
-      <div class="glinfo"><span id="glzahl" role="status"></span><button data-leer hidden>Zurücksetzen</button></div>
+      <div class="glinfo"><span id="glzahl" role="status"></span><button data-leer data-t="garageList.filter.reset" hidden>${th('garageList.filter.reset')}</button></div>
     </div>`;
-  const html = () => profil() || `<section class="gliste" id="gliste" aria-label="Alle Autos" hidden>${kopfHTML()}<div class="glleer" hidden></div><ul class="glraster" id="glraster"></ul></section>`;
+  const html = () => profil() || `<section class="gliste" id="gliste" aria-label="${th('garageList.region')}" data-t-label="garageList.region" hidden>${kopfHTML()}<div class="glleer" hidden></div><ul class="glraster" id="glraster"></ul></section>`;
 
   function malen({ halten = false } = {}) {
     if (!wurzel) return;
@@ -147,12 +151,12 @@ export function createGarageListe(h) {
     ul.innerHTML = l.map(karte).join('');
     ul.hidden = !l.length;
     const le = $('.glleer'); le.hidden = !!l.length;
-    if (!l.length) { const t = leer(); le.innerHTML = `${svg(t.icon, 34)}<b>${esc(t.titel)}</b><span>${esc(t.text)}</span><button class="carbtn go" data-leerweg="${t.knopf[0]}">${t.knopf[1]}</button>`; }
-    $('#glzahl').textContent = `${l.length === 1 ? '1 Auto' : `${l.length} Autos`}${a.length ? ` · ${a.join(' · ')}` : ''}`;
+    if (!l.length) { const x = leer(); le.innerHTML = `${svg(x.icon, 34)}<b>${esc(x.titel)}</b><span>${esc(x.text)}</span><button class="carbtn go" data-leerweg="${x.knopf[0]}">${esc(x.knopf[1])}</button>`; }
+    $('#glzahl').textContent = a.length ? t('garageList.count.filtered', { count: l.length, filter: aktivText }) : t('garageList.count.all', { count: l.length });
     $('[data-leer]').hidden = !a.length;
     const mb = $('[data-mehr]'), n = [g.marke, g.art, g.fav, g.sort !== 'frei'].filter(Boolean).length, badge = mb.querySelector('i');
     mb.setAttribute('aria-expanded', String(mehr)); mb.classList.toggle('an', mehr);
-    mb.setAttribute('aria-label', n ? `Filter und Sortierung, ${n} aktiv` : 'Filter und Sortierung');
+    mb.setAttribute('aria-label', n ? t('garageList.filter.toggleActive', { count: n }) : t('garageList.filter.toggle'));
     badge.hidden = !n; badge.textContent = n;
     $('#glwahl').hidden = !mehr;
     const inp = $('#gsuche'); if (inp.value !== g.q) inp.value = g.q;
@@ -179,8 +183,8 @@ export function createGarageListe(h) {
     wurzel = sec;
     wurzel.addEventListener('scroll', () => { clearTimeout(rollT); rollT = setTimeout(() => { merkeRollen(); sichern(); }, 200); }, { passive: true });
     const inp = wurzel.querySelector('#gsuche');
-    let t = 0;
-    inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { g.q = inp.value; neu(); }, 120); });
+    let sucheT = 0;
+    inp.addEventListener('input', () => { clearTimeout(sucheT); sucheT = setTimeout(() => { g.q = inp.value; neu(); }, 120); });
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
     wurzel.addEventListener('change', (e) => {
       const s = e.target.closest('[data-w]'); if (!s) return;
@@ -204,6 +208,12 @@ export function createGarageListe(h) {
     if (k === 'alle') g.f = 'all'; else if (k === 'nicht') g.f = 'not'; else zuruecksetzen();
     neu();
   }
+  // Sprachwechsel: Auswahllisten, Karten und Preise neu beschriften; Filter und Rollstand bleiben
+  beiWechsel(() => {
+    if (!wurzel || !wurzel.isConnected) return;
+    for (const [w, l] of [['sort', SORTEN], ['art', ARTEN]]) [...wurzel.querySelector(`[data-w="${w}"]`).options].forEach((o, i) => { o.textContent = l[i][1]; });
+    if (!wurzel.hidden) malen({ halten: true });
+  });
   return {
     g, liste, zahlen, aktiv, zuruecksetzen, leer, leerWeg, sichern, inTab, html, bind,
     passtJetzt: (i) => inTab(g.f, i) && passt(i),

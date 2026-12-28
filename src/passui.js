@@ -1,5 +1,8 @@
 // HIGHWAY OVERDOSE – Battle Pass „Midnight Run“ (Vorlage HO-Battle-Pass): Belohnungen, Missionen, Boosts, Titel.
 // Nur Darstellung und Bedienung. Regeln, Zahlen und Buchungen bleiben in pass.js / pass-config.js; Käufe laufen über den vorhandenen Shop.
+import { t, th, zahl, dez, plus } from './i18n.js?v=20261228050039';
+import { titelText, extraText, verbinde } from './pass-config.js?v=20261228050039';
+import { find as kosmetik } from './cosmetics.js?v=20261228050039';
 
 const P_ICON = {
   x: 'M5 5l14 14M19 5 5 19', check: 'm5 12 4 4L19 6', arr: 'm9 5 7 7-7 7', back: 'm15 5-7 7 7 7', down: 'm5 9 7 7 7-7',
@@ -32,12 +35,11 @@ const pad = (n) => String(n).padStart(2, '0');
 
 export function createPassUI(c) {
   const { save, P, PASS, REWARDS, TITLES, BOOSTS, SEASON_ART, esc, sound } = c;
-  const fmt = (n) => Math.round(n).toLocaleString('de-DE');
   let tab = 0, week = false, focus = null, fresh = true, still = false, busy = false;
   const tabScroll = [0, 0, 0, 0];
   let root = null, tickT = null, toastT = null, lastFocus = null, lastWide = 0;
   let curDetail = [1, 0];                 // zuletzt geöffnete Detailkarte (für „Nochmal anhören“)
-  const TABS = ['Belohnungen', 'Missionen', 'Boosts', 'Titel'];
+  const TABS = [() => th('pass.tab.rewards'), () => th('pass.tab.missions'), () => th('pass.tab.boosts'), () => th('pass.tab.titles')];
 
   // ------------------------------------------------------------ Daten
   const st = () => P.passOf(save);
@@ -58,10 +60,17 @@ export function createPassUI(c) {
   const left = (ms) => {
     ms = Math.max(0, ms);
     const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000), m = Math.floor((ms % 3600000) / 60000);
-    return d ? `${d} T ${h} Std` : h ? `${h} Std ${m} Min` : `${m} Min`;
+    return d ? t('pass.time.daysHours', { d, h }) : h ? t('pass.time.hoursMinutes', { h, m }) : t('pass.time.minutes', { m });
   };
   const seasonLeft = () => left(P.seasonInfo().end - Date.now());
-  const timer = (txt, key) => `<span class="bpt"${key ? ` data-cd="${key}"` : ''}>${I('clock')}<span>${txt}</span></span>`;
+  const nochSaison = () => t('pass.season.remaining', { time: () => seasonLeft() });
+  const spur = (p) => (p ? t('pass.track.premium') : t('pass.track.free'));
+  const stufe = (n) => th('pass.level.n', { n });
+  /** „Stufe 12 · Premium“ */
+  const platz = (i, p) => th('pass.tile.place', { n: i, track: () => spur(p) });
+  const fahrten = (n) => t('pass.boost.runs', { count: n });
+  const muenzenPlus = (n) => t('pass.reward.plusCoins', { count: n });
+  const timer = (txt, key) => `<span class="bpt"${key ? ` data-cd="${key}"` : ''}>${I('clock')}<span>${esc(txt)}</span></span>`;
   // absolute Adresse: relative url() in CSS-Variablen würden sonst relativ zur Stylesheet-Datei aufgelöst
   const seasonArt = () => new URL((SEASON_ART && (SEASON_ART[P.seasonInfo().id] || SEASON_ART.default)) || 'assets/pass/midnight.webp', document.baseURI).href;
   const seasonName = () => { const w = String(PASS.name || 'Midnight Run').toUpperCase().split(' '); return `${esc(w[0])}<br><em>${esc(w.slice(1).join(' ') || '')}</em>`; };
@@ -71,62 +80,65 @@ export function createPassUI(c) {
     return car ? c.vehicleInfo(car.k).name : c.labelOfR(r);
   };
 
-  /** Darstellung einer Belohnung: kurzer Text, Zusatz, Bild, voller Name */
+  /** Darstellung einer Belohnung: kurzer Text, Zusatz, Bild, voller Name (alles reiner Text, in HTML mit esc) */
   function item(r) {
     const x = r.t === 'multi' ? r.list[0] : r, y = r.t === 'multi' ? r.list[1] : null;
     let text = '', sub = '', viz = '', name = '';
-    if (x.t === 'cr') { text = `${fmt(x.n)} Münzen`; viz = art(0); }
+    if (x.t === 'cr') { text = t('common.amount.coins', { count: x.n }); viz = art(0); }
     else if (x.t === 'car') { const vi = c.vehicleInfo(x.k); text = vi.model || vi.name; name = vi.name; viz = `<img alt="" src="${c.carImg(x.k)}" loading="lazy" decoding="async">`; }
-    else if (x.t === 'boost') { const b = BOOSTS[x.k]; text = b.name; sub = b.runs === 1 ? '1 Fahrt' : `${b.runs} Fahrten`; viz = art(BOOST_ART[x.k] ?? 8) + (x.k === 'cr' || x.k === 'xp' ? '<i class="bpx2">×2</i>' : ''); name = `${b.name} · ${b.desc}`; }
-    else if (x.t === 'title') { text = TITLES[x.k] || x.k; name = `Titel „${text}“`; viz = art(4); }
-    else if (x.t === 'banner' || x.t === 'frame') { const full = c.labelOfR(x); text = x.t === 'banner' ? 'Banner' : 'Rahmen'; sub = (full.split('„')[1] || '').replace('“', ''); name = full; viz = `<span class="bpold">${c.rewardArt(x, c.artOpts)}</span>`; }
+    else if (x.t === 'boost') { const b = BOOSTS[x.k]; text = b.name; sub = fahrten(b.runs); viz = art(BOOST_ART[x.k] ?? 8) + (x.k === 'cr' || x.k === 'xp' ? '<i class="bpx2">×2</i>' : ''); name = t('pass.boost.nameInfo', { name: () => b.name, info: () => b.desc }); }
+    else if (x.t === 'title') { text = titelText(x.k); name = t('pass.named.title', { name: () => titelText(x.k) }); viz = art(4); }
+    else if (x.t === 'banner' || x.t === 'frame') { text = x.t === 'banner' ? t('pass.kind.banner') : t('pass.kind.frame'); sub = (kosmetik(x.t, x.k) || {}).name || x.k; name = c.labelOfR(x); viz = `<span class="bpold">${c.rewardArt(x, c.artOpts)}</span>`; }
     else {
-      name = x.name || c.labelOfR(x);
-      const a = name.split(' „'); text = a[0]; sub = (a[1] || '').replace('“', '');
+      const e = extraText(x.k); text = e.art || e.name; sub = e.art ? e.name : ''; name = e.voll;
       viz = (x.k || '').startsWith('paint_') ? art(1) : `<span class="bpold">${c.rewardArt(x, c.artOpts)}</span>`;
     }
-    if (!name) name = [text, sub].filter(Boolean).join(' · ');
-    if (y) { sub = y.t === 'cr' ? `+${fmt(y.n)} Münzen` : (y.t === 'car' ? c.vehicleInfo(y.k).name : y.name || c.labelOfR(y)); name += ` + ${sub.replace(/^\+/, '')}`; }
+    if (!name) name = text;
+    if (y) {
+      sub = y.t === 'cr' ? muenzenPlus(y.n) : y.t === 'car' ? c.vehicleInfo(y.k).name : y.name || c.labelOfR(y);
+      name = verbinde('pass.reward.both', [x, y], (z) => (z === x ? item(x).name : z.t === 'cr' ? t('common.amount.coins', { count: z.n }) : z.t === 'car' ? c.vehicleInfo(z.k).name : z.name || c.labelOfR(z)));
+    }
     return { text, sub, viz, name, bonus: !!y };
   }
 
   // ------------------------------------------------------------ Bausteine
-  const meter = (v, cls = '') => `<div class="bpline ${cls}" role="progressbar" aria-label="Fortschritt" aria-valuenow="${Math.round(100 * v)}" aria-valuemin="0" aria-valuemax="100"><i style="--w:${(100 * Math.max(0, Math.min(1, v))).toFixed(1)}%"></i></div>`;
+  const meter = (v, cls = '') => `<div class="bpline ${cls}" role="progressbar" aria-label="${th('pass.progress.label')}" aria-valuenow="${Math.round(100 * v)}" aria-valuemin="0" aria-valuemax="100"><i style="--w:${(100 * Math.max(0, Math.min(1, v))).toFixed(1)}%"></i></div>`;
   const btn = (a, t, cls = '', dis = false) => `<button type="button" class="bpbtn ${cls}" data-a="${a}"${dis ? ' disabled' : ''}>${t}</button>`;
   const smallBanner = (title, sub) => `<div class="bpsmall" style="--art:url('${seasonArt()}')"><span class="bpeye">${esc(String(PASS.name || 'Midnight Run'))}</span><h2 class="bptitle">${title}<em>.</em></h2>${sub}</div>`;
 
+  /** Zustand einer Belohnung in Worten (Vorleseprogramm) */
+  const zustand = (i, p) => ({ ok: () => t('pass.state.claimed'), take: () => t('pass.state.claim'), lock: () => (p && !prem() && i <= lvOf().lvl ? t('pass.state.premiumNeeded') : t('pass.state.locked')) }[state(i, p)]());
   function tile(i, t) {
-    const r = item(reward(i, t)), s = state(i, t), p = t ? 'Premium' : 'Gratis';
-    const label = { ok: 'abgeholt', take: 'abholen', lock: t && !prem() && i <= lvOf().lvl ? 'Premium nötig' : 'gesperrt' }[s];
-    return `<button type="button" class="bptile ${t ? 'p ' : ''}${s}${i === PASS.tiers ? ' final' : ''}" data-a="detail:${i}:${t}" aria-label="Stufe ${i}, ${p}, ${esc(r.name)}, ${label}">
-      <span class="bptag">${t ? I('star') : ''}${p}</span><span class="bpst ${s}">${s === 'take' ? '' : I(s === 'ok' ? 'check' : 'lock')}</span>
+    const r = item(reward(i, t)), s = state(i, t);
+    return `<button type="button" class="bptile ${t ? 'p ' : ''}${s}${i === PASS.tiers ? ' final' : ''}" data-a="detail:${i}:${t}" aria-label="${th('pass.tile.label', { n: i, track: () => spur(t), reward: () => item(reward(i, t)).name, state: () => zustand(i, t) })}">
+      <span class="bptag">${t ? I('star') : ''}${esc(spur(t))}</span><span class="bpst ${s}">${s === 'take' ? '' : I(s === 'ok' ? 'check' : 'lock')}</span>
       <span class="bpviz">${r.viz}</span>
-      <span class="bptxt">${s === 'take' ? '<span class="bpget">Abholen</span>' : `<b>${esc(r.text)}</b>${r.sub ? `<small class="${r.bonus ? 'bonus' : ''}">${esc(r.sub)}</small>` : ''}`}</span></button>`;
+      <span class="bptxt">${s === 'take' ? `<span class="bpget">${th('pass.claim.action')}</span>` : `<b>${esc(r.text)}</b>${r.sub ? `<small class="${r.bonus ? 'bonus' : ''}">${esc(r.sub)}</small>` : ''}`}</span></button>`;
   }
   /** was die nächste Stufe bringt (mit Premium beide Reihen) */
-  const nextGain = (i) => [0, 1].filter((t) => !t || prem()).map((t) => item(reward(i, t))).map((q) => [q.text, q.bonus ? '' : q.sub].filter(Boolean).join(' ')).join(' + ');
+  const nextGain = (i) => verbinde('pass.reward.both', [0, 1].filter((p) => !p || prem()).map((p) => item(reward(i, p))), (q) => (q.sub && !q.bonus ? t('pass.reward.detail', { item: q.text, detail: q.sub }) : q.text));
   const takeList = () => REWARDS.flatMap((_, j) => [0, 1].map((t) => [j + 1, t])).filter(([i, t]) => state(i, t) === 'take');
   function progress() {
     const lv = lvOf(), max = isMax(), bp = bonusProgress(), open = P.bonusOpen(save);
     const into = max ? bp : lv.into, need = max ? PASS.bonusEvery : lv.need;
-    return `<div class="bpprog"><div class="bplvl">${lv.lvl}<small>STUFE</small></div>
-      <div class="bpfill"><div class="bprow"><strong>${max ? 'Bonus-Kiste' : `Stufe ${lv.lvl + 1}`}</strong><span class="bpxp">${fmt(into)} / ${fmt(need)} XP</span></div>
+    return `<div class="bpprog"><div class="bplvl">${lv.lvl}<small>${th('pass.level.caps')}</small></div>
+      <div class="bpfill"><div class="bprow"><strong>${max ? th('pass.bonus.title') : stufe(lv.lvl + 1)}</strong><span class="bpxp">${th('pass.xp.progress', { xp: Math.round(into), goal: need })}</span></div>
       ${meter(into / need, still ? 'still' : '')}
-      <p>${max ? `Je ${fmt(PASS.bonusEvery)} XP <b>+${fmt(PASS.bonusCr)} Münzen</b>${open ? ` · <b>${open} ${open === 1 ? 'Kiste' : 'Kisten'} bereit</b>` : ''}` : `Noch <b>${fmt(need - into)} XP</b> bis ${esc(nextGain(lv.lvl + 1))}`}</p></div>
-      <button type="button" class="bpchest" data-a="${max ? 'bonus' : 'skip'}" aria-label="${max ? 'Bonus-Kiste ansehen' : 'Stufen überspringen'}">${art(max ? 2 : 10)}${max && open ? `<i class="bpdot">${open}</i>` : ''}</button></div>`;
+      <p>${max ? (open ? th('pass.bonus.rateReady', { xp: PASS.bonusEvery, coins: PASS.bonusCr, count: open }) : th('pass.bonus.rate', { xp: PASS.bonusEvery, coins: PASS.bonusCr })) : th('pass.level.xpToNext', { xp: Math.round(need - into), reward: () => nextGain(lv.lvl + 1) })}</p></div>
+      <button type="button" class="bpchest" data-a="${max ? 'bonus' : 'skip'}" aria-label="${max ? th('pass.bonus.view') : th('pass.skip.action')}">${art(max ? 2 : 10)}${max && open ? `<i class="bpdot">${open}</i>` : ''}</button></div>`;
   }
   function rewardsPage() {
     const lv = lvOf().lvl, max = isMax(), open = P.bonusOpen(save), ready = takeList().length;
     const cols = REWARDS.map((_, j) => { const i = j + 1;
-      return `<div class="bpcol" data-col="${i}"><div class="bpstage${i <= lv ? ' done' : ''}${i === lv ? ' here' : ''}${i === PASS.tiers ? ' last' : ''}"><button type="button" data-a="pick:${i}" aria-label="Stufe ${i} anzeigen">${pad(i)}</button></div>${tile(i, 0)}${tile(i, 1)}</div>`; }).join('');
-    return `<button type="button" class="bpbanner${fresh && !c.reduced() ? ' shine' : ''}" data-a="prize" style="--art:url('${seasonArt()}')" aria-label="Hauptpreis ${esc(topCar())} ansehen">
-        <span class="bpseason"><span class="bpeye">Saison ${seasonNo()}</span><strong>${seasonName()}</strong>${timer(seasonLeft(), 'season')}</span>
-        <span class="bpaward"><small>Hauptpreis · Stufe ${PASS.tiers}</small>${esc(topCar())}</span></button>
+      return `<div class="bpcol" data-col="${i}"><div class="bpstage${i <= lv ? ' done' : ''}${i === lv ? ' here' : ''}${i === PASS.tiers ? ' last' : ''}"><button type="button" data-a="pick:${i}" aria-label="${th('pass.level.show', { n: i })}">${pad(i)}</button></div>${tile(i, 0)}${tile(i, 1)}</div>`; }).join('');
+    return `<button type="button" class="bpbanner${fresh && !c.reduced() ? ' shine' : ''}" data-a="prize" style="--art:url('${seasonArt()}')" aria-label="${th('pass.grand.view', { prize: () => topCar() })}">
+        <span class="bpseason"><span class="bpeye">${th('pass.season.n', { n: seasonNo() })}</span><strong>${seasonName()}</strong>${timer(seasonLeft(), 'season')}</span>
+        <span class="bpaward"><small>${th('pass.grand.tier', { n: PASS.tiers })}</small>${esc(topCar())}</span></button>
       ${progress()}
-      <section class="bptrack">${ready ? `<button type="button" class="bpjump" data-a="jump">${I('check')}<b>${ready === 1 ? '1 Belohnung abholbar' : `${ready} Belohnungen abholbar`}</b><span>Hinspringen</span>${I('arr')}</button>` : ''}${open ? btn('claimBonus', `${art(2)}Bonus-Kiste${open > 1 ? `n ×${open}` : ''} abholen · +${fmt(open * PASS.bonusCr)}`, 'gold bpbonus') : ''}
-        <div class="bptbar"><button type="button" class="bprange" data-a="range" aria-label="Stufe auswählen">Stufen <span class="bprl"></span>${I('down')}</button>
-          <button type="button" class="bpskip${max ? ' max' : ''}" data-a="${max ? 'bonus' : 'skip'}">${max ? `${I('check')}Max. Stufe` : `${art(10)}Überspringen`}</button>
-          <span class="bpnav"><button type="button" data-a="prev" aria-label="Vorherige Stufen">${I('back')}</button><button type="button" data-a="next" aria-label="Nächste Stufen">${I('arr')}</button></span></div>
+      <section class="bptrack">${ready ? `<button type="button" class="bpjump" data-a="jump">${I('check')}<b>${th('pass.claim.ready', { count: ready })}</b><span>${th('pass.claim.jump')}</span>${I('arr')}</button>` : ''}${open ? btn('claimBonus', `${art(2)}${th('pass.bonus.claimAmount', { count: open, coins: open * PASS.bonusCr })}`, 'gold bpbonus') : ''}
+        <div class="bptbar"><button type="button" class="bprange" data-a="range" aria-label="${th('pass.level.choose')}">${th('pass.level.range')} <span class="bprl"></span>${I('down')}</button>
+          <button type="button" class="bpskip${max ? ' max' : ''}" data-a="${max ? 'bonus' : 'skip'}">${max ? `${I('check')}${th('pass.level.max')}` : `${art(10)}${th('pass.skip.short')}`}</button>
+          <span class="bpnav"><button type="button" data-a="prev" aria-label="${th('pass.level.prev')}">${I('back')}</button><button type="button" data-a="next" aria-label="${th('pass.level.next')}">${I('arr')}</button></span></div>
         <div class="bprows" aria-hidden="true"></div>
         <div id="bptrack" class="bph">${cols}</div></section>`;
   }
@@ -135,40 +147,40 @@ export function createPassUI(c) {
     const done = (l) => l.filter((x) => x.done).length;
     const rows = list.map((it, i) => {
       const d = P.defOf(it), v = Math.min(it.prog, d.goal), big = d.agg === 'max' || d.goal >= 1000;
-      const val = (x) => (big ? fmt(Math.floor(x)) : String(Math.floor(x * 10) / 10).replace('.', ','));
+      const val = (x) => (big ? zahl(Math.floor(x)) : dez(Math.floor(x * 10) / 10, 0, 1));
       const ic = M_ICON[d.m] ?? 'star';
       return `<article class="bpmis${it.done ? ' complete' : ''}"><div class="bprow"><div class="bpmi">${typeof ic === 'number' ? art(ic) : I(ic)}</div><h3 class="bpgrow">${esc(d.txt)}</h3>
-          <span class="bpgain">+${fmt(d.xp)}${art(8)}<span class="sr"> XP</span></span></div>
-        <div class="bplow"><b>${val(v)} / ${d.goal % 1 ? d.goal.toLocaleString('de-DE') : fmt(d.goal)}</b>${meter(v / d.goal)}${it.done ? `<span class="bpfin">${I('check')}Erledigt</span>` : !week && !m.swapped ? `<button type="button" class="bpswap" data-a="swap:${i}">${I('swap')}Tauschen</button>` : ''}</div></article>`;
+          <span class="bpgain">${plus(d.xp)}${art(8)}<span class="sr"> ${th('pass.xp.unit')}</span></span></div>
+        <div class="bplow"><b>${th('pass.progress.of', { value: () => val(v), goal: () => dez(d.goal, 0, 3) })}</b>${meter(v / d.goal)}${it.done ? `<span class="bpfin">${I('check')}${th('pass.mission.done')}</span>` : !week && !m.swapped ? `<button type="button" class="bpswap" data-a="swap:${i}">${I('swap')}${th('pass.mission.swap')}</button>` : ''}</div></article>`;
     }).join('');
-    return `${smallBanner('Missionen', timer(`Noch ${seasonLeft()}`, 'season2'))}<div class="bppad">
-      <div class="bpchips" role="tablist">${['Täglich', 'Wöchentlich'].map((l, i) => `<button type="button" role="tab" aria-selected="${!!i === week}" class="${!!i === week ? 'active' : ''}" data-a="period:${i}">${l}<small>${i ? done(m.weekly) : done(m.daily)} / ${i ? m.weekly.length : m.daily.length}</small></button>`).join('')}</div>
-      <div class="bprow bpreset"><span>Neue Missionen in</span>${timer(left(week ? c.nextWeek() : P.nextDaily()), week ? 'week' : 'day')}</div>
+    return `${smallBanner(th('pass.tab.missions'), timer(nochSaison(), 'season2'))}<div class="bppad">
+      <div class="bpchips" role="tablist">${[th('pass.mission.daily'), th('pass.mission.weekly')].map((l, i) => `<button type="button" role="tab" aria-selected="${!!i === week}" class="${!!i === week ? 'active' : ''}" data-a="period:${i}">${l}<small>${th('pass.progress.of', { value: i ? done(m.weekly) : done(m.daily), goal: i ? m.weekly.length : m.daily.length })}</small></button>`).join('')}</div>
+      <div class="bprow bpreset"><span>${th('pass.mission.newIn')}</span>${timer(left(week ? c.nextWeek() : P.nextDaily()), week ? 'week' : 'day')}</div>
       <div class="bplist">${rows}</div>
-      <p class="bpctx">${I('info')}${week ? 'Wochenmissionen laufen unabhängig von den Tagesmissionen.' : m.swapped ? 'Du hast deinen heutigen Tausch genutzt.' : 'Du kannst pro Tag eine offene Mission tauschen.'}</p></div>`;
+      <p class="bpctx">${I('info')}${week ? th('pass.mission.weeklyNote') : m.swapped ? th('pass.mission.swapUsed') : th('pass.mission.swapNote')}</p></div>`;
   }
   function boostCard(k) {
     const b = BOOSTS[k], s = st(), on = s.active[k] > 0, has = (s.boosts[k] || 0) > 0;
-    const desc = on ? `Aktiv · noch ${s.active[k]} ${s.active[k] === 1 ? 'Fahrt' : 'Fahrten'}` : b.desc;
+    const desc = on ? t('pass.boost.activeLeft', { count: s.active[k] }) : b.desc;
     return `<article class="bpboost${has ? ' owned' : on ? ' enabled' : ''}"><div class="bprow"><div class="bpsym">${art(BOOST_ART[k] ?? 8)}<small>×${s.boosts[k] || 0}</small></div>
-      <div class="bpgrow"><h3>${esc(b.name)}</h3><p>${esc(desc)}</p>${k === 'chance' ? '<p class="bpnote">Pass-Boost · nicht das Herz von der Strecke</p>' : ''}${b.unfair ? `<span class="bpwarn">${I('info')}${b.runs === 1 ? '1 Fahrt' : `${b.runs} Fahrten`} ohne Bestenliste</span>` : ''}</div>
-      <button type="button" class="${has ? 'fire' : on ? 'running' : 'find'}" data-a="boost:${k}">${has ? 'Aktivieren' : on ? `${I('check')}Aktiv` : `Fundorte ${I('arr')}`}</button></div></article>`;
+      <div class="bpgrow"><h3>${esc(b.name)}</h3><p>${esc(desc)}</p>${k === 'chance' ? `<p class="bpnote">${th('pass.boost.notHeart')}</p>` : ''}${b.unfair ? `<span class="bpwarn">${I('info')}${th('pass.boost.unranked', { count: b.runs })}</span>` : ''}</div>
+      <button type="button" class="${has ? 'fire' : on ? 'running' : 'find'}" data-a="boost:${k}">${has ? th('pass.boost.activate') : on ? `${I('check')}${th('pass.boost.active')}` : `${th('pass.boost.places')} ${I('arr')}`}</button></div></article>`;
   }
   function boostPage() {
     const s = st(), keys = Object.keys(BOOSTS), ready = keys.filter((k) => s.boosts[k] > 0 || s.active[k] > 0);
     const avail = keys.reduce((a, k) => a + (s.boosts[k] || 0), 0), act = keys.filter((k) => s.active[k] > 0).length;
-    return `${smallBanner('Boosts', `<span class="bpt">${I('bolt')}<span>${avail} verfügbar · ${act} aktiv</span></span>`)}<div class="bppad"><div class="bplist">${[...ready, ...keys.filter((k) => !ready.includes(k))].map(boostCard).join('')}</div></div>`;
+    return `${smallBanner(th('pass.tab.boosts'), `<span class="bpt">${I('bolt')}<span>${th('pass.boost.summary', { ready: avail, active: act })}</span></span>`)}<div class="bppad"><div class="bplist">${[...ready, ...keys.filter((k) => !ready.includes(k))].map(boostCard).join('')}</div></div>`;
   }
   function titlePage() {
     const s = st(), eq = save.cosmetics?.title || '', keys = s.titles.filter((k) => TITLES[k]);
     // noch nicht verdiente Titel dieser Saison mit Fundort, statt einer leeren Seite
     const offen = REWARDS.flatMap((x, i) => x.flatMap((r, t) => (r.t === 'multi' ? r.list : [r]).filter((y) => y.t === 'title' && !s.titles.includes(y.k)).map((y) => ({ k: y.k, i: i + 1, t }))));
-    const weg = offen.map((o) => `<button type="button" class="bptitem zu" data-a="go:${o.i}">${I('lock')}<div class="bpgrow"><h3>${esc(TITLES[o.k] || o.k)}</h3><p>Stufe ${o.i} · ${o.t ? 'Premium' : 'Gratis'}${state(o.i, o.t) === 'take' ? ' · jetzt abholbar' : ''}</p></div>${I('arr')}</button>`).join('');
-    const list = [...keys.filter((k) => k === eq), ...keys.filter((k) => k !== eq)].map((k) => `<button type="button" class="bptitem${eq === k ? ' equipped' : ''}" data-a="title:${k}" aria-pressed="${eq === k}">${eq === k ? art(4) : I('badge')}<div class="bpgrow"><h3>${esc(TITLES[k])}</h3><p>${eq === k ? 'Ausgerüstet' : 'Titel auswählen'}</p></div>${I(eq === k ? 'check' : 'arr')}</button>`).join('');
-    return `${smallBanner('Titel', `<span class="bpt">${I('badge')}<span>${keys.length} freigeschaltet</span></span>`)}<div class="bppad">
-      ${keys.length ? `<div class="bplist">${list}</div>` : `<p class="bpctx">${I('info')}Dein Titel steht auf deiner Fahrerkarte. Hol dir den ersten im Pass.</p>`}
-      ${eq ? btn('title:off', 'Titel ablegen', 'gray') : ''}
-      ${weg ? `<h3 class="bphead">In dieser Saison</h3><div class="bplist">${weg}</div>` : ''}</div>`;
+    const weg = offen.map((o) => `<button type="button" class="bptitem zu" data-a="go:${o.i}">${I('lock')}<div class="bpgrow"><h3>${esc(titelText(o.k))}</h3><p>${state(o.i, o.t) === 'take' ? th('pass.tile.placeReady', { n: o.i, track: () => spur(o.t) }) : platz(o.i, o.t)}</p></div>${I('arr')}</button>`).join('');
+    const list = [...keys.filter((k) => k === eq), ...keys.filter((k) => k !== eq)].map((k) => `<button type="button" class="bptitem${eq === k ? ' equipped' : ''}" data-a="title:${k}" aria-pressed="${eq === k}">${eq === k ? art(4) : I('badge')}<div class="bpgrow"><h3>${esc(titelText(k))}</h3><p>${eq === k ? th('pass.titles.equipped') : th('pass.titles.choose')}</p></div>${I(eq === k ? 'check' : 'arr')}</button>`).join('');
+    return `${smallBanner(th('pass.tab.titles'), `<span class="bpt">${I('badge')}<span>${th('pass.titles.unlocked', { count: keys.length })}</span></span>`)}<div class="bppad">
+      ${keys.length ? `<div class="bplist">${list}</div>` : `<p class="bpctx">${I('info')}${th('pass.titles.empty')}</p>`}
+      ${eq ? btn('title:off', th('pass.titles.remove'), 'gray') : ''}
+      ${weg ? `<h3 class="bphead">${th('pass.titles.thisSeason')}</h3><div class="bplist">${weg}</div>` : ''}</div>`;
   }
 
   // ------------------------------------------------------------ Rahmen
@@ -176,7 +188,7 @@ export function createPassUI(c) {
     if (fresh) { focus = null; }
     const intro = fresh && !c.reduced();
     return `<div class="bp${intro ? ' intro' : ''}">
-      <nav class="bptabs" role="tablist">${TABS.map((t, i) => `<button type="button" role="tab" data-a="tab:${i}" class="${tab === i ? 'on' : ''}" aria-selected="${tab === i}">${t}${i === 0 && unclaimed() ? '<i class="bpnew" aria-label="offene Belohnungen"></i>' : ''}</button>`).join('')}</nav>
+      <nav class="bptabs" role="tablist">${TABS.map((name, i) => `<button type="button" role="tab" data-a="tab:${i}" class="${tab === i ? 'on' : ''}" aria-selected="${tab === i}">${name()}${i === 0 && unclaimed() ? `<i class="bpnew" aria-label="${th('pass.claim.open')}"></i>` : ''}</button>`).join('')}</nav>
       <div class="bppane"><section class="bparea a${tab}${still ? ' still' : ''}">${[rewardsPage, missionsPage, boostPage, titlePage][tab]()}</section></div>
       <div class="bpov" hidden><section class="bpsheet" role="dialog" aria-modal="true" aria-labelledby="bpsh"></section></div>
       <div class="bptoast" role="status" hidden></div></div>`;
@@ -200,7 +212,7 @@ export function createPassUI(c) {
   function paintHeader() {
     const slot = c.headerSlot();
     if (!slot) return;
-    slot.innerHTML = `<button type="button" class="bpprem${prem() ? ' on' : ''}" data-a="premium">${I('star')}<span>${prem() ? 'Premium' : 'Premium holen'}</span></button>`;
+    slot.innerHTML = `<button type="button" class="bpprem${prem() ? ' on' : ''}" data-a="premium">${I('star')}<span>${prem() ? th('pass.track.premium') : th('pass.premium.get')}</span></button>`;
     slot.firstElementChild.addEventListener('click', () => { sound.play('tap', { gain: 0.35 }); act('premium'); });
   }
   function bind(el) {
@@ -233,7 +245,7 @@ export function createPassUI(c) {
     if (!root || !root.isConnected) { clearInterval(tickT); return; }
     root.querySelectorAll('[data-cd]').forEach((e) => {
       const k = e.dataset.cd, s = e.querySelector('span');
-      s.textContent = k === 'season' ? seasonLeft() : k === 'season2' ? `Noch ${seasonLeft()}` : left(k === 'week' ? c.nextWeek() : P.nextDaily());
+      s.textContent = k === 'season' ? seasonLeft() : k === 'season2' ? nochSaison() : left(k === 'week' ? c.nextWeek() : P.nextDaily());
     });
   }
   function leave() { clearInterval(tickT); clearTimeout(toastT); if (c.menubar) c.menubar.inert = false; root = null; }
@@ -253,7 +265,7 @@ export function createPassUI(c) {
     const ov = $('.bpov'), sh = $('.bpsheet');
     if (ov.hidden) lastFocus = document.activeElement;
     ov.hidden = false; $('.bppane').inert = true; $('.bptabs').inert = true; if (c.menubar) c.menubar.inert = true;
-    sh.innerHTML = `<div class="bpsh"><h2 id="bpsh">${title}</h2><button type="button" class="bpclose" data-a="close" aria-label="Zurück">${I('x')}</button></div>${html}`;
+    sh.innerHTML = `<div class="bpsh"><h2 id="bpsh">${title}</h2><button type="button" class="bpclose" data-a="close" aria-label="${th('common.back')}">${I('x')}</button></div>${html}`;
     sh.scrollTop = 0;
     sh.querySelectorAll('canvas[data-plate]').forEach((cv) => c.drawPlate(cv, { ...c.plateDemo, frame: cv.dataset.plate }));
     sh.querySelector('.bpclose').focus({ preventScroll: true });
@@ -274,43 +286,43 @@ export function createPassUI(c) {
     const big = r.t === 'multi' ? r.list[0] : r;
     const vizBig = big.t === 'car' ? `<img alt="" src="${c.carImg(big.k)}" decoding="async">` : big.t === 'cr' || big.t === 'title' || big.t === 'boost' ? q.viz : `<span class="bpold">${c.rewardArt(big, c.artOpts)}</span>`;
     const soon = isSoon(r) || (r.t === 'multi' && r.list.some(isSoon));
-    const status = s === 'ok' ? `<p class="bpok">${I('check')}Bereits abgeholt</p>`
-      : s === 'take' ? btn(`collect:${i}:${t}`, 'Abholen')
-        : t && !prem() ? `<p class="bplk">${I('lock')}Premium${i > lv ? ` · ab Stufe ${i}` : ''}</p>${btn('premium', `${I('star')}Premium ansehen`, 'gold')}`
-          : `<p class="bplk">${I('lock')}Ab Stufe ${i}</p>${lv < PASS.tiers ? btn('skip', `${art(10)}Stufen überspringen`) : ''}`;
-    sheet(`Stufe ${i} · ${t ? 'Premium' : 'Gratis'}`, `<div class="bpfocus"><div class="bpviz big">${vizBig}</div><strong>${esc(q.name)}</strong>
-      <p class="bpdesc">${esc(c.rewardInfo(r))}${soon ? ' Kommt mit einem Update.' : ''}</p>${i > lv ? `<p class="bpdesc">Erreiche Stufe ${i} zum Freischalten.</p>` : ''}
-      ${hk ? btn('horn', 'Nochmal anhören', 'gray') : ''}${status}</div>`);
+    const status = s === 'ok' ? `<p class="bpok">${I('check')}${th('pass.claim.already')}</p>`
+      : s === 'take' ? btn(`collect:${i}:${t}`, th('pass.claim.action'))
+        : t && !prem() ? `<p class="bplk">${I('lock')}${i > lv ? th('pass.lock.premiumFrom', { n: i }) : th('pass.track.premium')}</p>${btn('premium', `${I('star')}${th('pass.premium.view')}`, 'gold')}`
+          : `<p class="bplk">${I('lock')}${th('pass.lock.from', { n: i })}</p>${lv < PASS.tiers ? btn('skip', `${art(10)}${th('pass.skip.action')}`) : ''}`;
+    sheet(platz(i, t), `<div class="bpfocus"><div class="bpviz big">${vizBig}</div><strong>${esc(q.name)}</strong>
+      <p class="bpdesc">${soon ? th('pass.info.comingSoon', { info: () => c.rewardInfo(r) }) : esc(c.rewardInfo(r))}</p>${i > lv ? `<p class="bpdesc">${th('pass.level.reach', { n: i })}</p>` : ''}
+      ${hk ? btn('horn', th('pass.horn.again'), 'gray') : ''}${status}</div>`);
   }
   function premiumSheet() {
     const price = c.premiumPrice();
-    const buy = price ? btn('buyPremium', `${I('star')}Premium für ${fmt(price)} ${art(10)}`, 'gold') : '';
-    sheet(prem() ? 'Premium aktiv' : 'Premium-Pass', `<div class="bpgrand" style="--art:url('${seasonArt()}')"><h2 class="bptitle">${esc(String(PASS.name || 'Midnight Run'))}</h2></div>
-      <p class="bpdesc">${prem() ? 'Die Premium-Reihe ist für diese Saison freigeschaltet.' : 'Erhalte Zugriff auf die Premium-Belohnungen dieser Saison. Das Freischalten überspringt keine Stufen.'}</p>
-      ${prem() ? btn('close', 'Zurück', 'gray') : `${buy}${c.IOS_APP ? '' : btn('code', 'Geschenkcode', 'gray')}${!buy && c.IOS_APP ? '<p class="bpdesc">Premium ist gerade nicht verfügbar.</p>' : ''}`}`);
+    const buy = price ? btn('buyPremium', `${I('star')}${th('pass.premium.buy', { price })} ${art(10)}`, 'gold') : '';
+    sheet(prem() ? th('pass.premium.active') : th('pass.premium.title'), `<div class="bpgrand" style="--art:url('${seasonArt()}')"><h2 class="bptitle">${esc(String(PASS.name || 'Midnight Run'))}</h2></div>
+      <p class="bpdesc">${prem() ? th('pass.premium.activeNote') : th('pass.premium.note')}</p>
+      ${prem() ? btn('close', th('common.back'), 'gray') : `${buy}${c.IOS_APP ? '' : btn('code', th('pass.premium.giftCode'), 'gray')}${!buy && c.IOS_APP ? `<p class="bpdesc">${th('pass.premium.unavailable')}</p>` : ''}`}`);
   }
   function bonusSheet() {
     const open = P.bonusOpen(save), bp = bonusProgress();
-    sheet('Bonus-Kiste', `<div class="bpfocus"><div class="bpviz big">${art(2)}</div><strong class="gold">+${fmt(PASS.bonusCr)} Münzen</strong></div>
-      <p class="bpdesc">${isMax() ? `Du hast Stufe ${PASS.tiers} erreicht. Für je ${fmt(PASS.bonusEvery)} weitere XP bekommst du eine Bonus-Kiste.` : `Ab Stufe ${PASS.tiers} gibt es für je ${fmt(PASS.bonusEvery)} weitere XP eine Bonus-Kiste.`}</p>
-      ${meter(bp / PASS.bonusEvery)}<div class="bprow"><b>${fmt(bp)} / ${fmt(PASS.bonusEvery)} XP</b><span>${fmt(PASS.bonusEvery - bp)} XP fehlen</span></div>
-      ${open ? btn('claimBonus', `Bonus-Kiste${open > 1 ? `n ×${open}` : ''} abholen`, 'gold') : btn('tab:1', 'Zu den Missionen')}`);
+    sheet(th('pass.bonus.title'), `<div class="bpfocus"><div class="bpviz big">${art(2)}</div><strong class="gold">${esc(muenzenPlus(PASS.bonusCr))}</strong></div>
+      <p class="bpdesc">${isMax() ? th('pass.bonus.infoMax', { n: PASS.tiers, xp: PASS.bonusEvery }) : th('pass.bonus.info', { n: PASS.tiers, xp: PASS.bonusEvery })}</p>
+      ${meter(bp / PASS.bonusEvery)}<div class="bprow"><b>${th('pass.xp.progress', { xp: Math.round(bp), goal: PASS.bonusEvery })}</b><span>${th('pass.xp.missing', { xp: Math.round(PASS.bonusEvery - bp) })}</span></div>
+      ${open ? btn('claimBonus', th('pass.bonus.claim', { count: open }), 'gold') : btn('tab:1', th('pass.bonus.toMissions'))}`);
   }
   function boostSheet(k) {
     const b = BOOSTS[k], s = st(), has = s.boosts[k] > 0, on = s.active[k] > 0;
-    const links = REWARDS.map((pair, j) => pair.map((r, t) => ((r.t === 'boost' && r.k === k) || (r.t === 'multi' && r.list.some((x) => x.t === 'boost' && x.k === k)) ? `<button type="button" data-a="go:${j + 1}">${art(BOOST_ART[k] ?? 8)}<span>Stufe ${j + 1} · ${t ? 'Premium' : 'Gratis'}</span><em>${claimed(j + 1, t) ? 'abgeholt' : state(j + 1, t) === 'take' ? 'abholbar' : ''}</em>${I('arr')}</button>` : '')).join('')).join('');
+    const links = REWARDS.map((pair, j) => pair.map((r, t) => ((r.t === 'boost' && r.k === k) || (r.t === 'multi' && r.list.some((x) => x.t === 'boost' && x.k === k)) ? `<button type="button" data-a="go:${j + 1}">${art(BOOST_ART[k] ?? 8)}<span>${platz(j + 1, t)}</span><em>${claimed(j + 1, t) ? th('pass.state.claimed') : state(j + 1, t) === 'take' ? th('pass.state.ready') : ''}</em>${I('arr')}</button>` : '')).join('')).join('');
     sheet(esc(b.name), `<div class="bpfocus"><div class="bpviz big">${art(BOOST_ART[k] ?? 8)}</div><strong>${esc(b.desc)}</strong></div>
-      ${b.unfair ? `<p class="bpdesc warn">${I('info')}Mit diesem Boost zählt ${b.runs === 1 ? 'die nächste Fahrt' : `jede der nächsten ${b.runs} Fahrten`} nicht für die Bestenliste.</p>` : ''}
-      ${k === 'chance' ? '<p class="bpdesc">Die Zweite Chance ist ein Pass-Boost. Das Herz, das du auf der Strecke einsammelst, ist davon unabhängig.</p>' : ''}
-      ${has ? btn(`activate:${k}`, b.unfair ? 'Trotzdem aktivieren' : 'Aktivieren', 'gold') : on ? `<p class="bpok">${I('check')}Aktiv · noch ${s.active[k]} ${s.active[k] === 1 ? 'Fahrt' : 'Fahrten'}</p>` : ''}
-      <h3 class="bphead">Fundorte</h3><div class="bplinks">${links || '<p class="bpdesc">In dieser Saison nicht im Pass.</p>'}</div>`);
+      ${b.unfair ? `<p class="bpdesc warn">${I('info')}${th('pass.boost.unrankedNote', { count: b.runs })}</p>` : ''}
+      ${k === 'chance' ? `<p class="bpdesc">${th('pass.boost.secondNote')}</p>` : ''}
+      ${has ? btn(`activate:${k}`, b.unfair ? th('pass.boost.activateAnyway') : th('pass.boost.activate'), 'gold') : on ? `<p class="bpok">${I('check')}${th('pass.boost.activeLeft', { count: s.active[k] })}</p>` : ''}
+      <h3 class="bphead">${th('pass.boost.places')}</h3><div class="bplinks">${links || `<p class="bpdesc">${th('pass.boost.notInSeason')}</p>`}</div>`);
   }
 
   // ------------------------------------------------------------ Aktionen
-  async function collect(i, t, b) {
-    if (busy || state(i, t) !== 'take') return;
+  async function collect(i, p, b) {
+    if (busy || state(i, p) !== 'take') return;
     busy = true;
-    const r = c.claim(i, t ? 'p' : 'f');
+    const r = c.claim(i, p ? 'p' : 'f');
     if (!r) { busy = false; return; }
     const rar = c.rarOf(r, i), box = (b || $('.bpsheet')).getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + Math.min(box.height / 2, 120);
     sound.play('coins', { gain: 0.6 });
@@ -322,22 +334,22 @@ export function createPassUI(c) {
       await new Promise((ok) => setTimeout(ok, c.reduced() ? 150 : 450));
       sound.play('win', { gain: 0.7 });
       const vi = carK && c.vehicleInfo(carK);
-      const res = await c.reveal({ img: carK && c.carImg(carK), brand: vi ? esc(vi.brandName) : '', name: esc(vi ? vi.model : c.labelOfR(r)), sub: carK ? `Stufe ${i} · jetzt in deiner Garage` : `Stufe ${i}`,
+      const res = await c.reveal({ img: carK && c.carImg(carK), brand: vi ? esc(vi.brandName) : '', name: esc(vi ? vi.model : c.labelOfR(r)), sub: carK ? th('pass.reveal.inGarage', { n: i }) : stufe(i),
         rarity: c.RN[rar], color: c.RC[rar], icon: c.svg(c.iconOfR(r), 64), garage: !!carK });
       busy = false;
       if (res === 'garage') { c.showGarage(carK); return; }
     }
     busy = false;
     rerender();
-    toast(`Abgeholt · ${item(r).name}`);
+    toast(t('pass.toast.claimed', { reward: () => item(r).name }));
   }
   function act(key, b) {
-    const [a, k, l] = key.split(':'), i = Number(k), t = Number(l);
+    const [a, k, l] = key.split(':'), i = Number(k), p = Number(l);
     switch (a) {
       case 'close': return closeSheet();
       case 'tab': { const pane = $('.bppane'); if (pane) tabScroll[tab] = pane.scrollTop; closeSheet(); if (tab === i) return; tab = i; sound.play('tap', { gain: 0.3 }); still = false; c.rerender(); return; }
       case 'period': week = !!i; return rerender();
-      case 'range': return sheet('Stufe auswählen', `<div class="bpgrid">${REWARDS.map((_, n) => `<button type="button" data-a="go:${n + 1}" class="${n + 1 === lvOf().lvl ? 'active' : n < lvOf().lvl ? 'earned' : 'locked'}">${n + 1}</button>`).join('')}</div>`);
+      case 'range': return sheet(th('pass.level.choose'), `<div class="bpgrid">${REWARDS.map((_, n) => `<button type="button" data-a="go:${n + 1}" class="${n + 1 === lvOf().lvl ? 'active' : n < lvOf().lvl ? 'earned' : 'locked'}">${n + 1}</button>`).join('')}</div>`);
       case 'go': closeSheet(); focus = Math.max(1, Math.min(PASS.tiers - 2, i - 1)); if (tab !== 0) { tab = 0; tabScroll[0] = 0; still = false; c.rerender(); } else move(focus, false); return;
       case 'pick': return move(i - 1);
       case 'jump': {                      // erst die abholbaren im Bild, bei jedem weiteren Tippen die nächste, am Ende von vorn
@@ -352,8 +364,8 @@ export function createPassUI(c) {
       }
       case 'next': case 'prev': return move((focus || 1) + (a === 'next' ? 3 : -3));
       case 'prize': return detail(PASS.tiers, 1);
-      case 'detail': sound.play('tap', { gain: 0.3 }); return detail(i, t);
-      case 'collect': return collect(i, t, b);
+      case 'detail': sound.play('tap', { gain: 0.3 }); return detail(i, p);
+      case 'collect': return collect(i, p, b);
       case 'horn': { const hk = hornOf(reward(...curDetail)); if (hk) sound.play(c.hornSound(hk), { gain: 0.9 }); return; }
       case 'bonus': return bonusSheet();
       case 'claimBonus': {
@@ -363,8 +375,8 @@ export function createPassUI(c) {
         busy = false;
         if (!got) return;
         const bx = (b || root).getBoundingClientRect();
-        sound.play('coins'); c.burst(bx.left + bx.width / 2, bx.top + bx.height / 2, c.RC.leg, 18); c.flyUp(bx.left + bx.width / 2, bx.top, `+${fmt(got)} Münzen`, c.RC.leg);
-        closeSheet(); rerender(); toast(`Bonus-Kiste · +${fmt(got)} Münzen`);
+        sound.play('coins'); c.burst(bx.left + bx.width / 2, bx.top + bx.height / 2, c.RC.leg, 18); c.flyUp(bx.left + bx.width / 2, bx.top, muenzenPlus(got), c.RC.leg);
+        closeSheet(); rerender(); toast(t('pass.toast.bonusClaimed', { count: got }));
         return;
       }
       case 'skip': closeSheet(); if (isMax()) return bonusSheet(); return c.openShopTab('pass');
@@ -373,18 +385,18 @@ export function createPassUI(c) {
       case 'code': closeSheet(); return c.redeemDialog();
       case 'swap': {
         const m = P.missionsOf(save), d = P.defOf(m.daily[i]);
-        return sheet('Mission tauschen', `<p class="bpdesc">„${esc(d.txt)}“ gegen eine neue Tagesmission tauschen? Der bisherige Fortschritt dieser Mission verfällt. Ein Tausch pro Tag.</p>${btn(`replace:${i}`, 'Mission tauschen')}${btn('close', 'Abbrechen', 'gray')}`);
+        return sheet(th('pass.mission.swapTitle'), `<p class="bpdesc">${th('pass.mission.swapAsk', { mission: () => d.txt })}</p>${btn(`replace:${i}`, th('pass.mission.swapTitle'))}${btn('close', th('common.cancel'), 'gray')}`);
       }
-      case 'replace': if (c.swapDaily(i)) { closeSheet(); rerender(); toast('Neue Tagesmission'); } else closeSheet(); return;
+      case 'replace': if (c.swapDaily(i)) { closeSheet(); rerender(); toast(t('pass.toast.newMission')); } else closeSheet(); return;
       case 'boost': return boostSheet(k);
-      case 'activate': if (busy) return; busy = true; { const okA = c.activateBoost(k); busy = false; if (okA) { sound.play('nitro', { gain: 0.35 }); closeSheet(); rerender(); toast(`${BOOSTS[k].name} aktiviert`); } } return;
-      case 'title': { c.setTitle(k === 'off' ? null : k); rerender(); toast(k === 'off' ? 'Titel abgelegt' : `${TITLES[k]} ausgerüstet`); return; }
+      case 'activate': if (busy) return; busy = true; { const okA = c.activateBoost(k); busy = false; if (okA) { sound.play('nitro', { gain: 0.35 }); closeSheet(); rerender(); toast(t('pass.toast.boostOn', { boost: () => BOOSTS[k].name })); } } return;
+      case 'title': { c.setTitle(k === 'off' ? null : k); rerender(); toast(k === 'off' ? t('pass.toast.titleOff') : t('pass.toast.titleOn', { title: () => titelText(k) })); return; }
       default: return undefined;
     }
   }
 
   return {
-    title: 'Battle Pass',
+    get title() { return t('pass.name'); },
     body, bind,
     /** beim Öffnen über die Navigation: zur aktuellen Stufe bzw. offenen Belohnung springen */
     openFresh() { fresh = true; tab = 0; week = false; tabScroll.fill(0); },

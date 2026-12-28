@@ -1,0 +1,107 @@
+1|Bitte zuerst den Link im Bestätigungs-Mail antippen.
+2|Für diese E-Mail-Adresse gibt es schon ein Konto. Melde dich an.
+4|Zu viele Versuche. Bitte in ein paar Minuten nochmals.
+8|Das hat nicht geklappt. Bitte später nochmals versuchen.
+10|Der Link ist abgelaufen. Bitte «Passwort vergessen» nochmals anfordern.
+15|Wenn diese Adresse noch nicht bestätigt ist, ist ein neues Mail unterwegs. Schau auch im Spam-Ordner nach.
+16|Das letzte Mail ist gerade erst raus. Bitte warte noch kurz.
+222|Rangliste
+231|Kein Video – nochmals
+420|Du gewinnst den Match!
+432|{name} hat den Match verlassen – keine Wertung.
+433|{name} fährt mit einer anderen Spielversion. Ladet beide das Spiel neu, dann klappt der Match.
+682|+{percent}% auf deine Münzen
+683|Serienbonus +{percent}%
+726|Nummernschild
+735|DEIN NUMMERNSCHILD
+736|Das erste ist gratis. Spätere Änderungen kosten Münzen.
+737|Deine bisherigen Nummernschilder – welches wird dein persönliches?
+740|Jedes Nummernschild gibt es nur einmal.
+752|Dein Nummernschild
+781|Bitte nur einzelne Leerschläge.
+782|Erlaubt sind Buchstaben, Zahlen, Leerschläge, _ . und -.
+790|Für diese Änderung des Nummernschilds benötigst du {count, plural, one {# Münze} other {# Münzen}}.
+879|Nummernschild
+887|Nummernschild «{name}»
+910|Pneuqualm Weiss-Silber
+911|Pneuqualm Lila
+912|Pneuqualm Rot
+920|Pannenstreifen-König
+947|{count, plural, one {# Fahrt} other {# Fahrten}} ohne Rangliste
+948|{count, plural, one {Mit diesem Boost zählt die nächste Fahrt nicht für die Rangliste.} other {Mit diesem Boost zählt jede der nächsten # Fahrten nicht für die Rangliste.}}
+964|Nochmals anhören
+1031|{info}. Geboostete Fahrten zählen nicht für die Rangliste. Aktivieren im Pass-Reiter «{tab}».
+1035|Hintergrund deiner Fahrerkarte und deines Eintrags in der Rangliste.
+1036|Rahmen um dein Profilbild – im Profil und in der Rangliste.
+1037|Rahmen für dein Nummernschild, für alle deine Autos. Auswahl im Profil unter «Nummernschild-Rahmen».
+1039|Farbiger Pneuqualm bei Doppel- und Slalom-Manövern und bei Kontrollverlust. Tuning → Optik → Extras → Qualm.
+1045|Vorschau Nummernschild
+1059|{codes} · Nummernschilder von {country}
+1060|{codes} · keine Nummernschilder für Autos
+1095|Nummernschild
+1166|In diesem Land / Bundesstaat gibt es kein vorderes Nummernschild.
+1167|Kein vorderes Nummernschild
+1168|Kein Nummernschild
+1169|Ist dein Nummernschild
+1171|Offline: Ob das Nummernschild frei ist, wird beim Speichern geprüft.
+1172|Dieses Nummernschild hat schon jemand.
+1173|Dieses Nummernschild ist frei.
+1174|Das Nummernschild lässt sich gerade nicht laden. Prüfe deine Verbindung.
+1217|520 × 110. Zweites Zeichen = Kraj-Buchstabe, dann Ziffer oder Buchstabe, Leerschlag, vier Ziffern.
+1229|520 × 110 (Infobox; im Text 520.5 × 112.9). Zwischen Ortscode und Ziffern das Serbische Kreuz im Schild, darunter der Ortscode in Kyrillisch. Seit 2017 keine Ć Č Š Ž Đ W Y in der Serie.
+1273|Nochmals
+1286|{n} / {goal} km auf dem Pannenstreifen fahren
+1287|{goal} km auf dem Pannenstreifen fahren
+1318|Spass-Rivale, überraschend schnell, nimmt gern den Pannenstreifen.
+1453|Geist: deine Bestzeit
+1508|Sirene! Rettungsgasse bilden
+1520|Geboostete Runde – zählt nicht für die Rangliste
+1521|1v1-Runde – zählt nicht für die Rangliste
+1522|Diese Runde zählt nicht für die Rangliste.
+1523|Für die Rangliste zählt nur die Fahrt bis hierher.
+1601|{percent}% mehr Münzen je Diamant
+1654|Stufe {from} auf {to} · je Stufe {percent}% günstiger
+1663|Dein Fortschritt innerhalb der Stufe bleibt erhalten. Fahrerlevel und Rangliste ändern sich nicht.
+1684|{percent}% günstiger
+1743|Pannenstreifen
+1785|Zu lange auf dem Pannenstreifen
+1796|Nochmals fahren
+1799|deine Bestzeit ist im Ziel
+1960|Hier geht kein Sticker: Scheiben, Leuchten, Pneus und Nummernschild sind geschützt.
+1982|MOTORENÖL FÜR DIE AUTOBAHN
+1983|GRIP FÜR JEDE STRECKE
+2004|Crash – kein Problem, im Tutorial geht’s einfach nochmals los.
+2005|Knapp daneben – gleich nochmals!
+2023|Pannenstreifen
+2024|Kurz auf den Pannenstreifen und zurück
+2025|Rechts ist der Pannenstreifen – fahr kurz drauf und wieder runter. Länger als 3 Sekunden holt dir die Polizei. Leitplanke berühren = Crash.
+2029|Jedes Manöver bringt Punkte. Schaffst du mehrere innert 4 Sekunden, steigt der Multiplikator bis ×5 (dann gibt’s den «{combo}»). Jeder gefahrene Meter zählt auch.
+2034|Bleib in der Spur daneben, aber zieh nah an die Linie zu ihm heran.
+2048|Wechsle in einem Zug über zwei Spuren – von ganz links nach ganz rechts oder umgekehrt.
+2054|Kurze, schnelle Züge hin und her – alles innert {sec} Sekunden.
+2062|Dicht hinter den Lastwagen, dann raus
+2063|Fahr dicht hinter den Lastwagen (unter {gap}) und schwenk dann aus.
+2064|Ganz nah heran, dann zur Seite raus – bevor du auffährst.
+2072|Links an beiden Lastwagen vorbei
+2073|Zwei Lastwagen überholen sich und blockieren zwei Spuren. Zieh an beiden vorbei.
+2078|Gleich zieht jemand ohne Rücksicht in deine Spur. Weich aus und fahr an ihm vorbei.
+2096|Zu langsam – das Auto dreht sich weg, im echten Spiel wäre die Runde vorbei. Nochmals!
+2100|Auf dem Pannenstreifen stehen manchmal Pannenautos – nicht reinfahren! Der Blitzer bringt dagegen Punkte: je schneller, desto mehr (ab {speed}).
+2109|3× zu knapp überholt oder zu lange auf dem Pannenstreifen? Dann kommt die Polizei. Halte durch, bis sie aufgibt (sonst 30 Sekunden, hier nur 12), oder lass sie in den Verkehr krachen. Während der Jagd zählen Punkte doppelt.
+2136|Dein Showroom ist dein öffentliches Fahrerprofil: Such dir hier aus deinen Autos eins aus. Andere sehen es mit Lack, Tuning und Nummernschild, dazu deine Fahrerdaten, und können es liken. Was öffentlich ist, legst du in den Einstellungen unter «Konto» fest.
+2137|Nummernschild
+2138|In deinem Profil (oben links) richtest du dein eigenes Nummernschild ein.
+2143|Rangliste & Freunde
+2164|Rangliste
+2205|Nummernschild ändern?
+2207|Bisheriges Nummernschild
+2208|Neues Nummernschild
+2213|Für diese Änderung des Nummernschilds benötigst du {cost}.<br>Dein Guthaben beträgt {balance}.<br>Dir fehlen noch {missing}.
+2215|Dieses Nummernschild hat schon jemand.
+2216|Dieses Nummernschild hat schon jemand. Bitte ein anderes wählen.
+2237|Anstössiges Nummernschild oder Fahrzeug
+2252|Blockierte Spieler siehst du nicht in Ranglisten und Showroom, und ihre 1v1-Einladungen werden nicht angezeigt.
+2286|Gib deine E-Mail-Adresse ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.
+2302|Bitte eine gültige E-Mail-Adresse eingeben.
+2307|Fast geschafft: Wir haben dir ein Mail an <b>{email}</b> geschickt. Tippe auf den Link darin und melde dich dann hier an.
+2311|Gelöscht werden deine Anmeldung, der Spielstand in der Cloud und dein Online-Profil (Rangliste, Freunde, Showroom). Das lässt sich <b>nicht rückgängig</b> machen.<br><br>Der Spielstand auf diesem Gerät bleibt als Gast erhalten.

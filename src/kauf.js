@@ -1,9 +1,10 @@
 // HIGHWAY OVERDOSE – Kaufen mit Münzen: ein Weg für alle Artikel.
 // Vorschau, Bestätigung, Abbuchung und Buchung (Beleg) lesen denselben Preis aus preise.js. Weicht der Preis zwischen
 // Anzeige und Bestätigung ab, wird NICHT gebucht: Der Dialog zeigt den neuen Betrag und fragt noch einmal.
-import { preisVon, KATALOG_VERSION } from './preise.js?v=20261226051401';
-import { spend, serverKatalog } from './coins.js?v=20261226051401';
-import { writeSave } from './save.js?v=20261226051401';
+import { preisVon, KATALOG_VERSION } from './preise.js?v=20261228050039';
+import { spend, serverKatalog } from './coins.js?v=20261228050039';
+import { writeSave } from './save.js?v=20261228050039';
+import { th, roh } from './i18n.js?v=20261228050039';
 
 const liste = (ids) => (Array.isArray(ids) ? ids : [ids]);
 
@@ -42,20 +43,23 @@ export function zahle(save, ids, gezeigt) {
   return { ok: true, preis, ops };
 }
 
+const html = (v) => (typeof v === 'function' ? v() : v);
+const FEHLER = { geld: 'buy.error.coins', besitz: 'buy.error.owned', speichern: 'buy.error.save' };
 /**
  * Bestätigung: Preis, Guthaben, Guthaben danach. h = { save, modal, closeModal, crTxt }.
  * o = { titel, name (HTML), ids, vor (HTML vor der Rechnung), knopf, buche(preis) → { ok, err }, fertig() }
+ * titel und knopf: HTML (th) oder Funktion, die es liefert
  * buche() gibt das Ergebnis von zahle() weiter und trägt die Ware ein.
  */
 export function kaufDialog(h, o, hinweis = '') {
   const preis = summe(o.ids), have = h.save.coins;
   if (!preis) return;
   const reicht = have >= preis;
-  h.modal(`<div class="buyconf"><h3>${o.titel}</h3><p class="bname">${o.name}</p>${o.vor || ''}
+  h.modal(`<div class="buyconf"><h3>${html(o.titel)}</h3><p class="bname">${o.name}</p>${o.vor || ''}
       ${hinweis ? `<p class="tuinfo bneu" role="alert">${hinweis}</p>` : ''}
-      <dl><dt>Preis</dt><dd data-preis="${preis}">${h.crTxt(preis)}</dd><dt>Guthaben</dt><dd>${h.crTxt(have)}</dd>${reicht
-    ? `<dt>Danach</dt><dd>${h.crTxt(have - preis)}</dd>` : `<dt>Dir fehlen</dt><dd>${h.crTxt(preis - have)}</dd>`}</dl>
-      <button class="carbtn buy wide" data-buy ${reicht ? '' : 'disabled'}>${o.knopf || 'Kaufen'} · ${h.crTxt(preis)}</button><button class="carbtn wide" data-close>Abbrechen</button></div>`, (m) => {
+      <dl><dt>${th('buy.label.price')}</dt><dd data-preis="${preis}">${h.crTxt(preis)}</dd><dt>${th('buy.label.balance')}</dt><dd>${h.crTxt(have)}</dd>${reicht
+    ? `<dt>${th('buy.label.after')}</dt><dd>${h.crTxt(have - preis)}</dd>` : `<dt>${th('buy.label.missing')}</dt><dd>${h.crTxt(preis - have)}</dd>`}</dl>
+      <button class="carbtn buy wide" data-buy ${reicht ? '' : 'disabled'}>${th('buy.action.withPrice', { action: () => roh(html(o.knopf) || th('buy.action.buy')), price: () => roh(h.crTxt(preis)) })}</button><button class="carbtn wide" data-close>${th('common.cancel')}</button></div>`, (m) => {
     let fertig = false;                                             // mehrfaches Tippen bucht nicht doppelt
     m.querySelector('[data-buy]').addEventListener('click', () => {
       if (fertig) return;
@@ -63,11 +67,11 @@ export function kaufDialog(h, o, hinweis = '') {
       const r = o.buche(preis) || { ok: false };
       h.closeModal();
       if (r.ok) { o.fertig(); return; }
-      if (r.err === 'preis') kaufDialog(h, o, 'Der Preis hat sich geändert. Es wurde nichts abgebucht. Bitte prüfe den neuen Betrag.');
-      else if (r.err === 'version') h.modal(`<div class="buyconf"><h3>Neue Preise</h3><p class="tuinfo">Es gibt eine neue Version des Spiels mit geänderten Preisen. Es wurde nichts abgebucht. Bitte lade das Spiel neu.</p>
-        <button class="carbtn go wide" data-neu>Neu laden</button><button class="carbtn wide" data-close>Später</button></div>`, (x) => x.querySelector('[data-neu]').addEventListener('click', () => location.reload()));
-      else h.modal(`<div class="buyconf"><h3>Nicht gekauft</h3><p class="tuinfo">${{ geld: 'Deine Münzen reichen nicht mehr.', besitz: 'Das gehört dir schon.', speichern: 'Dein Spielstand lässt sich gerade nicht speichern.' }[r.err] || 'Der Kauf ist gerade nicht möglich.'} Es wurde nichts abgebucht.</p>
-        <button class="carbtn wide" data-close>OK</button></div>`);
+      if (r.err === 'preis') kaufDialog(h, o, th('buy.error.priceChanged'));
+      else if (r.err === 'version') h.modal(`<div class="buyconf"><h3>${th('buy.version.title')}</h3><p class="tuinfo">${th('buy.version.text')}</p>
+        <button class="carbtn go wide" data-neu>${th('buy.version.reload')}</button><button class="carbtn wide" data-close>${th('common.later')}</button></div>`, (x) => x.querySelector('[data-neu]').addEventListener('click', () => location.reload()));
+      else h.modal(`<div class="buyconf"><h3>${th('buy.error.title')}</h3><p class="tuinfo">${th(FEHLER[r.err] || 'buy.error.unavailable')}</p>
+        <button class="carbtn wide" data-close>${th('common.ok')}</button></div>`);
     });
   });
 }

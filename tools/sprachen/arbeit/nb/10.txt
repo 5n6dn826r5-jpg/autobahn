@@ -1,0 +1,260 @@
+2348|Premium får du for tiden med gavekode.
+2349|{place}. plass: {name}, {value}
+2350|Merker i profilen
+2351|Ingen merker ennå. Du låser opp prestasjoner når du kjører.
+2352|Titler får du i Battle Pass, for beseirede rivaler, fra mestringsnivå 5 og på prestasjonsnivå V.
+2353|Uten tittel
+2354|Valgt kjøretøy
+2355|Mestring nivå {level}
+2356|Distanse
+2357|Rekke
+2358|Etter tidligere regler
+2359|Poengsystemet er endret. Du beholder disse rekordene, og nye turer telles for seg.
+2360|til {date}
+2361|fra {date}
+2362|Tidsløp {track}
+2363|Bilskilt
+2364|Neste endring av bilskilt: <b>{price}</b>. Å prøve seg frem, bruke tilfeldig skilt eller bytte skiltformat er gratis.
+2365|Hvert bilskilt finnes bare én gang: De som er i bruk, er sperret.
+2366|Garasje
+2367|Kommer snart
+2368|Filtrer kjøretøy
+2369|{tab}, {count, plural, one {# kjøretøy} other {# kjøretøy}}
+2370|Forrige bil
+2371|Neste bil
+2372|Tun denne bilen
+2373|Merk som drømmebil
+2374|Drømmebil
+2375|{km} km igjen
+2376|mangler {price}
+2377|Merk som favoritt
+2378|Fjern favoritt
+2379|Visning
+2380|Tilbake til oversikten
+2381|Kjøpt og valgt.
+2382|Vis biler du eier
+2383|{done} / {goal} km
+2384|{done} / {goal} {unit}
+2385|Mestring · Nivå {level}
+2386|Høyeste nivå
+2387|Neste belønning: <em>{reward}</em>
+2388|{n} s til 100
+2389|Spesialoppgave: {task}
+2390|{progress} · Oppgave fullført
+2391|{progress} · Oppgave fullført og lagret
+2392|{progress} · deretter gratis
+2393|Bare i Battle Pass · Nivå {level} (Premium)
+2394|Bare i Battle Pass · Nivå {level} (Gratis)
+2395|Kan ikke kjøpes i butikken. Lås den opp i passet.
+2396|Fra {km} km · {price}
+2397|Med en gang · {price}
+2398|Kjørt: {done} / {goal} km · {left} km igjen
+2399|Kjørt: {done} / {goal} km · distansen er nådd
+2400|Du mangler {price}
+2401|Kjør
+2402|Kjøp · {price}
+2403|Battle Pass · Nivå {level}
+2404|Låst · {km} km igjen
+2405|Låst · mangler {price}
+2406|Prøvekjøring · Video
+2407|{count, plural, one {én tur · #× igjen i dag} other {én tur · #× igjen i dag}}
+2408|Brukt opp for i dag
+2409|Videoen spilles av …
+2410|Bekreft kjøp
+2411|Tuning
+2412|Utseende
+2413|ikke valgt
+2414|Montert
+2415|Kjøpt
+2416|Original: Du får bedre akselerasjon og høyere toppfart fra trinn I.
+2417|Original: Du får senket understell, mindre krengning og roligere filskifter fra trinn I.
+2418|Original: Du får mer direkte styring, bedre grep og raskere filskifter fra trinn I.
+2419|Original: Du får lengre og kraftigere skyv fra trinn I.
+2420|Høyeste trinn er nådd. Du beholder alle trinnene og kan bytte mellom dem når som helst.
+2421|Trinn {level} montert
+2422|Original montert
+2423|Monter trinn {level}
+2424|Monter original
+2425|Kjøp trinn {level} først
+2426|Kjøp trinn {level} · {price}
+2427|{area} trinn {level}
+2428|Tilbake til motor, fjæring, håndtering og nitro
+2429|Boost
+2430|Klistremerker
+2431|Bodykit
+2432|Ekstra
+2433|Horn
+2434|Røyk
+2435|Eksos
+2436|Passnivå {level}
+2437|Battle Pass
+2438|Prøves
+2439|I bruk
+2440|{category}: {option} · {state}
+2441|{category}: {option}
+2442|Bruk
+2443|Eksoslyd
+2444|Originallyd
+2445|Sport
+2446|Dypere under gass
+2447|Race
+2448|Direkte og rå
+2449|fra motortrinn {level}
+2450|Lytt
+2451|Effekt
+2452|Flammer når nitroen starter og slutter · Eksossmell når den slutter, og med Race også når du slipper gassen
+2453|Burnout ved start
+2454|Farget røyk ved doble filskifter, slalåm og kontrolltap
+2455|Trykk for å høre · bruk hornknappen når du kjører
+2456|Ditt personlige bilskilt
+2457|Ditt personlige bilskilt, gjelder for alle bilene dine
+2458|Endre bilskilt
+2459|Hurtigvalg
+2460|Overflate, {part}
+2461|Laster inn deler …
+2462|Delene er ikke tilgjengelige akkurat nå. De dukker opp så snart du er på nett igjen.
+2463|Det finnes ingen bodykitdeler til dette kjøretøyet.
+2464|Ikke tilgjengelig for denne modellen: {parts}.
+2465|Ett kjøp låser opp alle varianter og overflater av delen. Endrer bare utseendet: Kjøreegenskaper og treffområde er de samme.
+2466|For få mynter · {price}
+2467|Bruk · {price}
+2468|Laster showroom …
+2469|Tilbake til topplisten
+2470|Velg bil
+2471|Blokker
+2472|Opphev blokkering
+2473|Rapporter
+2474|Du trenger internettforbindelse for å se andre førerprofiler.
+2475|Fant ingen offentlig førerprofil.
+2476|Denne førerprofilen er privat.
+2477|Dette showroomet er ikke offentlig.
+2478|Du har ikke stilt ut noe kjøretøy ennå. Velg en av bilene dine.
+2479|Denne spilleren har ikke stilt ut noe kjøretøy ennå.
+2480|Dette kjøretøyet er ikke tilgjengelig i din versjon av spillet ennå.
+2481|Kjøretøyet kunne ikke lastes inn.
+2482|{rank}. plass
+2483|Likerklikk for alle kjøretøy
+2484|Lik
+2485|Du kan ikke like dine egne kjøretøy
+2486|Opprett en førerprofil først for å kunne like.
+2487|Likerklikket ditt kunne ikke lagres. Prøv igjen.
+2488|Kjøretøydata
+2489|Effekt
+2490|→ {value}
+2491|Kjørt med denne bilen
+2492|Trinn {level}
+2493|Førerstatistikk
+2494|Toppfart
+2495|Kjørte kilometer
+2496|Kjøretøy
+2497|Mest kjørt
+2498|Fullførte oppdrag
+2499|Mottatte likerklikk
+2500|Lys: dag/natt med frontlys
+2501|Start motoren
+2502|Horn
+2503|Boost
+2504|Tilbakestill kamera
+2505|Velg bane
+2506|Bane
+2507|Prestasjoner
+2508|av {total} prestasjoner
+2509|{value} / {goal}
+2510|/ {goal}
+2511|Nivå {stage}: {goal}
+2512|Alle nivåer nådd · Tittel låst opp
+2513|Belønning per nivå: merke {stages} · Nivå V gir også tittelen «{title}»
+2514|{region} / {distance}
+2515|Starttid
+2516|Fire porter gir {bonus} s hver
+2517|Baneoversikt: porter ved 1 til 4 km, mål ved 5 km
+2518|Startoppstilling
+2519|Lik bil for alle · Original
+2520|Din bestetid
+2521|Uten nitro, redning og ekstra
+2522|Bytt bane
+2523|Motstander
+2524|Motstander i tidsløp
+2525|Uten spøkelse
+2526|Alene mot klokken
+2527|Kjører med som spøkelse
+2528|Laster inn turer delt av venner …
+2529|Velg et navn i førerprofilen, så kan venner sende deg turer som spøkelse.
+2530|Ingen venner har delt en tur på denne banen ennå.
+2531|Delte turer er ikke satt opp på serveren ennå.
+2532|Delte turer er ikke tilgjengelige akkurat nå. Du kan kjøre likevel.
+2533|Delt tur
+2534|Send bestetid til venner
+2535|Du velger hvem som får se den
+2536|Laster lånebil …
+2537|Laster lånebil og spøkelse …
+2538|Toppliste
+2539|Uke
+2540|Totalt
+2541|Venner
+2542|Tidsløp
+2543|Showroom
+2544|Mine
+2545|Denne uken
+2546|Ingen har fått likerklikk denne uken ennå.
+2547|Ingen utstilte kjøretøy ennå.
+2548|Showroom-listen er ikke tilgjengelig akkurat nå (frakoblet?)
+2549|Klassisk · Poeng
+2550|Mot trafikken · Poeng
+2551|Ingen venner med rekord ennå. Legg til venner via menyen.
+2552|Totalt · Tid
+2553|Venner · Tid
+2554|Ingen har registrert en tid på denne banen ennå.
+2555|Vis min plassering
+2556|Søk fører: #12345678 eller navn
+2557|Søk etter fører
+2558|Søk
+2559|Søker …
+2560|Du trenger internettforbindelse for å søke etter andre førerprofiler.
+2561|Din plass {rank}
+2562|bak {count}
+2563|Ingen tellende turer denne uken ennå
+2564|Ingen tellende turer ennå
+2565|Velg et navn i førerprofilen, så ser du vennene dine og tidsløp her.
+2566|Velg et navn for å bli med
+2567|Ingen turer kjørt ennå
+2568|Etter tidligere regler · til {date}
+2569|Ingen har kjørt denne uken ennå. Bli den første!
+2570|Ingen oppføringer ennå. Bli den første!
+2571|Denne listen er ikke satt opp på serveren ennå.
+2572|Listen er ikke tilgjengelig akkurat nå (frakoblet?)
+2573|Topplisten er ikke tilgjengelig akkurat nå (frakoblet?)
+2574|kjører {car}
+2575|Profilen er ikke tilgjengelig akkurat nå.
+2576|Mitt showroom
+2577|Velg og se på bil
+2578|Førerprofil
+2579|siden {date}
+2580|fra nå av
+2581|Skiltramme
+2582|Uten ramme
+2583|{count} av {total}
+2584|1v1 og sammenligning
+2585|Kopier fører-ID #{id}
+2586|Fører-ID kopiert
+2587|Fører-ID: {id}
+2588|Personlige rekorder
+2589|Tittel
+2590|– opptil tre
+2591|Banner og ramme
+2592|Trykk på et banner eller en ramme.
+2593|{name} ({rarity}): {condition}
+2594|{name} ({rarity}): {condition} – {percent}
+2595|{name} er valgt og vises også i topplisten, i vennelisten og i 1v1.
+2596|Eventer
+2597|Kjørestatistikk
+2598|– andre førere ser turer, kilometer og rekorder
+2599|– profilen din er ikke offentlig
+2600|Tette forbikjøringer
+2601|Spilletid
+2602|Egne kjøretøy
+2603|Valgt
+2604|– bare for deg
+2605|Totalt tjent
+2606|Totalt brukt
+2607|Velg modus

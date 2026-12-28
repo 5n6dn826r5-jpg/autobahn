@@ -1,0 +1,260 @@
+1827|Toppfart
+1828|Sänkning
+1829|Krängning
+1830|Stabilitet vid filbyte
+1831|Styrrespons
+1832|Grepp
+1833|Filbyteshastighet
+1834|Boostlängd
+1835|Extra fart
+1836|Boostkraft
+1837|+{value}
+1838|−{value}
+1839|{n} mm
+1840|Bakvinge
+1841|Bakdiffusor
+1842|Frontläpp
+1843|Sidokjolar
+1844|Motorhuv
+1845|Widebody
+1846|Diskret
+1847|Sport
+1848|Race
+1849|Performance
+1850|Bred
+1851|Bilens färg
+1852|Blanksvart
+1853|Mattsvart
+1854|Kolfiber
+1855|Sport
+1856|Performance
+1857|Widebody
+1858|Underglow på
+1859|Förhandsvisning
+1860|Dag
+1861|Natt
+1862|Läge
+1863|Static
+1864|Breathing
+1865|Rainbow
+1866|Wave
+1867|Dual Color
+1868|Speed
+1869|Pulserande
+1870|Färgväxling
+1871|Glöd
+1872|Polisblixt
+1873|Nattblå
+1875|Redigera färg
+1876|Färg 1
+1877|Färg 2
+1878|Fram
+1879|Bak
+1880|Neonfärger
+1881|Intensitet
+1882|av
+1883|{price} en gång för den här bilen, sedan är alla färger och lägen gratis.
+1884|Underglow · {price} saknas
+1885|Köp underglow · {price}
+1886|Underglow
+1887|Yta
+1888|Blank
+1889|Klara, skarpa speglingar
+1890|Matt
+1891|Breda, mjuka ljusreflexer
+1892|Satin
+1893|Lätt sidenglans
+1894|Metallic
+1895|Metalliskt skimmer
+1896|Pärlemor
+1897|Andra färg som skiftar med synvinkeln
+1898|Pärlemorfärg
+1899|Pärlemormättnad
+1900|Styrka
+1901|Originallack
+1902|Original · {hex}
+1903|Fritt lackval är upplåst för den här bilen – alla färger och ytor är gratis.
+1904|Fritt lackval: {price} en gång för den här bilen, sedan är alla färger och ytor gratis. Originallack är alltid gratis. Saldo: {balance}
+1905|Fritt lackval · {price} saknas
+1906|Köp lack · {price}
+1907|Fritt lackval
+1908|Passlacker
+1909|Speciallacker
+1910|Passlack från Battle Pass – gratis för alla dina bilar.
+1911|Polarvit pärlemor
+1912|Kolfibersvart
+1913|Industrirost
+1914|Kameleont
+1915|Krom Racing Red
+1916|Neonglöd
+1917|Midnight Run
+1918|Kromsilver
+1919|Grafit satin
+1920|Mästarlack
+1921|Färghjul: fälgfärg
+1922|Originalfälg
+1923|Fälgfärgen är upplåst för den här bilen – alla färger är gratis.
+1924|Fälgfärg: {price} en gång för den här bilen, sedan är alla färger gratis. Originalfälg är alltid gratis. Saldo: {balance}
+1925|Fälgfärg · {price} saknas
+1926|Köp fälgfärg · {price}
+1927|Fälgfärg
+1928|Boostfärger
+1929|Original
+1930|Färghjul: boostfärg
+1931|Boostfärgen är upplåst för den här bilen – alla färger är gratis. Bara utseende, boosten är lika stark.
+1932|Boostfärg: {price} en gång för den här bilen, sedan är alla färger gratis. Original är alltid gratis. Bara utseende, ingen extra prestanda. Saldo: {balance}
+1933|Boostfärg · {price} saknas
+1934|Köp boostfärg · {price}
+1935|Boostfärg
+1936|Nummer
+1937|Ränder
+1938|Former
+1939|Flammor
+1940|Sponsorer
+1941|Tags
+1942|Rivaler
+1943|Läge
+1944|Rotera
+1945|Placera
+1946|Ångra
+1947|Gör om
+1948|{index} av {total}
+1949|+ Ny dekal
+1950|Rotation
+1951|Storlek
+1952|Duplicera
+1953|Flytta framåt
+1954|Flytta bakåt
+1955|Dra för att rotera bilen, dra uppåt/nedåt för att ändra synvinkeln, zooma med två fingrar. Välj ”{place}” för att sätta dit en dekal.
+1956|Tryck på en lackerad yta för att sätta dit ”{name}”.
+1957|Dra dekalen för att flytta den eller tryck på en annan plats. Tryck på en dekal för att välja den.
+1958|Välj en dekal ovan eller tryck på en som redan sitter på bilen.
+1959|{count, plural, one {Högst # dekal per bil.} other {Högst # dekaler per bil.}}
+1960|Här går det inte att sätta dekaler: rutor, lampor, däck och regskyltar är skyddade.
+1961|Nr {n}
+1962|Dubbla ränder
+1963|Dubbla ränder svart
+1964|Sidorand
+1965|Tre ränder
+1966|Speedlines
+1967|Vinkelmönster
+1968|Målflagga
+1969|Bikakemönster
+1970|Måltavla
+1971|Sneda balkar
+1972|Hot rod-flammor
+1973|Blå flammor
+1974|Tribalflammor
+1975|Stål & eld
+1976|HAYAT {variant}
+1977|HAYAT {variant} {color}
+1978|PLATS {place}
+1979|Classic
+1980|Båge
+1981|Neon
+1982|MOTOROLJA FÖR VÄG & BANA
+1983|GREPP PÅ VARJE BANA
+1984|RACING TEAM
+1985|ENERGY DRINK
+1986|PERFORMANCE PARTS
+1987|Välkommen till Highway Overdose
+1988|Sugen på en snabb körlektion? På ett par minuter lär du dig alla manövrer, nitro, polis och event – och på slutet får du en belöning.
+1989|Belöning: {coins, plural, one {# mynt} other {# mynt}} + {nitro} nitro
+1990|Starta handledningen
+1991|Jag har spelat förut
+1992|Fortsätta handledningen?
+1993|Du var senast på lektion {n}. Vill du fortsätta där?
+1994|Fortsätt
+1995|Lektion {i} / {n}
+1996|Hoppa över
+1997|Hoppa över lektionen
+1998|Lektion ▸▸
+1999|Tips: {text}
+2000|Hoppa över handledningen?
+2001|Du kan göra om den senare i inställningarna. Belöningen får du bara för hela handledningen.
+2002|Ja, hoppa över
+2003|Fortsätt öva
+2004|Krasch – inga problem, i handledningen är det bara att börja om.
+2005|Nästan – en gång till!
+2006|Börja köra
+2007|Poäng
+2008|Manövrer
+2009|Nitro
+2010|Sladd
+2011|På vägen
+2012|Polis
+2013|Event
+2014|Körningens slut
+2015|Börja köra
+2016|Din bil rullar redan. Svep en gång över skärmen – då kör du igång och menyraden försvinner.
+2017|Nu kör vi!
+2018|Styra
+2019|Längst till vänster, sedan höger
+2020|Bilen följer ditt finger. Dra den längst till vänster och sedan längst till höger.
+2021|Låt bara fingret ligga kvar och skjut det i sidled – du behöver inte svepa.
+2022|Snyggt styrt!
+2023|Vägren
+2024|Snabbt ut på vägrenen och tillbaka
+2025|Till höger ligger vägrenen – kör ut på den en kort stund och sedan tillbaka. Stannar du längre än 3 sekunder kommer polisen. Rör du vägräcket = krasch.
+2026|Dra längst till höger, stanna en kort stund och återgå till filen.
+2027|Snabbt ut och tillbaka!
+2028|Poäng & multiplikator
+2029|Varje manöver ger poäng. Gör du flera inom 4 sekunder stiger multiplikatorn upp till ×5 (då får du ”{combo}”). Varje körd meter räknas också.
+2030|Jag förstår!
+2031|Tajt omkörning
+2032|Nära ögat – under 90 cm
+2033|Kör om bilen framför dig med mindre än 90 cm avstånd.
+2034|Håll dig i filen bredvid, men dra dig nära linjen mot bilen.
+2035|Tajt omkörning!
+2036|Hårfint
+2037|Hårfint förbi – under 25 cm
+2038|Nu ännu tajtare: under 25 cm – nästan lack mot lack.
+2039|Dra dig tätt intill bilen medan du kör förbi. Våga!
+2040|Hårfint!
+2041|Genom luckan
+2042|Mitt igenom luckan
+2043|Två bilar bredvid varandra – kör i mitten mellan dem.
+2044|Håll dig i mittfilen.
+2045|Genom luckan!
+2046|Dubbelt filbyte
+2047|Två filer i ett svep
+2048|Byt två filer i ett svep – från längst till vänster till längst till höger eller tvärtom.
+2049|En snabb, lång dragning med fingret, utan att stanna.
+2050|Dubbelt filbyte!
+2051|Slalom
+2052|Vänster – höger – vänster, snabbt
+2053|Vänster, höger, vänster: tre snabba filbyten i rad.
+2054|Korta, snabba drag fram och tillbaka – alla inom {sec, plural, one {# sekund} other {# sekunder}}.
+2055|Slalom!
+2056|Omkörd till höger
+2057|Tajt förbi till höger
+2058|Kör om bilen tätt på höger sida.
+2059|Håll dig till höger om bilen och dra dig nära linjen.
+2060|Omkörd till höger!
+2061|Slipstream
+2062|Tätt bakom lastbilen, sedan ut
+2063|Kör tätt bakom lastbilen (under {gap}) och sväng sedan ut.
+2064|Riktigt nära, sedan ut åt sidan – innan du kör in i den.
+2065|Slipstream!
+2066|Kolonn
+2067|5 bilar på 3 sekunder
+2068|Kör om fem bilar på 3 sekunder. Kolonnen framför dig är perfekt för det – håll dig bara bredvid.
+2069|Dra dig inte in i kolonnen, susa bara förbi i filen bredvid.
+2070|Kolonn!
+2071|Lastbilsduell
+2072|Förbi båda lastbilarna (fritt till vänster)
+2073|En lastbil kör om en annan och de blockerar två filer. Ta dig förbi båda.
+2074|Den fria filen är längst till vänster.
+2075|Förbi lastbilsduellen!
+2076|Vägbuffel
+2077|Undvik vägbuffeln och kör förbi
+2078|Strax tränger sig någon hänsynslöst in i din fil. Väj undan och kör förbi.
+2079|Håll koll på blinkern – väj sedan direkt till filen som bilen lämnar.
+2080|Undvek vägbuffel!
+2081|Sista sekunden
+2082|Väj först vid ”{now}”
+2083|Kör mot den långsamma bilen och byt fil först i allra sista stund.
+2084|Vänta på ”{now}” – spelet saktar ner en kort stund.
+2085|Nu!
+2086|Sista sekunden!
+2087|Nitro

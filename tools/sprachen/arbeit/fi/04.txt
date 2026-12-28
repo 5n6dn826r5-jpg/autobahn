@@ -1,0 +1,260 @@
+781|Käytä vain yksittäisiä välilyöntejä.
+782|Sallittuja ovat kirjaimet, numerot, välilyönnit, _ . ja -.
+783|Vähintään 3 merkkiä.
+784|Enintään 16 merkkiä.
+785|Nimessä on oltava ainakin yksi kirjain tai numero.
+786|Tämä nimi ei ole sallittu. Valitse toinen.
+787|Tämä nimi on varattu pelille.
+788|Tallennetaan parhaillaan…
+789|Hinta on muuttunut. Tarkista uusi summa.
+790|Tähän kilven muutokseen tarvitset {count, plural, one {# kolikon} other {# kolikkoa}}.
+791|Hinnat ovat muuttuneet. Lataa peli uudelleen.
+792|Mitään ei veloitettu.
+793|Tallennus epäonnistui – mitään ei veloitettu.
+794|Hanki Highway Overdose
+795|Lisää peli kotinäytöllesi, niin se käynnistyy kuin oikea sovellus: koko näytöllä, äänet päällä ja myös ilman internetiä.
+796|Versio {date} {time}
+797|Kopioi linkki
+798|Linkki kopioitu ✓
+799|Pelaa silti täällä selaimessa
+800|Highway Overdose on tehty puhelimelle. Avaa tämä linkki iPhonella tai Android-puhelimella ja lisää peli kotinäytölle.
+801|Valmista tuli!
+802|Highway Overdose on nyt kotinäytölläsi. Avaa peli sieltä.
+803|Napauta alareunasta <b>•••</b> tai <b>Jaa</b>-kuvaketta
+804|Valitse <b>Jaa</b> ja sitten <b>Lisää Koti-valikkoon</b> (vieritä tarvittaessa alaspäin)
+805|Napauta oikeasta yläkulmasta <b>Lisää</b>
+806|Käynnistä <b>Highway Overdose</b> kotinäytöltä
+807|<b>Avasitko linkin WhatsAppissa, Instagramissa tai vastaavassa?</b> Siellä asennus ei onnistu. Kopioi linkki ja avaa se <b>Safarissa</b>.
+808|Asenna sovellus
+809|Napauta Chromessa oikeasta yläkulmasta <b>⋮</b>
+810|Valitse <b>Asenna sovellus</b> tai <b>Lisää aloitusnäytölle</b>
+811|Vahvista valitsemalla <b>Asenna</b>
+812|Käynnistä <b>Highway Overdose</b> aloitusnäytöltä
+813|Olet sovelluksessa, kuten Instagramissa tai WhatsAppissa. Avaa linkki ensin <b>Chromessa</b>.
+814|Battle Pass
+815|Palkinnot
+816|Missiot
+817|Boostit
+818|Tittelit
+819|{d} pv {h} t
+820|{h} t {m} min
+821|{m} min
+822|Kausi {n}
+823|Jäljellä {time}
+824|Premium
+825|Ilmainen
+826|Taso {n}
+827|TASO
+828|Näytä taso {n}
+829|Valitse taso
+830|Tasot
+831|Ylin taso
+832|Edelliset tasot
+833|Seuraavat tasot
+834|Vielä <b>{xp} XP</b>, niin saat: {reward}
+835|Avautuu, kun saavutat tason {n}.
+836|Uusi palkinto lunastettavissa
+837|Ohita tasoja
+838|Ohita
+839|Edistyminen
+840|{value} / {goal}
+841|{xp} / {goal} XP
+842|{xp} XP puuttuu
+843|XP
+844|Katso pääpalkinto {prize}
+845|Pääpalkinto · Taso {n}
+846|Lunasta
+847|Jo lunastettu
+848|{count, plural, one {# palkinto lunastettavissa} other {# palkintoa lunastettavissa}}
+849|Siirry sinne
+850|lunastamattomia palkintoja
+851|lunastettu
+852|lunasta
+853|valmiina
+854|vaatii Premiumin
+855|lukittu
+856|Taso {n}, {track}, {reward}, {state}
+857|Taso {n} · {track}
+858|Taso {n} · {track} · lunastettavissa nyt
+859|Alkaen tasolta {n}
+860|Premium · alkaen tasolta {n}
+861|Bonuslaatikko
+862|Katso bonuslaatikko
+863|Joka {xp} XP <b>{coins, plural, one {+# kolikko} other {+# kolikkoa}}</b>
+864|Joka {xp} XP <b>{coins, plural, one {+# kolikko} other {+# kolikkoa}}</b> · <b>{count, plural, one {# laatikko} other {# laatikkoa}} valmiina</b>
+865|{count, plural, one {Lunasta bonuslaatikko} other {Lunasta # bonuslaatikkoa}}
+866|{count, plural, one {Lunasta bonuslaatikko} other {Lunasta # bonuslaatikkoa}} · +{coins}
+867|Olet saavuttanut tason {n}. Tästä eteenpäin saat bonuslaatikon aina, kun keräät {xp} XP lisää.
+868|Tasosta {n} alkaen saat bonuslaatikon aina, kun keräät {xp} XP lisää.
+869|Missioihin
+870|{count, plural, one {+# kolikko} other {+# kolikkoa}}
+871|{a} + {b}
+872|+ {extra}
+873|Titteli
+874|Banneri
+875|Kehys
+876|Torvi
+877|Maalaus
+878|Kausimaalaus
+879|Rekisterikilpi
+880|Pohjavalot
+881|Lähtöanimaatio
+882|Lisä
+883|Titteli ”{name}”
+884|Torvi ”{name}”
+885|Maalaus ”{name}”
+886|Kausimaalaus ”{name}”
+887|Rekisterikilpi ”{name}”
+888|Pohjavalot ”{name}”
+889|Lähtöanimaatio ”{name}”
+890|Retrotuplatorvi
+891|Tehtaan sireeni
+892|Italofanfaari
+893|Laivan torvi
+894|Polaarihelmiäinen
+895|Hiilikuitumusta
+896|Teollisuusruoste
+897|Kameleontti
+898|Kromi Racing Red
+899|Neonhehku
+900|Kromihopea
+901|Midnight Run
+902|Musta retro
+903|Kromikehys
+904|Kausikehys
+905|Syke
+906|Värinvaihto
+907|Hehku
+908|Poliisivilkku
+909|Yönsininen
+910|Rengassavu: hopeanvalkoinen
+911|Rengassavu: purppura
+912|Rengassavu: punainen
+913|Pakoputken liekit
+914|Pakoputken paukkeet
+915|Burnout
+916|Moottoritien hurjastelija
+917|Tunnelirotta
+918|Poliisin painajainen
+919|Yöhaukka
+920|Pientareen kuningas
+921|Highway Legend
+922|Autonrassaaja
+923|Yövuoro
+924|Asfaltin kuningas
+925|XP-boosti
+926|2× XP, kesto {count, plural, one {# ajo} other {# ajoa}}
+927|Kolikkoboosti
+928|2× kolikot, kesto {count, plural, one {# ajo} other {# ajoa}}
+929|Poliisipuskuri
+930|Poliisi vasta 5 tiukan ohituksen jälkeen 3:n sijaan ({count, plural, one {# ajo} other {# ajoa}})
+931|Lähtökerroin
+932|Kaikki temput ×{factor} ({count, plural, one {# ajo} other {# ajoa}})
+933|Toinen mahdollisuus
+934|Jatka 1× kolarin jälkeen ({count, plural, one {# ajo} other {# ajoa}})
+935|×{n}
+936|{count, plural, one {# ajo} other {# ajoa}}
+937|{name} · {info}
+938|Käytössä · vielä {count, plural, one {# ajo} other {# ajoa}}
+939|Käytössä
+940|Ota käyttöön
+941|Ota silti käyttöön
+942|Löytöpaikat
+943|Ei saatavilla tämän kauden passissa.
+944|{ready} saatavilla · {active} käytössä
+945|Pass-boosti · ei reitiltä kerättävä sydän
+946|Toinen mahdollisuus on pass-boosti. Reitiltä keräämäsi sydän on siitä erillinen.
+947|{count, plural, one {# ajo} other {# ajoa}} ilman tulostaulua
+948|{count, plural, one {Tällä boostilla seuraavaa ajoa ei lasketa tulostaululle.} other {Tällä boostilla mitään seuraavista # ajosta ei lasketa tulostaululle.}}
+949|Käytössä
+950|Valitse titteli
+951|{count, plural, one {# avattu} other {# avattu}}
+952|Tittelisi näkyy kuskikortissasi. Hanki ensimmäinen passista.
+953|Poista käytöstä
+954|Tällä kaudella
+955|Hanki Premium
+956|Katso Premium
+957|Premium, hinta {price}
+958|Premium käytössä
+959|Premium-pass
+960|Premium-palkintosarja on avattu tälle kaudelle.
+961|Saat käyttöösi tämän kauden Premium-palkinnot. Avaaminen ei ohita tasoja.
+962|Lahjakoodi
+963|Premium ei ole juuri nyt saatavilla.
+964|Kuuntele uudelleen
+965|Talliin
+966|Taso {n} · nyt tallissasi
+967|Lunastettu · {reward}
+968|Bonuslaatikko · {count, plural, one {+# kolikko} other {+# kolikkoa}}
+969|Uusi päivämissio
+970|{boost} otettu käyttöön
+971|{title} otettu käyttöön
+972|Titteli poistettu käytöstä
+973|Battle Pass: +{xp} XP
+974|Battle Pass: +{xp} XP (XP-boosti ×2)
+975|Battle Pass: +{xp} XP (josta {bonus} tupla-XP:stä)
+976|Pass-taso {n} saavutettu!
+977|Missio suoritettu: {mission} (+{xp} XP)
+978|Suoritettu
+979|Vaihda
+980|Päivittäin
+981|Viikoittain
+982|Uudet missiot:
+983|Viikkomissiot kulkevat päivämissioista riippumatta.
+984|Olet käyttänyt tämän päivän vaihtosi.
+985|Voit vaihtaa yhden keskeneräisen mission päivässä.
+986|Vaihda missio
+987|Vaihdetaanko ”{mission}” uuteen päivämissioon? Tämän mission tähänastinen edistyminen menetetään. Yksi vaihto päivässä.
+988|Missio ei ole enää saatavilla
+989|Aja {count} km
+990|{count, plural, one {Tee # tiukka ohitus} other {Tee # tiukkaa ohitusta}}
+991|{count, plural, one {Tee # tiukka ohitus yhdellä ajolla} other {Tee # tiukkaa ohitusta yhdellä ajolla}}
+992|{count, plural, one {Tee # hiuksenhieno ohitus} other {Tee # hiuksenhienoa ohitusta}}
+993|{count, plural, one {Tee # hiuksenhieno ohitus yhdellä ajolla} other {Tee # hiuksenhienoa ohitusta yhdellä ajolla}}
+994|Karista poliisi {count}×
+995|Karista poliisi {count}× yhdellä ajolla
+996|Aja yli {count} km yhdellä ajolla
+997|{count, plural, one {Aja # yli {min} km:n ajo} other {Aja # yli {min} km:n ajoa}}
+998|Saavuta kerroin ×{count}
+999|{count, plural, one {# ajo kertoimella ×{min}} other {# ajoa kertoimella ×{min}}}
+1000|Saavuta {count, plural, one {# ajolla} other {# ajolla}} kerroin ×{min}
+1001|Käytä nitroa {count}×
+1002|Aja {count} km putkeen ilman kolaria
+1003|Ohita {count, plural, one {# liittymä} other {# liittymää}} yhdellä ajolla
+1004|Ohita {count, plural, one {# ajolla} other {# ajolla}} {min, plural, one {# liittymä} other {# liittymää}}
+1005|Suorita {count, plural, one {# tapahtuma} other {# tapahtumaa}}
+1006|Tee pelastuskuja {count}×
+1007|Aja {count, plural, one {# tunnelin} other {# tunnelin}} läpi
+1008|Saavuta {count} km/h
+1009|{count, plural, one {# ajo} other {# ajoa}} yli {min} km/h
+1010|Saavuta {count, plural, one {# ajolla} other {# ajolla}} {min} km/h
+1011|{count, plural, one {# piste} other {# pistettä}} yhdellä ajolla
+1012|Kerää {count, plural, one {# piste} other {# pistettä}}
+1013|{count}× peesi
+1014|Väistä {count, plural, one {# perässäroikkuja} other {# perässäroikkujaa}}
+1015|Aja {count} km Vastavirtaan-tilassa
+1016|Pelaa {count, plural, one {# 1v1-ottelu} other {# 1v1-ottelua}}
+1017|Voita {count, plural, one {# 1v1-ottelu} other {# 1v1-ottelua}}
+1018|{count}× ”Ohitus oikealta”
+1019|Selvitä {count, plural, one {# tietyömaa} other {# tietyömaata}}
+1020|Jää peltipoliisin kuvaan {count}×
+1021|Kerää {count, plural, one {# kolikko} other {# kolikkoa}}
+1022|Kerää ajoilla {count, plural, one {# kolikko} other {# kolikkoa}}
+1023|Aja {count, plural, one {# päivänä} other {# eri päivänä}}
+1024|Suorita {count, plural, one {# päivämissio} other {# päivämissiota}}
+1025|Selviä rajuilmasta {count}×
+1026|Ohita {count, plural, one {# erikoiskuljetus} other {# erikoiskuljetusta}}
+1027|Aja {count, plural, one {# ajo} other {# ajoa}}
+1028|{a} {b}
+1029|{info} Tulossa päivityksessä.
+1030|{info}. Ota käyttöön passin välilehdellä ”{tab}”.
+1031|{info}. Boostilla ajettuja ajoja ei lasketa tulostaululle. Ota käyttöön passin välilehdellä ”{tab}”.
+1032|{count, plural, one {# kolikko heti saldoosi.} other {# kolikkoa heti saldoosi.}}
+1033|Auto tulee suoraan talliisi virityksineen ja ulkoasuineen.
+1034|Näkyy kuskikortissasi nimesi alla. Valitse passin välilehdellä ”{tab}”.
+1035|Kuskikorttisi ja tulostaulumerkintäsi tausta.
+1036|Kehys profiilikuvasi ympärille – profiilissa ja tulostaululla.
+1037|Kehys rekisterikilpeesi, kaikkiin autoihisi. Valitse profiilin kohdasta ”Kilven kehys”.
+1038|Uusi pohjavalotila. Viritys → Ulkoasu → Lisät → Pohjavalot (vaatii autoon pohjavalot).
+1039|Värillistä rengassavua tuplakaistanvaihdoissa, pujotteluissa ja hallinnan menetyksissä. Viritys → Ulkoasu → Lisät → Savu.
+1040|Lähdössä renkaat sutivat hetken – savua omassa savuvärissäsi.

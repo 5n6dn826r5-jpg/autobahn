@@ -1,0 +1,260 @@
+521|Mâm
+522|Dán kính
+523|Đèn gầm
+524|Không
+525|Nhẹ
+526|Vừa
+527|Limo
+528|Tắt
+529|Tiêu chuẩn
+530|Còi đôi cổ điển
+531|Còi nhà máy
+532|Kèn Ý
+533|Còi tàu thủy
+534|Xanh dương
+535|Đỏ
+536|Xanh lá
+537|Vàng
+538|Cam
+539|Tím violet
+540|Tím
+541|Trắng
+542|Đen
+543|Bạc
+544|Vàng kim
+545|Đồng
+546|Chrome
+547|Hồng
+548|Xanh lơ
+549|Hồng cánh sen
+550|Ngọc lam
+551|Xanh baby
+552|Xanh cổ vịt
+553|Xanh Autobahn
+554|Trắng Bắc Cực
+555|Xám Nardo
+556|Xanh neon
+557|Xanh băng
+558|Xanh độc
+559|Vàng óng
+560|Đỏ neon
+561|Electric Blue
+562|Lime Green
+563|Hồng neon
+564|Trắng tinh
+565|Trắng ấm
+566|Racing Red
+567|Chọn ngôn ngữ
+568|Tìm ngôn ngữ
+569|Xóa tìm kiếm
+570|Dùng ngôn ngữ thiết bị
+571|Hiện tại
+572|Phù hợp với thiết bị của bạn
+573|Tất cả ngôn ngữ
+574|Không tìm thấy ngôn ngữ phù hợp.
+575|Xem trước
+576|Thêm lượt nữa chứ?
+577|Áp dụng
+578|Ngôn ngữ này cần được tải về trước, nhưng hiện không có kết nối. Game vẫn dùng {name}.
+579|Không thể tải {wanted} khi không có kết nối. Tạm thời game chạy bằng {name}.
+580|Đã đổi ngôn ngữ
+581|Hoàn tác: quay lại {name}
+582|Ngôn ngữ
+583|Đổi ngôn ngữ
+584|Ngôn ngữ: {name}. Chọn ngôn ngữ
+585|Tiếng Anh
+586|Tiếng Đức
+587|Tiếng Đức (Thụy Sĩ)
+588|Tiếng Đức Thụy Sĩ (Aargau)
+589|Tiếng Pháp
+590|Tiếng Ý
+591|Tiếng Tây Ban Nha (TBN)
+592|Tiếng Tây Ban Nha (Mỹ Latinh)
+593|Tiếng Bồ Đào Nha (Brazil)
+594|Tiếng Bồ Đào Nha (BĐN)
+595|Tiếng Hà Lan
+596|Tiếng Ba Lan
+597|Tiếng Thổ Nhĩ Kỳ
+598|Tiếng Nga
+599|Tiếng Ukraina
+600|Tiếng Ả Rập
+601|Tiếng Nhật
+602|Tiếng Hàn
+603|Tiếng Trung (Giản thể)
+604|Tiếng Trung (Phồn thể)
+605|Tiếng Indonesia
+606|Tiếng Thái
+607|Tiếng Việt
+608|Tiếng Hindi
+609|Tiếng Mã Lai
+610|Tiếng Thụy Điển
+611|Tiếng Đan Mạch
+612|Tiếng Na Uy
+613|Tiếng Phần Lan
+614|Tiếng Séc
+615|Tiếng Romania
+616|Tiếng Hy Lạp
+617|Tiếng Hungary
+618|Tiếng Albania
+619|Tiếng Croatia
+620|Tiếng Serbia (chữ Latinh)
+621|Chế độ mới: Đua thời gian
+622|5 km chạy đua với đồng hồ: bạn bắt đầu với {start} s, mỗi cổng trong bốn cổng tặng {bonus} s. Chạy một mình, đua với thời gian tốt nhất của bạn hoặc với lượt chạy do bạn bè chia sẻ.
+623|Năm cung đường
+624|Ngoài Autobahn, giờ bạn có thể chạy qua Đèo Alps, xuyên Vịnh Tokyo, quanh Vòng Cồn Cát và qua Red Canyon.
+625|105 thành tựu
+626|21 nhóm, mỗi nhóm năm cấp. Cấp V tặng một danh hiệu hồ sơ. Các lượt chạy trước đây cũng được tính.
+627|Núp gió và công trường
+628|Giữ khoảng cách {min} đến {max} m sau một xe cho đến khi thanh xanh đầy, rồi tách sang làn trống: nhanh hơn tới {plus} km/h trong chốc lát. Công trường được báo trước {distance}.
+629|Đến Đua thời gian
+630|Chọn cung đường
+631|Xem thành tựu
+632|Nhiệm vụ
+633|Nhiệm vụ, có phần thưởng để nhận
+634|Hôm nay
+635|Hôm nay
+636|Tuần này
+637|Ngày {n}
+638|Tuần {n}
+639|Nhận
+640|Đã nhận
+641|Tính trong Cổ điển, Ngược chiều và 1v1, không tính trong Đua thời gian và khi đấu với Đối thủ.
+642|{count, plural, other {Còn # ngày}}
+643|{count, plural, other {Còn # giờ}}
+644|Sắp kết thúc
+645|{done} / {goal}
+646|{done} / {goal} km
+647|{a}, {b}
+648|Chạy tổng cộng {km} km
+649|Chạy {km} km trong tuần này
+650|Chạy {km} km trong một lượt duy nhất
+651|Chạy {km} km ở chế độ Ngược chiều
+652|{count, plural, other {Vượt sát hoặc siêu sát # lần}}
+653|{count, plural, other {Vượt siêu sát # lần}}
+654|{count, plural, other {Đi qua # lối ra}}
+655|{count, plural, other {Đạt hệ số nhân ×5 # lần}}
+656|{count, plural, other {Hoàn thành # lượt chạy, mỗi lượt ít nhất {km} km}}
+657|Nhiệm vụ
+658|Đã cộng bù thưởng nhiệm vụ
+659|{coins, plural, other {Đã xong nhưng chưa nhận ({days}): {tasks}. # xu đã được cộng cho bạn.}}
+660|{task} (+{coins})
+661|Đến nhiệm vụ
+662|{count, plural, other {xu}}
+663|{count, plural, other {+ # nitro}}
+664|{count, plural, other {+# xu}}
+665|{coins, plural, other {+# xu · +{nitro} nitro}}
+666|Ngày mới – đã cập nhật danh sách
+667|Thưởng hằng ngày
+668|7 ngày
+669|Ngày {from} đến {to}
+670|Nhận ngày {n}
+671|Hôm nay đã nhận
+672|Ngày mai
+673|Ngày mai có tiếp
+674|{count, plural, other {Tiếp theo sau # giờ}}
+675|Sắp có phần tiếp theo
+676|Quay lại Nhiệm vụ
+677|Chuỗi của bạn
+678|{count, plural, other {# ngày}}
+679|{count, plural, other {Chuỗi # ngày}}
+680|Bắt đầu chuỗi của bạn
+681|Nhận mỗi ngày để giữ chuỗi.
+682|+{percent}% xu nhận được
+683|Thưởng chuỗi +{percent}%
+684|Nếu bỏ lỡ một ngày, chuỗi sẽ bắt đầu lại từ đầu.
+685|Mốc lớn tiếp theo
+686|{coins, plural, other {# xu + {nitro} nitro}}
+687|{reward} · {bonus}
+688|Ngày {n}, đã nhận
+689|Ngày {n}, hôm nay
+690|NGÀY {n}
+691|ĐÃ CHẮC TAY
+692|Ngày {n}/7
+693|Nhận được trong “Nhiệm vụ” đến nửa đêm.
+694|Số dư của bạn đã được cập nhật.
+695|Đã nhận phần thưởng
+696|Nhận ngay
+697|Vượt sát
+698|Siêu sát
+699|Chuyển hai làn
+700|Lạng lách
+701|Lách qua khe
+702|Đoàn xe
+703|Vượt xe tải đua nhau
+704|Giây cuối cùng
+705|Núp gió
+706|Vượt bên phải
+707|Vượt qua công trường
+708|Đã mở làn cứu hộ
+709|Giữ tỉnh táo
+710|Lối ra
+711|Lối ra thăng hoa
+712|Bậc thầy combo
+713|Né xe bám đuôi
+714|Cắt đuôi cảnh sát
+715|Cảnh sát đâm xe
+716|Qua mặt cảnh sát
+717|Dính bắn tốc độ
+718|Lấy lại tay lái
+719|{action} {count}×
+720|Nitro
+721|Cảnh sát
+722|Boost
+723|Thiết lập
+724|Bước {step}/{total}
+725|Hồ sơ
+726|Biển số
+727|Thẻ tay đua
+728|CHÀO MỪNG ĐẾN VỚI<br><span>HIGHWAY OVERDOSE</span>
+729|Hãy tạo hồ sơ tay đua. Chưa tới một phút là xong.
+730|Tên tay đua
+731|3 đến 16 ký tự
+732|Xe của bạn
+733|Chiếc xe đầu tiên của bạn
+734|Đã nằm trong gara của bạn
+735|BIỂN SỐ CỦA BẠN
+736|Biển số đầu tiên miễn phí. Các lần đổi sau tốn xu.
+737|Các biển số trước giờ của bạn – biển nào sẽ là biển số riêng của bạn?
+738|Hồ sơ
+739|Hồ sơ, {cars}
+740|Mỗi biển số chỉ có duy nhất một.
+741|THẺ TAY ĐUA CỦA BẠN
+742|Đúng hết chưa? Bạn có thể sửa thẻ sau trong hồ sơ.
+743|Sửa
+744|Lên đường
+745|CHÀO MỪNG, {name}
+746|HÀNH TRÌNH CỦA BẠN BẮT ĐẦU.
+747|Bỏ qua
+748|Thẻ tay đua của bạn
+749|DRIVER CARD
+750|DRIVER ID
+751|Tay đua
+752|Biển số của bạn
+753|<i>THÀNH VIÊN TỪ</i>{date}
+754|<i>QUÃNG ĐƯỜNG ĐÃ CHẠY</i>{n} KM
+755|Ảnh hồ sơ
+756|Chọn ảnh hồ sơ
+757|Chọn ảnh từ thư viện
+758|Ảnh của bạn chỉ nằm riêng tư trên thiết bị này.
+759|Dùng chữ cái đầu của tên
+760|Cắt ảnh
+761|Thu phóng
+762|Áp dụng
+763|Đây không phải tệp ảnh.
+764|Ảnh quá lớn (tối đa 25 MB).
+765|Ảnh quá nhỏ.
+766|Trình duyệt này không mở được HEIC. Vui lòng chọn ảnh JPG.
+767|Không thể đọc ảnh.
+768|Mũ đua màu đen
+769|Mũ đua màu trắng
+770|Mũ đua màu đỏ
+771|Mũ đua màu vàng kim
+772|Tay đua
+773|Turbo tăng áp
+774|Đồng hồ vòng tua
+775|Xe thể thao nhìn từ trước
+776|Xe thể thao nhìn từ sau
+777|Cờ đích
+778|Đường cao tốc ban đêm
+779|Tên chứa ký tự điều khiển vô hình.
+780|Vui lòng nhập tên người chơi.

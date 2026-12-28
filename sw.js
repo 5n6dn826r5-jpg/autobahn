@@ -9,25 +9,26 @@
 // Start: mit Netz immer die neueste Fassung vom Server. Antwortet er nicht (Zeitlimit) oder fehlt danach eine Datei der neuen
 // Fassung, startet der letzte vollständige Satz. Andere Seiten und Speicher derselben Adresse bleiben unberührt.
 // <liste> von tools/dateiliste.py erzeugt, nicht von Hand ändern
-const VERSION = '20261226051401';
+const VERSION = '20261228050039';
 const KERN = [
-  './', 'manifest.webmanifest?', 'style.css?', 'crash.css?', 'assets/menus/paddock.css?', 'assets/menus/pakete.css?', 'assets/menus/diamanten.css?', 'guthaben.css?',
-  'assets/menus/pass.css?', 'assets/menus/shop.css?', 'assets/menus/aufgaben.css?', 'assets/menus/welten.css?', 'assets/menus/garage.css?', 'src/gate.js?', 'src/main.js?',
-  'src/wallet.js?', 'src/profile.js?', 'vendor/three.module.js', 'src/config.js?', 'src/ads.js?', 'src/coins.js?', 'src/kauf.js?', 'src/ghost.js?', 'src/world.js?',
-  'src/decor.js?', 'src/player.js?', 'src/traffic.js?', 'src/camera.js?', 'src/input.js?', 'src/bildtakt.js?', 'src/bildqualitaet.js?', 'src/features.js?', 'src/scoring.js?',
-  'src/police.js?', 'src/particles.js?', 'src/damage.js?', 'src/signs.js?', 'src/save.js?', 'src/admin.js?', 'src/custom.js?', 'src/cars.js?', 'src/shoulder.js?',
-  'src/kontrolle.js?', 'src/glbcar.js?', 'src/bodykit.js?', 'src/lenkung.js?', 'src/tuning.js?', 'src/career.js?', 'src/missions.js?', 'src/tutorial.js?', 'src/rivals.js?',
-  'src/rivals-ui.js?', 'src/online.js?', 'src/showroom.js?', 'src/drivefx.js?', 'src/delivery.js?', 'src/underglow.js?', 'src/tacho.js?', 'src/events.js?', 'src/duel.js?',
-  'src/pass.js?', 'src/weather.js?', 'src/ui.js?', 'src/account.js?', 'src/shop.js?', 'src/streckenboni.js?', 'src/pass-config.js?', 'src/overlay.js?', 'src/skidmarks.js?',
-  'src/garage.js?', 'src/audio.js?', 'src/music.js?', 'src/landscape.js?', 'src/worlds.js?', 'src/draft.js?', 'src/schnellfahrer.js?', 'src/mastery.js?',
-  'src/achievements.js?', 'src/timetrial.js?', 'src/prefs.js?', 'src/mail.js?', 'src/unlock.js?', 'src/titles.js?', 'src/autobild.js?', 'src/replay.js?',
-  'src/wortfilter.js?', 'src/platecore.js?', 'src/preise.js?', 'vendor/three.core.js', 'src/textures.js?', 'vendor/addons/BufferGeometryUtils.js?', 'src/spiegelung.js?',
-  'src/plates.js?', 'src/baustelle.js?', 'src/optik.js?', 'src/plateframe.js?', 'vendor/addons/RoundedBoxGeometry.js?', 'src/carbody.js?', 'src/tuningteile.js?',
-  'src/bodykit-alt.js?', 'src/marken.js?', 'src/tutorial-texte.js?', 'src/passfx.js?', 'src/rivals-config.js?', 'src/cosmetics.js?', 'src/authcore.js?', 'src/fremd.js?',
-  'src/tunnel.js?', 'src/crashview.js?', 'src/wiederherstellung.js?', 'src/onboard.js?', 'src/plateui.js?', 'src/passicons.js?', 'src/passui.js?', 'src/optikui.js?',
-  'src/glowui.js?', 'src/shopui.js?', 'src/aufgaben.js?', 'src/garageliste.js?', 'src/ebenen.js?', 'src/meldungen.js?', 'src/leaderboard.js?', 'src/erfolge-data.js?',
-  'src/shop-katalog.js?', 'src/rundenherz.js?', 'src/motorsound.js?', 'src/motorprofile.js?', 'src/baeume.js?', 'src/worldart.js?', 'src/platedraw.js?',
-  'vendor/addons/DecalGeometry.js?', 'src/tags.js?', 'src/motorkern.js?', 'src/antrieb.js?', 'src/motorworklet.js?', 'fonts/barlow-condensed-latin-600-normal.woff2',
+  './', 'src/sprachstart.js?', 'src/gate.js?', 'src/main.js?', 'manifest.webmanifest?', 'style.css?', 'crash.css?', 'assets/menus/paddock.css?', 'assets/menus/pakete.css?',
+  'assets/menus/diamanten.css?', 'guthaben.css?', 'assets/menus/pass.css?', 'assets/menus/shop.css?', 'assets/menus/aufgaben.css?', 'assets/menus/welten.css?',
+  'assets/menus/garage.css?', 'assets/menus/sprachen.css?', 'src/i18n.js?', 'src/sprachmenue.js?', 'src/wallet.js?', 'src/profile.js?', 'vendor/three.module.js',
+  'src/config.js?', 'src/ads.js?', 'src/coins.js?', 'src/kauf.js?', 'src/ghost.js?', 'src/world.js?', 'src/decor.js?', 'src/player.js?', 'src/traffic.js?', 'src/camera.js?',
+  'src/input.js?', 'src/bildtakt.js?', 'src/bildqualitaet.js?', 'src/features.js?', 'src/scoring.js?', 'src/police.js?', 'src/particles.js?', 'src/damage.js?',
+  'src/signs.js?', 'src/save.js?', 'src/admin.js?', 'src/custom.js?', 'src/cars.js?', 'src/shoulder.js?', 'src/kontrolle.js?', 'src/glbcar.js?', 'src/bodykit.js?',
+  'src/lenkung.js?', 'src/tuning.js?', 'src/career.js?', 'src/missions.js?', 'src/tutorial.js?', 'src/rivals.js?', 'src/rivals-ui.js?', 'src/online.js?', 'src/showroom.js?',
+  'src/drivefx.js?', 'src/delivery.js?', 'src/underglow.js?', 'src/tacho.js?', 'src/events.js?', 'src/duel.js?', 'src/pass.js?', 'src/weather.js?', 'src/ui.js?',
+  'src/account.js?', 'src/shop.js?', 'src/streckenboni.js?', 'src/pass-config.js?', 'src/overlay.js?', 'src/skidmarks.js?', 'src/garage.js?', 'src/audio.js?',
+  'src/music.js?', 'src/landscape.js?', 'src/worlds.js?', 'src/draft.js?', 'src/schnellfahrer.js?', 'src/mastery.js?', 'src/achievements.js?', 'src/timetrial.js?',
+  'src/prefs.js?', 'src/mail.js?', 'src/unlock.js?', 'src/autobild.js?', 'src/replay.js?', 'src/wortfilter.js?', 'src/platecore.js?', 'src/preise.js?',
+  'vendor/three.core.js', 'src/textures.js?', 'vendor/addons/BufferGeometryUtils.js?', 'src/spiegelung.js?', 'src/plates.js?', 'src/baustelle.js?', 'src/optik.js?',
+  'src/plateframe.js?', 'vendor/addons/RoundedBoxGeometry.js?', 'src/carbody.js?', 'src/tuningteile.js?', 'src/bodykit-alt.js?', 'src/marken.js?', 'src/tutorial-texte.js?',
+  'src/passfx.js?', 'src/rivals-config.js?', 'src/cosmetics.js?', 'src/authcore.js?', 'src/fremd.js?', 'src/tunnel.js?', 'src/crashview.js?', 'src/wiederherstellung.js?',
+  'src/onboard.js?', 'src/plateui.js?', 'src/passicons.js?', 'src/passui.js?', 'src/optikui.js?', 'src/glowui.js?', 'src/shopui.js?', 'src/aufgaben.js?',
+  'src/garageliste.js?', 'src/ebenen.js?', 'src/meldungen.js?', 'src/leaderboard.js?', 'src/erfolge-data.js?', 'src/titles.js?', 'src/shop-katalog.js?', 'src/rundenherz.js?',
+  'src/motorsound.js?', 'src/motorprofile.js?', 'src/baeume.js?', 'src/worldart.js?', 'src/platedraw.js?', 'vendor/addons/DecalGeometry.js?', 'src/tags.js?',
+  'src/motorkern.js?', 'src/antrieb.js?', 'src/motorworklet.js?', 'data/sprachen/de.json?', 'data/sprachen/en.json?', 'fonts/barlow-condensed-latin-600-normal.woff2',
   'fonts/barlow-condensed-latin-700-normal.woff2', 'fonts/barlow-condensed-latin-600-italic.woff2', 'fonts/barlow-condensed-latin-700-italic.woff2',
   'fonts/barlow-latin-500-normal.woff2', 'fonts/barlow-latin-600-normal.woff2',
 ];
@@ -51,6 +52,7 @@ const GRUND = [
 const SATZ = 'highway-overdose-satz-', DATEIEN = 'highway-overdose-v1';
 const WURZEL = self.registration.scope;                     // z. B. https://…/autobahn/
 const FERTIG = `${WURZEL}__satz_vollstaendig__`;            // Marke im Satz, wird als Letztes geschrieben
+const SPRACHE = `${WURZEL}__sprache__`;                       // schreibt die Seite (src/sprachstart.js): benutzte Sprache mit ihren Rückfallsprachen
 const NETZ_START = 3000, NETZ_DATEI = 4000;                 // so lange darf das Netz brauchen, wenn es eine gespeicherte Fassung gibt (ms)
 
 const adresse = (e) => new URL(e.endsWith('?') ? `${e}v=${VERSION}` : e, WURZEL).href;
@@ -75,6 +77,14 @@ async function reihum(liste, f) {
   await Promise.all(Array.from({ length: 6 }, async () => { while (offen.length) await f(offen.shift()); }));
 }
 
+/** Sprachpakete der zuletzt gewählten Sprache. Sie gehören zum Satz: nach einem Update passt die Sprache auch ohne Netz zur neuen Fassung. */
+async function sprachpakete() {
+  try {
+    const l = await (await (await caches.open(DATEIEN)).match(SPRACHE)).json();
+    return l.filter((k) => /^[A-Za-z0-9-]{2,24}$/.test(k)).slice(0, 5).map((k) => `data/sprachen/${k}.json?`).filter((e) => !KERN.includes(e));
+  } catch { return []; }                                    // noch keine gemerkt: Deutsch und Englisch stehen in KERN
+}
+
 /** eigenen Satz laden. Schon geladene Dateien bleiben liegen: nach einem Abbruch geht es beim nächsten Versuch dort weiter. */
 async function satzLaden() {
   const c = await caches.open(SATZ + VERSION);
@@ -92,6 +102,8 @@ async function satzLaden() {
     await c.put(url, res);
   };
   await reihum(KERN.filter((e) => e !== './'), holen);
+  // ein nicht erreichbares Sprachpaket verhindert kein Update, das Spiel fällt dann auf die nächste Sprache der Kette zurück
+  await reihum(await sprachpakete(), (e) => holen(e).catch(() => {}));
   await holen('./');
   await c.put(FERTIG, new Response(VERSION));
 }
