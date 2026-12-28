@@ -1,0 +1,127 @@
+# Baut die iPhone-App für Highway Overdose bei Codemagic (gleicher Ablauf wie .github/workflows/ios.yml).
+# Es gibt bewusst keinen automatischen Start: Jeder Bau wird in Codemagic von Hand gestartet, damit keine Freiminuten verloren gehen.
+#   ios-testbau    – Bau ohne Signatur mit Prüfung, braucht keine Apple-Schlüssel
+#   ios-testflight – derselbe Bau, danach Signatur und Upload zu TestFlight
+# ios-testflight braucht in Codemagic die Variablengruppe „apple“ (alle Werte als „Secret“, nie ins Repo):
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (kompletter Inhalt der .p8-Datei)
+# Der API-Schlüssel braucht die Rolle „Admin“: Apple verwaltet das Verteilungszertifikat, das darf nur diese Rolle nutzen.
+definitions:
+  scripts:
+    - &spiel
+      name: Spiel in die App kopieren
+      script: sh tools/ios_www.sh
+    - &capacitor
+      name: Capacitor
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        cd ios-app
+        npm ci --no-audit --no-fund
+        npx cap sync ios
+    - &bauen
+      name: Bauen (ohne Signatur)
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        xcodebuild -version
+        [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "Ungültige Version: nur Zahlen und Punkte, z. B. 1.0.0"; exit 1; }
+        # Build-Nummer steigt mit jedem Lauf (TestFlight nimmt keine doppelt). +100: Abstand zu den GitHub-Läufen.
+        BUILD=$((PROJECT_BUILD_NUMBER + 100))
+        AUS="$CM_BUILD_DIR/build"; mkdir -p "$AUS"; LOG="$AUS/bau.log"
+        cd ios-app/ios/App
+        xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+          -destination 'generic/platform=iOS' -archivePath "$AUS/App.xcarchive" archive \
+          CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" > "$LOG" 2>&1 \
+          || { grep -E 'error:' "$LOG" | sort -u | head -30; tail -40 "$LOG"; exit 1; }
+        tail -3 "$LOG"
+        echo "Version $VERSION, Build $BUILD"
+    - &pruefen
+      name: Ergebnis prüfen
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        APP="$CM_BUILD_DIR/build/App.xcarchive/Products/Applications/App.app"
+        wert() { /usr/libexec/PlistBuddy -c "Print :$1" "$APP/Info.plist" 2>/dev/null || true; }
+        fehler() { echo "FEHLER: $1"; exit 1; }
+        echo "App-ID: $(wert CFBundleIdentifier) · Version: $(wert CFBundleShortVersionString) ($(wert CFBundleVersion)) · SDK: $(wert DTSDKName) · Größe: $(du -sh "$APP" | cut -f1)"
+        [ "$(wert CFBundleIdentifier)" = "$BUNDLE_ID" ] || fehler "Falsche App-ID"
+        [ -z "$(wert NSCameraUsageDescription)$(wert NSMicrophoneUsageDescription)" ] || fehler "Kamera- oder Mikrofon-Berechtigung gefunden"
+        [ -f "$APP/Assets.car" ] && [ -n "$(wert CFBundleIcons)" ] || fehler "App-Icon fehlt"
+        [ -d "$APP/Base.lproj/LaunchScreen.storyboardc" ] || fehler "Startbildschirm fehlt"
+        python3 -B tools/dateiliste.py --ordner "$APP/public"
+        python3 -c 'import json,sys; sys.exit("url" in json.load(open(sys.argv[1])).get("server",{}))' "$APP/capacitor.config.json" \
+          || fehler "Die App würde das Spiel live laden"
+        echo "Alles in Ordnung: Das Spiel steckt fest in der App."
+
+workflows:
+  ios-testbau:
+    name: iPhone-App Testbau (ohne Signatur)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      # Fest auf Xcode 26: Mit Xcode 27 gebaute Apps starten ohne „Scene Lifecycle“ nicht (Capacitor 7).
+      xcode: 26.6
+      node: 22
+      vars: &werte
+        BUNDLE_ID: com.highwayoverdose.game
+        VERSION: "1.0.0"
+    scripts:
+      - *spiel
+      - *capacitor
+      - *bauen
+      - *pruefen
+    artifacts:
+      - build/bau.log
+
+  ios-testflight:
+    name: iPhone-App zu TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      groups:
+        - apple
+      xcode: 26.6
+      node: 22
+      vars: *werte
+    scripts:
+      - name: Apple-Schlüssel prüfen
+        script: |
+          #!/bin/bash
+          fehlt=0
+          for n in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!n:-}" ]; then echo "Variable $n fehlt in der Gruppe „apple“."; fehlt=1; fi
+          done
+          exit $fehlt
+      - *spiel
+      - *capacitor
+      - *bauen
+      - *pruefen
+      - name: Signieren und zu TestFlight hochladen
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          umask 077
+          TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+          KEY="$TMP/AuthKey.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          cat > "$TMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          LOG="$TMP/upload.log"
+          xcodebuild -exportArchive -archivePath "$CM_BUILD_DIR/build/App.xcarchive" \
+            -exportOptionsPlist "$TMP/export.plist" -exportPath "$TMP/out" \
+            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$LOG" 2>&1 \
+            || { grep -E 'error:' "$LOG" | sort -u | head -30; tail -40 "$LOG"; exit 1; }
+          tail -5 "$LOG"
+          echo "Hochgeladen. Nach der Verarbeitung bei Apple erscheint der Build in App Store Connect unter TestFlight."
+    artifacts:
+      - build/bau.log
