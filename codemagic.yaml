@@ -70,14 +70,16 @@ definitions:
         g = json.load(sys.stdin)["devices"]
         v = lambda k: [int(x) for x in re.findall(r"\d+", k)]
         l = [(v(k), d["name"], d["udid"]) for k, ds in g.items() if "iOS" in k for d in ds if d["name"].startswith("iPhone")]
-        l.sort(); print(l[-1][2]); print("Simulator:", l[-1][1], "iOS", ".".join(map(str, l[-1][0])), file=sys.stderr)')
+        l.sort()
+        w = ([x for x in l if re.fullmatch(r"iPhone \d+( Pro)?", x[1])] or l)[-1]  # kein Faltgerät: Bildschirmfoto ginge dort nicht
+        print(w[2]); print("Simulator:", w[1], "iOS", ".".join(map(str, w[0])), file=sys.stderr)')
         xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b > /dev/null
         xcrun simctl install "$SIM" "$AUS/sim/Build/Products/Release-iphonesimulator/App.app"
         xcrun simctl launch "$SIM" "$BUNDLE_ID"
         laeuft() { xcrun simctl spawn "$SIM" launchctl list | grep "UIKitApplication:$BUNDLE_ID" > /dev/null; }
         for t in 10 40; do
           sleep $([ $t = 10 ] && echo 10 || echo 30)
-          xcrun simctl io "$SIM" screenshot "$AUS/start-${t}s.png" > /dev/null 2>&1
+          xcrun simctl io "$SIM" screenshot "$AUS/start-${t}s.png"
           laeuft || { echo "FEHLER: Die App ist nach dem Start abgestürzt."; exit 1; }
         done
         echo "Die App läuft nach 40 Sekunden noch. Bilder: start-10s.png, start-40s.png"

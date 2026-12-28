@@ -8,7 +8,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        guard let windowScene = scene as? UIWindowScene else { return }
+        // Nur das Fenster auf dem iPhone selbst: Für Fernseher (AirPlay, Kabel) käme sonst ein zweites Spiel statt der Spiegelung.
+        guard let windowScene = scene as? UIWindowScene, session.role == .windowApplication else { return }
 
         window = UIWindow(windowScene: windowScene)
         window?.rootViewController = CAPBridgeViewController()
