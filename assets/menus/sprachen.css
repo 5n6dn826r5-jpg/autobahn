@@ -48,20 +48,6 @@
 [dir="rtl"] #screen .shhero.purple::before { background: linear-gradient(90deg, #09081999, transparent 70%), url("../pass/midnight.webp") center / cover no-repeat; }
 [dir="rtl"] #screen .shhero.blue::before { background: #030711 url("nitro-shop.webp") center / cover no-repeat; }
 
-/* ---------- Knopf im Hauptmenü (gleiche Bauart wie die Streckenwahl darunter) ---------- */
-#sprachpille {
-  position: fixed; inset-inline-start: calc(var(--stage-x) + var(--safe-l) + 14px); bottom: calc(var(--safe-b) + var(--bar-h) + 130px);
-  display: flex; align-items: center; gap: 8px; height: var(--ho-hit); padding-block: 0; padding-inline: 16px 18px; border: 0;
-  background: rgba(14, 16, 21, 0.86); color: var(--ho-white); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  font: italic 700 17px/1 var(--fam-cond); letter-spacing: 0.04em; pointer-events: none; cursor: pointer;
-}
-#title.show #sprachpille { pointer-events: auto; }
-#sprachpille svg { color: var(--ho-red); flex: none; }
-#sprachpille b { font-weight: 600; unicode-bidi: isolate; }
-#sprachpille i { width: 8px; height: 8px; border-radius: 50%; background: var(--ho-red); }
-#sprachpille:active { transform: scale(0.97); }
-#sprachpille:focus-visible { outline: 2px solid var(--ho-red); outline-offset: 3px; }
-
 /* ---------- Eintrag in den Einstellungen ---------- */
 .sprachzeile { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; margin: 0 0 12px; padding: 8px 14px; border: 1px solid var(--ho-rule); border-radius: var(--ho-r-s); background: linear-gradient(100deg, #1d2027, #14161b); color: var(--ho-white); text-align: start; cursor: pointer; }
 .sprachzeile > svg:first-child { color: var(--ho-red); flex: none; }
