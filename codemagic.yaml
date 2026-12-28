@@ -32,7 +32,7 @@ definitions:
         xcodebuild -project App.xcodeproj -scheme App -configuration Release \
           -destination 'generic/platform=iOS' -archivePath "$AUS/App.xcarchive" archive \
           CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" > "$LOG" 2>&1 \
-          || { grep -E 'error:' "$LOG" | sort -u | head -30; tail -40 "$LOG"; exit 1; }
+          || { grep -E 'error:' "$LOG" | sort -u | head -30 || true; tail -40 "$LOG"; exit 1; }
         tail -3 "$LOG"
         echo "Version $VERSION, Build $BUILD"
     - &pruefen
@@ -120,7 +120,7 @@ workflows:
             -exportOptionsPlist "$TMP/export.plist" -exportPath "$TMP/out" \
             -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$LOG" 2>&1 \
-            || { grep -E 'error:' "$LOG" | sort -u | head -30; tail -40 "$LOG"; exit 1; }
+            || { grep -E 'error:' "$LOG" | sort -u | head -30 || true; tail -40 "$LOG"; exit 1; }
           tail -5 "$LOG"
           echo "Hochgeladen. Nach der Verarbeitung bei Apple erscheint der Build in App Store Connect unter TestFlight."
     artifacts:
