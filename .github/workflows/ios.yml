@@ -32,8 +32,7 @@ env:
 jobs:
   ios:
     # Standard ist ein Intel-Mac: Bei den ARM-Macs (macos-26, macos-latest) wurde oft 15 Minuten lang keiner frei.
-    # Fest auf Xcode 26: Mit Xcode 27 gebaute Apps starten ohne „Scene Lifecycle“ nicht,
-    # und den gibt es erst ab Capacitor 8.5 (hier läuft Capacitor 7, wie bei Android).
+    # Neuestes Xcode auf dem Rechner: Seit SceneDelegate.swift (Capacitor 8.5+) startet die App auch mit Xcode 27.
     runs-on: ${{ inputs.rechner || 'macos-26-intel' }}
     timeout-minutes: 60
     steps:
@@ -53,9 +52,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
-      - name: Xcode 26 wählen
+      - name: Neuestes Xcode wählen
         run: |
-          X=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
+          X=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
           sudo xcode-select -s "$X"; xcodebuild -version
       - name: Spiel in die App kopieren
         run: sh tools/ios_www.sh
@@ -92,6 +91,7 @@ jobs:
           [ -z "$(wert NSCameraUsageDescription)$(wert NSMicrophoneUsageDescription)" ] || fehler "Kamera- oder Mikrofon-Berechtigung gefunden"
           [ -f "$APP/Assets.car" ] && [ -n "$(wert CFBundleIcons)" ] || fehler "App-Icon fehlt"
           [ -d "$APP/Base.lproj/LaunchScreen.storyboardc" ] || fehler "Startbildschirm fehlt"
+          [ -n "$(wert UIApplicationSceneManifest)" ] || fehler "Startart (UIApplicationSceneManifest) fehlt, mit Xcode 27 startet die App dann nicht"
           python3 -B tools/dateiliste.py --ordner "$APP/public"
           python3 -c 'import json,sys; sys.exit("url" in json.load(open(sys.argv[1])).get("server",{}))' "$APP/capacitor.config.json" \
             || fehler "Die App würde das Spiel live laden"

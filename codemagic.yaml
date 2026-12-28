@@ -1,6 +1,6 @@
 # Baut die iPhone-App für Highway Overdose bei Codemagic (gleicher Ablauf wie .github/workflows/ios.yml).
 # Es gibt bewusst keinen automatischen Start: Jeder Bau wird in Codemagic von Hand gestartet, damit keine Freiminuten verloren gehen.
-#   ios-testbau    – Bau ohne Signatur mit Prüfung, braucht keine Apple-Schlüssel
+#   ios-testbau    – Bau ohne Signatur mit Prüfung und Start im Simulator (Bilder als Ergebnis), braucht keine Apple-Schlüssel
 #   ios-testflight – derselbe Bau, danach Signatur und Upload zu TestFlight
 # ios-testflight braucht in Codemagic die Variablengruppe „apple“ (alle Werte als „Secret“, nie ins Repo):
 #   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (kompletter Inhalt der .p8-Datei)
@@ -48,10 +48,39 @@ definitions:
         [ -z "$(wert NSCameraUsageDescription)$(wert NSMicrophoneUsageDescription)" ] || fehler "Kamera- oder Mikrofon-Berechtigung gefunden"
         [ -f "$APP/Assets.car" ] && [ -n "$(wert CFBundleIcons)" ] || fehler "App-Icon fehlt"
         [ -d "$APP/Base.lproj/LaunchScreen.storyboardc" ] || fehler "Startbildschirm fehlt"
+        [ -n "$(wert UIApplicationSceneManifest)" ] || fehler "Startart (UIApplicationSceneManifest) fehlt, mit Xcode 27 startet die App dann nicht"
         python3 -B tools/dateiliste.py --ordner "$APP/public"
         python3 -c 'import json,sys; sys.exit("url" in json.load(open(sys.argv[1])).get("server",{}))' "$APP/capacitor.config.json" \
           || fehler "Die App würde das Spiel live laden"
         echo "Alles in Ordnung: Das Spiel steckt fest in der App."
+
+    - &starten
+      name: Start im iPhone-Simulator
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        AUS="$CM_BUILD_DIR/build"; LOG="$AUS/simulator.log"
+        cd ios-app/ios/App
+        xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath "$AUS/sim" \
+          CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build > "$LOG" 2>&1 \
+          || { grep -E 'error:' "$LOG" | sort -u | head -30 || true; tail -40 "$LOG"; exit 1; }
+        SIM=$(xcrun simctl list devices available -j | python3 -c '
+        import json, re, sys
+        g = json.load(sys.stdin)["devices"]
+        v = lambda k: [int(x) for x in re.findall(r"\d+", k)]
+        l = [(v(k), d["name"], d["udid"]) for k, ds in g.items() if "iOS" in k for d in ds if d["name"].startswith("iPhone")]
+        l.sort(); print(l[-1][2]); print("Simulator:", l[-1][1], "iOS", ".".join(map(str, l[-1][0])), file=sys.stderr)')
+        xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b > /dev/null
+        xcrun simctl install "$SIM" "$AUS/sim/Build/Products/Release-iphonesimulator/App.app"
+        xcrun simctl launch "$SIM" "$BUNDLE_ID"
+        laeuft() { xcrun simctl spawn "$SIM" launchctl list | grep "UIKitApplication:$BUNDLE_ID" > /dev/null; }
+        for t in 10 40; do
+          sleep $([ $t = 10 ] && echo 10 || echo 30)
+          xcrun simctl io "$SIM" screenshot "$AUS/start-${t}s.png" > /dev/null 2>&1
+          laeuft || { echo "FEHLER: Die App ist nach dem Start abgestürzt."; exit 1; }
+        done
+        echo "Die App läuft nach 40 Sekunden noch. Bilder: start-10s.png, start-40s.png"
 
 workflows:
   ios-testbau:
@@ -59,8 +88,8 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
-      # Fest auf Xcode 26: Mit Xcode 27 gebaute Apps starten ohne „Scene Lifecycle“ nicht (Capacitor 7).
-      xcode: 26.6
+      # Feste Xcode-Version: Apple verlangt ab April 2027 Xcode 27 (braucht Capacitor 8.5+ und SceneDelegate.swift).
+      xcode: 27.2
       node: 22
       vars: &werte
         BUNDLE_ID: com.highwayoverdose.game
@@ -70,8 +99,11 @@ workflows:
       - *capacitor
       - *bauen
       - *pruefen
+      - *starten
     artifacts:
       - build/bau.log
+      - build/simulator.log
+      - build/start-*.png
 
   ios-testflight:
     name: iPhone-App zu TestFlight
@@ -80,7 +112,7 @@ workflows:
     environment:
       groups:
         - apple
-      xcode: 26.6
+      xcode: 27.2
       node: 22
       vars: *werte
     scripts:
