@@ -16,6 +16,11 @@ on:
         description: 'Zu TestFlight hochladen'
         type: boolean
         default: false
+      rechner:
+        description: 'GitHub-Rechner (alle kostenlos; anderen wählen, wenn keiner frei wird)'
+        type: choice
+        default: macos-26-intel
+        options: [macos-26-intel, macos-26, macos-15-intel, macos-15]
   push:
     branches: [main]
     paths: ['ios-app/**', 'tools/ios_www.sh', 'tools/dateiliste.py', '.github/workflows/ios.yml']
@@ -26,9 +31,10 @@ env:
   HOCHLADEN: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight }}
 jobs:
   ios:
-    # Fest auf macOS 26 mit Xcode 26: Mit Xcode 27 gebaute Apps starten ohne „Scene Lifecycle“ nicht,
+    # Standard ist ein Intel-Mac: Bei den ARM-Macs (macos-26, macos-latest) wurde oft 15 Minuten lang keiner frei.
+    # Fest auf Xcode 26: Mit Xcode 27 gebaute Apps starten ohne „Scene Lifecycle“ nicht,
     # und den gibt es erst ab Capacitor 8.5 (hier läuft Capacitor 7, wie bei Android).
-    runs-on: macos-26
+    runs-on: ${{ inputs.rechner || 'macos-26-intel' }}
     timeout-minutes: 60
     steps:
       - name: Secrets prüfen
