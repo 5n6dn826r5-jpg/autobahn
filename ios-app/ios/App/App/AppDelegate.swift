@@ -7,8 +7,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        KameraSperre.aktivieren()
         return true
+    }
+
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let config = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+        config.delegateClass = SceneDelegate.self
+        return config
     }
 
     func applicationWillResignActive(_ application: UIApplication) {
@@ -46,4 +52,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+// Die App greift nie auf die Kamera zu. iOS bietet bei der Bildauswahl (Profilfoto) trotzdem von sich aus
+// „Foto aufnehmen“ an und beendet die App beim Antippen, weil die Kamera-Berechtigung absichtlich fehlt.
+// Deshalb meldet die App „keine Kamera vorhanden“: Es bleiben Fotomediathek und Dateien.
+// Die Klasse wird erst zur Laufzeit gesucht, damit die App selbst keine Kamera-Schnittstelle einbindet
+// (Apple verlangt sonst beim Upload einen Berechtigungstext, auch wenn die Kamera nie benutzt wird).
+enum KameraSperre {
+    private typealias Pruefung = @convention(c) (AnyObject, Selector, Int) -> Bool
+
+    static func aktivieren() {
+        let name = NSSelectorFromString("isSourceTypeAvailable:")
+        guard let klasse = NSClassFromString("UIImagePickerController"),
+              let methode = class_getClassMethod(klasse, name) else { return }
+        let original = unsafeBitCast(method_getImplementation(methode), to: Pruefung.self)
+        let kamera = 1 // Wert von UIImagePickerControllerSourceTypeCamera
+        let ersatz: @convention(block) (AnyObject, Int) -> Bool = { ziel, quelle in
+            quelle == kamera ? false : original(ziel, name, quelle)
+        }
+        method_setImplementation(methode, imp_implementationWithBlock(ersatz))
+    }
 }

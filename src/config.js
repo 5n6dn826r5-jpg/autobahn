@@ -1,6 +1,6 @@
 // Alle Spielwerte an einer Stelle, damit sie nach Testrunden leicht angepasst werden können.
 // Einheiten: Meter, Sekunden, km/h (wo angegeben).
-import { t } from './i18n.js?v=20261229210547';
+import { t } from './i18n.js?v=20261229210611';
 
 export const ROAD = {
   laneWidth: 3.75,          // deutsche Autobahn: 3,75 m pro Spur
@@ -293,11 +293,12 @@ export const EVENTS = {
   },
 };
 
-// Werbung: nur belohnte Videos, die man selbst antippt. Aktiv nur mit AdMob-Plugin (Android-Test-App),
+// Werbung: nur belohnte Videos, die man selbst antippt. Aktiv nur mit AdMob-Plugin (Android-Test-App, iPhone-App),
 // vorerst ausschließlich Google-Testanzeigen. Alles hier zentral einstellbar.
 export const ADS = {
   test: true,                                              // Testanzeigen (keine echte Werbung, kein Geld)
-  rewardedId: 'ca-app-pub-3940256099942544/5224354917',    // Google-Testanzeige „belohntes Video“
+  rewardedId: 'ca-app-pub-3940256099942544/5224354917',    // Google-Testanzeige „belohntes Video“ (Android)
+  rewardedIdIos: 'ca-app-pub-3940256099942544/1712485313', // dasselbe fürs iPhone
   freeCoins: 1000, freeNitro: 1, freePerDay: 3,
   xpPerDay: 3,                                             // „Doppelte XP für die nächste Fahrt“ per Video
   wheelPerDay: 1,                                          // Glücksrad per Video

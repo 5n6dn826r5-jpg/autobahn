@@ -32,7 +32,7 @@ Die Kennungen (`id`, Store-Produkt-IDs) nie ändern – Apple und Google erlaube
 | Diamanten per Geschenkcode | `supabase-codes-diamanten.sql` (Buchung aufs angemeldete Konto), Codes: `tools/giftcodes.py create --diamonds N` |
 | Spiel: Ablauf | `src/shop.js` · Oberfläche `src/shopui.js` · Stil am Ende von `style.css` |
 | Website | `shop.html`, `shop-en.html`, `shop.js`, `shop-katalog.js`, Stil am Ende von `site.css` |
-| Native Käufe | Plugin `@capgo/native-purchases@7.16.0` in `ios-app/`; in `android-app/` erst mit der nächsten APK (siehe Google Play) |
+| Native Käufe | Plugin `@capgo/native-purchases@8.11.2` in `ios-app/`; in `android-app/` erst mit der nächsten APK (siehe Google Play). `ios-app/capacitor.config.json` braucht `plugins.NativePurchases.autoFinishTransactions: false`, sonst schließt das Plugin bezahlte Käufe beim App-Start ab, bevor der Server sie gutgeschrieben hat |
 
 ## Sicherheit in Kürze
 * Guthaben nur auf dem Server, Spieler haben keine Schreibrechte. Jede Ausgabe hat eine Vorgangs-ID, Abzug und Gegenleistung laufen in einer Transaktion (Zeilensperre gegen gleichzeitige Ausgaben).
@@ -49,6 +49,7 @@ Die Kennungen (`id`, Store-Produkt-IDs) nie ändern – Apple und Google erlaube
 * `node tests/server-sql.test.mjs` – alle SQL-Dateien in dokumentierter und in gemischter Reihenfolge, Rechte, Codes, Stufenkauf, Bestellungen
 * `node tests/server-preise.test.mjs`, `node tests/server-regeln.test.mjs` – Preisprüfung, Rekorde und Belege
 * `node tests/server-checkout.test.mjs` – Server-Funktionen (braucht Deno)
+* `node tests/shop-kauf.test.mjs` – Käufe in der App gegen eine nachgestellte Kauf-Erweiterung: Kauf, Abbruch, Server weg und Wiederherstellung (Neustart, Rückkehr in die App, Anmeldung)
 
 ## Schritte vor dem Live-Verkauf
 ### Recht und Steuern (vorher klären)

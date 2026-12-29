@@ -1,0 +1,209 @@
+# Baut die iPhone-App für Highway Overdose bei Codemagic (gleicher Ablauf wie .github/workflows/ios.yml).
+# Es gibt bewusst keinen automatischen Start: Jeder Bau wird in Codemagic von Hand gestartet, damit keine Freiminuten verloren gehen.
+#   ios-testbau    – Bau ohne Signatur mit Prüfung und Start im Simulator (Bilder als Ergebnis), braucht keine Apple-Schlüssel
+#   ios-testflight – derselbe Bau, danach Signatur und Upload zu TestFlight
+# ios-testflight braucht in Codemagic die Variablengruppe „apple“ (alle Werte als „Secret“, nie ins Repo):
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (kompletter Inhalt der .p8-Datei)
+# Der API-Schlüssel braucht die Rolle „Admin“: Apple verwaltet das Verteilungszertifikat, das darf nur diese Rolle nutzen.
+definitions:
+  scripts:
+    - &spiel
+      name: Spiel in die App kopieren
+      script: sh tools/ios_www.sh
+    - &capacitor
+      name: Capacitor
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        cd ios-app
+        npm ci --no-audit --no-fund
+        npx cap sync ios
+    - &bauen
+      name: Bauen (ohne Signatur)
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        xcodebuild -version
+        [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "Ungültige Version: nur Zahlen und Punkte, z. B. 1.0.0"; exit 1; }
+        # Build-Nummer steigt mit jedem Lauf (TestFlight nimmt keine doppelt). +100: Abstand zu den GitHub-Läufen.
+        BUILD=$((PROJECT_BUILD_NUMBER + 100))
+        AUS="$CM_BUILD_DIR/build"; mkdir -p "$AUS"; LOG="$AUS/bau.log"
+        cd ios-app/ios/App
+        xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+          -destination 'generic/platform=iOS' -archivePath "$AUS/App.xcarchive" archive \
+          CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" > "$LOG" 2>&1 \
+          || { grep -E 'error:' "$LOG" | sort -u | head -30 || true; tail -40 "$LOG"; exit 1; }
+        tail -3 "$LOG"
+        echo "Version $VERSION, Build $BUILD"
+    - &pruefen
+      name: Ergebnis prüfen
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        APP="$CM_BUILD_DIR/build/App.xcarchive/Products/Applications/App.app"
+        wert() { /usr/libexec/PlistBuddy -c "Print :$1" "$APP/Info.plist" 2>/dev/null || true; }
+        fehler() { echo "FEHLER: $1"; exit 1; }
+        echo "App-ID: $(wert CFBundleIdentifier) · Version: $(wert CFBundleShortVersionString) ($(wert CFBundleVersion)) · SDK: $(wert DTSDKName) · Größe: $(du -sh "$APP" | cut -f1)"
+        [ "$(wert CFBundleIdentifier)" = "$BUNDLE_ID" ] || fehler "Falsche App-ID"
+        [ -z "$(wert NSCameraUsageDescription)$(wert NSMicrophoneUsageDescription)" ] || fehler "Kamera- oder Mikrofon-Berechtigung gefunden"
+        [ -f "$APP/Assets.car" ] && [ -n "$(wert CFBundleIcons)" ] || fehler "App-Icon fehlt"
+        [ -d "$APP/Base.lproj/LaunchScreen.storyboardc" ] || fehler "Startbildschirm fehlt"
+        [ -n "$(wert UIApplicationSceneManifest)" ] || fehler "Startart (UIApplicationSceneManifest) fehlt, mit Xcode 27 startet die App dann nicht"
+        [ -z "$(wert NSUserTrackingUsageDescription)" ] || fehler "Tracking-Abfrage (ATT) gefunden, die ist nicht freigegeben"
+        [ "$(wert GADApplicationIdentifier)" = "ca-app-pub-3940256099942544~1458002511" ] || fehler "Werbung: nicht die Test-App-ID von Google"
+        ! grep -rhoE 'ca-app-pub-[0-9]+' "$APP/public/src" | grep -v 3940256099942544 || fehler "Werbung: echte Werbe-ID im Spiel gefunden"
+        grep -q AdMobPlugin "$APP/capacitor.config.json" || fehler "Werbe-Erweiterung fehlt in der App"
+        [ -f "$APP/PrivacyInfo.xcprivacy" ] || fehler "Datenschutz-Manifest fehlt"
+        find "$APP" -name '*.xcprivacy' | while read -r f; do
+          echo "Datenschutz-Manifest ${f#$APP/}: Tracking=$(/usr/libexec/PlistBuddy -c 'Print :NSPrivacyTracking' "$f" 2>/dev/null || echo -) Domains=$(/usr/libexec/PlistBuddy -c 'Print :NSPrivacyTrackingDomains' "$f" 2>/dev/null | tr -d '\n' || true)"
+        done
+        python3 -B tools/dateiliste.py --ordner "$APP/public"
+        python3 -c 'import json,sys; sys.exit("url" in json.load(open(sys.argv[1])).get("server",{}))' "$APP/capacitor.config.json" \
+          || fehler "Die App würde das Spiel live laden"
+        echo "Alles in Ordnung: Das Spiel steckt fest in der App."
+
+    - &starten
+      name: Start im iPhone-Simulator
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        AUS="$CM_BUILD_DIR/build"; LOG="$AUS/simulator.log"
+        cd ios-app/ios/App
+        xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath "$AUS/sim" \
+          CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build > "$LOG" 2>&1 \
+          || { grep -E 'error:' "$LOG" | sort -u | head -30 || true; tail -40 "$LOG"; exit 1; }
+        SIM=$(xcrun simctl list devices available -j | python3 -c '
+        import json, re, sys
+        g = json.load(sys.stdin)["devices"]
+        v = lambda k: [int(x) for x in re.findall(r"\d+", k)]
+        l = [(v(k), d["name"], d["udid"]) for k, ds in g.items() if "iOS" in k for d in ds if d["name"].startswith("iPhone")]
+        l.sort()
+        w = ([x for x in l if re.fullmatch(r"iPhone \d+( Pro)?", x[1])] or l)[-1]  # kein Faltgerät: Bildschirmfoto ginge dort nicht
+        print(w[2]); print("Simulator:", w[1], "iOS", ".".join(map(str, w[0])), file=sys.stderr)')
+        xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b > /dev/null
+        xcrun simctl install "$SIM" "$AUS/sim/Build/Products/Release-iphonesimulator/App.app"
+        xcrun simctl launch "$SIM" "$BUNDLE_ID"
+        laeuft() { xcrun simctl spawn "$SIM" launchctl list | grep "UIKitApplication:$BUNDLE_ID" > /dev/null; }
+        for t in 10 40; do
+          sleep $([ $t = 10 ] && echo 10 || echo 30)
+          xcrun simctl io "$SIM" screenshot "$AUS/start-${t}s.png"
+          laeuft || { echo "FEHLER: Die App ist nach dem Start abgestürzt."; exit 1; }
+        done
+        # Werbung: Meldungen von Google-SDK, Einwilligung und Erweiterung (nur zur Ansicht, hängt am Netz des Rechners)
+        xcrun simctl spawn "$SIM" log show --last 3m --style compact --predicate 'process == "App"' > "$AUS/werbung.log" 2>/dev/null || true
+        grep -iE 'rewarded|<Google>|GADMobile|UserMessaging|\[UMP|consent' "$AUS/werbung.log" | cut -c1-220 | sort -u | head -20 || true
+        echo "Die App läuft nach 40 Sekunden noch. Bilder: start-10s.png, start-40s.png"
+
+workflows:
+  ios-testbau:
+    name: iPhone-App Testbau (ohne Signatur)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      # Feste Xcode-Version: Apple verlangt ab April 2027 Xcode 27 (braucht Capacitor 8.5+ und SceneDelegate.swift).
+      xcode: 27.2
+      node: 22
+      vars: &werte
+        BUNDLE_ID: com.highwayoverdose.game
+        VERSION: "1.0.0"
+    scripts:
+      - *spiel
+      - *capacitor
+      - *bauen
+      - *pruefen
+      - *starten
+    artifacts:
+      - build/bau.log
+      - build/simulator.log
+      - build/werbung.log
+      - build/start-*.png
+
+  ios-testflight:
+    name: iPhone-App zu TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      groups:
+        - apple
+      xcode: 27.2
+      node: 22
+      vars: *werte
+    scripts:
+      - name: Apple-Schlüssel prüfen
+        script: |
+          #!/bin/bash
+          fehlt=0
+          for n in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!n:-}" ]; then echo "Variable $n fehlt in der Gruppe „apple“."; fehlt=1; fi
+          done
+          [ $fehlt = 0 ] || exit 1
+          # Form prüfen, bevor Bauminuten verbraucht werden. Werte werden nie ausgegeben.
+          [[ "$(tr -d '[:space:]' <<< "$ASC_KEY_ID")" =~ ^[A-Z0-9]{10}$ ]] || { echo "ASC_KEY_ID sieht falsch aus: 10 Zeichen, nur Großbuchstaben und Zahlen."; fehlt=1; }
+          [[ "$(tr -d '[:space:]' <<< "$ASC_ISSUER_ID")" =~ ^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$ ]] || { echo "ASC_ISSUER_ID sieht falsch aus: Form 8-4-4-4-12 Zeichen mit Bindestrichen."; fehlt=1; }
+          printf '%s' "$ASC_KEY_P8" | python3 tools/p8_ordnen.py | openssl pkey -noout 2>/dev/null \
+            || { echo "ASC_KEY_P8 ist kein vollständiger Schlüssel: ganzen Text der .p8-Datei einfügen, von BEGIN bis END."; fehlt=1; }
+          exit $fehlt
+      - *spiel
+      - *capacitor
+      - *bauen
+      - *pruefen
+      - name: Signieren und zu TestFlight hochladen
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          umask 077
+          bash tools/ios_huellen.sh "$CM_BUILD_DIR/build/App.xcarchive/Products/Applications/App.app"
+          TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+          KEY="$TMP/AuthKey.p8"
+          printf '%s' "$ASC_KEY_P8" | python3 tools/p8_ordnen.py > "$KEY"
+          ASC_KEY_ID="$(tr -d '[:space:]' <<< "$ASC_KEY_ID")"
+          ASC_ISSUER_ID="$(tr -d '[:space:]' <<< "$ASC_ISSUER_ID")"
+          APPLE_TEAM_ID="$(tr -d '[:space:]' <<< "$APPLE_TEAM_ID")"
+          cat > "$TMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          LOG="$TMP/upload.log"
+          exportieren() {
+            xcodebuild -exportArchive -archivePath "$CM_BUILD_DIR/build/App.xcarchive" \
+              -exportOptionsPlist "$TMP/export.plist" -exportPath "$1" \
+              -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+              -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$LOG" 2>&1 \
+              || { grep -E 'error:' "$LOG" | sort -u | head -30 || true; tail -40 "$LOG"; exit 1; }
+          }
+          # 1. Erst nur hier signieren und jede Signatur prüfen, bevor etwas zu Apple geht.
+          exportieren "$TMP/pruef"
+          mkdir "$TMP/ipa"; unzip -q "$TMP/pruef"/*.ipa -d "$TMP/ipa"
+          schlecht=0
+          for C in "$TMP"/ipa/Payload/App.app/Frameworks/*.framework "$TMP/ipa/Payload/App.app"; do
+            N="$(basename "$C")"
+            SOLL="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$C/Info.plist")"
+            INFO="$(codesign -dvv "$C" 2>&1 || true)"
+            REGEL="$(codesign -d -r- "$C" 2>/dev/null | tr -d '"' || true) "
+            if ! grep -qE '^Authority=(Apple|iPhone) Distribution' <<< "$INFO"; then
+              echo "FEHLER: $N hat keine Verteilungs-Signatur"; schlecht=1
+            elif [[ "$REGEL" != *"identifier $SOLL "* ]]; then
+              echo "FEHLER: $N verlangt eine andere Kennung als $SOLL"; schlecht=1
+            elif ! codesign --verify --deep --strict "$C" 2>/dev/null; then
+              echo "FEHLER: $N erfüllt die eigene Signaturregel nicht"; schlecht=1
+              ! LC_ALL=C grep -qE '[^ -~]|CN[]] = 0x' <<< "$REGEL" || echo "  Hinweis: Der Name im Zertifikat enthält Sonderzeichen, das ist ein bekannter Apple-Fehler."
+            else
+              echo "Signatur in Ordnung: $N"
+            fi
+          done
+          [ $schlecht = 0 ] || { echo "Nicht hochgeladen."; exit 1; }
+          # 2. Dasselbe Archiv mit denselben Einstellungen hochladen.
+          /usr/libexec/PlistBuddy -c 'Set :destination upload' "$TMP/export.plist"
+          exportieren "$TMP/out"
+          tail -5 "$LOG"
+          echo "Hochgeladen. Nach der Verarbeitung bei Apple erscheint der Build in App Store Connect unter TestFlight."
+    artifacts:
+      - build/bau.log
