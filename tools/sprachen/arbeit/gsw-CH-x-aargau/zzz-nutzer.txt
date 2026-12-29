@@ -1,0 +1,372 @@
+0|Mailadrässe oder Passwort stimmt nid.
+3|S Passwort isch z schwach (mindeschtens 8 Zeiche, nid z eifach).
+6|Registriere goht grad nid.
+8|Das het nid klappet. Probiers spöter nomol.
+12|S Aamelde het nid klappet.
+14|Das Konto chasch grad nid lösche. Probiers spöter nomol.
+15|Wenn die Adrässe no nid bestätigt isch, isch es neus Mail underwägs. Lueg au im Spam-Ordner.
+24|Mir händ dis Fahrerprofil nid chönne bestätige.
+27|I dem Code hets Diamante. Die ghöre zu dim Spielkonto: Meld dich aa und lös de Code denn ii. Er bliibt gültig.
+28|Gschänkcodes sind uf em Server no nid iigrichtet.
+38|S Lade vo dere Sicherig het nid klappet. Es isch nüt gänderet worde.
+42|Das het nid klappet: De Spicher vom Grät isch voll oder gsperrt.
+43|Spichere isch blockiert
+44|Din Browser git em Spiel kei Spicher. Fahre chasch, aber wenn du zuemachsch, isch alles weg. Erlaub d Websitedate für die Siite oder gang us em private Modus use.
+47|S Spiel lauft i emene andere Fänschter mit emene andere Profil. Damit nüt überschribe wird, spicheret das Fänschter nümm.
+50|Din letschte Spielstand isch beschädigt gsi. Du spielsch jetzt mit de Sicherig vom <b>{time}</b>. Was du nochher gfahre oder gchauft hesch, fählt. Di beschädigt Datei händ mir ufbhalte.
+53|Spielstand nid läsbar
+54|Din Spielstand uf dem Grät isch beschädigt. Mir händ nüt überschribe. Bis du dich entscheidsch, wird nüt gspicheret.
+58|Das Fänschter spicheret nid
+59|Nid läsbar, es wird nüt gspicheret
+69|{count, plural, one {# Rundi} other {# Runde}}
+89|{count, plural, one {# Auto ghört dir} other {# Autos ghöre dir}}
+98|Drabliibe
+101|{count, plural, one {# Strecki mit 5 km} other {# Strecke mit 5 km}}
+130|Spichere
+138|Hesch scho
+142|Das het nid klappet. Probiers spöter nomol.
+198|Laterneliecht
+222|Beschtelischte
+223|Bis zum Extraläbe
+224|Für d Beschtelischte zählt d Fahrt bis {distance}. Det bisch noch em Crash wiitergfahre, und d Pünkt, wo nochher chöme, zähle nur fürs Resultat vo de Rundi.
+244|Kei Belohnig, aber d Fahrt zählt
+275|Zum Dreie wische
+298|So heisse mehreri Spieler – nimm d Fahrer-ID.
+305|Dis Online-Profil isch uf dem Grät nid aagmeldet.
+308|Das isch grad nid verfüegbar. Probiers spöter nomol.
+310|Het nid klappet.
+318|{rounds, plural, one {# Rundi} other {# Runde}} · beidi fahre gliichziitig im gliiche Verkehr · wer zerscht crasht, verlürt d Rundi · ohni Polizei und Kontrollverluscht
+323|Adde
+339|Fründ entfernt. Gteilti Geischter gsehnd ihr jetzt beidi nümm.
+361|Ziite zähle nur, wenn d Version vo Strecki, Auto und Regle gliich isch. En Strich heisst: no kei Ziit gmeldet.
+362|Vergliich nid möglich.
+366|Gteilti Fahrt vo
+377|Beidi starte im gliiche Verkehr, er reagiert druf, wie du fahrsch. Ohni Nitro, Extraläbe und Extras. De Geischt cha dich nid ramme.
+379|Gteilti Ziitrenne
+388|Usgwählti Fründe chönd gäge dini Fahrt aaträte. Si gsehnd nur Ziit und Fahrlinie. Du chasch d Freigab jederziit zruggzieh. Fründe, wo nid usgwählt sind, händ denn kei Zuegriff meh.
+390|D Ziit isch nid aagnoh worde.
+391|S Teile het nid klappet.
+392|{count, plural, one {Mit # Fründ gteilt.} other {Mit # Fründe gteilt.}}
+396|D Iiladig het nid klappet.
+408|1v1 · {rounds, plural, one {# Rundi} other {# Runde}}
+426|Revanche het nid klappet – lad über d Fründelischte ii.
+429|Verbindig verlore – Match abbroche, zählt nid.
+430|Kei Verbindig möglich – Match abbroche, zählt nid.
+431|{name} isch nid cho – Match abbroche.
+432|{name} isch us em Match gange – de Match zählt nid.
+437|Hesch scho
+438|Hesch no nid
+468|Dir ghöre scho alli verfüegbare Autos.
+471|Favorite sind immer Autos, wo dir ghöre.
+475|Autos, wo du chasch chaufe, ghöre dir no nid.
+477|«Hesch no nid» zeige
+500|100 Runde fahre, jedi mindeschtens 1 km
+501|Runde
+508|Über alli Runde total {points} Pünkt sammle
+510|OVERDOSE im Rivale-Modus schloh (s Auto chasch nid chaufe)
+519|Farbkreis: Farbton und Sättigig
+567|Sprach uswähle
+568|Sprach sueche
+570|Sprach vom Grät bruuche
+573|Alli Sprache
+574|Kei passendi Sprach gfunde.
+578|Die Sprach mues zerscht glade werde, aber grad fählt d Verbindig. Es bliibt bi {name}.
+579|Ohni Verbindig chasch {wanted} nid lade. Bis das goht, lauft s Spiel uf {name}.
+580|Sprach gänderet
+582|Sprach
+583|Sprach ändere
+584|Sprach: {name}. Sprach uswähle
+623|Föif Strecke
+626|21 Reihe, jedi mit föif Stufe. Uf Stufe V gits en Profiltitel. Dini bisherige Fahrte zähle mit.
+641|Zählt bi Klassisch, Geischterfahrer und 1v1, aber nid im Ziitrenne und nid gäge Rivale.
+659|{coins, plural, one {Fertig, aber nid abgholt ({days}): {tasks}. Di # Münze isch dir scho guetgschribe.} other {Fertig, aber nid abgholt ({days}): {tasks}. Di # Münze sind dir scho guetgschribe.}}
+717|Bisch blitzt worde
+733|Dis erschte Auto
+758|Eigeni Bilder bliibe privat uf dem Grät.
+766|HEIC cha dä Browser nid ufmache. Bitte nimm es JPG.
+767|Das Bild isch nid läsbar.
+786|Dä Name isch nid erlaubt. Bitte nimm en andere.
+788|Am Spichere …
+793|S Spichere het nid klappet – es isch nüt abzoge worde.
+807|<b>Link im WhatsApp, Instagram & Co. ufgmacht?</b> Det gohts nid. Kopier de Link und mach ihn im <b>Safari</b> uf.
+842|{xp} XP fähle
+849|Zeig si mir
+910|Gummirauch Wiiss-Silber
+911|Gummirauch Lila
+912|Gummirauch Rot
+920|Pannespur-Chönig
+943|I dere Saison nid im Pass.
+945|Pass-Boost · nid s Härz vo de Strecki
+947|{count, plural, one {# Fahrt} other {# Fahrte}} ohni Beschtelischte
+948|{count, plural, one {Mit dem Boost zählt di nächscht Fahrt nid für d Beschtelischte.} other {Mit dem Boost zähle di nächschte # Fahrte nid für d Beschtelischte.}}
+949|Aktiv
+963|Premium isch grad nid verfüegbar.
+971|{title} isch aktiv
+997|{count, plural, one {Fahr # Rundi mit meh als {min} km} other {Fahr # Runde mit meh als {min} km}}
+999|{count, plural, one {# Rundi mit Multiplikator ×{min}} other {# Runde mit Multiplikator ×{min}}}
+1000|Chum i {count, plural, one {# Rundi} other {# Runde}} uf Multiplikator ×{min}
+1004|Fahr i {count, plural, one {# Rundi} other {# Runde}} a je {min, plural, one {# Usfahrt} other {# Usfahrte}} verbii
+1009|{count, plural, one {# Rundi} other {# Runde}} mit meh als {min} km/h
+1010|Chum i {count, plural, one {# Rundi} other {# Runde}} uf {min} km/h
+1020|Loh dich {count}× lo blitze
+1027|Fahr {count, plural, one {# Rundi} other {# Runde}}
+1031|{info}. Fahrte mit Boost zähle nid für d Beschtelischte. Aktiviere chasch de Boost im Pass under «{tab}».
+1035|Hindergrund vo dinere Fahrercharte und vo dim Iitrag i de Beschtelischte.
+1036|Rahme um dis Profilbild – im Profil und i de Beschtelischte.
+1039|Farbige Gummirauch bi Doppel- und Slalom-Manöver und wenn du d Kontrolle verlürsch. Tuning → Optik → Extras → Rauch.
+1040|Bim Losfahre dreie d Räder churz dure – mit Rauch i dinere Rauchfarb.
+1042|Drei Chnäll mit Flamme und Funke, wenn s Nitro fertig isch. Tuning → Optik → Extras → Uspuff.
+1061|{codes} · no nid fertig
+1171|Offline: Öb s Nummereschild frei isch, wird erscht bim Spichere prüeft.
+1174|S Nummereschild ladt grad nid. Lueg, öb du Verbindig hesch.
+1176|Die Zeichefolg isch nid erlaubt.
+1177|{field}: gits nid.
+1181|{field}: Die Kombination wird nid vergäh.
+1182|{field}: wird nid vergäh.
+1191|{field}: «{char}» isch nid erlaubt.
+1197|Zwei Buechstabe, drei Ziffere, zwei Buechstabe, z. B. AB 123 CD (ohni O, Q, V, W, X, Y; nid mit Z).
+1199|Format 1-ABC-123: Ziffer 1–9, drei Buechstabe, drei Ziffere.
+1201|Vier Ziffere und drei Konsonante, z. B. 1234 BCD (kei Vokal, keis Q, keis Ñ).
+1202|Format AA-123-AA (ohni I, O, U; nid SS, nid WW am Aafang).
+1203|Drei Buechstabe (A B E Z H I K M N O P T Y X), Strich, vier Ziffere.
+1204|Drei oder vier Ziffere, Strich, eine oder zwei Buechstabe, z. B. 123-AB.
+1205|Zwei Buechstabe, drei Ziffere, zwei Buechstabe, z. B. GH 123AB (ohni I, O, Q, U).
+1208|D Serie passt nid zum Kreiscode (2 Buechstabe: 12345, 1234A, 123AC; 3 Buechstabe: A123, 12AC).
+1209|Drei oder vier Ziffere, Strich, zwei Buechstabe, z. B. 123-AB.
+1211|Drei Ziffere (101–999) und zwei Buechstabe A–Q, z. B. 234-AB.
+1213|520 × 120 bzw. 300 × 200, Schrifthöchi 67 mm, Randstreife rot-wiiss-rot (Streifehöchi 8 mm gschätzt). Landeswappe starch vereifacht, mit Landesname. Schrift: D-DIN, em Original ähnlich. Behördechürzel (BH, BP, FV, JW, Landesregierige) chasch nid uswähle. Chürzel B = Bregenz (d Quelle nennt B au für di burgeländisch Landesregierig).
+1215|520 × 110, Schrift und Rand rubinrot (RAL 3003). Format Ziffer-drei Buechstabe-drei Ziffere.
+1216|Mass vorne 300 × 80, hinde 500 × 110 oder 300 × 160 (Wikipedia/VTS). Schrift: D-DIN, de Schwiizer Schilderschrift ähnlich. Höchschtens 6 Ziffere; d Höchschtwärt vo de Kantön sind nid einzeln belegt. Rand und Schrifthöchi sind us Referenzbilder abgleitet.
+1219|500 × 110, Nummere gilt fürs ganze Land: vier Ziffere und drei Konsonante (B C D F G H J K L M N P R S T V W X Y Z).
+1220|520 × 110, Nummere gilt fürs ganze Land (nid a en Ort bunde). Fäld rechts: Departementsnummere frei wählbar. Buechstabe ohni I, O, U; SS und WW werde nid vergäh.
+1221|Vorne wiiss, hinde gäl, Zeichehöchi 79 mm, Gruppeabstand 33 mm. Di vorgschribe Schrift (Charles Wright 2001) isch nid frei: D-DIN Bold isch ähnlich. Ortscode: erschte Buechstabe noch DVLA-Gebiet (ohni I, Q, Z), zweite ohni I, Q, Z (nid jedi Kombination isch würklich vergäh). Nordirland-Format no offe.
+1223|520 × 110. Kroatischs Wappe zwüsche Stadtcode und Ziffere. Q, W, X, Y werde nid bruucht.
+1225|Wiissi Schrift uf Schwarz, Eckeradius 1 cm, chliises Staatswappe (gold/rot gteilt, schwarz umrandet) zwüsche FL und Nummere. Schrift wie i de Schwiiz: D-DIN, em Original ähnlich. Bis 5 Ziffere.
+1227|D Kenteken-Schrift isch nid frei: D-DIN Bold isch ähnlich. Wie d Ziile uf em 340 × 210-Schild ufgteilt sind, isch nid belegt (aagnoh: Gruppe 1–2 obe, Gruppe 3 unde).
+1228|520 × 110. Kreiscodes mit zwei Buechstabe: 5 Ziffere, 4 Ziffere + Buechstabe oder 3 Ziffere + 2 Buechstabe; mit drei Buechstabe: Buechstabe + 3 Ziffere oder 2 Ziffere + 2 Buechstabe. Keis Q; B, D, I, O, Z nid i de Serie.
+1230|520 × 110, blaue TR-Streife ohni EU-Stärn. Name vo de Schrift nid aagäh: D-DIN Bold isch ähnlich. Buechstabe ohni Ç Ğ İ Ö Ş Ü Q W X; noch em Provinzcode höchschtens 6 Zeiche.
+1231|520 × 110, wiiss reflektierend, schwarze Rahme 4 mm, schwarzi Schrift. Regionalcode, Wappe, drei Ziffere (ab 101), Strich, zwei Buechstabe A–Q.
+1233|Sammle Respekt bi normale Fahrte und schaff d Ufgab vom nächschte Rivale – denn forderet er dich use. Im Renne fahrsch en Leihwage i Serie.
+1237|BODIGET
+1238|Din Respekt
+1242|{n} Respekt
+1250|Respekt {n} / {goal}
+1260|{ps} PS · 0–100 i {time} s · {speed} km/h · Serie, ohni Tuning
+1270|{ruf} Respekt + {task}
+1271|Du hesch alli 10 Rivale bodiget. Du bisch jetzt d Nummere 1.
+1274|Respekt: +{n} (total {total})
+1286|{n} / {goal} km uf de Pannespur fahre
+1287|{goal} km uf de Pannespur fahre
+1315|Vellecht s nächscht Mol, Aafänger.
+1318|Spass-Rivale, überraschend schnäll, nimmt gärn d Pannespur.
+1323|Ui! D Chind schlofe!
+1326|Okay … du bisch guet. D Chind stuune.
+1339|Klassiker gwünne halt.
+1342|Chläbt dir a de Stossstange, dränglet und truckt dich zum Verkehr übere.
+1348|Ich hock dir im Gnick …
+1361|Im Dunkle gseht me dich gar nid.
+1369|Mir sind z zweit. Du nid.
+1386|D Cops schnappe dich zerscht!
+1388|Outlaws gwünne immer.
+1393|Interessant. Das rächne mir jetzt us.
+1399|Okay … du bisch guet. Das isch nid berächnet gsi.
+1403|Zmitzt im Renne chöme Unwätter und en Tunnel derzue.
+1439|Bisch blitzt worde · {speed}
+1455|Di gspicheret Fahrt isch beschädigt.
+1456|Geischt nid glade: {reason} Du fahrsch ohni Geischt.
+1459|Online-Profil nid aagmeldet.
+1465|Geischter sind uf em Server no nid iigrichtet.
+1468|Beände heisst ufgäh: D Ziit zählt denn nid.
+1469|Im Tutorial zählt nüt. Du chasch spöter wiitermache.
+1478|Gschnappt!
+1491|Stauändi
+1500|Neus Event freigschaltet: {event}
+1520|Rundi mit Boost – zählt nid für d Beschtelischte
+1521|1v1-Rundi – zählt nid für d Beschtelischte
+1522|Die Rundi zählt nid für d Beschtelischte.
+1523|Für d Beschtelischte zählt nur d Fahrt bis do.
+1539|Meld dich aa, denn ghöre d Diamante dim Spielkonto.
+1540|Shop nid erreichbar
+1542|Zahlig wird prüeft ({count}). D Diamante chöme, sobald si bestätigt isch.
+1545|D Antwort vom Shop fählt. Mir prüefe, öb öppis abzoge worde isch. Es wird nie doppelt abzoge.
+1546|De Shop isch uf em Server no nid iigrichtet.
+1547|Dir {count, plural, one {fählt no # Diamant} other {fähle no # Diamante}}.
+1552|Din Pass-Stand isch no nid abgliche. Es isch nüt abzoge worde. Wart churz und probiers nomol.
+1554|D Zahlig wird no prüeft. D Diamante chöme, sobald si bestätigt isch.
+1555|Chaufe isch no nid freigschaltet.
+1558|De Store het de Chauf nid abgschlosse.
+1560|Dis Fahrerprofil isch online no nid aagmeldet. Es isch nüt abzoge worde. Start s Spiel neu, sobald du Internet hesch, und probiers nomol.
+1562|De Premium-Pass isch grad nid im Shop.
+1563|De Chauf isch no nid bestätigt. Er wird bim nächschte Start nomol prüeft.
+1564|Das het nid klappet. Es isch nüt abzoge worde.
+1580|Hüt scho dreit – morn wider
+1581|+{coins, plural, one {# Münze} other {# Münze}} und {nitro} Nitro becho.
+1587|1× am Tag dreie – vorher lauft es churzes Video.
+1588|Hüt scho dreit – morn wider.
+1589|Dreie · Video
+1590|S Rad dreit …
+1602|Du zahlsch mit Diamante us dim Guethabe, nid mit echtem Gäld. Zruggtusche goht nid.
+1603|Zahlt wird us dim Guethabe. Zruggtusche goht nid.
+1606|Du bechunsch
+1612|<b>Dir {count, plural, one {fählt no #{open} Diamant{close}} other {fähle no #{open} Diamante{close}}}.</b>
+1620|Priis nid verfüegbar
+1621|No nid freigschaltet
+1622|Nid verfüegbar
+1630|Das chaufsch mit echtem Gäld im Webshop uf highwayoverdose.com. D Diamante chöme denn automatisch is Spiel.
+1632|Diamante verfalle nid, au nid bim Saisonwächsel. Uszahle, zruggtusche oder mit andere Spieler handle goht nid.
+1649|Im Moment lauft kei Saison. Stufe chasch drum grad nid chaufe.
+1655|Du bisch uf Stufe {level} vo {tiers}. Stufe schalte d Belohnige frei, und du holsch si denn ab wie immer. Premium-Belohnige gits nur mit em Premium-Pass – und de isch nid derbii, wenn du Stufe chaufsch.
+1663|Din Fortschritt i de Stufe bliibt. Am Fahrerlevel und a de Beschtelischte änderet sich nüt.
+1687|Solang Nitro aktiv isch, zähle dini Pünkt doppelt. D Kanischter gälte für alli dini Autos.
+1688|Solang Nitro aktiv isch, zähle dini Pünkt ×{n}. D Kanischter gälte für alli dini Autos.
+1692|Nid gnueg Platz
+1693|Du chasch höchschtens {max} Kanischter ha, und du hesch scho {have}. S ganz Paket het nid Platz – drum isch de Chauf gsperrt.
+1694|Du chasch höchschtens {max} Kanischter ha. Du hesch scho {have}, es {free, plural, one {het nur no # Platz} other {händ nur no # Platz}}. S ganz Paket het nid Platz – drum isch de Chauf gsperrt.
+1700|Dir fähle
+1703|Nid gchauft
+1704|Dini Münze lange nümm. Es isch nüt abzoge worde.
+1706|S Spichere vom Spielstand goht grad nid. Es isch nüt abzoge worde.
+1707|Das chasch im Moment nid chaufe. Es isch nüt abzoge worde.
+1719|nid verfüegbar
+1732|Au wenn du beändsch, zählt d Rundi: Pünkt, Kilometer und Münze bliibe.
+1743|Pannespur
+1785|Z lang uf de Pannespur
+1786|Nid fertig gfahre
+1795|Leihwage Serie · ohni Nitro, Extraläbe und Extras
+1808|D Ufzeichnig isch nid vollständig.
+1809|Die Ziit isch gar nid möglich.
+1810|D Ziit passt nid zu de Ufzeichnig.
+1811|D Ziit passt nid zu de Beschtziit, wo gmeldet worde isch.
+1812|D Zwüscheziite fähle.
+1813|D Ufzeichnig cha so nid stimme.
+1815|D Zwüscheziite passe nid zu de Uhr.
+1816|D Zwüscheziite passe nid zu de Fahrt.
+1817|Serie
+1901|Serielack
+1902|Serie · {hex}
+1903|Freii Lackwahl für das Auto freigschaltet – alli Farbe und Oberfläche gratis.
+1904|Freii Lackwahl: Eimol {price} für das Auto zahle, denn sind alli Farbe und Oberfläche gratis. De Serielack isch immer gratis. Guethabe: {balance}
+1921|Farbkreis: Felgefarb
+1922|Seriefelge
+1924|Felgefarb: Eimol {price} für das Auto zahle, denn sind alli Farbe gratis. D Seriefelge isch immer gratis. Guethabe: {balance}
+1930|Farbkreis: Boost-Farb
+1932|Boost-Farb: Eimol {price} für das Auto zahle, denn sind alli Farbe gratis. Original isch immer gratis. Isch nur Optik, meh Leischtig gits nid. Guethabe: {balance}
+1944|Dreie
+1955|Zieh, denn dreit sich s Auto. Ziehsch ufe oder abe, änderet sich de Blickwinkel, mit zwei Finger zoomsch. Zum Ufchläbe «{place}» uswähle.
+1965|Drei Streife
+2010|S Heck bricht us
+2016|Dis Auto rollt scho. Wisch eimol übers Display – denn gohts los und s Menü verschwindet.
+2021|Loh de Finger eifach druf und schieb uf d Siite – wische muesch nid.
+2023|Pannespur
+2024|Churz uf d Pannespur und zrugg
+2025|Rechts isch d Pannespur – fahr churz druf und wider weg. Bliibsch länger als 3 Sekunde, chunt d Polizei. Leitplanke berüehrt = Crash.
+2029|Jedes Manöver git Pünkt. Schaffsch mehreri innert 4 Sekunde, stiigt de Multiplikator bis ×5 (denn gits de «{combo}»). Jede Meter, wo du fahrsch, zählt au.
+2053|Links, rechts, links: drei Spurwächsel schnäll hinderenand.
+2069|Zieh nid i d Kolonne, rausch eifach uf de Spur dernäbe verbii.
+2073|Zwei Laschtwage überhole enand und blockiere zwei Spure. Zieh a beidne verbii.
+2089|Tipp unde rechts uf Nitro: {sec, plural, one {# Sekunde} other {# Sekunde}} meh Tempo und doppelti Pünkt. Do bechunsch 2 Kanischter gratis – Nochschub gits im Shop und bi de Tagesbelohnig.
+2091|Nitro gzündet!
+2092|S Heck bricht us
+2096|Z langsam – s Auto dreit weg. Im echte Spiel wär d Rundi jetzt verbii. Nomol!
+2100|Uf de Pannespur stönd mängisch Panneautos – nid drifahre! De Blitzer bringt derfür Pünkt: je schnäller, umso meh (ab {speed}).
+2101|Bliib uf de drei Fahrspure, denn gohts vo elei.
+2102|Bisch blitzt worde!
+2109|3× z knapp überholt oder z lang uf de Pannespur? Denn chunt d Polizei. Halt dure, bis si ufgit (süsch 30 Sekunde, do nur 12), oder loh si in Verkehr ine crashe. Solang si dich jagt, zähle d Pünkt doppelt.
+2110|Fahr dicht a Autos verbii – denn mues d Polizei uswiiche («{bonus}») und crasht vellecht.
+2114|Je meh Kilometer du total fahrsch, umso meh Events werde freigschaltet: Tunnel, Rettigsgass, Unwätter … Do isch es e Baustell – ei Spur isch gsperrt.
+2120|Noch em Crash gsehsch dini Pünkt, Münze und XP für de Battle Pass. Im Tutorial zählt natürlich nüt dervo.
+2128|D Belohnig hesch scho becho.
+2136|Din Showroom isch dis öffentlich Fahrerprofil: Suech dir do eis vo dine Autos us. Anderi gsehnd das Auto mit Lack, Tuning und Nummereschild, derzue dini Fahrerdate, und chönd es Like gäh. Was öffentlich isch, stellsch i de Iistellige under «Konto» ii.
+2138|I dim Profil (obe links) richtisch dis eigene Nummereschild ii.
+2140|Täglichi und wöchentlichi Ufgabe bringe extra Münze.
+2142|Mit jedere Fahrt sammlisch XP und chunsch Stufe um Stufe wiiter. D Gratis-Reihe bechöme alli, Premium het zuesätzlichi Belohnige.
+2143|Beschtelischte & Fründe
+2164|Beschtelischte
+2172|Alli chöme dir entgäge. Wie lang haltisch dure?
+2176|Live gäge en Fründ, 3 Runde
+2188|{count, plural, one {# Münze nid becho} other {# Münze nid becho}}
+2198|Nitro gzündet
+2213|Zum s Nummereschild ändere bruuchsch {cost}.<br>Du hesch {balance}.<br>Dir fähle no {missing}.
+2221|Gschafft, aber nid abgholt. Scho guetgschribe: {items}.
+2229|Mach zerscht es Fahrerprofil, denn chönd anderi dis Auto gseh.
+2233|Isch gmerkt, aber no nid ufeglade. Das passiert automatisch, sobald de Server wider erreichbar isch.
+2235|Werum wotsch dä Spieler melde? Mir prüefe jedi Meldig.
+2238|Betrug oder Cheate
+2244|Melde goht grad nid. Bitte probiers spöter nomol.
+2246|Mir luege si aa.
+2247|Mir luege si aa. De Spieler isch für dich blockiert.
+2252|Blockierti Spieler gsehsch i de Beschtelischte und im Showroom nid, und ihri 1v1-Iiladige werde dir nid aazeigt.
+2255|Gib din Gschänkcode ii, denn bechunsch exklusivi Belohnige.
+2259|Iifüege isch nid erlaubt – bitte lang druftippe und «Einfügen» uswähle.
+2263|Gascht – nid gsicheret
+2270|Letschti Sicherig: <b>{at}</b> · neui Fortschritt warte no
+2280|S Sichere het nid klappet.
+2286|Gib dini Mailadrässe ii. Du bechunsch en Link zum es neus Passwort setze.
+2288|Als Gascht wird nur uf dem Grät gspicheret. Wenn d App glöscht wird, isch din Fortschritt weg.
+2305|D Passwörter sind nid gliich.
+2311|Glöscht werde dini Aameldig, de Spielstand i de Cloud und dis Online-Profil (Beschtelischte, Fründe, Showroom). Das chasch <b>nümm rückgängig</b> mache.<br><br>De Spielstand uf dem Grät bliibt dir als Gascht.
+2317|S Lösche het nid klappet.
+2320|Uf dem Grät und i dim Konto sind verschiedeni Spielständ. De ander wird ersetzt – vorher mache mir e Sicherig uf em Grät.
+2326|Autos, Teil und Rekord us beidne. Name und Münze chöme us em Konto.
+2334|Waldbrügge und Windräder
+2343|Sandrügge i de Obesunne
+2346|Sandstei und Stahlbrügge
+2359|D Wertig isch überarbeitet worde. Die Rekord bliibe dir, neui Fahrte zähle separat.
+2382|«Hesch scho» aaluege
+2391|{progress} · Ufgab gschafft – gspicheret
+2395|Im Shop chasch das nid chaufe – spiels im Pass frei.
+2400|Dir fähle no {price}
+2413|nid usgwählt
+2416|Serie: Meh Beschleunigig und Höchschttempo gits ab Stufe I.
+2417|Serie: Tüüferlegig, weniger Wanke und meh Rueh bim Spurwächsel gits ab Stufe I.
+2418|Serie: Direkteri Länkig, meh Grip und schnällere Spurwächsel gits ab Stufe I.
+2419|Serie: Längere und stärchere Schub gits ab Stufe I.
+2420|Du hesch di höchscht Stufe. Alli Stufe bliibe gchauft, und du chasch jederziit wächsle.
+2422|Originalteil iibout
+2424|Originalteil iiboue
+2452|Flamme bim Zünde und wenn s Nitro fertig isch · Fählzündige chlöpfe am Schluss und bi Race, wenn du vom Gas gohsch
+2462|D Teil sind grad nid erreichbar. Si chöme, sobald du wider online bisch.
+2464|Für das Modell nid verfüegbar: {parts}.
+2465|Mit eim Chauf schaltisch alli Variante und Oberfläche vo dem Teil frei. Nur Optik: Fahrverhalte und Träfferflächi bliibe gliich.
+2469|Zrugg zu de Beschtelischte
+2477|Dä Showroom isch nid öffentlich.
+2480|Das Auto gits i dinere Spielversion no nid.
+2481|S Lade vom Auto het nid klappet.
+2485|Dini eigene Autos chasch nid like
+2487|Dis Like isch nid gspicheret worde. Probiers nomol.
+2499|Likes becho
+2519|Gliichs Auto für alli · Serie
+2528|Gteilti Fahrte vo Fründe am Lade …
+2529|Gib dir im Fahrerprofil en Name, denn chönd dir Fründe Fahrte als Geischt schicke.
+2530|Uf dere Strecki het no kei Fründ e Fahrt gteilt.
+2531|Gteilti Fahrte sind uf em Server no nid iigrichtet.
+2532|Gteilti Fahrte sind grad nid erreichbar. Fahre chasch trotzdem.
+2533|Gteilti Fahrt
+2538|Beschtelischte
+2546|Die Wuche het no niemer Likes becho.
+2548|Showroom-Lischte grad nid erreichbar (offline?)
+2563|Die Wuche no kei Rundi, wo zählt
+2564|No kei Rundi, wo zählt
+2571|Die Lischte isch uf em Server no nid iigrichtet.
+2572|Lischte grad nid erreichbar (offline?)
+2573|Beschtelischte grad nid erreichbar (offline?)
+2575|Profil grad nid erreichbar.
+2590|– bis zu drei
+2595|{name} usgwählt – gseht me au i de Beschtelischte, i de Fründelischte und im 1v1.
+2598|– Fahrte, Kilometer und Rekord chönd anderi Fahrer gseh
+2599|– dis Profil isch nid öffentlich
+2615|Live · 3 Runde
+2616|Ihr fahre gliichziitig im gliiche Verkehr.
+2620|1v1, Vergliich, gteilti Fahrte
+2638|{name} wett dich als Fründ
+2645|Gib dir im Fahrerprofil en Name, denn gsehsch do Fründschaftsaafroge und gteilti Fahrte.
+2646|Nochrichte vo Fründe sind uf em Server no nid iigrichtet.
+2647|Nochrichte vo Fründe sind grad nid erreichbar.
+2652|Nidrig: weniger Deko, kei Schatte und kei Spieglige, gringeri Uflösig
+2655|Nidrig
+2658|bi nidriger Grafik us
+2660|ohni Kamerafahrte, Liechtimpuls und Zahle, wo ufezähle
+2678|S Spichere het nid klappet
+2679|Dis Grät het kei Platz meh für de Spielstand. Was du ab jetzt verdiensch, isch weg, sobald du zuemachsch. Mach Spicherplatz frei.
+2680|Dis Grät het kei Platz meh für de Spielstand. Was du ab jetzt verdiensch, isch weg, sobald du zuemachsch. Mach Spicherplatz frei oder sichere din Stand mit emene Konto.
+2684|Dis bestätigte Guethabe het für dä Chauf nid glangt. Was du gchauft hesch, isch zrugggäh, und dis Guethabe stimmt wider.

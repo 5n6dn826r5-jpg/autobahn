@@ -1,21 +1,7 @@
-/* Streckenwahl: Knopf unter dem Auto und Seite „Strecke wählen“ (fünf Welten, Vorschaubild je Karte) */
-#worldpill {
-  position: fixed; inset-inline-start: calc(var(--stage-x) + var(--safe-l) + 14px); bottom: calc(var(--safe-b) + var(--bar-h) + 78px); transform: none;
-  display: flex; align-items: center; gap: 8px; height: var(--ho-hit); padding-block: 0; padding-inline: 16px 14px;
-  background: rgba(14, 16, 21, 0.86); color: var(--ho-white); border: 0;
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase;
-  pointer-events: none; cursor: pointer;
-}
-#worldpill > svg:first-child { color: var(--ho-red); }
-#worldpill > svg:last-child { opacity: 0.8; }
-#title.show #worldpill { pointer-events: auto; }
-#worldpill:active { transform: scale(0.97); }
-#worldpill:focus-visible { outline: 2px solid var(--ho-red); outline-offset: 3px; }
-
-.wlist { display: flex; flex-direction: column; gap: 10px; padding: 14px var(--ho-page) calc(var(--safe-b) + 84px); }
+/* Streckenwahl: Kachel neben dem Modus (guthaben.css) und Seite „Strecke wählen“ (fünf Welten, Vorschaubild je Karte) */
+.wlist { touch-action: pan-y; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; padding: 14px var(--ho-page) calc(var(--safe-b) + 84px); }
 .wcard {
-  position: relative; display: flex; align-items: flex-end; min-height: 112px; padding: 14px 16px; border-radius: var(--ho-r-m);
+  position: relative; display: flex; align-items: flex-end; min-height: 148px; touch-action: pan-y; padding: 14px 16px; border-radius: var(--ho-r-m);
   border: 1px solid rgba(255, 255, 255, 0.1); background-color: #14171d; background-position: center; background-size: cover; background-repeat: no-repeat;
   color: #fff; text-align: start; overflow: hidden; cursor: pointer; font: inherit;
 }
@@ -429,7 +415,7 @@
   #screen.view3d .carrow .arrow { height: var(--ho-hit); }
   #screen .tunepanel #tubtn { flex: none; position: sticky; bottom: 0; z-index: 4; }
   #screen .tunepanel #tubtn.own { background: #10141d; }   /* der Inhalt rollt darunter durch */
-  /* Startbild: Anzeigen links oben, Streckenwahl und Hinweis unten, die Fahrbahn bleibt frei */
+  /* Startbild: Anzeigen und Streckenwahl links oben, Hinweis unten, die Fahrbahn bleibt frei */
   #title, body:has(#pchip:not([hidden])) #title { top: calc(var(--safe-t) + 8px); padding-top: 52px; }
   #title::before { top: calc(-1 * (var(--safe-t) + 8px)); height: 100dvh; background: linear-gradient(90deg, rgba(5, 7, 10, 0.86) 0%, rgba(5, 7, 10, 0.5) 34%, transparent 52%); mask-image: none; }
 :where([dir="rtl"]) #title::before{background:linear-gradient(270deg, rgba(5, 7, 10, 0.86) 0%, rgba(5, 7, 10, 0.5) 34%, transparent 52%)}/*rtl*/
@@ -438,8 +424,6 @@
   #pchip { inset-inline-start: calc(var(--rail) + 10px); top: calc(var(--safe-t) + 8px); }
   #pchip#pchip { max-width: 240px; }
   #topicons { top: calc(var(--safe-t) + 8px); }
-  #worldpill { z-index: 3; inset-inline-start: auto; inset-inline-end: calc(var(--safe-r) + 16px); bottom: calc(var(--safe-b) + 18px); transform: none; }
-  #worldpill:active { transform: scale(0.97); }
   #hint.show { inset-inline-start: var(--rail); padding: 40px 220px calc(var(--safe-b) + 26px); background: none; }
   #build { display: none; }
   /* Rivalen und Freunde: flacher Kopf */

@@ -1,6 +1,6 @@
-import { t } from './i18n.js?v=20261228215810';
-import { maxMastery } from './mastery.js?v=20261228215810';
-import { bestAllerZeiten } from './save.js?v=20261228215810';
+import { t } from './i18n.js?v=20261229192337';
+import { maxMastery } from './mastery.js?v=20261229192337';
+import { bestAllerZeiten } from './save.js?v=20261229192337';
 // Banner (Hintergrund der Profilkarte) und Profilrahmen (um das Profilbild).
 // Stil des Logos: Schwarz, Anthrazit, Weiß, Silber, Racing Red. Aussehen in style.css (.bn-… / .fr-…).
 // Freischaltung aus den Profilwerten; „gift“ nur über Geschenkcodes (rewards.items: ["banner:midnight"]).

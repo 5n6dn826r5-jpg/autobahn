@@ -1,58 +1,58 @@
 // Menü im Leerlauf (Leiste unten, Vollbild-Seiten) und Ergebnis-Karte nach der Runde.
-import { createCrashView } from './crashview.js?v=20261228215810';
-import { freeToday, countAd } from './ads.js?v=20261228215810';
-import { ACTIONS } from './scoring.js?v=20261228215810';
-import { CARS } from './garage.js?v=20261228215810';
-import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261228215810';
-import { customFor, selOf, writeSave, setFehlerHook, bestOf, alteRekorde } from './save.js?v=20261228215810';
-import { createWiederherstellung } from './wiederherstellung.js?v=20261228215810';
-import { reducedMotion } from './prefs.js?v=20261228215810';
-import { KLANGGRUPPEN } from './audio.js?v=20261228215810';
-import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached, postLegen, hatPost } from './mail.js?v=20261228215810';
-import { drawPlate } from './plates.js?v=20261228215810';
-import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261228215810';
-import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261228215810';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261228215810';
-import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261228215810';
-import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261228215810';
-import { PASS_PAINTS } from './optik.js?v=20261228215810';
-import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261228215810';
-import { PLATE_FRAMES } from './plateframe.js?v=20261228215810';
-import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261228215810';
-import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261228215810';
-import * as P from './pass.js?v=20261228215810';
-import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART, titelText, verbinde } from './pass-config.js?v=20261228215810';
-import { createPassUI } from './passui.js?v=20261228215810';
-import { EVENTS } from './config.js?v=20261228215810';
-import { AREAS as TUNE_AREAS, areaOf, ROMAN, stagePrice, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261228215810';
-import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261228215810';
-import { vehicleInfo } from './marken.js?v=20261228215810';
-import { createOptikUI } from './optikui.js?v=20261228215810';
-import { createGlowUI } from './glowui.js?v=20261228215810';
-import * as acc from './account.js?v=20261228215810';
-import { createShopUI, gem } from './shopui.js?v=20261228215810';
-import { refresh as shopRefresh } from './shop.js?v=20261228215810';
-import { rpc as rpcOnline } from './online.js?v=20261228215810';
-import { refreshMissions, claimable, dailyState, verpasstVon, verpasstGesehen, tagText } from './missions.js?v=20261228215810';
-import { createAufgaben } from './aufgaben.js?v=20261228215810';
-import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261228215810';
-import { OPTIK_PREIS, KIT_PREIS } from './preise.js?v=20261228215810';
-import { zahle, kaufDialog } from './kauf.js?v=20261228215810';
-import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261228215810';
-import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261228215810';
-import { TT, ttBest, ttAlt, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261228215810';
-import { loadOwnGhost } from './replay.js?v=20261228215810';
-import { masteryOf, MASTERY_KM, masteryBadges } from './mastery.js?v=20261228215810';
-import { KIT_PARTS, KIT_VARIANTEN, KIT_FINISHS, kitSets, kitVarianten, kitPlan, kitAussehen, kitStatus, sanitizeKit, pflegeKit, ladeTeile, spaeter } from './bodykit.js?v=20261228215810';
-import { GF_TABS, ANSICHTEN, createGarageListe } from './garageliste.js?v=20261228215810';
-import { createEbenen } from './ebenen.js?v=20261228215810';
-import { createMeldungen } from './meldungen.js?v=20261228215810';
-import { eigenerPlatz } from './leaderboard.js?v=20261228215810';
-import { freischaltungen, enqueueUnlocks, unlockQ } from './unlock.js?v=20261228215810';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261228215810';
-import { ownedTitles } from './titles.js?v=20261228215810';
-import { ROMAN as AROMAN, CATEGORIES, catName, TOTAL, rowState, achvCount } from './achievements.js?v=20261228215810';
-import { t, th, roh, zahl, dez, kmh, prozent, datum, uhrzeit, gross, gibts, beiWechsel } from './i18n.js?v=20261228215810';
+import { createCrashView } from './crashview.js?v=20261229192337';
+import { freeToday, countAd } from './ads.js?v=20261229192337';
+import { ACTIONS } from './scoring.js?v=20261229192337';
+import { CARS } from './garage.js?v=20261229192337';
+import { SHOP_CATS, optionOf, HORNS, hornSound } from './custom.js?v=20261229192337';
+import { customFor, selOf, writeSave, setFehlerHook, bestOf, alteRekorde } from './save.js?v=20261229192337';
+import { createWiederherstellung } from './wiederherstellung.js?v=20261229192337';
+import { reducedMotion } from './prefs.js?v=20261229192337';
+import { KLANGGRUPPEN } from './audio.js?v=20261229192337';
+import { mailItems, mailUnread, markRead, loadFriendMail, friendMailCached, postLegen, hatPost } from './mail.js?v=20261229192337';
+import { drawPlate } from './plates.js?v=20261229192337';
+import { startOnboarding, cardHTML, fillCard, chooseAvatar } from './onboard.js?v=20261229192337';
+import { nextPlateCost, isFormatOnly, changePersonalPlate, validName, cleanName, avatarMarkup, monthYear } from './profile.js?v=20261229192337';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261229192337';
+import { BANNERS, FRAMES, RARITY, status as cosStatus, condText, current as cosCurrent, safeCos, framed } from './cosmetics.js?v=20261229192337';
+import { burst, flyUp, reveal, levelToast, reduced } from './passfx.js?v=20261229192337';
+import { PASS_PAINTS } from './optik.js?v=20261229192337';
+import { SMOKES, EXHAUSTS } from './drivefx.js?v=20261229192337';
+import { PLATE_FRAMES } from './plateframe.js?v=20261229192337';
+import { rewardArt, rewardInfo, ensureDefs } from './passicons.js?v=20261229192337';
+import { showroomOf, canExhibit, exhibit, syncShowroom, setPrivacy, NEUTRAL_PLATE, flagOf, cleanSel } from './showroom.js?v=20261229192337';
+import * as P from './pass.js?v=20261229192337';
+import { PASS, REWARDS, HIGHLIGHTS, BOOSTS, TITLES, SEASON_ART, titelText, verbinde } from './pass-config.js?v=20261229192337';
+import { createPassUI } from './passui.js?v=20261229192337';
+import { EVENTS } from './config.js?v=20261229192337';
+import { AREAS as TUNE_AREAS, areaOf, ROMAN, stagePrice, tuneOf, tunedCar, buyStage, installStage, plateOf, steerOf, effectRows } from './tuning.js?v=20261229192337';
+import { VEHICLES, PASS_CARS, carState, buyCar, selectCar, setWish, vehicle } from './career.js?v=20261229192337';
+import { vehicleInfo } from './marken.js?v=20261229192337';
+import { createOptikUI } from './optikui.js?v=20261229192337';
+import { createGlowUI } from './glowui.js?v=20261229192337';
+import * as acc from './account.js?v=20261229192337';
+import { createShopUI, gem } from './shopui.js?v=20261229192337';
+import { refresh as shopRefresh } from './shop.js?v=20261229192337';
+import { rpc as rpcOnline } from './online.js?v=20261229192337';
+import { refreshMissions, claimable, dailyState, verpasstVon, verpasstGesehen, tagText } from './missions.js?v=20261229192337';
+import { createAufgaben } from './aufgaben.js?v=20261229192337';
+import { board, pushProfile, plateFree, claimPlate, profileOf, sync, redeemGift, publicProfile, likeCar, showroomBoard, findDrivers } from './online.js?v=20261229192337';
+import { OPTIK_PREIS, KIT_PREIS } from './preise.js?v=20261229192337';
+import { zahle, kaufDialog } from './kauf.js?v=20261229192337';
+import { walletHTML, paintWallets, setupWallets } from './wallet.js?v=20261229192337';
+import { WORLDS, WORLD_IDS, worldById } from './worlds.js?v=20261229192337';
+import { TT, ttBest, ttAlt, fmtTime, fmtDelta, ttKey } from './timetrial.js?v=20261229192337';
+import { loadOwnGhost } from './replay.js?v=20261229192337';
+import { masteryOf, MASTERY_KM, masteryBadges } from './mastery.js?v=20261229192337';
+import { KIT_PARTS, KIT_VARIANTEN, KIT_FINISHS, kitSets, kitVarianten, kitPlan, kitAussehen, kitStatus, sanitizeKit, pflegeKit, ladeTeile, spaeter } from './bodykit.js?v=20261229192337';
+import { GF_TABS, ANSICHTEN, createGarageListe } from './garageliste.js?v=20261229192337';
+import { createEbenen } from './ebenen.js?v=20261229192337';
+import { createMeldungen } from './meldungen.js?v=20261229192337';
+import { eigenerPlatz } from './leaderboard.js?v=20261229192337';
+import { freischaltungen, enqueueUnlocks, unlockQ } from './unlock.js?v=20261229192337';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261229192337';
+import { ownedTitles } from './titles.js?v=20261229192337';
+import { ROMAN as AROMAN, CATEGORIES, catName, TOTAL, rowState, achvCount } from './achievements.js?v=20261229192337';
+import { t, th, roh, zahl, dez, kmh, prozent, datum, uhrzeit, gross, gibts, beiWechsel } from './i18n.js?v=20261229192337';
 
 const fmt = (n) => zahl(n);
 const km = (m) => dez(m / 1000, 1);
@@ -204,13 +204,10 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   ];
   const modusName = (k) => MODES.find((x) => x.k === k).n;
   const modesel = el(`<div id="modetab" data-ui>
-      <button class="mtab" aria-haspopup="dialog"><span class="mk" data-t="home.mode.label">${th('home.mode.label')}</span><b id="mtabname"></b><i class="mchev"></i></button>
+      <button class="mtab" aria-haspopup="dialog"><span class="mk"><span id="mtablab">${th('home.mode.label')}</span> <span id="ibest"></span></span><b id="mtabname"></b><i class="mchev"></i></button>
     </div>`);
-  // Unter dem Logo: Modusauswahl (ca. 58 %) und Rekord des aktiven Modus nebeneinander (Vorlage HO-Nitro-Design)
-  const homerow = el(`<div id="homerow">
-      <div class="hrec" role="group" aria-label="${th('home.record.points')}">
-        <svg class="hrico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v1c0 3 2 5 5 5M18 5h4v1c0 3-2 5-5 5M12 14v4m-5 3h10m-8 0 1-3h4l1 3"/></svg>
-        <span><small>${th('home.record.points')}</small><b id="ibest">0</b></span></div></div>`);
+  // Unter dem Logo: Modus (mit dem Rekord des Modus) und Strecke nebeneinander, gleich gross
+  const homerow = el('<div id="homerow"></div>');
   $('#logo').after(homerow);
   homerow.prepend(modesel);
   // Oben rechts (unter der Versionsnummer): Postfach, Einstellungen, Menü (Punkt 39)
@@ -241,12 +238,12 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
   setTimeout(() => { loadFriendMail(save).then(paintMailDot).catch(() => {}); }, 5000);
   const mtab = modesel.querySelector('.mtab');
   mtab.addEventListener('click', (e) => { e.stopPropagation(); if (!$('#title').classList.contains('show')) return; sound.play('tap', { gain: 0.35 }); open('modus'); });
-  // Streckenwahl unter dem Auto (öffnet „Strecke wählen“)
+  // Streckenwahl neben dem Modus (öffnet „Strecke wählen“)
   const PIN = '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>';
   const ico = (p, n = 20) => `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const PIN_ICON = ico(PIN), PINS = ico(PIN, 16), CLOCK = ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>');
-  const worldPill = el(`<button id="worldpill" data-ui aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIN}</svg><b></b>${svg('right', 16)}</button>`);
-  $('#title').appendChild(worldPill);
+  const worldPill = el(`<button id="worldpill" data-ui aria-haspopup="dialog">${ico(PIN, 24)}<span class="mk" data-t="page.track.label">${th('page.track.label')}</span><b></b><i class="mchev"></i></button>`);
+  homerow.append(worldPill);
   worldPill.addEventListener('click', (e) => { e.stopPropagation(); if (!$('#title').classList.contains('show')) return; sound.play('tap', { gain: 0.35 }); open('welten'); });
   let worldBack = false;      // Streckenwahl aus der Zeitrennen-Seite geöffnet
   let setTab = 'grafik';      // zuletzt gezeigter Bereich der Einstellungen
@@ -255,24 +252,29 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
     const W = worldById(save.world);
     worldPill.querySelector('b').textContent = W.title;
     worldPill.setAttribute('aria-label', t('home.track.label', { track: () => W.title, region: () => W.region }));
+    passeKopf();
   }
+  /** Lange Namen (Geisterfahrer, andere Sprachen) kleiner setzen, statt sie abzuschneiden */
+  function passeKopf() {
+    for (const b of [modesel.querySelector('#mtabname'), worldPill.querySelector('b')]) {
+      b.style.fontSize = b.style.letterSpacing = '';
+      if (!b.clientWidth) continue;
+      if (b.scrollWidth > b.clientWidth) b.style.letterSpacing = '-.01em';
+      for (let n = parseFloat(getComputedStyle(b).fontSize); n > 12 && b.scrollWidth > b.clientWidth; n--) b.style.fontSize = `${n - 1}px`;
+    }
+  }
+  addEventListener('resize', passeKopf);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(passeKopf);
   function showMode() {
     showWorld();
     const m = save.mode === 'geister' || save.mode === 'zeit' ? save.mode : 'klassisch';
     modesel.querySelector('#mtabname').textContent = modusName(m);
     paintMailDot();
-    const bv = homerow.querySelector('#ibest'), lab = homerow.querySelector('.hrec small');
-    if (m === 'zeit') {
-      const W = worldById(save.world), bt = ttBest(save, W.id), txt = bt ? fmtTime(bt.time) : '–';
-      if (bv) bv.textContent = txt;
-      if (lab) lab.textContent = t('home.record.time');
-      homerow.querySelector('.hrec').setAttribute('aria-label', bt ? t('home.record.timeLabel', { track: () => W.title, time: () => fmtTime(bt.time) }) : t('home.record.timeLabelNone', { track: () => W.title }));
-    } else {
-      const best = bestOf(save) || 0;
-      if (bv) bv.textContent = fmt(best);
-      if (lab) lab.textContent = t('home.record.points');
-      homerow.querySelector('.hrec').setAttribute('aria-label', t('home.record.pointsLabel', { mode: () => modusName(m), points: () => fmt(best) }));
-    }
+    // kleine Zeile über dem Modus: Rekord bzw. Bestzeit, ohne Rekord nur „Modus“
+    const bt = m === 'zeit' ? ttBest(save, worldById(save.world).id) : null, best = m === 'zeit' ? 0 : bestOf(save) || 0;
+    modesel.querySelector('#mtablab').textContent = bt ? t('home.record.time') : best ? t('home.record.points') : t('home.mode.label');
+    modesel.querySelector('#ibest').textContent = bt ? fmtTime(bt.time) : best ? fmt(best) : '';
+    passeKopf();
   }
 
   // ---------- Leiste unten ----------
@@ -1844,6 +1846,7 @@ export function createUI(stage, save, { onSettings, onClose, onOpen, onCar, onTr
         }).join('')}</div>`;
       },
       bind(body) {
+        const an = body.querySelector('.wcard.on'); if (an) an.scrollIntoView({ block: 'nearest' });
         body.addEventListener('click', (e) => {
           const b = e.target.closest('#screenbody [data-world]');
           if (!b || openName !== 'welten') return;

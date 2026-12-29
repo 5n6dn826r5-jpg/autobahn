@@ -19,6 +19,69 @@ Verbindlich für alle Mundarttexte im Spiel. Stand 27.12.2026.
 
 ---
 
+## 0. Entscheide des Auftraggebers vom 29.12.2026 (gehen allem Folgenden vor)
+
+Der Auftraggeber hat bei allen 46 unsicheren Stellen die Alternative gewählt. Gleiche Wörter sind im ganzen Spiel angeglichen. Wo Regeln, Wortliste oder Beispielsätze weiter unten noch die alte Form zeigen, gilt diese Liste. Das ist eine Auswahl des Auftraggebers, keine sprachliche Prüfung durch Fachleute.
+
+- **nicht = nid** (nicht «ned»)
+- **Verbplural auf -e**: mir luege, si chöme, zähle, fähle. Es bleiben händ, sind, gönd, stönd, gsehnd, chönd. Befehl an mehrere bleibt auf -ed: Laded!
+- **Mehrzahl**: Runde, Strecke, Oberfläche (nicht «Rundene»)
+- **drei** überall (nicht «drü»)
+- **man = me**
+- **teilen, zünden**: gteilt, gzündet
+- **Nach din/dis mit Endung**: din letschte Spielstand, dis erschte Auto
+- Spichere, klappet (in Meldungen), Beschtelischte, Sprach, zählt, Respekt (Ruf), bodige (besiegen), becho/bechunsch, d Pannespur, Serie/Seriefelge/Serielack, Originalteil, Gummirauch, Farbkreis, dreie, wische (am Handy), vellecht, Nidrig, Hesch scho (Im Besitz), Adde
+- «Erwischt!» heisst «Gschnappt!» (die Alternative nannte zwei Fassungen, die kürzere passt in die grosse Meldung)
+
+| Nr. | Deutsch | Gewählt |
+|---|---|---|
+| 50 | Dein letzter Spielstand war beschädigt. | Din letschte Spielstand isch beschädigt gsi. Du spielsch jetzt mit de … |
+| 98 | Dranbleiben | Drabliibe |
+| 130 | Speichern | Spichere |
+| 138 | Im Besitz | Hesch scho |
+| 142 | Das hat nicht geklappt. Versuch es später noch einmal. | Das het nid klappet. Probiers spöter nomol. |
+| 198 | Laternenlicht | Laterneliecht |
+| 222 | Bestenliste | Beschtelischte |
+| 223 | Bis zur Rettung | Bis zum Extraläbe |
+| 323 | Hinzufügen | Adde |
+| 392 | Geteilt mit # Freund. | {count, plural, one {Mit # Fründ gteilt.} other {Mit # Fründe gteilt.}… |
+| 501 | Runden | Runde |
+| 519 | Farbkreis: Farbton und Sättigung | Farbkreis: Farbton und Sättigig |
+| 567 | Sprache wählen | Sprach uswähle |
+| 623 | Fünf Strecken | Föif Strecke |
+| 641 | Zählt in Klassisch, Geisterfahrer und 1v1, … | Zählt bi Klassisch, Geischterfahrer und 1v1, aber nid im Ziitrenne und… |
+| 717 | Geblitzt | Bisch blitzt worde |
+| 849 | Hinspringen | Zeig si mir |
+| 910 | Reifenqualm Weiß-Silber | Gummirauch Wiiss-Silber |
+| 949 | Ausgerüstet | Aktiv |
+| 1020 | Lass dich {count}× blitzen | Loh dich {count}× lo blitze |
+| 1042 | Drei Knalle mit Flammen und Funken, wenn Nitro endet. | Drei Chnäll mit Flamme und Funke, wenn s Nitro fertig isch. Tuning → O… |
+| 1233 | Sammle Ruf in normalen Fahrten … | Sammle Respekt bi normale Fahrte und schaff d Ufgab vom nächschte Riva… |
+| 1237 | BESIEGT | BODIGET |
+| 1315 | Vielleicht beim nächsten Mal, Anfänger. | Vellecht s nächscht Mol, Aafänger. |
+| 1339 | Klassiker gewinnen eben. | Klassiker gwünne halt. |
+| 1342 | Klebt an deiner Stoßstange, drängelt und schiebt dich Richtung Verkehr… | Chläbt dir a de Stossstange, dränglet und truckt dich zum Verkehr über… |
+| 1348 | Ich sitz dir im Nacken … | Ich hock dir im Gnick … |
+| 1361 | Im Dunkeln sieht man dich gar nicht. | Im Dunkle gseht me dich gar nid. |
+| 1478 | Erwischt! | Gschnappt! |
+| 1491 | Stauende | Stauändi |
+| 1500 | Neues Event freigeschaltet: {event} | Neus Event freigschaltet: {event} |
+| 1606 | Du bekommst | Du bechunsch |
+| 1622 | Nicht verfügbar | Nid verfüegbar |
+| 1743 | Standstreifen | Pannespur |
+| 1922 | Serienfelge | Seriefelge |
+| 1944 | Drehen | Dreie |
+| 1965 | Drei Streifen | Drei Streife |
+| 2010 | Ausbrechen | S Heck bricht us |
+| 2021 | Finger einfach liegen lassen und seitlich schieben – du musst nicht wi… | Loh de Finger eifach druf und schieb uf d Siite – wische muesch nid. |
+| 2091 | Nitro gezündet! | Nitro gzündet! |
+| 2238 | Betrug oder Cheaten | Betrug oder Cheate |
+| 2334 | Waldbrücken und Windräder | Waldbrügge und Windräder |
+| 2343 | Sandrücken im Abendlicht | Sandrügge i de Obesunne |
+| 2422 | Serie eingebaut | Originalteil iibout |
+| 2638 | {name} möchte mit dir befreundet sein | {name} wett dich als Fründ |
+| 2655 | Niedrig | Nidrig |
+
 ## 1. Ton
 
 - Schreiben wie eine kurze Nachricht unter jungen Leuten: kurze Sätze, Du-Ansprache, aktiv.
@@ -34,8 +97,8 @@ Verbindlich für alle Mundarttexte im Spiel. Stand 27.12.2026.
 ## 2. Die zwölf Grundregeln
 
 1. **isch, und, mit, hüt, für, zum**. Nicht: esch, ond, met, höt, för, zom.
-2. **nicht = ned**. Nie nöd, nid, nit.
-3. **Verbplural auf -ed** für mir, ihr und si: mir fahred, ihr fahred, si fahred, «Dir fähled no 500 Münze».
+2. **nicht = nid** (Entscheid 29.12.2026). Nie nöd, ned, nit.
+3. **Verbplural auf -e** (Entscheid 29.12.2026) für mir und si: mir fahre, si fahre, «Dir fähle no 500 Münze».
 4. Kurze Verben im Plural auf **-nd**: händ, sind, gönd, gänd, müend, wänd.
 5. **Altes langes a wird o**: Stross, Johr, Sproch, Obe, goht, spöter, nomol, 3-mol, froge, Hoor, jo. **a bleibt** in fahre, Name, Tag, Bahn, lade, mache.
 6. **Kein u statt l**: Gäld, viel, alli, Spiel. Nie Gäud, viu, aui.
