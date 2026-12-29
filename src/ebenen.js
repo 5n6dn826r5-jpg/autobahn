@@ -2,7 +2,7 @@
 // Die oberste Ebene bekommt den Fokus, alles darunter ist inaktiv (inert), Tab läuft im Kreis,
 // Escape und „Zurück“ (Browser, Android) schließen genau eine Ebene. In der Fahrt führt „Zurück“ in die Pause.
 // Ebenen anderer Module werden nur beobachtet (TAFEL), nicht umgebaut.
-import { t, beiWechsel } from './i18n.js?v=20261229172254';
+import { t, beiWechsel } from './i18n.js?v=20261229204403';
 
 const sichtbar = (e) => !!e && e.getClientRects().length > 0;
 /** auch nicht durchsichtig oder ausgeblendet: nur solche Elemente dürfen den Fokus zurückbekommen */

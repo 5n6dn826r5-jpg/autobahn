@@ -6,20 +6,20 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261229172254';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229172254';
-import { loadModel } from './glbcar.js?v=20261229172254';
-import { CARS } from './garage.js?v=20261229172254';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229172254';
-import { selOf } from './save.js?v=20261229172254';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261229172254';
-import { laneX, ROADX } from './world.js?v=20261229172254';
-import { passOf } from './pass.js?v=20261229172254';
-import { TITLES } from './pass-config.js?v=20261229172254';
-import { checkSpecials } from './career.js?v=20261229172254';
-import { burst, reduced } from './passfx.js?v=20261229172254';
-import { earn } from './coins.js?v=20261229172254';
-import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261229172254';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261229204403';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229204403';
+import { loadModel } from './glbcar.js?v=20261229204403';
+import { CARS } from './garage.js?v=20261229204403';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229204403';
+import { selOf } from './save.js?v=20261229204403';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261229204403';
+import { laneX, ROADX } from './world.js?v=20261229204403';
+import { passOf } from './pass.js?v=20261229204403';
+import { TITLES } from './pass-config.js?v=20261229204403';
+import { checkSpecials } from './career.js?v=20261229204403';
+import { burst, reduced } from './passfx.js?v=20261229204403';
+import { earn } from './coins.js?v=20261229204403';
+import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261229204403';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) Object.defineProperty(TITLES, `rv_${r.id}`, { get: () => r.title, enumerable: true, configurable: true });
