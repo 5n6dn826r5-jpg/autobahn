@@ -1,8 +1,8 @@
 // Bindeglied zwischen Motorkern (motorkern.js) und Web Audio: Worklet starten, Regelgrössen übergeben, Umgebungshall.
 // Dieselbe Klasse nutzen Spiel, Garage-Vorschau, Soundstudio und die Hörproben – es gibt keine zweite, schönere Fassung.
-import { MotorKern, AUSGAENGE } from './motorkern.js?v=20261229204109';
-import { Antrieb } from './antrieb.js?v=20261229204109';
-import { motorprofil } from './motorprofile.js?v=20261229204109';
+import { MotorKern, AUSGAENGE } from './motorkern.js?v=20261229210043';
+import { Antrieb } from './antrieb.js?v=20261229210043';
+import { motorprofil } from './motorprofile.js?v=20261229210043';
 
 const V = (() => { try { return new URL(import.meta.url).search; } catch { return ''; } })();
 const KANAELE = AUSGAENGE.map((k) => (k === 'lader' || k === 'knall' ? 1 : 2));

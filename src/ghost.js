@@ -9,9 +9,9 @@
 //   Reaktionszeit und Querbewegung noch durch alle Autos kommst, die dir bis dahin begegnen.
 //   Geht das nicht, kommt das Auto in eine andere Spur oder fällt weg.
 // - In derselben Spur holt ein schnelleres Auto nie ein langsameres ein, es gibt keine Spurwechsel.
-import { ROAD, GHOST, kmh } from './config.js?v=20261229204109';
-import { TRAFFIC_TYPES } from './cars.js?v=20261229204109';
-import { laneX } from './world.js?v=20261229204109';
+import { ROAD, GHOST, kmh } from './config.js?v=20261229210043';
+import { TRAFFIC_TYPES } from './cars.js?v=20261229210043';
+import { laneX } from './world.js?v=20261229210043';
 
 /** Geschwindigkeit in deiner Fahrtrichtung (Gegenverkehr negativ) */
 export const vfOf = (e) => (e.dir === -1 ? -e.speed : e.speed);
@@ -152,8 +152,9 @@ export class GhostSpawner {
     if (this.run) this.t += dt;
     // nach jeder Erholung die nächste planen (vorher gab es je Fahrt nur eine)
     if (this.t >= this.calmAt + GHOST.calmLen) this.calmAt += GHOST.calmLen + lerp(GHOST.calmEvery[0], GHOST.calmEvery[1], this.rnd());
+    if (ctx.gebremst) this.auflaufen();
     if (this.pause) return;
-    const ps = ctx.playerSpeed;
+    const ps = ctx.gebremst ? Math.max(ctx.playerSpeed, ctx.zielTempo || 0) : ctx.playerSpeed;      // du bremst: Abstände für dein altes Tempo, sonst steht beim Gasgeben eine Wand
     let guard = 0;
     while (guard++ < 6) {
       if (!this.queue.length) this.plan(ps);
@@ -217,6 +218,23 @@ export class GhostSpawner {
 
   /** gibt es (mit dem neuen Auto) noch einen Weg? Erst von deiner Position aus, sonst ohne Startpunkt */
   fair(ctx, cand) {
+    if (ctx.gebremst) {      // jedes Tempo zwischen jetzt und deinem alten muss einen Weg haben
+      const a = ctx.playerSpeed, b = Math.max(a, ctx.zielTempo || 0);
+      return [a, (a + b) / 2, b].every((v) => this.fairBei({ ...ctx, playerSpeed: v }, cand));
+    }
+    return this.fairBei(ctx, cand);
+  }
+
+  /** du bremst, die Autos sind länger auf der Strecke als geplant: in derselben Spur trotzdem keins ins andere */
+  auflaufen() {
+    const L = this.tr.cars.filter((e) => e.dir === -1 && !e.hit).sort((a, b) => b.z - a.z), vor = [];
+    for (const e of L) {
+      const v = vor[e.lane]; vor[e.lane] = e;
+      if (v && e.speed > v.speed && v.z - e.z - (v.len + e.len) / 2 < 12) e.speed = v.speed;
+    }
+  }
+
+  fairBei(ctx, cand) {
     if (this.path(ctx, cand, false)) return true;
     // schon ohne das neue Auto kein Weg von deiner Position (du stehst gerade selbst ungünstig):
     // dann nur verlangen, dass es überhaupt einen Weg gibt

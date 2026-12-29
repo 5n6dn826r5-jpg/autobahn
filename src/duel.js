@@ -2,24 +2,24 @@
 // (Broadcast-Kanal je Einladung). 3 Runden, beide fahren gleichzeitig mit demselben Zufall (Verkehr, Wetter, Events).
 // Wer zuerst crasht, verliert die Runde; sobald einer crasht, endet die Runde für beide. Ohne Polizei und Kontrollverlust.
 // Bricht die Verbindung ab, wird das Match ohne Wertung beendet.
-import { walletHTML, paintWallets } from './wallet.js?v=20261229204109';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261229204109';
-import { sauber } from './fremd.js?v=20261229204109';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229204109';
-import { loadModel } from './glbcar.js?v=20261229204109';
-import { CARS } from './garage.js?v=20261229204109';
-import { applyCustom } from './custom.js?v=20261229204109';
-import { customFor, selOf, writeSave, REGELN } from './save.js?v=20261229204109';
-import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261229204109';
-import { cleanSel } from './showroom.js?v=20261229204109';
-import { kitBereit, kitErsetzen, kitLaden } from './bodykit.js?v=20261229204109';
-import { avatarMarkup } from './profile.js?v=20261229204109';
-import { framed, safeCos } from './cosmetics.js?v=20261229204109';
-import { WORLD_IDS, worldById } from './worlds.js?v=20261229204109';
-import { ttKey, ttBest, fmtTime, fmtDelta, laufend, zahlBild, TT } from './timetrial.js?v=20261229204109';
-import { t, th, zahl, plus, datum, beiWechsel } from './i18n.js?v=20261229204109';
+import { walletHTML, paintWallets } from './wallet.js?v=20261229210043';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261229210043';
+import { sauber } from './fremd.js?v=20261229210043';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229210043';
+import { loadModel } from './glbcar.js?v=20261229210043';
+import { CARS } from './garage.js?v=20261229210043';
+import { applyCustom } from './custom.js?v=20261229210043';
+import { customFor, selOf, writeSave, REGELN } from './save.js?v=20261229210043';
+import { tuneOf, steerOf, lowerCar } from './tuning.js?v=20261229210043';
+import { cleanSel } from './showroom.js?v=20261229210043';
+import { kitBereit, kitErsetzen, kitLaden } from './bodykit.js?v=20261229210043';
+import { avatarMarkup } from './profile.js?v=20261229210043';
+import { framed, safeCos } from './cosmetics.js?v=20261229210043';
+import { WORLD_IDS, worldById } from './worlds.js?v=20261229210043';
+import { ttKey, ttBest, fmtTime, fmtDelta, laufend, zahlBild, TT } from './timetrial.js?v=20261229210043';
+import { t, th, zahl, plus, datum, beiWechsel } from './i18n.js?v=20261229210043';
 /** Kennung der Regeln: Beide im 1v1 brauchen denselben Verkehr und dieselbe Strecke */
-const FAIR = `r${REGELN.klassisch}s${TT.version.track}`;
+const FAIR = `r${REGELN.klassisch}s${TT.version.track}b1`;      // b1: mit Bremse, gewertet wird state.wertT
 
 const ROUNDS = 3, LOST_AFTER = 10000, ANTWORT_MS = 12000, EINLADUNG_MS = 125000;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -485,14 +485,18 @@ export function createDuel(h) {
   function theirCrash(p) {
     if (M.their) return;
     M.their = { t: p.t, d: p.d, alive: !!p.alive };
-    if (!M.my) {
-      // du fährst noch: Runde gewonnen, endet jetzt auch für dich
-      const run = h.getRun();
+    if (!M.my && !nochHinten()) return gewonnen();
+    if (M.my) resolve();
+  }
+  /** Du hast gebremst und deine gewertete Zeit liegt noch unter der des Gegners: weiterfahren, bis du ihn eingeholt hast */
+  function nochHinten() { const run = h.getRun(); return !M.their.alive && run.rueck > 0.3 && run.runT <= M.their.t; }
+  /** du fährst noch: Runde gewonnen, endet jetzt auch für dich */
+  function gewonnen() {
+      const run = h.getRun(), p = M.their;
       M.my = { t: Math.max(run.runT, p.t + 0.001), d: run.d, alive: true };
       M.stopping = true; h.endRound('Runde gewonnen' /* Kennung für endRun in main.js, nicht der Anzeigetext */); M.stopping = false;
       M.ch.send('cr', { r: M.round, t: M.my.t, d: M.my.d, alive: true });   // dem anderen sagen: Runde vorbei, ich war noch drin
-    }
-    resolve();
+      resolve();
   }
   function resolve() {
     if (!M || M.phase !== 'run') return;
@@ -614,6 +618,7 @@ export function createDuel(h) {
   function frame(dt) {
     if (!M || M.phase !== 'run') return;
     const run = h.getRun();
+    if (M.their && !M.my && run.mode === 'run' && !nochHinten()) return gewonnen();
     M.sendT -= dt;
     if (M.sendT <= 0 && run.mode === 'run') { M.sendT = 0.1; M.ch.send('p', { r: M.round, x: +run.x.toFixed(2), d: Math.round(run.d * 10) / 10, s: Math.round(run.speed * 10) / 10, sc: Math.round(run.score) }); }
     const g = M.ghost, p = M.pos;

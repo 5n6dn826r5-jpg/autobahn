@@ -1,7 +1,7 @@
 // Tacho unten links: Skala bis zum Tacho-Ende des Autos, rote Marke bei der Vmax, Nadel und Zahl.
 // Ein einziges SVG; pro Bild werden nur Nadel, Bogen und Zahl geändert.
 // HUD-Regeln nach dem Skill „game-ui-frontend“ (openai/plugins, MIT): kompakt am Rand, Mitte und Auto frei.
-import { th } from './i18n.js?v=20261229204109';
+import { th } from './i18n.js?v=20261229210043';
 
 const C = 100;                    // Mittelpunkt im viewBox 0..200
 const A0 = 140, SWEEP = 260;      // Skala von 140° (unten links) im Uhrzeigersinn über 260°
