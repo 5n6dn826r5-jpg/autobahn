@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – gemeinsame Guthabenleiste: Münzen, Diamanten, Nitro (Vorlage HO-Nitro-Shop).
 // Eine Komponente für alle Menüs: gleiches Markup, gleicher Datenzugriff, eine Aktualisierung für alle sichtbaren Leisten.
 // Datenquelle wird einmal mit setup() verbunden (Spielstand für Münzen, Shop-Konto für Diamanten).
-import { t, th, zahl, dez, beiWechsel } from './i18n.js?v=20261228215810';
+import { t, th, zahl, dez, beiWechsel } from './i18n.js?v=20261229014726';
 let src = { coins: () => 0, diamonds: () => null, nitro: () => 0 };
 let navFn = null;
 let last = '';

@@ -2,7 +2,7 @@
 // Jede Aktion (außer Strecke/Ausfahrt) verlängert die Combo; 4 s ohne Aktion beendet sie.
 // Multiplikator: x2 ab der 2. Aktion, x3 ab der 4., x4 ab der 7., x5 ab der 10.
 
-import { t, esc, zahl, dez, plus, beiWechsel } from './i18n.js?v=20261228215810';
+import { t, esc, zahl, dez, plus, beiWechsel } from './i18n.js?v=20261229014726';
 
 export const ACTIONS = {
   knapp:       { get label() { return t('score.action.closePass'); }, pts: 100 },

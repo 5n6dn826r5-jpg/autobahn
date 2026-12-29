@@ -12,7 +12,7 @@ Erzeugt mit `node tools/sprachen/status.mjs`. 36 Sprachen, 2678 Texte je Sprache
 | English | `en` | 2678 | 2678 | 0 | 0 | 68 | 0 | gegengelesen (vollständig (KI, unabhängig)) | Stichprobe | nein |
 | Deutsch | `de` | 2678 | 2678 | 0 | 0 | – | 0 | Ausgangstext | – | nein |
 | Deutsch (Schweiz) | `de-CH` | 2678 | 2678 | 0 | 0 | 2280 | 0 | gegengelesen (vollständig (KI, unabhängig)) | Stichprobe | nein |
-| Schwiizerdütsch (Aargau) | `gsw-CH-x-aargau` | 2678 | 2678 | 0 | 0 | 426 | 0 | gegengelesen (vollständig (KI, unabhängig)) | Stichprobe | nein |
+| Schwiizerdütsch (Aargau) | `gsw-CH-x-aargau` | 2678 | 2678 | 0 | 0 | 428 | 0 | gegengelesen (vollständig (KI, unabhängig)) | Stichprobe | nein |
 | Français | `fr` | 2678 | 2678 | 0 | 0 | 49 | 0 | gegengelesen (vollständig (KI, unabhängig)) | – | nein |
 | Italiano | `it` | 2678 | 2678 | 0 | 0 | 50 | 0 | gegengelesen (vollständig (KI, unabhängig)) | – | nein |
 | Español (España) | `es-ES` | 2678 | 2678 | 0 | 0 | 34 | 0 | gegengelesen (vollständig (KI, unabhängig)) | – | nein |
