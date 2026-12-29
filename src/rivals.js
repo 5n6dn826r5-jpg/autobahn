@@ -6,21 +6,21 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261229999999';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229999999';
-import { loadModel } from './glbcar.js?v=20261229999999';
-import { CARS } from './garage.js?v=20261229999999';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229999999';
-import { selOf } from './save.js?v=20261229999999';
-import { Schnellfahrer, X as spurX } from './schnellfahrer.js?v=20261229999999';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261229999999';
-import { laneX, ROADX } from './world.js?v=20261229999999';
-import { passOf } from './pass.js?v=20261229999999';
-import { TITLES } from './pass-config.js?v=20261229999999';
-import { checkSpecials } from './career.js?v=20261229999999';
-import { burst, reduced } from './passfx.js?v=20261229999999';
-import { earn } from './coins.js?v=20261229999999';
-import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261229999999';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261229210547';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229210547';
+import { loadModel } from './glbcar.js?v=20261229210547';
+import { CARS } from './garage.js?v=20261229210547';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229210547';
+import { selOf } from './save.js?v=20261229210547';
+import { Schnellfahrer, X as spurX } from './schnellfahrer.js?v=20261229210547';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261229210547';
+import { laneX, ROADX } from './world.js?v=20261229210547';
+import { passOf } from './pass.js?v=20261229210547';
+import { TITLES } from './pass-config.js?v=20261229210547';
+import { checkSpecials } from './career.js?v=20261229210547';
+import { burst, reduced } from './passfx.js?v=20261229210547';
+import { earn } from './coins.js?v=20261229210547';
+import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261229210547';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) Object.defineProperty(TITLES, `rv_${r.id}`, { get: () => r.title, enumerable: true, configurable: true });
@@ -435,6 +435,11 @@ export function createRivals(G) {
           a.d = Math.min(a.d, st.distance - (cur.e.z + (cur.e.len + len) / 2 + 1.2));   // nie durch ein Auto hindurch
         }
       }
+      // du bremst vor ihm: ausweichen, sonst mitbremsen statt auffahren
+      if (st.gebremst && z > 0 && z < 90 && Math.abs(a.x - P.x) < 2.2) {
+        if (a.decT <= 0) { a.decT = 0.3; const l = [a.tlane - 1, a.tlane + 1].find((q) => q >= 0 && q <= 2 && q !== P.lane && laneFree(a, LANES[q], z, 30)); if (l !== undefined) a.tlane = l; }
+        target = Math.min(target, st.speed + Math.max(0, z - (len + (P.len || 4.5)) / 2 - 3) * 0.9);
+      }
       // Persönlichkeit
       if (r.diff.slalom) { a.slalomT -= dt; if (a.slalomT <= 0) { a.slalomT = rnd(1.4, 2.6); const l = a.tlane + (a.tlane === 0 ? 1 : a.tlane === 2 ? -1 : Math.random() < 0.5 ? -1 : 1); if (laneFree(a, LANES[l], z, 40)) a.tlane = l; } }
       if (r.diff.shoulder && a.tlane === 2 && laneFree(a, SH_X, z, 60) && Math.random() < dt * 0.6) a.tlane = 3;
@@ -469,7 +474,7 @@ export function createRivals(G) {
     // Tempo
     const acc = accelOf(a);
     if (a.v < target) a.v = Math.min(target, a.v + acc * dt);
-    else a.v = Math.max(target, a.v - 9 * dt);
+    else a.v = Math.max(target, a.v - (st.gebremst && z > 0 ? 32 : 9) * dt);
     a.d += a.v * dt;
     // seitlich
     const tx = a.tlane === 3 ? SH_X : LANES[a.tlane];

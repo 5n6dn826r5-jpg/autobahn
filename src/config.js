@@ -1,6 +1,6 @@
 // Alle Spielwerte an einer Stelle, damit sie nach Testrunden leicht angepasst werden können.
 // Einheiten: Meter, Sekunden, km/h (wo angegeben).
-import { t } from './i18n.js?v=20261229999999';
+import { t } from './i18n.js?v=20261229210547';
 
 export const ROAD = {
   laneWidth: 3.75,          // deutsche Autobahn: 3,75 m pro Spur
@@ -26,8 +26,8 @@ export const SPEED = {
 
 // Tempo in Klassisch und Probefahrt: jedes Auto zieht vom Start an mit seiner eigenen Beschleunigung (t100) bis zu seiner
 // Höchstgeschwindigkeit durch, das Tempo bestimmst du mit der Bremse. Alle anderen Modi folgen weiter der Tempo-Kurve.
-// Bremsen (Finger nach unten ziehen, S oder Pfeil runter). Nur Klassisch und Probefahrt: im 1v1 zählt die Überlebenszeit,
-// Zeitrennen, Rivalen und Tutorial sind auf die feste Tempo-Kurve abgestimmt.
+// Bremsen (Finger nach unten ziehen, S oder Pfeil runter) geht in jedem Modus außer dem Tutorial. Im 1v1 zählt gebremste Zeit
+// nur anteilig (state.wertT): Wer langsamer fährt, überlebt nicht einfach länger.
 export const BREMSE = {
   kraft: 12,                // m/s² bei voller Bremse …
   luft: 10,                 // … und dazu der Luftwiderstand: so viel mehr bei 400 km/h
@@ -35,7 +35,6 @@ export const BREMSE = {
   erholMin: 0.25,           // danach: so viel Schub bleibt mindestens bis zum alten Tempo (sonst 0,08: zäher Rest vor der Vmax)
   fertig: 0.99,             // ab diesem Teil des alten Tempos gilt die Bremsung als vorbei
   langsam: 0.75,            // unter diesem Teil der Tempo-Kurve wächst die Combo nicht weiter
-  geister: false,           // Geisterfahrer-Modus: noch nicht abgestimmt
 };
 
 // Tempo-Kurve: Zieltempo (km/h) nach gefahrener Strecke für ein Auto { vmax }.
