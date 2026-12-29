@@ -537,6 +537,7 @@ class Schlaf {
   start() { this.t = 0; this.dim = 0; this.awake = false; this.D.el.sleep.classList.add('on'); }
   tap() { if (this.dim > 0.12 && !this.awake) { this.awake = true; this.D.sound.play('tap', { gain: 0.9, rate: 1.4 }); this.D.score.action('wach'); this.D.banner(t('event.sleep.awake'), true); } }
   update(dt, c) {
+    if (this.done) return;                       // mit dem Crash beendet und danach gerettet: nicht wieder abdunkeln
     this.t += dt;
     if (this.awake) this.dim = Math.max(0, this.dim - dt * 3);
     else this.dim = Math.min(1, this.dim + dt / 4.4);
@@ -625,6 +626,11 @@ export class EventDirector {
     if (this.cur && this.cur.key === 'schlaf' && !this.cur.done) this.cur.finish(false);
     this.el.blue.style.opacity = '0';
     clearTimeout(this.signT); this.el.sign.classList.remove('show');
+  }
+  /** nur die Lage nachziehen: beim Ausrollen nach einem Crash lief die Strecke weiter, die Ereignisse nicht (Rettung, Countdown) */
+  lage(rP) {
+    if (this.tun && !this.tun.done) this.tun.bau?.setzen(rP);
+    for (const b of this.cur?.boxes || []) b.m.position.z = rP - b.r;
   }
   pickNext() {
     const keys = Object.keys(EVENTS.list).filter((k) => k !== 'tunnel' && this.unlocked(k));

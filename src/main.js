@@ -1207,6 +1207,16 @@ const ENDEN = {
   Crash: ['crash', 'run.crash'], Kontrollverlust: ['control', 'run.control.lost'], 'Erwischt!': ['caught', 'run.end.caught'], 'Angehalten!': ['stopped', 'run.end.stopped'],
   Aufgegeben: ['quit', 'run.end.quit'], 'Runde beendet': ['finished', 'run.end.finished'], 'Runde gewonnen': ['won', 'run.end.won'],
 };
+/** großer Schriftzug mit Punkten und Strecke über der Crash-Zeitlupe. Gibt [titleId, Text] zurück */
+function endeSchriftzug(title) {
+  const [titleId, titelKey] = ENDEN[title] || ENDEN.Crash, titel = t(titelKey), weg = state.distance;
+  hud.crash.querySelector('.ct').textContent = titel;
+  hud.crash.querySelector('.ct').classList.toggle('long', titel.length > 13);   // „Kontrollverlust“ passt sonst nicht auf schmale Handys
+  hud.crashScore.textContent = t('run.crashSummary', { points: Math.round(score.total), distance: () => km(weg) });
+  hud.crash.classList.add('show');
+  hud.crash.classList.toggle('police', title !== 'Crash');
+  return [titleId, titel];
+}
 function endRun(title = 'Crash') {
   if (state.mode !== 'run') return;      // jede Fahrt endet genau einmal: ein zweiter Aufruf zählt nichts doppelt
   evDir.ende();
@@ -1244,12 +1254,7 @@ function endRun(title = 'Crash') {
   if (kv.phase !== 'fail') kv.reset();      // Runde anders beendet (Crash in der Vorbereitung, Menü): Ereignis sofort weg
   state.mode = 'crash';
   state.crashT = 0;
-  const [titleId, titelKey] = ENDEN[title] || ENDEN.Crash, titel = t(titelKey), weg = state.distance;
-  hud.crash.querySelector('.ct').textContent = titel;
-  hud.crash.querySelector('.ct').classList.toggle('long', titel.length > 13);   // „Kontrollverlust“ passt sonst nicht auf schmale Handys
-  hud.crashScore.textContent = t('run.crashSummary', { points: Math.round(score.total), distance: () => km(weg) });
-  hud.crash.classList.add('show');
-  hud.crash.classList.toggle('police', title !== 'Crash');
+  const [titleId, titel] = endeSchriftzug(title);
   hud.glow.classList.remove('on'); hud.glow.style.opacity = '0';
   hud.shoulder.classList.remove('show');
   const mode = ghostMode() ? 'geister' : 'klassisch';
@@ -1497,20 +1502,38 @@ function heartDecline() {
 }
 
 // ---------- Werbung: freiwilliges Video nach einem Crash (Crash-Ansicht, goldener Button) – einmal je Fahrt
-// Kein Countdown, kein Autoplay. Werbung startet nur nach Tipp auf den Button; gerettet wird nur nach bestätigter Belohnung.
-let cont = null;           // laufendes Angebot: { fallback, hit, runId, done }
+// Zuerst läuft der Crash wie jeder andere (Zeitlupe, Blechschaden, Kameraschwenk), erst danach kommt das Angebot. Abgerechnet wird
+// nach der Entscheidung. Kein Countdown, kein Autoplay: Werbung startet nur nach Tipp auf den Button; gerettet wird nur nach
+// bestätigter Belohnung.
+let cont = null;           // offenes Angebot: { hit, runId, done } und der Stand vor dem Aufprall { x, speed, fov, zeit, tempo, offen }
 
-/** Angebot zeigen statt sofort abzurechnen; false = nicht möglich (dann normal weiter) */
-function offerContinue(fallback, hit) {
+/** Crash abspielen (bild) und das Angebot dahinter vormerken, statt sofort abzurechnen; false = nicht möglich (dann normal weiter) */
+function offerContinue(bild, hit) {
   if (bonus.adsBlocked || !ads.ready || state.mode !== 'run' || race || duel || tut?.active || state.contUsed || admin.photo
     || state.distance < ADS.continueMinMeters || kv.phase !== 'off' || state.paused) return false;
-  state.paused = 'offer';                // alles steht, nur das Bild wird gezeichnet
   keys.left = keys.right = false;          // dasselbe Objekt behalten: input.js schreibt weiter hinein
-  silenceLoops();
   if (state.nitroT > 0) nitroEnd();
-  const runId = bonus.runId;
-  cont = { fallback, hit, runId, done: false };
+  cont = {
+    hit, runId: bonus.runId, done: false, x: player.x, speed: state.speed, fov: chase.fov, zeit: state.time,
+    tempo: [...traffic.cars.filter((e) => e.dir === -1), ...police.units].map((e) => [e, e.speed]),      // bremsen beim Crash mit
+    offen: [...features.exits.filter((e) => !e.passed).map((e) => [e, 'passed']), ...shoulderEv.list.filter((e) => !e.done).map((e) => [e, 'done'])],
+  };
   hud.banner.classList.remove('show');
+  bild();
+  state.mode = 'crash'; state.crashT = 0; state.result = null;
+  endeSchriftzug('Crash');
+  hud.glow.style.opacity = '0';
+  hud.shoulder.classList.remove('show');
+  score.clearPopups();
+  vib([60, 40, 60]);
+  return true;
+}
+/** Crash-Animation ist durch: jetzt das Angebot zeigen. Ist inzwischen kein Video mehr da, wird normal abgerechnet */
+function contShow() {
+  if (!ads.ready) { contDecline(); return; }
+  state.paused = 'offer';                // alles steht, nur das Bild wird gezeichnet
+  silenceLoops();
+  hud.crash.classList.remove('show');
   ui.crashView.show({
     offerVideo: true, title: t('run.crash'), titleId: 'crash', modeId: ghostMode() ? 'geister' : 'klassisch', mode: modusText(ghostMode() ? 'geister' : 'klassisch'),
     score: score.total, meters: state.distance, best: ghostMode() ? null : save.best, record: false,
@@ -1524,36 +1547,49 @@ function offerContinue(fallback, hit) {
     rewarded: () => contRevive(),
     finish: () => { contDecline(); sofortErgebnis(); },
   });
-  sound.play('scrape', { gain: 0.5 });
-  vib([60, 40, 60]);
-  return true;
 }
 function contDecline() {
   if (!cont || cont.done) return;
-  const c = cont;
+  const c = cont, crashT = state.crashT;
   c.done = true; cont = null;
   if (ui.crashView.offerKind === 'video') ui.crashView.hide();
   state.paused = false;
-  if (c.runId === bonus.runId && state.mode === 'run') c.fallback();   // regulärer Abschluss genau einmal
+  if (c.runId !== bonus.runId || state.mode !== 'crash') return;
+  state.mode = 'run'; endRun();          // regulärer Abschluss genau einmal
+  state.crashT = crashT;                 // der Crash war schon zu sehen: Zeitlupe und Schwenk nicht noch einmal
 }
 function contRevive() {
   if (!cont || cont.done) return;
   const c = cont;
   c.done = true; cont = null;
-  if (c.runId !== bonus.runId || state.mode !== 'run') return;
+  if (c.runId !== bonus.runId || state.mode !== 'crash') return;
   state.contUsed = true;                 // höchstens eine erfolgreiche Videorettung je Fahrt
-  // weiter: Unfallgegner weg, Auto in die nächste Spur, Platz drumherum, kurzer Schutz, Countdown wie nach der Pause
-  const hit = c.hit; ausSperrung();
-  if (hit) { const i = traffic.cars.indexOf(hit); if (i >= 0) { traffic.release(hit); traffic.cars.splice(i, 1); } }
+  // Crash zurücknehmen: heiles Auto mit dem Tempo von vorher, alle Unfallwagen, Trümmer und Rauch weg
+  state.mode = 'run'; state.crashT = 0;
+  state.speed = c.speed;
+  for (const [e, v] of c.tempo) if (!e.crashed) e.speed = v;
+  for (const [e, k] of c.offen) e[k] = false;       // beim Ausrollen überfahrene Ausfahrten und Blitzer zählen beim Weiterfahren
+  const weg = (e) => { const i = traffic.cars.indexOf(e); if (i >= 0) { traffic.release(e); traffic.cars.splice(i, 1); } };
+  if (c.hit) weg(c.hit);
+  for (const e of traffic.cars.slice()) if (e.hit && e.lastHit >= c.zeit) weg(e);
+  player.reset();
+  fx.clear(); skid.clear(); overlay.clear();
+  // weiter: Auto in die nächste Spur, Platz drumherum, kurzer Schutz, Countdown wie nach der Pause
+  player.x = c.x; ausSperrung();
   player.x = player.targetX = laneX(Math.max(0, Math.min(2, Math.round((player.x - laneX(0)) / (laneX(1) - laneX(0))))));
-  player.vx = 0; player.spin = 0; player.yaw = 0;
-  chase.snap(player.x);
+  player.car.group.position.x = player.x;
   bonusPrevX = prevX = player.x;
-  for (const e of traffic.cars.slice()) {
-    if (e.dir !== -1 && Math.abs(e.z) < 30 && Math.abs(e.x - player.x) < 3.2) { traffic.release(e); traffic.cars.splice(traffic.cars.indexOf(e), 1); }
-  }
+  evDir.lage(state.scroll);
+  for (const o of bonus.items) { o.lastZ = o.prevZ = state.scroll - o.r; if (!(o.grab > 0)) o.group.position.z = o.prevZ; }      // überrutschte Funde gelten nicht als eingesammelt
+  const imWeg = (e) => (Math.abs(e.z) < 30 && Math.abs(e.x - player.x) < 3.2)
+    || police.units.some((u) => !u.crashed && Math.abs(e.z - u.z) < (e.len + u.len) / 2 + 2 && Math.abs(e.x - u.x) < (e.wid + u.wid) / 2 + 0.3);      // Streifenwagen standen, der Verkehr lief weiter
+  for (const e of traffic.cars.slice()) if (e.dir !== -1 && imWeg(e)) weg(e);
   state.shieldT = ADS.continueShield;
   banner(t('run.continue'), true);
+  // im Countdown steht das Bild: Kamera, Umgebung und Tacho jetzt schon in Fahrstellung
+  chase.fov = c.fov; chase.trauma = 0;
+  renderNow(); weather.follow(chase.cam);
+  tacho.update(state.speed * 3.6, false, 1);
   state.paused = 'count';
   state.countEnd = performance.now() + COUNT_FROM * COUNT_STEP * 1000;
   state.countShown = 0;
@@ -1567,10 +1603,12 @@ function crash(hit) {
   bonus.fatal(runStats);
   if (secondChance(hit)) return;
   if (heartOffer(() => crashNow(hit), hit)) return;
-  if (!bonus.adsBlocked && offerContinue(() => crashNow(hit), hit)) return;
+  if (offerContinue(() => crashBild(hit), hit)) return;
   crashNow(hit);
 }
-function crashNow(hit) {
+function crashNow(hit) { crashBild(hit); endRun(); }
+/** nur die Wirkung: Blech, Trümmer, Rauch, Ton */
+function crashBild(hit) {
   player.crash(0, 0);
   sound.play('crash');
   sound.play('glass', { delay: 0.06, gain: 0.8 });
@@ -1579,7 +1617,6 @@ function crashNow(hit) {
   const e = hit;
   fx.smokeFrom(() => (e.car.group.visible ? { x: e.x, y: 0.9, z: e.z, vRoad: e.speed } : null), 0.5);
   chase.shake(1);
-  endRun();
 }
 
 // Leitplanke oder Baustelle
@@ -1590,10 +1627,11 @@ function crashSide(side) {
   bonus.fatal(runStats);
   if (secondChance(null)) return;
   if (heartOffer(() => crashSideNow(side), null)) return;
-  if (!bonus.adsBlocked && offerContinue(() => crashSideNow(side), null)) return;
+  if (offerContinue(() => crashSideBild(side), null)) return;
   crashSideNow(side);
 }
-function crashSideNow(side) {
+function crashSideNow(side) { crashSideBild(side); endRun(); }
+function crashSideBild(side) {
   const sp = side * (2 + state.speed * 0.05);
   player.crash(sp, -side * 3);
   sound.play('crash');
@@ -1605,7 +1643,6 @@ function crashSideNow(side) {
   state.speed *= 0.55;
   playerSmoke(1.4);
   chase.shake(1);
-  endRun();
 }
 
 /** nach dem Crash: weiterrutschen, abprallen, nichts fährt durcheinander durch */
@@ -2045,6 +2082,8 @@ const mainLoop = (now) => {
     return;
   }
 
+  // Crash mit Werbeangebot: erst die Animation bis zu der Stelle, an der sonst die Ergebnis-Karte kommt
+  if (cont && !state.paused && state.crashT > CRASH.cardAfter) contShow();
   // Pause: alles steht, nur das Bild wird gezeichnet; nach „Weiterfahren“ läuft erst der Countdown
   hud.pauseBtn.classList.toggle('show', state.mode === 'run' && !state.paused && !ui.screen);
   if (state.paused) {

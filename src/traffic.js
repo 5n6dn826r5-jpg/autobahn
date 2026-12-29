@@ -93,8 +93,8 @@ export class Traffic {
   }
 
   release(e) {
+    repairCar(e.car);                            // auch Event-Fahrzeuge und Schnellfahrer: sie werden wiederverwendet
     if (e.special) { e.car.group.visible = false; if (e.onRelease) e.onRelease(e); return; }   // Event-Fahrzeuge gehören dem Event
-    repairCar(e.car);
     setBrake(e.car, false);
     setBlinker(e.car, null, false);
     e.car.group.visible = false;
