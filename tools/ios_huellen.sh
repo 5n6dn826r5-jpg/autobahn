@@ -1,7 +1,8 @@
 #!/bin/bash
 # Bereitet die eingebetteten Frameworks im unsignierten Archiv auf die Signatur vor: bash tools/ios_huellen.sh <App.app>
-# Googles Werbe-Frameworks sind statisch. Xcode ersetzt ihren Inhalt in der App durch eine leere Hülle mit der vorläufigen
-# Kennung „arm64-apple“. Ohne Signatur beim Bauen bleibt sie stehen, und Apple lehnt den Upload ab (90035, „not properly signed“,
+# Googles Werbe-Frameworks sind statisch. Xcode ersetzt ihren Inhalt in der App durch eine leere Hülle, deren vorläufige
+# Signatur nicht die richtige Kennung trägt (gemessen mit Xcode 27.2: „GoogleMobileAds“ statt „com.google.GoogleMobileAds“).
+# Ohne Signatur beim Bauen bleibt sie stehen, und Apple lehnt den Upload ab (90035, „not properly signed“; ähnlich gemeldet in
 # https://github.com/swiftlang/swift-build/issues/1663). Was schon eine Signatur trägt, bekommt hier eine saubere vorläufige;
 # die echte setzt danach der Export. Unsignierte Frameworks (Capacitor, Cordova) bleiben, wie sie sind.
 set -euo pipefail
