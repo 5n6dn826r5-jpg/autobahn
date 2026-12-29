@@ -1,7 +1,7 @@
 // Verfolgerkamera: schwebt hinter und über dem Auto, folgt seitlich gedämpft,
 // wird bei hohem Tempo etwas weiter und wackelt beim Crash.
 import * as THREE from 'three';
-import { CAMERA } from './config.js?v=20261229090920';
+import { CAMERA } from './config.js?v=20261229194317';
 
 export class ChaseCamera {
   constructor() {
@@ -17,6 +17,7 @@ export class ChaseCamera {
     this.skidF = 0;          // Kontrollverlust: Kamera etwas weiter weg, höher, seitlich versetzt
     this.skidTarget = 0;
     this.skidSide = 1;
+    this.zug = 0; this.zugZiel = 0;
     this.stable = false;     // Einstellung „Stabilisierte Kamera“: weniger Wackeln und Neigung
     this.calm = false;       // reduzierte Bewegung: kein Wackeln, Pendeln, Neigen, Schwenken, keine Kamerafahrt
     this.introT = 0; this.introD = 1;   // Kamerafahrt im Hauptmenü: von schräg hinten in die Fahrposition
@@ -74,14 +75,19 @@ export class ChaseCamera {
     const base = Math.max(CAMERA.fovMin, needV);
     const want = base + (CAMERA.fovMax - CAMERA.fovMin) * speedFrac;
     this.fov += (want - this.fov) * (1 - Math.exp(-2 * dt));
-    this.cam.fov = Math.min(95, this.fov);
+    // Bremsen und Durchziehen (zugZiel = m/s², von außen): Bild zieht sich zusammen, dann schiebt es dich zurück; schnelle Autos stärker
+    const zz = this.calm || !this.zugZiel ? 0 : (this.zugZiel < 0 ? Math.max(-1, this.zugZiel / 12) : Math.min(1, this.zugZiel / 25)) * (this.stable ? 0.5 : 1);
+    this.zug += (zz - this.zug) * (1 - Math.exp(-4.5 * dt));
+    if (zz === 0 && Math.abs(this.zug) < 1e-4) this.zug = 0;
+    const zug = this.zug;
+    this.cam.fov = Math.min(95, zug ? Math.max(base, this.fov + zug * (zug < 0 ? 2.5 : 3)) : this.fov);
     this.cam.updateProjectionMatrix();
 
     // bei Tempo etwas zurück und tiefer; bei Polizei hinter dir weiter zurück und höher
     this.policeF += (this.policeTarget - this.policeF) * (1 - Math.exp(-2.5 * dt));
     this.skidF += (this.skidTarget - this.skidF) * (1 - Math.exp(-2.4 * dt));
     const kf = this.skidF;
-    const back = CAMERA.back + 1.0 * speedFrac + 4.5 * this.policeF + 2.6 * kf;
+    const back = CAMERA.back + 1.0 * speedFrac + 4.5 * this.policeF + 2.6 * kf + zug * (zug < 0 ? 0.4 : 0.5);
     let height = CAMERA.height - 0.25 * speedFrac + 1.8 * this.policeF + 1.2 * kf;
     // im Tunnel nie über die Decke (tunnelK 0 draußen … 1 drinnen, wird von außen gesetzt)
     if (this.tunnelK > 0) height = Math.min(height, height + (this.tunnelCeil - height) * this.tunnelK);

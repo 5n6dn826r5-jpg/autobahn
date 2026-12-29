@@ -1,7 +1,7 @@
 // 105 permanente Erfolge (Konzept/Erfolge.json, Version 1): 21 Reihen mit je fünf Stufen.
 // name und targets kommen in der gewählten Sprache aus dem Katalog, cat ist eine Kennung (Anzeige: catName in achievements.js).
 // Je Stufe ein gestuftes Abzeichen (badge.<id>), auf Stufe V zusätzlich der Profiltitel (title.ho.<metric>).
-import { t } from './i18n.js?v=20261229090920';
+import { t } from './i18n.js?v=20261229194317';
 
 export const ACHV_VERSION = 1;
 /** Ziele der fünf Stufen in der gewählten Sprache, Strecken in Kilometern */

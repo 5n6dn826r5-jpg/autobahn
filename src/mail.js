@@ -4,12 +4,12 @@
 // Eigene Nachrichten zu diesem Spielstand (nachgereichte Belohnungen) liegen in save.mail.post = { id: { at, title, text, act, msg } }.
 // msg = { title, text, label } mit Schlüssel und Werten für den Sprachkatalog; title/text/act.label daneben sind der Fertigtext von damals
 // (ältere Nachrichten haben nur ihn, ältere Spielversionen lesen nur ihn). lohn = nachgereichter Aufgabenlohn, Text macht missions.js (lohnPost).
-import { giftsOf, rpc } from './online.js?v=20261229090920';
-import { TT, ttKey } from './timetrial.js?v=20261229090920';
-import { WORLD_IDS } from './worlds.js?v=20261229090920';
-import { DRAFT } from './config.js?v=20261229090920';
-import { lohnPost } from './missions.js?v=20261229090920';
-import { t, gibts, dez, zahl } from './i18n.js?v=20261229090920';
+import { giftsOf, rpc } from './online.js?v=20261229194317';
+import { TT, ttKey } from './timetrial.js?v=20261229194317';
+import { WORLD_IDS } from './worlds.js?v=20261229194317';
+import { DRAFT } from './config.js?v=20261229194317';
+import { lohnPost } from './missions.js?v=20261229194317';
+import { t, gibts, dez, zahl } from './i18n.js?v=20261229194317';
 
 // echte Hinweise zu diesem Spielstand (keine Werbung, keine erfundenen Ereignisse)
 export const NEWS = [

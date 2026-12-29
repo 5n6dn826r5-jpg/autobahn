@@ -3,9 +3,9 @@
 // Damit gibt es eine echte Quelle für den Windschattenschub (draft.js): Der normale Verkehr ist dafür immer zu langsam.
 // Er plant seinen Weg voraus und wechselt früh, blinkt beim Spurwechsel, nutzt zur Not kurz den Standstreifen (nie, wo dort
 // etwas steht) und zählt nicht für die Polizei. Bist du an ihm vorbei, fällt er zurück und fährt dir nie auf.
-import { ROAD, SCHNELLFAHRER as SF, kmh } from './config.js?v=20261229090920';
-import { setBlinker, setBrake } from './cars.js?v=20261229090920';
-import { laneX } from './world.js?v=20261229090920';
+import { ROAD, SCHNELLFAHRER as SF, kmh } from './config.js?v=20261229194317';
+import { setBlinker, setBrake } from './cars.js?v=20261229194317';
+import { laneX } from './world.js?v=20261229194317';
 
 const L = ROAD.lanes + 1, DT = 0.1, N = 46;      // Planung: 3 Spuren + Standstreifen, 4,6 s in Zehnteln
 const X = (l) => (l === ROAD.lanes ? laneX(ROAD.lanes - 1) + 3.4 : laneX(l));
@@ -22,7 +22,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 
 export class Schnellfahrer {
   /** deps: { traffic, player, stehend } – stehend(): Pannenautos, Blitzer und Kontrollen auf dem Standstreifen */
-  constructor(deps) { this.d = deps; this.e = null; this.nextD = Infinity; this.occ = new Uint8Array(N * L); }
+  constructor(deps) { this.d = deps; this.e = null; this.a = SF.accel; this.nextD = Infinity; this.occ = new Uint8Array(N * L); }
 
   startRun() { this.stop(); this.nextD = rnd(SF.first[0], SF.first[1]); }
   /** Fahrt zu Ende: Auto sofort weg (traffic.clear gibt es selbst frei) */
@@ -51,11 +51,13 @@ export class Schnellfahrer {
   spawn(ctx) {
     const { traffic, player } = this.d, rel = ctx.speed - traffic.speed;
     if (ctx.speed < kmh(SF.minKmh) || rel > SF.maxRel) return false;
-    const d0 = SF.gap + rel * rel / (2 * SF.accel) + 10;
+    // je schneller du bist, desto kräftiger zieht er an: sonst müsste er weiter vorn beginnen, als Verkehr erscheint
+    this.a = Math.max(SF.accel, rel * rel / (2 * (traffic.aheadNow - 150)));
+    const d0 = SF.gap + rel * rel / (2 * this.a) + 10;
     const cands = traffic.cars.filter((e) => !e.truck && !e.hit && !e.special && !e.exiting && !e.elephant && !e.sab && e.dir !== -1 && (!e.changer || e.changer.state === 'done' || e.changer.state === 'wait')
-      && -e.z > d0 - 6 && -e.z < d0 + 70);
+      && -e.z > d0 - 6 && -e.z < Math.min(d0 + 70, traffic.aheadNow - 50));
     let best = null, bf = 0;
-    this.ps = ctx.speed; this.phase = 'kommt'; this.acc = SF.accel * 0.8; this.vz = ctx.speed - kmh(SF.slowerKmh);
+    this.ps = ctx.speed; this.phase = 'kommt'; this.acc = this.a * 0.8; this.vz = ctx.speed - kmh(SF.slowerKmh);
     for (const e of cands) {
       this.e = e;
       const f = this.plan().free;
@@ -93,7 +95,10 @@ export class Schnellfahrer {
     }
     // nie direkt vor dir einscheren (nur wenn er schon in deiner Spur ist, bleibt er dort)
     const back = (player.len + e.len) / 2 + SF.keep, P = player.x > laneX(ROAD.lanes - 1) + 1.9 ? ROAD.lanes : traffic.laneOf(player.x);
-    if (e.z > -back && e.lane !== P) { const dv = e.speed - this.ps; mark(P, 0, dv > 1 ? Math.min(2.5, Math.max(0.6, (e.z + back) / dv)) : 2.5); }
+    // holst du ihn schnell ein (nach dem Bremsen), zieht er in den letzten 2 s nicht mehr in deine Spur
+    const zuP = -e.z - (e.len + player.len) / 2, clP = this.ps - e.speed;
+    if (e.z < 0 && e.lane !== P && clP > 0 && zuP < clP * 2) mark(P, 0, N * DT);
+    else if (e.z > -back && e.lane !== P) { const dv = e.speed - this.ps; mark(P, 0, dv > 1 ? Math.min(2.5, Math.max(0.6, (e.z + back) / dv)) : 2.5); }
   }
 
   /** beste Folge Bleiben/Links/Rechts: möglichst lange freie Fahrt, wenige Wechsel. Rückgabe: { dir, free } (free: s freie Fahrt) */
@@ -132,10 +137,11 @@ export class Schnellfahrer {
     if (e.z > 0) this.phase = 'hinten';                          // du bist vorbei: zurückfallen, nie von hinten auffahren
     // heranlassen: Annäherung wird gleichmäßig kleiner, bis er SF.gap vor dir fast dein Tempo hat
     const diff = kmh(this.phase === 'weg' ? SF.awayKmh : this.phase === 'hinten' ? -SF.behindKmh : -SF.slowerKmh);
-    let want = this.phase === 'weg' ? ctx.speed + diff : this.phase === 'hinten' ? Math.max(traffic.speed, ctx.speed + diff) : ctx.speed - kmh(SF.slowerKmh) - Math.sqrt(2 * SF.accel * 0.8 * Math.max(0, gap - SF.gap));
+    let want = this.phase === 'weg' ? ctx.speed + diff : this.phase === 'hinten' ? Math.max(traffic.speed, ctx.speed + diff) : ctx.speed - kmh(SF.slowerKmh) - Math.sqrt(2 * this.a * 0.8 * Math.max(0, gap - SF.gap));
+    if (ctx.gebremst && this.phase !== 'weg') want = Math.max(want, traffic.speed);      // du bremst: er wird trotzdem nie langsamer als der Verkehr
     // damit rechnet die Planung: so beschleunigt er, bis er vz erreicht (auch nach dem Bremsen)
     this.vz = ctx.speed + diff;
-    this.acc = this.phase === 'kommt' ? SF.accel * 0.8 : e.speed < this.vz - 0.1 ? (this.phase === 'weg' ? SF.awayAccel : SF.accel) : 0;
+    this.acc = this.phase === 'kommt' ? this.a * 0.8 : e.speed < this.vz - 0.1 ? (this.phase === 'weg' ? SF.awayAccel : this.a) : 0;
     // fast so weit vorn, wie neuer Verkehr erscheint: verschwunden, bevor ihm dort Autos vor die Nase gesetzt werden
     if (e.z < -(traffic.aheadNow - Math.max(45, (e.speed - traffic.speed) * 1.4))) { const i = traffic.cars.indexOf(e); traffic.cars.splice(i, 1); traffic.release(e); this.e = null; return; }
     // Spurwahl
@@ -171,6 +177,6 @@ export class Schnellfahrer {
     this.lichtT = (brake || sanft) && cl > (an ? 0.2 : 0.8) ? 0.6 : Math.max(0, (this.lichtT || 0) - dt);
     const licht = this.lichtT > 0;
     if (licht !== an) { this.brakeOn = licht; setBrake(e.car, licht); }
-    e.speed += Math.max(-(brake ? 22 : 7) * dt, Math.min((this.phase === 'weg' ? SF.awayAccel : SF.accel) * dt, want - e.speed));
+    e.speed += Math.max(-(ctx.gebremst && this.phase === 'hinten' ? 32 : brake ? 22 : 7) * dt, Math.min((this.phase === 'weg' ? SF.awayAccel : this.a) * dt, want - e.speed));
   }
 }

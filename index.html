@@ -27,25 +27,25 @@
   }
   </script>
   <!-- Sprache vor allem anderen: setzt lang/dir und holt das Sprachpaket -->
-  <script src="src/sprachstart.js?v=20261229090920"></script>
-  <link rel="modulepreload" href="src/gate.js?v=20261229090920">
-  <link rel="modulepreload" href="src/main.js?v=20261229090920">
+  <script src="src/sprachstart.js?v=20261229194317"></script>
+  <link rel="modulepreload" href="src/gate.js?v=20261229194317">
+  <link rel="modulepreload" href="src/main.js?v=20261229194317">
   <link rel="icon" href="icons/ho-favicon.ico" sizes="48x48">
   <link rel="icon" href="icons/ho-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/ho-apple-touch-icon.png">
-  <link rel="manifest" href="manifest.webmanifest?v=20261229090920">
-  <link rel="stylesheet" href="style.css?v=20261229090920">
-  <link rel="stylesheet" href="crash.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/paddock.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/pakete.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/diamanten.css?v=20261229090920">
-  <link rel="stylesheet" href="guthaben.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/pass.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/shop.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/aufgaben.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/welten.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/garage.css?v=20261229090920">
-  <link rel="stylesheet" href="assets/menus/sprachen.css?v=20261229090920">
+  <link rel="manifest" href="manifest.webmanifest?v=20261229194317">
+  <link rel="stylesheet" href="style.css?v=20261229194317">
+  <link rel="stylesheet" href="crash.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/paddock.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/pakete.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/diamanten.css?v=20261229194317">
+  <link rel="stylesheet" href="guthaben.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/pass.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/shop.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/aufgaben.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/welten.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/garage.css?v=20261229194317">
+  <link rel="stylesheet" href="assets/menus/sprachen.css?v=20261229194317">
 </head>
 <body>
   <div id="stage">
@@ -161,7 +161,7 @@
           var F = function (n) { try { return new Intl.NumberFormat(__sprache.NACH[__sprache.k].f).format(n); } catch (e) { return String(n); } };
           l.setAttribute('aria-label', T('start.loading'));
           document.getElementById('ldwhere').textContent = T('world.' + w + '.region') + ' · ' + T('world.' + w + '.title');
-          var tips = ['lane', 'slipstream', 'roadworks', 'timeTrial', 'closePass'].map(function (k) { return T('start.tip.' + k).replace('{distance}', T('common.unit.m').replace('{n}', F(1200))); });
+          var tips = ['lane', 'brake', 'slipstream', 'roadworks', 'timeTrial', 'closePass'].map(function (k) { return T('start.tip.' + k).replace('{distance}', T('common.unit.m').replace('{n}', F(1200))); });
           var i = Math.floor(Math.random() * tips.length), t = document.getElementById('ldtext');
           t.textContent = tips[i];
           var iv = setInterval(function () { if (l.classList.contains('hide')) { clearInterval(iv); return; } i = (i + 1) % tips.length; t.textContent = tips[i]; }, 3600);
