@@ -9,28 +9,28 @@
 // Start: mit Netz immer die neueste Fassung vom Server. Antwortet er nicht (Zeitlimit) oder fehlt danach eine Datei der neuen
 // Fassung, startet der letzte vollständige Satz. Andere Seiten und Speicher derselben Adresse bleiben unberührt.
 // <liste> von tools/dateiliste.py erzeugt, nicht von Hand ändern
-const VERSION = '20261229194542';
+const VERSION = '20261229204427';
 const KERN = [
   './', 'src/sprachstart.js?', 'src/gate.js?', 'src/main.js?', 'manifest.webmanifest?', 'style.css?', 'crash.css?', 'assets/menus/paddock.css?', 'assets/menus/pakete.css?',
   'assets/menus/diamanten.css?', 'guthaben.css?', 'assets/menus/pass.css?', 'assets/menus/shop.css?', 'assets/menus/aufgaben.css?', 'assets/menus/welten.css?',
   'assets/menus/garage.css?', 'assets/menus/sprachen.css?', 'src/i18n.js?', 'src/sprachmenue.js?', 'src/wallet.js?', 'src/profile.js?', 'vendor/three.module.js',
   'src/config.js?', 'src/ads.js?', 'src/coins.js?', 'src/kauf.js?', 'src/ghost.js?', 'src/world.js?', 'src/decor.js?', 'src/player.js?', 'src/traffic.js?', 'src/camera.js?',
-  'src/input.js?', 'src/bildtakt.js?', 'src/bildqualitaet.js?', 'src/features.js?', 'src/scoring.js?', 'src/police.js?', 'src/particles.js?', 'src/damage.js?',
-  'src/signs.js?', 'src/save.js?', 'src/admin.js?', 'src/custom.js?', 'src/cars.js?', 'src/shoulder.js?', 'src/kontrolle.js?', 'src/glbcar.js?', 'src/bodykit.js?',
-  'src/lenkung.js?', 'src/tuning.js?', 'src/career.js?', 'src/missions.js?', 'src/tutorial.js?', 'src/rivals.js?', 'src/rivals-ui.js?', 'src/online.js?', 'src/showroom.js?',
-  'src/drivefx.js?', 'src/delivery.js?', 'src/underglow.js?', 'src/tacho.js?', 'src/events.js?', 'src/duel.js?', 'src/pass.js?', 'src/weather.js?', 'src/ui.js?',
-  'src/account.js?', 'src/shop.js?', 'src/streckenboni.js?', 'src/pass-config.js?', 'src/overlay.js?', 'src/skidmarks.js?', 'src/garage.js?', 'src/audio.js?',
+  'src/cockpit.js?', 'src/input.js?', 'src/bildtakt.js?', 'src/bildqualitaet.js?', 'src/features.js?', 'src/scoring.js?', 'src/police.js?', 'src/particles.js?',
+  'src/damage.js?', 'src/signs.js?', 'src/save.js?', 'src/admin.js?', 'src/custom.js?', 'src/cars.js?', 'src/shoulder.js?', 'src/kontrolle.js?', 'src/glbcar.js?',
+  'src/bodykit.js?', 'src/lenkung.js?', 'src/tuning.js?', 'src/career.js?', 'src/missions.js?', 'src/tutorial.js?', 'src/rivals.js?', 'src/rivals-ui.js?', 'src/online.js?',
+  'src/showroom.js?', 'src/drivefx.js?', 'src/delivery.js?', 'src/underglow.js?', 'src/tacho.js?', 'src/events.js?', 'src/duel.js?', 'src/pass.js?', 'src/weather.js?',
+  'src/ui.js?', 'src/account.js?', 'src/shop.js?', 'src/streckenboni.js?', 'src/pass-config.js?', 'src/overlay.js?', 'src/skidmarks.js?', 'src/garage.js?', 'src/audio.js?',
   'src/music.js?', 'src/landscape.js?', 'src/worlds.js?', 'src/draft.js?', 'src/schnellfahrer.js?', 'src/mastery.js?', 'src/achievements.js?', 'src/timetrial.js?',
   'src/prefs.js?', 'src/mail.js?', 'src/unlock.js?', 'src/autobild.js?', 'src/replay.js?', 'src/wortfilter.js?', 'src/platecore.js?', 'src/preise.js?',
-  'vendor/three.core.js', 'src/textures.js?', 'vendor/addons/BufferGeometryUtils.js?', 'src/spiegelung.js?', 'src/plates.js?', 'src/baustelle.js?', 'src/optik.js?',
-  'src/plateframe.js?', 'vendor/addons/RoundedBoxGeometry.js?', 'src/carbody.js?', 'src/tuningteile.js?', 'src/bodykit-alt.js?', 'src/marken.js?', 'src/tutorial-texte.js?',
-  'src/passfx.js?', 'src/rivals-config.js?', 'src/cosmetics.js?', 'src/authcore.js?', 'src/fremd.js?', 'src/tunnel.js?', 'src/crashview.js?', 'src/wiederherstellung.js?',
-  'src/onboard.js?', 'src/plateui.js?', 'src/passicons.js?', 'src/passui.js?', 'src/optikui.js?', 'src/glowui.js?', 'src/shopui.js?', 'src/aufgaben.js?',
-  'src/garageliste.js?', 'src/ebenen.js?', 'src/meldungen.js?', 'src/leaderboard.js?', 'src/erfolge-data.js?', 'src/titles.js?', 'src/shop-katalog.js?', 'src/rundenherz.js?',
-  'src/motorsound.js?', 'src/motorprofile.js?', 'src/baeume.js?', 'src/worldart.js?', 'src/platedraw.js?', 'vendor/addons/DecalGeometry.js?', 'src/tags.js?',
-  'src/motorkern.js?', 'src/antrieb.js?', 'src/motorworklet.js?', 'data/sprachen/de.json?', 'data/sprachen/en.json?', 'fonts/barlow-condensed-latin-600-normal.woff2',
-  'fonts/barlow-condensed-latin-700-normal.woff2', 'fonts/barlow-condensed-latin-600-italic.woff2', 'fonts/barlow-condensed-latin-700-italic.woff2',
-  'fonts/barlow-latin-500-normal.woff2', 'fonts/barlow-latin-600-normal.woff2',
+  'vendor/three.core.js', 'src/textures.js?', 'vendor/addons/BufferGeometryUtils.js?', 'src/spiegelung.js?', 'src/plates.js?', 'src/cockpitdaten.js?', 'src/cockpitmat.js?',
+  'src/antrieb.js?', 'src/motorprofile.js?', 'src/baustelle.js?', 'src/optik.js?', 'src/plateframe.js?', 'vendor/addons/RoundedBoxGeometry.js?', 'src/carbody.js?',
+  'src/tuningteile.js?', 'src/bodykit-alt.js?', 'src/marken.js?', 'src/tutorial-texte.js?', 'src/passfx.js?', 'src/rivals-config.js?', 'src/cosmetics.js?',
+  'src/authcore.js?', 'src/fremd.js?', 'src/tunnel.js?', 'src/crashview.js?', 'src/wiederherstellung.js?', 'src/onboard.js?', 'src/plateui.js?', 'src/passicons.js?',
+  'src/passui.js?', 'src/optikui.js?', 'src/glowui.js?', 'src/shopui.js?', 'src/aufgaben.js?', 'src/garageliste.js?', 'src/ebenen.js?', 'src/meldungen.js?',
+  'src/leaderboard.js?', 'src/erfolge-data.js?', 'src/titles.js?', 'src/shop-katalog.js?', 'src/rundenherz.js?', 'src/motorsound.js?', 'src/baeume.js?', 'src/worldart.js?',
+  'src/platedraw.js?', 'vendor/addons/DecalGeometry.js?', 'src/tags.js?', 'src/motorkern.js?', 'src/motorworklet.js?', 'data/sprachen/de.json?', 'data/sprachen/en.json?',
+  'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-700-normal.woff2', 'fonts/barlow-condensed-latin-600-italic.woff2',
+  'fonts/barlow-condensed-latin-700-italic.woff2', 'fonts/barlow-latin-500-normal.woff2', 'fonts/barlow-latin-600-normal.woff2',
 ];
 const GRUND = [
   'icons/ho-favicon.ico', 'icons/ho-favicon.svg', 'icons/ho-apple-touch-icon.png', 'brand/logo.svg', 'icons/ho-icon-192.png', 'icons/ho-icon-512.png',

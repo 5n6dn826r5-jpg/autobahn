@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "주행 데이터가 손상됐어요.",
     "run.ghost.err.notSetUp": "서버에 아직 고스트 기능이 준비되지 않았어요.",
     "run.hint.brake": "아래로 드래그: 브레이크",
+    "run.hud.camera": "카메라 전환",
     "run.pause.notInDuel": "1v1에서는 일시정지할 수 없어요",
     "run.pause.quitRace": "종료하면 기권이에요. 레이스에서 패배해요.",
     "run.pause.quitTimeTrial": "종료하면 기권이에요. 기록은 인정되지 않아요.",

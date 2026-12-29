@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Tallenne on vioittunut.",
     "run.ghost.err.notSetUp": "Haamuja ei ole vielä otettu käyttöön palvelimella.",
     "run.hint.brake": "Vedä alas: jarruta",
+    "run.hud.camera": "Vaihda kameraa",
     "run.pause.notInDuel": "1v1:ssä ei voi pitää taukoa",
     "run.pause.quitRace": "Lopettaminen tarkoittaa luovuttamista: häviät silloin kisan.",
     "run.pause.quitTimeTrial": "Lopettaminen tarkoittaa luovuttamista: aikaa ei lasketa.",

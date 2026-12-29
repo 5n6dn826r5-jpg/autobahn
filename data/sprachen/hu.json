@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "A felvétel sérült.",
     "run.ghost.err.notSetUp": "A szellemek még nincsenek beállítva a szerveren.",
     "run.hint.brake": "Húzd lefelé: fék",
+    "run.hud.camera": "Kameraváltás",
     "run.pause.notInDuel": "1v1-ben nincs szünet",
     "run.pause.quitRace": "Ha befejezed, feladod: a versenyt elveszíted.",
     "run.pause.quitTimeTrial": "Ha befejezed, feladod: nem számít az időd.",

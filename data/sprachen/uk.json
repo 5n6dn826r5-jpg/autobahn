@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Запис пошкоджений.",
     "run.ghost.err.notSetUp": "Привидів на сервері ще не налаштовано.",
     "run.hint.brake": "Веди вниз — гальма",
+    "run.hud.camera": "Змінити камеру",
     "run.pause.notInDuel": "У 1v1 паузи немає",
     "run.pause.quitRace": "Завершити означає здатися: гонку буде програно.",
     "run.pause.quitTimeTrial": "Завершити означає здатися: час не зарахують.",

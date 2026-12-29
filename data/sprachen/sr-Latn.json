@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Snimak je oštećen.",
     "run.ghost.err.notSetUp": "Duhovi još nisu podešeni na serveru.",
     "run.hint.brake": "Prevuci nadole: kočenje",
+    "run.hud.camera": "Promeni kameru",
     "run.pause.notInDuel": "U režimu 1v1 nema pauze",
     "run.pause.quitRace": "Prekid znači odustajanje: trka je tada izgubljena.",
     "run.pause.quitTimeTrial": "Prekid znači odustajanje: vreme se ne računa.",

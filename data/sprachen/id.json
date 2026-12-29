@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Rekamannya rusak.",
     "run.ghost.err.notSetUp": "Ghost belum disiapkan di server.",
     "run.hint.brake": "Geser ke bawah: rem",
+    "run.hud.camera": "Ganti kamera",
     "run.pause.notInDuel": "Tidak bisa jeda di 1v1",
     "run.pause.quitRace": "Berhenti berarti menyerah: kamu kalah di balapan ini.",
     "run.pause.quitTimeTrial": "Berhenti berarti menyerah: tidak ada waktu yang dihitung.",

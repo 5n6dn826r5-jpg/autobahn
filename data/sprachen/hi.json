@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "रिकॉर्डिंग खराब है।",
     "run.ghost.err.notSetUp": "सर्वर पर घोस्ट अभी सेट अप नहीं हैं।",
     "run.hint.brake": "ब्रेक के लिए नीचे खींचें",
+    "run.hud.camera": "कैमरा बदलें",
     "run.pause.notInDuel": "1v1 में पॉज़ नहीं कर सकते",
     "run.pause.quitRace": "रन खत्म करना हार मानना है: रेस आप हार जाएँगे।",
     "run.pause.quitTimeTrial": "रन खत्म करना हार मानना है: कोई टाइम नहीं गिना जाएगा।",

@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "走行データが壊れています。",
     "run.ghost.err.notSetUp": "ゴーストはまだサーバーに用意されていません。",
     "run.hint.brake": "下にドラッグでブレーキ",
+    "run.hud.camera": "カメラを切り替える",
     "run.pause.notInDuel": "1v1では一時停止できません",
     "run.pause.quitRace": "終了するとリタイアになり、レースは負けになります。",
     "run.pause.quitTimeTrial": "終了するとリタイアになり、タイムは記録されません。",

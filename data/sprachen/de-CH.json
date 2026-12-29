@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Die Aufzeichnung ist beschädigt.",
     "run.ghost.err.notSetUp": "Geister sind auf dem Server noch nicht eingerichtet.",
     "run.hint.brake": "Nach unten ziehen: bremsen",
+    "run.hud.camera": "Kamera wechseln",
     "run.pause.notInDuel": "Im 1v1 gibt es keine Pause",
     "run.pause.quitRace": "Beenden heisst aufgeben: Das Rennen ist dann verloren.",
     "run.pause.quitTimeTrial": "Beenden heisst aufgeben: Es zählt keine Zeit.",

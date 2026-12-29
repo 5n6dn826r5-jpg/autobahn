@@ -1,7 +1,7 @@
 // Anzeige nach einem Lesefehler des Spielstands (Laden, Sicherungen und Schreibschutz: save.js).
 // Hier wird nur gezeigt und gefragt: Gelöscht wird nichts, neu begonnen nur nach zweiter Bestätigung.
-import { ladeStatus, stelleWiederHer, neuBeginnen } from './save.js?v=20261229194542';
-import { t, th, datum, ausSpielstand } from './i18n.js?v=20261229194542';
+import { ladeStatus, stelleWiederHer, neuBeginnen } from './save.js?v=20261229204427';
+import { t, th, datum, ausSpielstand } from './i18n.js?v=20261229204427';
 
 /** h: { save, modal, closeModal, esc, svg, sound, konto() Anmeldung öffnen oder null, erneut() später noch einmal zeigen } */
 export function createWiederherstellung(h) {

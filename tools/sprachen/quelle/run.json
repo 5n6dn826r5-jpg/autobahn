@@ -44,6 +44,7 @@
   "run.ghost.err.broken": { "de": "Die Aufzeichnung ist beschädigt.", "wo": "Grund, warum der Geist (aufgezeichnete Fahrt) fehlt. Ganzer Satz mit Punkt", "max": 50 },
   "run.ghost.err.notSetUp": { "de": "Geister sind auf dem Server noch nicht eingerichtet.", "wo": "Grund, warum der Geist (aufgezeichnete Fahrt) fehlt: Der Server kennt die Funktion noch nicht. Ganzer Satz mit Punkt", "max": 70 },
   "run.hint.brake": { "de": "Nach unten ziehen: bremsen", "wo": "Fahrt, einmaliger Hinweis in der ersten Fahrt: Finger auf dem Bildschirm nach unten ziehen und halten bremst das Auto", "max": 40 },
+  "run.hud.camera": { "de": "Kamera wechseln", "wo": "Fahrt, Knopf mit Lenkrad-Symbol (nur für Vorlesehilfen): wechselt zwischen Kamera hinter dem Auto und Blick aus dem Cockpit", "max": 40 },
   "run.pause.notInDuel": { "de": "Im 1v1 gibt es keine Pause", "wo": "Fahrt, Warnung nach Tipp auf Pause im Duell gegen einen Freund (1v1 bleibt so)", "max": 40 },
   "run.pause.quitRace": { "de": "Beenden heißt aufgeben: Das Rennen ist dann verloren.", "wo": "Pausefenster im Rennen gegen einen Rivalen, Hinweis unter „Runde beenden“", "max": 80 },
   "run.pause.quitTimeTrial": { "de": "Beenden heißt aufgeben: Es zählt keine Zeit.", "wo": "Pausefenster im Zeitrennen, Hinweis unter „Runde beenden“", "max": 80 },

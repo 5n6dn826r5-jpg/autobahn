@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "La grabación está dañada.",
     "run.ghost.err.notSetUp": "Los fantasmas aún no están configurados en el servidor.",
     "run.hint.brake": "Desliza hacia abajo: frenar",
+    "run.hud.camera": "Cambiar cámara",
     "run.pause.notInDuel": "En 1v1 no se puede pausar",
     "run.pause.quitRace": "Terminar significa rendirte: perderás la carrera.",
     "run.pause.quitTimeTrial": "Terminar significa rendirte: no contará ningún tiempo.",

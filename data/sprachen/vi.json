@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Bản ghi bị hỏng.",
     "run.ghost.err.notSetUp": "Máy chủ chưa thiết lập bóng ma.",
     "run.hint.brake": "Kéo xuống để phanh",
+    "run.hud.camera": "Đổi camera",
     "run.pause.notInDuel": "Không thể tạm dừng khi đấu 1v1",
     "run.pause.quitRace": "Kết thúc là bỏ cuộc: bạn sẽ thua cuộc đua.",
     "run.pause.quitTimeTrial": "Kết thúc là bỏ cuộc: không tính thời gian nào.",

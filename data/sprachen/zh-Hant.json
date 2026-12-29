@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "駕駛紀錄已損壞。",
     "run.ghost.err.notSetUp": "伺服器尚未設定幽靈車功能。",
     "run.hint.brake": "向下拖曳煞車",
+    "run.hud.camera": "切換視角",
     "run.pause.notInDuel": "1v1 中無法暫停",
     "run.pause.quitRace": "結束就等於放棄：這場比賽會算你輸。",
     "run.pause.quitTimeTrial": "結束就等於放棄：不會計入任何時間。",

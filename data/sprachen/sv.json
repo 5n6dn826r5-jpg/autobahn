@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Inspelningen är skadad.",
     "run.ghost.err.notSetUp": "Spöken är inte aktiverade på servern än.",
     "run.hint.brake": "Dra nedåt: bromsa",
+    "run.hud.camera": "Byt kamera",
     "run.pause.notInDuel": "Du kan inte pausa i 1v1",
     "run.pause.quitRace": "Att avsluta är att ge upp: du förlorar racet.",
     "run.pause.quitTimeTrial": "Att avsluta är att ge upp: ingen tid räknas.",

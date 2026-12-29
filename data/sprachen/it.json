@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "La registrazione è danneggiata.",
     "run.ghost.err.notSetUp": "I fantasmi non sono ancora attivi sul server.",
     "run.hint.brake": "Trascina giù: frena",
+    "run.hud.camera": "Cambia telecamera",
     "run.pause.notInDuel": "Nell’1v1 non c’è pausa",
     "run.pause.quitRace": "Terminare significa arrendersi: la gara è persa.",
     "run.pause.quitTimeTrial": "Terminare significa arrendersi: non conta nessun tempo.",

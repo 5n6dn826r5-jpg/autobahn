@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "D Ufzeichnig isch beschädigt.",
     "run.ghost.err.notSetUp": "Geischter sind uf em Server no nid iigrichtet.",
     "run.hint.brake": "Abe zieh: brämse",
+    "run.hud.camera": "Kamera wächsle",
     "run.pause.notInDuel": "Im 1v1 gits kei Pause",
     "run.pause.quitRace": "Beände heisst ufgäh: S Renne isch denn verlore.",
     "run.pause.quitTimeTrial": "Beände heisst ufgäh: D Ziit zählt denn nid.",

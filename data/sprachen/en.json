@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "The recording is damaged.",
     "run.ghost.err.notSetUp": "Ghosts aren’t set up on the server yet.",
     "run.hint.brake": "Drag down to brake",
+    "run.hud.camera": "Switch camera",
     "run.pause.notInDuel": "You can’t pause in 1v1",
     "run.pause.quitRace": "Ending the run means giving up: you’ll lose the race.",
     "run.pause.quitTimeTrial": "Ending the run means giving up: no time will count.",

@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Înregistrarea este deteriorată.",
     "run.ghost.err.notSetUp": "Fantomele nu sunt încă activate pe server.",
     "run.hint.brake": "Trage în jos: frânează",
+    "run.hud.camera": "Schimbă camera",
     "run.pause.notInDuel": "În 1v1 nu există pauză",
     "run.pause.quitRace": "Dacă închei, abandonezi: cursa este pierdută.",
     "run.pause.quitTimeTrial": "Dacă închei, abandonezi: nu se înregistrează niciun timp.",

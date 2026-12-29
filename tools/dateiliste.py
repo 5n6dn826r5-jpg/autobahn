@@ -204,7 +204,7 @@ def pruefe_ordner(l, ordner):
     """Enthält der Ordner alles, was index.html, Importe, Stylesheets und feste Pfade nennen – und alle Ordner, die das Spiel nachlädt?"""
     ziel = pathlib.Path(ordner)
     fehlt = [p for p in dict.fromkeys(l.pfade()) if not (ziel / p).is_file()]
-    for d in ('models/cars', 'models/tuning', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates', 'data/sprachen'):
+    for d in ('models/cars', 'models/cockpit', 'models/tuning', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates', 'data/sprachen'):
         for f in (l.root / d).rglob('*'):
             r = f.relative_to(l.root)
             if f.is_file() and not (ziel / r).is_file():

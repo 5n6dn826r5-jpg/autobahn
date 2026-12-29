@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Nagranie jest uszkodzone.",
     "run.ghost.err.notSetUp": "Duchy nie są jeszcze skonfigurowane na serwerze.",
     "run.hint.brake": "Przeciągnij w dół: hamuj",
+    "run.hud.camera": "Zmień kamerę",
     "run.pause.notInDuel": "W 1v1 nie ma pauzy",
     "run.pause.quitRace": "Zakończenie oznacza poddanie się: wyścig będzie przegrany.",
     "run.pause.quitTimeTrial": "Zakończenie oznacza poddanie się: żaden czas się nie liczy.",

@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Regjistrimi është i dëmtuar.",
     "run.ghost.err.notSetUp": "Fantazmat ende nuk janë aktivizuar në server.",
     "run.hint.brake": "Tërhiq poshtë: freno",
+    "run.hud.camera": "Ndërro kamerën",
     "run.pause.notInDuel": "Në 1v1 nuk ka pauzë",
     "run.pause.quitRace": "Nëse përfundon, dorëzohesh: gara është e humbur.",
     "run.pause.quitTimeTrial": "Nëse përfundon, dorëzohesh: nuk llogaritet asnjë kohë.",

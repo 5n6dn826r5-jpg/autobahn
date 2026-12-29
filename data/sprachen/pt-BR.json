@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "A gravação está corrompida.",
     "run.ghost.err.notSetUp": "Os fantasmas ainda não foram configurados no servidor.",
     "run.hint.brake": "Arraste para baixo: frear",
+    "run.hud.camera": "Trocar câmera",
     "run.pause.notInDuel": "No 1v1 não tem pausa",
     "run.pause.quitRace": "Encerrar é desistir: você perde a corrida.",
     "run.pause.quitTimeTrial": "Encerrar é desistir: nenhum tempo vai contar.",

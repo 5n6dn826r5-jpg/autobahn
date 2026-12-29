@@ -1,6 +1,6 @@
 // Darstellungs- und Steuerungsoptionen (Einstellungen → Grafik, Steuerung). Gespeichert in save.settings,
 // bestehende Felder (sound, music, vibration) bleiben unverändert.
-export const PREF_DEFAULTS = { gfx: 'auto', reflect: true, motion: null, camStable: false, hud: 'rechts' };
+export const PREF_DEFAULTS = { gfx: 'auto', reflect: true, motion: null, camStable: false, hud: 'rechts', ansicht: 'verfolger' };
 const GFX = ['auto', 'hoch', 'niedrig'], HUD = ['rechts', 'links'];
 
 /** Lautstärkegruppen (audio.js, KLANGGRUPPEN) mit ihren Vorgaben in Prozent; ältere Spielstände kennen sie nicht und bekommen die Vorgabe */
@@ -23,6 +23,7 @@ export function cleanPrefs(src = {}) {
     motion: typeof src.motion === 'boolean' ? src.motion : null,      // null: Systemeinstellung des Geräts
     camStable: typeof src.camStable === 'boolean' ? src.camStable : PREF_DEFAULTS.camStable,
     hud: HUD.includes(src.hud) ? src.hud : PREF_DEFAULTS.hud,
+    ansicht: src.ansicht === 'cockpit' ? 'cockpit' : 'verfolger',      // Kamera während der Fahrt (cockpit.js)
     klang: cleanKlang(src.klang),
     ...(sprache ? { sprache } : {}),                                  // fehlt sie, bleibt sie weg: Stände von früher sind auf Deutsch (sprachstart.js ausStand)
   };

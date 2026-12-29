@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Kayıt bozuk.",
     "run.ghost.err.notSetUp": "Hayaletler sunucuda henüz kurulmadı.",
     "run.hint.brake": "Fren için aşağı sürükle",
+    "run.hud.camera": "Kamerayı değiştir",
     "run.pause.notInDuel": "1v1'de duraklatma yok",
     "run.pause.quitRace": "Bitirmek pes etmek demektir: Yarışı kaybedersin.",
     "run.pause.quitTimeTrial": "Bitirmek pes etmek demektir: Süre sayılmaz.",

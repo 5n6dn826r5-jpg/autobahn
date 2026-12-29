@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "บันทึกการขับเสียหาย",
     "run.ghost.err.notSetUp": "เซิร์ฟเวอร์ยังไม่ได้ตั้งค่าโกสต์",
     "run.hint.brake": "ลากลงเพื่อเบรก",
+    "run.hud.camera": "สลับกล้อง",
     "run.pause.notInDuel": "ใน 1v1 หยุดเกมชั่วคราวไม่ได้",
     "run.pause.quitRace": "จบรอบเท่ากับยอมแพ้ คุณจะแพ้การแข่งนี้",
     "run.pause.quitTimeTrial": "จบรอบเท่ากับยอมแพ้ จะไม่มีการนับเวลา",

@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "L’enregistrement est endommagé.",
     "run.ghost.err.notSetUp": "Les fantômes ne sont pas encore configurés sur le serveur.",
     "run.hint.brake": "Glisse vers le bas : freiner",
+    "run.hud.camera": "Changer de caméra",
     "run.pause.notInDuel": "Pas de pause en 1v1",
     "run.pause.quitRace": "Terminer, c’est abandonner : la course sera perdue.",
     "run.pause.quitTimeTrial": "Terminer, c’est abandonner : aucun temps ne comptera.",

@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "Záznam je poškozený.",
     "run.ghost.err.notSetUp": "Duchové na serveru ještě nejsou nastavení.",
     "run.hint.brake": "Táhni dolů: brzda",
+    "run.hud.camera": "Přepnout kameru",
     "run.pause.notInDuel": "V 1v1 není pauza",
     "run.pause.quitRace": "Ukončit znamená vzdát to: závod pak prohraješ.",
     "run.pause.quitTimeTrial": "Ukončit znamená vzdát to: žádný čas se nezapočítá.",

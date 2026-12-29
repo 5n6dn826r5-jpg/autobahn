@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "录像已损坏。",
     "run.ghost.err.notSetUp": "服务器尚未开通幽灵车功能。",
     "run.hint.brake": "向下拖动刹车",
+    "run.hud.camera": "切换视角",
     "run.pause.notInDuel": "1v1 中无法暂停",
     "run.pause.quitRace": "结束即视为放弃：这场比赛将判负。",
     "run.pause.quitTimeTrial": "结束即视为放弃：不会记录时间。",

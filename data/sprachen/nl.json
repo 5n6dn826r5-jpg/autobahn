@@ -1468,6 +1468,7 @@
     "run.ghost.err.broken": "De opname is beschadigd.",
     "run.ghost.err.notSetUp": "Ghosts zijn nog niet ingesteld op de server.",
     "run.hint.brake": "Sleep omlaag: remmen",
+    "run.hud.camera": "Camera wisselen",
     "run.pause.notInDuel": "In 1v1 kun je niet pauzeren",
     "run.pause.quitRace": "Stoppen is opgeven: dan verlies je de race.",
     "run.pause.quitTimeTrial": "Stoppen is opgeven: dan telt er geen tijd.",
