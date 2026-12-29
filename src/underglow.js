@@ -7,7 +7,7 @@
 // Abstand zu jeder Leiste → drei Gauß-Schichten (Kern, Hauptlicht, Außenschein), weich vereinigt, mit Dithering.
 // Dazu ein schwaches Punktlicht unter dem Auto für den Farbschimmer an Schwellern, Stoßfängern und Reifen.
 import * as THREE from 'three';
-import { t } from './i18n.js?v=20261229204427';
+import { t } from './i18n.js?v=20261229999999';
 
 /** Tabellenzeile [Kennung, Name, …]: Der Name wird erst beim Lesen übersetzt und stimmt so auch nach einem Sprachwechsel */
 const zeile = (k, key, ...rest) => Object.defineProperty([k, '', ...rest], 1, { get: () => t(key), enumerable: true });

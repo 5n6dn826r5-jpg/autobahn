@@ -1,10 +1,10 @@
-import { setBodykit, pflegeKit } from './bodykit.js?v=20261229204427';
+import { setBodykit, pflegeKit } from './bodykit.js?v=20261229999999';
 // Optik aus dem Tuning: Lack, Felgen, Scheibentönung, Unterbodenbeleuchtung – je Auto gespeichert (Preise: preise.js).
 import * as THREE from 'three';
-import { recolor, setNitroColor } from './cars.js?v=20261229204427';
-import { setUnderglow, sanitizeUg } from './underglow.js?v=20261229204427';
-import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261229204427';
-import { t } from './i18n.js?v=20261229204427';
+import { recolor, setNitroColor } from './cars.js?v=20261229999999';
+import { setUnderglow, sanitizeUg } from './underglow.js?v=20261229999999';
+import { sanitizeFx, sanitizeStickers, applyPaintFx, setStickers, oldFinish } from './optik.js?v=20261229999999';
+import { t } from './i18n.js?v=20261229999999';
 
 /** Auswahl [Kennung, Name, Farbe]: Der Name wird erst beim Lesen übersetzt und stimmt so auch nach einem Sprachwechsel */
 const wahl = (k, key, hex) => Object.defineProperty([k, '', hex], 1, { get: () => t(key), enumerable: true });

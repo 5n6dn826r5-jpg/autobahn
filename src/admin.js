@@ -2,12 +2,12 @@
 // Öffnen: Logo im Menü 2 Sekunden gedrückt halten, dann PIN. Läuft live während der Fahrt.
 // Nur für eingetragene Spielkonten: Der Server muss autobahn_is_admin() bestätigen (supabase-admin.sql),
 // sonst öffnet sich nichts. Gäste und alle anderen Konten kommen nicht hinein.
-import { TRAFFIC, KURVE, kmh, paceKmh } from './config.js?v=20261229204427';
-import { writeSave } from './save.js?v=20261229204427';
-import * as konto from './account.js?v=20261229204427';
-import { CARS } from './garage.js?v=20261229204427';
-import { SHOP_CATS } from './custom.js?v=20261229204427';
-import { earn, adminZero } from './coins.js?v=20261229204427';
+import { TRAFFIC, KURVE, kmh, paceKmh } from './config.js?v=20261229999999';
+import { writeSave } from './save.js?v=20261229999999';
+import * as konto from './account.js?v=20261229999999';
+import { CARS } from './garage.js?v=20261229999999';
+import { SHOP_CATS } from './custom.js?v=20261229999999';
+import { earn, adminZero } from './coins.js?v=20261229999999';
 
 async function hash(pin) {
   const data = new TextEncoder().encode(`autobahn:${pin}`);
