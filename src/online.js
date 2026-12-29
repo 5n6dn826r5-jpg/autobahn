@@ -2,23 +2,23 @@
 // Dasselbe Supabase-Projekt wie ArrowAway; Tabellen und Funktionen stehen in supabase.sql.
 // Der Schlüssel ist der öffentliche „publishable“ Schlüssel – schreiben geht nur über die Funktionen dort.
 
-import { writeSave, REGELN, bestAllerZeiten } from './save.js?v=20261229210611';
-import { publicAvatar } from './profile.js?v=20261229210611';
-import { CARS } from './garage.js?v=20261229210611';
-import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261229210611';
-import { weekKey } from './missions.js?v=20261229210611';
+import { writeSave, REGELN, bestAllerZeiten } from './save.js?v=20261229215352';
+import { publicAvatar } from './profile.js?v=20261229215352';
+import { CARS } from './garage.js?v=20261229215352';
+import { current as cosCurrent, find as cosFind } from './cosmetics.js?v=20261229215352';
+import { weekKey } from './missions.js?v=20261229215352';
 
-import { t } from './i18n.js?v=20261229210611';
-import { SB_URL, KEY } from './authcore.js?v=20261229210611';
-import * as acc from './account.js?v=20261229210611';
+import { t } from './i18n.js?v=20261229215352';
+import { SB_URL, KEY } from './authcore.js?v=20261229215352';
+import * as acc from './account.js?v=20261229215352';
 export { SB_URL, KEY };
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
 
 // eindeutiger Schlüssel; deutsche Kennzeichen wie bisher (D|Kürzel|Buchstaben|Zahl), andere Länder ISO|Text
-export { plateKey } from './platecore.js?v=20261229210611';
-import { plateKey } from './platecore.js?v=20261229210611';
-import { earn } from './coins.js?v=20261229210611';
-import { sauber } from './fremd.js?v=20261229210611';
+export { plateKey } from './platecore.js?v=20261229215352';
+import { plateKey } from './platecore.js?v=20261229215352';
+import { earn } from './coins.js?v=20261229215352';
+import { sauber } from './fremd.js?v=20261229215352';
 
 export async function rpc(fn, body) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });

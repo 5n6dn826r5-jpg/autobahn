@@ -1,9 +1,9 @@
 // Sound über Web Audio. Motor, Lader, Wind, Strasse, Fehlzündungen, Nitro und Vorbeifahrten rechnet motorsound.js live;
 // die übrigen Geräusche kommen aus sounds/ (Liste in sounds/manifest.json). Fehlt die Liste, fehlen nur diese.
-import { Motorsound, raumantwort } from './motorsound.js?v=20261229210611';
-import { motorprofil } from './motorprofile.js?v=20261229210611';
-import { KLANG_VORGABE } from './prefs.js?v=20261229210611';
-import { t } from './i18n.js?v=20261229210611';
+import { Motorsound, raumantwort } from './motorsound.js?v=20261229215352';
+import { motorprofil } from './motorprofile.js?v=20261229215352';
+import { KLANG_VORGABE } from './prefs.js?v=20261229215352';
+import { t } from './i18n.js?v=20261229215352';
 
 // Klänge ohne eigene Datei entstehen aus vorhandenen: [Klang, Dauer in s, Tempo von → über → bis]
 const ERSATZ = {
@@ -74,7 +74,7 @@ export class Sound {
   schlafe() {
     if (!this.ctx || this.schlaf) return;
     this.ausgangsblende(0, 0.004);
-    this.schlaf = setTimeout(() => { this.schlaf = 0; this.stopPreview(true); if (this.ctx) this.ctx.suspend().catch(() => {}); if (this.keep) this.keep.pause(); }, 60);
+    this.schlaf = setTimeout(() => { this.schlaf = 0; this.stopPreview(true); const c = this.ctx; if (c) c.suspend().catch(() => {}).then(() => { if (this.ctx === c && !document.hidden) this.wake(); }); if (this.keep) this.keep.pause(); }, 60);      // inzwischen wieder sichtbar: gleich weiter
   }
   /** Ausgang hinter dem Begrenzer weich auf Anteil k stellen, tc = Zeitkonstante in s */
   ausgangsblende(k, tc) {
