@@ -4,13 +4,13 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Jeder Spurwechsel wird vorher mit einer Wegsuche geprüft (wegDa): er beginnt nur, wenn du danach noch einen Weg
 // bis hinter die letzte Reihe hast.
-import { ROAD, TRAFFIC, KURVE, ohneKurve, SPURLAGE as SL, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261229194317';
-import { randomPlate } from './plates.js?v=20261229194317';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261229194317';
-import { repairCar } from './damage.js?v=20261229194317';
-import { laneX } from './world.js?v=20261229194317';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261229194317';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261229194317';
+import { ROAD, TRAFFIC, KURVE, ohneKurve, SPURLAGE as SL, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261229194542';
+import { randomPlate } from './plates.js?v=20261229194542';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261229194542';
+import { repairCar } from './damage.js?v=20261229194542';
+import { laneX } from './world.js?v=20261229194542';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261229194542';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261229194542';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
