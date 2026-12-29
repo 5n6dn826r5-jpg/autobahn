@@ -1,7 +1,7 @@
 // Battle Pass: kurze Effekte (Partikel, Hochzählen, Vollbild-Moment, Stufenaufstieg).
 // Nur transform und opacity, damit es auf Mittelklasse-Handys flüssig bleibt.
 
-import { th, zahl } from './i18n.js?v=20261229210043';
+import { th, zahl } from './i18n.js?v=20261229224714';
 
 /** reduzierte Bewegung: nach dem Start gilt die Wahl aus den Einstellungen (main.js setzt .rm am #stage), vorher die Systemeinstellung */
 export const reduced = () => {

@@ -1,10 +1,10 @@
 // HIGHWAY OVERDOSE – Rivalen-Seite (Steckbriefe), Vorstellung des Leihwagens, Sieg-/Niederlage-Karte.
-import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261229210043';
-import { rvOf, statusOf, fmtTask, taskText, nextRival, isWon } from './rivals.js?v=20261229210043';
-import { CARS } from './garage.js?v=20261229210043';
-import { countUp, burst, reduced } from './passfx.js?v=20261229210043';
-import { walletHTML, paintWallets } from './wallet.js?v=20261229210043';
-import { t, th, zahl, dez, roh } from './i18n.js?v=20261229210043';
+import { RIVALS, RACE, rivalById, raceMeters } from './rivals-config.js?v=20261229224714';
+import { rvOf, statusOf, fmtTask, taskText, nextRival, isWon } from './rivals.js?v=20261229224714';
+import { CARS } from './garage.js?v=20261229224714';
+import { countUp, burst, reduced } from './passfx.js?v=20261229224714';
+import { walletHTML, paintWallets } from './wallet.js?v=20261229224714';
+import { t, th, zahl, dez, roh } from './i18n.js?v=20261229224714';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const carOf = (k) => CARS.find((c) => c.key === k) || CARS[0];

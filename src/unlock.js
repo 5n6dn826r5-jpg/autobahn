@@ -1,12 +1,12 @@
 // Freischaltungen (Punkt 50): eine gemeinsame Inszenierung für Auto, Lack, Titel, Rahmen, Banner und Abzeichen.
 // Zeigt nur, was bereits gutgeschrieben und gespeichert ist; die Warteschlange liegt im Spielstand (save.unlockQ),
 // Schliessen, Überspringen oder ein Neustart vergeben nichts erneut. Mehrere Belohnungen werden gebündelt.
-import { framed } from './cosmetics.js?v=20261229210043';
-import { avatarMarkup } from './profile.js?v=20261229210043';
-import { PASS_PAINTS } from './optik.js?v=20261229210043';
-import { writeSave } from './save.js?v=20261229210043';
-import { reducedMotion } from './prefs.js?v=20261229210043';
-import { t, th } from './i18n.js?v=20261229210043';
+import { framed } from './cosmetics.js?v=20261229224714';
+import { avatarMarkup } from './profile.js?v=20261229224714';
+import { PASS_PAINTS } from './optik.js?v=20261229224714';
+import { writeSave } from './save.js?v=20261229224714';
+import { reducedMotion } from './prefs.js?v=20261229224714';
+import { t, th } from './i18n.js?v=20261229224714';
 
 // Gezeigt wird über die gemeinsame Warteschlange im Hauptmenü (meldungen.js): sie meldet sich hier an und ruft zeige()
 let tor = null, instanz = null;

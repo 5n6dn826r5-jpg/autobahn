@@ -6,21 +6,21 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261229210043';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229210043';
-import { loadModel } from './glbcar.js?v=20261229210043';
-import { CARS } from './garage.js?v=20261229210043';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229210043';
-import { selOf } from './save.js?v=20261229210043';
-import { Schnellfahrer, X as spurX } from './schnellfahrer.js?v=20261229210043';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261229210043';
-import { laneX, ROADX } from './world.js?v=20261229210043';
-import { passOf } from './pass.js?v=20261229210043';
-import { TITLES } from './pass-config.js?v=20261229210043';
-import { checkSpecials } from './career.js?v=20261229210043';
-import { burst, reduced } from './passfx.js?v=20261229210043';
-import { earn } from './coins.js?v=20261229210043';
-import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261229210043';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261229224714';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229224714';
+import { loadModel } from './glbcar.js?v=20261229224714';
+import { CARS } from './garage.js?v=20261229224714';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229224714';
+import { selOf } from './save.js?v=20261229224714';
+import { Schnellfahrer, X as spurX } from './schnellfahrer.js?v=20261229224714';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261229224714';
+import { laneX, ROADX } from './world.js?v=20261229224714';
+import { passOf } from './pass.js?v=20261229224714';
+import { TITLES } from './pass-config.js?v=20261229224714';
+import { checkSpecials } from './career.js?v=20261229224714';
+import { burst, reduced } from './passfx.js?v=20261229224714';
+import { earn } from './coins.js?v=20261229224714';
+import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261229224714';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) Object.defineProperty(TITLES, `rv_${r.id}`, { get: () => r.title, enumerable: true, configurable: true });
@@ -184,11 +184,12 @@ export function createRivals(G) {
     const P = G.player; Object.assign(dichSelbst, { x: P.x, len: P.len || 4.5, wid: P.wid || 1.9, speed: G.state.speed });
     return [...(G.stehend ? G.stehend() : []), ...(G.police.active ? G.police.units : []), dichSelbst];
   } });
-  const DISC = { plus: 60, weg: 75, accel: 14, mit: 34, brems: 32, frei: 4 };      // km/h schneller als du, danach; m/s² normal, neben und hinter dir, bremsen; s freier Weg zum Start
+  const DISC = { plus: 60, weg: 75, accel: 14, mit: 34, brems: 32, frei: 4, knapp: 2.2, hinten: 200, geduld: 20 };      // km/h schneller als du, danach; m/s² normal, neben und hinter dir, bremsen; s freier Weg zum Start, mindestens unterwegs; m hinter dir bis er aufgibt; s bis er aufgibt
   /** Weg für mehrere Tempi (km/h schneller als du, das liebste zuerst): das erste mit gutem Abstand, sonst das mit dem längsten freien Weg */
   function discPlan(z, lane, v, len, wid, tempi) {
     const ps = planer.ps = G.state.speed; let best = null; planer.phase = 'kommt';
     for (const plus of tempi) {
+      if (plus <= 0 && best && best.free > DISC.knapp && best.luft >= 1.2) break;      // lieber eine kurze Lücke nutzen (er plant alle 0,1 s neu) als zurückfallen
       const vz = Math.max(G.traffic.speed, ps + kmh(plus));
       planer.e = { z, lane, speed: Math.min(v, vz), len, wid };       // langsamer geht fast sofort, schneller mit DISC.accel
       planer.acc = vz > v + 0.1 ? DISC.accel : 0; planer.vz = vz;
@@ -217,7 +218,7 @@ export function createRivals(G) {
   function discoveryTick(dt) {
     const d = run.disc, len = d.car.len || 4.6, wid = d.car.wid || 1.9, P = G.player, ps = G.state.speed, x0 = d.x;
     d.t += dt;
-    const spaet = !d.said && d.z > 4 && d.t > 8;               // kein Durchkommen: unauffällig zurückfallen
+    const spaet = !d.said && d.z > 4 && d.t > DISC.geduld;               // kein Durchkommen: unauffällig zurückfallen
     if (!d.chg && (d.planT -= dt) <= 0) {
       d.planT = 0.1;
       const p = discPlan(d.z, d.lane, d.vNow, len, wid, spaet ? [-40, -70] : d.z < -20 ? [DISC.weg, 110, 40, 5, -40] : [DISC.plus, 95, 30, 0, -40]); d.free = p.free; d.vz = p.vz;
@@ -259,7 +260,7 @@ export function createRivals(G) {
       G.vib([30, 40, 30]);
     }
     // weit vorn im Dunst weg. Kommt er nicht vorbei, verschwindet er hinter dir und kommt erst in der nächsten Fahrt wieder
-    if (d.z < -280 || d.z > 45 || (d.t > 14 && d.z > 30) || d.t > 30) { endDiscovery(); }
+    if (d.z < -280 || d.z > DISC.hinten || (d.t > DISC.geduld && d.z > 30) || d.t > 40) { endDiscovery(); }
   }
   function endDiscovery() {
     const d = run && run.disc;
