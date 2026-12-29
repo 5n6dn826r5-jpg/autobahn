@@ -32,7 +32,7 @@ export function createAds({ sound, music }) {
     if (!S.init) {
       S.init = (async () => {
         const A = plugin();
-        // iPhone: erst die Einwilligung, dann das Werbe-SDK starten (Vorgabe von Google). Ohne Einwilligung keine Werbung;
+        // iPhone: erst die Einwilligung, dann das Werbe-SDK starten (Vorgabe von Google). Solange sie offen ist: keine Werbung;
         // beim nächsten Tipp auf ein Video wird wieder gefragt.
         if (ios() && !(await consent(A))) { S.init = null; return false; }
         try { await A.initialize({ initializeForTesting: !!ADS.test }); } catch (e) { console.warn('Werbung: Start', e); S.init = null; return false; }

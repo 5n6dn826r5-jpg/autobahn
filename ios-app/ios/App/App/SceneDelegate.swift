@@ -14,6 +14,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window = UIWindow(windowScene: windowScene)
         window?.rootViewController = CAPBridgeViewController()
         window?.makeKeyAndVisible()
+        // Die Werbe-Erweiterung sucht das Fenster zuerst hier; mit Fernseher am iPhone fände sie sonst keins.
+        (UIApplication.shared.delegate as? AppDelegate)?.window = window
 
         SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
     }

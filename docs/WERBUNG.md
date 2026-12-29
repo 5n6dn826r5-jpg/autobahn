@@ -31,11 +31,13 @@ Belohnung gibt es nur, wenn das Video bis zur Belohnung lief. Abbruch oder Fehle
   Android behält `ADS.rewardedId`. Der Bau bricht ab, wenn eine andere Werbe-ID auftaucht (`codemagic.yaml`, „Ergebnis prüfen“).
 - `SKAdNetworkItems`: Googles Liste mit 50 Einträgen, Stand 29.12.2026
   (<https://developers.google.com/admob/ios/quick-start>). Vor echter Werbung neu abgleichen.
-- Einwilligung (UMP) läuft auf dem iPhone **vor** dem Start des Werbe-SDK. Ohne Einwilligung wird nichts geladen;
-  beim nächsten Tipp auf ein Video wird wieder gefragt.
+- Einwilligung (UMP) läuft auf dem iPhone **vor** dem Start des Werbe-SDK. Bleibt die Abfrage unbeantwortet, wird nichts geladen;
+  beim nächsten Tipp auf ein Video wird wieder gefragt. Scheitert die Abfrage selbst (offline, keine Nachricht im
+  AdMob-Konto), laufen Testanzeigen trotzdem, echte Werbung (`ADS.test = false`) nicht.
+  Wer in der Abfrage ablehnt, kann trotzdem Videos ansehen; Google richtet die Auswahl dann nach der Ablehnung.
 - **Keine Tracking-Abfrage (ATT)**: kein `NSUserTrackingUsageDescription`, `requestTrackingAuthorization` wird nie aufgerufen.
   Der Bau bricht ab, wenn der Eintrag auftaucht.
-- `PrivacyInfo.xcprivacy` beschreibt, was die App selbst erfasst (E-Mail, Spieler-ID, Spielstand). Das Werbe-SDK bringt sein eigenes mit.
+- `PrivacyInfo.xcprivacy` beschreibt, was die App selbst erfasst (E-Mail, Spieler-ID, Spielstand, eigenes Profilfoto in der Cloud-Sicherung, Käufe). Das Werbe-SDK bringt sein eigenes mit.
 
 ## Vor echter Werbung (später)
 
