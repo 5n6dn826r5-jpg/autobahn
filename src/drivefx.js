@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Fahr-Effekte aus dem Battle Pass: farbiger Reifenqualm, Burnout beim Start, Auspuff-Flammen und Fehlzündungen.
 // Auswahl je Auto im Tuning (Optik → Extras), gespeichert in custom[<auto>].smoke / .exhaust / .burnout.
 import * as THREE from 'three';
-import { t } from './i18n.js?v=20261229103705';
+import { t } from './i18n.js?v=20261229172254';
 
 export const SMOKES = {
   std: { get name() { return t('run.smoke.off'); }, rgb: null },

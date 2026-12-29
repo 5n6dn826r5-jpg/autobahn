@@ -4,14 +4,14 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Jeder Spurwechsel wird vorher mit einer Wegsuche geprüft (wegDa): er beginnt nur, wenn du danach noch einen Weg
 // bis hinter die letzte Reihe hast.
-import { ROAD, TRAFFIC, KURVE, ohneKurve, SPURLAGE as SL, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261229103705';
-import { randomPlate } from './plates.js?v=20261229103705';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261229103705';
-import { repairCar } from './damage.js?v=20261229103705';
-import { laneX } from './world.js?v=20261229103705';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261229103705';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261229103705';
-import { pickLook, setLook } from './npccars.js?v=20261229103705';
+import { ROAD, TRAFFIC, KURVE, ohneKurve, SPURLAGE as SL, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261229172254';
+import { randomPlate } from './plates.js?v=20261229172254';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261229172254';
+import { repairCar } from './damage.js?v=20261229172254';
+import { laneX } from './world.js?v=20261229172254';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261229172254';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261229172254';
+import { pickLook, setLook } from './npccars.js?v=20261229172254';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -98,8 +98,8 @@ export class Traffic {
   look(car, type, s = 0) { setLook(car, pickLook(this.lookMem, type, (s ^ Math.imul(++this.lookN, 0x9e3779b1)) | 0)); }
 
   release(e) {
+    repairCar(e.car);                            // auch Event-Fahrzeuge und Schnellfahrer: sie werden wiederverwendet
     if (e.special) { e.car.group.visible = false; if (e.onRelease) e.onRelease(e); return; }   // Event-Fahrzeuge gehören dem Event
-    repairCar(e.car);
     setBrake(e.car, false);
     setBlinker(e.car, null, false);
     e.car.group.visible = false;

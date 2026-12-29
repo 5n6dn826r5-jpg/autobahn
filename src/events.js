@@ -4,13 +4,13 @@
 // Hindernisse starten nur, wenn traffic.passable einen Weg findet (naechstes/platz), sonst etwas später.
 // Kein echtes Licht in der Szene (würde alle Shader neu übersetzen): Leuchten sind selbstleuchtende Flächen.
 import * as THREE from 'three';
-import { spezial } from './npccars.js?v=20261229103705';
-import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261229103705';
-import { laneX } from './world.js?v=20261229103705';
-import { EVENTS, TRAFFIC } from './config.js?v=20261229103705';
-import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261229103705';
-import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261229103705';
-import { t, th, beiWechsel } from './i18n.js?v=20261229103705';
+import { spezial } from './npccars.js?v=20261229172254';
+import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261229172254';
+import { laneX } from './world.js?v=20261229172254';
+import { EVENTS, TRAFFIC } from './config.js?v=20261229172254';
+import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261229172254';
+import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261229172254';
+import { t, th, beiWechsel } from './i18n.js?v=20261229172254';
 
 const kmh = (v) => v / 3.6;
 export function mulberry32(seed) {
@@ -551,6 +551,7 @@ class Schlaf {
   start() { this.t = 0; this.dim = 0; this.awake = false; this.D.el.sleep.classList.add('on'); }
   tap() { if (this.dim > 0.12 && !this.awake) { this.awake = true; this.D.sound.play('tap', { gain: 0.9, rate: 1.4 }); this.D.score.action('wach'); this.D.banner(t('event.sleep.awake'), true); } }
   update(dt, c) {
+    if (this.done) return;                       // mit dem Crash beendet und danach gerettet: nicht wieder abdunkeln
     this.t += dt;
     if (this.awake) this.dim = Math.max(0, this.dim - dt * 3);
     else this.dim = Math.min(1, this.dim + dt / 4.4);
@@ -639,6 +640,11 @@ export class EventDirector {
     if (this.cur && this.cur.key === 'schlaf' && !this.cur.done) this.cur.finish(false);
     this.el.blue.style.opacity = '0';
     clearTimeout(this.signT); this.el.sign.classList.remove('show');
+  }
+  /** nur die Lage nachziehen: beim Ausrollen nach einem Crash lief die Strecke weiter, die Ereignisse nicht (Rettung, Countdown) */
+  lage(rP) {
+    if (this.tun && !this.tun.done) this.tun.bau?.setzen(rP);
+    for (const b of this.cur?.boxes || []) b.m.position.z = rP - b.r;
   }
   pickNext() {
     const keys = Object.keys(EVENTS.list).filter((k) => k !== 'tunnel' && this.unlocked(k));
