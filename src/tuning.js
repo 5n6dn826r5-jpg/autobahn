@@ -1,12 +1,12 @@
 // HIGHWAY OVERDOSE – Tuning: Motor, Federung, Handling, Nitro (je 3 Stufen) und Optik, alles je Auto gespeichert.
 // Die Stufen wirken nur über Werte, die die Fahrphysik wirklich kennt: Beschleunigung und Vmax (main.js),
 // Lenkfeder, Grip und Quertempo (player.js), Wanken, Schräglage und Höhe der Karosserie, Nitro-Dauer und -Schub.
-import { NITRO, STEER } from './config.js?v=20261229194542';
-import { writeSave, validPlate } from './save.js?v=20261229194542';
-import { normalizePlate } from './platecore.js?v=20261229194542';
-import { tuningPreis } from './preise.js?v=20261229194542';
-import { zahle } from './kauf.js?v=20261229194542';
-import { t, dez, kmh, prozent } from './i18n.js?v=20261229194542';
+import { NITRO, STEER } from './config.js?v=20261229204109';
+import { writeSave, validPlate } from './save.js?v=20261229204109';
+import { normalizePlate } from './platecore.js?v=20261229204109';
+import { tuningPreis } from './preise.js?v=20261229204109';
+import { zahle } from './kauf.js?v=20261229204109';
+import { t, dez, kmh, prozent } from './i18n.js?v=20261229204109';
 
 // Leistungsstufen: Wirkung (Faktoren auf die Serienwerte, immer ab Serie gerechnet). Preise je Fahrzeugklasse: preise.js
 export const AREAS = [

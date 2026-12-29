@@ -1,9 +1,9 @@
 // Sound über Web Audio. Motor, Lader, Wind, Strasse, Fehlzündungen, Nitro und Vorbeifahrten rechnet motorsound.js live;
 // die übrigen Geräusche kommen aus sounds/ (Liste in sounds/manifest.json). Fehlt die Liste, fehlen nur diese.
-import { Motorsound, raumantwort } from './motorsound.js?v=20261229194542';
-import { motorprofil } from './motorprofile.js?v=20261229194542';
-import { KLANG_VORGABE } from './prefs.js?v=20261229194542';
-import { t } from './i18n.js?v=20261229194542';
+import { Motorsound, raumantwort } from './motorsound.js?v=20261229204109';
+import { motorprofil } from './motorprofile.js?v=20261229204109';
+import { KLANG_VORGABE } from './prefs.js?v=20261229204109';
+import { t } from './i18n.js?v=20261229204109';
 
 // Klänge ohne eigene Datei entstehen aus vorhandenen: [Klang, Dauer in s, Tempo von → über → bis]
 const ERSATZ = {

@@ -1,7 +1,7 @@
 // Installations-Seite: Im Browser auf dem Handy muss Highway Overdose erst auf den Home-Bildschirm,
 // danach startet es dort wie eine echte App (Vollbild, offline). Aufbau wie bei ArrowAway.
 // In der installierten App (standalone) und in automatischen Tests erscheint die Seite nicht.
-import { t, th, datum, uhrzeit, sprachInfo, beiWechsel } from './i18n.js?v=20261229194542';
+import { t, th, datum, uhrzeit, sprachInfo, beiWechsel } from './i18n.js?v=20261229204109';
 
 const ua = navigator.userAgent;
 const standalone = matchMedia('(display-mode: standalone)').matches

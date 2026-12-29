@@ -3,12 +3,12 @@
 // Damit gibt es eine echte Quelle für den Windschattenschub (draft.js): Der normale Verkehr ist dafür immer zu langsam.
 // Er plant seinen Weg voraus und wechselt früh, blinkt beim Spurwechsel, nutzt zur Not kurz den Standstreifen (nie, wo dort
 // etwas steht) und zählt nicht für die Polizei. Bist du an ihm vorbei, fällt er zurück und fährt dir nie auf.
-import { ROAD, SCHNELLFAHRER as SF, kmh } from './config.js?v=20261229194542';
-import { setBlinker, setBrake } from './cars.js?v=20261229194542';
-import { laneX } from './world.js?v=20261229194542';
+import { ROAD, SCHNELLFAHRER as SF, kmh } from './config.js?v=20261229204109';
+import { setBlinker, setBrake } from './cars.js?v=20261229204109';
+import { laneX } from './world.js?v=20261229204109';
 
 const L = ROAD.lanes + 1, DT = 0.1, N = 46;      // Planung: 3 Spuren + Standstreifen, 4,6 s in Zehnteln
-const X = (l) => (l === ROAD.lanes ? laneX(ROAD.lanes - 1) + 3.4 : laneX(l));
+export const X = (l) => (l === ROAD.lanes ? laneX(ROAD.lanes - 1) + 3.4 : laneX(l));
 const VERSUCHE = [[4, SF.changeT], [1.6, SF.changeT], [1.2, SF.quickT], [0.3, SF.quickT]];      // Luft (m), Dauer eines Spurwechsels (s)
 const smooth = (t) => t * t * (3 - 2 * t);
 /** Zeit bis zur Strecke d bei Annäherung cl, die mit a bis höchstens cm wächst (-1: schon vorbei, 1e9: nie) */
@@ -125,7 +125,7 @@ export class Schnellfahrer {
       }
       best[i * L + l] = b; dir[i * L + l] = bd;
     }
-    return { dir: dir[this.e.lane], free: best[this.e.lane] * DT, T };
+    return { dir: dir[this.e.lane], free: best[this.e.lane] * DT, T, luft };
   }
 
   drive(dt, ctx) {
