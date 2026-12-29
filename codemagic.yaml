@@ -153,6 +153,7 @@ workflows:
           #!/bin/bash
           set -euo pipefail
           umask 077
+          bash tools/ios_huellen.sh "$CM_BUILD_DIR/build/App.xcarchive/Products/Applications/App.app"
           TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
           KEY="$TMP/AuthKey.p8"
           printf '%s' "$ASC_KEY_P8" | python3 tools/p8_ordnen.py > "$KEY"
@@ -164,18 +165,44 @@ workflows:
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>export</string>
             <key>teamID</key><string>$APPLE_TEAM_ID</string>
             <key>signingStyle</key><string>automatic</string>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
           LOG="$TMP/upload.log"
-          xcodebuild -exportArchive -archivePath "$CM_BUILD_DIR/build/App.xcarchive" \
-            -exportOptionsPlist "$TMP/export.plist" -exportPath "$TMP/out" \
-            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$LOG" 2>&1 \
-            || { grep -E 'error:' "$LOG" | sort -u | head -30 || true; tail -40 "$LOG"; exit 1; }
+          exportieren() {
+            xcodebuild -exportArchive -archivePath "$CM_BUILD_DIR/build/App.xcarchive" \
+              -exportOptionsPlist "$TMP/export.plist" -exportPath "$1" \
+              -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+              -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$LOG" 2>&1 \
+              || { grep -E 'error:' "$LOG" | sort -u | head -30 || true; tail -40 "$LOG"; exit 1; }
+          }
+          # 1. Erst nur hier signieren und jede Signatur prüfen, bevor etwas zu Apple geht.
+          exportieren "$TMP/pruef"
+          mkdir "$TMP/ipa"; unzip -q "$TMP/pruef"/*.ipa -d "$TMP/ipa"
+          schlecht=0
+          for C in "$TMP"/ipa/Payload/App.app/Frameworks/*.framework "$TMP/ipa/Payload/App.app"; do
+            N="$(basename "$C")"
+            SOLL="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$C/Info.plist")"
+            INFO="$(codesign -dvv "$C" 2>&1 || true)"
+            REGEL="$(codesign -d -r- "$C" 2>/dev/null | tr -d '"' || true) "
+            if ! grep -qE '^Authority=(Apple|iPhone) Distribution' <<< "$INFO"; then
+              echo "FEHLER: $N hat keine Verteilungs-Signatur"; schlecht=1
+            elif [[ "$REGEL" != *"identifier $SOLL "* ]]; then
+              echo "FEHLER: $N verlangt eine andere Kennung als $SOLL"; schlecht=1
+            elif ! codesign --verify --deep --strict "$C" 2>/dev/null; then
+              echo "FEHLER: $N erfüllt die eigene Signaturregel nicht"; schlecht=1
+              ! LC_ALL=C grep -qE '[^ -~]|CN[]] = 0x' <<< "$REGEL" || echo "  Hinweis: Der Name im Zertifikat enthält Sonderzeichen, das ist ein bekannter Apple-Fehler."
+            else
+              echo "Signatur in Ordnung: $N"
+            fi
+          done
+          [ $schlecht = 0 ] || { echo "Nicht hochgeladen."; exit 1; }
+          # 2. Dasselbe Archiv mit denselben Einstellungen hochladen.
+          /usr/libexec/PlistBuddy -c 'Set :destination upload' "$TMP/export.plist"
+          exportieren "$TMP/out"
           tail -5 "$LOG"
           echo "Hochgeladen. Nach der Verarbeitung bei Apple erscheint der Build in App Store Connect unter TestFlight."
     artifacts:

@@ -129,6 +129,7 @@ jobs:
           </dict></plist>
           PLIST
           LOG="$RUNNER_TEMP/upload.log"
+          bash tools/ios_huellen.sh "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" \
             -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
