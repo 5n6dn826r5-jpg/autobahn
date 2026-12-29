@@ -1,12 +1,12 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar } from './cars.js?v=20261229204403';
-import { spezial } from './npccars.js?v=20261229204403';
-import { damageCar, repairCar } from './damage.js?v=20261229204403';
-import { RAIL_INNER, laneX } from './world.js?v=20261229204403';
-import { vfOf } from './ghost.js?v=20261229204403';
-import { KONTROLLVERLUST, POLIZEI as PZ } from './config.js?v=20261229204403';
+import { buildCar } from './cars.js?v=20261229215701';
+import { spezial } from './npccars.js?v=20261229215701';
+import { damageCar, repairCar } from './damage.js?v=20261229215701';
+import { RAIL_INNER, laneX } from './world.js?v=20261229215701';
+import { vfOf } from './ghost.js?v=20261229215701';
+import { KONTROLLVERLUST, POLIZEI as PZ } from './config.js?v=20261229215701';
 
 const KV_GAP = KONTROLLVERLUST.policeGap;
 
@@ -302,7 +302,8 @@ export class Police {
           // weit hinten kräftig aufholen, nah dran langsam heranschieben
           let want = playerSpeed + (u.z > 45 ? 16 : u.z > 15 ? mix(PZ.mid) : mix(PZ.push));
           if (hold) want = playerSpeed + Math.max(-6, Math.min(16, (u.z - u.len / 2 - KV_GAP) * 0.35));
-          u.speed += Math.max(-8 * dt, Math.min((u.z > 45 ? 10 : 6) * dt, want - u.speed));
+          // bremst du, bremst und beschleunigt er mit: sonst fährt er dir auf oder du ziehst ihm nach jeder Bremsung davon
+          u.speed += Math.max(-(ctx.gebremst ? 32 : 8) * dt, Math.min((ctx.gebremst ? 32 : u.z > 45 ? 10 : 6) * dt, want - u.speed));
         }
         this.abstand(u, xAlt, dt);
         const [l0, r0] = this.grenzen(u, ctx, 0);          // Baken halten ihn wie die Leitplanke

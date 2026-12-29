@@ -12,7 +12,7 @@ export class Antrieb {
   constructor(profil, saat = 1) { this.saat = saat; this.setze(profil); }
 
   setze(p) {
-    this.p = p; this.gang = 0; this.gewaehlt = false; this.rpm = p.leer; this.last = 0; this.s = null; this.seit = 9; this.vAlt = null; this.a = 0; this.spielZ = 0; this.spiel = 0; this.gas = 0.2;
+    this.p = p; this.gang = 0; this.gewaehlt = false; this.rpm = p.leer; this.last = 0; this.s = null; this.seit = 9; this.vAlt = null; this.a = 0; this.spielZ = 0; this.spiel = 0; this.gas = 0.2; this.bremsT = 0;
     this.hand = null;                 // Soundstudio: { last, gang } überschreibt die Automatik
   }
   zufall() { this.saat = (this.saat * 16807) % 2147483647 || 1; return this.saat / 2147483647; }
@@ -34,7 +34,7 @@ export class Antrieb {
   }
 
   /**
-   * dt in s · e: { v (m/s), t100, vmax (km/h), nitro 0|1, sup 0|1, lenk 0…1, modus 'fahrt'|'rollen'|'crash'|'stand' }
+   * dt in s · e: { v (m/s), t100, vmax (km/h), nitro 0|1, sup 0|1, lenk 0…1, bremse (du bremst), modus 'fahrt'|'rollen'|'crash'|'stand' }
    * Rückgabe: { rpm, last, gang, ereignisse }
    */
   schritt(dt, e) {
@@ -56,6 +56,7 @@ export class Antrieb {
       const reise = 0.2 + 0.1 * Math.min(1.1, vn * vn) + 0.07 * this.spiel + 0.16 * begrenze(e.lenk || 0, 0, 1);
       gas = boost ? 1 : this.a < -1.6 ? 0 : this.a < -0.5 ? 0.1 : Math.max(reise, anteil > 0.12 ? 0.3 + 0.7 * anteil : 0);
       if (e.modus === 'rollen') gas = Math.min(gas, 0.3);
+      if (e.bremse) gas = 0;
     }
     this.gas += (gas - this.gas) * (1 - Math.exp(-dt / (gas > this.gas ? 0.06 : 0.09)));
     // Bedarf für die Gangwahl: steigt schnell, fällt langsam (kein Hin- und Herschalten)
@@ -63,11 +64,15 @@ export class Antrieb {
     const d = weich((Math.max(this.bedarf, gas) - 0.42) / 0.45), reiseR = p.reise || 0.42;
 
     // --- Gangwahl
+    this.bremsT = e.bremse && e.modus === 'fahrt' ? this.bremsT + dt : 0;
     if (!this.gewaehlt) { this.gang = this.besterGang(v, L * reiseR); this.gewaehlt = true; }
     let rad = this.drehzahl(this.gang, v);
     if (!this.s) {
       if (this.hand && this.hand.gang != null) { if (this.hand.gang !== this.gang) this.schalten(this.hand.gang, ev); }
-      else if (!(this.hand && this.hand.rpm)) {
+      else if (this.bremsT > 0 && !(this.hand && this.hand.rpm)) {
+        // Bremsen: Gang für Gang zurück, damit der Motor beim Loslassen sofort zieht
+        if (this.bremsT > 0.15 && this.gang > 0 && rad < L * 0.42 && this.seit > 0.4 && this.drehzahl(this.gang - 1, v) < L * 0.72) this.schalten(this.gang - 1, ev);
+      } else if (!(this.hand && this.hand.rpm)) {
         const rauf = L * misch(reiseR + 0.14, p.schaltpunkt || 0.96, d), runter = L * misch(reiseR - 0.15, 0.5, d), nachRunter = L * misch(reiseR + 0.09, 0.88, d), pause = misch(1.5, 0.42, d);
         if (rad > rauf && this.gang < G.i.length - 1 && (this.seit > pause || (rad > L * 0.985 && this.seit > 0.24))) {
           let z = this.gang + 1; while (z < G.i.length - 1 && this.drehzahl(z, v) > rauf * 0.97) z++;

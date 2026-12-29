@@ -1,0 +1,2 @@
+2686|Drag down to brake
+2687|Driving tip · Drag your finger down and hold to brake. Let go to accelerate again.

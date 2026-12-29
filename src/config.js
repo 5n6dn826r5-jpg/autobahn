@@ -1,6 +1,6 @@
 // Alle Spielwerte an einer Stelle, damit sie nach Testrunden leicht angepasst werden können.
 // Einheiten: Meter, Sekunden, km/h (wo angegeben).
-import { t } from './i18n.js?v=20261229204403';
+import { t } from './i18n.js?v=20261229215701';
 
 export const ROAD = {
   laneWidth: 3.75,          // deutsche Autobahn: 3,75 m pro Spur
@@ -22,6 +22,19 @@ export const SPEED = {
   rampDistance: 10000,      // bis hierhin wird der Verkehr dichter
   accelFactor: 2.6,         // Faktor auf die echte Beschleunigung (aus 0–100 km/h), damit es im Spiel zackig wirkt
   decel: 4,                 // m/s² zurück aufs Tempo (nach Nitro)
+};
+
+// Tempo in Klassisch und Probefahrt: jedes Auto zieht vom Start an mit seiner eigenen Beschleunigung (t100) bis zu seiner
+// Höchstgeschwindigkeit durch, das Tempo bestimmst du mit der Bremse. Alle anderen Modi folgen weiter der Tempo-Kurve.
+// Bremsen (Finger nach unten ziehen, S oder Pfeil runter) geht in jedem Modus außer dem Tutorial. Im 1v1 zählt gebremste Zeit
+// nur anteilig (state.wertT): Wer langsamer fährt, überlebt nicht einfach länger.
+export const BREMSE = {
+  kraft: 12,                // m/s² bei voller Bremse …
+  luft: 10,                 // … und dazu der Luftwiderstand: so viel mehr bei 400 km/h
+  bodenKmh: 120,            // langsamer wird es nie (Verkehr fährt 76–94 km/h, sonst fährt er dir hinten auf)
+  erholMin: 0.25,           // danach: so viel Schub bleibt mindestens bis zum alten Tempo (sonst 0,08: zäher Rest vor der Vmax)
+  fertig: 0.99,             // ab diesem Teil des alten Tempos gilt die Bremsung als vorbei
+  langsam: 0.75,            // unter diesem Teil der Tempo-Kurve wächst die Combo nicht weiter
 };
 
 // Tempo-Kurve: Zieltempo (km/h) nach gefahrener Strecke für ein Auto { vmax }.
@@ -50,7 +63,7 @@ export const DRAFT = {
 // Schnellfahrer: Vordermann für den Windschatten (schnellfahrer.js)
 export const SCHNELLFAHRER = {
   first: [1500, 2600], every: [3000, 4600],   // m: erster in der Fahrt, dann wieder alle ... (ergibt rund einen je 5 freie km)
-  minKmh: 150, maxRel: 66,                    // erst ab diesem Tempo; m/s Unterschied zum Verkehr, bis zu dem er es schafft
+  minKmh: 150, maxRel: 130,                   // erst ab diesem Tempo; m/s Unterschied zum Verkehr, bis zu dem er es schafft
   accel: 11,                                  // m/s²
   slowerKmh: 9, awayKmh: 35, awayAccel: 5,    // km/h langsamer als du, solange er vor dir ist; danach so viel schneller
   gap: 27, gapMin: 12, stay: 8,               // lässt dich so nah heran (m), unter gapMin oder nach 8 s zieht er davon

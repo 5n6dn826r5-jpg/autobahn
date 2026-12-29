@@ -1,11 +1,11 @@
 // Dein Auto: folgt dem Finger frei über alle Spuren und den Standstreifen.
 // Es zieht nicht sprunghaft hinterher, sondern wie ein echtes Auto: gedämpft, mit begrenzter
 // Quergeschwindigkeit, schräg in Fahrtrichtung und mit leichter Seitenneigung.
-import { ROAD, STEER } from './config.js?v=20261229204403';
-import { repairCar } from './damage.js?v=20261229204403';
-import { buildCar, setBlinker, disposeCar } from './cars.js?v=20261229204403';
-import { laneX, RAIL_INNER } from './world.js?v=20261229204403';
-import { montiereRaeder, bremslicht, Bremswaechter, LENK } from './lenkung.js?v=20261229204403';
+import { ROAD, STEER } from './config.js?v=20261229215701';
+import { repairCar } from './damage.js?v=20261229215701';
+import { buildCar, setBlinker, disposeCar } from './cars.js?v=20261229215701';
+import { laneX, RAIL_INNER } from './world.js?v=20261229215701';
+import { montiereRaeder, bremslicht, Bremswaechter, LENK } from './lenkung.js?v=20261229215701';
 
 export class Player {
   constructor(scene) {
@@ -26,7 +26,7 @@ export class Player {
     if (this.car.raeder) this.car.raeder.frei();
     this.car = buildCar(shape, 0x2b5fae);
     montiereRaeder(this.car);              // vor der Optik: Felgenfarbe, Schatten und Tieferlegung gelten für die beweglichen Räder
-    this.bremse.reset();
+    this.bremse.reset(); this.licht = false;
     apply(this.car);
     if (scene) scene.add(this.car.group);
     this.len = this.car.len;
@@ -47,6 +47,10 @@ export class Player {
     this.blinkT = 0;
     this.blinkHold = 0;
     this.blinkDir = 0;
+    this.bremst = false;                   // du bremst gerade: Bremslicht sofort und auch am Mindesttempo
+    this.nicken = false;                   // Bremsung oder Durchziehen danach: Auto nickt
+    this.laengs = 0; this.vAlt = null;     // Längsbeschleunigung, geglättet (m/s²)
+    this.licht = false;
     this.car.group.position.set(this.x, 0, 0);
     this.car.group.rotation.set(0, 0, 0);
     this.car.body.rotation.set(0, 0, 0);
@@ -58,8 +62,9 @@ export class Player {
 
   /** Räder und Bremslicht: soll = Lenkeinschlag −1 (rechts) … 1 (links), weg = gerollte Meter */
   fahrwerk(dt, speed, soll, weg, sofort = false) {
-    const vorher = this.bremse.an, an = this.bremse.schritt(dt, speed, sofort);
-    if (an || vorher) bremslicht(this.car, an);
+    const waechter = this.bremse.schritt(dt, speed, sofort), an = waechter || (this.bremst && !this.crashed);
+    if (an || this.licht) bremslicht(this.car, an);
+    this.licht = an;
     const r = this.car.raeder;
     if (r) { r.lenke(soll, dt); r.rolle(weg); }
   }
@@ -83,7 +88,19 @@ export class Player {
     this.targetX = Math.max(RAIL_INNER.left, Math.min(RAIL_INNER.right, this.targetX + dx));
   }
 
+  /** Nase runter beim Bremsen, hoch beim Durchziehen (die Räder gleicht lenkung.js aus) */
+  nicke(dt, speed) {
+    const roh = this.vAlt === null ? 0 : Math.max(-40, Math.min(40, (speed - this.vAlt) / dt)), b = this.car.body.rotation;
+    this.vAlt = speed;
+    this.laengs += (roh - this.laengs) * (1 - Math.exp(-8 * dt));
+    const soll = this.nicken && !this.crashed ? Math.max(-0.03, Math.min(0.028, this.laengs * 0.0022)) : 0;
+    if (soll === 0 && b.x === 0) return;
+    b.x += (soll - b.x) * (1 - Math.exp(-9 * dt));
+    if (soll === 0 && Math.abs(b.x) < 1e-4) b.x = 0;
+  }
+
   update(dt, speed) {
+    this.nicke(dt, speed);
     if (this.crashed) {
       this.yaw += this.spin * dt;
       this.spin *= Math.exp(-1.6 * dt);
@@ -145,7 +162,7 @@ export class Player {
     this.vx = vx;
     setBlinker(this.car, null, false);
     bremslicht(this.car, false);             // vor dem Blechschaden: gemerkt wird das normale Rücklicht
-    this.bremse.an = false;
+    this.bremse.an = false; this.licht = false; this.bremst = false;
   }
 
   /** halbe Ausdehnung in x und z (gedreht) */

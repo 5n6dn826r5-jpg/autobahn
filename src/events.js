@@ -4,13 +4,13 @@
 // Hindernisse starten nur, wenn traffic.passable einen Weg findet (naechstes/platz), sonst etwas später.
 // Kein echtes Licht in der Szene (würde alle Shader neu übersetzen): Leuchten sind selbstleuchtende Flächen.
 import * as THREE from 'three';
-import { spezial } from './npccars.js?v=20261229204403';
-import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261229204403';
-import { laneX } from './world.js?v=20261229204403';
-import { EVENTS, TRAFFIC } from './config.js?v=20261229204403';
-import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261229204403';
-import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261229204403';
-import { t, th, beiWechsel } from './i18n.js?v=20261229204403';
+import { spezial } from './npccars.js?v=20261229215701';
+import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261229215701';
+import { laneX } from './world.js?v=20261229215701';
+import { EVENTS, TRAFFIC } from './config.js?v=20261229215701';
+import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261229215701';
+import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261229215701';
+import { t, th, beiWechsel } from './i18n.js?v=20261229215701';
 
 const kmh = (v) => v / 3.6;
 export function mulberry32(seed) {
@@ -186,8 +186,8 @@ function drive(e, st, c, dt, target, avoid = true) {
   // kein Weg mehr: auf das Tempo des Vordermanns bremsen, nie durch ihn hindurch
   let lead = null, lg = 1e9;
   for (const o of c.traffic.cars) { if (o === e || o.hit || o.z >= e.z || Math.abs(o.x - e.x) > (o.wid + e.wid) / 2 || e.z > BILDRAND) continue; const g = e.z - o.z - (o.len + e.len) / 2; if (g < lg) { lg = g; lead = o; } }
-  let brems = 7;
-  if (lead && !st.chg && st.frei < 4 && e.speed > lead.speed) { const dv = e.speed - lead.speed; if (lg < dv * dv / 28 + 6) { target = Math.min(target, lead.speed); brems = 16; } }
+  let brems = c.gebremst && e.z > 0 ? 32 : 7;      // hinter dir, und du bremst: mitbremsen statt auffahren
+  if (lead && !st.chg && st.frei < 4 && e.speed > lead.speed) { const dv = e.speed - lead.speed; if (lg < dv * dv / 28 + 6) { target = Math.min(target, lead.speed); brems = Math.max(brems, 16); } }
   if (st.chg) {
     st.chg.t += dt; const k = Math.min(1, st.chg.t / WECHSEL), s = k * k * (3 - 2 * k);
     e.x = st.chg.x0 + (st.chg.x1 - st.chg.x0) * s;
