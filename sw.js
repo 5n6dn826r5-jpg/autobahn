@@ -9,17 +9,17 @@
 // Start: mit Netz immer die neueste Fassung vom Server. Antwortet er nicht (Zeitlimit) oder fehlt danach eine Datei der neuen
 // Fassung, startet der letzte vollständige Satz. Andere Seiten und Speicher derselben Adresse bleiben unberührt.
 // <liste> von tools/dateiliste.py erzeugt, nicht von Hand ändern
-const VERSION = '20261229014726';
+const VERSION = '20261229103705';
 const KERN = [
   './', 'src/sprachstart.js?', 'src/gate.js?', 'src/main.js?', 'manifest.webmanifest?', 'style.css?', 'crash.css?', 'assets/menus/paddock.css?', 'assets/menus/pakete.css?',
   'assets/menus/diamanten.css?', 'guthaben.css?', 'assets/menus/pass.css?', 'assets/menus/shop.css?', 'assets/menus/aufgaben.css?', 'assets/menus/welten.css?',
   'assets/menus/garage.css?', 'assets/menus/sprachen.css?', 'src/i18n.js?', 'src/sprachmenue.js?', 'src/wallet.js?', 'src/profile.js?', 'vendor/three.module.js',
-  'src/config.js?', 'src/ads.js?', 'src/coins.js?', 'src/kauf.js?', 'src/ghost.js?', 'src/world.js?', 'src/decor.js?', 'src/player.js?', 'src/traffic.js?', 'src/camera.js?',
-  'src/input.js?', 'src/bildtakt.js?', 'src/bildqualitaet.js?', 'src/features.js?', 'src/scoring.js?', 'src/police.js?', 'src/particles.js?', 'src/damage.js?',
-  'src/signs.js?', 'src/save.js?', 'src/admin.js?', 'src/custom.js?', 'src/cars.js?', 'src/shoulder.js?', 'src/kontrolle.js?', 'src/glbcar.js?', 'src/bodykit.js?',
-  'src/lenkung.js?', 'src/tuning.js?', 'src/career.js?', 'src/missions.js?', 'src/tutorial.js?', 'src/rivals.js?', 'src/rivals-ui.js?', 'src/online.js?', 'src/showroom.js?',
-  'src/drivefx.js?', 'src/delivery.js?', 'src/underglow.js?', 'src/tacho.js?', 'src/events.js?', 'src/duel.js?', 'src/pass.js?', 'src/weather.js?', 'src/ui.js?',
-  'src/account.js?', 'src/shop.js?', 'src/streckenboni.js?', 'src/pass-config.js?', 'src/overlay.js?', 'src/skidmarks.js?', 'src/garage.js?', 'src/audio.js?',
+  'src/config.js?', 'src/ads.js?', 'src/coins.js?', 'src/kauf.js?', 'src/ghost.js?', 'src/world.js?', 'src/decor.js?', 'src/player.js?', 'src/npccars.js?', 'src/traffic.js?',
+  'src/camera.js?', 'src/input.js?', 'src/bildtakt.js?', 'src/bildqualitaet.js?', 'src/features.js?', 'src/scoring.js?', 'src/police.js?', 'src/particles.js?',
+  'src/damage.js?', 'src/signs.js?', 'src/save.js?', 'src/admin.js?', 'src/custom.js?', 'src/cars.js?', 'src/shoulder.js?', 'src/kontrolle.js?', 'src/glbcar.js?',
+  'src/bodykit.js?', 'src/lenkung.js?', 'src/tuning.js?', 'src/career.js?', 'src/missions.js?', 'src/tutorial.js?', 'src/rivals.js?', 'src/rivals-ui.js?', 'src/online.js?',
+  'src/showroom.js?', 'src/drivefx.js?', 'src/delivery.js?', 'src/underglow.js?', 'src/tacho.js?', 'src/events.js?', 'src/duel.js?', 'src/pass.js?', 'src/weather.js?',
+  'src/ui.js?', 'src/account.js?', 'src/shop.js?', 'src/streckenboni.js?', 'src/pass-config.js?', 'src/overlay.js?', 'src/skidmarks.js?', 'src/garage.js?', 'src/audio.js?',
   'src/music.js?', 'src/landscape.js?', 'src/worlds.js?', 'src/draft.js?', 'src/schnellfahrer.js?', 'src/mastery.js?', 'src/achievements.js?', 'src/timetrial.js?',
   'src/prefs.js?', 'src/mail.js?', 'src/unlock.js?', 'src/autobild.js?', 'src/replay.js?', 'src/wortfilter.js?', 'src/platecore.js?', 'src/preise.js?',
   'vendor/three.core.js', 'src/textures.js?', 'vendor/addons/BufferGeometryUtils.js?', 'src/spiegelung.js?', 'src/plates.js?', 'src/baustelle.js?', 'src/optik.js?',
@@ -41,11 +41,15 @@ const GRUND = [
   'assets/menus/pakete/overdose.webp', 'assets/menus/case.webp', 'assets/menus/tasks.webp', 'assets/menus/diamant.svg', 'assets/plates/fonts/fe-mtl.woff2',
   'assets/plates/fonts/fe-eng.woff2', 'assets/plates/fonts/din-500.woff2', 'assets/plates/fonts/din-700.woff2', 'assets/plates/emblems/rs-cross.svg',
   'assets/menus/welten/alpenpass.webp', 'assets/menus/welten/autobahn.webp', 'assets/menus/welten/duenenring.webp', 'assets/menus/welten/red_canyon.webp',
-  'assets/menus/welten/tokyo_bay.webp', 'models/cars/golf.glb?v=4', 'assets/cars/golf.webp', 'data/plates/index.json?', 'data/plates/DE.json?', 'data/kuerzel.json?',
-  'sounds/manifest.json?', 'sounds/blink_on.mp3?', 'sounds/blink_off.mp3?', 'sounds/squeal_1.mp3?', 'sounds/squeal_2.mp3?', 'sounds/horn_1.mp3?', 'sounds/horn_2.mp3?',
-  'sounds/crash.mp3?', 'sounds/crash2.mp3?', 'sounds/glass_1.mp3?', 'sounds/glass_2.mp3?', 'sounds/combo.mp3?', 'sounds/exit.mp3?', 'sounds/coins.mp3?', 'sounds/record.mp3?',
-  'sounds/win.mp3?', 'sounds/tap.mp3?', 'sounds/siren.wav?', 'sounds/rain.wav?', 'sounds/kv_skid.mp3?', 'sounds/kv_warn.mp3?', 'sounds/kv_ok.mp3?', 'sounds/kv_tap.mp3?',
-  'sounds/horn_retro.mp3?', 'sounds/horn_zeche.mp3?', 'sounds/horn_italo.mp3?', 'sounds/horn_schiff.mp3?', 'sounds/burnout.mp3?',
+  'assets/menus/welten/tokyo_bay.webp', 'models/cars/golf.glb?v=4', 'models/npc/npc_begleit.glb?v=1', 'models/npc/npc_cab_a.glb?v=1', 'models/npc/npc_cab_b.glb?v=1',
+  'models/npc/npc_golf_a.glb?v=1', 'models/npc/npc_golf_b.glb?v=1', 'models/npc/npc_kombi_a.glb?v=1', 'models/npc/npc_kombi_b.glb?v=1', 'models/npc/npc_polizei.glb?v=1',
+  'models/npc/npc_rtw.glb?v=1', 'models/npc/npc_schwer.glb?v=1', 'models/npc/npc_sedan_a.glb?v=1', 'models/npc/npc_sedan_b.glb?v=1', 'models/npc/npc_small_a.glb?v=1',
+  'models/npc/npc_small_b.glb?v=1', 'models/npc/npc_suv_a.glb?v=1', 'models/npc/npc_suv_b.glb?v=1', 'models/npc/npc_trailer_box.glb?v=1',
+  'models/npc/npc_trailer_curtain.glb?v=1', 'models/npc/npc_trailer_reefer.glb?v=1', 'assets/cars/golf.webp', 'data/plates/index.json?', 'data/plates/DE.json?',
+  'data/kuerzel.json?', 'sounds/manifest.json?', 'sounds/blink_on.mp3?', 'sounds/blink_off.mp3?', 'sounds/squeal_1.mp3?', 'sounds/squeal_2.mp3?', 'sounds/horn_1.mp3?',
+  'sounds/horn_2.mp3?', 'sounds/crash.mp3?', 'sounds/crash2.mp3?', 'sounds/glass_1.mp3?', 'sounds/glass_2.mp3?', 'sounds/combo.mp3?', 'sounds/exit.mp3?', 'sounds/coins.mp3?',
+  'sounds/record.mp3?', 'sounds/win.mp3?', 'sounds/tap.mp3?', 'sounds/siren.wav?', 'sounds/rain.wav?', 'sounds/kv_skid.mp3?', 'sounds/kv_warn.mp3?', 'sounds/kv_ok.mp3?',
+  'sounds/kv_tap.mp3?', 'sounds/horn_retro.mp3?', 'sounds/horn_zeche.mp3?', 'sounds/horn_italo.mp3?', 'sounds/horn_schiff.mp3?', 'sounds/burnout.mp3?',
 ];
 // </liste>
 

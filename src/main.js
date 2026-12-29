@@ -1,82 +1,83 @@
 // Highway Overdose – Hauptschleife: Welt, Auto, Verkehr, Ausfahrten, Baustellen, Punkte.
-import { t, th, texte, esc, dez, km, kmh as kmhText, prozent, beiWechsel, ausSpielstand, wahl as sprachwahl } from './i18n.js?v=20261229014726';
-import { createSprachmenue } from './sprachmenue.js?v=20261229014726';
-import { walletHTML, paintWallets } from './wallet.js?v=20261229014726';
-import { needsSetup, ensureIdentity } from './profile.js?v=20261229014726';
+import { t, th, texte, esc, dez, km, kmh as kmhText, prozent, beiWechsel, ausSpielstand, wahl as sprachwahl } from './i18n.js?v=20261229103705';
+import { createSprachmenue } from './sprachmenue.js?v=20261229103705';
+import { walletHTML, paintWallets } from './wallet.js?v=20261229103705';
+import { needsSetup, ensureIdentity } from './profile.js?v=20261229103705';
 import * as THREE from 'three';
-import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, KURVE, POLIZEI, kurve, kmh, paceKmh, startKmhOf } from './config.js?v=20261229014726';
-import { createAds } from './ads.js?v=20261229014726';
-import { startCoins, book, earn as earnCoins } from './coins.js?v=20261229014726';
-import { nimmZurueck } from './kauf.js?v=20261229014726';
-import { vfOf } from './ghost.js?v=20261229014726';
-import { createWorld, laneX } from './world.js?v=20261229014726';
-import { OppTraffic } from './decor.js?v=20261229014726';
-import { Player } from './player.js?v=20261229014726';
-import { Traffic } from './traffic.js?v=20261229014726';
-import { ChaseCamera } from './camera.js?v=20261229014726';
-import { createInput } from './input.js?v=20261229014726';
-import { Bildtakt } from './bildtakt.js?v=20261229014726';
-import { Bildqualitaet, STUFEN } from './bildqualitaet.js?v=20261229014726';
-import { Features } from './features.js?v=20261229014726';
-import { Score } from './scoring.js?v=20261229014726';
-import { Police } from './police.js?v=20261229014726';
-import { Particles } from './particles.js?v=20261229014726';
-import { damageCar, repairCar } from './damage.js?v=20261229014726';
-import { RAIL_INNER } from './world.js?v=20261229014726';
-import { loadSignFont, setSignAniso, setSignColor } from './signs.js?v=20261229014726';
-import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261229014726';
-import { createAdmin } from './admin.js?v=20261229014726';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229014726';
-import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel, buildCar } from './cars.js?v=20261229014726';
-import { ShoulderEvents } from './shoulder.js?v=20261229014726';
-import { Kontrollverlust } from './kontrolle.js?v=20261229014726';
-import { loadModel } from './glbcar.js?v=20261229014726';
-import { kitLaden } from './bodykit.js?v=20261229014726';
-import { vorbereiten } from './lenkung.js?v=20261229014726';
-import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261229014726';
-import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261229014726';
-import { finishRun, refreshMissions } from './missions.js?v=20261229014726';
-import { createTutorial } from './tutorial.js?v=20261229014726';
+import { SPEED, CRASH, STEER, ROAD, NITRO, GHOST, ADS, STRECKENBONI, KURVE, POLIZEI, kurve, kmh, paceKmh, startKmhOf } from './config.js?v=20261229103705';
+import { createAds } from './ads.js?v=20261229103705';
+import { startCoins, book, earn as earnCoins } from './coins.js?v=20261229103705';
+import { nimmZurueck } from './kauf.js?v=20261229103705';
+import { vfOf } from './ghost.js?v=20261229103705';
+import { createWorld, laneX } from './world.js?v=20261229103705';
+import { OppTraffic } from './decor.js?v=20261229103705';
+import { Player } from './player.js?v=20261229103705';
+import { npcReady, npcProbe, nachruesten, NPC_LOOKS, npcStand } from './npccars.js?v=20261229103705';
+import { Traffic } from './traffic.js?v=20261229103705';
+import { ChaseCamera } from './camera.js?v=20261229103705';
+import { createInput } from './input.js?v=20261229103705';
+import { Bildtakt } from './bildtakt.js?v=20261229103705';
+import { Bildqualitaet, STUFEN } from './bildqualitaet.js?v=20261229103705';
+import { Features } from './features.js?v=20261229103705';
+import { Score } from './scoring.js?v=20261229103705';
+import { Police } from './police.js?v=20261229103705';
+import { Particles } from './particles.js?v=20261229103705';
+import { damageCar, repairCar } from './damage.js?v=20261229103705';
+import { RAIL_INNER } from './world.js?v=20261229103705';
+import { loadSignFont, setSignAniso, setSignColor } from './signs.js?v=20261229103705';
+import { loadSave, writeSave, recordRun, customFor, selOf, importData } from './save.js?v=20261229103705';
+import { createAdmin } from './admin.js?v=20261229103705';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229103705';
+import { setPlate, updatePopups, tailMaterial, attachNitro, setNitro, hasModel, usesModel, buildCar } from './cars.js?v=20261229103705';
+import { ShoulderEvents } from './shoulder.js?v=20261229103705';
+import { Kontrollverlust } from './kontrolle.js?v=20261229103705';
+import { loadModel } from './glbcar.js?v=20261229103705';
+import { kitLaden } from './bodykit.js?v=20261229103705';
+import { vorbereiten } from './lenkung.js?v=20261229103705';
+import { tuneOf, tunedCar, steerOf, nitroOf, lowerCar, plateOf } from './tuning.js?v=20261229103705';
+import { initCareer, migrateCareer, RunCredits, checkSpecials } from './career.js?v=20261229103705';
+import { finishRun, refreshMissions } from './missions.js?v=20261229103705';
+import { createTutorial } from './tutorial.js?v=20261229103705';
 let tut = null;                     // Tutorial (tutorial.js), wird unten angelegt
-import { createRivals, hasReady } from './rivals.js?v=20261229014726';
-import { createRivalsUI } from './rivals-ui.js?v=20261229014726';
+import { createRivals, hasReady } from './rivals.js?v=20261229103705';
+import { createRivalsUI } from './rivals-ui.js?v=20261229103705';
 let rv = null, rvUI = null;         // Rivalen (rivals.js), werden unten angelegt
 let race = null;                    // laufendes Rivalen-Rennen { r, rev, prevMode }
 let rvSlow = { s: 1, t: 0 };        // Zeitlupe beim Zieleinlauf
-import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts, rpc as onlineRpc } from './online.js?v=20261229014726';
-import { syncShowroom } from './showroom.js?v=20261229014726';
-import { hornSound } from './custom.js?v=20261229014726';
-import { createDriveFx } from './drivefx.js?v=20261229014726';
-import { createDelivery } from './delivery.js?v=20261229014726';
-import { tickUnderglow } from './underglow.js?v=20261229014726';
-import { Tacho } from './tacho.js?v=20261229014726';
-import { EventDirector, mulberry32 } from './events.js?v=20261229014726';
-import { createDuel } from './duel.js?v=20261229014726';
-import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261229014726';
-import { Weather } from './weather.js?v=20261229014726';
-import { createUI } from './ui.js?v=20261229014726';
-import { initAccount } from './account.js?v=20261229014726';
-import { initShop, refresh as shopRefresh } from './shop.js?v=20261229014726';
-import { TrackBonus } from './streckenboni.js?v=20261229014726';
-import { seasonInfo } from './pass.js?v=20261229014726';
-import { PASS } from './pass-config.js?v=20261229014726';
-import { Overlay } from './overlay.js?v=20261229014726';
-import { Skidmarks } from './skidmarks.js?v=20261229014726';
-import { Garage, carByKey } from './garage.js?v=20261229014726';
-import { Sound } from './audio.js?v=20261229014726';
-import { Music } from './music.js?v=20261229014726';
-import { Landscape } from './landscape.js?v=20261229014726';
-import { worldById } from './worlds.js?v=20261229014726';
-import { Draft } from './draft.js?v=20261229014726';
-import { Schnellfahrer } from './schnellfahrer.js?v=20261229014726';
-import { initMastery, masteryAfterRun } from './mastery.js?v=20261229014726';
-import { initAchv, evaluateAchv, bookRun, bump, achvLines } from './achievements.js?v=20261229014726';
-import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult, ttKey, ttBest } from './timetrial.js?v=20261229014726';
-import { reducedMotion, lowGfx } from './prefs.js?v=20261229014726';
-import { logGift, isRead } from './mail.js?v=20261229014726';
-import { createUnlock, enqueueUnlocks } from './unlock.js?v=20261229014726';
-import { createAutobild } from './autobild.js?v=20261229014726';
-import { Recorder, ReplayGhost, decodeRec, validateRec, encodeRec, storeOwnGhost, loadOwnGhost } from './replay.js?v=20261229014726';
+import { sync as onlineSync, pushScore, giftShown, giftsOf, recoverGifts, rpc as onlineRpc } from './online.js?v=20261229103705';
+import { syncShowroom } from './showroom.js?v=20261229103705';
+import { hornSound } from './custom.js?v=20261229103705';
+import { createDriveFx } from './drivefx.js?v=20261229103705';
+import { createDelivery } from './delivery.js?v=20261229103705';
+import { tickUnderglow } from './underglow.js?v=20261229103705';
+import { Tacho } from './tacho.js?v=20261229103705';
+import { EventDirector, mulberry32 } from './events.js?v=20261229103705';
+import { createDuel } from './duel.js?v=20261229103705';
+import { syncPass, beginRun as passBeginRun, addRun as passAddRun, passOf, levelOf as passLevelOf } from './pass.js?v=20261229103705';
+import { Weather } from './weather.js?v=20261229103705';
+import { createUI } from './ui.js?v=20261229103705';
+import { initAccount } from './account.js?v=20261229103705';
+import { initShop, refresh as shopRefresh } from './shop.js?v=20261229103705';
+import { TrackBonus } from './streckenboni.js?v=20261229103705';
+import { seasonInfo } from './pass.js?v=20261229103705';
+import { PASS } from './pass-config.js?v=20261229103705';
+import { Overlay } from './overlay.js?v=20261229103705';
+import { Skidmarks } from './skidmarks.js?v=20261229103705';
+import { Garage, carByKey } from './garage.js?v=20261229103705';
+import { Sound } from './audio.js?v=20261229103705';
+import { Music } from './music.js?v=20261229103705';
+import { Landscape } from './landscape.js?v=20261229103705';
+import { worldById } from './worlds.js?v=20261229103705';
+import { Draft } from './draft.js?v=20261229103705';
+import { Schnellfahrer } from './schnellfahrer.js?v=20261229103705';
+import { initMastery, masteryAfterRun } from './mastery.js?v=20261229103705';
+import { initAchv, evaluateAchv, bookRun, bump, achvLines } from './achievements.js?v=20261229103705';
+import { TT, TimeTrialRun, TrialGates, TrialHUD, recordTrial, showTrialResult, ttKey, ttBest } from './timetrial.js?v=20261229103705';
+import { reducedMotion, lowGfx } from './prefs.js?v=20261229103705';
+import { logGift, isRead } from './mail.js?v=20261229103705';
+import { createUnlock, enqueueUnlocks } from './unlock.js?v=20261229103705';
+import { createAutobild } from './autobild.js?v=20261229103705';
+import { Recorder, ReplayGhost, decodeRec, validateRec, encodeRec, storeOwnGhost, loadOwnGhost } from './replay.js?v=20261229103705';
 
 texte(document);                    // feste Texte der Seite in der gewählten Sprache
 
@@ -341,6 +342,17 @@ window.addEventListener('online', () => onlineSync(save));
   });
 }
 
+/** wartende NPC-Autos auf die Blender-Karosserien umrüsten: im Menü alle, während der Fahrt nur unsichtbare */
+let npcWarm = false;                 // schon mit den Blender-Karosserien vorgewärmt? Einmal genügt; kommen sie mitten in der Fahrt, wird es im nächsten Menü nachgeholt
+function npcNachruesten() {
+  for (const [typ, l] of traffic.pool) l.forEach((c, i) => { c.look ||= NPC_LOOKS[typ][i % NPC_LOOKS[typ].length]; });      // auch der Vorrat ist damit vor der Fahrt fertig
+  nachruesten([...traffic.cars.map((e) => e.car), ...oppTraffic.cars.map((c) => c.car), ...[...traffic.pool.values()].flat()], state.mode === 'idle');
+}
+
+function npcVorwaermen() {
+  if (npcStand.bereit && !npcWarm) requestAnimationFrame(() => { if (!npcWarm && state.mode === 'idle') warmDraw(); });
+}
+
 // Alle Effekte einmal vorab übersetzen (Polizei, Nitro, Regen), damit es beim ersten Auftauchen nicht hängt
 function prewarm() {
   const undo = [];
@@ -373,7 +385,7 @@ function prewarm() {
   fx.smokeFrom(() => ({ x: player.x, y: 0.6, z: 0.2, vRoad: state.speed }), 1);
   let n = 0;
   const tick = () => {
-    if (++n === 2) warmDraw();
+    if (++n === 2 && !npcWarm) warmDraw();
     if (n < 4) requestAnimationFrame(tick); else fx.clear();
   };
   requestAnimationFrame(tick);
@@ -384,6 +396,7 @@ function prewarm() {
 // und je ein Verkehrsauto jeder Sorte kaputt vor die Kamera stellen, zeichnen, sofort reparieren und das
 // normale Bild darüberzeichnen. Zu sehen ist davon nichts.
 function warmDraw() {
+  npcWarm = npcStand.bereit;
   const undo = [];
   const show = (car, x, z) => {
     const g = car.group, vis = g.visible, pos = g.position.clone();
@@ -394,6 +407,7 @@ function warmDraw() {
     undo.push(() => { repairCar(car); g.visible = vis; g.position.copy(pos); });
   };
   const camZ = chase.cam.position.z, camX = chase.cam.position.x;
+  const probe = npcProbe(); probe.position.set(camX, 1, camZ - 20); scene.add(probe); undo.push(() => scene.remove(probe));      // alle NPC-Karosserien einmal hochladen
   let i = 0;
   for (const p of police.pool) show(p.car, camX + ((i++ % 3) - 1) * 3.2, camZ - 14 - Math.floor(i / 3) * 7);
   for (const list of traffic.pool.values()) {
@@ -808,6 +822,8 @@ function toIdle() {
   schnell.stop();
   startTempo();
   traffic.reset(player.lane);
+  npcNachruesten();                            // erst jetzt: Fahrt ist zu Ende, Polizei und Verkehr sind abgeräumt
+  npcVorwaermen();
   evDir.stop();
   traffic.rnd = traffic.rnd2 = traffic.rnd3 = Math.random;
   features.stopRun();
@@ -2221,7 +2237,13 @@ if (window.__load) window.__load(90);
 syncPass(save).then(() => ui.refreshPass && ui.refreshPass()).catch(() => {});
 if (achvBekannt) erfolgeJetzt(achvStart);
 window.__booted = true;
-requestAnimationFrame(() => requestAnimationFrame(() => { if (window.__load) window.__load(100); $('#loader').classList.add('hide'); }));
+// NPC-Karosserien: der Ladebildschirm wartet kurz auf sie, damit schon der erste Verkehr stimmt. Dauert es länger, fahren
+// die Code-Modelle; ausgetauscht wird dann nur, was gerade nicht zu sehen ist (oder im Menü), nie ein Auto in Sicht.
+Promise.race([npcReady, new Promise((r) => setTimeout(r, 1500))]).then(() => {
+  npcNachruesten();
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (window.__load) window.__load(100); $('#loader').classList.add('hide'); }));
+});
+npcReady.then(() => { npcNachruesten(); npcVorwaermen(); });
 
 // für Tests und Fehlersuche
 function renderNow() {

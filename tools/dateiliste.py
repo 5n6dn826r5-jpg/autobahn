@@ -160,6 +160,10 @@ class Liste:
         if self._da('models/cars/golf.glb', 'Startauto'):
             v = re.search(r"^  golf: \{.*?\bv: (\d+)", lies(self.root / 'src/glbcar.js'), re.M)      # eigene Modellnummer des Autos geht vor
             self.grund.append(f'models/cars/golf.glb?v={v.group(1) if v else self.modell_v}')
+        # NPC-Verkehr: Karosserien gehören zur ersten Fahrt ohne Netz
+        nv = re.search(r'NPC_V = ([0-9]+)', lies(self.root / 'src/npccars.js'))
+        for f in sorted((self.root / 'models/npc').glob('*.glb')):
+            self.grund.append(f'models/npc/{f.name}?v={nv.group(1) if nv else 0}')
         d('assets/cars/golf.webp')
         for f in ('data/plates/index.json', 'data/plates/DE.json', 'data/kuerzel.json', 'sounds/manifest.json'):
             d(f, True)
@@ -204,7 +208,7 @@ def pruefe_ordner(l, ordner):
     """Enthält der Ordner alles, was index.html, Importe, Stylesheets und feste Pfade nennen – und alle Ordner, die das Spiel nachlädt?"""
     ziel = pathlib.Path(ordner)
     fehlt = [p for p in dict.fromkeys(l.pfade()) if not (ziel / p).is_file()]
-    for d in ('models/cars', 'models/tuning', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates', 'data/sprachen'):
+    for d in ('models/cars', 'models/tuning', 'models/npc', 'assets/cars', 'assets/pass', 'assets/marken', 'assets/plates', 'data/plates', 'data/sprachen'):
         for f in (l.root / d).rglob('*'):
             r = f.relative_to(l.root)
             if f.is_file() and not (ziel / r).is_file():

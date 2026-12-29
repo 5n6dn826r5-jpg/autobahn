@@ -1,10 +1,11 @@
 // HIGHWAY OVERDOSE – Kulisse: Verkehr auf der Gegenfahrbahn (in jedem Modus) und die Formen der Großbauwerke.
 // Keine Kollision, keine Punkte, kein Einfluss auf Spielregeln oder 1v1 (nur Math.random, nie der Spiel-Zufall).
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261229014726';
-import { kmh } from './config.js?v=20261229014726';
-import { oppLaneX } from './world.js?v=20261229014726';
-import { fahrlichterSetzen } from './spiegelung.js?v=20261229014726';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261229103705';
+import { kmh } from './config.js?v=20261229103705';
+import { oppLaneX } from './world.js?v=20261229103705';
+import { pickLook, setLook } from './npccars.js?v=20261229103705';
+import { fahrlichterSetzen } from './spiegelung.js?v=20261229103705';
 
 const TYPES = ['sedan', 'golf', 'kombi', 'small', 'suv', 'sedan', 'golf', 'truck'];
 const MAX = 9;              // höchstens so viele gleichzeitig (Leistung auf dem Handy)
@@ -17,6 +18,7 @@ export class OppTraffic {
     this.cars = [];
     this.next = 0;
     this.ghost = null;
+    this.lookN = 0; this.lookMem = {};
   }
 
   clear() {
@@ -46,6 +48,7 @@ export class OppTraffic {
     const z = fromBehind ? BEHIND - 5 : -FAR;
     if (this.cars.some((c) => c.lane === lane && Math.abs(c.z - z) < 30)) return;
     const car = this.t.take(truck ? 'truck' : TYPES[Math.floor(Math.random() * (TYPES.length - 1))]);
+    setLook(car, pickLook(this.lookMem, car.type, Math.imul(++this.lookN, 0x9e3779b1) ^ Math.floor(v * 1e4)));
     car.group.position.set(oppLaneX(lane), 0, z);
     car.group.rotation.y = dir > 0 ? Math.PI : 0;
     this.cars.push({ car, lane, z, v });

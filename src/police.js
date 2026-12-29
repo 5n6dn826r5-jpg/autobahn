@@ -1,11 +1,12 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar } from './cars.js?v=20261229014726';
-import { damageCar, repairCar } from './damage.js?v=20261229014726';
-import { RAIL_INNER, laneX } from './world.js?v=20261229014726';
-import { vfOf } from './ghost.js?v=20261229014726';
-import { KONTROLLVERLUST, POLIZEI as PZ } from './config.js?v=20261229014726';
+import { buildCar } from './cars.js?v=20261229103705';
+import { spezial } from './npccars.js?v=20261229103705';
+import { damageCar, repairCar } from './damage.js?v=20261229103705';
+import { RAIL_INNER, laneX } from './world.js?v=20261229103705';
+import { vfOf } from './ghost.js?v=20261229103705';
+import { KONTROLLVERLUST, POLIZEI as PZ } from './config.js?v=20261229103705';
 
 const KV_GAP = KONTROLLVERLUST.policeGap;
 
@@ -56,6 +57,13 @@ export function buildPoliceCar() {
   halo.scale.set(2.2, 1.2, 1);
   halo.position.set(0, 1.66, -0.1);
   car.body.add(halo);
+  // Blender-Streifenwagen: Streifen und Balken gehören dann zur Karosserie, die Blaulichter sitzen auf deren Balken
+  const alt = car.body.children.filter((o) => o.material === STRIPE || o === bar);
+  spezial(car, 'npc_polizei', ({ light: l }) => {
+    for (const o of alt) car.body.remove(o);
+    lights.forEach((m, i) => m.position.set((i ? 1 : -1) * l.x, l.y, l.z));
+    halo.position.y = l.y + 0.04; halo.position.z = l.z;
+  });
   return { car, lights, light, halo };
 }
 
