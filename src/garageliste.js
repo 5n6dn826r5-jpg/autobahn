@@ -1,7 +1,7 @@
 // Garage: Besitzfilter, Suche, Sortierung, Marke, Kategorie, Favoriten – und die Übersicht als Raster oder Liste.
 // Rein zum Finden und Ansehen: Antippen zeigt ein Auto, ausgerüstet wird erst mit „Fahren“ in der 3D-Ansicht.
-import { VEHICLES, carState } from './career.js?v=20261229090920';
-import { t, th, zahl, beiWechsel } from './i18n.js?v=20261229090920';
+import { VEHICLES, carState } from './career.js?v=20261229192337';
+import { t, th, zahl, beiWechsel } from './i18n.js?v=20261229192337';
 
 /** Tabellenzeile [Kennung, Name, …]: Der Name wird erst beim Lesen übersetzt und stimmt so auch nach einem Sprachwechsel */
 const zeile = (k, key, ...rest) => Object.defineProperty([k, '', ...rest], 1, { get: () => t(key), enumerable: true });

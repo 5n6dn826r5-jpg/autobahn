@@ -1,4 +1,4 @@
-import { offensive } from './wortfilter.js?v=20261229090920';
+import { offensive } from './wortfilter.js?v=20261229192337';
 // HIGHWAY OVERDOSE – Fahrerprofil: Identität, Namensregeln, Avatare, Fahrer-ID, Kennzeichen-Änderungen mit Münzen.
 //
 // save.profile = {
@@ -9,12 +9,12 @@ import { offensive } from './wortfilter.js?v=20261229090920';
 //   avatar     '' = Initialen · 'av:<id>' = vorgefertigter Avatar · 'data:…' = eigenes Bild (bleibt privat auf dem Gerät)
 //   createdAt  Datum der Profilerstellung (ISO) · setup: Einrichtung abgeschlossen · plateChanges: bezahlte Kennzeichenänderungen
 // }
-import { writeSave } from './save.js?v=20261229090920';
-import { normalizePlate, plateKey } from './platecore.js?v=20261229090920';
-import { undoSpend } from './coins.js?v=20261229090920';
-import { kennzeichenPreis } from './preise.js?v=20261229090920';
-import { zahle } from './kauf.js?v=20261229090920';
-import { t, datum } from './i18n.js?v=20261229090920';
+import { writeSave } from './save.js?v=20261229192337';
+import { normalizePlate, plateKey } from './platecore.js?v=20261229192337';
+import { undoSpend } from './coins.js?v=20261229192337';
+import { kennzeichenPreis } from './preise.js?v=20261229192337';
+import { zahle } from './kauf.js?v=20261229192337';
+import { t, datum } from './i18n.js?v=20261229192337';
 
 const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const digits8 = () => { const a = crypto.getRandomValues(new Uint32Array(2)); return String(1 + (a[0] % 9)) + String(a[1] % 10000000).padStart(7, '0'); };
