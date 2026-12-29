@@ -201,10 +201,11 @@ export async function buyPremium(gezeigt = null) {
 }
 
 // ---------------------------------------------------------------- Käufe mit Echtgeld
+/** Kauf-Erweiterung der App. Die Hülle legt sie selbst unter Capacitor.Plugins ab; registerPlugin gäbe es nur mit gebündeltem @capacitor/core. */
 function nativePlugin() {
   const C = window.Capacitor;
-  if (!C || !C.isNativePlatform || !C.isNativePlatform() || !C.registerPlugin) return null;
-  return C.registerPlugin('NativePurchases');
+  if (!C || !C.isNativePlatform || !C.isNativePlatform() || !C.isPluginAvailable || !C.isPluginAvailable('NativePurchases')) return null;
+  return (C.Plugins && C.Plugins.NativePurchases) || null;
 }
 const productId = (item) => (PLATFORM === 'apple' ? item.apple : PLATFORM === 'google' ? item.google : item.id);
 
@@ -247,6 +248,8 @@ export function bestValue() {
   return ps.reduce((a, b) => (b.pr.value / b.p.diamonds < a.pr.value / a.p.diamonds ? b : a)).p.id;
 }
 
+let ausstehend = false;              // Ein bezahlter Kauf konnte noch nicht geprüft werden: beim Zurückkehren in die App nachholen
+const spaeter = (r) => !r.ok && ['offline', 'server', 'auth'].includes(r.err);
 async function verify(tx, item) {
   const t = await acc.token();
   if (!t) return { ok: false, err: 'auth' };
@@ -275,6 +278,7 @@ export async function buy(item) {
     return { ok: false, err: /cancel/i.test(m) ? 'cancel' : /pending|deferred/i.test(m) ? 'pending' : 'store' };
   }
   const r = await verify(tx, item);
+  if (spaeter(r)) ausstehend = true;
   if (r.ok) {
     if (PLATFORM === 'apple') { try { await np.acknowledgePurchase({ purchaseToken: String(tx.transactionId) }); } catch { /* beim nächsten Start */ } }
     await refresh();
@@ -282,19 +286,27 @@ export async function buy(item) {
   return r.ok ? { ok: true, added: item.diamonds } : { ok: false, err: r.pending ? 'pending' : r.err || 'verify', keep: true };
 }
 
-/** Nicht abgeschlossene Käufe (App-Absturz, keine Verbindung) erneut prüfen – beim Start und beim Zurückkehren */
+/** Nicht abgeschlossene Käufe (App-Absturz, keine Verbindung) erneut prüfen – beim Start, nach einer Anmeldung und, solange etwas aussteht, beim Zurückkehren.
+ *  Mehrfaches Prüfen schadet nicht: Der Server bucht jede Transaktion höchstens einmal. */
 export async function recoverPurchases() {
   const np = nativePlugin(), u = acc.user();
-  if (!np || !u || !catFromServer) return;
+  if (!np || !u) return;
+  ausstehend = true;
+  if (!catFromServer) await loadCatalog();
+  if (!catFromServer) return;
   try {
-    const { purchases } = await np.getPurchases({ appAccountToken: u.id });
+    // Apple liefert die Konto-ID in Großbuchstaben, und die Erweiterung vergleicht zeichengenau. Google gibt sie so zurück, wie sie beim Kauf gesetzt wurde.
+    const { purchases } = await np.getPurchases({ appAccountToken: PLATFORM === 'apple' ? u.id.toUpperCase() : u.id });
+    let offen = false;
     for (const tx of purchases || []) {
       const item = cat.items.find((i) => productId(i) === (tx.productIdentifier || tx.productId));
       if (!item || item.kind !== 'diamonds') continue;
       if (PLATFORM === 'google' && tx.purchaseState && String(tx.purchaseState) !== '1' && String(tx.purchaseState) !== 'PURCHASED') continue;
       const r = await verify(tx, item);
+      if (spaeter(r)) offen = true;
       if (r.ok && PLATFORM === 'apple') { try { await np.acknowledgePurchase({ purchaseToken: String(tx.transactionId) }); } catch { /* später */ } }
     }
+    ausstehend = offen;
     await refresh();
   } catch { /* später */ }
 }
@@ -303,7 +315,7 @@ export async function recoverPurchases() {
 export function initShop(s) {
   save = s;
   let uid = acc.user() && acc.user().id;
-  acc.onChange(() => { const u = acc.user() && acc.user().id; if (u !== uid) { uid = u; refresh(); } });   // nur bei Konto-Wechsel
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+  acc.onChange(() => { const u = acc.user() && acc.user().id; if (u !== uid) { uid = u; refresh(); recoverPurchases(); } });   // nur bei Konto-Wechsel
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refresh(); if (ausstehend) recoverPurchases(); } });
   loadCatalog().then(() => { refresh(); loadStorePrices(); recoverPurchases(); });
 }

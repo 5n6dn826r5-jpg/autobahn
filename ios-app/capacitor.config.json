@@ -8,5 +8,8 @@
     "contentInset": "never",
     "scrollEnabled": false,
     "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "NativePurchases": { "autoFinishTransactions": false }
   }
 }
