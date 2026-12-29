@@ -4,7 +4,7 @@
 // Pro Vordermann nur eine Auslösung, und nur, wenn du selbst ausscherst. Bremst der Vordermann oder zieht er selbst
 // raus, verfällt die Ladung. Keine Quelle: Gegenverkehr, Polizei, Geister. Kein Schub mit Nitro oder Superboost.
 // Die bisherige LKW-Windschattenwertung (traffic.js, Ereignis „windschatten“) bleibt davon unberührt.
-import { DRAFT, ROAD } from './config.js?v=20261229014726';
+import { DRAFT, ROAD } from './config.js?v=20261229090920';
 
 const kmh = (v) => v / 3.6;
 const sstep = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
