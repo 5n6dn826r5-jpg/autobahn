@@ -1,7 +1,7 @@
 // HIGHWAY OVERDOSE – Texte des Tutorials: welche Station und welcher Schritt der Menü-Tour welche Texte hat.
 // Der Wortlaut steht in tools/sprachen/quelle/tutorial.json (Schlüssel „tutorial.…“, danach node tools/sprachen/bauen.mjs).
 // Jedes Feld wird erst beim Lesen übersetzt, deshalb stimmt es auch nach einem Sprachwechsel.
-import { t, kmh } from './i18n.js?v=20261230013504';
+import { t, kmh } from './i18n.js?v=20261230014131';
 
 /** Station: Felder (title, goal, text, tip, ok …) aus dem Katalog; werte = Platzhalter der Texte */
 const station = (k, felder, werte) => {

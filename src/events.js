@@ -4,13 +4,13 @@
 // Hindernisse starten nur, wenn traffic.passable einen Weg findet (naechstes/platz), sonst etwas später.
 // Kein echtes Licht in der Szene (würde alle Shader neu übersetzen): Leuchten sind selbstleuchtende Flächen.
 import * as THREE from 'three';
-import { spezial } from './npccars.js?v=20261230013504';
-import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261230013504';
-import { laneX } from './world.js?v=20261230013504';
-import { EVENTS, TRAFFIC } from './config.js?v=20261230013504';
-import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261230013504';
-import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261230013504';
-import { t, th, beiWechsel } from './i18n.js?v=20261230013504';
+import { spezial } from './npccars.js?v=20261230014131';
+import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261230014131';
+import { laneX } from './world.js?v=20261230014131';
+import { EVENTS, TRAFFIC } from './config.js?v=20261230014131';
+import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261230014131';
+import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261230014131';
+import { t, th, beiWechsel } from './i18n.js?v=20261230014131';
 
 const kmh = (v) => v / 3.6;
 export function mulberry32(seed) {
