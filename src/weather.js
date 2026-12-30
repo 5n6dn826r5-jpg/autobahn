@@ -1,6 +1,7 @@
 // Tageszeit und Wetter: wechseln während der Fahrt von selbst (Tag, Dämmerung, Nacht, ab und zu Regen).
 // Nachts Scheinwerfer mit Lichtkegel, hellere Rücklichter; bei Regen Tropfen und nasse, spiegelnde Fahrbahn.
 import * as THREE from 'three';
+import { npcNacht } from './npccars.js?v=20261230013504';
 
 const C = (h) => new THREE.Color(h);
 // Stimmungen: Himmel, Sonne/Mond, Umgebungslicht, Nebel
@@ -231,6 +232,7 @@ export class Weather {
     this.beam.position.set(px + Math.sin(yaw) * -19, 0.06, -2.2 - 17 * Math.cos(yaw));
     this.beam.rotation.y = yaw;            // gleiche Drehung wie das Auto (vorher gespiegelt)
     if (this.tailMat) this.tailMat.emissiveIntensity = 1.6 + n * 2.2;
+    npcNacht(n);                                              // Rückleuchten des NPC-Verkehrs
 
     // Regenstriche um die Kamera
     const rv = this.rain * (1 - this.tunnel);        // im Tunnel regnet es nicht

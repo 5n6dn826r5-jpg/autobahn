@@ -2,12 +2,13 @@
 // Alle blockieren den Standstreifen (Kollision wie bei Baustellen), die drei Fahrspuren bleiben frei.
 // Positionen sind Streckenmeter r; auf dem Bildschirm gilt z = rP - r (wie features.js).
 import * as THREE from 'three';
-import { ROADX } from './world.js?v=20261229210547';
-import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261229210547';
-import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261229210547';
-import { damageCar, repairCar } from './damage.js?v=20261229210547';
-import { DECEL_START } from './features.js?v=20261229210547';
-import { buildPoliceCar, policeLights } from './police.js?v=20261229210547';
+import { ROADX } from './world.js?v=20261230013504';
+import { SHOULDER_EVENTS as SE, KONTROLLVERLUST } from './config.js?v=20261230013504';
+import { buildCar, setHazard, TRAFFIC_COLORS, TRAFFIC_TYPES } from './cars.js?v=20261230013504';
+import { pickLook, setLook, eigeneReifen } from './npccars.js?v=20261230013504';
+import { damageCar, repairCar } from './damage.js?v=20261230013504';
+import { DECEL_START } from './features.js?v=20261230013504';
+import { buildPoliceCar, policeLights } from './police.js?v=20261230013504';
 
 const { HALF } = ROADX;
 const CONTROL_BACK = 12;     // m: so weit reicht eine Kontrolle hinter das angehaltene Auto (Streifenwagen), Schätzwert vor dem Aufbau
@@ -223,6 +224,8 @@ export class ShoulderEvents {
   buildPanne(e) {
     const type = TRAFFIC_TYPES[Math.floor((e.typ ?? Math.random()) * TRAFFIC_TYPES.length)];
     const car = buildCar(type, pick(TRAFFIC_COLORS), { code: true });
+    setLook(car, pickLook({}, type, Math.floor((e.typ ?? 0) * 7e6)));      // nur aus dem Seed: e.r hängt an der Vorgeschichte des Spielers, im 1v1 sähe jeder ein anderes Auto
+    if (e.variant === 'reifen') eigeneReifen(car);
     car.group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     e.car = car;
     e.x = HALF + 0.45 + car.wid / 2 + (e.lage ?? Math.random()) * 0.25;
@@ -284,6 +287,7 @@ export class ShoulderEvents {
   buildKontrolle(e) {
     const g = new THREE.Group();
     const car = buildCar(pick(TRAFFIC_TYPES), pick(TRAFFIC_COLORS), { code: true });
+    setLook(car, pickLook({}, car.type, Math.floor(e.r || 0)));
     const pol = this.polPool.pop() || buildPoliceCar();
     pol.car.group.visible = true;
     e.car = car;

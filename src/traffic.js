@@ -4,13 +4,14 @@
 // Elefantenrennen (ab 4 km), Autos, die an Ausfahrten abfahren, und gesperrte Spuren an Baustellen.
 // Jeder Spurwechsel wird vorher mit einer Wegsuche geprüft (wegDa): er beginnt nur, wenn du danach noch einen Weg
 // bis hinter die letzte Reihe hast.
-import { ROAD, TRAFFIC, KURVE, ohneKurve, SPURLAGE as SL, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261229210547';
-import { randomPlate } from './plates.js?v=20261229210547';
-import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261229210547';
-import { repairCar } from './damage.js?v=20261229210547';
-import { laneX } from './world.js?v=20261229210547';
-import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261229210547';
-import { GhostSpawner, vfOf } from './ghost.js?v=20261229210547';
+import { ROAD, TRAFFIC, KURVE, ohneKurve, SPURLAGE as SL, KONTROLLVERLUST as KV, kmh } from './config.js?v=20261230013504';
+import { randomPlate } from './plates.js?v=20261230013504';
+import { buildCar, recolor, buildTruck, recolorTruck, setBlinker, setHazard, setBrake, setPlate, TRAFFIC_COLORS, TRAFFIC_TYPES, TRAILER_COLORS, CAB_COLORS } from './cars.js?v=20261230013504';
+import { repairCar } from './damage.js?v=20261230013504';
+import { laneX } from './world.js?v=20261230013504';
+import { rampX, DECEL_X, DECEL_START } from './features.js?v=20261230013504';
+import { GhostSpawner, vfOf } from './ghost.js?v=20261230013504';
+import { pickLook, setLook } from './npccars.js?v=20261230013504';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -54,6 +55,7 @@ export class Traffic {
     this.rnd3 = Math.random;    // Spurlage: eigener Strom, das Spawnen bleibt unverändert
     this.blockers = null;       // Rivalen (Rennen, Begegnung): () => [{ x, z, len, wid, v }] – Verkehr zieht nicht in sie hinein
     this.blk = null;
+    this.lookN = 0; this.lookMem = {};      // Karosserievariante: zählt nur echte Verkehrsautos, im 1v1 bei beiden gleich
     for (const t of new Set(TRAFFIC_TYPES)) {
       const list = [];
       for (let i = 0; i < 6; i++) {
@@ -91,6 +93,9 @@ export class Traffic {
     setPlate(c, randomPlate());
     return c;
   }
+
+  /** Karosserievariante (nur Optik) aus vorhandener Startinformation, ohne einen Zufallsstrom anzufassen. Nicht in take(): das nutzt auch die Kulisse */
+  look(car, type, s = 0) { setLook(car, pickLook(this.lookMem, type, (s ^ Math.imul(++this.lookN, 0x9e3779b1)) | 0)); }
 
   release(e) {
     repairCar(e.car);                            // auch Event-Fahrzeuge und Schnellfahrer: sie werden wiederverwendet
@@ -157,6 +162,7 @@ export class Traffic {
   /** Gegenverkehr: vorhandenes Auto aus dem Pool, um 180° gedreht, fährt auf dich zu */
   spawnOncoming(type, lane, z, speed, lage = null) {
     const car = this.take(type);
+    this.look(car, type, lage ? lage.s : 0);
     car.group.rotation.y = Math.PI;
     const e = {
       car, lane, lage, x: laneX(lane) + (lage ? lage.o : 0), z, speed, dir: -1, rot: Math.PI,
@@ -172,6 +178,7 @@ export class Traffic {
   /** Tutorial: ein Fahrzeug gezielt setzen (Spur, Abstand vor dir, Tempo m/s, optional Elefantenrennen-ID) */
   spawnAt(type, lane, z, { speed = this.speed, elephant = 0 } = {}) {
     const car = this.take(type);
+    this.look(car, type);
     const e = {
       car, lane, x: laneX(lane), z, speed, len: car.len, wid: car.wid, truck: type === 'truck',
       elephant, changer: null, exiting: null, exitChecked: 0,
@@ -191,6 +198,7 @@ export class Traffic {
 
   reset(playerLane) {
     this.clear();
+    this.lookN = 0; this.lookMem = {};
     if (this.oncoming) { this.ghost.reset(false); return; }
     this.safeLane = playerLane;
     this.lastRowZ = -40;
@@ -333,6 +341,7 @@ export class Traffic {
       if (last) vz = Math.min(vz, last.z - last.half - car.len / 2 - 3.5);
       this.laneLast[v.lane] = { z: vz, half: car.len / 2, v: rowV };
       const lage = this.newLage(car.wid, ctx.progress);
+      this.look(car, v.type, lage.s);
       const e = {
         car, lane: v.lane, lage, x: laneX(v.lane) + lage.o,
         z: vz,

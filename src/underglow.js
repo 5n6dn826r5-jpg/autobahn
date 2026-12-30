@@ -7,7 +7,7 @@
 // Abstand zu jeder Leiste → drei Gauß-Schichten (Kern, Hauptlicht, Außenschein), weich vereinigt, mit Dithering.
 // Dazu ein schwaches Punktlicht unter dem Auto für den Farbschimmer an Schwellern, Stoßfängern und Reifen.
 import * as THREE from 'three';
-import { t } from './i18n.js?v=20261229210547';
+import { t } from './i18n.js?v=20261230013504';
 
 /** Tabellenzeile [Kennung, Name, …]: Der Name wird erst beim Lesen übersetzt und stimmt so auch nach einem Sprachwechsel */
 const zeile = (k, key, ...rest) => Object.defineProperty([k, '', ...rest], 1, { get: () => t(key), enumerable: true });
@@ -272,4 +272,4 @@ export function tickUnderglow(car, dt, env) {
   }
   g.light.intensity = (lowEnd ? 0 : 1) * gain * (0.35 + 0.9 * n);
 }
-const lowEnd = typeof navigator !== 'undefined' && (/Android/i.test(navigator.userAgent) || (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2);
+export const lowEnd = typeof navigator !== 'undefined' && (/Android/i.test(navigator.userAgent) || (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2);
