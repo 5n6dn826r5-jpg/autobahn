@@ -2,10 +2,10 @@
 // Aufgaben werden aus dem Datum gewürfelt: Wer dieselbe Könnensstufe hat, bekommt am selben Tag dieselben.
 // Fortschritt wird am Ende jeder Runde verbucht (finishRun).
 
-import { writeSave, weekKey } from './save.js?v=20261229090920';
-import { earn } from './coins.js?v=20261229090920';
-import { postLegen } from './mail.js?v=20261229090920';
-import { t, datum, sprache } from './i18n.js?v=20261229090920';
+import { writeSave, weekKey } from './save.js?v=20261230164058';
+import { earn } from './coins.js?v=20261230164058';
+import { postLegen } from './mail.js?v=20261230164058';
+import { t, datum, sprache } from './i18n.js?v=20261230164058';
 
 
 // Drei Tagesaufgaben (Strecke, Manöver, Fahrt) und eine Wochenaufgabe zu 7.500 Münzen. Jede zahlt einmal pro Tag bzw. Woche (abholen).

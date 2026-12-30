@@ -1,11 +1,12 @@
 // Polizei-Verfolgung: Streifenwagen mit Blaulicht kommt von hinten, fährt deine Linie mit kurzer
 // Verzögerung nach, muss Verkehr ausweichen oder bremsen – und kann dabei selbst crashen.
 import * as THREE from 'three';
-import { buildCar } from './cars.js?v=20261229090920';
-import { damageCar, repairCar } from './damage.js?v=20261229090920';
-import { RAIL_INNER, laneX } from './world.js?v=20261229090920';
-import { vfOf } from './ghost.js?v=20261229090920';
-import { KONTROLLVERLUST, POLIZEI as PZ } from './config.js?v=20261229090920';
+import { buildCar } from './cars.js?v=20261230164058';
+import { spezial } from './npccars.js?v=20261230164058';
+import { damageCar, repairCar } from './damage.js?v=20261230164058';
+import { RAIL_INNER, laneX } from './world.js?v=20261230164058';
+import { vfOf } from './ghost.js?v=20261230164058';
+import { KONTROLLVERLUST, POLIZEI as PZ } from './config.js?v=20261230164058';
 
 const KV_GAP = KONTROLLVERLUST.policeGap;
 
@@ -56,6 +57,13 @@ export function buildPoliceCar() {
   halo.scale.set(2.2, 1.2, 1);
   halo.position.set(0, 1.66, -0.1);
   car.body.add(halo);
+  // Blender-Streifenwagen: Streifen und Balken gehören dann zur Karosserie, die Blaulichter sitzen auf deren Balken
+  const alt = car.body.children.filter((o) => o.material === STRIPE || o === bar);
+  spezial(car, 'npc_polizei', ({ light: l }) => {
+    for (const o of alt) car.body.remove(o);
+    lights.forEach((m, i) => m.position.set((i ? 1 : -1) * l.x, l.y, l.z));
+    halo.position.y = l.y + 0.04; halo.position.z = l.z;
+  });
   return { car, lights, light, halo };
 }
 
@@ -294,7 +302,8 @@ export class Police {
           // weit hinten kräftig aufholen, nah dran langsam heranschieben
           let want = playerSpeed + (u.z > 45 ? 16 : u.z > 15 ? mix(PZ.mid) : mix(PZ.push));
           if (hold) want = playerSpeed + Math.max(-6, Math.min(16, (u.z - u.len / 2 - KV_GAP) * 0.35));
-          u.speed += Math.max(-8 * dt, Math.min((u.z > 45 ? 10 : 6) * dt, want - u.speed));
+          // bremst du, bremst und beschleunigt er mit: sonst fährt er dir auf oder du ziehst ihm nach jeder Bremsung davon
+          u.speed += Math.max(-(ctx.gebremst ? 32 : 8) * dt, Math.min((ctx.gebremst ? 32 : u.z > 45 ? 10 : 6) * dt, want - u.speed));
         }
         this.abstand(u, xAlt, dt);
         const [l0, r0] = this.grenzen(u, ctx, 0);          // Baken halten ihn wie die Leitplanke

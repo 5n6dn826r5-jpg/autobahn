@@ -2,7 +2,7 @@
 // Jede Aktion (außer Strecke/Ausfahrt) verlängert die Combo; 4 s ohne Aktion beendet sie.
 // Multiplikator: x2 ab der 2. Aktion, x3 ab der 4., x4 ab der 7., x5 ab der 10.
 
-import { t, esc, zahl, dez, plus, beiWechsel } from './i18n.js?v=20261229090920';
+import { t, esc, zahl, dez, plus, beiWechsel } from './i18n.js?v=20261230164058';
 
 export const ACTIONS = {
   knapp:       { get label() { return t('score.action.closePass'); }, pts: 100 },
@@ -44,6 +44,7 @@ export class Score {
     this.count = 0;
     this.comboT = 0;
     this.master = false;
+    this.langsam = false;    // stark abgebremst (main.js): Punkte ja, aber die Combo wächst nicht
     this.distAcc = 0;
     this.stats = {};
     this.earned = {};        // Punkte je Aktion (für die Ergebnis-Karte)
@@ -67,8 +68,7 @@ export class Score {
     if (a.flat) {
       pts = flatPts ?? a.pts;
     } else {
-      this.count++;
-      this.comboT = COMBO_TIME;
+      if (!this.langsam) { this.count++; this.comboT = COMBO_TIME; }
       m = this.mult * this.chase * this.nitro * (this.boost || 1);   // boost: Battle-Pass Start-Multiplikator
       pts = (this.factor === 1 ? a.pts : Math.round(a.pts * this.factor / 5) * 5) * m;
     }

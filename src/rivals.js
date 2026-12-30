@@ -6,20 +6,21 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261229090920';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261229090920';
-import { loadModel } from './glbcar.js?v=20261229090920';
-import { CARS } from './garage.js?v=20261229090920';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261229090920';
-import { selOf } from './save.js?v=20261229090920';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261229090920';
-import { laneX, ROADX } from './world.js?v=20261229090920';
-import { passOf } from './pass.js?v=20261229090920';
-import { TITLES } from './pass-config.js?v=20261229090920';
-import { checkSpecials } from './career.js?v=20261229090920';
-import { burst, reduced } from './passfx.js?v=20261229090920';
-import { earn } from './coins.js?v=20261229090920';
-import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261229090920';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261230164058';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261230164058';
+import { loadModel } from './glbcar.js?v=20261230164058';
+import { CARS } from './garage.js?v=20261230164058';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261230164058';
+import { selOf } from './save.js?v=20261230164058';
+import { Schnellfahrer, X as spurX } from './schnellfahrer.js?v=20261230164058';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261230164058';
+import { laneX, ROADX } from './world.js?v=20261230164058';
+import { passOf } from './pass.js?v=20261230164058';
+import { TITLES } from './pass-config.js?v=20261230164058';
+import { checkSpecials } from './career.js?v=20261230164058';
+import { burst, reduced } from './passfx.js?v=20261230164058';
+import { earn } from './coins.js?v=20261230164058';
+import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261230164058';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) Object.defineProperty(TITLES, `rv_${r.id}`, { get: () => r.title, enumerable: true, configurable: true });
@@ -152,7 +153,7 @@ export function createRivals(G) {
     if (G.score.mult < 2) run.lastMult = G.score.mult;
     // „Rivale entdeckt“: Bedingungen erfüllt → in dieser Fahrt fährt er an dir vorbei
     const n = nextRival(save);
-    if (!run.disc && n && !S().found.includes(n.id) && condMet(save, n) && run.t > 7 && !G.police.active && G.kv.phase === 'off' && !G.evDir.features.zones.some((z) => !z.passed)) startDiscovery(n);      // nicht bei Baustellen: er kennt die Sperrung nicht
+    if (!run.disc && !run.discWar && !st.gebremst && !G.schnell?.e && n && !S().found.includes(n.id) && condMet(save, n) && run.t > 7 && !G.police.active && G.kv.phase === 'off' && !G.evDir.features.zones.some((z) => !z.passed)) startDiscovery(n);      // nicht bei Baustellen: er kennt die Sperrung nicht
     if (run.disc) discoveryTick(dt);
   }
   /** Rundenende normal (Klassik/Geisterfahrer): Zeilen für die Ergebnis-Karte */
@@ -176,50 +177,77 @@ export function createRivals(G) {
   }
 
   // ---------------------------------------------------------------- „Rivale entdeckt“
+  // Begegnung: Er plant seinen Weg wie der Schnellfahrer 4,6 s voraus. So hängt er auch bei hohem Tempo nicht hinter Autos fest,
+  // und nach dem Bremsen zieht er mit dir mit, statt zurückzufallen.
+  const dichSelbst = { x: 0, z: 0, len: 4.6, wid: 1.9, speed: 0, lane: 1 };
+  const planer = new Schnellfahrer({ traffic: G.traffic, player: G.player, stehend: () => {
+    const P = G.player; Object.assign(dichSelbst, { x: P.x, len: P.len || 4.5, wid: P.wid || 1.9, speed: G.state.speed });
+    return [...(G.stehend ? G.stehend() : []), ...(G.police.active ? G.police.units : []), dichSelbst];
+  } });
+  const DISC = { plus: 60, weg: 75, accel: 14, mit: 34, brems: 32, frei: 4, knapp: 2.2, hinten: 200, geduld: 20 };      // km/h schneller als du, danach; m/s² normal, neben und hinter dir, bremsen; s freier Weg zum Start, mindestens unterwegs; m hinter dir bis er aufgibt; s bis er aufgibt
+  /** Weg für mehrere Tempi (km/h schneller als du, das liebste zuerst): das erste mit gutem Abstand, sonst das mit dem längsten freien Weg */
+  function discPlan(z, lane, v, len, wid, tempi) {
+    const ps = planer.ps = G.state.speed; let best = null; planer.phase = 'kommt';
+    for (const plus of tempi) {
+      if (plus <= 0 && best && best.free > DISC.knapp && best.luft >= 1.2) break;      // lieber eine kurze Lücke nutzen (er plant alle 0,1 s neu) als zurückfallen
+      const vz = Math.max(G.traffic.speed, ps + kmh(plus));
+      planer.e = { z, lane, speed: Math.min(v, vz), len, wid };       // langsamer geht fast sofort, schneller mit DISC.accel
+      planer.acc = vz > v + 0.1 ? DISC.accel : 0; planer.vz = vz;
+      const p = planer.plan(); p.vz = vz; p.gut = p.free > DISC.frei && p.luft >= 1.2;
+      if (p.gut) { best = p; break; }
+      if (!best || p.free > best.free + 0.3) best = p;
+    }
+    planer.e = null; return best;
+  }
   function startDiscovery(r) {
-    const P = G.player;
-    const opts = [P.lane - 1, P.lane + 1].filter((l) => l >= 0 && l <= 2);
-    const lane = opts.find((l) => !G.traffic.cars.some((e) => Math.abs(e.x - LANES[l]) < 2 && e.z > -90 && e.z < 40));
+    const P = G.player, v = G.state.speed + kmh(DISC.plus);
+    let lane = null, bf = DISC.frei;
+    for (const l of [P.lane - 1, P.lane + 1]) {
+      if (l < 0 || l > 2 || G.traffic.cars.some((e) => Math.abs(e.x - LANES[l]) < 2 && e.z > -20 && e.z < 50)) continue;
+      const p = discPlan(34, l, v, 4.7, 1.95, [DISC.plus]); if (p.gut && p.free > bf) { bf = p.free; lane = l; }
+    }
     if (lane == null) return;
     const car = rivalCar(G.scene, r.car, r.paint, r.boss);
-    const v = G.state.speed + kmh(75);
-    run.disc = { r, car, x: LANES[lane], lane, z: 34, v, vNow: v, t: 0, decT: 0, said: false };
+    run.disc = { r, car, x: LANES[lane], lane, z: 34, vNow: v, vz: v, t: 0, planT: 0, chg: null, free: bf, said: false };
+    run.discWar = true;
     G.traffic.blockers = blockerList;                      // Verkehr zieht nicht in ihn hinein
     car.group.position.set(run.disc.x, 0, 34);
     car.group.visible = true;
     G.sound.vorbei({ nah: 0.6, seite: 0, rel: 34, gain: 0.8 });
   }
   function discoveryTick(dt) {
-    const d = run.disc, len = d.car.len || 4.6, wid = d.car.wid || 1.9, P = G.player;
-    d.t += dt; d.decT -= dt;
-    // Wunschtempo: an dir vorbei. Verkehr vor ihm: in eine freie Nachbarspur ausweichen, sonst dahinter bleiben – nie hindurch
-    let target = Math.max(d.v, G.state.speed + kmh(60));
-    const cur = aheadIn(d.x, d.z, len, wid);
-    const look = Math.max(18, (d.vNow - (cur.e ? cur.e.speed : d.vNow)) * 1.3 + 12);
-    if (cur.e && cur.gap < look) {
-      if (d.decT <= 0) {
-        d.decT = 0.3;
-        let best = null, bs = -1;
-        for (const l of [d.lane - 1, d.lane + 1]) {
-          if (l < 0 || l > 2 || !trafficFree(LANES[l], d.z, Math.min(look, 34) + 6)) continue;
-          const sc = freeAhead(LANES[l], d.z) + Math.random() * 8;
-          if (sc > bs) { bs = sc; best = l; }
-        }
-        if (best != null) d.lane = best;
+    const d = run.disc, len = d.car.len || 4.6, wid = d.car.wid || 1.9, P = G.player, ps = G.state.speed, x0 = d.x;
+    d.t += dt;
+    const spaet = !d.said && d.z > 4 && d.t > DISC.geduld;               // kein Durchkommen: unauffällig zurückfallen
+    if (!d.chg && (d.planT -= dt) <= 0) {
+      d.planT = 0.1;
+      const p = discPlan(d.z, d.lane, d.vNow, len, wid, spaet ? [-40, -70] : d.z < -20 ? [DISC.weg, 110, 40, 5, -40] : [DISC.plus, 95, 30, 0, -40]); d.free = p.free; d.vz = p.vz;
+      let dir = p.dir;
+      if (!dir && p.free < 0.3 && d.lane < 3) {            // klebt schon hinter einem Auto: sobald daneben frei ist, raus
+        const v = aheadIn(d.x, d.z, len, wid);
+        if (v.e && v.gap < 12 && d.vNow - v.e.speed < 6) dir = [-1, 1].find((q) => LANES[d.lane + q] !== undefined && trafficFree(LANES[d.lane + q], d.z, 45)) || 0;
       }
-      if (laneOf(d.x) === d.lane && cur.gap < look * 0.6) target = Math.min(target, cur.e.speed + Math.max(0, cur.gap - 6) * 0.9);
+      if (dir) { d.chg = { x0: d.x, t: 0, T: p.T }; d.lane += dir; }
     }
-    d.vNow = d.vNow < target ? Math.min(target, d.vNow + 14 * dt) : Math.max(target, d.vNow - 12 * dt);
-    const dx = Math.max(-6.5 * dt, Math.min(6.5 * dt, LANES[d.lane] - d.x));
-    d.x += dx;
-    d.z -= (d.vNow - G.state.speed) * dt;
+    if (d.chg) {
+      const c = d.chg; c.t += dt; const k = Math.min(1, c.t / c.T);
+      d.x = c.x0 + (spurX(d.lane) - c.x0) * k * k * (3 - 2 * k);
+      if (k >= 1) { d.chg = null; d.planT = 0; }
+    } else d.x += Math.max(-6.5 * dt, Math.min(6.5 * dt, spurX(d.lane) - d.x));
+    let target = d.vz;
+    // kein Weg mehr: rechtzeitig hinter dem Vordermann abbremsen
+    const cur = aheadIn(d.x, d.z, len, wid), cl = cur.e ? d.vNow - cur.e.speed : 0;
+    if (cur.e && cl > 0 && d.free < Math.min(DISC.frei, cl / DISC.brems + 0.6) && cur.gap < cl * cl / (2 * DISC.brems) + cl * 0.4 + 4) target = Math.min(target, cur.e.speed);
+    // neben und hinter dir so kräftig wie du: Ziehst du nach dem Bremsen wieder an, fällt er nicht zurück
+    d.vNow = d.vNow < target ? Math.min(target, d.vNow + (d.vNow < ps + kmh(DISC.plus) * 0.8 ? DISC.mit : DISC.accel) * dt) : Math.max(target, d.vNow - DISC.brems * dt);
+    d.z -= (d.vNow - ps) * dt;
     const hit = unOverlap(d, len, wid);
-    if (hit) { if (hit.side) d.lane = Math.max(0, Math.min(2, laneOf(d.x))); else if (d.z > hit.e.z) d.vNow = Math.min(d.vNow, hit.e.speed); }
+    if (hit) { if (hit.side) { d.lane = Math.max(0, Math.min(2, laneOf(d.x))); d.chg = null; } else if (d.z > hit.e.z) d.vNow = Math.min(d.vNow, hit.e.speed); }
     // auch nicht durch dich: ziehst du in seine Spur, weicht er zur Seite aus
-    const pox = (wid + P.wid) / 2 - Math.abs(d.x - P.x), poz = (len + (P.len || 4.5)) / 2 - Math.abs(d.z);
-    if (pox > 0 && poz > 0) { d.x += (Math.sign(d.x - P.x) || 1) * (pox + 0.05); d.lane = Math.max(0, Math.min(2, laneOf(d.x))); }
+    const pox = (wid + P.wid) / 2 + 0.2 - Math.abs(d.x - P.x), poz = (len + (P.len || 4.5)) / 2 - Math.abs(d.z);
+    if (pox > 0 && poz > 0) { d.x += (Math.sign(d.x - P.x) || 1) * Math.min(pox, 14 * dt); d.lane = Math.max(0, Math.min(3, laneOf(d.x))); d.chg = null; }
     d.car.group.position.set(d.x, 0, d.z);
-    d.car.group.rotation.y = -dx / Math.max(dt, 1e-3) * 0.018;
+    d.car.group.rotation.y = -(d.x - x0) / Math.max(dt, 1e-3) * 0.018;
     if (!d.said && d.z < -6) {
       d.said = true;
       const s = S();
@@ -231,8 +259,8 @@ export function createRivals(G) {
       G.sound.play('record', { gain: 0.8 });
       G.vib([30, 40, 30]);
     }
-    // weit vorn im Dunst weg; nach 14 s nur, wenn er nicht mehr im Bild ist (sonst spätestens nach 30 s)
-    if (d.z < -280 || (d.t > 14 && (d.z > 30 || d.z < -170)) || d.t > 30) endDiscovery(false);
+    // weit vorn im Dunst weg. Kommt er nicht vorbei, verschwindet er hinter dir und kommt erst in der nächsten Fahrt wieder
+    if (d.z < -280 || d.z > DISC.hinten || (d.t > DISC.geduld && d.z > 30) || d.t > 40) { endDiscovery(); }
   }
   function endDiscovery() {
     const d = run && run.disc;
@@ -408,6 +436,11 @@ export function createRivals(G) {
           a.d = Math.min(a.d, st.distance - (cur.e.z + (cur.e.len + len) / 2 + 1.2));   // nie durch ein Auto hindurch
         }
       }
+      // du bremst vor ihm: ausweichen, sonst mitbremsen statt auffahren
+      if (st.gebremst && z > 0 && z < 90 && Math.abs(a.x - P.x) < 2.2) {
+        if (a.decT <= 0) { a.decT = 0.3; const l = [a.tlane - 1, a.tlane + 1].find((q) => q >= 0 && q <= 2 && q !== P.lane && laneFree(a, LANES[q], z, 30)); if (l !== undefined) a.tlane = l; }
+        target = Math.min(target, st.speed + Math.max(0, z - (len + (P.len || 4.5)) / 2 - 3) * 0.9);
+      }
       // Persönlichkeit
       if (r.diff.slalom) { a.slalomT -= dt; if (a.slalomT <= 0) { a.slalomT = rnd(1.4, 2.6); const l = a.tlane + (a.tlane === 0 ? 1 : a.tlane === 2 ? -1 : Math.random() < 0.5 ? -1 : 1); if (laneFree(a, LANES[l], z, 40)) a.tlane = l; } }
       if (r.diff.shoulder && a.tlane === 2 && laneFree(a, SH_X, z, 60) && Math.random() < dt * 0.6) a.tlane = 3;
@@ -442,7 +475,7 @@ export function createRivals(G) {
     // Tempo
     const acc = accelOf(a);
     if (a.v < target) a.v = Math.min(target, a.v + acc * dt);
-    else a.v = Math.max(target, a.v - 9 * dt);
+    else a.v = Math.max(target, a.v - (st.gebremst && z > 0 ? 32 : 9) * dt);
     a.d += a.v * dt;
     // seitlich
     const tx = a.tlane === 3 ? SH_X : LANES[a.tlane];

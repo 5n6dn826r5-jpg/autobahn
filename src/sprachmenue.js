@@ -1,7 +1,7 @@
 // Sprachauswahl: Eintrag in den Einstellungen, Auswahlseite mit Suche und Vorschau, Hinweis beim ersten Start.
 // Antippen zeigt nur eine Vorschau; umgestellt und gespeichert wird erst mit „Übernehmen“. Ein Wechsel ändert Texte, Formate und
 // Schreibrichtung, sonst nichts (keine Fahrt, kein Kauf, keine Belohnung).
-import { t, tIn, SPRACHEN, sprachInfo, sprache, wahl, erkannt, geraetesprachen, ladeSprache, waehle, wende, verwirf, beiWechsel, fehltPaket } from './i18n.js?v=20261229090920';
+import { t, tIn, SPRACHEN, sprachInfo, sprache, wahl, erkannt, geraetesprachen, ladeSprache, waehle, wende, verwirf, beiWechsel, fehltPaket } from './i18n.js?v=20261230164058';
 
 const svg = (p, n = 22) => `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const GLOBUS = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/>';

@@ -1198,6 +1198,24 @@ button, input, select, textarea { font-family: inherit; }
 #pausebtn.show { opacity: 1; pointer-events: auto; }
 #pausebtn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: square; }
 #pausebtn:active { background: var(--ho-red-press); }
+/* Kamera: Verfolger ⇄ Cockpit, unter der Pausentaste */
+#cambtn {
+  position: absolute; z-index: 4; top: calc(env(safe-area-inset-top) + 68px); right: calc(env(safe-area-inset-right) + 12px);
+  width: 46px; height: 46px; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer;
+  background: rgba(9, 10, 13, 0.62); color: var(--ho-white); clip-path: var(--ho-shape);
+  opacity: 0; pointer-events: none; transition: opacity var(--ho-fast);
+}
+#cambtn.show { opacity: 1; pointer-events: auto; }
+#cambtn svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.1; }
+#cambtn:active { background: var(--ho-red-press); }
+#stage.cockpit #cambtn { color: var(--ho-red); }
+/* im Cockpit zeigen die echten Instrumente Tempo, Gang und Nitro */
+#cambtn.laedt svg { animation: camlaedt 0.9s ease-in-out infinite alternate; }
+@keyframes camlaedt { to { opacity: 0.25; } }
+#stage.cockpit #fx2d { clip-path: inset(15% 0 45% 6%); }      /* Tempostreifen und Lichtblitz liegen draußen, nicht auf dem Armaturenbrett */
+#stage.cockpit #tacho { visibility: hidden; }
+@media (orientation: landscape) and (max-height: 500px) { #stage.cockpit #tacho { visibility: visible; } }      /* quer liegen die Uhren unter dem Bildrand */
+#stage.cockpit #banner { top: 27.5%; }
 #pause {
   position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; padding: 20px;
   background: rgba(5, 6, 8, 0.66); opacity: 0; pointer-events: none; transition: opacity 0.18s;
@@ -1205,7 +1223,7 @@ button, input, select, textarea { font-family: inherit; }
 #pause.show { opacity: 1; pointer-events: auto; }
 #pause:not(.show) * { pointer-events: none !important; }
 /* Ausgeblendetes ist auch für Tabtaste und Vorleseprogramme weg; das Ausblenden selbst bleibt sichtbar */
-:is(#title, #hint, #menubar, #hud, #dash, #pausebtn, #pause, #modal, #kv, #crash, #shoulder):not(.show) { visibility: hidden; transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; }
+:is(#title, #hint, #menubar, #hud, #dash, #pausebtn, #cambtn, #pause, #modal, #kv, #crash, #shoulder):not(.show) { visibility: hidden; transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; }
 #loader.hide { visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; }
 #pause .pcard {
   width: min(100%, 380px); max-height: 92vh; overflow-y: auto; padding: 20px 20px 16px; color: var(--ho-white);

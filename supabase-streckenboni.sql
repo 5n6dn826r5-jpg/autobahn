@@ -89,7 +89,7 @@ begin
   secs := extract(epoch from now() - r.started_at);
   if r.started_at < now() - interval '3 hours' then
     res := jsonb_build_object('ok', false, 'granted', false, 'err', 'old');
-  elsif coalesce(p_meters, 0) < f.offered_m or coalesce(p_meters, 0) < 250 or p_meters > secs * 140 + 300 then
+  elsif coalesce(p_meters, 0) < f.offered_m or coalesce(p_meters, 0) < 250 or p_meters > secs * 190 + 300 then
     res := jsonb_build_object('ok', false, 'granted', false, 'err', 'implausible');
   elsif autobahn_track_left(uid) <= 0 then
     res := jsonb_build_object('ok', true, 'granted', false, 'err', 'day', 'left', 0);

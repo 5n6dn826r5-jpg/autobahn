@@ -1,0 +1,2 @@
+2686|Przeciągnij w dół: hamuj
+2687|Wskazówka · Przeciągnij palec w dół i przytrzymaj, aby hamować. Puść, aby znów przyspieszyć.

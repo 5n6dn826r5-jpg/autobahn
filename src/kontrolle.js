@@ -1,10 +1,10 @@
 // HIGHWAY OVERDOSE – Event „Kontrollverlust“: das Heck bricht aus, die Welt läuft in Zeitlupe,
 // der Spieler fängt das Auto durch schnelles Tippen ab. Der Verkehr macht vorher unauffällig Platz
 // (traffic.js reactKv/kvClear), damit nur die Reaktion zählt. Alle Werte: config.js KONTROLLVERLUST.
-import { smokeRgb } from './drivefx.js?v=20261229090920';
-import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261229090920';
-import { gefahrLaeuft } from './events.js?v=20261229090920';
-import { t, dez, prozent, beiWechsel } from './i18n.js?v=20261229090920';
+import { smokeRgb } from './drivefx.js?v=20261230164058';
+import { KONTROLLVERLUST as KV, ROAD } from './config.js?v=20261230164058';
+import { gefahrLaeuft } from './events.js?v=20261230164058';
+import { t, dez, prozent, beiWechsel } from './i18n.js?v=20261230164058';
 
 const HALF = ROAD.lanes * ROAD.laneWidth / 2;
 const RING = 2 * Math.PI * 84;                 // Umfang des Fortschrittskreises (SVG r = 84)
@@ -92,7 +92,7 @@ export class Kontrollverlust {
   eligible(prep = false) {
     const { state, player, features } = this.d;
     if (state.mode !== 'run' || this.d.isBlocked(prep)) return false;
-    if (state.speed * 3.6 < KV.minKmh) return false;
+    if (state.speed * 3.6 < KV.minKmh && !state.gebremst) return false;      // Bremsen ist kein Ausweg
     if (gefahrLaeuft() || this.d.traffic.fast) return false;                 // nie zugleich mit einem Event oder dem Schnellfahrer
     if (Math.abs(player.x) > HALF - 0.7) return false;                       // nicht vom Standstreifen aus
     const rP = state.scroll;

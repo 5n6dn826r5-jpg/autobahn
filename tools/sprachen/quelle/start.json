@@ -1,6 +1,7 @@
 {
   "start.loading": { "de": "Spiel wird geladen", "wo": "Ladebildschirm, Name des Fortschrittsbalkens (Vorleseprogramm)" },
   "start.tip.lane": { "de": "Fahrtipp · Ziehe nach links oder rechts, um die Spur zu wechseln.", "wo": "Ladebildschirm, wechselnder Tipp", "max": 90 },
+  "start.tip.brake": { "de": "Fahrtipp · Finger nach unten ziehen und halten bremst. Loslassen gibt wieder Gas.", "wo": "Ladebildschirm, Tipp. Gas geben = wieder beschleunigen", "max": 105 },
   "start.tip.slipstream": { "de": "Fahrtipp · Bleib hinter einem Auto, bis die blaue Anzeige voll ist, dann ausscheren: Windschatten.", "wo": "Ladebildschirm, Tipp. Windschatten = Fahren dicht hinter einem Auto gibt danach Tempo", "max": 120 },
   "start.tip.roadworks": { "de": "Fahrtipp · Baustellen kündigen sich {distance} vorher an. Wechsle früh auf eine offene Spur.", "wo": "Ladebildschirm, Tipp. distance = z. B. „1.200 m“", "max": 110 },
   "start.tip.timeTrial": { "de": "Fahrtipp · Im Zeitrennen schenkt jedes der vier Tore 14 Sekunden.", "wo": "Ladebildschirm, Tipp. Tore = Zeittore über der Strecke, die man durchfährt", "max": 90 },

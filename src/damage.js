@@ -24,6 +24,7 @@ function breakMat(car, k, m, depth) {
   if (!mat) return;
   if (!car.origMat[k] && !BROKEN.has(m.material)) car.origMat[k] = m.material;
   m.material = mat;
+  if (car.npc) m.visible = true;                 // zerbrochener Blinker: Bauteil war ausgeblendet (npccars.js)
 }
 /** Bauteile und angebaute Bodykit-Teile (verformen sich mit, sonst schweben sie vor dem eingedrückten Blech) */
 function partsOf(car) {
@@ -91,7 +92,7 @@ export function repairCar(car) {
   if (!car.orig) return;
   for (const [k, m] of partsOf(car)) {
     if (car.orig[k] && m.geometry !== car.orig[k]) { m.geometry.dispose(); m.geometry = car.orig[k]; }
-    if (car.origMat && car.origMat[k]) m.material = car.origMat[k];
+    if (car.origMat && car.origMat[k]) { m.material = car.origMat[k]; if (car.npc && (k === 'blinkL' || k === 'blinkR')) m.visible = false; }
   }
   car.orig = null;
   car.origMat = null;

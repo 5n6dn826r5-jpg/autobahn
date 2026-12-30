@@ -3,7 +3,7 @@
 // Fahrtanzahlen (save.carRuns) werden nie in Kilometer umgerechnet. Leihwagen (Zeitrennen, Rivalen) zählen nicht.
 // Belohnungen hängen an der Stufe: Abzeichen, Profilrahmen, Lacke, Titel und Banner. Leistung und Trefferfläche bleiben gleich.
 // save.mastery[key] = zuletzt gemeldete Stufe (nur für die einmalige Meldung; die Stufe selbst ergibt sich aus den Metern).
-import { t } from './i18n.js?v=20261229090920';
+import { t } from './i18n.js?v=20261230164058';
 
 export const MASTERY_KM = [0, 10, 30, 60, 120, 200, 300, 450, 650, 1000];
 /** Titel eines Autos ab Stufe 5 bzw. 9 („Supra-Fahrer“, „Supra-Experte“) */
