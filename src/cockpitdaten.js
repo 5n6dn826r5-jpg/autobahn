@@ -1,6 +1,6 @@
 // Cockpits der Autos. Neues Auto mit Ego-Perspektive = Modell aus dem Generator (models/cockpit/<name>.glb) + ein Eintrag hier.
 // Alle Maße in Fahrzeugkoordinaten: x rechts, y oben, z nach hinten, Meter.
-import { WERKSTOFFE } from './cockpitmat.js?v=20261230034800';
+import { WERKSTOFFE } from './cockpitmat.js?v=20261230043120';
 
 export const COCKPIT_V = 2;          // bei neuen Modelldateien erhöhen
 

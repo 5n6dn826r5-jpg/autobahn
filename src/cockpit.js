@@ -7,10 +7,10 @@
 //   3. Frontscheibe (Spiegelung, Regen, Risse)
 // Die Welt behält ihre Nahgrenze von 0,3 m: ihre Tiefenwerte beginnen damit erst hinter denen des Innenraums.
 import * as THREE from 'three';
-import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261230034800';
-import { innenUniforms, innenMaterial, zifferblatt, tafelStellen, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261230034800';
-import { Antrieb } from './antrieb.js?v=20261230034800';
-import { motorprofil } from './motorprofile.js?v=20261230034800';
+import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261230043120';
+import { innenUniforms, innenMaterial, zifferblatt, tafelStellen, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261230043120';
+import { Antrieb } from './antrieb.js?v=20261230043120';
+import { motorprofil } from './motorprofile.js?v=20261230043120';
 
 const G = Math.PI / 180, klemme = (v, a, b) => Math.max(a, Math.min(b, v)), weich = (a, b, x) => { const t = klemme((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const VORNE = 0.02;              // Anteil des Tiefenbereichs für den Innenraum
@@ -132,13 +132,13 @@ export class Cockpit {
     this.muster ||= ladeMuster(`models/cockpit/detail.png?v=${COCKPIT_V}`).catch((e) => { this.muster = null; throw e; });
     this.anhModell ||= fetch(`models/cockpit/anhaenger.glb?v=${COCKPIT_V}`).then((r) => { if (!r.ok) throw new Error('Anhänger fehlen'); return r.arrayBuffer(); }).then(lies).catch((e) => { this.anhModell = null; throw e; });
     const [r, detail, anh, emblem] = await Promise.all([fetch(`models/cockpit/${D.modell}.glb?v=${COCKPIT_V}`), this.muster, this.anhModell, this.embleme.get(D.marke) || ladeEmblem(D.marke)]); if (!r.ok) throw new Error('Cockpit fehlt'); this.embleme.set(D.marke, emblem);
-    const K = lies(await r.arrayBuffer()); for (const n of ['A', 'B', 'C']) K[`Anhaenger_${n}`] = { ...anh[`Anhaenger_${n}`], ort: K.auf }; if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('700 58px "Barlow Condensed"'), document.fonts.load('600 30px "Barlow Condensed"')]).catch(() => {});
+    const K = lies(await r.arrayBuffer()); for (const [n, k] of Object.entries(anh)) if (/_[ABC]$/.test(n)) K[n] = { ...k, ort: K.auf }; if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('700 58px "Barlow Condensed"'), document.fonts.load('600 30px "Barlow Condensed"')]).catch(() => {});
     const u = innenUniforms(detail), gr = new THREE.Group(), glas = new THREE.Group(), M = { K, u, gr, glas };
     const netz = (n, mat) => { const k = K[n]; if (!k) return null; const g = new THREE.Group(), m = new THREE.Mesh(k.geo, mat); g.position.fromArray(k.ort); g.quaternion.fromArray(k.dreh); m.frustumCulled = false; g.add(m); g.name = n; (n === 'Scheibe' ? glas : gr).add(g); return m; };
     const innen = () => innenMaterial(u);
     M.innen = netz('Innen', innen()); M.rad = netz('Lenkrad', innen());
     M.anzeige = netz('Anzeige', anzeigeMaterial(null)); M.band = netz('Band', bandMaterial()); M.spiegel = netz('Spiegelglas', spiegelMaterial()); M.scheibe = netz('Scheibe', scheibenMaterial());
-    M.anh = {}; for (const n of ['A', 'B', 'C']) { const m = netz(`Anhaenger_${n}`, innen()); if (m) { M.anh[n] = m; m.visible = false; } }
+    M.anh = {}; for (const n of Object.keys(K)) if (/_[ABC]$/.test(n)) { const m = netz(n, innen()); if (m) { M.anh[n.slice(-1)] = m; m.visible = false; } }
     M.innen.renderOrder = 2; M.rad.renderOrder = 0;            // vorn zuerst: das Lenkrad verdeckt viel
     return M;
   }

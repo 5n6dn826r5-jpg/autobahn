@@ -1,7 +1,7 @@
 // Battle Pass – alle Zahlen an einer Stelle (Konzept: docs/BATTLE-PASS.md). Saisonstart/-ende kommen vom Server (Supabase,
 // Tabelle autobahn_season; neu starten: python3 tools/pass.py reset). Ohne Server gilt FALLBACK.
 // Texte stehen im Sprachkatalog (pass.…): die Textfelder der Tabellen sind Getter und stimmen auch nach einem Sprachwechsel.
-import { t, gibts } from './i18n.js?v=20261230034800';
+import { t, gibts } from './i18n.js?v=20261230043120';
 
 export const PASS = {
   name: 'MIDNIGHT RUN',                                          // Eigenname der Saison, in allen Sprachen gleich

@@ -1,12 +1,12 @@
 // Garage: große 3D-Vorschau auf einer Drehscheibe. Ziehen dreht das Auto.
-import { fullName } from './marken.js?v=20261230034800';
-import { lowerCar } from './tuning.js?v=20261230034800';
+import { fullName } from './marken.js?v=20261230043120';
+import { lowerCar } from './tuning.js?v=20261230043120';
 import * as THREE from 'three';
-import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel, disposeCar } from './cars.js?v=20261230034800';
-import { loadModel } from './glbcar.js?v=20261230034800';
-import { setUnderglow, tickUnderglow } from './underglow.js?v=20261230034800';
-import { applyCustom } from './custom.js?v=20261230034800';
-import { stickerEuler } from './optik.js?v=20261230034800';
+import { buildCar, setPlate, updatePopups, setNitro, usesModel, hasModel, disposeCar } from './cars.js?v=20261230043120';
+import { loadModel } from './glbcar.js?v=20261230043120';
+import { setUnderglow, tickUnderglow } from './underglow.js?v=20261230043120';
+import { applyCustom } from './custom.js?v=20261230043120';
+import { stickerEuler } from './optik.js?v=20261230043120';
 
 // shape = Modell in cars.js, paint = Lack ab Werk (Schlüssel aus custom.js)
 // Fahrleistungen: Werksangaben ohne Tuning, jeweils die stärkste Serienversion

@@ -1,7 +1,7 @@
 // Tageszeit und Wetter: wechseln während der Fahrt von selbst (Tag, Dämmerung, Nacht, ab und zu Regen).
 // Nachts Scheinwerfer mit Lichtkegel, hellere Rücklichter; bei Regen Tropfen und nasse, spiegelnde Fahrbahn.
 import * as THREE from 'three';
-import { npcNacht } from './npccars.js?v=20261230034800';
+import { npcNacht } from './npccars.js?v=20261230043120';
 
 const C = (h) => new THREE.Color(h);
 // Stimmungen: Himmel, Sonne/Mond, Umgebungslicht, Nebel
