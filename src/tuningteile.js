@@ -1,6 +1,6 @@
 // ERZEUGT von tuning/werkzeug/index_schreiben.py, nicht von Hand ändern.
 // Welche Tuningteile es je Automodell gibt: Kategorie -> Variante -> Standardfinish. Dateien: models/tuning/<id>.glb?v=TUNING_V
-export const TUNING_V = '960c8946';      // ändert sich mit jeder Teiledatei, dann lädt jedes Handy sie neu
+export const TUNING_V = 'd8134c39';      // ändert sich mit jeder Teiledatei, dann lädt jedes Handy sie neu
 export const TUNING = {
   aventador: { wing: { dezent: 'glanz', sport: 'carbon', race: 'carbon' }, diff: { sport: 'glanz', race: 'carbon' }, lip: { sport: 'glanz', perf: 'carbon' }, skirts: { sport: 'glanz', perf: 'carbon' }, hood: { perf: 'lack' }, wide: { breit: 'lack' } },
   c63w204: { wing: { dezent: 'glanz', sport: 'carbon', race: 'carbon' }, diff: { sport: 'glanz', race: 'carbon' }, lip: { sport: 'glanz', perf: 'carbon' }, skirts: { sport: 'glanz', perf: 'carbon' }, hood: { perf: 'lack' }, wide: { breit: 'lack' } },

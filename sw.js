@@ -41,7 +41,7 @@ const GRUND = [
   'assets/menus/pakete/overdose.webp', 'assets/menus/case.webp', 'assets/menus/tasks.webp', 'assets/menus/diamant.svg', 'assets/plates/fonts/fe-mtl.woff2',
   'assets/plates/fonts/fe-eng.woff2', 'assets/plates/fonts/din-500.woff2', 'assets/plates/fonts/din-700.woff2', 'assets/plates/emblems/rs-cross.svg',
   'assets/menus/welten/alpenpass.webp', 'assets/menus/welten/autobahn.webp', 'assets/menus/welten/duenenring.webp', 'assets/menus/welten/red_canyon.webp',
-  'assets/menus/welten/tokyo_bay.webp', 'models/cars/golf.glb?v=4', 'assets/cars/golf.webp', 'data/plates/index.json?', 'data/plates/DE.json?', 'data/kuerzel.json?',
+  'assets/menus/welten/tokyo_bay.webp', 'models/cars/golf.glb?v=5', 'assets/cars/golf.webp', 'data/plates/index.json?', 'data/plates/DE.json?', 'data/kuerzel.json?',
   'sounds/manifest.json?', 'sounds/blink_on.mp3?', 'sounds/blink_off.mp3?', 'sounds/squeal_1.mp3?', 'sounds/squeal_2.mp3?', 'sounds/horn_1.mp3?', 'sounds/horn_2.mp3?',
   'sounds/crash.mp3?', 'sounds/crash2.mp3?', 'sounds/glass_1.mp3?', 'sounds/glass_2.mp3?', 'sounds/combo.mp3?', 'sounds/exit.mp3?', 'sounds/coins.mp3?', 'sounds/record.mp3?',
   'sounds/win.mp3?', 'sounds/tap.mp3?', 'sounds/siren.wav?', 'sounds/rain.wav?', 'sounds/kv_skid.mp3?', 'sounds/kv_warn.mp3?', 'sounds/kv_ok.mp3?', 'sounds/kv_tap.mp3?',
