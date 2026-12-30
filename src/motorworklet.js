@@ -1,5 +1,5 @@
 // AudioWorklet: lässt den Motorkern (motorkern.js) im Tonfaden des Browsers laufen, unabhängig von der Bildrate.
-import { MotorKern, AUSGAENGE } from './motorkern.js?v=20261230014131';
+import { MotorKern, AUSGAENGE } from './motorkern.js?v=20261230015400';
 
 class MotorProzessor extends AudioWorkletProcessor {
   static get parameterDescriptors() {

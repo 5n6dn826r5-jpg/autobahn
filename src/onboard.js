@@ -1,20 +1,20 @@
 // HIGHWAY OVERDOSE – Fahrerprofil: Pflicht-Einrichtung (3 Schritte), Avatar-Auswahl mit Bildausschnitt, Fahrerkarte,
 // Willkommensanimation (einmalig, überspringbar).
-import { AVATARS, AUS_PROFIL, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261230014131';
-import { plateBody, bindPlateEditor } from './plateui.js?v=20261230014131';
-import { normalizePlate, countryOf, loadIndex, loadProfile, validate } from './platecore.js?v=20261230014131';
-import { drawPlate, randomPlate } from './plates.js?v=20261230014131';
-import { writeSave } from './save.js?v=20261230014131';
-import { reducedMotion } from './prefs.js?v=20261230014131';
-import { t, th, gross } from './i18n.js?v=20261230014131';
+import { AVATARS, AUS_PROFIL, avatarMarkup, validName, cleanName, loadPhoto, cropPhoto, ensureIdentity, plateCandidates, changePersonalPlate, monthYear } from './profile.js?v=20261230015400';
+import { plateBody, bindPlateEditor } from './plateui.js?v=20261230015400';
+import { normalizePlate, countryOf, loadIndex, loadProfile, validate } from './platecore.js?v=20261230015400';
+import { drawPlate, randomPlate } from './plates.js?v=20261230015400';
+import { writeSave } from './save.js?v=20261230015400';
+import { reducedMotion } from './prefs.js?v=20261230015400';
+import { t, th, gross } from './i18n.js?v=20261230015400';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const flagSrc = (iso) => new URL(`../assets/plates/flags/${String(iso || 'de').toLowerCase()}.svg`, import.meta.url).href;
 
 // ---------------------------------------------------------------- Fahrerkarte
 /** Karte als HTML; Kennzeichen wird danach mit fillCard gezeichnet */
-import { titleText } from './titles.js?v=20261230014131';
-import { current as currentCos, framed } from './cosmetics.js?v=20261230014131';
+import { titleText } from './titles.js?v=20261230015400';
+import { current as currentCos, framed } from './cosmetics.js?v=20261230015400';
 export function cardHTML(save, d = {}) {
   const p = save.profile, plate = normalizePlate(d.plate || save.plate);
   const c = countryOf(plate.iso);

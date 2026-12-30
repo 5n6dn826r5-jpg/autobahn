@@ -1,5 +1,5 @@
 // Kennzeichen-Rahmen aus dem Battle Pass: werden über das fertig gezeichnete Schild gelegt (3D-Auto und Vorschau im Profil).
-import { t } from './i18n.js?v=20261230014131';
+import { t } from './i18n.js?v=20261230015400';
 export const PLATE_FRAMES = {
   plate_retro: { get name() { return t('pass.extra.plate_retro'); } },
   plate_chrome: { get name() { return t('pass.extra.plate_chrome'); } },

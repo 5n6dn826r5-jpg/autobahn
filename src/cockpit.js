@@ -7,10 +7,10 @@
 //   3. Frontscheibe (Spiegelung, Regen, Risse)
 // Die Welt behält ihre Nahgrenze von 0,3 m: ihre Tiefenwerte beginnen damit erst hinter denen des Innenraums.
 import * as THREE from 'three';
-import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261230014131';
-import { innenUniforms, innenMaterial, zifferblatt, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261230014131';
-import { Antrieb } from './antrieb.js?v=20261230014131';
-import { motorprofil } from './motorprofile.js?v=20261230014131';
+import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261230015400';
+import { innenUniforms, innenMaterial, zifferblatt, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261230015400';
+import { Antrieb } from './antrieb.js?v=20261230015400';
+import { motorprofil } from './motorprofile.js?v=20261230015400';
 
 const G = Math.PI / 180, klemme = (v, a, b) => Math.max(a, Math.min(b, v)), weich = (a, b, x) => { const t = klemme((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const VORNE = 0.02;              // Anteil des Tiefenbereichs für den Innenraum
@@ -155,7 +155,7 @@ export class Cockpit {
   linse(c, breit, schub, nah, fern) {
     const seite = this.chase.aspect || c.aspect || 0.45; c.aspect = seite; c.near = nah; c.far = fern;
     c.fov = klemme(2 * Math.atan(Math.tan(breit * G / 2) / seite) / G, 48, 100); c.updateProjectionMatrix();
-    c.projectionMatrix.elements[9] = -(1 - 2 * HORIZONT) * schub; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+    c.projectionMatrix.elements[9] = this.versatz = -(1 - 2 * HORIZONT) * schub; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
   }
 
   /** nach chase.update()/updateCrash(): Kamera und Anzeigen stellen. real: echte Sekunden */
@@ -170,12 +170,16 @@ export class Cockpit {
     const soll = this.wunsch && this.bereit && this.warmOk === this.auto && this.auto === this.player.car && !this.gesperrt && (run || (crash && this.crashT < 0.62)) ? 1 : 0, vor = this.k;
     this.k = ruhig || (crash && !soll) ? soll : klemme(this.k + Math.sign(soll - this.k) * real / FLUG, 0, 1);
     if (this.klasse !== this.k > 0.5) this.stage.classList.toggle('cockpit', this.klasse = this.k > 0.5);
-    if (!this.k) { if (vor) { this.aussen(true); this.spur.length = 0; this.neben.clear(); } return; }
+    this.chase.cam.userData.cockpit = this.k > 0;
+    if (!this.k) { if (this.ab) this.ab.gilt = false; if (vor) { this.aussen(true); this.spur.length = 0; this.neben.clear(); } return; }
     this.t += real; this.bewege(real, frac, crash); this.anzeigen(real, frac, crash);
     // Übergang: im Bogen über das Heck in den Fahrersitz
     const c = this.chase.cam, e = weich(0, 1, this.k);
     if (e < 1) {
-      this.p.copy(c.position); this.q.copy(c.quaternion); const f0 = 2 * Math.atan(Math.tan(c.fov * G / 2) * c.aspect) / G, b = Math.sin(Math.PI * e);
+      // Pause (real = 0): die Verfolgerkamera steht still und wurde nicht neu gestellt, also vom gemerkten Ausgangspunkt rechnen, sonst wandert das Bild weiter
+      const A = this.ab || (this.ab = { p: new THREE.Vector3(), q: new THREE.Quaternion(), f: 0, gilt: false });
+      if (real > 0 || !A.gilt) { A.p.copy(c.position); A.q.copy(c.quaternion); A.f = 2 * Math.atan(Math.tan(c.fov * G / 2) * c.aspect) / G; A.gilt = true; }
+      this.p.copy(A.p); this.q.copy(A.q); const f0 = A.f, b = Math.sin(Math.PI * e);
       c.position.lerpVectors(this.p, this.weltAuge, e); c.position.y -= 0.55 * b; c.quaternion.slerpQuaternions(this.q, this.weltDreh, weich(0, 0.9, e)); this.linse(c, f0 + (this.breit - f0) * e, e, 0.3, 600);
     } else { c.position.copy(this.weltAuge); c.quaternion.copy(this.weltDreh); this.linse(c, this.breit, 1, 0.3, 600); }
     c.updateMatrixWorld();
@@ -289,6 +293,8 @@ export class Cockpit {
   /** statt renderer.render(scene, chase.cam) */
   zeichne() {
     const R = this.renderer, c = this.chase.cam;
+    // wechselt die Bildqualität zwischen update() und hier die Auflösung, ist der Horizontversatz weg und die Straße würde für ein Bild springen
+    if (this.k && c.projectionMatrix.elements[9] !== this.versatz) { c.projectionMatrix.elements[9] = this.versatz; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
     if (!this.k || !this.drin || !this.bereit) { R.render(this.scene, c); return; }
     const gl = R.getContext(), bg = this.scene.background, auto = R.autoClear;
     try {

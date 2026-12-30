@@ -1,19 +1,19 @@
 // Shop im Spiel: Reiter „Münzen“ (Diamanten tauschen), „Diamanten“ (Pakete), „Nitro“ (Kanister für Münzen), „Battle Pass“
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261230014131';
-import { passOf, rewardText } from './pass.js?v=20261230014131';
-import { REWARDS, PASS, verbinde } from './pass-config.js?v=20261230014131';
-import * as acc from './account.js?v=20261230014131';
-import { ADS, NITRO } from './config.js?v=20261230014131';
-import { freeToday, countAd } from './ads.js?v=20261230014131';
-import { writeSave } from './save.js?v=20261230014131';
-import { earn } from './coins.js?v=20261230014131';
-import { NITRO_PREIS } from './preise.js?v=20261230014131';
-import { zahle } from './kauf.js?v=20261230014131';
-import { vehicleInfo } from './marken.js?v=20261230014131';
-import { BANNERS, FRAMES } from './cosmetics.js?v=20261230014131';
-import { reduced } from './passfx.js?v=20261230014131';
-import { t, th, roh, zahl, beiWechsel } from './i18n.js?v=20261230014131';
+import * as S from './shop.js?v=20261230015400';
+import { passOf, rewardText } from './pass.js?v=20261230015400';
+import { REWARDS, PASS, verbinde } from './pass-config.js?v=20261230015400';
+import * as acc from './account.js?v=20261230015400';
+import { ADS, NITRO } from './config.js?v=20261230015400';
+import { freeToday, countAd } from './ads.js?v=20261230015400';
+import { writeSave } from './save.js?v=20261230015400';
+import { earn } from './coins.js?v=20261230015400';
+import { NITRO_PREIS } from './preise.js?v=20261230015400';
+import { zahle } from './kauf.js?v=20261230015400';
+import { vehicleInfo } from './marken.js?v=20261230015400';
+import { BANNERS, FRAMES } from './cosmetics.js?v=20261230015400';
+import { reduced } from './passfx.js?v=20261230015400';
+import { t, th, roh, zahl, beiWechsel } from './i18n.js?v=20261230015400';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {
