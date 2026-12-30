@@ -86,60 +86,107 @@ const Q2 = 'float q2(float x) { return x * x; } vec2 q2(vec2 x) { return x * x; 
 const ENDE = '\n#include <colorspace_fragment>\n';
 
 // ---------------------------------------------------------------- Instrumente
-const BR = 1024, HO = 640, W135 = 0.75 * Math.PI;
+const BR = 1024, HO = 896, W135 = 0.75 * Math.PI;      // 0–512 Tafel, 512–640 Ziffern, 640–896 vier kleine Uhren
+/** Anordnungen der Tafel. Maße in Tafelhöhen: x 0–2, y 0–1. Uhr: [x, y, Radius]; Zahl/Gang/Kilometer: [x, y, Ziffernhöhe]; blink: [y, Mitte, Abstand]; nitro: [x, y, halbe Breite, halbe Höhe]; balken (Drehzahl): [x0, x1, y, halbe Höhe] */
+export const TAFELN = {
+  zwei: { a: [0.5, 0.5, 0.5], b: [1.5, 0.5, 0.5], zahl: [0.5, 0.735, 0.215], gang: [1.5, 0.735, 0.25], km: [1.5, 0.335, 0.092], blink: [0.10, 1, 0.095], nitro: [1, 0.80, 0.012, 0.15], balken: [0, 0, -9, 0] },
+  mitte: { a: [0.255, 0.55, 0.245], b: [1, 0.5, 0.5], zahl: [1, 0.735, 0.20], gang: [1.745, 0.55, 0.30], km: [1, 0.335, 0.086], blink: [0.14, 1, 0.60], nitro: [1.745, 0.90, 0.10, 0.018], balken: [0, 0, -9, 0] },
+  tempo: { a: [1, 0.5, 0.5], b: [0.255, 0.55, 0.245], zahl: [1, 0.735, 0.20], gang: [1.745, 0.55, 0.30], km: [1, 0.335, 0.086], blink: [0.14, 1, 0.60], nitro: [1.745, 0.90, 0.10, 0.018], balken: [0, 0, -9, 0] },
+  schirm: { a: [0, 0, 0], b: [0, 0, 0], zahl: [1, 0.60, 0.44], gang: [1.66, 0.58, 0.34], km: [0.36, 0.86, 0.085], blink: [0.60, 1, 0.42], nitro: [0.17, 0.56, 0.018, 0.17], balken: [0.12, 1.88, 0.155, 0.060] },
+  breit: { a: [0, 0, 0], b: [0, 0, 0], zahl: [0.52, 0.40, 0.50], gang: [1.60, 0.40, 0.50], km: [1.16, 0.20, 0.085], blink: [0.44, 1.16, 0.13], nitro: [1.16, 0.62, 0.16, 0.018], balken: [0.12, 1.88, 0.885, 0.055] },
+  gang: { a: [0, 0, 0], b: [0, 0, 0], zahl: [0.39, 0.56, 0.32], gang: [1, 0.61, 0.60], km: [1.58, 0.46, 0.085], blink: [0.60, 1, 0.27], nitro: [1.58, 0.68, 0.20, 0.020], balken: [0.12, 1.88, 0.135, 0.050] },
+};
+/** Anordnung und Farben an den Shader geben */
+export function tafelStellen(u, { art = 'zwei', bogen = 1, nadel = '#ff6f3c', ziffern = '#ffffff', kmFarbe = '#ffc489' }, rot) {
+  const L = TAFELN[art]; for (const k of ['a', 'b', 'zahl', 'gang', 'km', 'blink']) u[`o_${k}`].value.fromArray(L[k]); u.o_nitro.value.fromArray(L.nitro); u.o_balken.value.fromArray(L.balken);
+  u.bogen.value = bogen; u.rot.value = rot; u.nadel.value.set(nadel); u.zfarbe.value.set(ziffern); u.kmf.value.set(kmFarbe);
+}
 /** Zifferblätter EINMAL zeichnen; Zeiger, Bogen, Ziffern, Blinker setzt danach nur noch der Shader */
-export function zifferblatt({ vmax, vschritt, drehMax, rot, farbe = '#ff7d1e', hell = '#ffe9d2' }) {
+export function zifferblatt({ vmax, vschritt, drehMax, rot, art = 'zwei', farbe = '#ff7d1e', hell = '#ffe9d2', blatt = ['#1f1e21', '#101013', '#060607'], grundton, rotFarbe = '#ff4a30' }) {
+  const L = TAFELN[art];
   const c = document.createElement('canvas'); c.width = BR; c.height = HO; const x = c.getContext('2d'), F = '"Barlow Condensed", sans-serif';
-  x.fillStyle = '#070708'; x.fillRect(0, 0, BR, HO);
-  const uhr = (mx, max, schritt, unter, einheit, ab) => {
-    const M = 256, R = 250, w = (v) => -Math.PI / 2 - W135 + 2 * W135 * v / max;
-    const g = x.createRadialGradient(mx, M * 0.9, 20, mx, M, R); g.addColorStop(0, '#1f1e21'); g.addColorStop(0.7, '#101013'); g.addColorStop(1, '#060607'); x.fillStyle = g; x.beginPath(); x.arc(mx, M, R, 0, 7); x.fill();
-    if (ab) { x.strokeStyle = '#ff2418'; x.lineWidth = 15; x.beginPath(); x.arc(mx, M, 234, w(ab), w(max)); x.stroke(); }
+  x.fillStyle = grundton || '#070708'; x.fillRect(0, 0, BR, 512); x.fillStyle = '#070708'; x.fillRect(0, 512, BR, HO - 512); x.fillStyle = '#000'; x.fillRect(0, 512, BR, 128);      /* Ziffern sind eine Maske: Grund muss ganz schwarz sein, sonst sieht man Kästchen */
+  const uhr = ([ox, oy, or], max, schritt, unter, einheit, ab) => {      // eng = kleine Uhr am Rand: wenige, große Zahlen, keine Einheit
+    if (!or) return; x.save(); x.translate(ox * 512, oy * 512); x.scale(or * 2, or * 2); x.translate(0, -256); const mx = 0, M = 256, R = 250, eng = or < 0.35, w = (v) => -Math.PI / 2 - W135 + 2 * W135 * v / max;
+    const g = x.createRadialGradient(mx, M * 0.9, 20, mx, M, R); g.addColorStop(0, blatt[0]); g.addColorStop(0.7, blatt[1]); g.addColorStop(1, blatt[2]); x.fillStyle = g; x.beginPath(); x.arc(mx, M, R, 0, 7); x.fill();
+    if (ab) { x.strokeStyle = rotFarbe; x.lineWidth = 15; x.beginPath(); x.arc(mx, M, 234, w(ab), w(max)); x.stroke(); }
     for (let v = 0, i = 0; v <= max + 1e-6; v += schritt / unter, i++) {
-      const h = i % unter === 0, a = w(v), r1 = 243, r0 = h ? 206 : 224; x.strokeStyle = ab && v >= ab ? '#ff5a40' : h ? hell : farbe; x.lineWidth = h ? 8 : 4;
+      const h = i % unter === 0, a = w(v), r1 = 243, r0 = h ? 206 : 224; x.strokeStyle = ab && v >= ab ? rotFarbe : h ? hell : farbe; x.lineWidth = h ? (eng ? 12 : 8) : 4; if (eng && !h) continue;
       x.beginPath(); x.moveTo(mx + Math.cos(a) * r0, M + Math.sin(a) * r0); x.lineTo(mx + Math.cos(a) * r1, M + Math.sin(a) * r1); x.stroke();
     }
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 58px ${F}`;
-    for (let v = 0; v <= max + 1e-6; v += schritt) { const a = w(v); x.fillStyle = ab && v >= ab ? '#ff5a3c' : hell; x.fillText(String(v), mx + Math.cos(a) * 166, M + Math.sin(a) * 166 + 3); }
-    x.font = `600 30px ${F}`; x.fillStyle = farbe; x.fillText(einheit, mx, 446);
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${eng ? 88 : 58}px ${F}`; const jede = !eng ? 1 : Math.max(2, Math.ceil(max / schritt / 3)), mitZahl = ox === L.zahl[0] && !eng;
+    for (let v = 0; v <= max + 1e-6; v += schritt * jede) { if (v > max * 0.955 && (mitZahl && v > 9 || eng)) break;      // die letzte Zahl klebte sonst an der Digitalzahl
+      const a = w(v), rz = eng ? 142 : 166; x.fillStyle = ab && v >= ab ? rotFarbe : hell; x.fillText(String(v), mx + Math.cos(a) * rz, M + Math.sin(a) * rz + 3); }
+    x.font = `600 30px ${F}`; x.fillStyle = farbe; if (!eng) x.fillText(mitZahl ? 'km/h' : einheit, mx, 446); x.restore();
   };
-  uhr(256, vmax, vschritt, 4, 'km/h', 0); uhr(768, drehMax, 1, 4, 'x1000', rot);
+  if (art !== 'zwei' && !grundton) { const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, blatt[1]); g.addColorStop(1, blatt[2]); x.fillStyle = g; x.fillRect(0, 0, BR, 512); }
+  uhr(L.a, vmax, vschritt, 4, 'km/h', 0); uhr(L.b, drehMax, 1, 4, 'x1000', rot);
+  if (art === 'mitte' || art === 'tempo') { const [gx, gy] = L.gang; if (grundton) { x.fillStyle = blatt[1]; x.beginPath(); x.arc(gx * 512, gy * 512, 122, 0, 7); x.fill(); } x.strokeStyle = farbe; x.lineWidth = 5; x.beginPath(); x.arc(gx * 512, gy * 512, 122, 0, 7); x.stroke(); }
+  if (L.balken[3]) {
+    const [x0, x1, y, h] = L.balken; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 40px ${F}`;
+    for (let v = 0; v <= drehMax; v++) { const p = (x0 + (x1 - x0) * v / drehMax) * 512; x.fillStyle = v >= rot ? rotFarbe : hell; x.fillText(String(v), klemmeX(p), y > 0.5 ? (y - h) * 512 - 26 : (y + h) * 512 + 28); }
+    x.font = `600 34px ${F}`; x.fillStyle = farbe; x.fillText('km/h', L.zahl[0] * 512, art === 'schirm' ? 446 : (L.zahl[1] + L.zahl[2] / 2) * 512 + 14); x.strokeStyle = farbe; x.globalAlpha = 0.55; x.lineWidth = 3;
+    if (art === 'breit') for (const lx of [462, 726]) { x.beginPath(); x.moveTo(lx, 60); x.lineTo(lx, 330); x.stroke(); }
+    if (art === 'gang') { x.lineWidth = 5; x.beginPath(); x.arc(512, 318, 168, 0.80 * Math.PI, 2.20 * Math.PI); x.stroke(); }
+    if (art === 'schirm') for (const s of [-1, 1]) { x.beginPath(); x.moveTo(512 + s * 170, 220); x.lineTo(512 + s * 205, 320); x.lineTo(512 + s * 170, 440); x.stroke(); } x.globalAlpha = 1;
+  }
+  // vier kleine Uhren: Ladedruck, Öltemperatur, Wassertemperatur, Stoppuhr
+  [['BAR', ['0', '1', '2'], 0.82], ['OIL °C', ['50', '100', '150'], 0.85], ['H2O °C', ['40', '80', '120'], 0.85], ['SEC', null, 0]].forEach(([name, z, ab], i) => {
+    const cx = i * 256 + 128, cy = 768, w = (t) => z ? -Math.PI / 2 - W135 + 2 * W135 * t : -Math.PI / 2 + 2 * Math.PI * t, n = z ? 10 : 12; const g = x.createRadialGradient(cx, cy, 8, cx, cy, 126); g.addColorStop(0, blatt[0]); g.addColorStop(1, blatt[2]); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 128, 0, 7); x.fill();
+    for (let k = 0; k <= n; k++) { const a = w(k / n), gross = z ? k % 5 === 0 : k % 3 === 0; x.strokeStyle = z && k / n >= ab ? rotFarbe : gross ? hell : farbe; x.lineWidth = gross ? 12 : 6; x.beginPath(); x.moveTo(cx + Math.cos(a) * (gross ? 94 : 104), cy + Math.sin(a) * (gross ? 94 : 104)); x.lineTo(cx + Math.cos(a) * 119, cy + Math.sin(a) * 119); x.stroke(); }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = hell; x.font = `700 48px ${F}`; (z || ['60', '15', '30', '45']).forEach((t, k) => { if (z && k === 1) return; /* oben steht meist der Zeiger */  const a = w(z ? k / 2 : k / 4); x.fillText(t, cx + Math.cos(a) * 66, cy + Math.sin(a) * 66 + 2); });
+    x.fillStyle = farbe; x.font = `700 36px ${F}`; if (z) x.fillText(name.replace(' °C', ''), cx, cy + 94);
+  });
   // Ziffernreihe für den Shader: 0–9, N, Strich
   x.font = `700 128px ${F}`; x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
   for (let i = 0; i < 12; i++) x.fillText('0123456789N-'[i], (i + 0.5) * BR / 12, 582);
   const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
 }
+const klemmeX = (p) => Math.max(26, Math.min(BR - 26, p));
 export function anzeigeMaterial(tex) {
   return new THREE.ShaderMaterial({
     name: 'cockpitAnzeige',
-    uniforms: { t: { value: tex }, a: { value: new THREE.Vector2() }, zahl: { value: V3(0, 0, 0) }, gang: { value: 1 }, blink: { value: new THREE.Vector2() }, nitro: { value: new THREE.Vector2() }, hell: { value: 1 }, km: { value: 0 }, farbe: { value: new THREE.Color('#ff7d1e') }, schalt: { value: 0 } },
+    uniforms: { t: { value: tex }, a: { value: new THREE.Vector2() }, zahl: { value: V3(0, 0, 0) }, gang: { value: 1 }, blink: { value: new THREE.Vector2() }, nitro: { value: new THREE.Vector2() }, hell: { value: 1 }, km: { value: 0 }, farbe: { value: new THREE.Color('#ff7d1e') }, schalt: { value: 0 },
+      o_a: { value: V3(0.5, 0.5, 0.5) }, o_b: { value: V3(1.5, 0.5, 0.5) }, o_zahl: { value: V3(0.5, 0.735, 0.215) }, o_gang: { value: V3(1.5, 0.735, 0.25) }, o_km: { value: V3(1.5, 0.335, 0.092) }, o_blink: { value: V3(0.10, 1, 0.095) }, o_nitro: { value: new THREE.Vector4(1, 0.8, 0.012, 0.15) }, o_balken: { value: new THREE.Vector4(0, 0, -9, 0) },
+      bogen: { value: 1 }, rot: { value: 0.9 }, nadel: { value: new THREE.Color('#ff6f3c') }, zfarbe: { value: new THREE.Color('#ffffff') }, kmf: { value: new THREE.Color('#ffc489') }, klein: { value: new THREE.Vector4() } },
     vertexShader: VS,
     fragmentShader: `${WEICH} ${Q2}
+      uniform vec3 o_a, o_b, o_zahl, o_gang, o_km, o_blink, nadel, zfarbe, kmf; uniform vec4 o_nitro, o_balken, klein; uniform float bogen, rot;
       uniform sampler2D t; uniform vec2 a, blink, nitro; uniform vec3 zahl, farbe; uniform float gang, hell, km, schalt; varying vec2 vUv;
       const float W = 2.35619;
       float kante(float d, float w) { return 1.0 - weich(-w, w, d); }
-      float ziffer(vec2 p, vec2 o, float h, float n) { vec2 q = (p - o) / vec2(h * 0.741, h) + 0.5; float in1 = step(0.0, n) * step(0.0, q.x) * step(q.x, 1.0) * step(0.0, q.y) * step(q.y, 1.0); q = clamp(q, 0.0, 1.0); return in1 * textureLod(t, vec2((max(n, 0.0) + q.x) / 12.0, 0.815 + q.y * 0.18), 0.0).g; }
-      vec3 uhr(vec2 q, float an, vec3 c, float w) {
+      float ziffer(vec2 p, vec2 o, float h, float n) { vec2 q = (p - o) / vec2(h * 0.741, h) + 0.5; float in1 = step(0.0, n) * step(0.0, q.x) * step(q.x, 1.0) * step(0.0, q.y) * step(q.y, 1.0); q = clamp(q, 0.0, 1.0); return in1 * textureLod(t, vec2((max(n, 0.0) + q.x) / 12.0, 0.58214 + q.y * 0.12857), 0.0).g; }
+      vec3 uhr(vec2 q, float an, vec3 c, float w, float mitBogen) {
         float r = length(q), p = atan(q.x, -q.y);                                   // 0 = oben, im Uhrzeigersinn
         float bogen = kante(abs(r - 0.905) - 0.052, w) * step(-W, p) * kante(p - an, 0.015);
-        c += farbe * bogen * (0.25 + 0.95 * weich(an - 1.6, an, p));
+        c += mitBogen * farbe * bogen * (0.25 + 0.95 * weich(an - 1.6, an, p));
         float s = sin(an), k = cos(an); vec2 z = vec2(q.x * k + q.y * s, q.x * s - q.y * k);   // z.y läuft entlang des Zeigers
         float br = mix(0.050, 0.016, clamp(z.y / 0.86, 0.0, 1.0)), d = max(abs(z.x) - br, max(-0.20 - z.y, z.y - 0.88));
-        c = mix(c, vec3(1.0, 0.16, 0.05), kante(d, w)); c += vec3(1.0, 0.22, 0.05) * 0.28 * exp(-max(d, 0.0) * 22.0);
+        c = mix(c, nadel, kante(d, w)); c += nadel * 0.28 * mitBogen * exp(-max(d, 0.0) * 22.0);
         return mix(c, vec3(0.035) + 0.05 * weich(0.17, 0.0, length(q + vec2(0.04, 0.05))), kante(r - 0.15, w));
       }
       float pfeil(vec2 p) { p.x = abs(p.x) < 9.0 ? p.x : 0.0; float kopf = max(abs(p.y) - (0.055 - max(p.x, 0.0) * 1.0), -p.x); float schaft = max(abs(p.y) - 0.024, max(p.x, -0.055 - p.x)); return min(kopf, schaft); }
       void main() {
-        vec2 p = vUv; vec3 c = texture2D(t, vec2(p.x, p.y * 0.8)).rgb; float w = max(fwidth(p.y) * 2.0, 0.004); vec2 g = vec2(p.x * 2.0, p.y);
-        c = p.x < 0.5 ? uhr(vec2((p.x - 0.25) * 4.0, (p.y - 0.5) * 2.0), a.x, c, w) : uhr(vec2((p.x - 0.75) * 4.0, (p.y - 0.5) * 2.0), a.y, c, w);
-        float z = 0.0; for (int i = 0; i < 3; i++) z += ziffer(g, vec2(0.5 + (float(i) - 1.0) * 0.104, 0.735), 0.215, i == 0 ? zahl.x : i == 1 ? zahl.y : zahl.z);
-        z += ziffer(g, vec2(1.5, 0.735), 0.25, gang); c = mix(c, mix(vec3(1.0), vec3(1.0, 0.12, 0.05), schalt), min(z, 1.0));
+        vec2 p = vUv;
+        if (p.y > 1.0001) {                                                          // kleine Uhren neben der Tafel
+          float nr = min(floor(p.x * 4.0), 3.0); vec2 q = vec2((p.x * 4.0 - nr) * 2.0 - 1.0, (p.y - 1.0) * 4.0 - 1.0); vec3 k = texture2D(t, vec2(p.x, (640.0 + (p.y - 1.0) * 512.0) / 896.0)).rgb;
+          gl_FragColor = vec4(uhr(q, nr < 0.5 ? klein.x : nr < 1.5 ? klein.y : nr < 2.5 ? klein.z : klein.w, k, max(fwidth(q.y), 0.01), 0.0) * hell, 1.0);${ENDE}
+          return;
+        }
+        vec3 c = texture2D(t, vec2(p.x, p.y * 0.571428)).rgb; float w = max(fwidth(p.y) * 2.0, 0.004); vec2 g = vec2(p.x * 2.0, p.y);
+        vec2 qa = (g - o_a.xy) / max(o_a.z, 0.001), qb = (g - o_b.xy) / max(o_b.z, 0.001); if (o_b.z > 0.0 && dot(qb, qb) < 1.04) c = uhr(qb, a.y, c, w * 0.5 / o_b.z, bogen); else if (o_a.z > 0.0 && dot(qa, qa) < 1.04) c = uhr(qa, a.x, c, w * 0.5 / o_a.z, bogen);
+        if (o_balken.w > 0.0) {                                                      // Drehzahl als Balken aus Segmenten
+          float f = (g.x - o_balken.x) / (o_balken.y - o_balken.x), an = (a.y + W) / (2.0 * W), se = fract(f * 44.0), drin = step(0.0, f) * step(f, 1.0) * kante(abs(g.y - o_balken.z) - o_balken.w * (0.55 + 0.45 * f), w) * step(0.22, se);
+          c = mix(c, (f > rot ? vec3(1.0, 0.07, 0.03) : mix(farbe, vec3(1.0), 0.25 * f)) * (f < an ? 1.0 : 0.10), drin);
+        }
+        float z = 0.0; for (int i = 0; i < 3; i++) z += ziffer(g, vec2(o_zahl.x + (float(i) - 1.0) * 0.484 * o_zahl.z, o_zahl.y), o_zahl.z, i == 0 ? zahl.x : i == 1 ? zahl.y : zahl.z);
+        z += ziffer(g, o_gang.xy, o_gang.z, gang); c = mix(c, mix(zfarbe, vec3(1.0, 0.12, 0.05), schalt), min(z, 1.0));
         // Kilometerstand des Autos (echte Laufleistung aus der Karriere)
-        float k = 0.0, rest = km; for (int i = 0; i < 6; i++) { float zi = mod(rest, 10.0); k += ziffer(g, vec2(1.5 + 0.110 - float(i) * 0.044, 0.335), 0.092, floor(zi)); rest = floor(rest / 10.0); } c += vec3(1.0, 0.55, 0.25) * 0.6 * k;
+        float k = 0.0, rest = km; for (int i = 0; i < 6; i++) { float zi = mod(rest, 10.0); k += ziffer(g, vec2(o_km.x + (2.5 - float(i)) * 0.478 * o_km.z, o_km.y), o_km.z, floor(zi)); rest = floor(rest / 10.0); } c = mix(c, kmf, mix(0.95, 0.6, step(0.3, max(kmf.r, kmf.g))) * k);
         // Blinker und Nitro zwischen den Uhren
-        c = mix(c, vec3(0.10, 1.0, 0.30), blink.x * kante(pfeil(vec2(-(g.x - 0.905), g.y - 0.10)), 0.006)); c = mix(c, vec3(0.10, 1.0, 0.30), blink.y * kante(pfeil(vec2(g.x - 1.095, g.y - 0.10)), 0.006));
-        float nb = max(abs(g.x - 1.0) - 0.012, abs(g.y - 0.80) - 0.15), fuell = step(0.95 - 0.30 * nitro.x, g.y); c = mix(c, mix(vec3(0.10), mix(vec3(0.20, 0.65, 1.0), vec3(1.0, 0.95, 0.9), nitro.y), fuell), kante(nb, 0.004));
+        c = mix(c, vec3(0.10, 1.0, 0.30), blink.x * kante(pfeil(vec2(-(g.x - o_blink.y + o_blink.z), g.y - o_blink.x)), 0.006)); c = mix(c, vec3(0.10, 1.0, 0.30), blink.y * kante(pfeil(vec2(g.x - o_blink.y - o_blink.z, g.y - o_blink.x)), 0.006));
+        vec2 nd = g - o_nitro.xy; float nb = max(abs(nd.x) - o_nitro.z, abs(nd.y) - o_nitro.w), fuell = o_nitro.w > o_nitro.z ? step(o_nitro.w * (1.0 - 2.0 * nitro.x), nd.y) : step(nd.x, o_nitro.z * (2.0 * nitro.x - 1.0)); c = mix(c, mix(vec3(0.10), mix(vec3(0.20, 0.65, 1.0), vec3(1.0, 0.95, 0.9), nitro.y), fuell), kante(nb, 0.004));
         gl_FragColor = vec4(c * hell, 1.0);${ENDE}
       }`,
   });

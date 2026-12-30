@@ -4,10 +4,10 @@
 //   stickers: [{ t, p:[x,y,z], n:[x,y,z], r, s }]
 // Jedes Auto bekommt eigene Materialien: Änderungen an einem Auto färben nie ein anderes um.
 import * as THREE from 'three';
-import { RIVALS } from './rivals-config.js?v=20261230015400';
-import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261230015400';
-import { TAGS } from './tags.js?v=20261230015400';
-import { t, gross, schrift, beiWechsel } from './i18n.js?v=20261230015400';
+import { RIVALS } from './rivals-config.js?v=20261230024402';
+import { DecalGeometry } from '../vendor/addons/DecalGeometry.js?v=20261230024402';
+import { TAGS } from './tags.js?v=20261230024402';
+import { t, gross, schrift, beiWechsel } from './i18n.js?v=20261230024402';
 
 // ------------------------------------------------------------------ Lack
 /** Tabellenzeile [Kennung, Text, …]: Die Texte werden erst beim Lesen übersetzt und stimmen so auch nach einem Sprachwechsel */

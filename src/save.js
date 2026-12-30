@@ -1,11 +1,11 @@
 // Spielstand im Browser-Speicher: Rekord, Credits (Feld coins), beste Runden, Einstellungen, Karriere.
 // Ein einziger JSON-Eintrag mit Versionsnummer; ein Schreibvorgang ist immer ganz oder gar nicht.
 
-import { randomPlate } from './plates.js?v=20261230015400';
-import { normalizePlate } from './platecore.js?v=20261230015400';
-import { defaultCustom, normalizeOptik } from './custom.js?v=20261230015400';
-import { cleanPrefs, cleanKlang, cleanSprache } from './prefs.js?v=20261230015400';
-import { t } from './i18n.js?v=20261230015400';
+import { randomPlate } from './plates.js?v=20261230024402';
+import { normalizePlate } from './platecore.js?v=20261230024402';
+import { defaultCustom, normalizeOptik } from './custom.js?v=20261230024402';
+import { cleanPrefs, cleanKlang, cleanSprache } from './prefs.js?v=20261230024402';
+import { t } from './i18n.js?v=20261230024402';
 
 const KEY = 'autobahn.save';
 export const SAVE_KEY = KEY;

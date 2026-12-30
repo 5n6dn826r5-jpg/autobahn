@@ -2,14 +2,14 @@
 // Preise und Mengen: shop/katalog.json (zentral) → Server-Katalog. Hier nur Anzeige und Ablauf.
 // Sicherheit: Der Server prüft jeden Kauf beim Zahlungsanbieter und bucht Ausgaben in einer Transaktion.
 // Münzen und Pass-XP kommen als Gutschriften mit fester ID; jede wird genau einmal in den Spielstand übernommen.
-import { SHOP_FALLBACK } from './shop-katalog.js?v=20261230015400';
-import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261230015400';
-import * as acc from './account.js?v=20261230015400';
-import { passOf, seasonInfo, levelOf } from './pass.js?v=20261230015400';
-import { PASS } from './pass-config.js?v=20261230015400';
-import { writeSave } from './save.js?v=20261230015400';
-import { earn } from './coins.js?v=20261230015400';
-import { geld } from './i18n.js?v=20261230015400';
+import { SHOP_FALLBACK } from './shop-katalog.js?v=20261230024402';
+import { rpc, SB_URL, KEY, pushProfile } from './online.js?v=20261230024402';
+import * as acc from './account.js?v=20261230024402';
+import { passOf, seasonInfo, levelOf } from './pass.js?v=20261230024402';
+import { PASS } from './pass-config.js?v=20261230024402';
+import { writeSave } from './save.js?v=20261230024402';
+import { earn } from './coins.js?v=20261230024402';
+import { geld } from './i18n.js?v=20261230024402';
 
 const ua = navigator.userAgent;
 /** In einer Store-App (Capacitor-Hülle)? Dann nie auf die Website oder Webpreise verweisen. */
