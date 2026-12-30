@@ -1,6 +1,6 @@
 // HIGHWAY OVERDOSE – Rivalen: alle Zahlen an einer Stelle (zum Anpassen). Namen, Titel, Hinweise, Aufgaben und Sprüche stehen im Sprachkatalog (rivals.<id>.…, rivals.task.…).
 // Platz 10 (leicht) bis Platz 1 (Endgegner). Interne IDs bleiben fest (Spielstand).
-import { t } from './i18n.js?v=20261229215352';
+import { t } from './i18n.js?v=20261230044944';
 
 /** Sprüche eines Rivalen, erst beim Anzeigen geholt. stumm: Lagen, in denen er nur „…“ sagt */
 const LAGEN = ['discover', 'start', 'overtake', 'close', 'behind', 'ahead', 'win', 'lose'];

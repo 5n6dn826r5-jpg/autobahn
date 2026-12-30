@@ -1,10 +1,10 @@
 // Autos aus Seitenprofilen: Karosserie mit runden Kanten und Radläufen, Glaskabine,
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
-import { drawPlateFrame } from './plateframe.js?v=20261229215352';
+import { drawPlateFrame } from './plateframe.js?v=20261230044944';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261229215352';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261229215352';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261230044944';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261230044944';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -28,10 +28,11 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261229215352';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261229215352';
-import { randomPlate } from './plates.js?v=20261229215352';
-import { drawPlateSide, whenReady, istBereit, normalizePlate, profileSync } from './platecore.js?v=20261229215352';
+import { buildBody } from './carbody.js?v=20261230044944';
+import { npcTail } from './npccars.js?v=20261230044944';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261230044944';
+import { randomPlate } from './plates.js?v=20261230044944';
+import { drawPlateSide, whenReady, istBereit, normalizePlate, profileSync } from './platecore.js?v=20261230044944';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
@@ -730,18 +731,21 @@ export function recolor(car, hex) {
 
 /** Bremslicht eines Fremdautos an/aus (nur dieses Auto) */
 export function setBrake(car, on) {
-  if (car.meshes.tail) car.meshes.tail.material = on ? MATS.tailBrake() : MATS.tail();
+  if (car.npc) car.meshes.tail.material = npcTail(on);
+  else if (car.meshes.tail) car.meshes.tail.material = on ? MATS.tailBrake() : MATS.tail();
 }
 
 /** Warnblinker: beide Seiten zusammen (Pannenautos) */
 export function setHazard(car, on) {
   car.meshes.blinkL.material = on ? MATS.blinkOn() : MATS.blinkOff();
   car.meshes.blinkR.material = on ? MATS.blinkOn() : MATS.blinkOff();
+  if (car.npc) car.meshes.blinkL.visible = car.meshes.blinkR.visible = !!on;      // NPC-Karosserie: das dunkle Blinkerglas steckt in "detail"
 }
 
 export function setBlinker(car, side, on) {
   car.meshes.blinkL.material = on && side === 'left' ? MATS.blinkOn() : MATS.blinkOff();
   car.meshes.blinkR.material = on && side === 'right' ? MATS.blinkOn() : MATS.blinkOff();
+  if (car.npc) { car.meshes.blinkL.visible = !!on && side === 'left'; car.meshes.blinkR.visible = !!on && side === 'right'; }
 }
 
 // Typische Farben auf deutschen Autobahnen (Silber, Schwarz, Weiß, Grau dominieren)

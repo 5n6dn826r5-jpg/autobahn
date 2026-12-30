@@ -4,12 +4,13 @@
 // Hindernisse starten nur, wenn traffic.passable einen Weg findet (naechstes/platz), sonst etwas später.
 // Kein echtes Licht in der Szene (würde alle Shader neu übersetzen): Leuchten sind selbstleuchtende Flächen.
 import * as THREE from 'three';
-import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261229215352';
-import { laneX } from './world.js?v=20261229215352';
-import { EVENTS, TRAFFIC } from './config.js?v=20261229215352';
-import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261229215352';
-import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261229215352';
-import { t, th, beiWechsel } from './i18n.js?v=20261229215352';
+import { spezial } from './npccars.js?v=20261230044944';
+import { buildCar, buildTruck, setHazard, setBrake, setBlinker, setPlate } from './cars.js?v=20261230044944';
+import { laneX } from './world.js?v=20261230044944';
+import { EVENTS, TRAFFIC } from './config.js?v=20261230044944';
+import { modelReady, hasModel, loadModel } from './glbcar.js?v=20261230044944';
+import { tunnelBauen, tunnelPlatz, TUNNEL_L } from './tunnel.js?v=20261230044944';
+import { t, th, beiWechsel } from './i18n.js?v=20261230044944';
 
 const kmh = (v) => v / 3.6;
 export function mulberry32(seed) {
@@ -66,8 +67,16 @@ function entity(car, x, z, speed, special) {
 }
 function lightBar(car, mat, w = 1.1, y = 1.56) {
   const bar = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, 0.3), DARK); bar.position.set(0, y, -0.1); car.body.add(bar);
+  car.balken = bar;
   const lights = [-1, 1].map((s) => { const l = new THREE.Mesh(new THREE.BoxGeometry(w * 0.38, 0.14, 0.26), mat.off); l.position.set(s * w * 0.28, y + 0.06, -0.1); car.body.add(l); return l; });
   return lights;
+}
+
+/** Blender-Karosserie eines Sonderfahrzeugs: alte Hilfsteile weg, Warnlichter auf den modellierten Balken */
+function aufbau(car, { light: l }, alt, lights, halo) {
+  for (const o of [...alt, car.balken]) car.body.remove(o);
+  lights.forEach((m, i) => m.position.set((i ? 1 : -1) * l.x, l.y, l.z));
+  halo.position.set(0, l.y + 0.06, l.z);
 }
 
 // ---------------------------------------------------------------- Fahrzeuge (einmal gebaut, wiederverwendet)
@@ -76,16 +85,18 @@ function buildRtw() {
   const W = car.wid, L = car.len;
   const red = new THREE.MeshStandardMaterial({ color: 0xd0101a, roughness: 0.4 });
   const yel = new THREE.MeshStandardMaterial({ color: 0xf2c200, roughness: 0.5 });
+  const alt = [];                      // Anbauten des Code-Modells, entfallen mit der Blender-Karosserie
   for (const s of [-1, 1]) {
     const a = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, L * 0.85), red); a.position.set(s * (W / 2 + 0.006), 0.66, 0.05); car.body.add(a);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.08, L * 0.85), yel); b.position.set(s * (W / 2 + 0.006), 0.52, 0.05); car.body.add(b);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.08, L * 0.85), yel); b.position.set(s * (W / 2 + 0.006), 0.52, 0.05); car.body.add(b); alt.push(a, b);
   }
   // hoher Kofferaufbau hinten
   const box = new THREE.Mesh(new THREE.BoxGeometry(W * 1.02, 0.95, L * 0.55), new THREE.MeshStandardMaterial({ color: 0xf6f6f3, roughness: 0.5 }));
-  box.position.set(0, 1.62, L * 0.2); box.castShadow = true; car.body.add(box);
+  box.position.set(0, 1.62, L * 0.2); box.castShadow = true; car.body.add(box); alt.push(box);
   const lights = lightBar(car, BLUE, 1.2, 2.12);
   const halo = new THREE.Sprite(addGlow(0x4a7dff)); halo.scale.set(2.6, 1.4, 1); halo.position.set(0, 2.2, -0.1); car.body.add(halo);
   car.group.visible = false;
+  spezial(car, 'npc_rtw', (v) => aufbau(car, v, alt, lights, halo));
   return { car, lights, halo };
 }
 function buildEscort() {
@@ -95,6 +106,7 @@ function buildEscort() {
   sign.position.set(0, 1.95, car.len / 2 - 0.6); car.body.add(sign);
   const halo = new THREE.Sprite(addGlow(0xff9a20)); halo.scale.set(2.2, 1.2, 1); halo.position.set(0, 1.7, -0.1); car.body.add(halo);
   car.group.visible = false;
+  spezial(car, 'npc_begleit', (v) => { aufbau(car, v, [], lights, halo); sign.position.set(0, v.light.sign[0], v.light.sign[1]); });
   return { car, lights, halo };
 }
 function buildHeavy() {
@@ -104,14 +116,16 @@ function buildHeavy() {
   const load = new THREE.Mesh(new THREE.BoxGeometry(W, 2.2, t.len * 0.55), new THREE.MeshStandardMaterial({ color: 0xa9aaa6, roughness: 0.85 }));
   load.position.set(0, 2.45, t.len * 0.12); load.castShadow = true; t.body.add(load);
   const warn = new THREE.MeshStandardMaterial({ map: stripeTex(), roughness: 0.5 });
+  const tafeln = [];
   for (const s of [-1, 1]) {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), warn); p.position.set(s * (W / 2 - 0.35), 1.95, t.len * 0.12 + t.len * 0.275 + 0.02); t.body.add(p);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), warn); p.position.set(s * (W / 2 - 0.35), 1.95, t.len * 0.12 + t.len * 0.275 + 0.02); t.body.add(p); tafeln.push(p);
   }
   const lights = lightBar(t, ORANGE, 1.6, 3.25);
   lights.forEach((l) => { l.position.z = -t.len / 2 + 1.1; });
   const halo = new THREE.Sprite(addGlow(0xff9a20)); halo.scale.set(3, 1.6, 1); halo.position.set(0, 3.3, -t.len / 2 + 1.1); t.body.add(halo);
   t.wid = W;
   t.group.visible = false;
+  spezial(t, 'npc_schwer', (v) => aufbau(t, v, [load, ...tafeln], lights, halo));
   return { car: t, lights, halo };
 }
 

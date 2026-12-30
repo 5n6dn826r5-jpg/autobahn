@@ -1,7 +1,7 @@
 // Eigener Platz in der Punkteliste (Woche, Gesamt), auch wenn er hinter den geladenen Einträgen liegt.
-import { rpc, publicProfile } from './online.js?v=20261229215352';
-import { REGELN } from './save.js?v=20261229215352';
-import { weekKey } from './missions.js?v=20261229215352';
+import { rpc, publicProfile } from './online.js?v=20261230044944';
+import { REGELN } from './save.js?v=20261230044944';
+import { weekKey } from './missions.js?v=20261230044944';
 
 let platz2 = null;      // null = noch nicht gefragt, false = Server noch ohne autobahn_rank2 (supabase-regeln.sql)
 /**
