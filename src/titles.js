@@ -1,10 +1,10 @@
 // Profiltitel aus Battle Pass, Meisterschaft (Punkt 11) und Erfolgen (Punkt 23). Der Name wird nur aus dem Schlüssel
 // gelesen, damit auch Titel anderer Fahrer (öffentliches Profil) richtig erscheinen.
-import { t } from './i18n.js?v=20261230044944';
-import { TITLES, titelText } from './pass-config.js?v=20261230044944';
-import { ACHV_ROWS } from './erfolge-data.js?v=20261230044944';
-import { CARS } from './garage.js?v=20261230044944';
-import { masteryOf, autoTitel } from './mastery.js?v=20261230044944';
+import { t } from './i18n.js?v=20261230164407';
+import { TITLES, titelText } from './pass-config.js?v=20261230164407';
+import { ACHV_ROWS } from './erfolge-data.js?v=20261230164407';
+import { CARS } from './garage.js?v=20261230164407';
+import { masteryOf, autoTitel } from './mastery.js?v=20261230164407';
 
 const carName = (k) => (CARS.find((c) => c.key === k) || {}).name || null;
 /** Anzeigename eines Titels in der gewählten Sprache (leer, wenn unbekannt). Gespeichert wird immer der Schlüssel */

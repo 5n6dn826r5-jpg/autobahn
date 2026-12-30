@@ -9,7 +9,7 @@
 // Start: mit Netz immer die neueste Fassung vom Server. Antwortet er nicht (Zeitlimit) oder fehlt danach eine Datei der neuen
 // Fassung, startet der letzte vollständige Satz. Andere Seiten und Speicher derselben Adresse bleiben unberührt.
 // <liste> von tools/dateiliste.py erzeugt, nicht von Hand ändern
-const VERSION = '20261230044944';
+const VERSION = '20261230164407';
 const KERN = [
   './', 'src/sprachstart.js?', 'src/gate.js?', 'src/main.js?', 'manifest.webmanifest?', 'style.css?', 'crash.css?', 'assets/menus/paddock.css?', 'assets/menus/pakete.css?',
   'assets/menus/diamanten.css?', 'guthaben.css?', 'assets/menus/pass.css?', 'assets/menus/shop.css?', 'assets/menus/aufgaben.css?', 'assets/menus/welten.css?',
@@ -42,7 +42,7 @@ const GRUND = [
   'assets/menus/pakete/overdose.webp', 'assets/menus/case.webp', 'assets/menus/tasks.webp', 'assets/menus/diamant.svg', 'assets/plates/fonts/fe-mtl.woff2',
   'assets/plates/fonts/fe-eng.woff2', 'assets/plates/fonts/din-500.woff2', 'assets/plates/fonts/din-700.woff2', 'assets/plates/emblems/rs-cross.svg',
   'assets/menus/welten/alpenpass.webp', 'assets/menus/welten/autobahn.webp', 'assets/menus/welten/duenenring.webp', 'assets/menus/welten/red_canyon.webp',
-  'assets/menus/welten/tokyo_bay.webp', 'models/cars/golf.glb?v=4', 'models/npc/npc_begleit.glb?v=1', 'models/npc/npc_cab_a.glb?v=1', 'models/npc/npc_cab_b.glb?v=1',
+  'assets/menus/welten/tokyo_bay.webp', 'models/cars/golf.glb?v=5', 'models/npc/npc_begleit.glb?v=1', 'models/npc/npc_cab_a.glb?v=1', 'models/npc/npc_cab_b.glb?v=1',
   'models/npc/npc_golf_a.glb?v=1', 'models/npc/npc_golf_b.glb?v=1', 'models/npc/npc_kombi_a.glb?v=1', 'models/npc/npc_kombi_b.glb?v=1', 'models/npc/npc_polizei.glb?v=1',
   'models/npc/npc_rtw.glb?v=1', 'models/npc/npc_schwer.glb?v=1', 'models/npc/npc_sedan_a.glb?v=1', 'models/npc/npc_sedan_b.glb?v=1', 'models/npc/npc_small_a.glb?v=1',
   'models/npc/npc_small_b.glb?v=1', 'models/npc/npc_suv_a.glb?v=1', 'models/npc/npc_suv_b.glb?v=1', 'models/npc/npc_trailer_box.glb?v=1',

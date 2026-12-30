@@ -4,10 +4,10 @@
 // Alle montierten Teile werden je Oberfläche zu einem Netz zusammengefasst: höchstens vier Zeichenaufrufe je Auto.
 // Fahrphysik und Trefferfläche bleiben unverändert, „Serie“ stellt den Originalzustand exakt wieder her.
 import * as THREE from 'three';
-import { modelReady } from './glbcar.js?v=20261230044944';
-import { TUNING, TUNING_V } from './tuningteile.js?v=20261230044944';
-import { altSupport, altGeo } from './bodykit-alt.js?v=20261230044944';      // Rückfall für Teile, die es noch nicht als Datei gibt
-import { t } from './i18n.js?v=20261230044944';
+import { modelReady } from './glbcar.js?v=20261230164407';
+import { TUNING, TUNING_V } from './tuningteile.js?v=20261230164407';
+import { altSupport, altGeo } from './bodykit-alt.js?v=20261230164407';      // Rückfall für Teile, die es noch nicht als Datei gibt
+import { t } from './i18n.js?v=20261230164407';
 
 // Preise je Teil: preise.js (KIT_PREIS)
 export const KIT_PARTS = [
