@@ -8,7 +8,7 @@
 // Die Welt behält ihre Nahgrenze von 0,3 m: ihre Tiefenwerte beginnen damit erst hinter denen des Innenraums.
 import * as THREE from 'three';
 import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261229215352';
-import { innenUniforms, innenMaterial, zifferblatt, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261229215352';
+import { innenUniforms, innenMaterial, zifferblatt, tafelStellen, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261229215352';
 import { Antrieb } from './antrieb.js?v=20261229215352';
 import { motorprofil } from './motorprofile.js?v=20261229215352';
 
@@ -17,14 +17,15 @@ const VORNE = 0.02;              // Anteil des Tiefenbereichs für den Innenraum
 const FLUG = 0.55;               // Sekunden für den Wechsel zwischen den Kameras
 const HORIZONT = 0.37;           // Lage des Horizonts von oben (Anteil der Bildhöhe)
 const BREIT = 52, BREIT_MAX = 60;// waagerechtes Sichtfeld in Grad: Ruhe, Höchsttempo (mit Nitro)
-const NICHT_HAUBE = new Set(['unten', 'tire', 'rim', 'disc', 'caliper', 'glass', 'innen']);
+const NICHT_HAUBE = new Set(['tire', 'rim', 'disc', 'caliper', 'glass', 'innen']);
 
 const TYP = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, ANZ = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
-/** GLB des Generators lesen: { knoten: {name: {geo, ort, dreh}} } */
+/** GLB des Generators lesen: { name: {geo, ort, dreh}, auf: Aufhängepunkt der Anhänger }. Zahlen liegen gepackt vor (int16, Wert = roh · m + o) */
 function lies(buf) {
-  const dv = new DataView(buf), jl = dv.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl))), b0 = 20 + jl + 8, aus = {};
+  const dv = new DataView(buf), jl = dv.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl))), b0 = 20 + jl + 8, aus = {}; aus.auf = (j.scenes[0].extras || {}).auf;
   const attr = (i) => {
     const a = j.accessors[i], v = j.bufferViews[a.bufferView], T = TYP[a.componentType], n = ANZ[a.type], o = b0 + (v.byteOffset || 0) + (a.byteOffset || 0), s = v.byteStride || 0, B = T.BYTES_PER_ELEMENT;
+    const p = a.extras; if (p && p.m) { const r = new T(buf, o, a.count * n), z = new Float32Array(a.count * n); for (let q = 0; q < z.length; q++) z[q] = r[q] * p.m[q % n] + p.o[q % n]; return new THREE.BufferAttribute(z, n); }
     if (!s || s === n * B) return new THREE.BufferAttribute(new T(buf.slice(o, o + a.count * n * B)), n, !!a.normalized);
     const z = new T(a.count * n), src = new T(buf.slice(o, o + (a.count - 1) * s + n * B)), k = s / B; for (let q = 0; q < a.count; q++) for (let c = 0; c < n; c++) z[q * n + c] = src[q * k + c];
     return new THREE.BufferAttribute(z, n, !!a.normalized);
@@ -48,6 +49,41 @@ async function ladeMuster(url) {
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
   return t;
 }
+/** Lage 7 des Musterstapels ist das Emblem auf der Lenkradnabe: je Marke ein kleines Bild */
+async function ladeEmblem(marke) {
+  const r = await fetch(`models/cockpit/emblem/${marke}.png?v=${COCKPIT_V}`); if (!r.ok) throw new Error('Emblem fehlt');
+  const bild = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none' }), n = bild.width, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(bild, 0, 0); bild.close();
+  return x.getImageData(0, 0, n, n).data;
+}
+
+const DUNKEL = new THREE.MeshBasicMaterial({ name: 'cockpitDunkel', color: '#060607', fog: false, side: THREE.DoubleSide });
+/**
+ * Dunkle Fläche knapp unter der Haube: schließt Lufteinlässe ohne Boden und den Spalt zwischen Haube und Brett, sonst schaut dort die Straße durch.
+ * netze: [{ P, idx }] der sichtbaren Haubenteile, hinten: bis zu diesem z reicht sie unter das Brett.
+ */
+export function unterlage(netze, hinten, tief = 0.045) {
+  const NX = 44, NZ = 40, X0 = -1.1, BX = 2.2; let z0 = Infinity, z1 = -Infinity;
+  for (const { P, idx } of netze) for (const i of idx) { const z = P.getZ(i); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+  if (!(z1 > z0)) return null;
+  const H = new Float32Array(NX * NZ).fill(-1), dx = BX / (NX - 1), dz = (z1 - z0) / (NZ - 1);
+  for (const { P, idx } of netze) for (let i = 0; i < idx.length; i += 3) {
+    const [a, b, c] = [idx[i], idx[i + 1], idx[i + 2]], ax = (P.getX(a) - X0) / dx, bx = (P.getX(b) - X0) / dx, cx = (P.getX(c) - X0) / dx, az = (P.getZ(a) - z0) / dz, bz = (P.getZ(b) - z0) / dz, cz = (P.getZ(c) - z0) / dz, D = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+    if (Math.abs(D) < 1e-9) continue;
+    for (let m = Math.max(0, Math.ceil(Math.min(az, bz, cz))); m <= Math.min(NZ - 1, Math.max(az, bz, cz)); m++) for (let n = Math.max(0, Math.ceil(Math.min(ax, bx, cx))); n <= Math.min(NX - 1, Math.max(ax, bx, cx)); n++) {
+      const u = ((bz - cz) * (n - cx) + (cx - bx) * (m - cz)) / D, v = ((cz - az) * (n - cx) + (ax - cx) * (m - cz)) / D, w = 1 - u - v; if (u < -1e-6 || v < -1e-6 || w < -1e-6) continue;
+      const y = u * P.getY(a) + v * P.getY(b) + w * P.getY(c), k = m * NX + n; if (y > H[k]) H[k] = y;
+    }
+  }
+  const ort = [], ind = []; let vor = null;                      // je Zeile von der linken bis zur rechten Kante, Lücken dazwischen gerade überbrückt
+  const zeile = (y, z) => { const s = ort.length / 3; for (let n = 0; n < NX; n++) ort.push(X0 + n * dx, y[n] < 0 ? 0 : y[n] - tief, z); if (vor) for (let n = 0; n < NX - 1; n++) if (y[n] >= 0 && y[n + 1] >= 0 && vor.y[n] >= 0 && vor.y[n + 1] >= 0) { const p = vor.s + n, q = s + n; ind.push(p, q, p + 1, p + 1, q, q + 1); } vor = { y, s }; };
+  let letzte = null;
+  for (let m = 0; m < NZ; m++) {
+    const y = H.slice(m * NX, m * NX + NX); let l = -1; for (let n = 0; n < NX; n++) if (y[n] >= 0) { if (l >= 0) for (let k = l + 1; k < n; k++) y[k] = y[l] + (y[n] - y[l]) * (k - l) / (n - l); l = n; }
+    if (l >= 0) { zeile(y, z0 + m * dz); if (!letzte || m < NZ - 1) letzte = y; }
+  }
+  if (letzte && hinten > z1) zeile(letzte, hinten);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ort, 3)); g.setIndex(ind); return g;
+}
 
 export class Cockpit {
   /** alles nur lesend: { renderer, scene, stage, chase, player, traffic, police, world, weather, land, state, sound, score, save, fahrzeug: () => key } */
@@ -62,7 +98,7 @@ export class Cockpit {
     this.kopf = { x: 0, z: 0, roll: 0, nick: 0, gier: 0, fov: 0 }; this.lenk = 0; this.lenkV = 0; this.vAlt = 0; this.a = 0; this.t = 0; this.stoss = 0; this.riss = 0; this.crashT = 0;
     this.gefahr = [0, 0]; this.da = [0, 0]; this.dunkel = 0; this.pendel = { x: 0, vx: 0, z: 0, vz: 0 }; this.wischT = 9; this.spur = []; this.neben = new Set(); this.lauf = 0; this.anlass = 9;
     this.S = new THREE.Vector3(); this.q = new THREE.Quaternion(); this.e = new THREE.Euler(0, 0, 0, 'YXZ'); this.p = new THREE.Vector3(); this.m = new THREE.Matrix4(); this.weltAuge = new THREE.Vector3(); this.weltDreh = new THREE.Quaternion();
-    this.modelle = new Map();
+    this.modelle = new Map(); this.embleme = new Map();
   }
 
   /** Gibt es für das gewählte Auto ein Cockpit? (Knopf und Einstellung zeigen sich danach) */
@@ -76,55 +112,74 @@ export class Cockpit {
   async setzeAuto() {
     const form = this.formVon(), D = cockpitVon(form); if (this.auto === this.player.car && this.form === form) return;
     this.auto = this.player.car; this.form = form;
-    if (!D) { this.bereit = false; return; }
+    this.bereit = false; this.warm = this.warmOk = null; this.warmDa = false;      // sonst stiege man kurz in den Innenraum des vorigen Autos ein
+    if (!D) return;
     try {
       let M = this.modelle.get(D.modell);
-      if (!M) { M = this.lade(D); this.modelle.set(D.modell, M); }
+      if (!M) M = this.lade(D); this.modelle.delete(D.modell); this.modelle.set(D.modell, M);      // zuletzt benutzt steht hinten
       M = await M; if (this.form !== form) return;
-      this.zeige(M, D); this.haube(D); this.bereit = true; this.fehler = '';
-    } catch (e) { this.modelle.delete(D.modell); this.bereit = false; this.fehler = String(e && e.message || e); this.nochmal = 15; }          // nach 15 s im Startbildschirm neu versuchen
+      this.zeige(M, D); this.haube(D); this.bereit = true; this.fehler = ''; this.raeumeAuf();
+    } catch (e) { this.modelle.delete(D.modell); if (this.form !== form) return; this.bereit = false; this.fehler = String(e && e.message || e); this.nochmal = 15; }          // nach 15 s im Startbildschirm neu versuchen
+  }
+  /** nur das jetzige und das vorige Auto behalten: beim Blättern durch die Garage kämen sonst über 200 MB zusammen */
+  raeumeAuf() {
+    for (const [name, M] of [...this.modelle].slice(0, -2)) {
+      this.modelle.delete(name);
+      Promise.resolve(M).then((m) => { if (m === this.M) return; const t = m.anzeige.material.uniforms.t.value; if (t) t.dispose(); for (const g of [m.gr, m.glas]) g.traverse((o) => { if (!o.isMesh) return; o.material.dispose(); if (!Object.values(m.anh).includes(o)) o.geometry.dispose(); }); }).catch(() => {});
+    }
   }
   async lade(D) {
     this.muster ||= ladeMuster(`models/cockpit/detail.png?v=${COCKPIT_V}`).catch((e) => { this.muster = null; throw e; });
-    const [r, detail] = await Promise.all([fetch(`models/cockpit/${D.modell}.glb?v=${COCKPIT_V}`), this.muster]); if (!r.ok) throw new Error('Cockpit fehlt');
-    const K = lies(await r.arrayBuffer()); if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('700 58px "Barlow Condensed"'), document.fonts.load('600 30px "Barlow Condensed"')]).catch(() => {});
+    this.anhModell ||= fetch(`models/cockpit/anhaenger.glb?v=${COCKPIT_V}`).then((r) => { if (!r.ok) throw new Error('Anhänger fehlen'); return r.arrayBuffer(); }).then(lies).catch((e) => { this.anhModell = null; throw e; });
+    const [r, detail, anh, emblem] = await Promise.all([fetch(`models/cockpit/${D.modell}.glb?v=${COCKPIT_V}`), this.muster, this.anhModell, this.embleme.get(D.marke) || ladeEmblem(D.marke)]); if (!r.ok) throw new Error('Cockpit fehlt'); this.embleme.set(D.marke, emblem);
+    const K = lies(await r.arrayBuffer()); for (const [n, k] of Object.entries(anh)) if (/_[ABC]$/.test(n)) K[n] = { ...k, ort: K.auf }; if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('700 58px "Barlow Condensed"'), document.fonts.load('600 30px "Barlow Condensed"')]).catch(() => {});
     const u = innenUniforms(detail), gr = new THREE.Group(), glas = new THREE.Group(), M = { K, u, gr, glas };
     const netz = (n, mat) => { const k = K[n]; if (!k) return null; const g = new THREE.Group(), m = new THREE.Mesh(k.geo, mat); g.position.fromArray(k.ort); g.quaternion.fromArray(k.dreh); m.frustumCulled = false; g.add(m); g.name = n; (n === 'Scheibe' ? glas : gr).add(g); return m; };
     const innen = () => innenMaterial(u);
     M.innen = netz('Innen', innen()); M.rad = netz('Lenkrad', innen());
     M.anzeige = netz('Anzeige', anzeigeMaterial(null)); M.band = netz('Band', bandMaterial()); M.spiegel = netz('Spiegelglas', spiegelMaterial()); M.scheibe = netz('Scheibe', scheibenMaterial());
-    M.anh = {}; for (const n of ['A', 'B', 'C']) { const m = netz(`Anhaenger_${n}`, innen()); if (m) { M.anh[n] = m; m.visible = false; } }
+    M.anh = {}; for (const n of Object.keys(K)) if (/_[ABC]$/.test(n)) { const m = netz(n, innen()); if (m) { M.anh[n.slice(-1)] = m; m.visible = false; } }
     M.innen.renderOrder = 2; M.rad.renderOrder = 0;            // vorn zuerst: das Lenkrad verdeckt viel
     return M;
   }
   zeige(M, D) {
     this.M = M; this.D = D; this.kabine.clear(); this.kabineGlas.clear(); this.kabine.add(M.gr); this.kabineGlas.add(M.glas);
-    const u = M.u, c = this.state.car || {}; D.tabelle.forEach((w, i) => { u.uFarbe.value[i].set(w[0]); u.uArt.value[i].set(w[1], w[2], w[3], w[4]); u.uMuster.value[i] = w[5]; });
+    const u = M.u, c = this.state.car || {}, tx = u.uDetail.value, em = this.embleme.get(D.marke);
+    if (em && this.emblem !== D.marke) { this.emblem = D.marke; tx.image.data.set(em, 7 * em.length); tx.needsUpdate = true; }
+    D.tabelle.forEach((w, i) => { u.uFarbe.value[i].set(w[0]); u.uArt.value[i].set(w[1], w[2], w[3], w[4]); u.uMuster.value[i] = w[5]; });
     u.uScheibe.value.set(...D.scheibe); u.uBand.value.set(D.band[0], D.band[1], 0); u.uGlut.value.set(...D.glut);
     this.profil = motorprofil(c.key || this.form); this.antrieb = new Antrieb(this.profil);
-    const vm = Math.ceil(((c.vmax || 250) + 25) / 20) * 20, vs = vm > 380 ? 60 : vm > 260 ? 40 : 20, dl = this.profil.limit || 7000, dm = Math.ceil((dl + 400) / 1000);
+    const vm = Math.ceil(((c.vmax || 250) + 25) / 20) * 20, vs = vm > 380 ? 60 : vm > 200 ? 40 : 20, dl = this.profil.limit || 7000, dm = Math.ceil((dl + 400) / 1000);
     this.vMax = vm; this.dMax = dm; this.dLimit = dl;
-    const tex = zifferblatt({ vmax: vm, vschritt: vs, drehMax: dm, rot: Math.floor(dl / 250) * 0.25, ...D.uhr }), am = M.anzeige.material.uniforms; if (am.t.value) am.t.value.dispose(); am.t.value = tex; am.farbe.value.set(D.uhr.farbe);
+    const tex = zifferblatt({ vmax: vm, vschritt: vs, drehMax: dm, rot: Math.floor(dl / 250) * 0.25, ...D.uhr }), am = M.anzeige.material.uniforms; tafelStellen(am, D.uhr, Math.floor(dl / 250) * 0.25 / dm); if (am.t.value) am.t.value.dispose(); am.t.value = tex; am.farbe.value.set(D.uhr.farbe);
     this.anhaenger = null; for (const [n, m] of Object.entries(M.anh)) { m.visible = n === (this.save.settings.anhaenger || 'A'); if (m.visible) this.anhaenger = m; }
   }
   /** Motorhaube des echten Autos (Lack, Folie, Tuning): Dreiecke vor der Scheibe, die nach oben zeigen */
   haube(D) {
     if (this.vorn) { this.kabine.remove(this.vorn); this.vorn.traverse((m) => m.geometry && m.geometry.dispose()); }
-    const gr = this.vorn = new THREE.Group(); gr.position.y = -D.haube.tiefer; gr.renderOrder = 3;
-    for (const [k, m] of Object.entries(this.auto.meshes)) {
-      if (!m || !m.geometry || NICHT_HAUBE.has(k)) continue;
+    const gr = this.vorn = new THREE.Group(); gr.position.set(0, -D.haube.tiefer, D.haube.vor || 0); gr.renderOrder = 3; const netze = [];
+    const A = this.auto, kit = A.kitGroup, lack = A.meshes.paint; this.vornVon = this.haubenStand();
+    const teile = Object.entries(A.meshes).filter(([k, m]) => m && m.geometry && !NICHT_HAUBE.has(k)).map(([k, m]) => [k, m, m.position.y, 3]);
+    if (kit) for (const m of kit.children) teile.push(['kit', m, kit.position.y + m.position.y, 3]);                                  // Tuninghaube
+    if (lack) for (const m of A.stickerMeshes || []) teile.push(['aufkleber', m, lack.position.y + m.position.y, m.renderOrder]);     // Aufkleber hängen am Lack
+    for (const [k, m, hoch, folge] of teile) {
       const g = m.geometry, P = g.attributes.position, N = g.attributes.normal, I = g.index, n = (I || P).count, idx = [];
       for (let i = 0; i < n; i += 3) {
         const a = I ? I.getX(i) : i, b = I ? I.getX(i + 1) : i + 1, c = I ? I.getX(i + 2) : i + 2;
-        if ((P.getZ(a) + P.getZ(b) + P.getZ(c)) / 3 > D.haube.z || Math.max(P.getY(a), P.getY(b), P.getY(c)) > D.haube.y || Math.min(P.getY(a), P.getY(b), P.getY(c)) < 0.55 || (N && N.getY(a) + N.getY(b) + N.getY(c) < 0.45)) continue;
+        if ((P.getZ(a) + P.getZ(b) + P.getZ(c)) / 3 > D.haube.z || Math.max(P.getY(a), P.getY(b), P.getY(c)) > D.haube.y) continue;
+        // hoch liegende Teile ganz nehmen: Böden (Netz „unten“) und steile Wände der Lufteinlässe, sonst sieht man durch die Haube auf die Straße
+        const tief = Math.min(P.getY(a), P.getY(b), P.getY(c)); if (tief < 0.75 && (k === 'unten' || tief < 0.55 || (N && N.getY(a) + N.getY(b) + N.getY(c) < 0.45))) continue;
         idx.push(a, b, c);
       }
-      if (idx.length < 9) continue;
+      if (idx.length < (k === 'aufkleber' ? 3 : 9)) continue;
       const h = new THREE.BufferGeometry(); for (const [n2, a] of Object.entries(g.attributes)) h.setAttribute(n2, a); h.setIndex(idx); h.groups = [];
-      const me = new THREE.Mesh(h, Array.isArray(m.material) ? m.material[0] : m.material); me.position.copy(m.position); me.frustumCulled = false; me.renderOrder = 3; gr.add(me);
+      const me = new THREE.Mesh(h, k === 'unten' ? DUNKEL : Array.isArray(m.material) ? m.material[0] : m.material); me.position.set(m.position.x, hoch, m.position.z); if (k !== 'unten' && k !== 'aufkleber') netze.push({ P, idx }); me.frustumCulled = false; me.renderOrder = folge; gr.add(me);
     }
+    const u = unterlage(netze, -0.95 - (D.haube.vor || 0)); if (u) { const me = new THREE.Mesh(u, DUNKEL); me.name = 'unterlage'; me.position.y = -(A.lowerM || 0); me.frustumCulled = false; me.renderOrder = 3; gr.add(me); }      // tiefergelegt: Fläche geht mit
     this.kabine.add(gr);
   }
+  /** woran man merkt, dass die Haube neu gebaut werden muss, obwohl das Auto dasselbe ist (Bodykit nachgeladen, Tieferlegung, Aufkleber, Lack) */
+  haubenStand() { const a = this.auto, p = a.meshes.paint; return [a.kitGroup, a.lowerM || 0, a.stickerMeshes, p && p.geometry, p && p.material]; }
 
   /**
    * Programme und Texturen vorab, damit der erste Wechsel nicht hängt: erst im Hintergrund übersetzen lassen, dann im Startbildschirm
@@ -164,6 +219,7 @@ export class Cockpit {
     if (this.state.mode === 'idle') this.ruheT = (this.ruheT || 0) + real;
     if (this.fehler && this.state.mode === 'idle' && (this.nochmal -= real) < 0) { this.fehler = ''; this.auto = null; }
     if (this.auto !== this.player.car && this.wunsch) this.setzeAuto();
+    if (this.bereit && !this.k && this.auto === this.player.car && this.haubenStand().some((x, i) => x !== this.vornVon[i])) { this.haube(this.D); this.warm = null; }
     if (this.bereit && this.warm !== this.auto) this.vorwaermen(); else if (this.warmDa && this.state.mode === 'idle') this.probebild();
     const st = this.state, run = st.mode === 'run', crash = st.mode === 'crash', ruhig = this.chase.calm;
     if (crash) this.crashT += real; else if (run) this.crashT = 0;
@@ -268,6 +324,7 @@ export class Cockpit {
     this.anlass += dt; const zg = this.anlass < 0.95 && !this.chase.calm ? Math.sin(Math.PI * Math.min(1, this.anlass / 0.95)) : 0, W135 = 0.75 * Math.PI, w = (x, m) => -W135 + 2 * W135 * klemme(Math.max(x / m, zg), 0, 1);   // Zeigerprobe beim Start
     const a = M.anzeige.material.uniforms, z = Math.round(kmh), bl = P.blinkHold > 0 && (P.blinkT % 0.66) < 0.36 ? P.blinkDir : 0, rpm = A.rpm || 0;
     a.a.value.set(w(kmh, this.vMax), w(rpm / 1000, this.dMax)); a.zahl.value.set(z > 99 ? Math.floor(z / 100) : -1, z > 9 ? Math.floor(z / 10) % 10 : -1, z % 10); a.gang.value = (A.gang || 0) + 1; a.blink.value.set(bl < 0 ? 1 : 0, bl > 0 ? 1 : 0);
+    { const gas = klemme(0.30 + this.a * 0.05, 0.08, 0.85), s = (this.anlass % 60) / 60 * 2 * Math.PI; this.druck = (this.druck || 0) + ((st.nitroT > 0 ? 0.97 : gas) - (this.druck || 0)) * (1 - Math.exp(-5 * dt)); a.klein.value.set(w(this.druck, 1), w(0.52 + 0.03 * Math.sin(this.t * 0.13), 1), w(0.47 + 0.02 * Math.sin(this.t * 0.09 + 2), 1), s > Math.PI ? s - 2 * Math.PI : s); }      // Zusatzuhren: Ladedruck, Öl, Wasser, Stoppuhr
     a.schalt.value = rpm > this.dLimit * 0.95 ? 1 : 0; a.nitro.value.set(st.nitroT > 0 ? klemme(st.nitroT / st.nitroCfg.time, 0, 1) : this.save.nitro > 0 ? 1 : 0, st.nitroT > 0 ? 1 : 0);
     const key = st.car && st.car.key, cm = this.save.career && this.save.career.carMeters; a.km.value = Math.floor(((cm && cm[key]) || 0) / 1000 + st.distance / 1000) % 1000000;
     const nacht = Math.max(mood.night || 0, tun * 0.75); a.hell.value = 0.86 + 0.16 * nacht;
