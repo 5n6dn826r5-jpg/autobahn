@@ -7,10 +7,10 @@
 //   3. Frontscheibe (Spiegelung, Regen, Risse)
 // Die Welt behält ihre Nahgrenze von 0,3 m: ihre Tiefenwerte beginnen damit erst hinter denen des Innenraums.
 import * as THREE from 'three';
-import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261230024402';
-import { innenUniforms, innenMaterial, zifferblatt, tafelStellen, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261230024402';
-import { Antrieb } from './antrieb.js?v=20261230024402';
-import { motorprofil } from './motorprofile.js?v=20261230024402';
+import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261230034800';
+import { innenUniforms, innenMaterial, zifferblatt, tafelStellen, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261230034800';
+import { Antrieb } from './antrieb.js?v=20261230034800';
+import { motorprofil } from './motorprofile.js?v=20261230034800';
 
 const G = Math.PI / 180, klemme = (v, a, b) => Math.max(a, Math.min(b, v)), weich = (a, b, x) => { const t = klemme((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const VORNE = 0.02;              // Anteil des Tiefenbereichs für den Innenraum
@@ -112,13 +112,14 @@ export class Cockpit {
   async setzeAuto() {
     const form = this.formVon(), D = cockpitVon(form); if (this.auto === this.player.car && this.form === form) return;
     this.auto = this.player.car; this.form = form;
-    if (!D) { this.bereit = false; return; }
+    this.bereit = false; this.warm = this.warmOk = null; this.warmDa = false;      // sonst stiege man kurz in den Innenraum des vorigen Autos ein
+    if (!D) return;
     try {
       let M = this.modelle.get(D.modell);
       if (!M) M = this.lade(D); this.modelle.delete(D.modell); this.modelle.set(D.modell, M);      // zuletzt benutzt steht hinten
       M = await M; if (this.form !== form) return;
       this.zeige(M, D); this.haube(D); this.bereit = true; this.fehler = ''; this.raeumeAuf();
-    } catch (e) { this.modelle.delete(D.modell); this.bereit = false; this.fehler = String(e && e.message || e); this.nochmal = 15; }          // nach 15 s im Startbildschirm neu versuchen
+    } catch (e) { this.modelle.delete(D.modell); if (this.form !== form) return; this.bereit = false; this.fehler = String(e && e.message || e); this.nochmal = 15; }          // nach 15 s im Startbildschirm neu versuchen
   }
   /** nur das jetzige und das vorige Auto behalten: beim Blättern durch die Garage kämen sonst über 200 MB zusammen */
   raeumeAuf() {
@@ -157,8 +158,11 @@ export class Cockpit {
   haube(D) {
     if (this.vorn) { this.kabine.remove(this.vorn); this.vorn.traverse((m) => m.geometry && m.geometry.dispose()); }
     const gr = this.vorn = new THREE.Group(); gr.position.set(0, -D.haube.tiefer, D.haube.vor || 0); gr.renderOrder = 3; const netze = [];
-    for (const [k, m] of Object.entries(this.auto.meshes)) {
-      if (!m || !m.geometry || NICHT_HAUBE.has(k)) continue;
+    const A = this.auto, kit = A.kitGroup, lack = A.meshes.paint; this.vornVon = this.haubenStand();
+    const teile = Object.entries(A.meshes).filter(([k, m]) => m && m.geometry && !NICHT_HAUBE.has(k)).map(([k, m]) => [k, m, m.position.y, 3]);
+    if (kit) for (const m of kit.children) teile.push(['kit', m, kit.position.y + m.position.y, 3]);                                  // Tuninghaube
+    if (lack) for (const m of A.stickerMeshes || []) teile.push(['aufkleber', m, lack.position.y + m.position.y, m.renderOrder]);     // Aufkleber hängen am Lack
+    for (const [k, m, hoch, folge] of teile) {
       const g = m.geometry, P = g.attributes.position, N = g.attributes.normal, I = g.index, n = (I || P).count, idx = [];
       for (let i = 0; i < n; i += 3) {
         const a = I ? I.getX(i) : i, b = I ? I.getX(i + 1) : i + 1, c = I ? I.getX(i + 2) : i + 2;
@@ -167,13 +171,15 @@ export class Cockpit {
         const tief = Math.min(P.getY(a), P.getY(b), P.getY(c)); if (tief < 0.75 && (k === 'unten' || tief < 0.55 || (N && N.getY(a) + N.getY(b) + N.getY(c) < 0.45))) continue;
         idx.push(a, b, c);
       }
-      if (idx.length < 9) continue;
+      if (idx.length < (k === 'aufkleber' ? 3 : 9)) continue;
       const h = new THREE.BufferGeometry(); for (const [n2, a] of Object.entries(g.attributes)) h.setAttribute(n2, a); h.setIndex(idx); h.groups = [];
-      const me = new THREE.Mesh(h, k === 'unten' ? DUNKEL : Array.isArray(m.material) ? m.material[0] : m.material); me.position.copy(m.position); if (k !== 'unten') netze.push({ P, idx }); me.frustumCulled = false; me.renderOrder = 3; gr.add(me);
+      const me = new THREE.Mesh(h, k === 'unten' ? DUNKEL : Array.isArray(m.material) ? m.material[0] : m.material); me.position.set(m.position.x, hoch, m.position.z); if (k !== 'unten' && k !== 'aufkleber') netze.push({ P, idx }); me.frustumCulled = false; me.renderOrder = folge; gr.add(me);
     }
-    const u = unterlage(netze, -0.95 - (D.haube.vor || 0)); if (u) { const me = new THREE.Mesh(u, DUNKEL); me.frustumCulled = false; me.renderOrder = 3; gr.add(me); }
+    const u = unterlage(netze, -0.95 - (D.haube.vor || 0)); if (u) { const me = new THREE.Mesh(u, DUNKEL); me.name = 'unterlage'; me.position.y = -(A.lowerM || 0); me.frustumCulled = false; me.renderOrder = 3; gr.add(me); }      // tiefergelegt: Fläche geht mit
     this.kabine.add(gr);
   }
+  /** woran man merkt, dass die Haube neu gebaut werden muss, obwohl das Auto dasselbe ist (Bodykit nachgeladen, Tieferlegung, Aufkleber, Lack) */
+  haubenStand() { const a = this.auto, p = a.meshes.paint; return [a.kitGroup, a.lowerM || 0, a.stickerMeshes, p && p.geometry, p && p.material]; }
 
   /**
    * Programme und Texturen vorab, damit der erste Wechsel nicht hängt: erst im Hintergrund übersetzen lassen, dann im Startbildschirm
@@ -213,6 +219,7 @@ export class Cockpit {
     if (this.state.mode === 'idle') this.ruheT = (this.ruheT || 0) + real;
     if (this.fehler && this.state.mode === 'idle' && (this.nochmal -= real) < 0) { this.fehler = ''; this.auto = null; }
     if (this.auto !== this.player.car && this.wunsch) this.setzeAuto();
+    if (this.bereit && !this.k && this.auto === this.player.car && this.haubenStand().some((x, i) => x !== this.vornVon[i])) { this.haube(this.D); this.warm = null; }
     if (this.bereit && this.warm !== this.auto) this.vorwaermen(); else if (this.warmDa && this.state.mode === 'idle') this.probebild();
     const st = this.state, run = st.mode === 'run', crash = st.mode === 'crash', ruhig = this.chase.calm;
     if (crash) this.crashT += real; else if (run) this.crashT = 0;

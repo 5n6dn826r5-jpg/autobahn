@@ -3,10 +3,10 @@
 // Fahrbahn, dann führt eine lange schräge Bakenreihe mit Lauflicht aus der Spur. Zwei Spuren bleiben immer offen.
 // Gebaut wird in kleinen Schritten (Generator), alles Gemeinsame steckt einmalig in baustelleTeile().
 import * as THREE from 'three';
-import { ROADX, laneX } from './world.js?v=20261230024402';
-import * as S from './signs.js?v=20261230024402';
-import { dotTexture } from './worldart.js?v=20261230024402';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261230024402';
+import { ROADX, laneX } from './world.js?v=20261230034800';
+import * as S from './signs.js?v=20261230034800';
+import { dotTexture } from './worldart.js?v=20261230034800';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261230034800';
 
 const { HALF, RAIL_R, RAIL_L, LW, EDGE_R } = ROADX;
 export const TAPER = 140;                       // Länge der schrägen Bakenreihe (ghost.js rechnet vorsichtig mit 70)
