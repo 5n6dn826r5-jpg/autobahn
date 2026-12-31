@@ -7,10 +7,10 @@
 //   3. Frontscheibe (Spiegelung, Regen, Risse)
 // Die Welt behält ihre Nahgrenze von 0,3 m: ihre Tiefenwerte beginnen damit erst hinter denen des Innenraums.
 import * as THREE from 'three';
-import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261230164058';
-import { innenUniforms, innenMaterial, zifferblatt, tafelStellen, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261230164058';
-import { Antrieb } from './antrieb.js?v=20261230164058';
-import { motorprofil } from './motorprofile.js?v=20261230164058';
+import { cockpitVon, hatCockpit, COCKPIT_V } from './cockpitdaten.js?v=20261231011950';
+import { innenUniforms, innenMaterial, zifferblatt, tafelStellen, anzeigeMaterial, bandMaterial, spiegelMaterial, scheibenMaterial, SPIEGEL_AUTOS } from './cockpitmat.js?v=20261231011950';
+import { Antrieb } from './antrieb.js?v=20261231011950';
+import { motorprofil } from './motorprofile.js?v=20261231011950';
 
 const G = Math.PI / 180, klemme = (v, a, b) => Math.max(a, Math.min(b, v)), weich = (a, b, x) => { const t = klemme((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const VORNE = 0.02;              // Anteil des Tiefenbereichs für den Innenraum
