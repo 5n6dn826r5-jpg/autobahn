@@ -6,16 +6,16 @@ import * as THREE from 'three';
 
 const AN = { dyn: null, U: null };             // Verbindung zu decor.js (fahrende Lichter)
 
-function material(roadU) {
+function material(roadU, staerke) {
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
     polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
-    uniforms: { uNoise: roadU.uNoise, uOff: roadU.uOff, uWet: roadU.uWet, uNight: roadU.uNight, uFogF: roadU.uFogF },
+    uniforms: { uNoise: roadU.uNoise, uOff: roadU.uOff, uWet: roadU.uWet, uNight: roadU.uNight, uFogF: roadU.uFogF, uStark: { value: staerke } },
     vertexShader: /* glsl */`
       attribute vec4 aPos;                    // Leuchte x, y, z (Gruppe), Breite
       attribute vec4 aCol;                    // Farbe, 1 = leuchtet auch am Tag
       varying vec3 vC; varying vec2 vQ; varying vec3 vW; varying float vD;
-      uniform float uWet, uNight, uFogF;
+      uniform float uWet, uNight, uFogF, uStark;
       void main() {
         vec3 P = (modelMatrix * vec4(aPos.xyz, 1.0)).xyz;
         vec2 h = P.xz - cameraPosition.xz;
@@ -28,7 +28,7 @@ function material(roadU) {
         vec2 q = M + u * s + vec2(-u.y, u.x) * position.x * b;
         vW = vec3(q.x, 0.02, q.y); vQ = vec2(position.x, position.y);
         float an = uWet * mix(aCol.w * 0.35, 1.0, uNight) * (1.0 - smoothstep(uFogF * 0.62, uFogF * 0.98, D)) * step(P.z, cameraPosition.z);
-        vC = aCol.rgb * an * 0.72; vD = D * t;
+        vC = aCol.rgb * an * 0.72 * uStark; vD = D * t;
         gl_Position = an < 0.004 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(vW, 1.0);
       }`,
     fragmentShader: /* glsl */`
@@ -48,14 +48,14 @@ function material(roadU) {
   });
 }
 
-/** Satz Lichtstreifen; setzen(i, x, y, z, breite, r, g, b, tag) und fertig(n) */
-export function lichtstreifen(roadU, max) {
+/** Satz Lichtstreifen (staerke: Helligkeit aller Streifen); setzen(i, x, y, z, breite, r, g, b, tag) und fertig(n) */
+export function lichtstreifen(roadU, max, staerke = 1) {
   const g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(2, 2, 1, 2);
   g.setAttribute('position', q.attributes.position); g.setIndex(q.index);
   const P = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4), C = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4);
   P.setUsage(THREE.DynamicDrawUsage); C.setUsage(THREE.DynamicDrawUsage);
   g.setAttribute('aPos', P); g.setAttribute('aCol', C); g.instanceCount = 0;
-  const m = new THREE.Mesh(g, material(roadU));
+  const m = new THREE.Mesh(g, material(roadU, staerke));
   m.frustumCulled = false; m.renderOrder = 1; m.visible = false; m.name = 'lichtstreifen';
   let n = 0;
   return {
@@ -75,6 +75,8 @@ export function fahrlichter(scene, roadU) {
   return AN.dyn;
 }
 export function fahrlichterAn(v) { AN.an = v; }
+/** Helligkeit der Streifen fahrender Lichter je Strecke (1 = voll) */
+export function fahrlichterStaerke(v) { if (AN.dyn) AN.dyn.mesh.material.uniforms.uStark.value = v; }
 
 /** pro Bild aus decor.js: Verkehr vor dir rot, Gegenverkehr weiß */
 export function fahrlichterSetzen(verkehr, gegen, dir) {

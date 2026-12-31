@@ -1,8 +1,8 @@
 // HIGHWAY OVERDOSE – Battle Pass „Midnight Run“ (Vorlage HO-Battle-Pass): Belohnungen, Missionen, Boosts, Titel.
 // Nur Darstellung und Bedienung. Regeln, Zahlen und Buchungen bleiben in pass.js / pass-config.js; Käufe laufen über den vorhandenen Shop.
-import { t, th, zahl, dez, plus } from './i18n.js?v=20261230164407';
-import { titelText, extraText, verbinde } from './pass-config.js?v=20261230164407';
-import { find as kosmetik } from './cosmetics.js?v=20261230164407';
+import { t, th, zahl, dez, plus } from './i18n.js?v=20261231012229';
+import { titelText, extraText, verbinde } from './pass-config.js?v=20261231012229';
+import { find as kosmetik } from './cosmetics.js?v=20261231012229';
 
 const P_ICON = {
   x: 'M5 5l14 14M19 5 5 19', check: 'm5 12 4 4L19 6', arr: 'm9 5 7 7-7 7', back: 'm15 5-7 7 7 7', down: 'm5 9 7 7 7-7',

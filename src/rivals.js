@@ -6,21 +6,21 @@
 // Kein Gummiband: Er fährt immer nach seiner eigenen Kurve. Außer Sicht (kein Verkehr modelliert) würfelt er im
 // Schnitt so oft Fehler, wie er auch in Sicht hätte.
 import * as THREE from 'three';
-import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261230164407';
-import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261230164407';
-import { loadModel } from './glbcar.js?v=20261230164407';
-import { CARS } from './garage.js?v=20261230164407';
-import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261230164407';
-import { selOf } from './save.js?v=20261230164407';
-import { Schnellfahrer, X as spurX } from './schnellfahrer.js?v=20261230164407';
-import { paceKmh, kmh, SPEED } from './config.js?v=20261230164407';
-import { laneX, ROADX } from './world.js?v=20261230164407';
-import { passOf } from './pass.js?v=20261230164407';
-import { TITLES } from './pass-config.js?v=20261230164407';
-import { checkSpecials } from './career.js?v=20261230164407';
-import { burst, reduced } from './passfx.js?v=20261230164407';
-import { earn } from './coins.js?v=20261230164407';
-import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261230164407';
+import { RIVALS, RUF, RACE, rivalById, raceMeters, OD_CAR } from './rivals-config.js?v=20261231012229';
+import { buildCar, usesModel, hasModel, disposeCar } from './cars.js?v=20261231012229';
+import { loadModel } from './glbcar.js?v=20261231012229';
+import { CARS } from './garage.js?v=20261231012229';
+import { applyCustom, defaultCustom, normalizeOptik } from './custom.js?v=20261231012229';
+import { selOf } from './save.js?v=20261231012229';
+import { Schnellfahrer, X as spurX } from './schnellfahrer.js?v=20261231012229';
+import { paceKmh, kmh, SPEED } from './config.js?v=20261231012229';
+import { laneX, ROADX } from './world.js?v=20261231012229';
+import { passOf } from './pass.js?v=20261231012229';
+import { TITLES } from './pass-config.js?v=20261231012229';
+import { checkSpecials } from './career.js?v=20261231012229';
+import { burst, reduced } from './passfx.js?v=20261231012229';
+import { earn } from './coins.js?v=20261231012229';
+import { t, th, dez, schrift, beiWechsel } from './i18n.js?v=20261231012229';
 
 // Titel der Rivalen in die Titel-Liste (Anzeige im Profil wie die Pass-Titel)
 for (const r of RIVALS) Object.defineProperty(TITLES, `rv_${r.id}`, { get: () => r.title, enumerable: true, configurable: true });

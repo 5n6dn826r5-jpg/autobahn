@@ -2,11 +2,11 @@
 // oder Anzahl eindeutiger IDs); neue Zähler (Windschattenschübe, Baustellen, Tore, Zeitrennen, Geisterfahrer-Meter,
 // Welten) beginnen bei 0. Freigeschaltete Stufen bleiben dauerhaft (auch über Saisonwechsel). Keine Münzen oder Diamanten.
 // save.achv = { v, m: { Zähler }, worldM: { Welt: Meter }, got: { id: Zeit }, lastRun }
-import { ACHV_ROWS, ACHV_VERSION } from './erfolge-data.js?v=20261230164407';
-import { masteryOf } from './mastery.js?v=20261230164407';
-import { WORLD_IDS } from './worlds.js?v=20261230164407';
-import { bestAllerZeiten } from './save.js?v=20261230164407';
-import { t } from './i18n.js?v=20261230164407';
+import { ACHV_ROWS, ACHV_VERSION } from './erfolge-data.js?v=20261231012229';
+import { masteryOf } from './mastery.js?v=20261231012229';
+import { WORLD_IDS } from './worlds.js?v=20261231012229';
+import { bestAllerZeiten } from './save.js?v=20261231012229';
+import { t } from './i18n.js?v=20261231012229';
 
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 /** Kennungen der Gruppen (row.cat), nie anzeigen: dafür gibt es catName() */

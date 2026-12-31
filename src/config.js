@@ -1,6 +1,6 @@
 // Alle Spielwerte an einer Stelle, damit sie nach Testrunden leicht angepasst werden können.
 // Einheiten: Meter, Sekunden, km/h (wo angegeben).
-import { t } from './i18n.js?v=20261230164407';
+import { t } from './i18n.js?v=20261231012229';
 
 export const ROAD = {
   laneWidth: 3.75,          // deutsche Autobahn: 3,75 m pro Spur

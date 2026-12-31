@@ -1,10 +1,10 @@
 // Autos aus Seitenprofilen: Karosserie mit runden Kanten und Radläufen, Glaskabine,
 // die sich nach oben verjüngt, Lack mit Klarlack, Felgen, Leuchten.
 // Vorne zeigt nach -z, rechts ist +x. Bauteile werden pro Material zusammengefasst.
-import { drawPlateFrame } from './plateframe.js?v=20261230164407';
+import { drawPlateFrame } from './plateframe.js?v=20261231012229';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261230164407';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261230164407';
+import { RoundedBoxGeometry } from '../vendor/addons/RoundedBoxGeometry.js?v=20261231012229';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261231012229';
 
 const matCache = new Map();
 function mat(key, make) {
@@ -28,11 +28,11 @@ export function paint(hex) {
   });
 }
 
-import { buildBody } from './carbody.js?v=20261230164407';
-import { npcTail } from './npccars.js?v=20261230164407';
-import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261230164407';
-import { randomPlate } from './plates.js?v=20261230164407';
-import { drawPlateSide, whenReady, istBereit, normalizePlate, profileSync } from './platecore.js?v=20261230164407';
+import { buildBody } from './carbody.js?v=20261231012229';
+import { npcTail } from './npccars.js?v=20261231012229';
+import { hasModel, modelReady, glbTemplate, glbMaterial } from './glbcar.js?v=20261231012229';
+import { randomPlate } from './plates.js?v=20261231012229';
+import { drawPlateSide, whenReady, istBereit, normalizePlate, profileSync } from './platecore.js?v=20261231012229';
 
 const MATS = {
   glass: () => mat('glass', () => new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 })),
