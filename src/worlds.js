@@ -65,11 +65,12 @@ export const WORLDS = {
     horizon: { kind: 'tokyo', height: 120, yaw: -0.98 },
     moods: {
       nacht: { zenith: 0x05060f, mid: 0x15112a, horizon: 0x5a3060, ground: 0x15131c, cloudCol: 0x2a2038, cloud: 0.9, stars: 0.15,
-        sunLight: 0xb8b0ff, sunI: 0.4, hemiSky: 0x7a6ab0, hemiGround: 0x33283c, hemiI: 0.85, envI: 0.75,
-        fog: 0x2f2144, fogNear: 130, fogFar: 640, exposure: 1.2 },
+        sunLight: 0xb8b0ff, sunI: 0.9, hemiSky: 0x9184c4, hemiGround: 0x4a3d56, hemiI: 2.6, envI: 1.2,
+        fog: 0x2f2144, fogNear: 130, fogFar: 640, exposure: 1.5 },
     },
     cycle: [[0, 'nacht'], [12000, 'nacht']],
     idleMood: 'nacht', rainChance: 0.75, idleRain: 0.65, startRain: 0.7,
+    nassLicht: 0.13, nassFahrlicht: 0.5,      // Lichtstreifen auf nasser Straße: viele Laternen und Neon hintereinander, voll überstrahlen sie die Autos
     look: { asphalt: [0.8, 0.8, 0.86], dust: [0.2, 0.2, 0.22, 0.06], mitte: 'beton', mitteCol: [0.42, 0.43, 0.46], rail: 'beton', pfosten: 'jp', saum: [0.4, 0.41, 0.44], env: { col: [0.13, 0.08, 0.2], h: 0.42, neon: true } },
     signColor: '#0f6b43',
   },

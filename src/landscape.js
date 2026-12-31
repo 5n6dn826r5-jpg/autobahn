@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261231011950';
 import { ROADX, SCHATTEN_GLSL, SHADE_N, schattenKarte } from './world.js?v=20261231011950';
-import { lichtstreifen, fahrlichter, fahrlichterAn } from './spiegelung.js?v=20261231011950';
+import { lichtstreifen, fahrlichter, fahrlichterAn, fahrlichterStaerke } from './spiegelung.js?v=20261231011950';
 import { pflanzenAtlas, pflanzenMaterial, pflanzenInstanzen } from './baeume.js?v=20261231011950';
 import { rampX } from './features.js?v=20261231011950';
 import { grassTexture } from './textures.js?v=20261231011950';
@@ -1154,7 +1154,8 @@ export class Landscape {
       this.pfMat.userData.U.uGrow.value = this.atlas.offen ? 0 : 1;
       this.group.add(this.pf);
     }
-    this.streifen = P.kits.includes('lamps') || P.kits.includes('buildings') ? lichtstreifen(this.roadU, low ? 60 : 220) : null;
+    this.streifen = P.kits.includes('lamps') || P.kits.includes('buildings') ? lichtstreifen(this.roadU, low ? 60 : 220, P.nassLicht ?? 1) : null;
+    fahrlichterStaerke(P.nassFahrlicht ?? 1);
     if (this.streifen) this.group.add(this.streifen.mesh);
     this.kits = P.kits.map((name) => {
       const kit = KITS[name](this);
