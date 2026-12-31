@@ -1,21 +1,21 @@
 // Shop im Spiel: Reiter „Münzen“ (Diamanten tauschen), „Diamanten“ (Pakete), „Nitro“ (Kanister für Münzen), „Battle Pass“
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261231011950';
-import { passOf, rewardText } from './pass.js?v=20261231011950';
-import { REWARDS, PASS, verbinde } from './pass-config.js?v=20261231011950';
-import * as acc from './account.js?v=20261231011950';
-import { ADS, NITRO } from './config.js?v=20261231011950';
-import { freeToday, countAd } from './ads.js?v=20261231011950';
-import { writeSave } from './save.js?v=20261231011950';
-import { earn } from './coins.js?v=20261231011950';
-import { NITRO_PREIS } from './preise.js?v=20261231011950';
-import { zahle } from './kauf.js?v=20261231011950';
-import { vehicleInfo } from './marken.js?v=20261231011950';
-import { BANNERS, FRAMES } from './cosmetics.js?v=20261231011950';
-import { createGluecksrad } from './gluecksrad.js?v=20261231011950';
-import { teile } from './radlauf.js?v=20261231011950';
-import { farben } from './radbild.js?v=20261231011950';
-import { t, th, roh, zahl, beiWechsel } from './i18n.js?v=20261231011950';
+import * as S from './shop.js?v=20261231023038';
+import { passOf, rewardText } from './pass.js?v=20261231023038';
+import { REWARDS, PASS, verbinde } from './pass-config.js?v=20261231023038';
+import * as acc from './account.js?v=20261231023038';
+import { ADS, NITRO } from './config.js?v=20261231023038';
+import { freeToday, countAd } from './ads.js?v=20261231023038';
+import { writeSave } from './save.js?v=20261231023038';
+import { earn } from './coins.js?v=20261231023038';
+import { NITRO_PREIS } from './preise.js?v=20261231023038';
+import { zahle } from './kauf.js?v=20261231023038';
+import { vehicleInfo } from './marken.js?v=20261231023038';
+import { BANNERS, FRAMES } from './cosmetics.js?v=20261231023038';
+import { createGluecksrad } from './gluecksrad.js?v=20261231023038';
+import { teile } from './radlauf.js?v=20261231023038';
+import { farben } from './radbild.js?v=20261231023038';
+import { t, th, roh, zahl, beiWechsel } from './i18n.js?v=20261231023038';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {

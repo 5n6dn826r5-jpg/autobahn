@@ -1,11 +1,11 @@
 // HIGHWAY OVERDOSE – Kulisse: Verkehr auf der Gegenfahrbahn (in jedem Modus) und die Formen der Großbauwerke.
 // Keine Kollision, keine Punkte, kein Einfluss auf Spielregeln oder 1v1 (nur Math.random, nie der Spiel-Zufall).
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261231011950';
-import { kmh } from './config.js?v=20261231011950';
-import { oppLaneX } from './world.js?v=20261231011950';
-import { pickLook, setLook } from './npccars.js?v=20261231011950';
-import { fahrlichterSetzen } from './spiegelung.js?v=20261231011950';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261231023038';
+import { kmh } from './config.js?v=20261231023038';
+import { oppLaneX } from './world.js?v=20261231023038';
+import { pickLook, setLook } from './npccars.js?v=20261231023038';
+import { fahrlichterSetzen } from './spiegelung.js?v=20261231023038';
 
 const TYPES = ['sedan', 'golf', 'kombi', 'small', 'suv', 'sedan', 'golf', 'truck'];
 const MAX = 9;              // höchstens so viele gleichzeitig (Leistung auf dem Handy)

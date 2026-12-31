@@ -5,7 +5,7 @@
 // Ein Auto aus cars.js behält seine Identität. setLook tauscht nur den Satz sichtbarer Meshes (car.meshes) gegen einen Satz
 // mit gemeinsamen Geometrien. Alles Unlackierte (Reifen, Felgen, Zierteile, Blinkerglas …) ist EIN Mesh mit Vertexfarben.
 import * as THREE from 'three';
-import { repairCar } from './damage.js?v=20261231011950';
+import { repairCar } from './damage.js?v=20261231023038';
 
 export const NPC_V = 1;                 // bei neuen Modelldateien erhöhen (auch tools/dateiliste.py liest diese Zahl)
 const ORDNER = 'models/npc/';

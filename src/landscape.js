@@ -6,15 +6,15 @@
 // (Bezugspunkt base), pro Bild verschiebt sich nur die Gruppe.
 // Bauteile („kits“) werden nur für die aktive Welt erzeugt und beim Wechsel freigegeben.
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261231011950';
-import { ROADX, SCHATTEN_GLSL, SHADE_N, schattenKarte } from './world.js?v=20261231011950';
-import { lichtstreifen, fahrlichter, fahrlichterAn, fahrlichterStaerke } from './spiegelung.js?v=20261231011950';
-import { pflanzenAtlas, pflanzenMaterial, pflanzenInstanzen } from './baeume.js?v=20261231011950';
-import { rampX } from './features.js?v=20261231011950';
-import { grassTexture } from './textures.js?v=20261231011950';
-import { WORLDS, worldById } from './worlds.js?v=20261231011950';
-import { KREUZ, kreuzForm, kreuzBelegt, VIADUKT, viaduktForm, hochstrasseForm, stuetzeForm, felsForm } from './decor.js?v=20261231011950';
-import { horizonTexture, reklameTexture, facadeTextures, plainGroundTexture, poolTexture, dotTexture } from './worldart.js?v=20261231011950';
+import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js?v=20261231023038';
+import { ROADX, SCHATTEN_GLSL, SHADE_N, schattenKarte } from './world.js?v=20261231023038';
+import { lichtstreifen, fahrlichter, fahrlichterAn, fahrlichterStaerke } from './spiegelung.js?v=20261231023038';
+import { pflanzenAtlas, pflanzenMaterial, pflanzenInstanzen } from './baeume.js?v=20261231023038';
+import { rampX } from './features.js?v=20261231023038';
+import { grassTexture } from './textures.js?v=20261231023038';
+import { WORLDS, worldById } from './worlds.js?v=20261231023038';
+import { KREUZ, kreuzForm, kreuzBelegt, VIADUKT, viaduktForm, hochstrasseForm, stuetzeForm, felsForm } from './decor.js?v=20261231023038';
+import { horizonTexture, reklameTexture, facadeTextures, plainGroundTexture, poolTexture, dotTexture } from './worldart.js?v=20261231023038';
 
 const CHUNK = 60;
 const AHEAD = 600, BEHIND = 60;

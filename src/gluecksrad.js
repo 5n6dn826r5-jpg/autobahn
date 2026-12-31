@@ -1,11 +1,11 @@
 // Glücksrad als Bremsscheibe: Drehzahlring aussen, roter Sattel als Zeiger. Zündung beim Öffnen, Drehzahl beim Drehen, Glut beim Bremsen,
 // Entladung aus dem Zeiger beim Gewinn. Dieses Modul zeigt nur: Ob gedreht werden darf, was gewonnen ist und die Buchung kommen aus shopui.js.
 // Zustände: bereit → wartet (angefragt) → dreht (Ergebnis bekannt und gebucht) → rastet → gewinn → flug (Anzeige zieht nach) → fertig · leer (heute gedreht)
-import { t, th, zahl, prozent, dauer, beiWechsel, schrift } from './i18n.js?v=20261231011950';
-import { reduced } from './passfx.js?v=20261231011950';
-import { teile, feldBei, ruhe, plane, wechsel, grenzabstand, norm } from './radlauf.js?v=20261231011950';
-import { FEST, SCHEIBE, SATTEL, bilder, bilderDa, bilderBereit, plaettchen, motiv, farben, maleScheibe, verwische, maleTreffer, maleGlut, maleGlanz, maleNabe, createRing, createStrecke } from './radbild.js?v=20261231011950';
-import { createRadklang } from './radklang.js?v=20261231011950';
+import { t, th, zahl, prozent, dauer, beiWechsel, schrift } from './i18n.js?v=20261231023038';
+import { reduced } from './passfx.js?v=20261231023038';
+import { teile, feldBei, ruhe, plane, wechsel, grenzabstand, norm } from './radlauf.js?v=20261231023038';
+import { FEST, SCHEIBE, SATTEL, bilder, bilderDa, bilderBereit, plaettchen, motiv, farben, maleScheibe, verwische, maleTreffer, maleGlut, maleGlanz, maleNabe, createRing, createStrecke } from './radbild.js?v=20261231023038';
+import { createRadklang } from './radklang.js?v=20261231023038';
 
 const MERK = 'autobahn.rad';                       // nur Anzeige: Drehstellung und heutiges Ergebnis, damit es Schliessen und Neustart übersteht
 const klemme = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -62,7 +62,7 @@ export function createGluecksrad({ stage, sound, svg, felder: W, frei, konto, pi
     el.innerHTML = markup();
     const q = (s) => el.querySelector(s), m = heutiges(), benutzt = !frei();
     const S = A = { el, z: '', t: 0, seit: 0, rot: norm(Number(lies().rot) || norm(-F[0].mitte)), v: 0, pegel: 0, hitze: 0, zoom: 1, passt: 1, weg: 0, zunge: 0, zungeV: 0, i: -1, plan: null, raffer: 1, rein: 75, rollt: 0, zoomVon: 1, stoss: 0, fehler: false, teil: [], guete: sparsam() ? 1 : 2,
-      ruhig: reduced(), langsam: 0, uhr: '', kontoAlt: null, letzt: 0, raf: 0, wellen: [], angezeigt: '', bruch: 0, frame: 0,
+      ruhig: reduced(), langsam: 0, uhr: '', kontoAlt: null, letzt: 0, raf: 0, wellen: [], angezeigt: '', bruch: 0, frame: 0, offen: [], weich: [],
       strecke: q('.rad-strecke'), kamera: q('.rad-kamera'), scheibe: q('.rad-scheibe'), glut: q('.rad-glut'), glanz: q('.rad-glanz'), nabe: q('.rad-nabe'), ringCv: q('.rad-ring'), dunkel: q('.rad-dunkel'), zungeEl: q('.rad-zunge'), zange: q('.rad-zange'),
       fx: q('.rad-fx'), preis: q('.rad-preis'), meldung: q('.rad-meldung'), uhrEl: q('.rad-uhr'), start: q('.rad-start'), info: q('.rad-info'), liste: q('.rad-liste'), konto: q('.rad-konto'), buehne: q('.rad-buehne') };
     S.fxc = S.fx.getContext('2d'); S.ring = createRing(S.ringCv); S.maleStrecke = createStrecke(S.strecke);
@@ -80,6 +80,7 @@ export function createGluecksrad({ stage, sound, svg, felder: W, frei, konto, pi
     S.beob = new ResizeObserver(() => { if (A === S && layout() && S.s0) zeichne(); }); S.beob.observe(el);
     S.sprache = beiWechsel(() => queueMicrotask(() => { if (A === S) { if (S.s0) zeichne(); texte(); zeigeKonto(); } }));
     if (!S.bereit) Promise.all([bilderDa(), document.fonts ? document.fonts.load(`italic 700 40px ${schrift()}`).catch(() => {}) : 0]).then(() => { if (A === S) { zeichne(); S.bereit = true; } });
+    if (!S.bereit) setTimeout(() => { if (A === S && !S.s0) zeichne(); }, 1500);      // langsames Netz: Rad ohne Bilder zeigen, sie kommen nach
     // App mitten in der Drehung beendet: Der Gewinn ist gebucht, hier wird er nachgereicht
     if (benutzt && m && !m.gezeigt) { S.rein = 0; S.nachreichen = true; } else { if (benutzt && m && S.s0) treffer(); setz(benutzt ? 'leer' : 'bereit'); }
     zeigeKonto();
@@ -89,7 +90,7 @@ export function createGluecksrad({ stage, sound, svg, felder: W, frei, konto, pi
   function schliesse() {
     const S = A; if (!S) return;
     if (!S.liste.hidden) { liste(false); return; }
-    if (S.z === 'dreht') { S.raffer = 7; return; }
+    if (S.z === 'dreht' && S.los) { S.raffer = 7; return; }
     if (S.z === 'rastet') return;
     if (S.z === 'gewinn') { setz('flug'); return; }
     sound.play('exit', { gain: 0.5 }); weg(true);
@@ -118,7 +119,7 @@ export function createGluecksrad({ stage, sound, svg, felder: W, frei, konto, pi
     S.fx.width = Math.round(r.width * fd); S.fx.height = Math.round(r.height * fd); S.fxk = fd;
     const sk = 460 / Math.max(r.width, r.height * 0.6); S.strecke.width = Math.round(r.width * sk); S.strecke.height = Math.round(r.height * sk); S.strecke.radX = S.cx / r.width; S.strecke.radY = S.cy / r.height; S.neu = true;
     S.px = aufloesung(seite, dpr, quer);
-    const rp = Math.round(seite * 1.08 * Math.min(dpr, 2)); S.ringCv.width = S.ringCv.height = rp;
+    const rp = Math.round(seite * 1.08 * Math.min(dpr, 2)); S.ringCv.width = S.ringCv.height = rp; S.ring = createRing(S.ringCv);
     return true;
   }
   function kopiere(cv, bildCv) { cv.width = bildCv.width; cv.height = bildCv.height; cv.getContext('2d', FEST).drawImage(bildCv, 0, 0); bildCv.width = bildCv.height = 0; }
@@ -166,7 +167,7 @@ export function createGluecksrad({ stage, sound, svg, felder: W, frei, konto, pi
     const start = z === 'bereit' || z === 'wartet';
     S.start.classList.toggle('zu', !start); S.start.disabled = z === 'wartet';
     S.start.innerHTML = start ? `<span class="rad-licht" aria-hidden="true"></span>${svg('play', 24)}<span>${th('shop.wheel.spin')}</span>` : `<span>${th('common.close')}</span>`;
-    S.uhrEl.hidden = !(z === 'fertig' || z === 'leer'); S.uhr = ''; stelleUhr();
+    S.uhrEl.hidden = !(z === 'fertig' || z === 'leer'); S.uhr = ''; stelleUhr(); if (S.z !== z) return;      // genau jetzt Mitternacht: Die Anzeige steht schon auf bereit
     einpassen();
     if (gew) { const m = motiv(gew), b = S.preis.firstElementChild.style; b.backgroundImage = `url(assets/${m.b === 'lohn' ? 'pass/rewards.webp' : 'streckenboni.png'})`; b.backgroundPosition = `${m.x * 50}% 0`; S.preis.lastElementChild.innerHTML = name(gew, th); S.el.style.setProperty('--gewinn', FARBE[S.i][2]); }
   }
@@ -209,7 +210,8 @@ export function createGluecksrad({ stage, sound, svg, felder: W, frei, konto, pi
     if (r.ok) { S.schuld = true; const z = W[r.i], w = norm(ruhe(F, r.i, Math.random())); merke({ tag: tag(), pid: pid(), i: r.i, t: z.t, n: z.n, rot: w, gezeigt: false }); S.zielRot = w; }      // Lage im Feld ist Zierde, das Feld steht fest
     if (A !== S) { if (r.ok) verpasst(r.i); return; }
     if (!r.ok) { S.kontoAlt = null; if (frei()) S.fehler = true; setz(frei() ? 'bereit' : 'leer'); return; }
-    S.i = r.i;
+    S.i = r.i; if (!S.s0) zeichne();
+    if (!S.liste.hidden) { S.liste.hidden = true; S.info.setAttribute('aria-expanded', 'false'); }      // Liste darf die Drehung nicht verdecken
     if (S.ruhig) { S.plan = null; S.vonRot = S.rot; } else { while (S.offen.length) unschaerfe(); S.plan = plane(S.rot, S.zielRot); S.raffer = 1; S.rollt = 0; S.bremst = 0; klang.los(); }
     setz('dreht');
   }

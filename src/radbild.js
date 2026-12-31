@@ -1,6 +1,6 @@
 // Glücksrad: alle Zeichnungen (Bremsscheibe mit Preisfeldern, Drehzahlring, Sattel, Nachtstrecke). Bewegung und Ablauf: gluecksrad.js.
 // Maß: Das Rad liegt in einem Quadrat von 1000 Einheiten, Mitte 0/0. r 0–96 Nabe, 100–388 Felder, 396–470 Bremsring, 484–500 Lichter.
-import { zahl, t, schrift } from './i18n.js?v=20261231011950';
+import { zahl, t, schrift } from './i18n.js?v=20261231023038';
 
 const klemm = (x) => Math.max(0, Math.min(1, x));
 /** Feste Bilder zeichnet der Prozessor: Der Grafikchip müsste für jeden Farbverlauf erst ein Programm übersetzen, beim ersten Öffnen über eine Sekunde */
