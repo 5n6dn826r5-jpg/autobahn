@@ -284,6 +284,15 @@
     "max": 8,
     "gleich": true
   },
+  "shop.wheel.chances": {
+    "de": "Gewinnchancen",
+    "wo": "Glücksrad, Knopf und Überschrift: öffnet die Liste mit der Wahrscheinlichkeit jedes Gewinns in Prozent",
+    "max": 26
+  },
+  "shop.wheel.size": {
+    "de": "Je größer das Feld, desto höher die Chance.",
+    "wo": "Glücksrad, Satz über der Liste der Gewinnchancen: Die Breite der Felder entspricht der echten Wahrscheinlichkeit"
+  },
   "shop.exchange.title": {
     "de": "Münzen tauschen",
     "wo": "Titel des Bestätigungsfensters und Knopf: Diamanten ausgeben, um Münzen zu erhalten (nicht umgekehrt). Kein Echtgeld",

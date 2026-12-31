@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Boost XP (3 przejazdy)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Szanse na wygraną",
+    "shop.wheel.size": "Im większe pole, tym większa szansa.",
     "shop.exchange.title": "Wymień na monety",
     "shop.exchange.none": "Obecnie nie ma ofert wymiany.",
     "shop.exchange.choose": "Wybierz ofertę wymiany",

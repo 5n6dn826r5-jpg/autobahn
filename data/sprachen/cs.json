@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP boost (3 jízdy)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Šance na výhru",
+    "shop.wheel.size": "Čím větší pole, tím vyšší šance.",
     "shop.exchange.title": "Vyměnit za mince",
     "shop.exchange.none": "Teď nejsou žádné nabídky výměny.",
     "shop.exchange.choose": "Vybrat výměnu",

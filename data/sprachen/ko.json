@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP 부스트(주행 3회)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "당첨 확률",
+    "shop.wheel.size": "칸이 클수록 확률이 높아요.",
     "shop.exchange.title": "코인으로 교환",
     "shop.exchange.none": "지금은 교환 상품이 없어요.",
     "shop.exchange.choose": "교환 상품 선택",

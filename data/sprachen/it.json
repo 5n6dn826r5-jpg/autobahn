@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Boost XP (3 corse)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Probabilità di vincita",
+    "shop.wheel.size": "Più grande è lo spicchio, più alta è la probabilità.",
     "shop.exchange.title": "Converti in monete",
     "shop.exchange.none": "Al momento non ci sono offerte di conversione.",
     "shop.exchange.choose": "Scegli la conversione",

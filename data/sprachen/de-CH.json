@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP-Boost (3 Fahrten)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Gewinnchancen",
+    "shop.wheel.size": "Je grösser das Feld, desto höher die Chance.",
     "shop.exchange.title": "Münzen tauschen",
     "shop.exchange.none": "Gerade gibt es keine Tauschangebote.",
     "shop.exchange.choose": "Tausch wählen",

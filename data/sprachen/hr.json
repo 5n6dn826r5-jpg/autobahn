@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP boost (3 vožnje)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Izgledi za dobitak",
+    "shop.wheel.size": "Što je polje veće, to je šansa veća.",
     "shop.exchange.title": "Zamijeni za novčiće",
     "shop.exchange.none": "Trenutačno nema ponuda za zamjenu.",
     "shop.exchange.choose": "Odaberi zamjenu",

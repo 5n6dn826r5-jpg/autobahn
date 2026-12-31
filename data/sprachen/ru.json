@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Буст XP (3 заезда)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Шансы на выигрыш",
+    "shop.wheel.size": "Чем больше сектор, тем выше шанс.",
     "shop.exchange.title": "Обменять на монеты",
     "shop.exchange.none": "Сейчас предложений обмена нет.",
     "shop.exchange.choose": "Выбери обмен",

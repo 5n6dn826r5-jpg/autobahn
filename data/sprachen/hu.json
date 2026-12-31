@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP-boost (3 futam)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Nyerési esélyek",
+    "shop.wheel.size": "Minél nagyobb a mező, annál nagyobb az esély.",
     "shop.exchange.title": "Beváltás érmékre",
     "shop.exchange.none": "Most nincsenek beváltási ajánlatok.",
     "shop.exchange.choose": "Válassz beváltást",

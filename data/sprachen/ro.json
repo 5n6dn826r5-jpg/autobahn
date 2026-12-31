@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Boost de XP (3 curse)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Șanse de câștig",
+    "shop.wheel.size": "Cu cât câmpul e mai mare, cu atât șansa e mai mare.",
     "shop.exchange.title": "Schimbă în monede",
     "shop.exchange.none": "Momentan nu există oferte de schimb.",
     "shop.exchange.choose": "Alege schimbul",

@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP-boost (3 ture)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Vinderchancer",
+    "shop.wheel.size": "Jo større felt, desto større chance.",
     "shop.exchange.title": "Veksl til mønter",
     "shop.exchange.none": "Der er ingen vekseltilbud lige nu.",
     "shop.exchange.choose": "Vælg veksling",

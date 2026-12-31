@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP 加成（3 局）",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "中獎機率",
+    "shop.wheel.size": "格子越大，機率越高。",
     "shop.exchange.title": "兌換金幣",
     "shop.exchange.none": "目前沒有兌換方案。",
     "shop.exchange.choose": "選擇兌換方案",

@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP-boosti (3 ajoa)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Voittotodennäköisyydet",
+    "shop.wheel.size": "Mitä suurempi lohko, sitä parempi mahdollisuus.",
     "shop.exchange.title": "Vaihda kolikoihin",
     "shop.exchange.none": "Vaihtotarjouksia ei juuri nyt ole.",
     "shop.exchange.choose": "Valitse vaihto",

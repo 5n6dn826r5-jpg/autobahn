@@ -78,4 +78,6 @@
 2685||Der Preis hatte sich geändert, bevor der Kauf bestätigt war. Du hast die Münzen zurück. Bitte lade das Spiel neu, damit du die aktuellen Preise siehst.|The price changed before the purchase was confirmed. You’ve got your coins back. Please reload the game to see the current prices.|page.refund.price: Fenster „Kauf zurückgenommen“, andere Ursache
 2686|40|Nach unten ziehen: bremsen|Drag down to brake|run.hint.brake: Fahrt, einmaliger Hinweis in der ersten Fahrt: Finger auf dem Bildschirm nach unten ziehen und halten bremst das Auto
 2687|105|Fahrtipp · Finger nach unten ziehen und halten bremst. Loslassen gibt wieder Gas.|Driving tip · Drag your finger down and hold to brake. Let go to accelerate again.|start.tip.brake: Ladebildschirm, Tipp. Gas geben = wieder beschleunigen
-2688|40|Kamera wechseln||run.hud.camera: Fahrt, Knopf mit Lenkrad-Symbol (nur für Vorlesehilfen): wechselt zwischen Kamera hinter dem Auto und Blick aus dem Cockpit
+2688|40|Kamera wechseln|Switch camera|run.hud.camera: Fahrt, Knopf mit Lenkrad-Symbol (nur für Vorlesehilfen): wechselt zwischen Kamera hinter dem Auto und Blick aus dem Cockpit
+2689|26|Gewinnchancen||shop.wheel.chances: Glücksrad, Knopf und Überschrift: öffnet die Liste mit der Wahrscheinlichkeit jedes Gewinns in Prozent
+2690||Je größer das Feld, desto höher die Chance.||shop.wheel.size: Glücksrad, Satz über der Liste der Gewinnchancen: Die Breite der Felder entspricht der echten Wahrscheinlichkeit

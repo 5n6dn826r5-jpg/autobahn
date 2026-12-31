@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP boostu (3 sürüş)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Kazanma olasılıkları",
+    "shop.wheel.size": "Dilim ne kadar büyükse şans o kadar yüksek.",
     "shop.exchange.title": "Elmasları jetona çevir",
     "shop.exchange.none": "Şu anda jeton teklifi yok.",
     "shop.exchange.choose": "Teklif seç",

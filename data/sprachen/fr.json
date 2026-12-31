@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Boost XP (3 courses)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Probabilités de gain",
+    "shop.wheel.size": "Plus la case est grande, plus la chance est élevée.",
     "shop.exchange.title": "Échanger contre des pièces",
     "shop.exchange.none": "Aucune offre d’échange pour le moment.",
     "shop.exchange.choose": "Choisir un échange",

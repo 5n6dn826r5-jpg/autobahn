@@ -2,7 +2,7 @@
 // Die oberste Ebene bekommt den Fokus, alles darunter ist inaktiv (inert), Tab läuft im Kreis,
 // Escape und „Zurück“ (Browser, Android) schließen genau eine Ebene. In der Fahrt führt „Zurück“ in die Pause.
 // Ebenen anderer Module werden nur beobachtet (TAFEL), nicht umgebaut.
-import { t, beiWechsel } from './i18n.js?v=20261230164058';
+import { t, beiWechsel } from './i18n.js?v=20261231011950';
 
 const sichtbar = (e) => !!e && e.getClientRects().length > 0;
 /** auch nicht durchsichtig oder ausgeblendet: nur solche Elemente dürfen den Fokus zurückbekommen */
@@ -34,6 +34,7 @@ const TAFEL = [
   { sel: '#adminpin', an: 'show', get name() { return t('system.layer.controlRoom'); }, zu: tippe('[data-n="x"]') },
   { sel: '#pause', an: 'show', get name() { return t('pause.title'); }, zu: tippe('#presume') },
   { sel: '#modal', an: 'show', get name() { return t('common.notice'); } },
+  { sel: '#gluecksrad', an: 'show', get name() { return t('shop.wheel.title'); }, zu: tippe('[data-listezu]', '[data-radzu]') },
   { sel: '#screen', an: 'open', get name() { return t('system.layer.menu'); }, seite: true },
 ];
 const ALLE = TAFEL.map((t) => t.sel).join(',');

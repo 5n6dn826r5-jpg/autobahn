@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Boost XP (3 xhiro)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Shanset për të fituar",
+    "shop.wheel.size": "Sa më e madhe fusha, aq më i lartë shansi.",
     "shop.exchange.title": "Këmbe për monedha",
     "shop.exchange.none": "Për momentin nuk ka oferta këmbimi.",
     "shop.exchange.choose": "Zgjidh këmbimin",

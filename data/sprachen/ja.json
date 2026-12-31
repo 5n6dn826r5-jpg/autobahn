@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XPブースト（走行3回）",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "当選確率",
+    "shop.wheel.size": "マスが大きいほど当たる確率が高くなります。",
     "shop.exchange.title": "コインに交換",
     "shop.exchange.none": "現在、交換できる内容はありません。",
     "shop.exchange.choose": "交換内容を選ぶ",

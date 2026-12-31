@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP-boost (3 körningar)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Vinstchanser",
+    "shop.wheel.size": "Ju större fält, desto större chans.",
     "shop.exchange.title": "Växla till mynt",
     "shop.exchange.none": "Det finns inga växlingserbjudanden just nu.",
     "shop.exchange.choose": "Välj växling",

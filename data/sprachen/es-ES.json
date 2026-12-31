@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Potenciador de XP (3 carreras)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Probabilidades",
+    "shop.wheel.size": "Cuanto más grande es el sector, mayor es la probabilidad.",
     "shop.exchange.title": "Cambiar por monedas",
     "shop.exchange.none": "Ahora mismo no hay ofertas de cambio.",
     "shop.exchange.choose": "Elige un cambio",

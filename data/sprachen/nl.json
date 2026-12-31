@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP-boost (3 ritten)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Winkansen",
+    "shop.wheel.size": "Hoe groter het vak, hoe groter de kans.",
     "shop.exchange.title": "Ruilen voor munten",
     "shop.exchange.none": "Er zijn nu geen ruilaanbiedingen.",
     "shop.exchange.choose": "Ruil kiezen",

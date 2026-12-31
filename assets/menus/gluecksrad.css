@@ -1,0 +1,122 @@
+/* Glücksrad als Bremsscheibe (src/gluecksrad.js) und sein Einstieg im Shop. Bewegte Teile ändern nur transform und opacity. */
+#gluecksrad{--gewinn:#fff;position:absolute;inset:0;z-index:5;display:grid;grid-template:auto auto minmax(0,1fr) auto / 100%;overflow:hidden;isolation:isolate;outline:none;color:#fff;background:#07080c;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;pointer-events:auto;animation:rad-auf .16s ease-out}
+#gluecksrad.zu{opacity:0;transform:scale(1.03);transition:opacity .18s,transform .18s;pointer-events:none}
+@keyframes rad-auf{from{opacity:0}}
+#gluecksrad button{pointer-events:auto;cursor:pointer}
+#gluecksrad [hidden]{display:none!important}
+#gluecksrad :is(button):focus-visible{outline:var(--ho-focus);outline-offset:3px}
+.rad-strecke{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.rad-fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+
+.rad-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 10px 6px 16px;z-index:3}
+:where([dir="rtl"]) .rad-kopf{padding-inline:16px 10px}
+.rad-kopf h2{margin:0;min-width:0;display:flex;align-items:center;gap:9px;font:italic 700 clamp(24px,7.4vw,32px)/1 var(--fam-cond);text-transform:uppercase;letter-spacing:.01em;text-shadow:var(--ho-tshadow);overflow-wrap:anywhere;text-align:start}
+.rad-kopf h2 i{flex:none;width:21px;height:.72em;background:repeating-linear-gradient(90deg,var(--ho-red) 0 5px,transparent 5px 8px);transform:skewX(-16deg)}
+.rad-x{flex:none;width:46px;height:46px;display:grid;place-items:center;color:#fff;background:#0a0d17d9;border:0;box-shadow:inset 0 0 0 1px #ffffff2e;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px))}
+.rad-konto{z-index:3;padding-inline:10px;max-width:none;grid-template-columns:1.15fr .85fr 1.1fr!important}
+.rad-konto .ho-stat{padding-inline:2.6cqw!important}
+.rad-konto .rad-boost{--tone:var(--ho-pass)}
+.rad-konto .rad-boost .ho-icon{background-position:100% 0}
+.rad-konto .rad-an{animation:rad-an .42s var(--ho-ease)}
+.rad-konto .rad-an::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--tone) 62%,#fff);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);animation:rad-streif .5s ease-out both}
+@keyframes rad-an{30%{transform:scale(1.1)}}
+@keyframes rad-streif{from{opacity:.85}to{opacity:0}}
+
+/* Rad: --b = Kantenlänge, 1000 Einheiten. Die Kamera zoomt um einen Punkt knapp unter dem Sattel */
+.rad-buehne{position:relative;min-height:0;z-index:1}
+.rad-kamera{position:absolute;width:var(--b);height:var(--b);transform:translate(-50%,-50%);transform-origin:50% 3%;will-change:transform;direction:ltr}
+.rad-kamera>*,.rad-lage{position:absolute;left:50%;top:50%}
+.rad-scheibe{width:96%;height:96%;margin:-48%;will-change:transform;border-radius:50%;box-shadow:0 0 60px 6px #000c}
+.rad-scheibe .rad-lage{left:0;top:0;width:100%;height:100%}
+.rad-treffer{transition:none}
+.rad-lage.rad-glut,.rad-lage.rad-glanz{width:96%;height:96%;margin:-48%}
+.rad-glut{opacity:0}
+.rad-ring{width:108%;height:108%;margin:-54%}
+.rad-nabe{width:22%;height:22%;margin:-11%}
+.rad-dunkel{width:79%;height:79%;margin:-39.5%;border-radius:50%;opacity:0;background:radial-gradient(circle,#07080cf5 0 46%,#07080cd0 72%,#07080c66 100%)}
+.rad-sattel{width:100%;height:100%;margin:-50%;overflow:visible}
+.rad-zunge{transform-origin:0 -410px;will-change:transform}
+.rad-zange{will-change:transform}
+.rad-schrift{font:italic 700 47px var(--fam-cond);letter-spacing:8px;fill:#fff}
+
+/* Gewinn: Bild und genaue Menge auf der Scheibe */
+.rad-preis{position:absolute;width:0;height:0;z-index:5;opacity:0;pointer-events:none}
+.rad-preis i{position:absolute;left:0;top:0;width:calc(var(--b) * .44);height:calc(var(--b) * .44);background-size:300% 200%;background-repeat:no-repeat;will-change:transform}
+.rad-preis::before{content:"";position:absolute;left:calc(var(--b) * -.36);top:calc(var(--b) * -.422);width:calc(var(--b) * .72);height:calc(var(--b) * .72);background:radial-gradient(circle,color-mix(in srgb,var(--gewinn) 42%,transparent),color-mix(in srgb,var(--gewinn) 14%,transparent) 42%,transparent 70%);opacity:0}
+[data-z=gewinn] .rad-preis::before,[data-z=flug] .rad-preis::before{opacity:1;animation:rad-schein .5s .1s ease-out backwards}
+@keyframes rad-schein{from{opacity:0;transform:scale(.4)}}
+.rad-preis b{position:absolute;left:0;top:calc(var(--b) * .15);width:calc(var(--b) * .72);opacity:0;font:italic 700 clamp(30px,calc(var(--b) * .125),60px)/.95 var(--fam-cond);text-transform:uppercase;text-shadow:0 2px 3px #000,0 0 22px color-mix(in srgb,var(--gewinn) 70%,transparent);overflow-wrap:anywhere;text-wrap:balance;will-change:transform,opacity}
+
+.rad-pult{position:relative;z-index:3;display:grid;justify-items:center;gap:9px;padding:14px 20px calc(env(safe-area-inset-bottom) + 14px)}
+.rad-pult::before{content:"";position:absolute;inset:-46px 0 0;z-index:-1;background:linear-gradient(transparent,#07080cd9 44px,#07080c 75%)}
+.rad-meldung{margin:0;min-height:2.5em;display:grid;place-content:center;font:600 clamp(15px,4.2vw,18px)/1.25 var(--fam-body);color:#dfe5ee;max-width:34em;text-wrap:balance}
+.rad-meldung b{font-weight:700;color:#fff}
+.rad-meldung.warn{color:var(--ho-warn)}
+.rad-meldung.gross{display:block;min-height:0;font:italic 700 clamp(21px,6vw,28px)/1.12 var(--fam-cond);color:#fff}
+.rad-meldung.gross b{color:var(--gewinn)}
+.rad-uhr{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;font:600 15px/1.25 var(--fam-body);color:#aeb7c5}
+.rad-uhr b{color:#fff;font-weight:700}
+.rad-start{position:relative;overflow:hidden;width:min(100%,380px);min-height:62px;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 26px;border:0;color:#fff;font:italic 700 clamp(22px,6.4vw,27px)/1.05 var(--fam-cond);text-transform:uppercase;letter-spacing:.02em;background:linear-gradient(107deg,#ff4358 0%,#f01a34 55%,#c60c26);box-shadow:inset 0 2px #ffffff52,inset 0 -4px #8b031780;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:transform .07s,opacity .18s}
+.rad-start svg{flex:none}
+.rad-start>span{position:relative;overflow-wrap:anywhere}
+.rad-start:not(:disabled):active{transform:scale(.965) translateY(2px);background:linear-gradient(107deg,#ff7a8a 0%,#ff3f58 55%,#e21f3b)}
+.rad-start.zu{min-height:54px;background:linear-gradient(#39414f,#262c37);box-shadow:inset 0 1px #ffffff33,inset 0 -3px #0005}
+.rad-start .rad-licht{position:absolute;top:0;bottom:0;left:-46%;width:46%;background:linear-gradient(105deg,transparent 15%,#ffffff70 50%,transparent 85%);will-change:transform;animation:rad-licht 3.4s ease-in-out .7s infinite}
+@keyframes rad-licht{0%{transform:none}34%,100%{transform:translateX(330%)}}
+.rad-start:disabled{cursor:default;color:#ffffffc9;background:linear-gradient(107deg,#9c3340 0%,#86202f 55%,#66121f)}
+.rad-start:disabled .rad-licht{animation-duration:1.1s}
+.rad-info{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:4px 14px;background:none;border:0;color:#c3cbd8;font:600 15px/1.2 var(--fam-body);text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:4px}
+/* während Drehung und Gewinn gehört die Fläche dem Rad: Bedienteile treten zurück, der Platz bleibt gleich */
+#gluecksrad:is([data-z=dreht],[data-z=rastet],[data-z=gewinn],[data-z=flug]) :is(.rad-start,.rad-info){opacity:0;pointer-events:none;visibility:hidden}
+.rad-info{transition:opacity .18s}
+#gluecksrad[data-z=gewinn] .rad-meldung,#gluecksrad[data-z=flug] .rad-meldung{opacity:0}
+#gluecksrad[data-z=gewinn][data-stufe="2"]::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 38%,color-mix(in srgb,var(--gewinn) 22%,transparent) 100%);animation:rad-rand 1.7s ease-out both}
+@keyframes rad-rand{0%{opacity:0}30%{opacity:1}100%{opacity:.3}}
+
+.rad-liste{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;background:#05060ab3;animation:rad-auf .14s}
+.rad-liste section{width:100%;max-width:560px;max-height:100%;overflow-y:auto;box-sizing:border-box;padding:18px 18px calc(env(safe-area-inset-bottom) + 16px);background:repeating-linear-gradient(124deg,transparent 0 4px,#ffffff05 4px 5px),linear-gradient(#1c212c,#0e1118);box-shadow:inset 0 3px var(--ho-red);text-align:start;animation:rad-hoch .22s var(--ho-ease)}
+@keyframes rad-hoch{from{transform:translateY(40px);opacity:0}}
+.rad-liste h3{margin:0 0 4px;font:italic 700 25px/1.1 var(--fam-cond);text-transform:uppercase}
+.rad-liste p{margin:0 0 10px;font:500 15px/1.35 var(--fam-body);color:#b9c2cf}
+.rad-liste ul{list-style:none;margin:0 0 14px;padding:0}
+.rad-liste li{display:flex;align-items:center;gap:11px;min-height:42px;padding:2px 10px;border-inline-start:4px solid var(--f);background:#ffffff08;margin-bottom:3px;font:600 16px/1.2 var(--fam-body)}
+.rad-liste li i{flex:none;width:32px;height:32px;background-size:300% 200%;background-repeat:no-repeat}
+.rad-liste li span{flex:1;min-width:0}
+.rad-liste li b{font:italic 700 20px/1 var(--fam-cond);font-variant-numeric:tabular-nums}
+.rad-liste .rad-start{margin:0 auto}
+
+/* Querformat: Rad links, Bedienung rechts */
+@media (orientation:landscape) and (max-height:560px){
+ #gluecksrad{grid-template:auto auto minmax(0,1fr) / minmax(0,1.12fr) minmax(0,1fr)}
+ .rad-buehne{grid-area:1/1/4/2;margin-block:calc(env(safe-area-inset-top) + 6px) 6px}
+ .rad-kopf{grid-area:1/2;padding-top:calc(env(safe-area-inset-top) + 6px)}
+ .rad-konto{grid-area:2/2}
+ .rad-pult{grid-area:3/2;align-content:center;padding:6px 18px calc(env(safe-area-inset-bottom) + 8px);gap:6px}
+ .rad-pult::before{display:none}
+}
+/* sehr niedrige Hochformate */
+@media (max-height:620px) and (orientation:portrait){
+ .rad-pult{gap:4px;padding:6px 16px calc(env(safe-area-inset-bottom) + 6px)}
+ .rad-start{min-height:52px}.rad-start.zu{min-height:48px}
+ .rad-kopf{padding-top:calc(env(safe-area-inset-top) + 5px);padding-bottom:3px}
+}
+#stage.rm #gluecksrad,#stage.rm #gluecksrad *{animation:none!important;transition:none!important}
+
+/* Einstieg im Shop */
+#screen .dshop .radkarte{position:relative;isolation:isolate;overflow:hidden;min-height:104px;padding:10px 14px 10px 108px;justify-content:flex-start;text-align:start;background:linear-gradient(100deg,#2b0a12 0%,#1a1017 45%,#10141c)}
+:where([dir="rtl"]) #screen .dshop .radkarte{padding:10px 108px 10px 14px;background:linear-gradient(260deg,#2b0a12 0%,#1a1017 45%,#10141c)}/*rtl*/
+#screen .dshop .radkarte .dsl{flex:1;font-size:1.18em}
+.rk-rad{position:absolute;z-index:-1;inset-inline-start:-24px;top:50%;width:122px;height:122px;margin-top:-61px;border-radius:50%;background:radial-gradient(circle,transparent 0 47px,#15181e 47px 48px,#8b949f 49px,#69717d 54px,#98a1ad 58px,#1a1d23 60px,transparent 61px)}
+.rk-rad i{position:absolute;inset:14px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 0 11px,#000 12px);mask:radial-gradient(circle,transparent 0 11px,#000 12px);animation:rk-dreh 14s linear infinite}
+.rk-rad i::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#000c 0 14px,#0000 44px)}
+.rk-rad b{position:absolute;inset-inline-end:-3px;top:50%;width:17px;height:44px;margin-top:-22px;background:linear-gradient(90deg,#ff5a6c,#c20c25);border-radius:4px 9px 9px 4px;box-shadow:0 0 0 1px #4d020c}
+.rk-rad b::before{content:"";position:absolute;inset-inline-start:-11px;top:14px;border-block:8px solid transparent;border-inline-end:12px solid #f1f4f8}
+.rk-los{flex:none;width:46px;height:46px;display:grid;place-items:center;color:#fff;background:linear-gradient(107deg,#ff4358,#c60c26);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+:where([dir="rtl"]) .rk-los svg{transform:scaleX(-1)}
+.radkarte.benutzt .rk-los{background:#2c3340;color:#b8c2d0}
+.radkarte.benutzt .rk-rad i{animation:none;filter:saturate(.45) brightness(.6)}
+@keyframes rk-dreh{to{transform:rotate(360deg)}}
+#stage.rm .rk-rad i{animation:none}
+@media (prefers-reduced-motion:reduce){.rk-rad i{animation:none}}
+/* bis das Rad gezeichnet ist: nur Grund und Kopf, keine halbe Scheibe */
+#gluecksrad:not(.los) .rad-kamera{opacity:.011}

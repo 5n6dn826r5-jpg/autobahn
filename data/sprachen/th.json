@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "บูสต์ XP (3 รอบ)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "โอกาสได้รางวัล",
+    "shop.wheel.size": "ช่องยิ่งใหญ่ โอกาสยิ่งสูง",
     "shop.exchange.title": "แลกเหรียญ",
     "shop.exchange.none": "ตอนนี้ไม่มีข้อเสนอแลกเปลี่ยน",
     "shop.exchange.choose": "เลือกการแลก",

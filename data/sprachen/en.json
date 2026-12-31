@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP boost (3 runs)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Odds",
+    "shop.wheel.size": "The bigger the segment, the higher the chance.",
     "shop.exchange.title": "Exchange for coins",
     "shop.exchange.none": "There are no exchange offers right now.",
     "shop.exchange.choose": "Choose an exchange",

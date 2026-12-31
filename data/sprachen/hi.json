@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "XP बूस्ट (3 रन)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "जीतने की संभावना",
+    "shop.wheel.size": "हिस्सा जितना बड़ा, संभावना उतनी ज़्यादा।",
     "shop.exchange.title": "कॉइन में बदलें",
     "shop.exchange.none": "अभी बदलने का कोई ऑफ़र नहीं है।",
     "shop.exchange.choose": "ऑफ़र चुनें",

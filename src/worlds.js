@@ -4,7 +4,7 @@
 // moods: Abweichungen von den Grundstimmungen in weather.js; cycle: Tageszeitverlauf über die Strecke (Meter).
 // Gespeichert wird nur die ID (save.world); unbekannte IDs fallen auf „autobahn“ zurück.
 
-import { t } from './i18n.js?v=20261230164058';
+import { t } from './i18n.js?v=20261231011950';
 
 export const WORLD_IDS = ['autobahn', 'alpenpass', 'tokyo_bay', 'duenenring', 'red_canyon'];
 

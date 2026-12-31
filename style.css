@@ -2804,15 +2804,6 @@ body.tt-fxtop #passfx { z-index: 460; }
 .trialbtn:disabled { opacity: .45; }
 .dfree { gap: 6px; }
 
-/* Glücksrad */
-.wheelbox { text-align: center; }
-.wheel { position: relative; width: min(72vw, 260px); aspect-ratio: 1; margin: 18px auto 10px; }
-#wspin[hidden] { display: none; }
-.wdisc { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(0,0,0,.5); }
-.wtx { fill: #fff; font: 700 11px var(--fam-cond); letter-spacing: .02em; }
-.wptr { position: absolute; left: 50%; top: -10px; width: 0; height: 0; transform: translateX(-50%); border-inline-start: 11px solid transparent; border-inline-end: 11px solid transparent; border-top: 20px solid #fff; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
-@media (prefers-reduced-motion: reduce) { .wdisc { transition-duration: .6s !important; } }
-
 /* Streckenboni: kleines Herz und Zeiten oben links (nicht über Tacho, Punkten, Pause) */
 #sbhud { position: absolute; inset-inline-start: calc(env(safe-area-inset-left) + 12px); top: calc(env(safe-area-inset-top) + 64px); display: flex; flex-direction: column; gap: 6px; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 6; }
 #sbhud.on { opacity: 1; }

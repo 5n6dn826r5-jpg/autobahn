@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Boost XP (3 perjalanan)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Peluang menang",
+    "shop.wheel.size": "Makin besar bidangnya, makin tinggi peluangnya.",
     "shop.exchange.title": "Tukar jadi koin",
     "shop.exchange.none": "Sedang tidak ada penawaran tukar.",
     "shop.exchange.choose": "Pilih penukaran",

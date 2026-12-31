@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "Boost XP (3 κούρσες)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "Πιθανότητες",
+    "shop.wheel.size": "Όσο μεγαλύτερο το πεδίο, τόσο μεγαλύτερη η πιθανότητα.",
     "shop.exchange.title": "Ανταλλαγή για νομίσματα",
     "shop.exchange.none": "Αυτή τη στιγμή δεν υπάρχουν προσφορές ανταλλαγής.",
     "shop.exchange.choose": "Διάλεξε ανταλλαγή",

@@ -1,19 +1,21 @@
 // Shop im Spiel: Reiter „Münzen“ (Diamanten tauschen), „Diamanten“ (Pakete), „Nitro“ (Kanister für Münzen), „Battle Pass“
 // und „Stufen überspringen“ im Battle Pass. Ablauf und Prüfungen: src/shop.js.
-import * as S from './shop.js?v=20261230164058';
-import { passOf, rewardText } from './pass.js?v=20261230164058';
-import { REWARDS, PASS, verbinde } from './pass-config.js?v=20261230164058';
-import * as acc from './account.js?v=20261230164058';
-import { ADS, NITRO } from './config.js?v=20261230164058';
-import { freeToday, countAd } from './ads.js?v=20261230164058';
-import { writeSave } from './save.js?v=20261230164058';
-import { earn } from './coins.js?v=20261230164058';
-import { NITRO_PREIS } from './preise.js?v=20261230164058';
-import { zahle } from './kauf.js?v=20261230164058';
-import { vehicleInfo } from './marken.js?v=20261230164058';
-import { BANNERS, FRAMES } from './cosmetics.js?v=20261230164058';
-import { reduced } from './passfx.js?v=20261230164058';
-import { t, th, roh, zahl, beiWechsel } from './i18n.js?v=20261230164058';
+import * as S from './shop.js?v=20261231011950';
+import { passOf, rewardText } from './pass.js?v=20261231011950';
+import { REWARDS, PASS, verbinde } from './pass-config.js?v=20261231011950';
+import * as acc from './account.js?v=20261231011950';
+import { ADS, NITRO } from './config.js?v=20261231011950';
+import { freeToday, countAd } from './ads.js?v=20261231011950';
+import { writeSave } from './save.js?v=20261231011950';
+import { earn } from './coins.js?v=20261231011950';
+import { NITRO_PREIS } from './preise.js?v=20261231011950';
+import { zahle } from './kauf.js?v=20261231011950';
+import { vehicleInfo } from './marken.js?v=20261231011950';
+import { BANNERS, FRAMES } from './cosmetics.js?v=20261231011950';
+import { createGluecksrad } from './gluecksrad.js?v=20261231011950';
+import { teile } from './radlauf.js?v=20261231011950';
+import { farben } from './radbild.js?v=20261231011950';
+import { t, th, roh, zahl, beiWechsel } from './i18n.js?v=20261231011950';
 
 /** eisblauer Diamant (eigene Zeichnung) */
 export function gem(size = 18, cls = '') {
@@ -56,10 +58,19 @@ export function createShopUI({ save, modal, closeModal, svg, esc, crTxt, sound, 
         <i class="dico" aria-hidden="true">${svg(ico, 22)}</i><span class="dsl">${title}<small>${adBusy ? th('shop.video.running') : sub}</small></span>
         <span class="dcost">${svg('play', 20)}</span></button>`;
     return `<div class="drows dfree">
+      ${wheelCard(w.left)}
       ${row('data-adfree', f.left, 'gift', th('shop.free.gift', { coins: ADS.freeCoins, nitro: ADS.freeNitro }), f.left ? th('shop.free.giftLeft', { left: f.left }) : th('shop.free.usedUp'))}
       ${row('data-adxp', x.left && !xpOn, 'flame', th('shop.free.xp'), xpOn ? th('shop.free.xpActive') : x.left ? th('shop.free.xpLeft', { left: x.left }) : th('shop.free.usedUp'))}
-      ${row('data-adwheel', w.left, 'star', th('shop.free.wheel'), w.left ? th('shop.free.wheelText') : th('shop.free.wheelUsed'))}
     </div>`;
+  }
+  /** Einstieg zum Glücksrad: kleine Bremsscheibe mit den echten Feldbreiten */
+  function wheelCard(left) {
+    if (left) queueMicrotask(() => rad().vorbereiten());                           // Bilder und Scheibe schon jetzt vorbereiten, damit das Rad ohne Warten aufgeht
+    let a = 0; const F = teile(ADS.wheel), C = farben(F), k = F.map((f, i) => { const s = `${C[i][0]} ${a.toFixed(2)}deg ${(a = f.bis).toFixed(2)}deg`; return s; }).join(',');
+    return `<button type="button" class="dsrow free radkarte${left ? '' : ' benutzt'}" data-adwheel ${adBusy ? 'disabled' : ''}>
+        <span class="rk-rad" aria-hidden="true"><i style="background:conic-gradient(${k})"></i><b></b></span>
+        <span class="dsl">${th('shop.free.wheel')}<small>${adBusy ? th('shop.video.running') : left ? th('shop.free.wheelText') : th('shop.free.wheelUsed')}</small></span>
+        <span class="rk-los" aria-hidden="true">${svg(left ? 'right' : 'clock', 22)}</span></button>`;
   }
   /** Video zeigen; true nur, wenn die Belohnung verdient wurde */
   async function watch() {
@@ -88,51 +99,40 @@ export function createShopUI({ save, modal, closeModal, svg, esc, crTxt, sound, 
     note = () => th('shop.free.xpReceived');
     sound.play('coins'); refreshAll(); rerender();
   }
-  // Glücksrad: Preis wird sofort gutgeschrieben, danach dreht das Rad zum gewonnenen Feld
-  const WCOL = ['#e5383b', '#22252b', '#c9a227', '#22252b', '#e5383b', '#22252b', '#c9a227', '#2b2f36'];
-  const prizeTxt = (z) => z.t === 'coins' ? t('common.amount.coins', { count: z.n }) : z.t === 'nitro' ? t('common.amount.nitro', { count: z.n }) : t('shop.wheel.prizeBoost');
-  function wheelSVG() {
-    const W = ADS.wheel, n = W.length, seg = 360 / n;
-    const pt = (a, r) => [100 + r * Math.sin(a * Math.PI / 180), 100 - r * Math.cos(a * Math.PI / 180)];
-    return W.map((z, i) => {
-      const [x1, y1] = pt(i * seg, 96), [x2, y2] = pt((i + 1) * seg, 96), [tx, ty] = pt((i + 0.5) * seg, 62);
-      const lab = z.t === 'coins' ? zahl(z.n) : z.t === 'nitro' ? th('shop.wheel.fieldNitro', { n: z.n }) : th('shop.wheel.fieldXp');
-      return `<path d="M100 100 L${x1.toFixed(2)} ${y1.toFixed(2)} A96 96 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${WCOL[i % WCOL.length]}" stroke="#0a0b0d" stroke-width="1.5"/>
-        <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" transform="rotate(${((i + 0.5) * seg).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})" text-anchor="middle" dominant-baseline="middle" class="wtx">${lab}</text>`;
-    }).join('');
+  // Glücksrad: Ansicht und Bewegung in gluecksrad.js. Hier: Video zeigen, Gewinn bestimmen und sofort buchen; danach dreht das Rad zum gewonnenen Feld
+  const prizeTxt = (z, text = t) => z.t === 'coins' ? text('common.amount.coins', { count: z.n }) : z.t === 'nitro' ? text('common.amount.nitro', { count: z.n }) : text('shop.wheel.prizeBoost');
+  async function spinWheel() {
+    if (adBusy || !freeToday(save, 'wheel').left) return { ok: false };
+    adBusy = true;
+    const ok = await ads.show().catch(() => false);
+    adBusy = false;
+    if (!ok) return { ok: false };
+    const W = ADS.wheel, tot = W.reduce((a, z) => a + z.w, 0);
+    let r = Math.random() * tot, i = 0;
+    while (r >= W[i].w && i < W.length - 1) { r -= W[i].w; i++; }
+    const z = W[i];
+    countAd(save, 'wheel');
+    if (z.t === 'coins') earn(save, 'ad_wheel', z.n);
+    else if (z.t === 'nitro') save.nitro = Math.min(999, (save.nitro || 0) + z.n);
+    else { const p = passOf(save); p.boosts.xp = (p.boosts.xp || 0) + z.n; }
+    writeSave(save);
+    return { ok: true, i };
   }
+  const wheelWon = (i) => { const z = ADS.wheel[i]; return () => th(z.t === 'xpboost' ? 'shop.wheel.wonBoost' : 'shop.wheel.won', { prize: () => prizeTxt(z) }); };
+  let wheel = null;
   function openWheel() {
     if (adBusy) return;
-    modal(`<div class="gift wheelbox"><h3>${th('shop.wheel.title')}</h3>
-      <div class="wheel"><svg viewBox="0 0 200 200" class="wdisc" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#0a0b0d"/>${wheelSVG()}<circle cx="100" cy="100" r="14" fill="#0a0b0d" stroke="#fff" stroke-width="2"/></svg><i class="wptr" aria-hidden="true"></i></div>
-      <p class="gdesc" id="wmsg" role="status">${freeToday(save, 'wheel').left ? th('shop.wheel.rule') : th('shop.wheel.used')}</p>
-      <button class="carbtn go wide" id="wspin" ${freeToday(save, 'wheel').left ? '' : 'disabled'}>${svg('play', 18)}${th('shop.wheel.spin')}</button>
-      <button class="carbtn wide" data-close>${th('common.close')}</button></div>`, (m) => {
-      const btn = m.querySelector('#wspin'), msg = m.querySelector('#wmsg'), disc = m.querySelector('.wdisc');
-      btn.addEventListener('click', async () => {
-        if (adBusy || !freeToday(save, 'wheel').left) return;
-        btn.disabled = true; msg.textContent = t('shop.video.running');
-        adBusy = true;
-        const ok = await ads.show().catch(() => false);
-        adBusy = false;
-        if (!ok) { msg.textContent = t('shop.video.unavailable'); btn.disabled = false; return; }
-        const W = ADS.wheel, tot = W.reduce((a, z) => a + z.w, 0);
-        let r = Math.random() * tot, i = 0;
-        while (r >= W[i].w && i < W.length - 1) { r -= W[i].w; i++; }
-        const z = W[i];
-        countAd(save, 'wheel');
-        if (z.t === 'coins') earn(save, 'ad_wheel', z.n);
-        else if (z.t === 'nitro') save.nitro = Math.min(999, (save.nitro || 0) + z.n);
-        else { const p = passOf(save); p.boosts.xp = (p.boosts.xp || 0) + z.n; }
-        writeSave(save); refreshAll();
-        const seg = 360 / W.length, jitter = (Math.random() - 0.5) * seg * 0.6;
-        const ruhig = reduced();             // reduzierte Bewegung: Feld steht sofort, ohne Drehung
-        disc.style.transition = ruhig ? 'none' : 'transform 4.2s cubic-bezier(.12,.7,.08,1)';
-        disc.style.transform = `rotate(${5 * 360 - (i + 0.5) * seg + jitter}deg)`;
-        msg.textContent = t('shop.wheel.spinning');
-        sound.play('tap', { gain: 0.4 });
-        setTimeout(() => { msg.innerHTML = th(z.t === 'xpboost' ? 'shop.wheel.wonBoost' : 'shop.wheel.won', { prize: () => prizeTxt(z) }); sound.play('coins'); btn.hidden = true; rerender(); }, ruhig ? 300 : 4300);
-      });
+    rad().auf();
+  }
+  function rad() {
+    return wheel ||= createGluecksrad({
+      stage: document.getElementById('stage'), sound, svg, felder: ADS.wheel, name: prizeTxt, drehen: spinWheel,
+      frei: () => freeToday(save, 'wheel').left, pid: () => (save.profile && save.profile.pid) || '',
+      konto: () => ({ coins: Math.max(0, Math.round(save.coins || 0)), nitro: Math.max(0, save.nitro || 0), boost: Math.max(0, passOf(save).boosts.xp || 0) }),
+      vib: (p) => { if (save.settings.vibration && navigator.vibrate) navigator.vibrate(p); },
+      sparsam: () => save.settings.gfx === 'niedrig',
+      gebucht: () => { refreshAll(); rerender(); },
+      verpasst: (i) => { note = wheelWon(i); refreshAll(); rerender(); if (isOpen('diamanten')) openWheel(); },      // Rad wurde während des Videos geschlossen: Ergebnis trotzdem zeigen
     });
   }
 

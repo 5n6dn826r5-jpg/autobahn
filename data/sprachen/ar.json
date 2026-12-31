@@ -1598,6 +1598,8 @@
     "shop.wheel.prizeBoost": "تعزيز XP (3 جولات)",
     "shop.wheel.fieldNitro": "{n}× N₂O",
     "shop.wheel.fieldXp": "XP ×2",
+    "shop.wheel.chances": "فرص الفوز",
+    "shop.wheel.size": "كلما كبر القسم، زادت الفرصة.",
     "shop.exchange.title": "استبدال الألماس بعملات",
     "shop.exchange.none": "لا توجد عروض استبدال حاليًا.",
     "shop.exchange.choose": "اختيار عرض الاستبدال",

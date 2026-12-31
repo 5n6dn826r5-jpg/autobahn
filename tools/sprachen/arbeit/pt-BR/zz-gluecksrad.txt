@@ -1,0 +1,2 @@
+2689|Chances de ganhar
+2690|Quanto maior o setor, maior a chance.
